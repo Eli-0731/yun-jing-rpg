@@ -251,5 +251,6 @@ def build(ID):
     print(f'PV_CLAY {ID} tris={tris} size=({hi[0]-lo[0]:.2f},{hi[1]-lo[1]:.2f},{hi[2]-lo[2]:.2f}) z0={lo[2]:.3f}')
 
 
-for ID in IDS:
-    build(ID)
+if __name__ == '__main__':
+    for ID in IDS:
+        build(ID)
