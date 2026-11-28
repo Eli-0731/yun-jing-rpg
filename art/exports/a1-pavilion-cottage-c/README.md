@@ -3,7 +3,7 @@
 | 誰做的 | C（Eli-0731） |
 | 工作包 | docs/execution/2026-11-28/C-150h-A1-pavilion-cottage-and-yard.md A 批（共同標準：00-150h-A1-共同標準.md） |
 | ID | PV01（兩件：PV01_01、PV01_02）、VH06（三件：VH06_01–VH06_03） |
-| 分支／PR | art/c-1128-pv-vh-pavilion-and-cottage ／ [本批 PR](https://github.com/z1nnz/chengtian/pulls?q=is%3Apr%20author%3AEli-0731%20head%3Aart%2Fc-1128-pv-vh-pavilion-and-cottage) |
+| 分支／PR | art/c-1128-pv-vh-pavilion-and-cottage ／ [#147](https://github.com/z1nnz/chengtian/pull/147) |
 | 版本 | v001（檔名帶 `_v001`；之後改版另存 v002，不覆寫） |
 | 狀態 | Exported ／ Imported（Unity 6000.3.28f1 獨立匯入檢查，見下）／ Visually Verified（Blender 與 Unity 審圖、和概念圖同方向並排）／ In-game Verified：未驗（沒放進正式場景） |
 | 素材來源 | 原創；三視圖參考在 `art/references/PV01/`、`art/references/VH06/`；材質、瓦片貼圖與零件函式沿用 Josh 的 `art/source/village-houses-b/`（同一個專案內，未複製、未修改）；沒有用外部掃描素材 |
