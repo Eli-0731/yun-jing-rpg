@@ -1,6 +1,6 @@
 {
   "asset": "VH06_03_WoodshedCottageKept",
-  "version": "v001",
+  "version": "v002",
   "minTier": "standard",
   "detailObjects": [
     "VH06_03_WoodshedCottageKept_Detail_Small"
@@ -10,19 +10,19 @@
   "note": "披簷柴屋小屋第三種：有人勤快打理的一間（VL 的「diligent」材質：灰泥補過較新、青苔少、有幾片新瓦），門在正中，沒有披簷的那面山牆開一扇小窗。其餘同 VH06_01。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 60802,
+      "triangles": 65462,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 4
     },
     "LOD1": {
-      "triangles": 30401,
+      "triangles": 32731,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 4
     },
     "LOD2": {
-      "triangles": 8719,
+      "triangles": 9381,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 4
@@ -99,57 +99,57 @@
   "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
   "origin": "centre of the footprint (house + lean-to) at ground level, front (door and window) -Y",
   "dimensions_m": [
-    6.3776,
-    5.2532,
-    4.9198
+    6.8168,
+    5.2732,
+    4.985
   ],
   "bounds_min_m": [
-    -3.1804,
+    -3.3693,
     -2.6412,
     0.0
   ],
   "bounds_max_m": [
-    3.1972,
-    2.612,
-    4.9198
+    3.4475,
+    2.632,
+    4.985
   ],
   "size_limit_m": [
-    6.5,
-    5.8,
+    7.0,
+    5.45,
     5.1
   ],
   "pieces": {
     "Main": {
       "dims_m": [
-        6.3776,
-        5.2532,
-        4.9198
+        6.8168,
+        5.2732,
+        4.985
       ],
       "min": [
-        -3.1804,
+        -3.3693,
         -2.6412,
         0.0
       ],
       "max": [
-        3.1972,
-        2.612,
-        4.9198
+        3.4475,
+        2.632,
+        4.985
       ]
     },
     "Detail_Small": {
       "dims_m": [
-        5.5903,
-        5.038,
+        6.1397,
+        5.0539,
         1.7825
       ],
       "min": [
-        -2.9613,
-        -2.5232,
+        -3.2408,
+        -2.5174,
         0.0
       ],
       "max": [
-        2.6289,
-        2.5148,
+        2.899,
+        2.5365,
         1.7825
       ]
     }
@@ -161,30 +161,30 @@
       "LOD2": 210
     },
     "Stone": {
-      "LOD0": 9820,
-      "LOD1": 4910,
-      "LOD2": 1472
+      "LOD0": 14576,
+      "LOD1": 7288,
+      "LOD2": 2186
     },
     "Wood": {
-      "LOD0": 27380,
-      "LOD1": 13690,
-      "LOD2": 4106
+      "LOD0": 25712,
+      "LOD1": 12856,
+      "LOD2": 3856
     },
     "Detail_Small": {
-      "LOD0": 5678,
-      "LOD1": 2839,
-      "LOD2": 851
+      "LOD0": 5714,
+      "LOD1": 2857,
+      "LOD2": 857
     },
     "Roof": {
-      "LOD0": 16512,
-      "LOD1": 8256,
-      "LOD2": 2080
+      "LOD0": 18048,
+      "LOD1": 9024,
+      "LOD2": 2272
     }
   },
   "lod_totals": {
-    "LOD0": 60802,
-    "LOD1": 30401,
-    "LOD2": 8719
+    "LOD0": 65462,
+    "LOD1": 32731,
+    "LOD2": 9381
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -256,24 +256,24 @@
   "collision": true,
   "sockets_blender_xyz": {
     "Socket_Door": [
-      -0.515,
+      -0.465,
       -2.15,
       0.3
     ],
     "Socket_Shed": [
-      2.41,
+      2.71,
       0.0,
       0.02
     ]
   },
   "sockets_fbx_reimport_xyz": {
     "Socket_Door.001": [
-      -0.515,
+      -0.465,
       -2.15,
       0.3
     ],
     "Socket_Shed.001": [
-      2.41,
+      2.71,
       0.0,
       0.02
     ]
@@ -290,65 +290,65 @@
     "VH06_03_WoodshedCottageKept_LOD1.001",
     "VH06_03_WoodshedCottageKept_LOD2.001"
   ],
-  "glb": "VH06_03_WoodshedCottageKept_v001.glb",
+  "glb": "VH06_03_WoodshedCottageKept_v002.glb",
   "interface": {
-    "ridge_m": 4.821,
-    "lean_to_m": 2.244
+    "ridge_m": 4.071,
+    "lean_to_m": 2.119
   },
   "modeling_method": "procedural mesh construction (art/source/a1-pavilion-cottage-c/vh06.py on the village-houses-b VH kit: vh_court walls and windows, vh_roof tiles, vh_wood timber and firewood); procedural shaders baked to three 2048 atlases (Main, Stone, Wood); roof tiles on the shared 1024 VL tile texture (VL_Shared)",
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 182.3,
-        "median": 245.3,
-        "p90": 245.3,
-        "area_m2": 36.6
+        "p10": 176.2,
+        "median": 259.0,
+        "p90": 259.0,
+        "area_m2": 28.4
       },
       "inside_or_covered": {
-        "p10": 20.8,
-        "median": 85.0,
-        "p90": 151.7,
-        "area_m2": 128.8
+        "p10": 22.0,
+        "median": 89.7,
+        "p90": 142.9,
+        "area_m2": 137.3
       },
       "atlas_px": 2048,
       "style_spec_target": "256 px/m for buildings"
     },
     "Stone": {
       "visible": {
-        "p10": 221.3,
-        "median": 303.9,
-        "p90": 304.2,
-        "area_m2": 29.3
+        "p10": 198.0,
+        "median": 271.9,
+        "p90": 272.1,
+        "area_m2": 38.4
       },
       "inside_or_covered": {
-        "p10": 74.4,
-        "median": 74.6,
-        "p90": 221.3,
-        "area_m2": 25.6
+        "p10": 66.3,
+        "median": 66.7,
+        "p90": 198.0,
+        "area_m2": 40.2
       },
       "atlas_px": 2048,
       "style_spec_target": "256 px/m for buildings"
     },
     "Wood": {
       "visible": {
-        "p10": 119.8,
-        "median": 133.7,
-        "p90": 158.2,
-        "area_m2": 76.9
+        "p10": 115.8,
+        "median": 138.8,
+        "p90": 141.3,
+        "area_m2": 80.6
       },
       "inside_or_covered": {
-        "p10": 5.7,
-        "median": 42.1,
-        "p90": 103.1,
-        "area_m2": 194.0
+        "p10": 6.0,
+        "median": 43.1,
+        "p90": 102.1,
+        "area_m2": 177.6
       },
       "atlas_px": 2048,
       "style_spec_target": "256 px/m for buildings"
     }
   },
   "hidden_faces_downweighted": [
-    9401,
-    16023
+    10064,
+    17620
   ],
   "reference": "art/references/VH06/prompt.txt (three-view VH06-cand-2; sizes from the work pack)",
   "unity_import_verified": "see art/previews/a1-pavilion-cottage-c/unity/report.txt",

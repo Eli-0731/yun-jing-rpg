@@ -4,9 +4,10 @@ Three-view: art/references/VH06/VH06-cand-2.png (picked 91/100 in prompt.txt). W
 The walls, roof tiles, timber, stone and their weathering are the VL/VH ones (vl_mats, vh_wood, vl_roof / vh_roof, vh_court parts),
 so the cottage sits with VL01-05 and VH01-03 without a seam in colour or age. Only the layout below is new.
 
-Layout (metres; front = the long wall with the door and window, -Y): walls 4.2 (x) x 4.3 (y) on a 0.3 m rubble footing, wall plates
-at 3.0 m, the VL pan-and-roll tile roof with its ridge along x (vh_roof curve, ridge about 4.55 m, curled ends about 4.95 m). On one
-gable end a single-slope lean-to 1.35 m deep on two posts with a plank roof and battens (as VH03's shed), split firewood stacked against
+Layout (metres; front = the long wall with the door and window, -Y): walls 4.8 (x) x 4.3 (y) on a 0.3 m rubble footing, wall plates
+at 2.8 m, the VL pan-and-roll tile roof with its ridge along x (vh_roof curve, ridge about 3.8 m); v002 made the house longer, lower
+and its roof gentler after concept 6, showed the gable timber frame and added a rubble chimney by the ridge. On one
+gable end a single-slope lean-to 1.25 m deep on two posts with a plank roof and battens (as VH03's shed), split firewood stacked against
 the gable under it, a chopping stump with an axe and a basket. The whole footprint (house + lean-to) is centred on the origin.
 VH06_01: the lean-to on the east (+x) gable, as the three-view. VH06_02: mirrored (lean-to on the west), the door on the right of the
 window, a bamboo drying pole under the lean-to eave. VH06_03: a kept house ('diligent' palette: freshly patched plaster, less moss),
@@ -26,17 +27,18 @@ import vh_wood as vw
 from vh_court import along, slab, window, plinth_rect, bamboo_basket
 
 WT = .3
-XH, YH = 2.1, 2.15                  # half outer sizes of the walls
-PL, WTOP = .3, 3.0                  # footing top (= floor), top of the wall plates
-LEAN = 1.35                         # lean-to depth from the gable face to its posts' outer edge
-SH_HI, SH_LO = 2.55, 1.95           # lean-to roof top at the gable and at its outer edge
-SY = 1.75                           # lean-to posts at y = +-SY
-ROOF = dict(z0=2.95, rise=1.6, depth_front=2.6, depth_back=2.6, xh=2.33, lift_eave=.12, lift_end=.03)
+XH, YH = 2.4, 2.15                  # half outer sizes of the walls (v002: longer and shallower, as the concept-6 cottage)
+PL, WTOP = .3, 2.8                  # footing top (= floor), top of the wall plates
+LEAN = 1.25                         # lean-to depth from the gable face to its posts' outer edge
+SH_HI, SH_LO = 2.4, 1.85           # lean-to roof top at the gable and at its outer edge
+SY = 1.7                            # lean-to posts at y = +-SY
+ROOF = dict(z0=2.75, rise=1.05, depth_front=2.62, depth_back=2.62, xh=2.63, lift_eave=.12, lift_end=.06)   # v002: a lower, gentler roof
+CHIM = .62                          # chimney stack width
 
 VARIANT = {
-    'VH06_01': dict(side=1, cond='elderly', door=-.85, window=.95, gable_win=False, pole=False),
-    'VH06_02': dict(side=-1, cond='elderly', door=.85, window=-.95, gable_win=False, pole=True),
-    'VH06_03': dict(side=1, cond='diligent', door=0., window=1.25, gable_win=True, pole=False),
+    'VH06_01': dict(side=1, cond='elderly', door=-1.35, window=.45, gable_win=False, pole=False),
+    'VH06_02': dict(side=-1, cond='elderly', door=1.35, window=-.45, gable_win=False, pole=True),
+    'VH06_03': dict(side=1, cond='diligent', door=0., window=1.4, gable_win=True, pole=False),
 }
 V = {}                              # the variant being built (set by build())
 
@@ -71,7 +73,7 @@ def under_world(wx, wy):
 
 def walls_spec():
     c = HC(); x0, x1 = c - XH, c + XH
-    ops_front = [(V['door'], .95, PL, 2.15, 'door'), (V['window'], .7, 1.4, 2.05, 'window')]
+    ops_front = [(V['door'], .95, PL, 2.15, 'door'), (V['window'], 1.05, 1.2, 2.25, 'window')]
     gable_ops = [(0., .5, 1.8, 2.3, 'window')]
     east_ops = gable_ops if (V['gable_win'] and V['side'] < 0) else []
     west_ops = gable_ops if (V['gable_win'] and V['side'] > 0) else []
@@ -128,6 +130,10 @@ def walls(P, R):
                 else: door_single(P, cx, w, head)
             if long_wall:
                 box(f'Wall_Mid_Rail_{wname}', (0., -.02, WTOP - .3), (L - .2, .12, .1), P['timber'], bevel=.01, seg=2, group='Wood', grain='x')
+            else:   # the gables show their timber frame in the plaster (concept 6): two studs and a rail below the sill line
+                for sx in (-1, 1):
+                    box(f'Gable_Stud_{wname}', (sx * L * .27, -.035, (PL + .62 + WTOP - .14) / 2), (.15, .08, WTOP - .14 - PL - .62), P['timber'], bevel=.01, seg=2, group='Wood', grain='z')
+                box(f'Gable_Rail_{wname}', (0., -.04, 1.62), (L - .1, .08, .12), P['timber'], bevel=.01, seg=2, group='Wood', grain='x')
 
 
 def infill(P, name, p0, p1, z0, mat, n=16, inset=.08, t=.1):
@@ -199,15 +205,41 @@ def shed(P, R):
             box('Shed_Roof_Batten', (x, ym, shed_z(ym) + .002), (.05, L - .04, .022), P['timber'], bevel=.004, seg=1, rot=(-slope, 0, 0), group='Wood', grain='y', detail=1)
         # split firewood against the gable, ends facing out (+y), 0.55 m deep, up to 1.35 m; a stump with an axe and a basket at the ends
         with xf(T(0., .03, 0.) @ RZ(math.pi)):
-            vw.stack('Shed_Firewood', -1.2, 1.2, -.02, 0., .02, 1.35, P['firewood'], R, L=.58, stagger=True, cut=.015, uvw=1.5)
-        cyl('Chopping_Stump', (-1.48, .85, .21), .2, .42, P['firewood'], verts=16, bevel=.01, group='Wood', grain='z')
-        along('Axe_Haft', (-1.48 + .05, .85, .43), (-1.48 + .25, .78, .95), .016, P['plank'], verts=8, group='Wood', grain='z')
-        box('Axe_Head', (-1.48 + .02, .86, .45), (.16, .025, .09), P['axe'], bevel=.004, seg=1, rot=(0, math.radians(-28), 0), group='Main', grain='x')
-        bamboo_basket(P, 'Basket_0', (1.5, .7, 0.), s=.9)
+            vw.stack('Shed_Firewood', -1.05, 1.05, -.02, 0., .02, 1.35, P['firewood'], R, L=.58, stagger=True, cut=.015, uvw=1.5)
+        cyl('Chopping_Stump', (-1.3, .8, .21), .2, .42, P['firewood'], verts=16, bevel=.01, group='Wood', grain='z')
+        along('Axe_Haft', (-1.3 + .05, .8, .43), (-1.3 + .25, .73, .95), .016, P['plank'], verts=8, group='Wood', grain='z')
+        box('Axe_Head', (-1.3 + .02, .81, .45), (.16, .025, .09), P['axe'], bevel=.004, seg=1, rot=(0, math.radians(-28), 0), group='Main', grain='x')
+        bamboo_basket(P, 'Basket_0', (1.32, .62, 0.), s=.9)
         if V['pole']:
             along('Drying_Pole', (-SY - .1, yp + .02, 1.82), (SY + .1, yp + .02, 1.82), .022, P['pole'], verts=8, group='Main', grain='x')
             for x in (-SY, SY):
                 along('Pole_Hook', (x, yp, 1.88), (x, yp + .02, 1.8), .01, P['twine'], verts=6, group='Main', grain='z', detail=1)
+
+
+def chimney(P, R):
+    """A rubble stone chimney through the rear slope by the ridge, at the end away from the lean-to (concept 6); a slab hood on four
+    little piers. The core starts under the roof (hidden), the dressed stones only where they show above the tiles."""
+    c = HC(); xc = c - V['side'] * (XH - .55); yc = .2; z_top = 4.7; w = CHIM
+    zlo = VR.under(xc - c, yc + w / 2) - .05
+    box('Chimney_Core', (xc, yc, (WTOP - .1 + z_top) / 2), (w - .06, w - .06, z_top - WTOP + .1), P['mortar'], bevel=.01, seg=1, group='Stone', grain='z', uvw=.3)
+    for f in range(4):
+        with xf(T(xc, yc, 0.) @ RZ(f * math.pi / 2)):
+            z = zlo; c_ = 0
+            while z < z_top - .1:
+                h = min(R.uniform(.16, .23), z_top - z); x = -w / 2 - (.03 if (c_ + f) % 2 else -.02)
+                while x < w / 2 - .02:
+                    Ls = min(R.uniform(.19, .33), w / 2 + .03 - x)
+                    if Ls < .08: break
+                    rbox('Chimney_Stone', (x + Ls / 2, -w / 2 + .05, z + h / 2), (Ls - .015, .14, h - .015), R.choice(P['stone']), r=.02, amp=.006, freq=2.6,
+                         hew=1, chips=1, seed=R.randrange(9999), div=.25, group='Stone')
+                    x += Ls
+                z += h; c_ += 1
+    rbox('Chimney_Cap', (xc, yc, z_top + .03), (w + .14, w + .14, .07), P['stone'][0], r=.015, amp=.004, freq=3., hew=1, chips=1, seed=611, div=.25, flat='zZ', group='Stone')
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            rbox('Chimney_Pier', (xc + sx * (w / 2 - .06), yc + sy * (w / 2 - .06), z_top + .14), (.12, .12, .15), R.choice(P['stone']), r=.012, amp=.003, freq=3.,
+                 hew=1, seed=620 + sx + 3 * sy, div=.2, flat='zZ', group='Stone')
+    rbox('Chimney_Hood', (xc, yc, z_top + .25), (w + .06, w + .06, .07), P['stone'][0], r=.015, amp=.004, freq=3., hew=1, chips=1, seed=631, div=.25, flat='zZ', group='Stone')
 
 
 def growth(P, R):
@@ -230,7 +262,7 @@ def collision():
     d = c + V['door']; prism(d - .55, d + .55, -YH - .49, -YH - .15, 0., PL / 2)  # the door step
     xg = c + s * (XH + .15)
     a, b = sorted((xg, xg + s * .65))
-    prism(a, b, -1.25, 1.25, 0., 1.35)                                            # firewood stack against the gable
+    prism(a, b, -1.1, 1.1, 0., 1.35)                                            # firewood stack against the gable
     for y in (-SY, SY):
         xp = xg + s * (LEAN - .12); prism(xp - .08, xp + .08, y - .08, y + .08, 0., SH_LO)   # lean-to posts
     return Vv, F
@@ -243,8 +275,8 @@ def build_for(aid):
         VR.configure(**ROOF)
         footing(P, R); walls(P, R); roof_fill(P)
         def cell(kind, side, x, k, r):
-            if V['cond'] == 'elderly':
-                if side == 1 and k < 5 and r < .3: return 2 + (4 if kind == 'roll' else 0)
+            if V['cond'] == 'elderly':          # v002: moss on both slopes, heavier at the lower courses (concept 6)
+                if k < 7 and r < (.45 if side == 1 else .32) * (1.2 - k / 10): return 2 + (4 if kind == 'roll' else 0)
                 if r > .93: return 3 + (4 if kind == 'roll' else 0)
                 return (0 if r < .6 else 1) + (4 if kind == 'roll' else 0)
             if r > .82: return 3 + (4 if kind == 'roll' else 0)                     # a kept house: some new tiles, little moss
@@ -252,7 +284,7 @@ def build_for(aid):
             return (0 if r < .7 else 1) + (4 if kind == 'roll' else 0)
         with xf(T(HC(), 0., 0.)):
             VR.build(P, cell=cell)
-        shed(P, R); growth(P, R)
+        shed(P, R); chimney(P, R); growth(P, R)
         c = HC()
         socket('Socket_Door', (c + V['door'], -YH, PL), rot=(0, 0, math.pi))
         socket('Socket_Shed', (c + V['side'] * (XH + .15 + LEAN / 2), 0., .02))
@@ -263,11 +295,12 @@ def build_for(aid):
 
 
 NOTE = {
-    'VH06_01': ('披簷柴屋小屋（三視圖 VH06-cand-2）：單間白灰牆小屋，牆 4.2 × 4.3 m，坐在 0.3 m 亂石基上，屋脊順著長向，VL 的筒瓦與板瓦、屋脊兩端低調起翹。'
-                '正面一扇木板門（石門檻、門前踏石）和一扇格窗。東側山牆外一道 1.35 m 深的單坡木板披簷，兩根木柱，簷下靠山牆堆劈柴，'
+    'VH06_01': ('披簷柴屋小屋（三視圖 VH06-cand-2，v002 照概念圖 6 改比例）：單間白灰牆小屋，牆 4.8 × 4.3 m、牆頂 2.8 m，坐在 0.3 m 亂石基上，屋脊順著長向、屋面平緩（正脊約 3.8 m），'
+                'VL 的筒瓦與板瓦、屋脊兩端低調起翹、苔多。山牆露出木構（兩根立柱一道橫枋），沒有披簷那頭屋脊旁一座亂石煙囪（石板帽）。'
+                '正面一扇木板門（石門檻、門前踏石）和一扇大格窗。東側山牆外一道 1.25 m 深的單坡木板披簷，兩根木柱，簷下靠山牆堆劈柴，'
                 '一邊劈柴墩插著斧頭、一邊竹簍。牆、瓦、木、石的顏色和舊化用 Josh 的 VL／VH 民居材質（老人家：舊木、補過的灰泥、石腳長苔）。'
                 '碰撞：屋子連石基（門關著）、門前踏石、柴堆、披簷兩根柱。'),
-    'VH06_02': ('披簷柴屋小屋第二種：VH06_01 左右對調，披簷在西側山牆，門在窗的右邊，披簷口下多一根晾衣竹竿。其餘同 VH06_01。'),
+    'VH06_02': ('披簷柴屋小屋第二種：VH06_01 左右對調，披簷在西側山牆、煙囪在東頭（和概念圖 6 同方向），門在窗的右邊，披簷口下多一根晾衣竹竿。其餘同 VH06_01。'),
     'VH06_03': ('披簷柴屋小屋第三種：有人勤快打理的一間（VL 的「diligent」材質：灰泥補過較新、青苔少、有幾片新瓦），門在正中，'
                 '沒有披簷的那面山牆開一扇小窗。其餘同 VH06_01。'),
 }
@@ -277,7 +310,7 @@ NAME = {'VH06_01': 'VH06_01_WoodshedCottage', 'VH06_02': 'VH06_02_WoodshedCottag
 def register(ASSETS):
     for vid, aid in NAME.items():
         ASSETS[aid] = dict(
-            zh='披簷柴屋小屋', kind='vh06', palette=palette_for(vid), build=build_for(vid), limit=(6.5, 5.8, 5.1), tex=2048, ver='v001',
+            zh='披簷柴屋小屋', kind='vh06', palette=palette_for(vid), build=build_for(vid), limit=(7.0, 5.45, 5.1), tex=2048, ver='v002',
             ref='VH06/VH06-cand-2', slot='A1_QingxiVillage_House', minTier='standard', clamp_max=.03, uv_shape='CONVEX',
             atlases={'Main': ['Main', 'Detail_Small'], 'Stone': ['Stone'], 'Wood': ['Wood']},
             origin='centre of the footprint (house + lean-to) at ground level, front (door and window) -Y',

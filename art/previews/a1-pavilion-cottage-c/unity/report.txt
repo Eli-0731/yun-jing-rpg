@@ -15,25 +15,33 @@ PASS PV01_02_TeaPavilion: 3 URP Lit materials (PV01_02_TeaPavilion_Stone, PV01_0
 PASS PV01_02_TeaPavilion: baked atlases PV01_02_TeaPavilion_Stone_Albedo 2048 (imported 1024), PV01_02_TeaPavilion_Wood_Albedo 2048 (imported 1024) (larger than a person: 2048 source)
 PASS PV01_02_TeaPavilion: PV01_02_TeaPavilion_Collision imported as a MeshCollider (188 triangles)
 PASS PV01_02_TeaPavilion: a ray at 0.8 m from behind (+Z) stops on the collider at z = 1.40
-PASS VH06_01_WoodshedCottage: imported size 6.378 x 5.253 x 4.920 m matches model_info 6.3776 x 5.2532 x 4.9198 within 2 cm
+PASS PV01_03_CreeksidePavilionRect: imported size 6.126 x 4.575 x 4.233 m matches model_info 6.1257 x 4.5747 x 4.2326 within 2 cm
+PASS PV01_03_CreeksidePavilionRect: lowest point at y = 0.000 (origin on the ground)
+PASS PV01_03_CreeksidePavilionRect: triangles LOD0/1/2 = 49606 / 24803 / 6922 (50% / 14%), model_info 49606 / 24803 / 6922
+PASS PV01_03_CreeksidePavilionRect: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS PV01_03_CreeksidePavilionRect: 3 URP Lit materials (PV01_03_CreeksidePavilionRect_Stone, PV01_03_CreeksidePavilionRect_Wood, PV01_03_CreeksidePavilionRect_RoofTiles), every one with base, normal and mask maps
+PASS PV01_03_CreeksidePavilionRect: baked atlases PV01_03_CreeksidePavilionRect_Stone_Albedo 2048 (imported 1024), PV01_03_CreeksidePavilionRect_Wood_Albedo 2048 (imported 1024) (larger than a person: 2048 source)
+PASS PV01_03_CreeksidePavilionRect: PV01_03_CreeksidePavilionRect_Collision imported as a MeshCollider (200 triangles)
+PASS PV01_03_CreeksidePavilionRect: a ray at 0.8 m from behind (+Z) stops on the collider at z = 1.10
+PASS VH06_01_WoodshedCottage: imported size 6.817 x 5.273 x 4.985 m matches model_info 6.8165 x 5.2732 x 4.985 within 2 cm
 PASS VH06_01_WoodshedCottage: lowest point at y = 0.000 (origin on the ground)
-PASS VH06_01_WoodshedCottage: triangles LOD0/1/2 = 59650 / 29825 / 8548 (50% / 14%), model_info 59650 / 29825 / 8548
+PASS VH06_01_WoodshedCottage: triangles LOD0/1/2 = 64724 / 32361 / 9269 (50% / 14%), model_info 64724 / 32361 / 9269
 PASS VH06_01_WoodshedCottage: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
 PASS VH06_01_WoodshedCottage: 4 URP Lit materials (VH06_01_WoodshedCottage_Main, VH06_01_WoodshedCottage_Stone, VH06_01_WoodshedCottage_Wood, VH06_01_WoodshedCottage_RoofTiles), every one with base, normal and mask maps
 PASS VH06_01_WoodshedCottage: baked atlases VH06_01_WoodshedCottage_Albedo 2048 (imported 1024), VH06_01_WoodshedCottage_Stone_Albedo 2048 (imported 1024), VH06_01_WoodshedCottage_Wood_Albedo 2048 (imported 1024) (larger than a person: 2048 source)
 PASS VH06_01_WoodshedCottage: VH06_01_WoodshedCottage_Collision imported as a MeshCollider (60 triangles)
 PASS VH06_01_WoodshedCottage: a ray at 0.8 m from behind (+Z) stops on the collider at z = 2.30
-PASS VH06_02_WoodshedCottageMirror: imported size 6.378 x 5.253 x 4.920 m matches model_info 6.3776 x 5.2532 x 4.9198 within 2 cm
+PASS VH06_02_WoodshedCottageMirror: imported size 6.817 x 5.273 x 4.985 m matches model_info 6.8164 x 5.2732 x 4.985 within 2 cm
 PASS VH06_02_WoodshedCottageMirror: lowest point at y = 0.000 (origin on the ground)
-PASS VH06_02_WoodshedCottageMirror: triangles LOD0/1/2 = 60464 / 30232 / 8670 (50% / 14%), model_info 60464 / 30232 / 8670
+PASS VH06_02_WoodshedCottageMirror: triangles LOD0/1/2 = 65476 / 32738 / 9385 (50% / 14%), model_info 65476 / 32738 / 9385
 PASS VH06_02_WoodshedCottageMirror: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
 PASS VH06_02_WoodshedCottageMirror: 4 URP Lit materials (VH06_02_WoodshedCottageMirror_Main, VH06_02_WoodshedCottageMirror_Stone, VH06_02_WoodshedCottageMirror_Wood, VH06_02_WoodshedCottageMirror_RoofTiles), every one with base, normal and mask maps
 PASS VH06_02_WoodshedCottageMirror: baked atlases VH06_02_WoodshedCottageMirror_Albedo 2048 (imported 1024), VH06_02_WoodshedCottageMirror_Stone_Albedo 2048 (imported 1024), VH06_02_WoodshedCottageMirror_Wood_Albedo 2048 (imported 1024) (larger than a person: 2048 source)
 PASS VH06_02_WoodshedCottageMirror: VH06_02_WoodshedCottageMirror_Collision imported as a MeshCollider (60 triangles)
 PASS VH06_02_WoodshedCottageMirror: a ray at 0.8 m from behind (+Z) stops on the collider at z = 2.30
-PASS VH06_03_WoodshedCottageKept: imported size 6.378 x 5.253 x 4.920 m matches model_info 6.3776 x 5.2532 x 4.9198 within 2 cm
+PASS VH06_03_WoodshedCottageKept: imported size 6.817 x 5.273 x 4.985 m matches model_info 6.8168 x 5.2732 x 4.985 within 2 cm
 PASS VH06_03_WoodshedCottageKept: lowest point at y = 0.000 (origin on the ground)
-PASS VH06_03_WoodshedCottageKept: triangles LOD0/1/2 = 60802 / 30401 / 8719 (50% / 14%), model_info 60802 / 30401 / 8719
+PASS VH06_03_WoodshedCottageKept: triangles LOD0/1/2 = 65462 / 32731 / 9381 (50% / 14%), model_info 65462 / 32731 / 9381
 PASS VH06_03_WoodshedCottageKept: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
 PASS VH06_03_WoodshedCottageKept: 4 URP Lit materials (VH06_03_WoodshedCottageKept_Main, VH06_03_WoodshedCottageKept_Stone, VH06_03_WoodshedCottageKept_Wood, VH06_03_WoodshedCottageKept_RoofTiles), every one with base, normal and mask maps
 PASS VH06_03_WoodshedCottageKept: baked atlases VH06_03_WoodshedCottageKept_Albedo 2048 (imported 1024), VH06_03_WoodshedCottageKept_Stone_Albedo 2048 (imported 1024), VH06_03_WoodshedCottageKept_Wood_Albedo 2048 (imported 1024) (larger than a person: 2048 source)

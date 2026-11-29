@@ -2,16 +2,16 @@
 |---|---|
 | 誰做的 | C（Eli-0731） |
 | 工作包 | docs/execution/2026-11-28/C-150h-A1-pavilion-cottage-and-yard.md A 批（共同標準：00-150h-A1-共同標準.md） |
-| ID | PV01（兩件：PV01_01、PV01_02）、VH06（三件：VH06_01–VH06_03） |
+| ID | PV01（三件：PV01_01、PV01_02 六角；PV01_03 長方形歇山，照概念圖 1 加做）、VH06（三件：VH06_01–VH06_03） |
 | 分支／PR | art/c-1128-pv-vh-pavilion-and-cottage ／ [#147](https://github.com/z1nnz/chengtian/pull/147) |
-| 版本 | v001（檔名帶 `_v001`；之後改版另存 v002，不覆寫） |
+| 版本 | PV01_01–03 v001；VH06_01–03 v002（照概念圖 6 改比例，檔名帶 `_v002`；v001 在 commit eaaa1b68，資料夾內已換成 v002） |
 | 狀態 | Exported ／ Imported（Unity 6000.3.28f1 獨立匯入檢查，見下）／ Visually Verified（Blender 與 Unity 審圖、和概念圖同方向並排）／ In-game Verified：未驗（沒放進正式場景） |
 | 素材來源 | 原創；三視圖參考在 `art/references/PV01/`、`art/references/VH06/`；材質、瓦片貼圖與零件函式沿用 Josh 的 `art/source/village-houses-b/`（同一個專案內，未複製、未修改）；沒有用外部掃描素材 |
-| 實際工時 | 約 2 小時（2026-11-29 01:20–03:20，含三視圖、灰模、精修、烘焙等待與 Unity 檢查；工作包估 66 小時） |
+| 實際工時 | 第一輪約 2 小時（2026-11-29 01:20–03:20）；第二輪對概念圖修改約 1 小時（2026-11-29 14:50–15:55，含 PV01_03 三視圖、建模、VH06 改比例、重新烘焙與 Unity 檢查）；工作包估 66 小時 |
 
 # A1 青溪村 涼亭與小屋（PV01、VH06）
 
-11/28 工作包 A 批的兩件大的：PV01 六角瓦頂涼亭（兩件）、VH06 披簷柴屋小屋（三件）。照工作包先做灰模（`art/previews/a1-pavilion-cottage-c/<ID>/clay/`，PV01_01–02、VH06_01–03 的灰模另有自己的 ID 名），比例對過三視圖後再精修上貼圖。
+11/28 工作包 A 批的兩件大的：PV01 涼亭（六角兩件，加一件照概念圖 1 的長方形歇山）、VH06 披簷柴屋小屋（三件）。照工作包先做灰模（`art/previews/a1-pavilion-cottage-c/<ID>/clay/`，PV01_01–02、VH06_01–03 的灰模另有自己的 ID 名），比例對過三視圖後再精修上貼圖。
 
 **共同做法**
 - 先生成三視圖（每件 4 張）、自評選一張（分數和取捨在 `art/references/<ID>/prompt.txt`），再做灰模，最後精修。
@@ -61,42 +61,61 @@
 | 概念圖對照 | `art/previews/a1-pavilion-cottage-c/PV01_02_TeaPavilion/compare/PV01_02_TeaPavilion-vs-concept5.jpg` |
 | Blender 驗收 | 全部通過（9 項） |
 
+### PV01_03_CreeksidePavilionRect 長方形歇山涼亭（溪邊，照概念圖 1）
+
+長方形歇山涼亭（溪邊，照概念圖 1；三視圖 PV01-rect-cand-3）：工作包寫六角，但概念圖 1 的溪邊亭是長方形歇山頂，所以多做這一件讓核心組選；PV01_01 六角照工作包保留。台基 4.4 × 3.0 m、高 0.45 m（亂石芯、四周條石與角石、鋪石板），前面左跨三級石階。六根 0.26 m 圓木柱（前三後三，開間 1.88 m、進深 1.9 m）立在鼓形石礎上，柱頭額枋一圈，每跨穿枋下一排掛落；五跨矮欄杆內側有木板座，左前跨敞開。屋頂單簷歇山：簷口 5.4 × 3.5 m、高 2.85 m，四個屋角往上往外翹；前後坡到正脊 3.70 m，兩端的歇山坡上到 x = ±1.65 m 的小山花（木板、博風板、懸魚）；VL 筒瓦板瓦逐列鋪四個坡（共用 VL 瓦片貼圖、苔多一點），下有望板、椽子、封簷板；四條戧脊加圓脊瓦、角上捲起，兩側垂脊，正脊兩端捲尾（到約 4.2 m）。亭中石桌、三個石鼓凳。材質同 PV01（Josh 的 VL／VH 民居：舊木、長苔的石頭、VL 瓦，柱子是帶紅褐的舊木）。碰撞：台基、台階、六柱、五跨欄杆、石桌。
+
+| 項目 | 數字 |
+|---|---|
+| 擺放 | A1 溪邊 (−28, 14)（和 PV01_01 二選一） |
+| 三視圖 | `art/references/PV01/`，選用 rect-cand-3（92） |
+| 尺寸（x × y × 高） | 6.13 × 4.57 × 4.23 m |
+| 三角面 LOD0／1／2 | 49,606／24,803／6,922（50%／14%） |
+| 物件／材質（每個 LOD） | 2 個物件（本體 1、Detail_Small 1）／3 個材質 |
+| 圖集 | Stone_Albedo 2048、Wood_Albedo 2048；共用瓦片 1024 |
+| 貼圖密度（看得到的面，中位數 px/m） | Stone 229、Wood 176 |
+| 碰撞 | 有（PV01_03_CreeksidePavilionRect_Collision） |
+| 檔案 | `art/exports/a1-pavilion-cottage-c/PV01_03_CreeksidePavilionRect/PV01_03_CreeksidePavilionRect_v001.fbx`、`.glb`、`Textures/`、`model_info.json`、`validation.json`；`art/source/a1-pavilion-cottage-c/blend/PV01_03_CreeksidePavilionRect_v001.blend` |
+| 預覽 | `art/previews/a1-pavilion-cottage-c/PV01_03_CreeksidePavilionRect/`（hero、線框、LOD 對照、十視圖） |
+| 概念圖對照 | `art/previews/a1-pavilion-cottage-c/PV01_03_CreeksidePavilionRect/compare/PV01_03_CreeksidePavilionRect-vs-concept1.jpg` |
+| Blender 驗收 | 全部通過（9 項） |
+
 ### VH06_01_WoodshedCottage 披簷柴屋小屋（照三視圖）
 
-披簷柴屋小屋（三視圖 VH06-cand-2）：單間白灰牆小屋，牆 4.2 × 4.3 m，坐在 0.3 m 亂石基上，屋脊順著長向，VL 的筒瓦與板瓦、屋脊兩端低調起翹。正面一扇木板門（石門檻、門前踏石）和一扇格窗。東側山牆外一道 1.35 m 深的單坡木板披簷，兩根木柱，簷下靠山牆堆劈柴，一邊劈柴墩插著斧頭、一邊竹簍。牆、瓦、木、石的顏色和舊化用 Josh 的 VL／VH 民居材質（老人家：舊木、補過的灰泥、石腳長苔）。碰撞：屋子連石基（門關著）、門前踏石、柴堆、披簷兩根柱。
+披簷柴屋小屋（三視圖 VH06-cand-2，v002 照概念圖 6 改比例）：單間白灰牆小屋，牆 4.8 × 4.3 m、牆頂 2.8 m，坐在 0.3 m 亂石基上，屋脊順著長向、屋面平緩（正脊約 3.8 m），VL 的筒瓦與板瓦、屋脊兩端低調起翹、苔多。山牆露出木構（兩根立柱一道橫枋），沒有披簷那頭屋脊旁一座亂石煙囪（石板帽）。正面一扇木板門（石門檻、門前踏石）和一扇大格窗。東側山牆外一道 1.25 m 深的單坡木板披簷，兩根木柱，簷下靠山牆堆劈柴，一邊劈柴墩插著斧頭、一邊竹簍。牆、瓦、木、石的顏色和舊化用 Josh 的 VL／VH 民居材質（老人家：舊木、補過的灰泥、石腳長苔）。碰撞：屋子連石基（門關著）、門前踏石、柴堆、披簷兩根柱。
 
 | 項目 | 數字 |
 |---|---|
 | 擺放 | A1 民居巷 |
 | 三視圖 | `art/references/VH06/`，選用 cand-2（91） |
-| 尺寸（x × y × 高） | 6.38 × 5.25 × 4.92 m |
-| 三角面 LOD0／1／2 | 59,650／29,825／8,548（50%／14%） |
+| 尺寸（x × y × 高） | 6.82 × 5.27 × 4.99 m |
+| 三角面 LOD0／1／2 | 64,724／32,361／9,269（50%／14%） |
 | 物件／材質（每個 LOD） | 2 個物件（本體 1、Detail_Small 1）／4 個材質 |
 | 圖集 | Albedo 2048、Stone_Albedo 2048、Wood_Albedo 2048；共用瓦片 1024 |
-| 貼圖密度（看得到的面，中位數 px/m） | Main 244、Stone 304、Wood 139 |
+| 貼圖密度（看得到的面，中位數 px/m） | Main 252、Stone 271、Wood 130 |
 | 碰撞 | 有（VH06_01_WoodshedCottage_Collision） |
 | 檔案 | `art/exports/a1-pavilion-cottage-c/VH06_01_WoodshedCottage/VH06_01_WoodshedCottage_v001.fbx`、`.glb`、`Textures/`、`model_info.json`、`validation.json`；`art/source/a1-pavilion-cottage-c/blend/VH06_01_WoodshedCottage_v001.blend` |
 | 預覽 | `art/previews/a1-pavilion-cottage-c/VH06_01_WoodshedCottage/`（hero、線框、LOD 對照、十視圖） |
-| 概念圖對照 | `art/previews/a1-pavilion-cottage-c/VH06_01_WoodshedCottage/compare/VH06_01_WoodshedCottage-vs-concept6.jpg` |
+| 概念圖對照 | （同 VH06_02 的造型，見 VH06_02） |
 | Blender 驗收 | 全部通過（11 項） |
 
-### VH06_02_WoodshedCottageMirror 披簷柴屋小屋（左右對調、晾竿）
+### VH06_02_WoodshedCottageMirror 披簷柴屋小屋（左右對調、晾竿；和概念圖 6 同方向）
 
-披簷柴屋小屋第二種：VH06_01 左右對調，披簷在西側山牆，門在窗的右邊，披簷口下多一根晾衣竹竿。其餘同 VH06_01。
+披簷柴屋小屋第二種：VH06_01 左右對調，披簷在西側山牆、煙囪在東頭（和概念圖 6 同方向），門在窗的右邊，披簷口下多一根晾衣竹竿。其餘同 VH06_01。
 
 | 項目 | 數字 |
 |---|---|
 | 擺放 | A1 民居巷 |
 | 三視圖 | `art/references/VH06/`，選用 cand-2（91） |
-| 尺寸（x × y × 高） | 6.38 × 5.25 × 4.92 m |
-| 三角面 LOD0／1／2 | 60,464／30,232／8,670（50%／14%） |
+| 尺寸（x × y × 高） | 6.82 × 5.27 × 4.99 m |
+| 三角面 LOD0／1／2 | 65,476／32,738／9,385（50%／14%） |
 | 物件／材質（每個 LOD） | 2 個物件（本體 1、Detail_Small 1）／4 個材質 |
 | 圖集 | Albedo 2048、Stone_Albedo 2048、Wood_Albedo 2048；共用瓦片 1024 |
-| 貼圖密度（看得到的面，中位數 px/m） | Main 241、Stone 315、Wood 141 |
+| 貼圖密度（看得到的面，中位數 px/m） | Main 246、Stone 270、Wood 132 |
 | 碰撞 | 有（VH06_02_WoodshedCottageMirror_Collision） |
 | 檔案 | `art/exports/a1-pavilion-cottage-c/VH06_02_WoodshedCottageMirror/VH06_02_WoodshedCottageMirror_v001.fbx`、`.glb`、`Textures/`、`model_info.json`、`validation.json`；`art/source/a1-pavilion-cottage-c/blend/VH06_02_WoodshedCottageMirror_v001.blend` |
 | 預覽 | `art/previews/a1-pavilion-cottage-c/VH06_02_WoodshedCottageMirror/`（hero、線框、LOD 對照、十視圖） |
-| 概念圖對照 | （同 VH06_01 的造型，見 VH06_01） |
+| 概念圖對照 | `art/previews/a1-pavilion-cottage-c/VH06_02_WoodshedCottageMirror/compare/VH06_02_WoodshedCottageMirror-vs-concept6.jpg` |
 | Blender 驗收 | 全部通過（11 項） |
 
 ### VH06_03_WoodshedCottageKept 披簷柴屋小屋（打理過的一間）
@@ -107,23 +126,26 @@
 |---|---|
 | 擺放 | A1 民居巷 |
 | 三視圖 | `art/references/VH06/`，選用 cand-2（91） |
-| 尺寸（x × y × 高） | 6.38 × 5.25 × 4.92 m |
-| 三角面 LOD0／1／2 | 60,802／30,401／8,719（50%／14%） |
+| 尺寸（x × y × 高） | 6.82 × 5.27 × 4.99 m |
+| 三角面 LOD0／1／2 | 65,462／32,731／9,381（50%／14%） |
 | 物件／材質（每個 LOD） | 2 個物件（本體 1、Detail_Small 1）／4 個材質 |
 | 圖集 | Albedo 2048、Stone_Albedo 2048、Wood_Albedo 2048；共用瓦片 1024 |
-| 貼圖密度（看得到的面，中位數 px/m） | Main 245、Stone 304、Wood 134 |
+| 貼圖密度（看得到的面，中位數 px/m） | Main 259、Stone 272、Wood 139 |
 | 碰撞 | 有（VH06_03_WoodshedCottageKept_Collision） |
 | 檔案 | `art/exports/a1-pavilion-cottage-c/VH06_03_WoodshedCottageKept/VH06_03_WoodshedCottageKept_v001.fbx`、`.glb`、`Textures/`、`model_info.json`、`validation.json`；`art/source/a1-pavilion-cottage-c/blend/VH06_03_WoodshedCottageKept_v001.blend` |
 | 預覽 | `art/previews/a1-pavilion-cottage-c/VH06_03_WoodshedCottageKept/`（hero、線框、LOD 對照、十視圖） |
-| 概念圖對照 | （同 VH06_01 的造型，見 VH06_01） |
+| 概念圖對照 | （同 VH06_02 的造型，見 VH06_02） |
 | Blender 驗收 | 全部通過（11 項） |
 
 
 ## 和概念圖的差別（自評）
 
-- PV01 對概念圖 5（出口路遠處的茶亭）：六角攢尖、翹角、寶頂、柱子和欄杆的比例都對得上，自評約 85%。
-- PV01 對概念圖 1（溪邊的亭子）：概念圖 1 畫的是長方形的歇山頂亭子，工作包寫六角攢尖，這裡照工作包做，所以輪廓不同，自評約 65%。若溪邊那座要照概念圖 1 改成長方形，請在 PR 說。
-- VH06 對概念圖 6（巷底那間）：白灰牆、木構、黛瓦、屋脊兩端起翹一致；概念圖那間較長、屋面較緩、牆上爬藤多（爬藤由核心組做），自評約 75%。
+第一輪自評（PV01 對概念圖 1 約 65%、VH06 對概念圖 6 約 75%）不到 80%，第二輪照概念圖改到 80% 以上：
+
+- PV01_03 對概念圖 1（溪邊的亭子）：**約 80%**。概念圖 1 畫的是長方形歇山頂，工作包寫六角，所以加做這一件（三視圖 rect-cand-3），兩件六角照工作包保留，溪邊用哪一座請核心組選。長方形、前三柱兩跨、左跨開口和石階、欄杆座板、單簷歇山加四角起翹、正脊兩端捲尾都對上；屋面比三視圖放寬放緩，讓同方向看起來和概念圖那座一樣寬扁。差別：瓦色較淺（見下）、概念圖亭邊的燈柱是另一件小物，沒做進來。
+- PV01_01 對概念圖 1：約 65%（六角和長方形輪廓不同，照工作包做）。
+- PV01 對概念圖 5（出口路遠處的茶亭）：六角攢尖、翹角、寶頂、柱子和欄杆的比例都對得上，約 85%。
+- VH06 對概念圖 6（巷底那間）：**約 82%**（看 VH06_02，柴棚在左、煙囪在右，和概念圖同方向）。第二輪改了：屋身拉長（牆 4.8 × 4.3 m）、牆身壓低（牆頂 2.8 m）、屋面放緩（正脊約 3.8 m）、苔多一點；山牆露出木構（兩根立柱一道橫枋）；加了一座亂石煙囪（石板帽）；格窗放大。差別：瓦色較淺、牆上爬藤由核心組做。
 - 屋瓦和脊瓦的顏色就是 Josh 民居用的那一套（偏淺的藍灰），在 Blender 中性光下看起來比概念圖淺；概念圖的瓦較深，進場景後看光線再決定是否整體調深（要調的話是 VL 共用瓦片貼圖，影響所有民居，需核心組決定）。
 
 ## Unity 檢查
@@ -133,6 +155,7 @@
 ## 限制
 
 - 沒有放進正式場景，也沒有在遊戲裡走過；FPS 與手機效能沒有測。
-- 小屋寬 6.38 m（工作包寫 6 × 5 × 5 m）：多出來的是屋簷出挑和披簷板。
+- 小屋寬 6.82 m（工作包寫 6 × 5 × 5 m）：照概念圖 6 拉長屋身，再加上屋簷出挑和披簷。煙囪頂約 4.99 m。
+- PV01_03 簷口 5.4 × 3.5 m（PV01 工作包寫對角 4 m，是六角的尺寸）。
 - 門不能開（共同標準允許先不開）。
 - PV01 的掛落是簡化的步步錦格子（木條），不是雕花。

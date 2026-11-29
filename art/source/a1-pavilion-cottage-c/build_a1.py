@@ -32,6 +32,8 @@ vh06.register(bvh.ASSETS)
 try:
     import pv01
     pv01.register(bvh.ASSETS)
+    import pv01r
+    pv01r.register(bvh.ASSETS)
 except ImportError:
     pass
 
@@ -147,7 +149,7 @@ def vh06_checks(aid, check, cfg):
     lo, hi = pl.eval_bounds(list(S['lods'][0].values()))
     c = vh06.HC(); s = vh06.V['side']
     ridge = down(c, 0.); eave = down(c, -vh06.YH - .3); shed = down(c + s * (vh06.XH + .15 + vh06.LEAN / 2), 0.)
-    check('ridge_along_x_over_front', ridge and eave and ridge > eave + 1.2 and hi.z <= 5.1, {'ridge_m': ridge, 'front_eave_m': eave, 'top_m': round(hi.z, 3)})
+    check('ridge_along_x_over_front', ridge and eave and ridge > eave + .8 and hi.z <= 5.1, {'ridge_m': ridge, 'front_eave_m': eave, 'top_m': round(hi.z, 3)})
     check('lean_to_lower_than_eave', shed and eave and shed < eave - .3 and shed > 1.6, {'lean_to_roof_m': shed, 'main_eave_m': eave})
     return {'ridge_m': ridge, 'lean_to_m': shed}
 

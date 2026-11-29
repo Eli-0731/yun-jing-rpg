@@ -1,6 +1,6 @@
 {
   "asset": "VH06_01_WoodshedCottage",
-  "source": "art/source/a1-pavilion-cottage-c/blend/VH06_01_WoodshedCottage_v001.blend",
+  "source": "art/source/a1-pavilion-cottage-c/blend/VH06_01_WoodshedCottage_v002.blend",
   "same_geometry": true,
   "render_of": "exported LOD0 with baked textures",
   "views": [
@@ -12,9 +12,9 @@
         0
       ],
       "camera_location": [
-        0.0084,
-        -23.9016,
-        2.4599
+        0.039,
+        -24.7354,
+        2.4925
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -27,9 +27,9 @@
         0
       ],
       "camera_location": [
-        23.8954,
-        -0.0146,
-        2.4599
+        24.7697,
+        -0.0046,
+        2.4925
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -42,9 +42,9 @@
         0
       ],
       "camera_location": [
-        0.0084,
-        23.8724,
-        2.4599
+        0.039,
+        24.7261,
+        2.4925
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -57,9 +57,9 @@
         0
       ],
       "camera_location": [
-        -23.8786,
-        -0.0146,
-        2.4599
+        -24.6918,
+        -0.0046,
+        2.4925
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -72,9 +72,9 @@
         0.45
       ],
       "camera_location": [
-        16.1039,
-        -16.1101,
-        9.7029
+        16.703,
+        -16.6686,
+        9.9913
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -87,9 +87,9 @@
         0.45
       ],
       "camera_location": [
-        16.1039,
-        16.0809,
-        9.7029
+        16.703,
+        16.6594,
+        9.9913
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -102,9 +102,9 @@
         0.45
       ],
       "camera_location": [
-        -16.0871,
-        16.0809,
-        9.7029
+        -16.625,
+        16.6594,
+        9.9913
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -117,9 +117,9 @@
         0.45
       ],
       "camera_location": [
-        -16.0871,
-        -16.1101,
-        9.7029
+        -16.625,
+        -16.6686,
+        9.9913
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -132,9 +132,9 @@
         1
       ],
       "camera_location": [
-        0.0084,
-        -0.0146,
-        26.3469
+        0.039,
+        -0.0046,
+        27.2232
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -147,9 +147,9 @@
         1
       ],
       "camera_location": [
-        0.0084,
-        -16.9053,
-        19.3506
+        0.039,
+        -17.4919,
+        19.9798
       ],
       "projection": "orthographic",
       "framing_checked": true

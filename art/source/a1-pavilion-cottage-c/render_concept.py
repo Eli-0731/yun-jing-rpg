@@ -18,6 +18,8 @@ rx, ry = [int(x) for x in opt('--res', '900x900').split('x')]; samples = int(opt
 
 sc = bpy.context.scene
 keep = [o for o in sc.objects if o.type == 'MESH' and (o.name.endswith('_LOD0')) and 'Collision' not in o.name]
+if '--parts' in a:   # a --preview .blend (parts not merged into LODs yet): every visible mesh
+    keep = [o for o in sc.objects if o.type == 'MESH' and not o.hide_render and 'Collision' not in o.name and 'LOD1' not in o.name and 'LOD2' not in o.name]
 for o in sc.objects:
     o.hide_render = o not in keep
 pts = [o.matrix_world @ Vector(c) for o in keep for c in o.bound_box]

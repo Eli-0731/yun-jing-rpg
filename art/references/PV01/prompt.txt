@@ -15,3 +15,24 @@ Art direction: stylized hand-painted 3D game art for an Eastern xianxia fantasy 
 
 == 負面提示詞 ==
 Japanese, torii, pagoda with several storeys, double roof, square pavilion, octagonal, red lacquer, gold, painted dragons, ornate palace, photorealistic, photograph, photo texture, scanned texture, realistic PBR, plastic, glossy, chrome, pure black shadows, harsh contrast, neon colours, oversaturated, flat lighting, modern objects, concrete, glass, text, letters, Chinese characters, signature, logo, UI, watermark, frame, border, anime screenshot, cel-shaded flat colour, Genshin Impact, Mihoyo, copy of an existing game asset, blocky low-poly, voxel, cartoon chibi, noisy texture, blurry, low resolution, cropped, cut off, duplicate objects, floating parts, distorted perspective, fisheye
+
+
+==================================================================
+PV01_03 長方形歇山涼亭（溪邊，照概念圖 1 左）三視圖與自評（2026-11-29）
+選用：PV01-rect-cand-3.png（92分）
+
+為什麼多這一件：工作包寫 PV01 六角，但概念圖 1 左邊溪邊那座畫的是長方形歇山頂；六角兩件照工作包保留，另做這件長方形的對概念圖 1，讓核心組選。
+評分同上（形體與尺寸比例 30／和概念圖同一個世界 30／提示詞細節 25／乾淨無字、三面同一地線同比例 15）。
+- cand-1：90（27+28+23+12）。正面三柱、石階、歇山山花都有，但脊端捲尾太大、屋頂偏高。
+- cand-2：89（26+28+23+12）。屋面寬扁很像概念圖，但正面畫成四根柱（三開間），和提示詞不符。
+- cand-3：92（28+28+24+12）。選用。正面三柱兩跨、左跨開口加三級石階、其餘欄杆座板、側面山花清楚、四角翹起、脊端捲尾適中，亭中石桌石凳。
+- cand-4：91（28+27+24+12）。和 cand-3 接近，脊端捲尾較大、台基較高。
+
+建模取捨：照 cand-3 的柱網（前三後三）與左跨入口；屋面比三視圖再放寬放緩一點（簷口 5.4 × 3.5 m、正脊 3.70 m），讓同方向看起來更接近概念圖 1 那座寬扁的屋頂。瓦用 Josh 共用的 VL 瓦片。
+
+== 正面提示詞（PV01_03） ==
+Three-view orthographic turnaround sheet of a small old rectangular creekside pavilion of a southern Chinese mountain village, 4.4 m long, 3.2 m deep and 4.5 m tall to the top of the ridge ornaments, standing on a low rectangular stone platform about 0.35 m high with two stone steps in front of one bay, six round dark-brown timber columns (three along the front, three along the back, two bays wide and one bay deep) about 2.4 m tall on round drum-shaped stone bases, a timber beam ring with a thin hanging lattice frieze under it, a low wooden railing about 0.5 m high with a plank bench seat along the sides and back, one front bay open as the entrance, a single-eave hip-and-gable roof (xieshan roof: a short straight main ridge, a small triangular timber gable at each end above hipped lower slopes) of dark grey-brown clay barrel tiles with green moss, the four eave corners swept up into curled upturned tips, the two main ridge ends rising into curled ridge ornaments, wide overhanging eaves showing rafter ends, a round stone table with stone drum stools inside, weathered and lived-in, worn timber edges, a little moss on the stone, natural colours, no writing. Layout: front view (long side), side view (short side) and back view side by side in one image, all at the same scale and aligned on the same ground line, orthographic (no perspective), centred, full object visible with margin around it, plain light warm-grey background, even soft studio lighting so shapes and materials read clearly, no cast shadows on the background, one object only.
+Art direction: stylized hand-painted 3D game art for an Eastern xianxia fantasy world (Chinese immortal-cultivation setting), warm golden morning light from a low sun, soft warm rim light on edges and silhouettes, gentle blue-violet shadows (never pure black), painterly textures made of large soft colour gradients with a few visible brush strokes, rich but natural colour palette (warm grey stone, aged brown timber, dark grey-brown roof tiles with green moss), lived-in details: wear on edges, moss and soil in the joints, small cracks, weathered wood grain, high level of detail with clear readable shapes and a strong silhouette, real-world scale and proportions, cohesive with a hand-painted southern Chinese valley village of white lime-plaster houses and dark tile roofs, game-ready asset look, high quality, masterpiece.
+
+== 負面提示詞 ==
+Japanese, torii, pagoda with several storeys, double roof, double eaves, hexagonal, octagonal, round pavilion, pyramidal roof, red lacquer, gold, painted dragons, ornate palace, walls, doors, windows, photorealistic, photograph, photo texture, scanned texture, realistic PBR, plastic, glossy, chrome, pure black shadows, harsh contrast, neon colours, oversaturated, flat lighting, modern objects, concrete, glass, lanterns, text, letters, Chinese characters, signature, logo, UI, watermark, frame, border, anime screenshot, cel-shaded flat colour, Genshin Impact, Mihoyo, copy of an existing game asset, blocky low-poly, voxel, cartoon chibi, noisy texture, blurry, low resolution, cropped, cut off, duplicate objects, floating parts, distorted perspective, fisheye
