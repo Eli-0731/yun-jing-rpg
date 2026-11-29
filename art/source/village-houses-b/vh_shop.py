@@ -46,6 +46,17 @@ AWN_Y0, AWN_Z0 = YF - .06, 3.3           # where it is fixed under the front bea
 AWN_Y1, AWN_Z1 = -2.85, 2.62              # its outer bar
 BOARDS = (-2.98, -2.3)                    # the shop-front boards lean on the left corner post and the beam, feet out in the street
 
+# ---- the three shops along the road (work pack: VH04 x 3). Same frame, front, counter, shelves and collision footprint; what differs is
+# the trade (the goods on the shelves, the counter, the left bay, the goods set out in the street), the awning cloth, who keeps it and
+# how old it is (palette, moss). A: general goods (the sample, concept 2). B: cloth shop, a family that keeps it up. C: pots and
+# bamboo ware, an old couple, the oldest roof.
+VARIANTS = {
+    'A': dict(cond='elderly', goods=(4, 3, 2, 1.2, 1.5), left='table', ground='produce', hem=1., patches=((.58, .34),), moss='A', ground_h=.45),
+    'B': dict(cond='diligent', goods=(1., 4.5, .6, .3, 5.), left='rack', ground='cloth', hem=.35, patches=(), moss='B', ground_h=.5, cord_gap=.008),
+    'C': dict(cond='elderly', goods=(6., .3, 3.2, 2.6, 0.), left='stand', ground='pottery', hem=1.3, patches=((.58, .34), (.12, .5)), moss='C', ground_h=.6, cord_gap=.008, goods_uvw=2., prop_uvw=3.),
+}
+VAR = VARIANTS['A']
+
 # wall specs: ((x, y), angle, length, openings (cx, w, sill, head, kind) in wall-local x, posts at ends (a, b))
 YM = (YF + YB) / 2
 WALLS = {
@@ -55,14 +66,20 @@ WALLS = {
 }
 
 
-def palette():
-    P = vl_mats.palette('elderly')
-    vw.apply(P, 'elderly')                                   # weathered timber, plank doors (vh_wood.py)
+def palette(v='A'):
+    cond = VARIANTS[v]['cond']
+    P = vl_mats.palette(cond)
+    vw.apply(P, cond)                                        # weathered timber, plank doors (vh_wood.py)
     P['roof'] = RF.roof_material()
     cm = __import__('cr_mats')
     P['wall_stone'] = P['stone'] + [cm.stone('Dado_Stone_Warm', light=(.2, .19, .165), dark=(.085, .08, .07), ochre=(.24, .2, .14), moss=.8, lichen=.6, crack=.6)]
     P['floor'] = cm.packed_earth('Shop_Floor', dark=(.075, .06, .045), light=(.2, .155, .105), moss=0.)
-    P['awning'] = cm.canvas('Awning_Canvas', base=(.5, .41, .26), stain=(.2, .14, .07), faded=.55, dirt=.7, seams=(.34, .67))
+    if v == 'B':          # indigo-dyed canvas, kept clean (the cloth shop's own cloth)
+        P['awning'] = cm.canvas('Awning_Canvas', base=(.085, .125, .23), stain=(.035, .045, .07), faded=.5, dirt=.35, seams=(.34, .67))
+    elif v == 'C':        # undyed canvas gone grey, stained, two patches
+        P['awning'] = cm.canvas('Awning_Canvas', base=(.44, .4, .32), stain=(.19, .14, .08), faded=.65, dirt=1., seams=(.25, .5, .75))
+    else:
+        P['awning'] = cm.canvas('Awning_Canvas', base=(.5, .41, .26), stain=(.2, .14, .07), faded=.55, dirt=.7, seams=(.34, .67))
     P['patch'] = cm.canvas('Awning_Patch', base=(.33, .22, .14), stain=(.15, .09, .05), faded=.3, dirt=.5)
     P['weave_tray'] = mm.weave('Tray_Weave', (.38, .28, .14), (.1, .07, .036), reed=.012, block=.036, green_cast=.12, wobble=.006, strip_var=.42)
     P['weave_basket'] = mm.weave('Basket_Weave', (.3, .22, .11), (.11, .078, .04), reed=.016, block=.03, plain=True, green_cast=.04, wobble=.004)
@@ -78,6 +95,8 @@ def palette():
     P['chili'] = tm.plain('Produce_Dried_Chili', (.2, .035, .02), rough=.45, noise=.4, scale=60.)      # dark red, not bright (work pack YP08 note)
     P['greens'] = tm.plain('Produce_Greens', (.09, .17, .05), rough=.6, noise=.4, scale=25.)
     P['beans'] = tm.plain('Produce_Beans', (.2, .13, .06), rough=.55, noise=.5, scale=120.)
+    if v == 'C':
+        P['glaze_brown'] = cm.clay('Clay_Tenmoku', body=(.22, .13, .07), glaze=(.075, .04, .02))
     return P
 
 
@@ -278,9 +297,12 @@ def bundle(P, name, p, size, mat, rz=0.):
     """A cloth-wrapped parcel tied with hemp cord both ways."""
     w, d, h = size
     rbox(name, p, size, mat, r=min(.025, h * .3), amp=.004, freq=6., seed=int(p[0] * 97 + p[1] * 31), div=.06, rot=(0, 0, rz), uvw=GOODS_UVW)
+    # B/C: the cord stands 4 mm clear of the cloth's bumps (amp 4 mm + its finer noise), so the two never come within a millimetre (VH04 B: 25
+    # same-facing pairs where the cord's top ran through the parcel's lumpy top); A keeps its 2 mm
+    g = VAR.get('cord_gap', .002)
     with xf(T(*p) @ RZ(rz)):
-        box(name + '_Cord', (0., 0., 0.), (w + .004, .012, h + .004), P['twine'], bevel=0., detail=1, grain='x', uvw=GOODS_UVW)
-        box(name + '_Cord', (0., 0., 0.), (.012, d + .007, h + .007), P['twine'], bevel=0., detail=1, grain='y', uvw=GOODS_UVW)
+        box(name + '_Cord', (0., 0., 0.), (w + 2 * g, .012, h + 2 * g), P['twine'], bevel=0., detail=1, grain='x', uvw=GOODS_UVW)
+        box(name + '_Cord', (0., 0., 0.), (.012, d + 2 * g + .003, h + 2 * g + .003), P['twine'], bevel=0., detail=1, grain='y', uvw=GOODS_UVW)
 
 
 def fill_shelf(P, R, name, x0, x1, y, z, top=False, depth=.36):
@@ -288,10 +310,12 @@ def fill_shelf(P, R, name, x0, x1, y, z, top=False, depth=.36):
     x = x0 + .04
     k = 0
     while x < x1 - .12:
-        kind = R.choices(('jars', 'bundles', 'basket', 'bowls', 'bolts'), (4, 3, 2, 1.2, 1.5 if not top else 0.))[0]
+        w = VAR['goods']
+        kind = R.choices(('jars', 'bundles', 'basket', 'bowls', 'bolts'), (w[0], w[1], w[2], w[3], w[4] if not top else 0.))[0]
         if kind == 'jars':
             s = R.uniform(.26, .36) if not top else R.uniform(.4, .5); n = R.randint(2, 3)
             mat = P['clay'] if R.random() < .65 else P['glaze_green']
+            if 'glaze_brown' in P and R.random() < .3: mat = P['glaze_brown']
             for j in range(n):
                 if x + .7 * s > x1: break
                 jar_s(P, f'{name}_Jar_{k}_{j}', (x + .34 * s, y + R.uniform(-.03, .03), z), s * R.uniform(.92, 1.06), mat, cover=R.random() < .35, seed=k + j)
@@ -304,7 +328,7 @@ def fill_shelf(P, R, name, x0, x1, y, z, top=False, depth=.36):
                 h = R.uniform(.09, .13)
                 bundle(P, f'{name}_Bundle_{k}_{j}', (x + w / 2, y + R.uniform(-.02, .02), zc + h / 2), (w, min(.26, depth - .06), h),
                        R.choice((P['bolt_plain'], P['bolt_plain'], P['bolt_indigo'], P['bolt_red'])), rz=R.uniform(-.06, .06))
-                zc += h + .009
+                zc += h + .009 + 2 * (VAR.get('cord_gap', .002) - .002)
             x += w + .03
         elif kind == 'basket':
             s = R.uniform(.7, .85)
@@ -338,13 +362,90 @@ def counter(P, R):
     box('Counter_Shelf', ((x0 + x1) / 2, (y0 + y1) / 2 + .05, PL + .4), (x1 - x0 - .1, y1 - y0 - .12, .025), P['plank'], bevel=.003, seg=1, group='Wood', grain='x', uvw=.5)
     fill_shelf(P, R, 'Counter_Under', x0 + .1, x1 - .1, (y0 + y1) / 2 + .06, PL + .415, depth=.4)
     # on top: two baskets of produce at the street edge, a stack of bowls, a folded cloth at the back
-    basket_s(P, 'Counter_Basket_0', (x0 + .3, y0 + .2, zt), .85, fill='potato', R=R)
-    basket_s(P, 'Counter_Basket_1', (x0 + .75, y0 + .2, zt), .8, fill='chili', R=R)
-    bowls(P, 'Counter_Bowls', (x1 - .45, y1 - .2, zt), 4)
-    bundle(P, 'Counter_Cloth', (x1 - .18, y0 + .2, zt + .02), (.3, .24, .04), P['bolt_plain'], rz=.08)
+    if VAR['left'] == 'rack':        # cloth shop: a length of indigo laid out, folded cloths stacked, a wooden foot rule
+        zc = zt
+        for j, m in enumerate((P['bolt_plain'], P['bolt_indigo'], P['bolt_red'], P['bolt_plain'])):
+            h = .035 + .006 * (j % 2)
+            rbox(f'Counter_Folded_{j}', (x0 + .32 + .012 * j, y0 + .24, zc + h / 2), (.42, .3, h), m, r=.012, amp=.003, freq=6., seed=40 + j, div=.06, rot=(0, 0, .05 * (j - 1.5)), uvw=GOODS_UVW)
+            zc += h + .002
+        sheet('Counter_Laid_Cloth', 12, 4, lambda u, v: (-.05 + .62 * u, y0 + .12 + .34 * v, zt + .006 + .004 * math.sin(u * 17.) * math.sin(math.pi * v)), P['bolt_indigo'], solid=.003, grain='x')
+        box('Counter_Foot_Rule', (.22, y0 + .52, zt + .0058), (.62, .035, .012), P['plank'], bevel=.002, seg=1, rot=(0, 0, .12), group='Wood', grain='x', detail=1)
+        for j in range(2):
+            cyl(f'Counter_Bolt_{j}', (x1 - .3, y1 - .16 - .11 * j, zt + .05), .05, .36, P['bolt_indigo'] if j == 0 else P['bolt_red'], axis='x', verts=10, bevel=.004, group='Main', grain='x', uvw=GOODS_UVW)
+    elif VAR['left'] == 'stand':     # pots and bamboo: bowls set out, small jars, a nested pair of baskets
+        bowls(P, 'Counter_Bowls_0', (x0 + .28, y0 + .22, zt), 5)
+        bowls(P, 'Counter_Bowls_1', (x0 + .58, y0 + .26, zt), 3, r=.09)
+        for j, x in enumerate((x1 - .37, x1 - .15)):     # small jars at the right end, a basket in the middle (a clear board by the tally)
+            jar_s(P, f'Counter_Jar_{j}', (x, y0 + .22, zt), .3, P['glaze_brown'] if j else P['glaze_green'], seed=j)
+        basket_s(P, 'Counter_Basket_0', (x0 + .9, y1 - .2, zt), .8, R=R)
+    else:
+        basket_s(P, 'Counter_Basket_0', (x0 + .3, y0 + .2, zt), .85, fill='potato', R=R)
+        basket_s(P, 'Counter_Basket_1', (x0 + .75, y0 + .2, zt), .8, fill='chili', R=R)
+        bowls(P, 'Counter_Bowls', (x1 - .45, y1 - .2, zt), 4)
+        bundle(P, 'Counter_Cloth', (x1 - .18, y0 + .2, zt + .02), (.3, .24, .04), P['bolt_plain'], rz=.08)
+
+
+def cloth_rack(P, R):
+    """Cloth shop, left bay: two bamboo uprights on stone feet with two bars, lengths of dyed cloth hung over them to show the colours;
+    inside the table's footprint."""
+    x0, x1, y0, y1, zt = TABLE
+    ya, yb = y0 + .12, y1 - .12
+    for x in (x0 + .05, x1 - .05):
+        for y in (ya, yb):
+            along('Rack_Upright', (x, y, PL), (x, y, PL + 2.0), .028, P['pole'], verts=8, group='Main', grain='z')
+        along('Rack_Foot', (x, ya - .04, PL + .03), (x, yb + .04, PL + .03), .03, P['pole'], verts=8, group='Main', grain='y')
+    bars = ((ya, PL + 1.62), (yb, PL + 1.95))
+    for y, z in bars:
+        along('Rack_Bar', (x0 - .04, y, z), (x1 + .04, y, z), .022, P['pole'], verts=8, group='Main', grain='x')
+        for x in (x0 + .05, x1 - .05):
+            torus('Rack_Lash', (x, y, z), .026, .006,          # bites into the bar
+                  P['twine'], major=10, minor=4, rot=(0, math.pi / 2, 0), detail=1, group='Main', grain='x')
+    mats = ((P['bolt_indigo'], P['bolt_plain'], P['bolt_red']), (P['bolt_red'], P['bolt_indigo']))
+    for (y, z), row in zip(bars, mats):
+        n = len(row); w = (x1 - x0 - .2) / n
+        for i, m in enumerate(row):
+            xa = x0 + .1 + i * w + .02; xb = xa + w - .04
+            front, back = R.uniform(.95, 1.15) - .25 * (z > PL + 1.8), R.uniform(.55, .75)
+            if z - front < PL + .25: front = z - PL - .25
+            def drape(u, v, xa=xa, xb=xb, y=y, z=z, front=front, back=back, k=i):
+                x = xa + (xb - xa) * u
+                t = v * 2 - 1                               # -1 = front hem, 0 = over the bar, +1 = back hem
+                rr = .022 + .0035                            # lies on the bar (radius 22 mm)
+                if abs(t) <= .15:
+                    th = t / .15 * math.pi / 2; yy, zz = y + rr * math.sin(th), z + rr * math.cos(th)
+                else:
+                    q = (abs(t) - .15) / .85; sg = 1 if t > 0 else -1
+                    yy, zz = y + sg * (rr + .01 * q * q), z - (front if t < 0 else back) * q ** 1.15
+                fold = .012 * math.sin(u * math.pi * 5 + k) * max(0., abs(t) - .15)
+                return (x + .006 * math.sin(v * 11. + k), yy + fold * (-1 if t < 0 else 1), zz)
+            sheet(f'Rack_Cloth_{i}', 10, 24, drape, m, solid=.003, grain='z')
+
+
+def jar_stand(P, R):
+    """Pots and bamboo, left bay: a three-step plank stand, big jars on the bottom step, middle jars and bowls above (inside the table's
+    footprint)."""
+    x0, x1, y0, y1, zt = TABLE
+    steps = ((y0 + .02, y0 + .26, PL + .24), (y0 + .22, y0 + .44, PL + .48), (y0 + .4, y1, PL + .72))
+    for k, (ya, yb, z) in enumerate(steps):
+        box('Stand_Board', ((x0 + x1) / 2, (ya + yb) / 2, z - .02), (x1 - x0, yb - ya, .04), P['plank'], bevel=.004, seg=1, group='Wood', grain='x', uvw=.8)
+        for x in (x0 + .05, x1 - .05):
+            box('Stand_Leg', (x, (ya + yb) / 2, (PL + z - .04) / 2), (.06, yb - ya - .02, z - .04 - PL), P['timber'], bevel=.005, seg=1, group='Wood', grain='z')
+    ya, yb, z = steps[0]
+    for i, x in enumerate((x0 + .25, x0 + .7, x0 + 1.15)):
+        jar_s(P, f'Stand_Jar_0_{i}', (x, (ya + yb) / 2, z), .32 + .04 * (i % 2), P['clay'] if i != 1 else P['glaze_brown'], seed=i)
+    ya, yb, z = steps[1]
+    for i, x in enumerate((x0 + .2, x0 + .55, x0 + .9, x0 + 1.25)):
+        if i == 2: bowls(P, f'Stand_Bowls_{i}', (x, (ya + yb) / 2, z), 4, r=.1)
+        else: jar_s(P, f'Stand_Jar_1_{i}', (x, (ya + yb) / 2, z), .27, P['glaze_green'] if i == 1 else P['glaze_brown'], cover=i == 3, seed=i + 5)
+    ya, yb, z = steps[2]
+    for i, x in enumerate((x0 + .28, x0 + .78, x0 + 1.2)):
+        if i == 1: basket_s(P, f'Stand_Basket_{i}', (x, (ya + yb) / 2, z), .85, R=R)
+        else: jar_s(P, f'Stand_Jar_2_{i}', (x, (ya + yb) / 2, z), .38, P['clay'], cover=i == 0, seed=i + 9)
 
 
 def table(P, R):
+    if VAR['left'] == 'rack': return cloth_rack(P, R)
+    if VAR['left'] == 'stand': return jar_stand(P, R)
     x0, x1, y0, y1, zt = TABLE
     box('Table_Top', ((x0 + x1) / 2, (y0 + y1) / 2, zt - .025), (x1 - x0, y1 - y0, .05), P['plank'], bevel=.008, seg=2, group='Wood', grain='x', uvw=1.)
     for x in (x0 + .06, x1 - .06):
@@ -418,15 +519,16 @@ def awning(P, R):
     def val(u, v):
         x = xa + (xb - xa) * u
         zt = AWN_Z1 - .06 * math.sin(math.pi * u) + .004
-        hem = .17 + .028 * math.cos(u * 2 * math.pi * 7) + .018 * math.sin(u * 13.1 + 1.) + .01 * math.sin(u * 37.)   # worn scallops, not even
+        hem = .17 + .028 * math.cos(u * 2 * math.pi * 7) + VAR['hem'] * (.018 * math.sin(u * 13.1 + 1.) + .01 * math.sin(u * 37.))   # scallops, worn uneven
         return (x, AWN_Y1 - .012 - .02 * v - .015 * v * v * math.sin(u * 9.) + .008 * math.sin(u * 31.), zt - hem * v)
     sheet('Awning_Valance', 40, 4, val, P['awning'], solid=.004, grain='x')
     # the patch: a darker square sewn on, following the canvas
-    def patch(u, v):
-        uu, vv = .58 + .13 * u, .34 + .26 * v
-        x, y, z = surf(uu, vv)
-        return (x, y, z + .006)
-    sheet('Awning_Patch', 6, 6, patch, P['patch'], solid=.002, grain='x', detail=1)
+    for j, (pu, pv) in enumerate(VAR['patches']):
+        def patch(u, v, pu=pu, pv=pv):
+            uu, vv = pu + .13 * u, pv + .26 * v
+            x, y, z = surf(uu, vv)
+            return (x, y, z + .006)
+        sheet('Awning_Patch', 6, 6, patch, P['patch'], solid=.002, grain='x', detail=1)
     # batten under the beam, the bar at the outer edge, two poles with a lashing each, guy ropes from the poles' tops to pegs
     box('Awning_Batten', ((xa + xb) / 2, AWN_Y0 + .02, AWN_Z0 + .03), (xb - xa + .1, .06, .06), P['timber'], bevel=.006, seg=1, group='Wood', grain='x')
     along('Awning_Bar', (xa - .12, AWN_Y1 - .02, AWN_Z1 + .02), (xb + .12, AWN_Y1 - .02, AWN_Z1 + .02), .03, P['pole'], verts=10, group='Main', grain='x')
@@ -448,6 +550,8 @@ def hung(P, R):
         cyl('Beam_Peg', (x, PY - .16, WTOP - .4), .015, .1, P['timber'], axis='y', verts=8, detail=1, group='Wood')
         with xf(T(x, PY - .175, WTOP - .4 - s - .02)):
             bamboo_tray(P, (0., 0., 0.), R=s, tilt=math.radians(88))
+    if VAR['ground'] == 'cloth': return ground_cloth(P, R)
+    if VAR['ground'] == 'pottery': return ground_pottery(P, R)
     # goods set out on the ground in front of the counter bay (as in concept 2): baskets of produce, a pickle jar, a tray leaning on the edge stones
     basket_s(P, 'Ground_Basket_0', (-.62, YF - .62, 0.), 1.15, fill='greens', R=R)
     basket_s(P, 'Ground_Basket_1', (-.12, YF - .56, 0.), 1.0, fill='potato', R=R)
@@ -456,6 +560,50 @@ def hung(P, R):
         bamboo_tray(P, (0., 0., 0.), R=.27, tilt=math.radians(74))
     # a lidded jar outside the right front corner
     clay_jar(P, 'Corner_Jar', (XW - .2, YF - .62, 0.), .62, lid=True, seed=5.5)
+
+
+def ground_cloth(P, R):
+    """Cloth shop, out in the street in front of the counter bay (same footprint as the sample's goods): a low bench with bolts on it,
+    a basket of folded remnants; a lidded jar at the right corner as on the others."""
+    x0, x1, y = -.85, .45, YF - .6
+    box('Bench_Top', ((x0 + x1) / 2, y, .4), (x1 - x0, .32, .045), P['plank'], bevel=.006, seg=2, group='Wood', grain='x', uvw=.9)
+    for x in (x0 + .1, x1 - .1):
+        for yy in (y - .1, y + .1):
+            box('Bench_Leg', (x, yy, .19), (.05, .05, .38), P['timber'], bevel=.005, seg=1, rot=(math.copysign(.06, yy - y), 0, 0), group='Wood', grain='z')
+    mats = (P['bolt_indigo'], P['bolt_plain'], P['bolt_red'], P['bolt_indigo'], P['bolt_plain'])
+    for i, m in enumerate(mats):                  # three side by side on the bench, two on top lying in the grooves between them
+        row, k = (0, i) if i < 3 else (1, i - 3)
+        cyl(f'Bench_Bolt_{i}', (x0 + .3 + k * .099 + .0495 * row, y - .02 + R.uniform(-.01, .01), .4225 + .0495 + row * .0855), .05, .3, m, axis='y', verts=10, bevel=.004,
+            rot=(math.pi / 2, 0, R.uniform(-.04, .04)), group='Main', grain='x', uvw=GOODS_UVW)
+    basket_s(P, 'Ground_Basket_0', (.8, YF - .58, 0.), 1.05, R=R)
+    zc = .026 * 1.05 + .001                    # on the basket's floor
+    for j, m in enumerate((P['bolt_red'], P['bolt_plain'], P['bolt_indigo'])):
+        rbox(f'Ground_Remnant_{j}', (.8 + .01 * j, YF - .58, zc + .015), (.24, .2, .03), m, r=.01, amp=.003, freq=6., seed=80 + j, div=.05, rot=(0, 0, .4 * j), uvw=GOODS_UVW)
+        zc += .032
+    clay_jar(P, 'Corner_Jar', (XW - .2, YF - .62, 0.), .62, lid=True, seed=5.5)
+
+
+def ground_pottery(P, R):
+    """Pots and bamboo, out in the street: two big jars, a stack of bamboo trays leaning on them, nested baskets, a lidded jar at the
+    right corner; baskets hung from the loft joists inside the front."""
+    clay_jar(P, 'Ground_Big_Jar_0', (-.55, YF - .6, 0.), .95, lid=False, seed=1.7)
+    clay_jar(P, 'Ground_Big_Jar_1', (.05, YF - .62, 0.), .82, lid=True, seed=3.9)
+    for j in range(3):
+        with xf(T(-.92 + .035 * j, YF - .55 - .03 * j, .3 - .01 * j)):
+            bamboo_tray(P, (0., 0., 0.), R=.3 - .025 * j, tilt=math.radians(70 + 3 * j))
+    for j in range(3):          # same size, nested: each one's wall rests on the one below (3 cm up)
+        basket_s(P, f'Ground_Nested_Basket_{j}', (.62, YF - .58, j * .03 * 1.05), 1.05, R=R)
+    jar_s(P, 'Ground_Jar', (1.0, YF - .45, 0.), .5, P['glaze_brown'], cover=True, seed=3.)
+    clay_jar(P, 'Corner_Jar', (XW - .2, YF - .62, 0.), .62, lid=True, seed=5.5)
+    # baskets hung on cords from the loft joists just inside the post line, left and middle bays (high, over the counter's street edge)
+    joists = [-XW + .45 + i * (2 * XW - .9) / 11 for i in range(12)]
+    for i, j in enumerate((1, 2, 4, 7)):          # under joists 1, 2 (left bay) and 4, 7 (either end of the counter)
+        x = joists[j]; ztop = LOFT - .17; y = PY + .3
+        sb = .95 - .1 * (i % 2); zb = ztop - .5 - .08 * (i % 2)
+        rim = zb + .21 * sb
+        for a in (0., 2.094, 4.189):            # three cords from a knot on the joist to the rim
+            rope('Hang_Cord', [(x, y, ztop + .005), (x + .203 * sb * math.cos(a), y + .203 * sb * math.sin(a), rim)], .006, P['twine'], detail=1)
+        basket_s(P, f'Hung_Basket_{i}', (x, y, zb), sb, R=R)
 
 
 def growth(P, R):
@@ -500,7 +648,7 @@ def collision():
     prism(-XW + WT, -XW + WT + .4, WEST_SHELF[0] - .03, WEST_SHELF[1] + .03, PL, 1.8)   # west side shelves
     prism(XW - WT - .4, XW - WT, EAST_SHELF[0] - .03, EAST_SHELF[1] + .03, PL, 1.8)     # east side shelves
     prism(2.2, 2.95, -1.3, -.02, PL, .85)                                          # floor jars
-    prism(-.9, 1.15, YF - .9, YF - .3, 0., .45)                                    # goods on the ground in front of the counter
+    prism(-.9, 1.15, YF - .9, YF - .3, 0., VAR['ground_h'])                        # goods on the ground in front of the counter
     prism(-2.6, -2.1, YB - WT - .8, YB - WT - .3, PL, 3.3)                         # ladder
     prism(BOARDS[0] - .08, BOARDS[1] + .04, YF - .5, YF - .02, 0., 1.6)              # the shop boards against the left post
     for x in AWN_X:
@@ -512,11 +660,33 @@ def collision():
 
 
 # ------------------------------------------------------------------ build
-def build_vh04(P):
-    R = random.Random('VH04')
+def build_vh04(P, v='A'):
+    global VAR, GOODS_UVW, PROP_UVW
+    VAR = VARIANTS[v]
+    import vh_court
+    PROP_UVW = vh_court.PROP_UVW = VAR.get('prop_uvw', 5.0)
+    import cr_parts; cr_parts.ROUGH = dict(div=.08, r=.012, amp=.009, freq=4.5) if v != 'A' else None   # B/C: rough field stone (A as pushed)       # C: its many baskets and trays at 3x (on 4096: still ~1.7x the walls)
+    import vl_roof; vl_roof.MOSS3D = dict(p_pan=.75, p_roll=.55) if v != 'A' else None   # B/C: cushions of real moss on the mossy tiles
+    # C (pots and bamboo, the shelves full of jars) on its 4096 Main atlas: goods at 2x instead of 3x still get ~1.4x the walls' density,
+    # and the plaster gets back the share the jars took (Main visible median 237 -> over 256 px/m)
+    GOODS_UVW = VAR.get('goods_uvw', 3.0)
+    R = random.Random('VH04' if v == 'A' else 'VH04' + v)
     VR.configure(**ROOF)
     front(P, R); walls(P, R); roof_fill(P)
+    roll = lambda kind: 4 if kind == 'roll' else 0
+    def cell_b(kind, side, x, k, r):        # kept up: little moss, a few dark-fired tiles
+        if side == 1 and k < 3 and r < .18: return 2 + roll(kind)
+        if abs(x) > 2.75 and k < 3 and r < .15: return 2 + roll(kind)
+        if r > .95: return 3 + roll(kind)
+        return (0 if r < .6 else 1) + roll(kind)
+    def cell_c(kind, side, x, k, r):        # the oldest roof (closest to concept 2): moss over the lower slopes, patches higher up
+        if k < 6 and r < .5 or k < 10 and r < .28 or r < .14: return 2 + roll(kind)
+        if abs(x) > 2.5 and r < .45: return 2 + roll(kind)
+        if r > .9: return 3 + roll(kind)
+        return (0 if r < .5 else 1) + roll(kind)
     def cell(kind, side, x, k, r):          # old roof, kept up: old and dark-fired tiles, moss low on the back slope and near the gables
+        if VAR['moss'] == 'B': return cell_b(kind, side, x, k, r)
+        if VAR['moss'] == 'C': return cell_c(kind, side, x, k, r)
         if side == 1 and k < 5 and r < .35: return 2 + (4 if kind == 'roll' else 0)
         if abs(x) > 2.6 and k < 6 and r < .3: return 2 + (4 if kind == 'roll' else 0)
         if side == -1 and (k < 4 and r < .4 or k < 8 and r < .2 or r < .07): return 2 + (4 if kind == 'roll' else 0)   # street slope: moss low down, thinning upwards (concept 2)
@@ -549,7 +719,26 @@ NOTE = ('臨街店屋（概念圖 2 右邊的主角、概念圖 1）：7 × 6 m 
         '碰撞：石基與店內地面（比街高一級）、兩側山牆、後牆、額枋以上整塊、兩根中柱、櫃台、貨桌、貨架、地上的大缸、竹梯、門板、布篷竹竿、牆角陶缸；店面敞開可以走進去。')
 
 
+NOTE_B = ('臨街店屋 B（布莊，勤快人家）：和 A 同一個屋架、店面、櫃台、貨架和碰撞範圍，賣布。木頭暖色、牆面乾淨、屋頂苔少；'
+          '靛藍染的布篷（沒有補丁，垂簾整齊）；左間是兩根竹柱兩道竹橫桿的晾布架，掛著靛藍、本色、茜紅幾段布；櫃台上攤開一段靛藍布、疊著幾塊布、一把木尺、兩卷布；'
+          '貨架上以布匹、布包為主；店前一張長凳放布卷，一只竹籃裝零頭布；右前角一只有蓋陶缸。碰撞同 A，店前長凳一帶高 0.5 m。')
+NOTE_C = ('臨街店屋 C（陶器竹器，老人家）：和 A 同一個屋架、店面、櫃台、貨架和碰撞範圍，賣罈罈罐罐和竹器。屋頂最舊、苔最多（最接近概念圖 2）；'
+          '本色帆布篷褪成灰色、髒、補了兩塊；左間是三層階梯木架，放大小陶罐、一疊碗、一只竹籃；櫃台上擺疊碗、小罐、竹籃；貨架上以罐、籃、碗為主；'
+          '店前兩口大缸、靠在缸邊的一疊竹匾、一疊套起來的竹籃、一只有蓋小罐，右前角一只有蓋陶缸；額枋內側楞木下吊四只竹籃。碰撞同 A，店前大缸一帶高 0.6 m。')
+
+
 def register(ASSETS):
+    common = dict(kind='vshop', limit=(7., 6., 6.5), tex=2048, ver='v001', box=((-3.5, -3., 0.), (3.5, 3., 6.5)), minTier='standard', clamp_max=.03,
+                  uv_shape='CONVEX', atlases={'Main': ['Main', 'Detail_Small'], 'Stone': ['Stone'], 'Wood': ['Wood']},
+                  origin='centre of the lot at ground level, front (the street, the open shop front) -Y',
+                  method='procedural mesh construction (art/source/village-houses-b/vh_shop.py, vh_roof.py, props from vh_court.py); procedural shaders baked to three 2048 atlases (Main, Stone, Wood); roof tiles on the shared 1024 VL tile texture (VL_Shared)')
+    for v, zh, slot, cond, note in (('B', '臨街店屋 B（布莊）', 'A1_QingxiVillage_StreetShop_Cloth', 'diligent', NOTE_B),
+                                    ('C', '臨街店屋 C（陶器竹器）', 'A1_QingxiVillage_StreetShop_Pottery', 'elderly', NOTE_C)):
+        ASSETS[f'VH04_StreetShop_{v}'] = dict(common, zh=zh, cond=cond, palette=(lambda v=v: palette(v)), build=(lambda P, v=v: build_vh04(P, v)),
+                                              ref='VH04/VH04-threeview', slot=slot, tex_atlas={'Main': 4096, 'Wood': 4096}, hidden_uvw_scale=.25,
+                                              method=common['method'].replace('three 2048 atlases (Main, Stone, Wood)', 'atlases Main 4096, Stone 2048, Wood 4096'),
+                                              based_on=f'VH04_StreetShop (the sample, work pack 2026-11-28 VH04 x 3): the same frame, front, counter, shelves and collision footprint, variant {v}',
+                                              note=note)
     ASSETS['VH04_StreetShop'] = dict(
         zh='臨街店屋', kind='vshop', cond='elderly', palette=palette, build=build_vh04, limit=(7., 6., 6.5), tex=2048, ver='v001',
         box=((-3.5, -3., 0.), (3.5, 3., 6.5)), ref='VH04/VH04-threeview', slot='A1_QingxiVillage_StreetShop', minTier='standard', clamp_max=.03, uv_shape='CONVEX',

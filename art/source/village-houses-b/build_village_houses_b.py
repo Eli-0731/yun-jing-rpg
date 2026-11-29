@@ -25,7 +25,7 @@ sys.path.insert(0, str(HERE))
 import numpy as np
 from mathutils import Vector, Matrix
 import ti_core, ti_mats, ti_pipeline as pl
-import vl_house, vl_roof, vh_house, vh_court, vh_lane, vh_shop, lt_lantern
+import vl_house, vl_roof, vh_house, vh_court, vh_lane, vh_shop, vh_yard, fg_forge, lt_lantern
 from ti_core import S
 
 KIT = 'village-houses-b'
@@ -40,6 +40,8 @@ vh_house.register(ASSETS)   # work pack 2026-11-09 B-112h batch A: VH01..
 vh_court.register(ASSETS)   # VH02
 vh_lane.register(ASSETS)    # VH03
 vh_shop.register(ASSETS)    # VH04 (work pack 2026-11-28 B-150h)
+vh_yard.register(ASSETS)    # VH05
+fg_forge.register(ASSETS)   # FG01
 lt_lantern.register(ASSETS) # LT01 (village-gate stone lantern, one 1024 atlas)
 
 
@@ -257,6 +259,18 @@ def empty_scene():
     bpy.context.scene.world = bpy.data.worlds.new('World')
 
 
+def squeeze_hidden_uvw(f):
+    """Faces already weighted down (inside the closed houses, pressed against a beam, under the tiles: uvw < 0.99) get f times less of
+    the atlas again, so the faces people see get more (2026-11-29: VH04 B/C, VH05, FG01 towards the style spec's 256 px/m)."""
+    import numpy as np
+    n = 0
+    for o in S['parts']:
+        if o.type != 'MESH' or 'uvw' not in o.data.attributes: continue
+        at = o.data.attributes['uvw']; w = np.zeros(len(o.data.polygons), np.float32); at.data.foreach_get('value', w)
+        m = w < .99; n += int(m.sum()); w[m] *= f; at.data.foreach_set('value', w)
+    S['hidden_uvw_squeezed'] = (f, n)
+
+
 def build(aid):
     empty_scene()
     scene = bpy.context.scene; scene.unit_settings.system = 'METRIC'; scene.unit_settings.scale_length = 1
@@ -264,6 +278,8 @@ def build(aid):
     ti_mats.MAT_INFO.clear(); ti_core.reset_state(aid)
     cfg = ASSETS[aid]
     P = cfg['palette'](); cfg['build'](P)
+    if cfg.get('hidden_uvw_scale'):
+        squeeze_hidden_uvw(cfg['hidden_uvw_scale'])
     bpy.context.view_layer.update()
     return cfg
 
@@ -400,7 +416,7 @@ def run(aid, force=False):
         'origin': cfg.get('origin', 'footprint centre, z = 0 at the lowest ground contact'), 'dimensions_m': [round(v, 4) for v in dims], 'bounds_min_m': [round(v, 4) for v in lo], 'bounds_max_m': [round(v, 4) for v in hi],
         'size_limit_m': cfg['limit'], 'pieces': pieces,
         'lods': lod_report, 'lod_totals': tot, 'lod_rule': 'LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)',
-        'materials': mats, 'textures': sorted(p.name for p in (exp / 'Textures').glob('*.png')), 'texture_size_px': cfg['tex'],
+        'materials': mats, 'textures': sorted(p.name for p in (exp / 'Textures').glob('*.png')), 'texture_size_px': cfg['tex'], 'texture_size_px_per_atlas': {k: cfg.get('tex_atlas', {}).get(k, cfg['tex']) for k in cfg['atlases']},
         'unity': {'pipeline': 'URP Lit', 'axes': 'imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z',
                   'materials': {m.name: dict(m['unity']) for m in sorted({m for g in S['lods'].values() for o in g.values() for m in o.data.materials}, key=lambda m: m.name)},
                   'normal_maps': 'OpenGL +Y', 'MetallicSmoothness': 'R metallic, A smoothness', 'lod_group': 'objects end in _LOD0/_LOD1/_LOD2 under one root',
@@ -416,7 +432,7 @@ def run(aid, force=False):
         'interface': spec,
         'modeling_method': cfg.get('method') or f'procedural mesh construction (art/source/{KIT}/) on the StarterHouse v004 outline; procedural shaders baked to two {cfg["tex"]} atlases (Main, Wood); roof tiles on the shared 1024 tile-cell texture (VL_Shared)',
         'texel_density_px_per_m': S.get('texel_density'), 'hidden_faces_downweighted': S.get('occluded_faces'),
-        'reference': f"art/references/{cfg['ref'].split('/')[0]}/ (AI three-view {cfg['ref']}; proportions from the work pack's written sizes, not measured from the image)",
+        'reference': cfg.get('reference') or f"art/references/{cfg['ref'].split('/')[0]}/ (AI three-view {cfg['ref']}; proportions from the work pack's written sizes, not measured from the image)",
         'unity_import_verified': 'see artifacts/village-houses-unity/ (local Unity batch check, not committed)',
         'based_on': cfg.get('based_on') or 'art/incoming/dondon/StarterHouse/v004 (outline and sizes; the original files are not changed)',
     }
@@ -470,6 +486,8 @@ from vh_house import vhouse_checks   # noqa: F401
 from vh_court import vcourt_checks   # noqa: F401
 from vh_lane import vlane_checks   # noqa: F401
 from vh_shop import vshop_checks   # noqa: F401
+from vh_yard import vyard_checks   # noqa: F401
+from fg_forge import vforge_checks   # noqa: F401
 from lt_lantern import lantern_checks   # noqa: F401
 
 

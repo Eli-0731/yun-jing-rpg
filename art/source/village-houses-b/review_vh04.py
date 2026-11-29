@@ -2,7 +2,7 @@
 Used while modelling (the preview blend) and for the delivered previews (the LOD0 of the exported blend); studio renders (ti_pipeline)
 light a building evenly and leave the open shop front black, which says nothing about how it reads in the village.
 
-  blender -b <blend> --python art/source/village-houses-b/review_vh04.py -- <out_dir> [shot ...] [--samples N]
+  blender -b <blend> --python art/source/village-houses-b/review_vh04.py -- <out_dir> [shot ...] [--samples N] [--glow]
 Shots: street (concept 2's angle: eye height, along the street, the near gable on the right), front, inside, high, back, gable.
 """
 import bpy, sys, math
@@ -16,6 +16,9 @@ SHOTS = {
     'high': ((8.5, -10.5, 7.5), (0., 0., 2.4), 34),
     'back': ((-7.5, 9.5, 2.6), (0., 0., 2.6), 32),
     'gable': ((11.5, .6, 1.8), (0., .4, 2.8), 32),
+    'shed': ((5.6, -6.8, 3.9), (-.3, .2, 1.1), 35),          # FG01: concept 1's elevated three-quarter from the front right
+    'forge': ((.9, -3.3, 1.45), (-1.45, .8, .75), 40),       # FG01: the forge mouth and the anvil at eye height
+    'roof': ((3.4, -4.6, 4.1), (.9, -1.4, 2.9), 45),         # FG01: the moss on the front slope, close
 }
 
 
@@ -50,6 +53,22 @@ def setup(samples=64):
     sc.render.resolution_x, sc.render.resolution_y = 1536, 1024; sc.render.resolution_percentage = 50 if "--half" in sys.argv else 100
     sc.render.image_settings.file_format = 'PNG'; sc.view_settings.view_transform = 'AgX'; sc.view_settings.exposure = 0.
     sc.render.film_transparent = False
+    if '--glow' in sys.argv:          # FG01: the baked emission starts at strength 0 (the game sets it); light the coal for the review only
+        for m in bpy.data.materials:
+            if m.node_tree and 'EMIT_STRENGTH' in m.node_tree.nodes: m.node_tree.nodes['EMIT_STRENGTH'].outputs[0].default_value = 3.
+        # the LOD objects carry the baked M_<ID>_* materials, which have no emission input wired: hook up the atlas's
+        # <atlas>_Emission.png next to its BaseColor at x 3, the gain the Unity check uses (VillageHousesModelCheck.EmissionGain)
+        import os
+        for m in bpy.data.materials:
+            if not (m.name.startswith('M_') and m.node_tree): continue
+            nt = m.node_tree; bsdf = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+            base = next((n for n in nt.nodes if n.type == 'TEX_IMAGE' and n.image and n.image.name.endswith('_BaseColor')), None)
+            if not (bsdf and base): continue
+            p = bpy.path.abspath(base.image.filepath).replace('_BaseColor', '_Emission')
+            if not os.path.exists(p): continue
+            t = nt.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(p, check_existing=True)
+            nt.links.new(t.outputs['Color'], bsdf.inputs['Emission Color']); bsdf.inputs['Emission Strength'].default_value = 3.
+            print('GLOW', m.name, os.path.basename(p), flush=True)
 
 
 def shot(path, loc, tgt, lens):

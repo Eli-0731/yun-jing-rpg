@@ -47,6 +47,14 @@ namespace YunJing.Editor
     // Work pack 2026-11-28 (B-150h batch A): VH04 street shop, its own walks: from the street up the step stone into the open right bay
     // and across the shop floor to the back shelves; inside along the floor to the counter's end; along the front under the awning,
     // stopped by the goods set out on the ground; pushed at both gables and the back wall from outside.
+    // VH05 house with a side wing round a small yard (same pack, A and B mirrored), its own walks: from the lane across the open yard up the
+    // three steps onto the platform, stopped at the closed door; along the platform, stopped by the bench; across the yard up the step stone
+    // to the kitchen wing's wall; to the water jar; over the vegetable bed's kerb to the main plinth; along the gap between the two houses,
+    // stopped by the firewood; pushed at the main back, the far gable, the wing's outer wall and lane gable from outside. The yard walls are
+    // R01 pieces placed by the layout (sockets only), so the lane side is open here.
+    // FG01 workshop forge shed (same pack): from the front into the shed, stopped by the anvil's stump; up to the forge front; across
+    // from the open left side to the anvil; from the right, stopped by the firewood; from the back, stopped by the tool rack; to the quench
+    // trough. The forge's burning coal: Emission map on the Main material, checked with the emission on and off as RS02.
     // Optional: -vhOnly <ID>[,<ID>] on the command line checks only those pieces (the rest of the kit is unchanged).
     // Writes artifacts/village-houses-unity/. Run with -executeMethod YunJing.Editor.VillageHousesModelCheck.Run
     // This is an editor batch check, not play in the game: nothing is placed in the main scene.
@@ -58,7 +66,7 @@ namespace YunJing.Editor
         static bool Road(string id) => RoadKit.Any(k => id.StartsWith(k));
         static string Exports(string id) => Path.Combine(Repo, "art", "exports", Road(id) ? "roadside-landmarks-b" : id.StartsWith("RS") ? "village-reskin-b" : "village-houses-b");
         static string Out => Path.Combine(Repo, "artifacts", "village-houses-unity");
-        static readonly string[] Wanted = { "VL01_LongEmptyHouse", "VL02_MovedInHouse", "VL03_HalfCollapsedHouse", "VL04_DiligentFamilyHouse", "VL05_ElderlyCoupleHouse", "VH01_TwoStoreyHouse", "VH02_LCourtyardHouse", "VH03_NarrowCottage", "VH04_StreetShop", "RS01_TownInn", "RS02_Blacksmith", "RS02_MaterialShop", "RS03_SectGate", "LT01_VillageStoneLantern",
+        static readonly string[] Wanted = { "VL01_LongEmptyHouse", "VL02_MovedInHouse", "VL03_HalfCollapsedHouse", "VL04_DiligentFamilyHouse", "VL05_ElderlyCoupleHouse", "VH01_TwoStoreyHouse", "VH02_LCourtyardHouse", "VH03_NarrowCottage", "VH04_StreetShop", "VH04_StreetShop_B", "VH04_StreetShop_C", "VH05_YardHouse_A", "VH05_YardHouse_B", "FG01_ForgeShed", "RS01_TownInn", "RS02_Blacksmith", "RS02_MaterialShop", "RS03_SectGate", "LT01_VillageStoneLantern",
                                             "PS01_OldPostStation", "BS01_BoundaryStone", "FS01_FieldShrine", "RI04_Scarecrow_A", "RI04_Scarecrow_B", "FE04_NetRackMooring", "PS02_BrokenBridge", "BT01_OldBeaconTower" };
         static string[] Slots(string id) => id.StartsWith("LT") ? new[] { "Main" } : id.StartsWith("RS") ? new[] { "Main", "Stone", "Wood", "Tile" } : new[] { "Main", "Stone", "Wood", "RoofTiles" };
         static readonly List<string> Report = new List<string>();
@@ -123,7 +131,7 @@ namespace YunJing.Editor
                 var foot = new Vector3(at.x, 0, at.z); feet[id] = foot;
                 bool ps = id.StartsWith("PS01"), prop = Road(id) && !ps;
                 bool vh = id.StartsWith("VH"), rs = id.StartsWith("RS");
-                bool court = id.StartsWith("VH02_"), lane = id.StartsWith("VH03_"), shop = id.StartsWith("VH04_"), lt = id.StartsWith("LT");
+                bool court = id.StartsWith("VH02_"), lane = id.StartsWith("VH03_"), shop = id.StartsWith("VH04_"), yard = id.StartsWith("VH05_"), lt = id.StartsWith("LT");
                 if (lt) LanternChecks(id, go, foot);
                 else if (ps) PsWalks(id, foot);
                 else if (id.StartsWith("PS02")) BridgeWalks(id, foot);
@@ -132,6 +140,8 @@ namespace YunJing.Editor
                 else if (court) CourtWalks(id, foot);
                 else if (lane) LaneWalks(id, foot);
                 else if (shop) ShopWalks(id, foot);
+                else if (yard) YardWalks(id, foot);
+                else if (id.StartsWith("FG01")) { ForgeShedWalks(id, foot); ForgeShedGlow(id); }
                 else if (vh) { VhDoor(id, foot); VhAlong(id, foot); VhWalls(id, foot); }
                 else if (!rs) { UpTheSteps(id, foot); Walls(id, foot); }
                 else if (Info(id).collision) RsWalks(id, foot);
@@ -200,6 +210,21 @@ namespace YunJing.Editor
                     Shot(id + "_lane_gable", gab, gab + new Vector3(.3f, .1f, -1).normalized * 7f, 40);
                     var sh = foot + new Vector3(.6f, 1.0f, 3.0f);
                     Shot(id + "_shed", sh, sh + new Vector3(1, .3f, .25f).normalized * 4.5f, 45);
+                }
+                else if (id.StartsWith("FG01"))
+                {
+                    var fs = foot + new Vector3(-.4f, 1.0f, .1f);
+                    Shot(id + "_front_eye", fs, foot + new Vector3(.8f, 1.6f, -5.5f), 50);
+                    var fm = foot + new Vector3(-1.5f, .9f, .6f);
+                    Shot(id + "_forge_and_anvil", fm, foot + new Vector3(1.2f, 1.5f, -2.4f), 50);
+                }
+                else if (yard)
+                {
+                    float m = id.EndsWith("_B") ? -1 : 1;
+                    var yd = foot + new Vector3(m * -.8f, 1.6f, -.6f);
+                    Shot(id + "_yard_eye", yd, foot + new Vector3(m * 3.8f, 1.6f, -4.3f), 50);
+                    var ln = foot + new Vector3(0, 2.2f, -1f);
+                    Shot(id + "_from_lane", ln, foot + new Vector3(m * 7.5f, 2.6f, -11.5f), 40);
                 }
                 else if (shop)
                 {
@@ -814,6 +839,85 @@ namespace YunJing.Editor
                 Check(t.ok(end, feet), $"{id}: a walker {t.what} (end x {end.x:F2}, z {end.z:F2} m, feet {feet.x:F3}-{feet.y:F3} m)");
             }
             UnityEngine.Object.DestroyImmediate(cc.gameObject);
+        }
+
+        // VH05 A (Unity x, up, z = Blender x, z, y; B mirrors x): main plinth and platform x -5.45..5.45, z 0.1..4.45, top 0.45 m, closed body
+        // from z 1.0 (door at x 0); steps x -0.95..0.95 from z -0.8 (0.15 / 0.3 / 0.45 m); bench x 0.9..2.1, z 0.6..0.9 on the platform;
+        // wing plinth x -5.45..-2.15, z -4.65..-1.05, top 0.25, body x -5.3..-2.3, z -4.5..-1.2; step stone x -2.2..-1.7, z -2.75..-1.65,
+        // 0.12 m; water jar x -2.2..-1.5, z -3.4..-2.7; bed kerb x 2.27..5.13, z -4.13..-1.87, 0.13 m; firewood x -5.0..-3.1, z -0.66..-0.04.
+        static void YardWalks(string id, Vector3 o)
+        {
+            Physics.SyncTransforms(); var cc = Walker(); float m = id.EndsWith("_B") ? -1 : 1;
+            Func<float, float> X = x => m * x;
+            var tests = new List<(string what, Vector3 start, Vector3 dir, int n, Func<Vector3, Vector2, bool> ok)>
+            {
+                ("from the lane across the yard up the three steps onto the platform, stopped at the closed door (feet on the 0.45 m platform)",
+                    new Vector3(0f, .02f, -6.5f), Vector3.forward, 450, (p, f) => p.z > 1.0f - .38f && p.z < 1.0f - .2f && Mathf.Abs(p.y - .45f) < .03f),
+                ("along the platform by the wall from the door, stopped by the bench's end (the platform's front stays open past it)",
+                    new Vector3(0f, .47f, .72f), Vector3.right * m, 200, (p, f) => m * p.x > .9f - .38f && m * p.x < .9f - .2f && Mathf.Abs(f.x - .45f) < .03f),
+                ("across the yard up the step stone to the kitchen wing's wall by its door",
+                    new Vector3(X(2.5f), .02f, -2.2f), Vector3.left * m, 300, (p, f) => m * p.x > -2.3f + .2f && m * p.x < -2.3f + .38f && f.y < .3f),
+                ("across the yard to the water jar by the wing, stopped by it",
+                    new Vector3(X(1.0f), .02f, -3.05f), Vector3.left * m, 200, (p, f) => m * p.x > -1.5f + .2f && m * p.x < -1.5f + .38f && f.y < .05f),
+                ("from the lane over the vegetable bed's kerb (feet 0.13 m) to the main plinth",
+                    new Vector3(X(3.7f), .02f, -6.5f), Vector3.forward, 450, (p, f) => p.z > .1f - .38f && p.z < .1f - .2f && f.y > .1f && f.y < .16f),
+                ("along the gap between the two houses, stopped by the firewood",
+                    new Vector3(X(-1.0f), .02f, -.4f), Vector3.left * m, 200, (p, f) => m * p.x > -3.1f + .2f && m * p.x < -3.1f + .38f && f.y < .05f),
+                ("pushed at the main house's back from outside", new Vector3(0f, .02f, 6.5f), Vector3.back, 200, (p, f) => p.z > 4.45f + .2f && p.z < 4.45f + .38f && f.y < .05f),
+                ("pushed at the main house's far gable from outside", new Vector3(X(7.5f), .02f, 2.5f), Vector3.left * m, 200, (p, f) => m * p.x > 5.45f + .2f && m * p.x < 5.45f + .38f && f.y < .05f),
+                ("pushed at the wing's outer wall from outside (onto its 0.25 m plinth)", new Vector3(X(-7.5f), .02f, -3f), Vector3.right * m, 200, (p, f) => m * p.x < -5.3f - .2f && m * p.x > -5.3f - .4f),
+                ("pushed at the wing's lane gable from the lane (onto its 0.25 m plinth)", new Vector3(X(-3.8f), .02f, -6.5f), Vector3.forward, 200, (p, f) => p.z < -4.5f - .15f && p.z > -4.5f - .4f),
+            };
+            foreach (var t in tests)
+            {
+                cc.transform.position = o + t.start; Physics.SyncTransforms();
+                var feet = Stroll(cc, o, t.dir, t.n); var end = cc.transform.position - o;
+                Check(t.ok(end, feet), $"{id}: a walker {t.what} (end x {end.x:F2}, z {end.z:F2} m, feet {feet.x:F3}-{feet.y:F3} m)");
+            }
+            UnityEngine.Object.DestroyImmediate(cc.gameObject);
+        }
+
+        // FG01 (Unity x, up, z = Blender x, z, y): floor top 0.03; posts at x -2.1/0/2.1, z +-1.55 (0.34 pads); forge x -2.15..-0.85,
+        // z 0.45..1.45; anvil x -0.27..0.81, z -0.52..-0.18, stump x -0.1..0.5, z -0.65..-0.05; trough x 1.3..1.95, z -0.78..-0.3;
+        // tool rack z 1.23..1.47 (x 0.25..1.9); firewood x 2.0..2.45, z -1.3..1.3.
+        static void ForgeShedWalks(string id, Vector3 o)
+        {
+            Physics.SyncTransforms(); var cc = Walker();
+            var tests = new List<(string what, Vector3 start, Vector3 dir, int n, Func<Vector3, Vector2, bool> ok)>
+            {
+                ("from the front into the shed, stopped by the anvil's stump", new Vector3(.2f, .02f, -4f), Vector3.forward, 300, (p, f) => p.z < -.65f - .2f && p.z > -.65f - .38f && f.y < .06f),
+                ("from the front up to the forge's fire mouth", new Vector3(-1.5f, .02f, -4f), Vector3.forward, 300, (p, f) => p.z < .45f - .2f && p.z > .45f - .38f && f.y < .06f),
+                ("in through the open left side, stopped by the anvil's heel", new Vector3(-4f, .02f, -.35f), Vector3.right, 300, (p, f) => p.x < -.27f - .2f && p.x > -.27f - .38f && f.y < .06f),
+                ("from the right, stopped by the firewood along the edge", new Vector3(4f, .02f, -.6f), Vector3.left, 200, (p, f) => p.x > 2.45f + .2f && p.x < 2.45f + .38f && f.y < .06f),
+                ("in from the back between the posts, stopped by the tool rack", new Vector3(1.0f, .02f, 4f), Vector3.back, 250, (p, f) => p.z > 1.47f + .2f && p.z < 1.47f + .38f && f.y < .06f),
+                ("from the front to the quench trough", new Vector3(1.62f, .02f, -4f), Vector3.forward, 300, (p, f) => p.z < -.78f - .2f && p.z > -.78f - .38f && f.y < .06f),
+            };
+            foreach (var t in tests)
+            {
+                cc.transform.position = o + t.start; Physics.SyncTransforms();
+                var feet = Stroll(cc, o, t.dir, t.n); var end = cc.transform.position - o;
+                Check(t.ok(end, feet), $"{id}: a walker {t.what} (end x {end.x:F2}, z {end.z:F2} m, feet {feet.x:F3}-{feet.y:F3} m)");
+            }
+            UnityEngine.Object.DestroyImmediate(cc.gameObject);
+        }
+
+        // FG01's coal (Blender x -1.5, y 0.45..1.15, z 0.43): the forge-mouth picture with the Main emission on, then off (as ForgeGlow)
+        static void ForgeShedGlow(string id)
+        {
+            // the burning coal is baked into every atlas it touches (Main and Stone here): switch them all, and compile the emissive
+            // shader variant before the first picture (async compilation drew the first "on" shot without it)
+            var mats = new[] { "Main", "Stone", "Wood" }.Select(s => Mat(id, s)).Where(m => m.IsKeywordEnabled("_EMISSION")).ToArray();
+            var fire = Foot(id) + new Vector3(-1.5f, .52f, .65f); var eye = fire + new Vector3(.2f, .55f, -1).normalized * 1.9f;
+            bool wasAsync = ShaderUtil.allowAsyncCompilation; ShaderUtil.allowAsyncCompilation = false;
+            Shot(id + "_forge_glow_on", fire, eye, 40, .3f);
+            float on = Shot(id + "_forge_glow_on", fire, eye, 40, .3f);
+            var keep = mats.Select(m => m.GetColor("_EmissionColor")).ToArray();
+            foreach (var m in mats) { m.SetColor("_EmissionColor", Color.black); m.DisableKeyword("_EMISSION"); }
+            Shot(id + "_forge_glow_off", fire, eye, 40, .3f);
+            float off = Shot(id + "_forge_glow_off", fire, eye, 40, .3f);
+            for (int i = 0; i < mats.Length; i++) { mats[i].SetColor("_EmissionColor", keep[i]); mats[i].EnableKeyword("_EMISSION"); }
+            ShaderUtil.allowAsyncCompilation = wasAsync;
+            Check(on > off * 1.25f && on - off > .03f, $"{id}: the forge coal glows: the middle of the forge-mouth picture averages {on:F3} with the emission on and {off:F3} with it off (x {on / Mathf.Max(off, 1e-4f):F2}; atlases switched: {string.Join(" / ", mats.Select(m => m.name))})");
         }
 
         static void Lighting()
