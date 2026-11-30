@@ -22,7 +22,17 @@ from vh_court import along
 # ------------------------------------------------------------------ the stalls (work pack: 3 x 2 m and 2 x 1.5 m; sand-yellow, pale red, grey-blue)
 VARIANTS = {
     'A': dict(w=3.0, d=2.0, cloth='sand', patches=((.22, .5, .13, .17), (.64, .26, .09, .12)), tatter=1., seed='MS01A'),
+    'B': dict(w=3.0, d=2.0, cloth='red', patches=((.7, .56, .12, .15), (.31, .3, .08, .1)), tatter=.8, seed='MS01B'),
+    'C': dict(w=3.0, d=2.0, cloth='blue', patches=((.42, .62, .14, .13), (.8, .3, .07, .09)), tatter=1.2, seed='MS01C'),
+    'D': dict(w=3.0, d=2.0, cloth='sand', worn=True, tatter=1.7, seed='MS01D',
+              patches=((.16, .58, .14, .19), (.52, .3, .11, .13), (.74, .62, .1, .16), (.36, .74, .07, .08))),
+    'E': dict(w=2.0, d=1.5, cloth='sand', patches=((.6, .45, .14, .17),), tatter=.9, seed='MS01E'),
+    'F': dict(w=2.0, d=1.5, cloth='red', patches=((.25, .55, .13, .15), (.68, .3, .09, .11)), tatter=1., seed='MS01F'),
+    'G': dict(w=2.0, d=1.5, cloth='blue', patches=((.62, .6, .15, .16), (.26, .28, .09, .1)), tatter=1.1, seed='MS01G'),
+    'H': dict(w=2.0, d=1.5, cloth='red', worn=True, tatter=1.6, seed='MS01H',
+              patches=((.2, .52, .15, .2), (.62, .64, .12, .14), (.7, .26, .1, .12))),
 }
+CLOTH_ZH = dict(sand='米黃', red='淺紅', blue='灰藍')
 VAR = VARIANTS['A']
 POLE_R = .05          # concept 3: thick old culms, about 8-9 cm
 BAR_R = .034
@@ -37,11 +47,20 @@ def dims():
 def palette(v='A'):
     P = vl_mats.palette('diligent')
     vw.apply(P, 'diligent')
-    c = VARIANTS[v]['cloth']
+    V = VARIANTS[v]; c = V['cloth']
+    fd, dt, sp = (.6, 1.05, .3) if V.get('worn') else (.45, .85, .18)    # the worn ones: more sun-bleached, dirtier, more spotted
     if c == 'sand':      # undyed canvas faded to khaki sand (concept 3)
-        P['canvas'] = cm.canvas('Stall_Canvas', base=(.4, .29, .15), stain=(.19, .12, .055), faded=.45, dirt=.85, seams=(.34, .67), spots=.18)
+        P['canvas'] = cm.canvas('Stall_Canvas', base=(.4, .29, .15), stain=(.19, .12, .055), faded=fd, dirt=dt, seams=(.34, .67), spots=sp)
         P['patch'] = cm.canvas('Stall_Patch', base=(.27, .19, .105), stain=(.13, .08, .04), faded=.3, dirt=.8, spots=.2)
         P['patch2'] = cm.canvas('Stall_Patch_Blue', base=(.13, .135, .14), stain=(.075, .065, .05), faded=.4, dirt=.85, spots=.2)
+    elif c == 'red':     # madder-dyed cloth faded to a dusty pale red (work pack: 淺紅), patched with undyed and brown scraps
+        P['canvas'] = cm.canvas('Stall_Canvas', base=(.3, .13, .09), stain=(.14, .06, .04), faded=fd, dirt=dt, seams=(.34, .67), spots=sp)
+        P['patch'] = cm.canvas('Stall_Patch', base=(.34, .26, .15), stain=(.16, .11, .06), faded=.35, dirt=.85, spots=.2)
+        P['patch2'] = cm.canvas('Stall_Patch_Brown', base=(.2, .135, .085), stain=(.1, .065, .04), faded=.3, dirt=.8, spots=.2)
+    else:                # indigo cloth faded to grey-blue (work pack: 灰藍), patched with undyed and deep indigo scraps
+        P['canvas'] = cm.canvas('Stall_Canvas', base=(.12, .15, .185), stain=(.065, .07, .07), faded=fd, dirt=dt, seams=(.34, .67), spots=sp)
+        P['patch'] = cm.canvas('Stall_Patch', base=(.33, .25, .14), stain=(.15, .1, .055), faded=.35, dirt=.85, spots=.2)
+        P['patch2'] = cm.canvas('Stall_Patch_Indigo', base=(.075, .09, .12), stain=(.05, .05, .055), faded=.35, dirt=.85, spots=.2)
     P['pole'] = mm.bamboo('Stall_Bamboo', green=(.085, .072, .045), straw=(.21, .158, .1), ground_h=.15)
     P['twine'] = mm.hemp('Stall_Hemp', (.2, .15, .08), twist=200.0)
     P['table'] = vw.old_wood('Stall_Table_Board', (.06, .042, .028), (.2, .145, .095), weather=(.19, .175, .15), grey=.4, ground_h=.1, period=.045, checks=1.2)
@@ -140,13 +159,13 @@ def canvas(P, R):
         # loose folds running down from the tie points, and a slack wave
         z += .012 * math.sin(u * 9.4 + ph[0]) * math.sin(v * 5. + ph[1]) + .006 * math.sin(u * 23. + v * 4. + ph[2])
         return (x + .008 * math.sin(v * 6. + ph[3]), y, z)
-    sheet('Stall_Canvas', 60, 36, surf, P['canvas'], solid=.004, grain='x')
+    sheet('Stall_Canvas', int(20 * w), int(18 * d), surf, P['canvas'], solid=.004, grain='x')
     S['canvas_surf'] = surf
     # the front edge hangs down, worn ragged: an irregular hem with torn notches and a few loose strips
     t = VAR['tatter']
     hem = lambda u: (.2 + .035 * math.sin(u * 5.3 + ph[4]) + t * (.025 * math.sin(u * 12.7 + ph[5]) + .012 * math.sin(u * 29. + ph[6]))
                      - .06 * max(0., abs(u - .5) * 2 - .7) / .3)       # the corners pulled up by the ties
-    notch = [(c, R.uniform(.012, .026), R.uniform(.04, .09)) for c in sorted(R.uniform(.06, .94) for _ in range(int(6 * t)))]
+    notch = [(c, R.uniform(.012, .026), R.uniform(.04, .09)) for c in sorted(R.uniform(.06, .94) for _ in range(int(round(6 * t * w / 3))))]
     def h_at(u):
         h = hem(u)
         for c, nw, dp in notch:
@@ -156,22 +175,23 @@ def canvas(P, R):
         x, y0, z0 = surf(u, 0.)
         fold = .02 * (.5 + .5 * math.sin(u * 31. + ph[7])) * math.sin(math.pi * min(1., v * 1.4))
         return (x, y0 - .003 - .022 * v * v - fold, z0 - h_at(u) * v)
-    sheet('Stall_Valance', 90, 6, val, P['canvas'], solid=.004, grain='x')
+    sheet('Stall_Valance', int(30 * w), 6, val, P['canvas'], solid=.004, grain='x')
     for i, (c, nw, dp) in enumerate(notch[::2][:3]):    # loose strips hanging from a notch's edge
         x, y, z = val(c + nw * .9, 1.)
         L = R.uniform(.05, .09)
         def strip(u, v, x=x, y=y, z=z, L=L, i=i):
-            return (x + (u - .5) * .018 + .008 * v * math.sin(i * 2. + 1.), y - .01 * v * v, z + .004 - L * v)
+            return (x + (u - .5) * .018 + .008 * v * math.sin(i * 2. + 1.), y - .01 * v * v, z + .016 - (L + .012) * v)   # starts 16 mm up inside the hem
         sheet('Stall_Valance_Strip', 2, 4, strip, P['canvas'], solid=.003, grain='z', detail=1)
     # patches sewn over worn spots, following the canvas a few millimetres proud
     for j, (pu, pv, du, dv) in enumerate(VAR['patches']):
         def patch(u, v, pu=pu, pv=pv, du=du, dv=dv, j=j):       # cut by hand: a little askew, the corners rounded off unevenly
-            x, y, z = surf(pu + du * u + .015 * v * (1 - 2 * j), pv + dv * v - .02 * u * (1 - 2 * j))
+            k = 1 - 2 * (j % 2)
+            x, y, z = surf(pu + du * u + .015 * v * k, pv + dv * v - .02 * u * k)
             return (x, y, z + .005)
         def keep(u, v, j=j):
             a = math.atan2(v - .5, u - .5)
             return (abs(u - .5) * 2) ** 2.2 + (abs(v - .5) * 2) ** 2.2 < 1.2 + .22 * math.sin(a * 3 + j * 2.) + .1 * math.sin(a * 7 + j)
-        sheet('Stall_Patch', 12, 12, patch, P['patch' if j == 0 else 'patch2'], solid=.002, keep=keep, grain='x', detail=1)
+        sheet('Stall_Patch', 12, 12, patch, P['patch' if j % 2 == 0 else 'patch2'], solid=.002, keep=keep, grain='x', detail=1)
     # cords tying the canvas down to the bars at the four corners and the middle of the front
     for (x, y) in ((-xs, yb0), (xs, yb0), (-xs, yb1), (xs, yb1), (0., yb0)):
         q = surf((x - X0) / (X1 - X0), (y - Y0) / (Y1 - Y0)); zb = ZF if y < 0 else ZB; sg = -1 if y < 0 else 1
@@ -214,7 +234,7 @@ def table(P, R):
         box('Shelf_Batten', (0., y, zl + rr + .0125 - .002), (2 * xo, .06, .025), P['table'], bevel=.003, seg=1, grain='x')
     S['shelf_z'] = zl + rr + .025 - .002
     # the top: three planks laid on the end rails, a little uneven
-    n, gap = 3, .006; pw = (t1 - t0 - (n - 1) * gap) / n
+    n, gap = 3, .004; pw = (t1 - t0 - (n - 1) * gap) / n       # gap under 5 mm: each plank's long edges sit next to its neighbour's
     for i in range(n):
         y = t0 + pw / 2 + i * (pw + gap)
         box('Table_Plank', (R.uniform(-.008, .008), y, top_z + .016 + R.uniform(0, .0015)), (tw + R.uniform(-.015, .015), pw, .032), P['table'],
@@ -226,7 +246,7 @@ def table(P, R):
         for x in (-lx, lx):
             wraps(P, (x + (.05 if x < 0 else -.05), y, top_z + er - .006), (1, 0, 0), er + .002, n=4)
     # the shelf: short slats across the two battens (front to back), between the legs
-    xa = lx - lr - .012; n = 15; sw = .085
+    xa = lx - lr - .012; sw = .085; n = int((2 * xa - sw) / .13) + 1
     for k in range(n):
         x = -xa + sw / 2 + k * (2 * xa - sw) / (n - 1)
         box('Shelf_Slat', (x, (ly0 + ly1) / 2 + R.uniform(-.004, .004), S['shelf_z'] + .011 - .001), (sw - .012, ly1 - ly0 - .1, .022), P['table'],
@@ -248,7 +268,7 @@ def table(P, R):
 def loops(P, R):
     px, py = dims()
     y = S['bar_y'][0]
-    for i, x in enumerate((-.55, .1, .75)):
+    for i, x in enumerate((-.55 / 1.2 * px, .1 / 1.2 * px, .75 / 1.2 * px)):
         L = .3 + .06 * R.random()          # long enough that what hangs on it shows below the valance
         rope('Hang_Loop', [(x - .025, y + BAR_R * .6, ZF + BAR_R + .002), (x - .01, y - BAR_R - .006, ZF + .01), (x, y - BAR_R - .004, ZF - BAR_R - .01),
                            (x + .004, y - .012, ZF - L)], .004, P['twine'], detail=1, uvw=.5)
@@ -279,7 +299,7 @@ def build_ms01(P, v='A'):
     table(P, R)
     loops(P, R)
     x0, x1, y0, y1, ht = TABLE
-    for i, x in enumerate((x0 + .45, (x0 + x1) / 2, x1 - .45)):
+    for i, x in enumerate((x0 + .45 / 2.16 * (x1 - x0), (x0 + x1) / 2, x1 - .45 / 2.16 * (x1 - x0))):
         socket(f'Socket_Table_{i}', (x, (y0 + y1) / 2, ht))
     socket('Socket_Shelf', (0., (y0 + y1) / 2, S['shelf_z'] + .021))
     socket('Socket_Scale', (-px + .3, S['bar_y'][0] - BAR_R, ZF - .04))
@@ -289,23 +309,32 @@ def build_ms01(P, v='A'):
     S['prop'] = dict(kind='mstall')
 
 
-NOTE = ('布篷攤（概念圖 3 左右兩側、概念圖 1）：四根粗的老竹竿直接插在地上，竿頭高出竹框；前橫桿、較高的後橫桿綁在竹竿外側，兩側橫桿與中間一根椽架在上面，每個接點都用麻繩纏綁。'
-        '褪成卡其米黃的帆布鬆鬆蓋在竹框上，在橫桿之間深深下垂，兩側垂過側桿；前緣翻過前橫桿垂下，下緣磨破成不規則的缺口、掛著幾條鬆脫的布條；補了兩塊（一塊深褐、一塊灰藍）；'
-        '四個角和前橫桿中間用麻繩綁住。布篷下一張竹框木板桌（三塊桌板、前後緣竹壓邊，下層一排板條架），桌後一張小板凳給攤主坐。前橫桿下三個麻繩吊環掛貨，左前方是掛秤的位置。'
-        '桌上的貨（ST01、BK01）、掛串（YP08）和秤（MK01）是別的件，這裡只有接口。碰撞：四根竹竿、桌子（加高到胸口，不讓人站上去）、板凳；布篷下可以走。')
+def note(v):
+    V = VARIANTS[v]; c = CLOTH_ZH[V['cloth']]; n = len(V['patches'])
+    worn = '；這件用得最久：布更白、污漬更多、下緣破得更厲害' if V.get('worn') else ''
+    return (f'布篷攤 {v}（{V["w"]:g} × {V["d"]:g} m，{c}；概念圖 3 左右兩側、概念圖 1）：四根粗的老竹竿直接插在地上，竿頭高出竹框；前橫桿、較高的後橫桿綁在竹竿外側，'
+            '兩側橫桿與中間一根椽架在上面，每個接點都用麻繩纏綁。'
+            f'褪色的{c}布鬆鬆蓋在竹框上，在橫桿之間下垂，兩側垂過側桿；前緣翻過前橫桿垂下，下緣磨破成不規則的缺口、掛著幾條鬆脫的布條；補了 {n} 塊{worn}；'
+            '四個角和前橫桿中間用麻繩綁住。布篷下一張竹框木板桌（三塊桌板、前後緣竹壓邊，下層一排板條架），桌後一張小板凳給攤主坐。前橫桿下三個麻繩吊環掛貨，左前方是掛秤的位置。'
+            '桌上的貨（ST01、BK01）、掛串（YP08）和秤（MK01）是別的件，這裡只有接口。碰撞：四根竹竿、桌子（加高到胸口，不讓人站上去）、板凳；布篷下可以走。')
 
 
 def register(ASSETS):
-    ASSETS['MS01_ClothStall_A'] = dict(
-        zh='布篷攤 A（3 × 2 m，米黃）', kind='mstall', cond='diligent', palette=(lambda: palette('A')), build=(lambda P: build_ms01(P, 'A')),
-        limit=(3., 2., 2.8), tex=2048, ver='v001', box=((-1.5, -1.06, 0.), (1.5, 1.0, 2.8)), ref='MS01/MS01-concept3', slot='A1_QingxiVillage_MarketStall',
-        minTier='standard', clamp_max=.03, uv_shape='CONVEX', atlases={'Main': ['Main', 'Detail_Small']}, hidden_uvw_scale=.25,
-        origin='centre of the footprint at ground level, front (the customers\' side) -Y',
-        method='procedural mesh construction (art/source/village-houses-b/ms_stall.py: bamboo frame with hemp lashings, draped canvas sheets, '
-               'bamboo-framed plank table); procedural shaders baked to one 2048 atlas (Main), one material',
-        reference='art/references/MS01/ (crops of A1_concept_3_landmark left and right foreground stalls; sizes from the work pack)',
-        based_on='new piece (work pack 2026-11-28 MS01); canvas, bamboo and hemp shaders shared with VH04 (cr_mats.canvas, mk_mats.bamboo, mk_mats.hemp)',
-        note=NOTE)
+    for v, V in VARIANTS.items():
+        w, d = V['w'], V['d']
+        yf = -1.06 if v == 'A' else round(-(d / 2 - .2) - (POLE_R + BAR_R - .004) - .18, 2)
+        ASSETS[f'MS01_ClothStall_{v}'] = dict(
+            zh=f'布篷攤 {v}（{w:g} × {d:g} m，{CLOTH_ZH[V["cloth"]]}{"，舊補" if V.get("worn") else ""}）', kind='mstall', cond='diligent',
+            palette=(lambda v=v: palette(v)), build=(lambda P, v=v: build_ms01(P, v)),
+            limit=(w, d, 2.8), tex=2048, ver='v001', box=((-w / 2, yf, 0.), (w / 2, d / 2, 2.8)), ref='MS01/MS01-concept3', slot='A1_QingxiVillage_MarketStall',
+            minTier='standard', clamp_max=.03, uv_shape='CONVEX', atlases={'Main': ['Main', 'Detail_Small']}, hidden_uvw_scale=.25,
+            origin='centre of the footprint at ground level, front (the customers\' side) -Y',
+            method='procedural mesh construction (art/source/village-houses-b/ms_stall.py: bamboo frame with hemp lashings, draped canvas sheets, '
+                   'bamboo-framed plank table); procedural shaders baked to one 2048 atlas (Main), one material',
+            reference='art/references/MS01/ (crops of A1_concept_3_landmark left and right foreground stalls; sizes from the work pack)',
+            based_on='new piece (work pack 2026-11-28 MS01); canvas, bamboo and hemp shaders shared with VH04 (cr_mats.canvas, mk_mats.bamboo, mk_mats.hemp)'
+                     + ('' if v == 'A' else '; same build as MS01_ClothStall_A with its own size, cloth, patches, wear and seed'),
+            note=note(v))
 
 
 # ------------------------------------------------------------------ measured checks
@@ -317,12 +346,12 @@ def mstall_checks(aid, check, cfg):
     x0, x1, y0, y1, ht = TABLE
     xs = S['xs']
     down = lambda x, y, z=6.: (lambda h: round(h[0].z, 3) if h else None)(body((x, y, z), (0, 0, -1)))
-    over = [down(x, (y0 + y1) / 2) for x in (-.7, .05, .7)]
+    over = [down(x, (y0 + y1) / 2) for x in (-.58 * px, .05, .58 * px)]
     check('canopy_over_table', all(o is not None and 1.95 < o < 2.6 for o in over), {'canopy_m': over})
     mid = down(xs / 2, 0.); over_bar = down(xs, 0.)
     check('canvas_sags_between_bars', mid is not None and over_bar is not None and over_bar - mid > .06, {'bay_middle_m': mid, 'over_side_bar_m': over_bar})
     heads = {}
-    for x in (-.9, -.1, .8):
+    for x in (-.75 * px, -.1, .67 * px):
         h = body((x, -6., 1.8), (0, 1, 0)); heads[x] = round(h[0].y, 3) if h else None
     check('head_room_1_8m_under_front', all(v is None or v > y0 for v in heads.values()), {'first_hit_y_m_at_1.8m': heads})
     tt = down(.3, (y0 + y1) / 2, 1.5)
