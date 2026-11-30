@@ -25,7 +25,7 @@ sys.path.insert(0, str(HERE))
 import numpy as np
 from mathutils import Vector, Matrix
 import ti_core, ti_mats, ti_pipeline as pl
-import vl_house, vl_roof, vh_house, vh_court, vh_lane, vh_shop, vh_yard, fg_forge, lt_lantern, ms_stall, ms_shed
+import vl_house, vl_roof, vh_house, vh_court, vh_lane, vh_shop, vh_yard, fg_forge, lt_lantern, ms_stall, ms_shed, yp_strings
 from ti_core import S
 
 KIT = 'village-houses-b'
@@ -45,6 +45,7 @@ fg_forge.register(ASSETS)   # FG01
 lt_lantern.register(ASSETS) # LT01 (village-gate stone lantern, one 1024 atlas)
 ms_stall.register(ASSETS)   # MS01 (work pack 2026-11-28 B-150h batch B, cloth-awning stall)
 ms_shed.register(ASSETS)    # MS02 (work pack 2026-11-28 B-150h batch B, timber market shed)
+yp_strings.register(ASSETS) # YP08 (work pack 2026-11-28 B-150h batch C, hanging strings)
 
 
 def route_details():
@@ -352,6 +353,12 @@ def run(aid, force=False):
     if roof is not None: lod_report['Roof'] = roof_lods(roof, exp / 'Textures')
     export_materials_multi(cfg)
     merge_per_lod()
+    if cfg.get('rebase_lowest'):          # YP08: LOD0's decimation can trim a pointed lowest tip; drop every LOD and socket so LOD0 sits on z = 0
+        dz = pl.eval_bounds(list(S['lods'][0].values()))[0].z
+        for lod in S['lods'].values():
+            for o in lod.values(): o.location.z -= dz
+        for e in S['sockets'].values(): e.location.z -= dz
+        bpy.context.view_layer.update(); S['rebased_m'] = round(dz, 5)
     make_collision(aid); clamp_to_limit(cfg)
     S['col'].hide_render = True; S['col'].hide_viewport = True
     lod0 = list(S['lods'][0].values())
@@ -493,6 +500,7 @@ from fg_forge import vforge_checks   # noqa: F401
 from lt_lantern import lantern_checks   # noqa: F401
 from ms_stall import mstall_checks   # noqa: F401
 from ms_shed import mshed_checks   # noqa: F401
+from yp_strings import hang_checks   # noqa: F401
 
 
 def spec_checks(aid, check):

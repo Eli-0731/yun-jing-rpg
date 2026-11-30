@@ -66,7 +66,7 @@ namespace YunJing.Editor
         static bool Road(string id) => RoadKit.Any(k => id.StartsWith(k));
         static string Exports(string id) => Path.Combine(Repo, "art", "exports", Road(id) ? "roadside-landmarks-b" : id.StartsWith("RS") ? "village-reskin-b" : "village-houses-b");
         static string Out => Path.Combine(Repo, "artifacts", "village-houses-unity");
-        static readonly string[] Wanted = { "VL01_LongEmptyHouse", "VL02_MovedInHouse", "VL03_HalfCollapsedHouse", "VL04_DiligentFamilyHouse", "VL05_ElderlyCoupleHouse", "VH01_TwoStoreyHouse", "VH02_LCourtyardHouse", "VH03_NarrowCottage", "VH04_StreetShop", "VH04_StreetShop_B", "VH04_StreetShop_C", "VH05_YardHouse_A", "VH05_YardHouse_B", "FG01_ForgeShed", "RS01_TownInn", "RS02_Blacksmith", "RS02_MaterialShop", "RS03_SectGate", "LT01_VillageStoneLantern", "MS01_ClothStall_A", "MS01_ClothStall_B", "MS01_ClothStall_C", "MS01_ClothStall_D", "MS01_ClothStall_E", "MS01_ClothStall_F", "MS01_ClothStall_G", "MS01_ClothStall_H", "MS02_TimberStall_A", "MS02_TimberStall_B", "MS02_TimberStall_C",
+        static readonly string[] Wanted = { "VL01_LongEmptyHouse", "VL02_MovedInHouse", "VL03_HalfCollapsedHouse", "VL04_DiligentFamilyHouse", "VL05_ElderlyCoupleHouse", "VH01_TwoStoreyHouse", "VH02_LCourtyardHouse", "VH03_NarrowCottage", "VH04_StreetShop", "VH04_StreetShop_B", "VH04_StreetShop_C", "VH05_YardHouse_A", "VH05_YardHouse_B", "FG01_ForgeShed", "RS01_TownInn", "RS02_Blacksmith", "RS02_MaterialShop", "RS03_SectGate", "LT01_VillageStoneLantern", "MS01_ClothStall_A", "MS01_ClothStall_B", "MS01_ClothStall_C", "MS01_ClothStall_D", "MS01_ClothStall_E", "MS01_ClothStall_F", "MS01_ClothStall_G", "MS01_ClothStall_H", "MS02_TimberStall_A", "MS02_TimberStall_B", "MS02_TimberStall_C", "YP08_ChiliString_A",
                                             "PS01_OldPostStation", "BS01_BoundaryStone", "FS01_FieldShrine", "RI04_Scarecrow_A", "RI04_Scarecrow_B", "FE04_NetRackMooring", "PS02_BrokenBridge", "BT01_OldBeaconTower" };
         static string[] Slots(string id) => id.StartsWith("LT") || id.StartsWith("MS") ? new[] { "Main" } : id.StartsWith("RS") ? new[] { "Main", "Stone", "Wood", "Tile" } : new[] { "Main", "Stone", "Wood", "RoofTiles" };
         static readonly List<string> Report = new List<string>();
@@ -135,6 +135,7 @@ namespace YunJing.Editor
                 if (lt) LanternChecks(id, go, foot);
                 else if (id.StartsWith("MS01")) StallWalks(id, foot);
                 else if (id.StartsWith("MS02")) ShedWalks(id, foot);
+                else if (id.StartsWith("YP08")) HangChecks(id, go, foot);
                 else if (ps) PsWalks(id, foot);
                 else if (id.StartsWith("PS02")) BridgeWalks(id, foot);
                 else if (id.StartsWith("BT01")) BeaconWalks(id, foot);
@@ -966,6 +967,30 @@ namespace YunJing.Editor
         // LT01 (2026-11-11): the stone lantern. A walker stops at its base from the front and from the side; the flame glows through
         // the baked emission (on / off, close up in daylight); a point light hung on Socket_Light lights the chamber and the cap's
         // underside (on / off at night: sun off, ambient dimmed, both restored afterwards).
+        // YP08 hanging strings: no collider (a walker goes straight through); the lowest tip on the ground plane; Socket_Hang at the top of the
+        // loop; then the piece is lifted so the socket sits on a 2.0 m nail (an eave or a stall's front bar) and shot from eye height.
+        static void HangChecks(string id, GameObject go, Vector3 o)
+        {
+            Check(go.GetComponentsInChildren<Collider>(true).Length == 0, $"{id}: no collider at all (a hanging decoration)");
+            var rs = go.GetComponentsInChildren<Renderer>(true).Where(r => r.name.EndsWith("_LOD0")).ToArray();
+            var b = rs[0].bounds; foreach (var r in rs) b.Encapsulate(r.bounds);
+            Check(Mathf.Abs(b.min.y - o.y) < .005f, $"{id}: the lowest tip on the origin plane ({b.min.y - o.y:F4} m)");
+            var s = go.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "Socket_Hang");
+            var sp = s != null ? s.position - go.transform.position : Vector3.zero;
+            Check(s != null && Mathf.Abs(sp.y - (b.max.y - o.y)) < .012f && Mathf.Abs(sp.x) < .02f && Mathf.Abs(sp.z) < .02f,
+                  $"{id}: Socket_Hang at the top of the loop ({sp.x:F3}, {sp.y:F3}, {sp.z:F3}; model top {b.max.y - o.y:F3} m)");
+            Physics.SyncTransforms(); var cc = Walker();
+            cc.transform.position = o + new Vector3(0, .02f, -1.2f); Physics.SyncTransforms();
+            Stroll(cc, o, Vector3.forward, 200); var end = cc.transform.position - o;
+            Check(end.z > .8f, $"{id}: a walker from the front goes straight through (ends z {end.z:F2} m)");
+            UnityEngine.Object.DestroyImmediate(cc.gameObject);
+            if (s == null) return;
+            var keep = go.transform.position; go.transform.position += new Vector3(0, 2.0f - sp.y, 0);
+            var mid = o + new Vector3(0, 2.0f - sp.y / 2, 0);
+            Shot(id + "_hung_2m_eye_height", mid, o + new Vector3(.7f, 1.6f, -1.9f), 35, .1f);
+            go.transform.position = keep;
+        }
+
         static void LanternChecks(string id, GameObject go, Vector3 o)
         {
             Physics.SyncTransforms(); var cc = Walker();

@@ -23,6 +23,9 @@ SHOTS = {
     'stall_front': ((.3, -6.4, 1.6), (0., 0., 1.25), 30),   # MS01: a customer's view
     'stall_top': ((3.6, -4.4, 4.3), (0., .1, 1.7), 32),     # MS01: the canvas from above
     'stall_back': ((-3.4, 4.8, 1.7), (0., 0., 1.2), 30),    # MS01: the stallholder's side
+    'hang': ((.85, -2.0, .8), (0., 0., .48), 40),          # YP08: a hanging string, three-quarter from the front right, framed whole
+    'hang_close': ((.18, -.42, .78), (0., 0., .66), 40),    # YP08: close on the top whorls (wrinkles, calyx, binding)
+    'hang_below': ((.42, -.95, .05), (0., 0., .62), 40),     # YP08: from low down, looking up at it as if hung from an eave
 }
 
 
