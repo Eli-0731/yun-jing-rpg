@@ -25,7 +25,7 @@ sys.path.insert(0, str(HERE))
 import numpy as np
 from mathutils import Vector, Matrix
 import ti_core, ti_mats, ti_pipeline as pl
-import vl_house, vl_roof, vh_house, vh_court, vh_lane, vh_shop, vh_yard, fg_forge, lt_lantern
+import vl_house, vl_roof, vh_house, vh_court, vh_lane, vh_shop, vh_yard, fg_forge, lt_lantern, ms_stall
 from ti_core import S
 
 KIT = 'village-houses-b'
@@ -43,6 +43,7 @@ vh_shop.register(ASSETS)    # VH04 (work pack 2026-11-28 B-150h)
 vh_yard.register(ASSETS)    # VH05
 fg_forge.register(ASSETS)   # FG01
 lt_lantern.register(ASSETS) # LT01 (village-gate stone lantern, one 1024 atlas)
+ms_stall.register(ASSETS)   # MS01 (work pack 2026-11-28 B-150h batch B, cloth-awning stall)
 
 
 def route_details():
@@ -489,6 +490,7 @@ from vh_shop import vshop_checks   # noqa: F401
 from vh_yard import vyard_checks   # noqa: F401
 from fg_forge import vforge_checks   # noqa: F401
 from lt_lantern import lantern_checks   # noqa: F401
+from ms_stall import mstall_checks   # noqa: F401
 
 
 def spec_checks(aid, check):

@@ -66,9 +66,9 @@ namespace YunJing.Editor
         static bool Road(string id) => RoadKit.Any(k => id.StartsWith(k));
         static string Exports(string id) => Path.Combine(Repo, "art", "exports", Road(id) ? "roadside-landmarks-b" : id.StartsWith("RS") ? "village-reskin-b" : "village-houses-b");
         static string Out => Path.Combine(Repo, "artifacts", "village-houses-unity");
-        static readonly string[] Wanted = { "VL01_LongEmptyHouse", "VL02_MovedInHouse", "VL03_HalfCollapsedHouse", "VL04_DiligentFamilyHouse", "VL05_ElderlyCoupleHouse", "VH01_TwoStoreyHouse", "VH02_LCourtyardHouse", "VH03_NarrowCottage", "VH04_StreetShop", "VH04_StreetShop_B", "VH04_StreetShop_C", "VH05_YardHouse_A", "VH05_YardHouse_B", "FG01_ForgeShed", "RS01_TownInn", "RS02_Blacksmith", "RS02_MaterialShop", "RS03_SectGate", "LT01_VillageStoneLantern",
+        static readonly string[] Wanted = { "VL01_LongEmptyHouse", "VL02_MovedInHouse", "VL03_HalfCollapsedHouse", "VL04_DiligentFamilyHouse", "VL05_ElderlyCoupleHouse", "VH01_TwoStoreyHouse", "VH02_LCourtyardHouse", "VH03_NarrowCottage", "VH04_StreetShop", "VH04_StreetShop_B", "VH04_StreetShop_C", "VH05_YardHouse_A", "VH05_YardHouse_B", "FG01_ForgeShed", "RS01_TownInn", "RS02_Blacksmith", "RS02_MaterialShop", "RS03_SectGate", "LT01_VillageStoneLantern", "MS01_ClothStall_A",
                                             "PS01_OldPostStation", "BS01_BoundaryStone", "FS01_FieldShrine", "RI04_Scarecrow_A", "RI04_Scarecrow_B", "FE04_NetRackMooring", "PS02_BrokenBridge", "BT01_OldBeaconTower" };
-        static string[] Slots(string id) => id.StartsWith("LT") ? new[] { "Main" } : id.StartsWith("RS") ? new[] { "Main", "Stone", "Wood", "Tile" } : new[] { "Main", "Stone", "Wood", "RoofTiles" };
+        static string[] Slots(string id) => id.StartsWith("LT") || id.StartsWith("MS") ? new[] { "Main" } : id.StartsWith("RS") ? new[] { "Main", "Stone", "Wood", "Tile" } : new[] { "Main", "Stone", "Wood", "RoofTiles" };
         static readonly List<string> Report = new List<string>();
         static int failed;
 
@@ -133,6 +133,7 @@ namespace YunJing.Editor
                 bool vh = id.StartsWith("VH"), rs = id.StartsWith("RS");
                 bool court = id.StartsWith("VH02_"), lane = id.StartsWith("VH03_"), shop = id.StartsWith("VH04_"), yard = id.StartsWith("VH05_"), lt = id.StartsWith("LT");
                 if (lt) LanternChecks(id, go, foot);
+                else if (id.StartsWith("MS01")) StallWalks(id, foot);
                 else if (ps) PsWalks(id, foot);
                 else if (id.StartsWith("PS02")) BridgeWalks(id, foot);
                 else if (id.StartsWith("BT01")) BeaconWalks(id, foot);
@@ -994,6 +995,25 @@ namespace YunJing.Editor
             UnityEngine.Object.DestroyImmediate(l.gameObject);
             sun.enabled = true; RenderSettings.ambientSkyColor = sky; RenderSettings.ambientEquatorColor = eq; RenderSettings.ambientGroundColor = gr;
             Check(lon > loff * 1.15f, $"{id}: at night a point light on Socket_Light lights the lantern (middle of the picture {lon:F3} with it, {loff:F3} without, x {lon / Mathf.Max(loff, 1e-4f):F2})");
+        }
+
+        // MS01 (work pack 2026-11-28 batch B): the cloth-awning stall. Unity (x, up, z) = Blender (x, z, y). A customer walks up to the table
+        // and stops at its front (collision y -0.75: capsule 0.25 short); walks along the front under the valance from one side to the other
+        // without being stopped (poles at z -0.8, their boxes 0.07: the path at z -1.2 is clear of them); the stallholder walks up behind the
+        // table and stops at its back (collision y -0.05).
+        static void StallWalks(string id, Vector3 o)
+        {
+            Physics.SyncTransforms(); var cc = Walker();
+            cc.transform.position = o + new Vector3(0, .02f, -3f); Physics.SyncTransforms();
+            Stroll(cc, o, Vector3.forward, 200); var e = cc.transform.position - o;
+            Check(e.z > -1.06f && e.z < -.94f && e.y < .06f, $"{id}: a customer from the street stops at the table front (z {e.z:F2}, expected about -1.00; feet {e.y:F3} m)");
+            cc.transform.position = o + new Vector3(-3f, .02f, -1.2f); Physics.SyncTransforms();
+            Stroll(cc, o, Vector3.right, 260); e = cc.transform.position - o;
+            Check(e.x > 2.5f && Mathf.Abs(e.z + 1.2f) < .1f && e.y < .06f, $"{id}: a walker passes along the front under the valance unhindered (end x {e.x:F2}, z {e.z:F2}; feet {e.y:F3} m)");
+            cc.transform.position = o + new Vector3(-.3f, .02f, 3f); Physics.SyncTransforms();
+            Stroll(cc, o, Vector3.back, 200); e = cc.transform.position - o;
+            Check(e.z > .14f && e.z < .26f && e.y < .06f, $"{id}: the stallholder from behind stops at the table back (z {e.z:F2}, expected about 0.20; feet {e.y:F3} m)");
+            UnityEngine.Object.DestroyImmediate(cc.gameObject);
         }
 
         static readonly Dictionary<string, Vector3> feet = new Dictionary<string, Vector3>();
