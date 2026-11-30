@@ -25,7 +25,7 @@ sys.path.insert(0, str(HERE))
 import numpy as np
 from mathutils import Vector, Matrix
 import ti_core, ti_mats, ti_pipeline as pl
-import vl_house, vl_roof, vh_house, vh_court, vh_lane, vh_shop, vh_yard, fg_forge, lt_lantern, ms_stall, ms_shed, yp_strings
+import vl_house, vl_roof, vh_house, vh_court, vh_lane, vh_shop, vh_yard, fg_forge, lt_lantern, ms_stall, ms_shed, yp_strings, bk_baskets, yp_more, st_goods, yp_rack
 from ti_core import S
 
 KIT = 'village-houses-b'
@@ -45,7 +45,11 @@ fg_forge.register(ASSETS)   # FG01
 lt_lantern.register(ASSETS) # LT01 (village-gate stone lantern, one 1024 atlas)
 ms_stall.register(ASSETS)   # MS01 (work pack 2026-11-28 B-150h batch B, cloth-awning stall)
 ms_shed.register(ASSETS)    # MS02 (work pack 2026-11-28 B-150h batch B, timber market shed)
-yp_strings.register(ASSETS) # YP08 (work pack 2026-11-28 B-150h batch C, hanging strings)
+bk_baskets.register(ASSETS)  # BK01 (work pack 2026-11-28 B-150h batch C, bamboo baskets)
+yp_strings.register(ASSETS)
+yp_rack.register(ASSETS)     # YP02 (work pack 2026-11-28 B-150h batch C, bamboo drying racks)
+st_goods.register(ASSETS)    # ST01 (work pack 2026-11-28 B-150h batch C, stall goods)
+yp_more.register(ASSETS)     # YP08 corn, garlic, hats, sieves # YP08 (work pack 2026-11-28 B-150h batch C, hanging strings)
 
 
 def route_details():
@@ -501,6 +505,9 @@ from lt_lantern import lantern_checks   # noqa: F401
 from ms_stall import mstall_checks   # noqa: F401
 from ms_shed import mshed_checks   # noqa: F401
 from yp_strings import hang_checks   # noqa: F401
+from bk_baskets import basket_checks   # noqa: F401
+from st_goods import goods_checks   # noqa: F401
+from yp_rack import rack_checks   # noqa: F401
 
 
 def spec_checks(aid, check):

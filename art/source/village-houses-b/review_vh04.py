@@ -2,7 +2,7 @@
 Used while modelling (the preview blend) and for the delivered previews (the LOD0 of the exported blend); studio renders (ti_pipeline)
 light a building evenly and leave the open shop front black, which says nothing about how it reads in the village.
 
-  blender -b <blend> --python art/source/village-houses-b/review_vh04.py -- <out_dir> [shot ...] [--samples N] [--glow]
+  blender -b <blend> --python art/source/village-houses-b/review_vh04.py -- <out_dir> [shot ...] [--samples N] [--glow] [--fit]
 Shots: street (concept 2's angle: eye height, along the street, the near gable on the right), front, inside, high, back, gable.
 """
 import bpy, sys, math
@@ -25,6 +25,12 @@ SHOTS = {
     'stall_back': ((-3.4, 4.8, 1.7), (0., 0., 1.2), 30),    # MS01: the stallholder's side
     'hang': ((.85, -2.0, .8), (0., 0., .48), 40),          # YP08: a hanging string, three-quarter from the front right, framed whole
     'hang_close': ((.18, -.42, .78), (0., 0., .66), 40),    # YP08: close on the top whorls (wrinkles, calyx, binding)
+    'prop': ((.95, -1.35, .85), (0., 0., .2), 35),          # BK01 / ST01: a small piece on the ground, three-quarter from the front right
+    'prop_close': ((.38, -.6, .6), (0., 0., .14), 40),      # BK01 / ST01: close, looking into it
+    'goods': ((.4, -.58, .34), (0., 0., .05), 35),            # ST01: stall goods, three-quarter from the front right
+    'goods_close': ((.2, -.3, .22), (0., 0., .04), 40),       # ST01: close on the grains, leaves, skins
+    'rack': ((3.3, -4.8, 1.9), (0., 0., 1.12), 35),          # YP02: the whole drying rack, three-quarter from the front right
+    'rack_close': ((1.05, -1.6, 1.85), (.15, 0., 1.72), 40),  # YP02: close on the clothes over the bar and a lashed crotch
     'hang_below': ((.42, -.95, .05), (0., 0., .62), 40),     # YP08: from low down, looking up at it as if hung from an eave
 }
 
@@ -94,6 +100,17 @@ if __name__ == '__main__':
     samples = int(a[a.index('--samples') + 1]) if '--samples' in a else 64
     names = [x for x in a[1:] if x in SHOTS] or list(SHOTS)
     setup(samples)
+    fit = gfit = 1.
+    if '--fit' in a:   # YP08: the hang shots are framed on a 0.97 m chili string; shorter strings, sieves and hats are framed the same way, scaled
+        ps = [o.matrix_world @ Vector(c) for o in bpy.context.scene.objects if o.type == 'MESH' and not o.hide_render and not o.name.startswith('REV_')
+              for c in o.bound_box]
+        if ps:
+            fit = max(p.z for p in ps) / .974
+            span = max(max(p.x for p in ps) - min(p.x for p in ps), max(p.y for p in ps) - min(p.y for p in ps))
+            gfit = max(1., max(p.z for p in ps) / .2, span / .55)   # ST01: goods taller than 0.2 m or wider than 0.55 m are framed from further off
     for k in names:
-        shot(out / f'review_{k}.png', *SHOTS[k])
+        loc, tgt, lens = SHOTS[k]
+        if k.startswith('hang'): loc, tgt = tuple(c * fit for c in loc), tuple(c * fit for c in tgt)
+        if k.startswith('goods'): loc, tgt = tuple(c * gfit for c in loc), tuple(c * gfit for c in tgt)
+        shot(out / f'review_{k}.png', loc, tgt, lens)
         print('REVIEW', k, flush=True)

@@ -21,7 +21,15 @@ from vh_court import along
 
 VARIANTS = {
     'A': dict(L=.93, whorls=15, seed='YP08A'),
+    'B': dict(L=.76, whorls=12, seed='YP08B'),
+    'C': dict(L=.6, whorls=10, seed='YP08C', mix=(.4, .4, .2)),
+    'D': dict(L=.9, whorls=15, seed='YP08D', mix=(.3, .55, .15)),           # hung longest: darker
+    'E': dict(L=.5, whorls=8, seed='YP08E'),
+    'F': dict(L=.84, whorls=13, seed='YP08F', mix=(.3, .25, .45)),          # last year's: browner
+    'G': dict(L=.7, whorls=11, seed='YP08G', mix=(.55, .25, .2)),
+    'H': dict(L=.965, whorls=16, seed='YP08H'),
 }
+MIX_ZH = {None: '深牛血紅為主', (.4, .4, .2): '深紅、暗紅各半', (.3, .55, .15): '掛得最久，暗紅為主', (.3, .25, .45): '去年的，偏褐', (.55, .25, .2): '深牛血紅為主'}
 VAR = VARIANTS['A']
 
 
@@ -129,7 +137,7 @@ def build_yp08(P, v='A'):
     Ltot = VAR['L']
     z_top = Ltot                         # top of the loop
     z_knot = Ltot - .12                  # the binding under the loop
-    z0, z1 = .2, z_knot - .02            # whorls of chillies between these heights; below z0 the tail with a few loose ones
+    z0, z1 = .2 * Ltot / .93, z_knot - .02            # whorls of chillies between these heights; below z0 the tail with a few loose ones
     # the cord, wobbling slightly, from the knot down to the tail; the loop above the knot
     cord = [(R.uniform(-.004, .004), R.uniform(-.004, .004), z_knot - (z_knot - .07) * k / 10) for k in range(11)]
     rope('String_Cord', cord, .004, P['twine'], ply=3, uvw=.6)
@@ -156,7 +164,7 @@ def build_yp08(P, v='A'):
             c = cx(z)
             base = c + radial * out_r + Vector((0, 0, -.004))
             bend = R.choice((radial, radial * -1, Vector((-radial.y, radial.x, 0.)), Vector((radial.y, -radial.x, 0.))))
-            m = P['chili'][R.choices((0, 1, 2), (.5, .3, .2))[0]]
+            m = P['chili'][R.choices((0, 1, 2), VAR.get('mix', (.5, .3, .2)))[0]]
             chili(f'Chili_{n_ch}', base, d, L, rmax, bend, m, R)
             calyx(f'Chili_{n_ch}_Calyx', base, d, rmax * .78, tuple(c + radial * .004 + Vector((0, 0, .006))), P)
             n_ch += 1
@@ -192,15 +200,19 @@ NOTE = ('辣椒串（概念圖 6 左邊院門旁屋簷下那串、概念圖 2 �
 
 
 def register(ASSETS):
-    ASSETS['YP08_ChiliString_A'] = dict(
-        zh='辣椒串 A', kind='hang', cond='diligent', palette=(lambda: palette('A')), build=(lambda P: build_yp08(P, 'A')),
-        limit=(.44, .34, 1.0), tex=1024, ver='v001', box=((-.22, -.17, 0.), (.22, .17, 1.0)), ref='YP08/YP08-concept6', slot='A1_QingxiVillage_HangingString',
-        minTier='standard', clamp_max=.03, uv_shape='CONVEX', atlases={'Main': ['Main', 'Detail_Small']}, hidden_uvw_scale=.25, no_collision=True, rebase_lowest=True,
-        origin='bottom centre of the string (z = 0 at its lowest tip), front -Y; Socket_Hang at the top of the loop',
-        method='procedural mesh construction (art/source/village-houses-b/yp_strings.py: lofted wrinkled chillies with calyx and stem, hemp cord, '
-               'loop and binding); procedural shaders baked to one 1024 atlas (Main), one material',
-        reference='art/references/YP08/ (crops of A1_concept_6_homes_lane left and A1_concept_2_entry stall strings)',
-        based_on='new piece (work pack 2026-11-28 YP08); hemp shader from mk_mats.hemp', note=NOTE)
+    for v, V in VARIANTS.items():
+        note = NOTE if v == 'A' else NOTE.replace('辣椒串（', f'辣椒串 {v}（長約 {V["L"]:.2f} m、{V["whorls"]} 層、{MIX_ZH[V.get("mix")]}；', 1)
+        ASSETS[f'YP08_ChiliString_{v}'] = dict(
+            zh=f'辣椒串 {v}', kind='hang', cond='diligent', palette=(lambda v=v: palette(v)), build=(lambda P, v=v: build_yp08(P, v)),
+            limit=(.44, .34, 1.0), tex=1024, ver='v001', box=((-.22, -.17, 0.), (.22, .17, 1.0)), ref='YP08/YP08-concept6', slot='A1_QingxiVillage_HangingString',
+            minTier='standard', clamp_max=.03, uv_shape='CONVEX', atlases={'Main': ['Main', 'Detail_Small']}, hidden_uvw_scale=.25, no_collision=True, rebase_lowest=True,
+            hang_len=(.85, 1.0) if v == 'A' else (V['L'] - .02, V['L'] + .08), min_count=70 if v == 'A' else V['whorls'] * 5,
+            origin='bottom centre of the string (z = 0 at its lowest tip), front -Y; Socket_Hang at the top of the loop',
+            method='procedural mesh construction (art/source/village-houses-b/yp_strings.py: lofted wrinkled chillies with calyx and stem, hemp cord, '
+                   'loop and binding); procedural shaders baked to one 1024 atlas (Main), one material',
+            reference='art/references/YP08/ (crops of A1_concept_6_homes_lane left and A1_concept_2_entry stall strings)',
+            based_on='new piece (work pack 2026-11-28 YP08); hemp shader from mk_mats.hemp' + ('' if v == 'A' else '; same build as YP08_ChiliString_A with its own length, layers, colour mix and seed'),
+            note=note)
 
 
 # ------------------------------------------------------------------ measured checks
@@ -213,6 +225,10 @@ def hang_checks(aid, check, cfg):
         M = o.matrix_world
         zs += [(M @ vv.co).z for vv in o.data.vertices]
     top, bot = max(zs), min(zs)
-    check('hanging_length', .85 <= top - bot <= 1.0, {'length_m': round(top - bot, 3)})
-    check('chilies_count', S_['chilies'] >= 70, {'chilies': S_['chilies']})
-    return {'length_m': round(top - bot, 3), 'chilies': S_['chilies']}
+    a, b = cfg['hang_len']
+    check('hanging_length', a <= top - bot <= b, {'length_m': round(top - bot, 3), 'expected_m': [round(a, 3), round(b, 3)]})
+    res = {'length_m': round(top - bot, 3)}
+    for key, zh in (('chilies', 'chilies_count'), ('items', 'items_count')):
+        if key in S_:
+            check(zh, S_[key] >= cfg.get('min_count', 1), {key: S_[key], 'minimum': cfg.get('min_count', 1)}); res[key] = S_[key]
+    return res
