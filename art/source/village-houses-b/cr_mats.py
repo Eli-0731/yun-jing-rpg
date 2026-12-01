@@ -175,7 +175,7 @@ def culm(name, green=(.06, .085, .02), straw=(.21, .16, .055), mud_h=.45, slot='
     return m
 
 
-def canvas(name, base=(.4, .3, .165), stain=(.17, .1, .04), slot='Main', seams=(), faded=.4, dirt=.9):
+def canvas(name, base=(.4, .3, .165), stain=(.17, .1, .04), slot='Main', seams=(), faded=.4, dirt=.9, spots=.55):
     """Sun-faded canvas on 'cuv': pale washed centre, tea-brown water stains with soft blooms, darker hem, stitched seams."""
     base = tuple(c * .74 for c in base)      # same reason as stone(): it must still read as old cloth in full sun
     m, g = tm._new(name, slot)
@@ -193,7 +193,7 @@ def canvas(name, base=(.4, .3, .165), stain=(.17, .1, .04), slot='Main', seams=(
         st = g.maprange(n, .56, .6)                                   # hard bloom edge of a dried water stain
         inner = g.maprange(n, .56, .72, .9, .3)
         col = g.mix(g.math('MULTIPLY', g.math('MULTIPLY', st, inner), dirt), col, stain)
-        spots = g.math('MULTIPLY', g.maprange(g.noise(P, 26.0, 3, .55), .6, .68), .55)
+        spots = g.math('MULTIPLY', g.maprange(g.noise(P, 26.0, 3, .55), .6, .68), spots)
         col = g.mix(spots, col, tuple(c * .8 for c in stain))
     du = g.math('MINIMUM', u, g.math('SUBTRACT', 1.0, u)); dv = g.math('MINIMUM', v, g.math('SUBTRACT', 1.0, v))
     hem = g.maprange(g.math('MINIMUM', du, dv), .035, .004)

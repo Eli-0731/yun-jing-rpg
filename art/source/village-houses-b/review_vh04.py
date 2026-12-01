@@ -19,6 +19,10 @@ SHOTS = {
     'shed': ((5.6, -6.8, 3.9), (-.3, .2, 1.1), 35),          # FG01: concept 1's elevated three-quarter from the front right
     'forge': ((.9, -3.3, 1.45), (-1.45, .8, .75), 40),       # FG01: the forge mouth and the anvil at eye height
     'roof': ((3.4, -4.6, 4.1), (.9, -1.4, 2.9), 45),         # FG01: the moss on the front slope, close
+    'stall': ((4.3, -5.4, 1.75), (-.1, 0., 1.3), 30),       # MS01: eye height, three-quarter from the front right (concept 3's left stall)
+    'stall_front': ((.3, -6.4, 1.6), (0., 0., 1.25), 30),   # MS01: a customer's view
+    'stall_top': ((3.6, -4.4, 4.3), (0., .1, 1.7), 32),     # MS01: the canvas from above
+    'stall_back': ((-3.4, 4.8, 1.7), (0., 0., 1.2), 30),    # MS01: the stallholder's side
 }
 
 
