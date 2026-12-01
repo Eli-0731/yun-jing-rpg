@@ -1,0 +1,216 @@
+{
+  "asset": "MS04_02_HerbRackHerbs",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "MS04_02_HerbRackHerbs_Detail_Small"
+  ],
+  "name_zh": "竹架貨台（藥草）",
+  "slot": "A1_QingxiVillage_StallRack",
+  "note": "竹架貨台（只賣藥草）：同 MS04_01 的竹架，掛竿上全是藥草束，竹盤放乾根片、攤開的藥草和小米，下層一個竹簍。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 109490,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 54745,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 16422,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "texture_resolution_px": {
+    "MS04_02_HerbRackHerbs_Albedo.png": [
+      1024,
+      1024
+    ],
+    "MS04_02_HerbRackHerbs_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "MS04_02_HerbRackHerbs_Normal.png": [
+      1024,
+      1024
+    ],
+    "MS04_02_HerbRackHerbs_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "footprint centre at ground level (z = 0 under the uprights); the customer side faces -Y",
+  "dimensions_m": [
+    2.5959,
+    1.1202,
+    1.9776
+  ],
+  "bounds_min_m": [
+    -1.2859,
+    -0.6,
+    0.0
+  ],
+  "bounds_max_m": [
+    1.31,
+    0.5202,
+    1.9776
+  ],
+  "size_limit_m": [
+    2.62,
+    1.2,
+    2.05
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        2.5401,
+        1.1202,
+        1.9776
+      ],
+      "min": [
+        -1.27,
+        -0.6,
+        0.0
+      ],
+      "max": [
+        1.27,
+        0.5202,
+        1.9776
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        2.5959,
+        1.0428,
+        1.9555
+      ],
+      "min": [
+        -1.2859,
+        -0.5228,
+        0.0
+      ],
+      "max": [
+        1.31,
+        0.52,
+        1.9555
+      ]
+    }
+  },
+  "lods": {
+    "Wood": {
+      "LOD0": 71182,
+      "LOD1": 35591,
+      "LOD2": 10676
+    },
+    "Detail_Small": {
+      "LOD0": 38308,
+      "LOD1": 19154,
+      "LOD2": 5746
+    }
+  },
+  "lod_totals": {
+    "LOD0": 109490,
+    "LOD1": 54745,
+    "LOD2": 16422
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_MS04_02_HerbRackHerbs_Main"
+  ],
+  "textures": [
+    "MS04_02_HerbRackHerbs_Albedo.png",
+    "MS04_02_HerbRackHerbs_MaskURP.png",
+    "MS04_02_HerbRackHerbs_Normal.png",
+    "MS04_02_HerbRackHerbs_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_MS04_02_HerbRackHerbs_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "MS04_02_HerbRackHerbs_Albedo.png",
+        "Normal": "MS04_02_HerbRackHerbs_Normal.png",
+        "MetallicSmoothness": "MS04_02_HerbRackHerbs_MaskURP.png",
+        "Occlusion": "MS04_02_HerbRackHerbs_MaskURP.png (G)",
+        "ORM": "MS04_02_HerbRackHerbs_ORM.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "MS04_02_HerbRackHerbs_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": true,
+  "sockets_blender_xyz": {
+    "Socket_Front": [
+      0.0,
+      -0.87,
+      0.0
+    ],
+    "Socket_ShelfTop": [
+      0.0,
+      0.0,
+      0.8
+    ]
+  },
+  "sockets_fbx_reimport_xyz": {
+    "Socket_Front.001": [
+      0.0,
+      -0.87,
+      0.0
+    ],
+    "Socket_ShelfTop.001": [
+      0.0,
+      0.0,
+      0.8
+    ]
+  },
+  "fbx_objects": [
+    "MS04_02_HerbRackHerbs.001",
+    "MS04_02_HerbRackHerbs_Collision.001",
+    "MS04_02_HerbRackHerbs_Detail_Small_LOD0.001",
+    "MS04_02_HerbRackHerbs_Detail_Small_LOD1.001",
+    "MS04_02_HerbRackHerbs_Detail_Small_LOD2.001",
+    "MS04_02_HerbRackHerbs_LOD0.001",
+    "MS04_02_HerbRackHerbs_LOD1.001",
+    "MS04_02_HerbRackHerbs_LOD2.001",
+    "Socket_Front.001",
+    "Socket_ShelfTop.001"
+  ],
+  "glb": "MS04_02_HerbRackHerbs_v001.glb",
+  "interface": {
+    "shelf_top_m": 0.8,
+    "hang_pole_m": 1.9
+  },
+  "modeling_method": "procedural mesh construction (art/source/a1-creek-stall-gate-c/ms04.py on the village-houses-b kit: cr_parts bamboo culms and lashings, vh_court trays and baskets, vl_lived corn); procedural shaders baked to one 1024 atlas",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": {
+        "p10": 49.4,
+        "median": 79.0,
+        "p90": 110.0,
+        "area_m2": 21.7
+      },
+      "inside_or_covered": null,
+      "atlas_px": 1024,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": null,
+  "reference": "art/references/MS04/prompt.txt (three-view MS04-cand-2; sizes from the work pack)",
+  "unity_import_verified": "see art/previews/a1-creek-stall-gate-c/unity/report.txt",
+  "based_on": "concept 3 (right, the bamboo rack hung with herb bundles) and the MS04 sizes; materials and part builders from art/source/village-houses-b/ (Josh)",
+  "textures_note": "baked atlas: Albedo (sRGB), Normal (OpenGL +Y), ORM (R AO, G roughness, B metallic), MaskURP (R metallic, G AO, A smoothness)"
+}

@@ -1,0 +1,158 @@
+{
+  "asset": "MS04_02_HerbRackHerbs",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -1.2859,
+          -0.6,
+          0.0
+        ],
+        "max": [
+          1.31,
+          0.5202,
+          1.9776
+        ],
+        "limit_m": [
+          2.62,
+          1.2,
+          2.05
+        ],
+        "note": "footprint centred on the origin; height includes grass on the tread"
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 0.02028
+      }
+    },
+    {
+      "check": "size_2p5_1_2",
+      "pass": true,
+      "detail": {
+        "dims_m": [
+          2.596,
+          1.12,
+          1.978
+        ],
+        "design_m": [
+          2.5,
+          1.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "check": "hanging_goods_clear_of_shelf",
+      "pass": true,
+      "detail": {
+        "lowest_hanging_m": 1.177,
+        "shelf_top_m": 0.8
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 109490,
+          "LOD1": 54745,
+          "LOD2": 16422
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.15,
+        "per_group": {
+          "Wood": {
+            "LOD0": 71182,
+            "LOD1": 35591,
+            "LOD2": 10676
+          },
+          "Detail_Small": {
+            "LOD0": 38308,
+            "LOD1": 19154,
+            "LOD2": 5746
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          2.5959,
+          1.1202,
+          1.9776
+        ],
+        "blend_dims_m": [
+          2.5959,
+          1.1202,
+          1.9776
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 4e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "MS04_02_HerbRackHerbs.001",
+        "MS04_02_HerbRackHerbs_Collision.001",
+        "MS04_02_HerbRackHerbs_Detail_Small_LOD0.001",
+        "MS04_02_HerbRackHerbs_Detail_Small_LOD1.001",
+        "MS04_02_HerbRackHerbs_Detail_Small_LOD2.001",
+        "MS04_02_HerbRackHerbs_LOD0.001",
+        "MS04_02_HerbRackHerbs_LOD1.001",
+        "MS04_02_HerbRackHerbs_LOD2.001",
+        "Socket_Front.001",
+        "Socket_ShelfTop.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {
+        "Socket_Front.001": [
+          0.0,
+          -0.87,
+          0.0
+        ],
+        "Socket_ShelfTop.001": [
+          0.0,
+          0.0,
+          0.8
+        ]
+      }
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": "collision mesh present"
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 9034412
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 194,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}

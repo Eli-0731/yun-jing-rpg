@@ -1,0 +1,178 @@
+{
+  "asset": "DK01_01_CreekPlatform",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -1.1031,
+          -1.4988,
+          -0.72
+        ],
+        "max": [
+          1.1156,
+          1.6584,
+          0.675
+        ],
+        "box_m": [
+          [
+            -1.2,
+            -1.75,
+            -0.72
+          ],
+          [
+            1.2,
+            1.85,
+            0.7100000000000001
+          ]
+        ]
+      }
+    },
+    {
+      "check": "lowest_point_at_design_z",
+      "pass": true,
+      "detail": {
+        "min_z": -0.72,
+        "design_min_z": -0.72,
+        "largest_clamp_m": 0.00111
+      }
+    },
+    {
+      "check": "deck_top_0p4_above_water",
+      "pass": true,
+      "detail": {
+        "deck_heights_m": [
+          0.395,
+          0.392,
+          0.395,
+          0.399,
+          0.398,
+          0.399,
+          0.398,
+          0.396,
+          0.397
+        ],
+        "design_m": 0.4,
+        "tolerance_m": 0.03,
+        "probes": "board centres 1, 3, 5 at y -1, 0, 1"
+      }
+    },
+    {
+      "check": "deck_3_by_1p5",
+      "pass": true,
+      "detail": {
+        "deck_length_y_m": 2.991,
+        "deck_width_x_m": 1.502,
+        "design": [
+          3.0,
+          1.5
+        ],
+        "note": "measured on the deck layer only (z within the board thickness); bank stone, pebbles and grass reach wider"
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 21952,
+          "LOD1": 10976,
+          "LOD2": 3290
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.15,
+        "per_group": {
+          "Wood": {
+            "LOD0": 17784,
+            "LOD1": 8892,
+            "LOD2": 2666
+          },
+          "Stone": {
+            "LOD0": 3500,
+            "LOD1": 1750,
+            "LOD2": 524
+          },
+          "Detail_Small": {
+            "LOD0": 668,
+            "LOD1": 334,
+            "LOD2": 100
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          2.2186,
+          3.1572,
+          1.395
+        ],
+        "blend_dims_m": [
+          2.2186,
+          3.1572,
+          1.395
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 3e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "DK01_01_CreekPlatform.001",
+        "DK01_01_CreekPlatform_Collision.001",
+        "DK01_01_CreekPlatform_Detail_Small_LOD0.001",
+        "DK01_01_CreekPlatform_Detail_Small_LOD1.001",
+        "DK01_01_CreekPlatform_Detail_Small_LOD2.001",
+        "DK01_01_CreekPlatform_LOD0.001",
+        "DK01_01_CreekPlatform_LOD1.001",
+        "DK01_01_CreekPlatform_LOD2.001",
+        "Socket_LandEnd.001",
+        "Socket_WaterEnd.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {
+        "Socket_LandEnd.001": [
+          0.0,
+          1.5,
+          0.4
+        ],
+        "Socket_WaterEnd.001": [
+          0.0,
+          -1.5,
+          0.4
+        ]
+      }
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": "collision mesh present"
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 1538052
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 142,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}

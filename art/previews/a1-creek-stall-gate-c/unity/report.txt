@@ -1,0 +1,94 @@
+Unity 6000.3.28f1, pipeline URP
+PASS DK01_01_CreekPlatform: imported size 2.219 x 3.157 x 1.395 m matches model_info 2.2186 x 3.1572 x 1.395 within 2 cm
+PASS DK01_01_CreekPlatform: lowest point at y = -0.720 (model_info -0.720; 0 = origin on the ground, DK01: z = 0 is the water surface)
+PASS DK01_01_CreekPlatform: triangles LOD0/1/2 = 21952 / 10976 / 3290 (50% / 15%), model_info 21952 / 10976 / 3290
+PASS DK01_01_CreekPlatform: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS DK01_01_CreekPlatform: 1 URP Lit materials (DK01_01_CreekPlatform_Main), every one with base, normal and mask maps
+PASS DK01_01_CreekPlatform: baked atlases DK01_01_CreekPlatform_Albedo 1024 (imported 1024) (model_info 1024: 1024 for a prop, 2048 for the gate, larger than a person)
+PASS DK01_01_CreekPlatform: DK01_01_CreekPlatform_Collision imported as a MeshCollider (36 triangles)
+PASS DK01_01_CreekPlatform: a ray from behind (+Z) at x = 0.0, y = 0.2 m stops on the collider at z = 1.50
+PASS DK01_02_CreekPlatformStep: imported size 2.218 x 3.597 x 1.394 m matches model_info 2.2181 x 3.5971 x 1.394 within 2 cm
+PASS DK01_02_CreekPlatformStep: lowest point at y = -0.720 (model_info -0.720; 0 = origin on the ground, DK01: z = 0 is the water surface)
+PASS DK01_02_CreekPlatformStep: triangles LOD0/1/2 = 27614 / 13807 / 4139 (50% / 15%), model_info 27614 / 13807 / 4139
+PASS DK01_02_CreekPlatformStep: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS DK01_02_CreekPlatformStep: 1 URP Lit materials (DK01_02_CreekPlatformStep_Main), every one with base, normal and mask maps
+PASS DK01_02_CreekPlatformStep: baked atlases DK01_02_CreekPlatformStep_Albedo 1024 (imported 1024) (model_info 1024: 1024 for a prop, 2048 for the gate, larger than a person)
+PASS DK01_02_CreekPlatformStep: DK01_02_CreekPlatformStep_Collision imported as a MeshCollider (48 triangles)
+PASS DK01_02_CreekPlatformStep: a ray from behind (+Z) at x = 0.0, y = 0.2 m stops on the collider at z = 1.50
+PASS GT01_01_YardGate: imported size 2.900 x 1.622 x 2.597 m matches model_info 2.9 x 1.622 x 2.5973 within 2 cm
+PASS GT01_01_YardGate: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS GT01_01_YardGate: triangles LOD0/1/2 = 28758 / 14379 / 4269 (50% / 15%), model_info 28758 / 14379 / 4269
+PASS GT01_01_YardGate: objects per LOD 4 / 4 / 4 (model_info 4 / 4 / 4)
+PASS GT01_01_YardGate: 2 URP Lit materials (GT01_01_YardGate_Main, GT01_01_YardGate_RoofTiles), every one with base, normal and mask maps
+PASS GT01_01_YardGate: baked atlases GT01_01_YardGate_Albedo 2048 (imported 1024) (model_info 2048: 1024 for a prop, 2048 for the gate, larger than a person)
+PASS GT01_01_YardGate: GT01_01_YardGate_Collision imported as a MeshCollider (60 triangles)
+PASS GT01_01_YardGate: a ray from behind (+Z) at x = -1.2, y = 0.2 m stops on the collider at z = 0.31
+PASS GT01_01_YardGate: two leaves on their hinges: GT01_01_YardGate_DoorL_LOD0 at (-0.764, 0.000, 0.050), rest angle 0 deg about Y; GT01_01_YardGate_DoorR_LOD0 at (0.764, 0.000, 0.050), rest angle 62 deg about Y
+PASS GT01_01_YardGate: GT01_01_YardGate_DoorL_LOD0 swings about its hinge: shut 0.78 x 0.10 m, opened 90 deg into the yard 0.10 x 0.78 m (reaches z = 0.81)
+PASS GT01_01_YardGate: GT01_01_YardGate_DoorR_LOD0 swings about its hinge: shut 0.78 x 0.10 m, opened 90 deg into the yard 0.10 x 0.78 m (reaches z = 0.81)
+PASS GT01_02_YardGateShut: imported size 2.900 x 1.622 x 2.597 m matches model_info 2.9 x 1.622 x 2.5973 within 2 cm
+PASS GT01_02_YardGateShut: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS GT01_02_YardGateShut: triangles LOD0/1/2 = 28802 / 14402 / 4276 (50% / 15%), model_info 28802 / 14402 / 4276
+PASS GT01_02_YardGateShut: objects per LOD 4 / 4 / 4 (model_info 4 / 4 / 4)
+PASS GT01_02_YardGateShut: 2 URP Lit materials (GT01_02_YardGateShut_Main, GT01_02_YardGateShut_RoofTiles), every one with base, normal and mask maps
+PASS GT01_02_YardGateShut: baked atlases GT01_02_YardGateShut_Albedo 2048 (imported 1024) (model_info 2048: 1024 for a prop, 2048 for the gate, larger than a person)
+PASS GT01_02_YardGateShut: GT01_02_YardGateShut_Collision imported as a MeshCollider (60 triangles)
+PASS GT01_02_YardGateShut: a ray from behind (+Z) at x = -1.2, y = 0.2 m stops on the collider at z = 0.31
+PASS GT01_02_YardGateShut: two leaves on their hinges: GT01_02_YardGateShut_DoorL_LOD0 at (-0.764, 0.000, 0.050), rest angle 0 deg about Y; GT01_02_YardGateShut_DoorR_LOD0 at (0.764, 0.000, 0.050), rest angle 0 deg about Y
+PASS GT01_02_YardGateShut: GT01_02_YardGateShut_DoorL_LOD0 swings about its hinge: shut 0.78 x 0.10 m, opened 90 deg into the yard 0.10 x 0.78 m (reaches z = 0.81)
+PASS GT01_02_YardGateShut: GT01_02_YardGateShut_DoorR_LOD0 swings about its hinge: shut 0.78 x 0.10 m, opened 90 deg into the yard 0.10 x 0.78 m (reaches z = 0.81)
+PASS GT01_03_YardGateOld: imported size 2.900 x 1.622 x 2.640 m matches model_info 2.9 x 1.622 x 2.6398 within 2 cm
+PASS GT01_03_YardGateOld: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS GT01_03_YardGateOld: triangles LOD0/1/2 = 28806 / 14404 / 4276 (50% / 15%), model_info 28806 / 14404 / 4276
+PASS GT01_03_YardGateOld: objects per LOD 4 / 4 / 4 (model_info 4 / 4 / 4)
+PASS GT01_03_YardGateOld: 2 URP Lit materials (GT01_03_YardGateOld_Main, GT01_03_YardGateOld_RoofTiles), every one with base, normal and mask maps
+PASS GT01_03_YardGateOld: baked atlases GT01_03_YardGateOld_Albedo 2048 (imported 1024) (model_info 2048: 1024 for a prop, 2048 for the gate, larger than a person)
+PASS GT01_03_YardGateOld: GT01_03_YardGateOld_Collision imported as a MeshCollider (60 triangles)
+PASS GT01_03_YardGateOld: a ray from behind (+Z) at x = -1.2, y = 0.2 m stops on the collider at z = 0.31
+PASS GT01_03_YardGateOld: two leaves on their hinges: GT01_03_YardGateOld_DoorL_LOD0 at (-0.764, 0.000, 0.050), rest angle -12 deg about Y; GT01_03_YardGateOld_DoorR_LOD0 at (0.764, 0.000, 0.050), rest angle 24 deg about Y
+PASS GT01_03_YardGateOld: GT01_03_YardGateOld_DoorL_LOD0 swings about its hinge: shut 0.78 x 0.10 m, opened 90 deg into the yard 0.10 x 0.78 m (reaches z = 0.81)
+PASS GT01_03_YardGateOld: GT01_03_YardGateOld_DoorR_LOD0 swings about its hinge: shut 0.78 x 0.10 m, opened 90 deg into the yard 0.10 x 0.78 m (reaches z = 0.81)
+PASS GT01_04_YardGateHung: imported size 2.900 x 1.622 x 2.597 m matches model_info 2.9 x 1.622 x 2.5973 within 2 cm
+PASS GT01_04_YardGateHung: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS GT01_04_YardGateHung: triangles LOD0/1/2 = 42462 / 21232 / 6326 (50% / 15%), model_info 42462 / 21232 / 6326
+PASS GT01_04_YardGateHung: objects per LOD 4 / 4 / 4 (model_info 4 / 4 / 4)
+PASS GT01_04_YardGateHung: 2 URP Lit materials (GT01_04_YardGateHung_Main, GT01_04_YardGateHung_RoofTiles), every one with base, normal and mask maps
+PASS GT01_04_YardGateHung: baked atlases GT01_04_YardGateHung_Albedo 2048 (imported 1024) (model_info 2048: 1024 for a prop, 2048 for the gate, larger than a person)
+PASS GT01_04_YardGateHung: GT01_04_YardGateHung_Collision imported as a MeshCollider (60 triangles)
+PASS GT01_04_YardGateHung: a ray from behind (+Z) at x = -1.2, y = 0.2 m stops on the collider at z = 0.31
+PASS GT01_04_YardGateHung: two leaves on their hinges: GT01_04_YardGateHung_DoorL_LOD0 at (-0.764, 0.000, 0.050), rest angle -80 deg about Y; GT01_04_YardGateHung_DoorR_LOD0 at (0.764, 0.000, 0.050), rest angle 78 deg about Y
+PASS GT01_04_YardGateHung: GT01_04_YardGateHung_DoorL_LOD0 swings about its hinge: shut 0.78 x 0.10 m, opened 90 deg into the yard 0.10 x 0.78 m (reaches z = 0.81)
+PASS GT01_04_YardGateHung: GT01_04_YardGateHung_DoorR_LOD0 swings about its hinge: shut 0.78 x 0.10 m, opened 90 deg into the yard 0.10 x 0.78 m (reaches z = 0.81)
+PASS MS04_01_HerbRack: imported size 2.605 x 1.120 x 1.995 m matches model_info 2.6049 x 1.1202 x 1.995 within 2 cm
+PASS MS04_01_HerbRack: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS MS04_01_HerbRack: triangles LOD0/1/2 = 110452 / 55226 / 16566 (50% / 15%), model_info 110452 / 55226 / 16566
+PASS MS04_01_HerbRack: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS MS04_01_HerbRack: 1 URP Lit materials (MS04_01_HerbRack_Main), every one with base, normal and mask maps
+PASS MS04_01_HerbRack: baked atlases MS04_01_HerbRack_Albedo 1024 (imported 1024) (model_info 1024: 1024 for a prop, 2048 for the gate, larger than a person)
+PASS MS04_01_HerbRack: MS04_01_HerbRack_Collision imported as a MeshCollider (12 triangles)
+PASS MS04_01_HerbRack: a ray from behind (+Z) at x = 0.0, y = 0.2 m stops on the collider at z = 0.52
+PASS MS04_02_HerbRackHerbs: imported size 2.596 x 1.120 x 1.978 m matches model_info 2.5959 x 1.1202 x 1.9776 within 2 cm
+PASS MS04_02_HerbRackHerbs: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS MS04_02_HerbRackHerbs: triangles LOD0/1/2 = 109490 / 54745 / 16422 (50% / 15%), model_info 109490 / 54745 / 16422
+PASS MS04_02_HerbRackHerbs: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS MS04_02_HerbRackHerbs: 1 URP Lit materials (MS04_02_HerbRackHerbs_Main), every one with base, normal and mask maps
+PASS MS04_02_HerbRackHerbs: baked atlases MS04_02_HerbRackHerbs_Albedo 1024 (imported 1024) (model_info 1024: 1024 for a prop, 2048 for the gate, larger than a person)
+PASS MS04_02_HerbRackHerbs: MS04_02_HerbRackHerbs_Collision imported as a MeshCollider (12 triangles)
+PASS MS04_02_HerbRackHerbs: a ray from behind (+Z) at x = 0.0, y = 0.2 m stops on the collider at z = 0.52
+PASS MS04_03_HerbRackChilli: imported size 2.540 x 1.120 x 1.987 m matches model_info 2.5401 x 1.1202 x 1.9867 within 2 cm
+PASS MS04_03_HerbRackChilli: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS MS04_03_HerbRackChilli: triangles LOD0/1/2 = 109586 / 54792 / 16436 (50% / 15%), model_info 109586 / 54792 / 16436
+PASS MS04_03_HerbRackChilli: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS MS04_03_HerbRackChilli: 1 URP Lit materials (MS04_03_HerbRackChilli_Main), every one with base, normal and mask maps
+PASS MS04_03_HerbRackChilli: baked atlases MS04_03_HerbRackChilli_Albedo 1024 (imported 1024) (model_info 1024: 1024 for a prop, 2048 for the gate, larger than a person)
+PASS MS04_03_HerbRackChilli: MS04_03_HerbRackChilli_Collision imported as a MeshCollider (12 triangles)
+PASS MS04_03_HerbRackChilli: a ray from behind (+Z) at x = 0.0, y = 0.2 m stops on the collider at z = 0.52
+PASS MS04_04_HerbRackClosed: imported size 2.573 x 1.159 x 1.978 m matches model_info 2.5729 x 1.1585 x 1.978 within 2 cm
+PASS MS04_04_HerbRackClosed: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS MS04_04_HerbRackClosed: triangles LOD0/1/2 = 80112 / 40055 / 12015 (50% / 15%), model_info 80112 / 40055 / 12015
+PASS MS04_04_HerbRackClosed: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS MS04_04_HerbRackClosed: 1 URP Lit materials (MS04_04_HerbRackClosed_Main), every one with base, normal and mask maps
+PASS MS04_04_HerbRackClosed: baked atlases MS04_04_HerbRackClosed_Albedo 1024 (imported 1024) (model_info 1024: 1024 for a prop, 2048 for the gate, larger than a person)
+PASS MS04_04_HerbRackClosed: MS04_04_HerbRackClosed_Collision imported as a MeshCollider (12 triangles)
+PASS MS04_04_HerbRackClosed: a ray from behind (+Z) at x = 0.0, y = 0.2 m stops on the collider at z = 0.52
+INFO renders written to art/previews/a1-creek-stall-gate-c/unity

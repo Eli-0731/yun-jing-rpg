@@ -1,0 +1,222 @@
+{
+  "asset": "GT01_04_YardGateHung",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -1.45,
+          -0.811,
+          0.0
+        ],
+        "max": [
+          1.45,
+          0.811,
+          2.5973
+        ],
+        "box_m": [
+          [
+            -1.48,
+            -0.9,
+            0.0
+          ],
+          [
+            1.48,
+            0.95,
+            2.68
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 0.01007
+      }
+    },
+    {
+      "check": "height_2p6",
+      "pass": true,
+      "detail": {
+        "top_m": 2.597,
+        "design_m": 2.6
+      }
+    },
+    {
+      "check": "opening_1p6",
+      "pass": true,
+      "detail": {
+        "clear_opening_m": 1.6,
+        "posts_centres_x_m": [
+          -0.9,
+          0.9
+        ]
+      }
+    },
+    {
+      "check": "leaves_separate_objects_on_hinges",
+      "pass": true,
+      "detail": {
+        "DoorL": [
+          -0.764,
+          0.05,
+          0.0
+        ],
+        "DoorR": [
+          0.764,
+          0.05,
+          0.0
+        ]
+      }
+    },
+    {
+      "check": "wall_ends_at_r01_interface",
+      "pass": true,
+      "detail": {
+        "min_x": -1.45,
+        "max_x": 1.45,
+        "wall_x": 1.45
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 42462,
+          "LOD1": 21232,
+          "LOD2": 6326
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.149,
+        "per_group": {
+          "Stone": {
+            "LOD0": 13952,
+            "LOD1": 6976,
+            "LOD2": 2092
+          },
+          "Wood": {
+            "LOD0": 5058,
+            "LOD1": 2530,
+            "LOD2": 760
+          },
+          "DoorL": {
+            "LOD0": 3540,
+            "LOD1": 1770,
+            "LOD2": 530
+          },
+          "DoorR": {
+            "LOD0": 3540,
+            "LOD1": 1770,
+            "LOD2": 530
+          },
+          "Detail_Small": {
+            "LOD0": 14548,
+            "LOD1": 7274,
+            "LOD2": 2182
+          },
+          "Roof": {
+            "LOD0": 1824,
+            "LOD1": 912,
+            "LOD2": 232
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          2.9,
+          1.622,
+          2.5973
+        ],
+        "blend_dims_m": [
+          2.9,
+          1.622,
+          2.5973
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 2e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "GT01_04_YardGateHung.001",
+        "GT01_04_YardGateHung_Collision.001",
+        "GT01_04_YardGateHung_Detail_Small_LOD0.001",
+        "GT01_04_YardGateHung_Detail_Small_LOD1.001",
+        "GT01_04_YardGateHung_Detail_Small_LOD2.001",
+        "GT01_04_YardGateHung_DoorL_LOD0.001",
+        "GT01_04_YardGateHung_DoorL_LOD1.001",
+        "GT01_04_YardGateHung_DoorL_LOD2.001",
+        "GT01_04_YardGateHung_DoorR_LOD0.001",
+        "GT01_04_YardGateHung_DoorR_LOD1.001",
+        "GT01_04_YardGateHung_DoorR_LOD2.001",
+        "GT01_04_YardGateHung_LOD0.001",
+        "GT01_04_YardGateHung_LOD1.001",
+        "GT01_04_YardGateHung_LOD2.001",
+        "Socket_Lane.001",
+        "Socket_Wall_L.001",
+        "Socket_Wall_R.001",
+        "Socket_Yard.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {
+        "Socket_Lane.001": [
+          0.0,
+          -0.6,
+          0.0
+        ],
+        "Socket_Wall_L.001": [
+          -1.45,
+          0.0,
+          0.0
+        ],
+        "Socket_Wall_R.001": [
+          1.45,
+          0.0,
+          0.0
+        ],
+        "Socket_Yard.001": [
+          0.0,
+          0.9,
+          -0.0
+        ]
+      }
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": "collision mesh present"
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 4289480
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 276,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}
