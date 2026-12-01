@@ -1,0 +1,304 @@
+{
+  "asset": "PV01_03_CreeksidePavilionRect",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "PV01_03_CreeksidePavilionRect_Detail_Small"
+  ],
+  "name_zh": "長方形歇山涼亭",
+  "slot": "A1_QingxiVillage_Pavilion",
+  "note": "長方形歇山涼亭（溪邊，照概念圖 1；三視圖 PV01-rect-cand-3）：工作包寫六角，但概念圖 1 的溪邊亭是長方形歇山頂，所以多做這一件讓核心組選；PV01_01 六角照工作包保留。台基 4.4 × 3.0 m、高 0.45 m（亂石芯、四周條石與角石、鋪石板），前面左跨三級石階。六根 0.26 m 圓木柱（前三後三，開間 1.88 m、進深 1.9 m）立在鼓形石礎上，柱頭額枋一圈，每跨穿枋下一排掛落；五跨矮欄杆內側有木板座，左前跨敞開。屋頂單簷歇山：簷口 5.4 × 3.5 m、高 2.85 m，四個屋角往上往外翹；前後坡到正脊 3.70 m，兩端的歇山坡上到 x = ±1.65 m 的小山花（木板、博風板、懸魚）；VL 筒瓦板瓦逐列鋪四個坡（共用 VL 瓦片貼圖、苔多一點），下有望板、椽子、封簷板；四條戧脊加圓脊瓦、角上捲起，兩側垂脊，正脊兩端捲尾（到約 4.2 m）。亭中石桌、三個石鼓凳。材質同 PV01（Josh 的 VL／VH 民居：舊木、長苔的石頭、VL 瓦，柱子是帶紅褐的舊木）。碰撞：台基、台階、六柱、五跨欄杆、石桌。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 49606,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 3
+    },
+    "LOD1": {
+      "triangles": 24803,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 3
+    },
+    "LOD2": {
+      "triangles": 6922,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 3
+    }
+  },
+  "texture_resolution_px": {
+    "PV01_03_CreeksidePavilionRect_Stone_Albedo.png": [
+      2048,
+      2048
+    ],
+    "PV01_03_CreeksidePavilionRect_Stone_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "PV01_03_CreeksidePavilionRect_Stone_Normal.png": [
+      2048,
+      2048
+    ],
+    "PV01_03_CreeksidePavilionRect_Stone_ORM.png": [
+      2048,
+      2048
+    ],
+    "PV01_03_CreeksidePavilionRect_Wood_Albedo.png": [
+      2048,
+      2048
+    ],
+    "PV01_03_CreeksidePavilionRect_Wood_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "PV01_03_CreeksidePavilionRect_Wood_Normal.png": [
+      2048,
+      2048
+    ],
+    "PV01_03_CreeksidePavilionRect_Wood_ORM.png": [
+      2048,
+      2048
+    ],
+    "VL_RoofTiles_BaseColor.png": [
+      1024,
+      1024
+    ],
+    "VL_RoofTiles_MetallicSmoothness.png": [
+      1024,
+      1024
+    ],
+    "VL_RoofTiles_Normal.png": [
+      1024,
+      1024
+    ],
+    "VL_RoofTiles_Roughness.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "the pavilion's centre at ground level (z = 0 under the platform), entrance steps toward -Y",
+  "dimensions_m": [
+    6.1257,
+    4.5747,
+    4.2326
+  ],
+  "bounds_min_m": [
+    -3.0628,
+    -2.4619,
+    0.0
+  ],
+  "bounds_max_m": [
+    3.0628,
+    2.1128,
+    4.2326
+  ],
+  "size_limit_m": [
+    6.3,
+    4.8,
+    4.3
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        6.1257,
+        4.5747,
+        4.2326
+      ],
+      "min": [
+        -3.0628,
+        -2.4619,
+        0.0
+      ],
+      "max": [
+        3.0628,
+        2.1128,
+        4.2326
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        5.0709,
+        3.6305,
+        0.2588
+      ],
+      "min": [
+        -2.5288,
+        -1.8609,
+        0.0
+      ],
+      "max": [
+        2.5421,
+        1.7696,
+        0.2588
+      ]
+    }
+  },
+  "lods": {
+    "Stone": {
+      "LOD0": 17480,
+      "LOD1": 8740,
+      "LOD2": 2622
+    },
+    "Wood": {
+      "LOD0": 21176,
+      "LOD1": 10588,
+      "LOD2": 3176
+    },
+    "Detail_Small": {
+      "LOD0": 1254,
+      "LOD1": 627,
+      "LOD2": 188
+    },
+    "Roof": {
+      "LOD0": 9696,
+      "LOD1": 4848,
+      "LOD2": 936
+    }
+  },
+  "lod_totals": {
+    "LOD0": 49606,
+    "LOD1": 24803,
+    "LOD2": 6922
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_PV01_03_CreeksidePavilionRect_RoofTiles",
+    "M_PV01_03_CreeksidePavilionRect_Stone",
+    "M_PV01_03_CreeksidePavilionRect_Wood"
+  ],
+  "textures": [
+    "PV01_03_CreeksidePavilionRect_Stone_Albedo.png",
+    "PV01_03_CreeksidePavilionRect_Stone_MaskURP.png",
+    "PV01_03_CreeksidePavilionRect_Stone_Normal.png",
+    "PV01_03_CreeksidePavilionRect_Stone_ORM.png",
+    "PV01_03_CreeksidePavilionRect_Wood_Albedo.png",
+    "PV01_03_CreeksidePavilionRect_Wood_MaskURP.png",
+    "PV01_03_CreeksidePavilionRect_Wood_Normal.png",
+    "PV01_03_CreeksidePavilionRect_Wood_ORM.png",
+    "VL_RoofTiles_BaseColor.png",
+    "VL_RoofTiles_MetallicSmoothness.png",
+    "VL_RoofTiles_Normal.png",
+    "VL_RoofTiles_Roughness.png"
+  ],
+  "texture_size_px": 2048,
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_PV01_03_CreeksidePavilionRect_RoofTiles": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "VL_RoofTiles_BaseColor.png",
+        "Normal": "VL_RoofTiles_Normal.png",
+        "MetallicSmoothness": "VL_RoofTiles_MetallicSmoothness.png",
+        "uv": "own (tile cells, shared VL texture)"
+      },
+      "M_PV01_03_CreeksidePavilionRect_Stone": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "PV01_03_CreeksidePavilionRect_Stone_Albedo.png",
+        "Normal": "PV01_03_CreeksidePavilionRect_Stone_Normal.png",
+        "MetallicSmoothness": "PV01_03_CreeksidePavilionRect_Stone_MaskURP.png",
+        "Occlusion": "PV01_03_CreeksidePavilionRect_Stone_MaskURP.png (G)",
+        "ORM": "PV01_03_CreeksidePavilionRect_Stone_ORM.png"
+      },
+      "M_PV01_03_CreeksidePavilionRect_Wood": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "PV01_03_CreeksidePavilionRect_Wood_Albedo.png",
+        "Normal": "PV01_03_CreeksidePavilionRect_Wood_Normal.png",
+        "MetallicSmoothness": "PV01_03_CreeksidePavilionRect_Wood_MaskURP.png",
+        "Occlusion": "PV01_03_CreeksidePavilionRect_Wood_MaskURP.png (G)",
+        "ORM": "PV01_03_CreeksidePavilionRect_Wood_ORM.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "PV01_03_CreeksidePavilionRect_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": true,
+  "sockets_blender_xyz": {
+    "Socket_Entrance": [
+      -0.94,
+      -2.46,
+      0.0
+    ],
+    "Socket_Centre": [
+      0.0,
+      0.0,
+      0.45
+    ]
+  },
+  "sockets_fbx_reimport_xyz": {
+    "Socket_Centre.001": [
+      0.0,
+      0.0,
+      0.45
+    ],
+    "Socket_Entrance.001": [
+      -0.94,
+      -2.46,
+      0.0
+    ]
+  },
+  "fbx_objects": [
+    "PV01_03_CreeksidePavilionRect.001",
+    "PV01_03_CreeksidePavilionRect_Collision.001",
+    "PV01_03_CreeksidePavilionRect_Detail_Small_LOD0.001",
+    "PV01_03_CreeksidePavilionRect_Detail_Small_LOD1.001",
+    "PV01_03_CreeksidePavilionRect_Detail_Small_LOD2.001",
+    "PV01_03_CreeksidePavilionRect_LOD0.001",
+    "PV01_03_CreeksidePavilionRect_LOD1.001",
+    "PV01_03_CreeksidePavilionRect_LOD2.001",
+    "Socket_Centre.001",
+    "Socket_Entrance.001"
+  ],
+  "glb": "PV01_03_CreeksidePavilionRect_v001.glb",
+  "interface": {},
+  "modeling_method": "procedural mesh construction (art/source/a1-pavilion-cottage-c/pv01r.py on the village-houses-b kit: vl_roof tile strips laid on a hip-and-gable roof, cr_parts stones, vh_wood timber); procedural shaders baked to two 2048 atlases (Stone with the small Main parts, Wood); roof tiles on the shared 1024 VL tile texture (VL_Shared)",
+  "texel_density_px_per_m": {
+    "Stone": {
+      "visible": {
+        "p10": 166.5,
+        "median": 228.8,
+        "p90": 229.7,
+        "area_m2": 34.0
+      },
+      "inside_or_covered": {
+        "p10": 21.7,
+        "median": 56.1,
+        "p90": 218.5,
+        "area_m2": 87.8
+      },
+      "atlas_px": 2048,
+      "style_spec_target": "256 px/m for buildings"
+    },
+    "Wood": {
+      "visible": {
+        "p10": 127.3,
+        "median": 176.0,
+        "p90": 181.2,
+        "area_m2": 49.9
+      },
+      "inside_or_covered": {
+        "p10": 7.9,
+        "median": 43.2,
+        "p90": 124.8,
+        "area_m2": 88.9
+      },
+      "atlas_px": 2048,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": [
+    5242,
+    11371
+  ],
+  "reference": "art/references/PV01/prompt.txt (three-view PV01-rect-cand-3; sizes from the work pack)",
+  "unity_import_verified": "see art/previews/a1-pavilion-cottage-c/unity/report.txt",
+  "based_on": "concept 1 (creekside pavilion), three-view PV01-rect-cand-3 and the PV01 sizes; materials, tile cells and part builders from art/source/village-houses-b/ (Josh)",
+  "textures_note": "baked atlases: Albedo (sRGB), Normal (OpenGL +Y), ORM (R AO, G roughness, B metallic), MaskURP (R metallic, G AO, A smoothness); roof tiles: shared VL_RoofTiles_* (Josh)"
+}
