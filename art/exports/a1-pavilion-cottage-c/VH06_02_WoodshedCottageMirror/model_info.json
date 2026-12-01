@@ -1,0 +1,357 @@
+{
+  "asset": "VH06_02_WoodshedCottageMirror",
+  "version": "v002",
+  "minTier": "standard",
+  "detailObjects": [
+    "VH06_02_WoodshedCottageMirror_Detail_Small"
+  ],
+  "name_zh": "披簷柴屋小屋",
+  "slot": "A1_QingxiVillage_House",
+  "note": "披簷柴屋小屋第二種：VH06_01 左右對調，披簷在西側山牆、煙囪在東頭（和概念圖 6 同方向），門在窗的右邊，披簷口下多一根晾衣竹竿。其餘同 VH06_01。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 65476,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 4
+    },
+    "LOD1": {
+      "triangles": 32738,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 4
+    },
+    "LOD2": {
+      "triangles": 9385,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 4
+    }
+  },
+  "texture_resolution_px": {
+    "VH06_02_WoodshedCottageMirror_Albedo.png": [
+      2048,
+      2048
+    ],
+    "VH06_02_WoodshedCottageMirror_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "VH06_02_WoodshedCottageMirror_Normal.png": [
+      2048,
+      2048
+    ],
+    "VH06_02_WoodshedCottageMirror_ORM.png": [
+      2048,
+      2048
+    ],
+    "VH06_02_WoodshedCottageMirror_Stone_Albedo.png": [
+      2048,
+      2048
+    ],
+    "VH06_02_WoodshedCottageMirror_Stone_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "VH06_02_WoodshedCottageMirror_Stone_Normal.png": [
+      2048,
+      2048
+    ],
+    "VH06_02_WoodshedCottageMirror_Stone_ORM.png": [
+      2048,
+      2048
+    ],
+    "VH06_02_WoodshedCottageMirror_Wood_Albedo.png": [
+      2048,
+      2048
+    ],
+    "VH06_02_WoodshedCottageMirror_Wood_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "VH06_02_WoodshedCottageMirror_Wood_Normal.png": [
+      2048,
+      2048
+    ],
+    "VH06_02_WoodshedCottageMirror_Wood_ORM.png": [
+      2048,
+      2048
+    ],
+    "VL_RoofTiles_BaseColor.png": [
+      1024,
+      1024
+    ],
+    "VL_RoofTiles_MetallicSmoothness.png": [
+      1024,
+      1024
+    ],
+    "VL_RoofTiles_Normal.png": [
+      1024,
+      1024
+    ],
+    "VL_RoofTiles_Roughness.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "centre of the footprint (house + lean-to) at ground level, front (door and window) -Y",
+  "dimensions_m": [
+    6.8164,
+    5.2732,
+    4.985
+  ],
+  "bounds_min_m": [
+    -3.447,
+    -2.6412,
+    0.0
+  ],
+  "bounds_max_m": [
+    3.3693,
+    2.632,
+    4.985
+  ],
+  "size_limit_m": [
+    7.0,
+    5.45,
+    5.1
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        6.8164,
+        5.2732,
+        4.985
+      ],
+      "min": [
+        -3.447,
+        -2.6412,
+        0.0
+      ],
+      "max": [
+        3.3693,
+        2.632,
+        4.985
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        6.505,
+        5.0333,
+        1.8821
+      ],
+      "min": [
+        -3.2441,
+        -2.5037,
+        0.0
+      ],
+      "max": [
+        3.2608,
+        2.5295,
+        1.8821
+      ]
+    }
+  },
+  "lods": {
+    "Main": {
+      "LOD0": 1388,
+      "LOD1": 694,
+      "LOD2": 208
+    },
+    "Stone": {
+      "LOD0": 14496,
+      "LOD1": 7248,
+      "LOD2": 2174
+    },
+    "Wood": {
+      "LOD0": 25628,
+      "LOD1": 12814,
+      "LOD2": 3844
+    },
+    "Detail_Small": {
+      "LOD0": 5916,
+      "LOD1": 2958,
+      "LOD2": 887
+    },
+    "Roof": {
+      "LOD0": 18048,
+      "LOD1": 9024,
+      "LOD2": 2272
+    }
+  },
+  "lod_totals": {
+    "LOD0": 65476,
+    "LOD1": 32738,
+    "LOD2": 9385
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_VH06_02_WoodshedCottageMirror_Main",
+    "M_VH06_02_WoodshedCottageMirror_RoofTiles",
+    "M_VH06_02_WoodshedCottageMirror_Stone",
+    "M_VH06_02_WoodshedCottageMirror_Wood"
+  ],
+  "textures": [
+    "VH06_02_WoodshedCottageMirror_Albedo.png",
+    "VH06_02_WoodshedCottageMirror_MaskURP.png",
+    "VH06_02_WoodshedCottageMirror_Normal.png",
+    "VH06_02_WoodshedCottageMirror_ORM.png",
+    "VH06_02_WoodshedCottageMirror_Stone_Albedo.png",
+    "VH06_02_WoodshedCottageMirror_Stone_MaskURP.png",
+    "VH06_02_WoodshedCottageMirror_Stone_Normal.png",
+    "VH06_02_WoodshedCottageMirror_Stone_ORM.png",
+    "VH06_02_WoodshedCottageMirror_Wood_Albedo.png",
+    "VH06_02_WoodshedCottageMirror_Wood_MaskURP.png",
+    "VH06_02_WoodshedCottageMirror_Wood_Normal.png",
+    "VH06_02_WoodshedCottageMirror_Wood_ORM.png",
+    "VL_RoofTiles_BaseColor.png",
+    "VL_RoofTiles_MetallicSmoothness.png",
+    "VL_RoofTiles_Normal.png",
+    "VL_RoofTiles_Roughness.png"
+  ],
+  "texture_size_px": 2048,
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_VH06_02_WoodshedCottageMirror_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "VH06_02_WoodshedCottageMirror_Albedo.png",
+        "Normal": "VH06_02_WoodshedCottageMirror_Normal.png",
+        "MetallicSmoothness": "VH06_02_WoodshedCottageMirror_MaskURP.png",
+        "Occlusion": "VH06_02_WoodshedCottageMirror_MaskURP.png (G)",
+        "ORM": "VH06_02_WoodshedCottageMirror_ORM.png"
+      },
+      "M_VH06_02_WoodshedCottageMirror_RoofTiles": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "VL_RoofTiles_BaseColor.png",
+        "Normal": "VL_RoofTiles_Normal.png",
+        "MetallicSmoothness": "VL_RoofTiles_MetallicSmoothness.png",
+        "uv": "own (tile cells, shared VL texture)"
+      },
+      "M_VH06_02_WoodshedCottageMirror_Stone": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "VH06_02_WoodshedCottageMirror_Stone_Albedo.png",
+        "Normal": "VH06_02_WoodshedCottageMirror_Stone_Normal.png",
+        "MetallicSmoothness": "VH06_02_WoodshedCottageMirror_Stone_MaskURP.png",
+        "Occlusion": "VH06_02_WoodshedCottageMirror_Stone_MaskURP.png (G)",
+        "ORM": "VH06_02_WoodshedCottageMirror_Stone_ORM.png"
+      },
+      "M_VH06_02_WoodshedCottageMirror_Wood": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "VH06_02_WoodshedCottageMirror_Wood_Albedo.png",
+        "Normal": "VH06_02_WoodshedCottageMirror_Wood_Normal.png",
+        "MetallicSmoothness": "VH06_02_WoodshedCottageMirror_Wood_MaskURP.png",
+        "Occlusion": "VH06_02_WoodshedCottageMirror_Wood_MaskURP.png (G)",
+        "ORM": "VH06_02_WoodshedCottageMirror_Wood_ORM.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "VH06_02_WoodshedCottageMirror_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": true,
+  "sockets_blender_xyz": {
+    "Socket_Door": [
+      1.815,
+      -2.15,
+      0.3
+    ],
+    "Socket_Shed": [
+      -2.71,
+      0.0,
+      0.02
+    ]
+  },
+  "sockets_fbx_reimport_xyz": {
+    "Socket_Door.001": [
+      1.815,
+      -2.15,
+      0.3
+    ],
+    "Socket_Shed.001": [
+      -2.71,
+      0.0,
+      0.02
+    ]
+  },
+  "fbx_objects": [
+    "Socket_Door.001",
+    "Socket_Shed.001",
+    "VH06_02_WoodshedCottageMirror.001",
+    "VH06_02_WoodshedCottageMirror_Collision.001",
+    "VH06_02_WoodshedCottageMirror_Detail_Small_LOD0.001",
+    "VH06_02_WoodshedCottageMirror_Detail_Small_LOD1.001",
+    "VH06_02_WoodshedCottageMirror_Detail_Small_LOD2.001",
+    "VH06_02_WoodshedCottageMirror_LOD0.001",
+    "VH06_02_WoodshedCottageMirror_LOD1.001",
+    "VH06_02_WoodshedCottageMirror_LOD2.001"
+  ],
+  "glb": "VH06_02_WoodshedCottageMirror_v002.glb",
+  "interface": {
+    "ridge_m": 4.071,
+    "lean_to_m": 2.119
+  },
+  "modeling_method": "procedural mesh construction (art/source/a1-pavilion-cottage-c/vh06.py on the village-houses-b VH kit: vh_court walls and windows, vh_roof tiles, vh_wood timber and firewood); procedural shaders baked to three 2048 atlases (Main, Stone, Wood); roof tiles on the shared 1024 VL tile texture (VL_Shared)",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": {
+        "p10": 175.5,
+        "median": 246.4,
+        "p90": 246.4,
+        "area_m2": 38.3
+      },
+      "inside_or_covered": {
+        "p10": 20.9,
+        "median": 85.3,
+        "p90": 85.3,
+        "area_m2": 127.3
+      },
+      "atlas_px": 2048,
+      "style_spec_target": "256 px/m for buildings"
+    },
+    "Stone": {
+      "visible": {
+        "p10": 195.5,
+        "median": 269.6,
+        "p90": 270.3,
+        "area_m2": 38.3
+      },
+      "inside_or_covered": {
+        "p10": 65.4,
+        "median": 67.4,
+        "p90": 196.5,
+        "area_m2": 40.1
+      },
+      "atlas_px": 2048,
+      "style_spec_target": "256 px/m for buildings"
+    },
+    "Wood": {
+      "visible": {
+        "p10": 124.7,
+        "median": 132.2,
+        "p90": 133.5,
+        "area_m2": 78.7
+      },
+      "inside_or_covered": {
+        "p10": 5.6,
+        "median": 41.7,
+        "p90": 96.9,
+        "area_m2": 180.0
+      },
+      "atlas_px": 2048,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": [
+    10172,
+    17568
+  ],
+  "reference": "art/references/VH06/prompt.txt (three-view VH06-cand-2; sizes from the work pack)",
+  "unity_import_verified": "see art/previews/a1-pavilion-cottage-c/unity/report.txt",
+  "based_on": "three-view VH06-cand-2 and the work pack sizes; materials, tile cells and part builders from art/source/village-houses-b/ (Josh)",
+  "textures_note": "baked atlases: Albedo (sRGB), Normal (OpenGL +Y), ORM (R AO, G roughness, B metallic), MaskURP (R metallic, G AO, A smoothness); roof tiles: shared VL_RoofTiles_* (Josh)"
+}
