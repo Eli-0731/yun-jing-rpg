@@ -690,5 +690,566 @@
    "Detail_Stalks: stray stalks, off at the standard tier",
    "one side of the lower half is pulled away: the hollow shows five tied bundles, loose straw lies in front (the three-views drew this as a tied-back curtain; made as the work pack words it)"
   ]
+ },
+ "VG05": {
+  "id": "VG05",
+  "name": "Handcart",
+  "version": "v001",
+  "files": {
+   "fbx": "art/exports/yard-roadside-c/VG05_v001.fbx",
+   "glb": "art/exports/yard-roadside-c/VG05_v001.glb",
+   "blend": "art/source/yard-roadside-c/VG05_v001.blend"
+  },
+  "bake_device": "OPTIX",
+  "dimensions_xyz_m": [
+   2.144,
+   1.096,
+   0.93
+  ],
+  "body_dimensions_xyz_m": [
+   2.144,
+   1.096,
+   0.93
+  ],
+  "size_limit_xyz_m": [
+   2.2,
+   1.1,
+   1
+  ],
+  "within_limit": true,
+  "minTier": "standard",
+  "detailObjects": [],
+  "detailMeshes": [],
+  "lods": {
+   "LOD0": {
+    "triangles": 7740,
+    "triangles_without_detail": 7740,
+    "objects": 1,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "VG05_Albedo.png": [
+      1024,
+      1024
+     ],
+     "VG05_Normal.png": [
+      1024,
+      1024
+     ],
+     "VG05_ORM.png": [
+      1024,
+      1024
+     ],
+     "VG05_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD1": {
+    "triangles": 3870,
+    "triangles_without_detail": 3870,
+    "objects": 1,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "VG05_Albedo.png": [
+      1024,
+      1024
+     ],
+     "VG05_Normal.png": [
+      1024,
+      1024
+     ],
+     "VG05_ORM.png": [
+      1024,
+      1024
+     ],
+     "VG05_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD2": {
+    "triangles": 1160,
+    "triangles_without_detail": 1160,
+    "objects": 1,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "VG05_Albedo.png": [
+      1024,
+      1024
+     ],
+     "VG05_Normal.png": [
+      1024,
+      1024
+     ],
+     "VG05_ORM.png": [
+      1024,
+      1024
+     ],
+     "VG05_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   }
+  },
+  "objects": {
+   "Body": [
+    "VG05_Body_LOD0",
+    "VG05_Body_LOD1",
+    "VG05_Body_LOD2"
+   ]
+  },
+  "material": "M_VG05_Handcart",
+  "textures": "one set: Albedo (sRGB) / Normal (OpenGL, +Y) / ORM (R AO, G roughness, B metal) / MaskURP (R metal, G AO, A smoothness)",
+  "source_parts": 109,
+  "coplanar_lifted": 2,
+  "reference": "art/references/VG05/prompt.txt",
+  "origin": "footprint centre, bottom z = 0, front = -Y (Blender) / -Z (FBX, Unity)",
+  "collision": {
+   "mesh": "VG05_Collision",
+   "primitives": [
+    {
+     "type": "box",
+     "size_xyz_m": [
+      1.44,
+      1.1,
+      0.9
+     ],
+     "center_xyz_m": [
+      0.359,
+      0.0,
+      0.45
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "notes": [
+   "two long beams run the whole length and thin into the handles; four cross beams pass through them (tenon ends show); the bed is six separate planks",
+   "wheels: a turned hub with two iron bands, twelve tapered spokes, six felloes, an iron tyre and rivet heads; the axle runs through two blocks under the beams, a linchpin outside each hub",
+   "low rails: posts let into the beams, a side board, a top rail through the posts; a prop leg with two braces keeps the bed level",
+   "intact and empty; the collision box covers the bed and wheels, not the handles"
+  ]
+ },
+ "VG06": {
+  "id": "VG06",
+  "name": "CarryingPoleBaskets",
+  "version": "v001",
+  "files": {
+   "fbx": "art/exports/yard-roadside-c/VG06_v001.fbx",
+   "glb": "art/exports/yard-roadside-c/VG06_v001.glb",
+   "blend": "art/source/yard-roadside-c/VG06_v001.blend"
+  },
+  "bake_device": "OPTIX",
+  "dimensions_xyz_m": [
+   1.757,
+   0.48,
+   0.38
+  ],
+  "body_dimensions_xyz_m": [
+   1.757,
+   0.48,
+   0.38
+  ],
+  "size_limit_xyz_m": [
+   1.8,
+   0.5,
+   0.6
+  ],
+  "within_limit": true,
+  "minTier": "standard",
+  "detailObjects": [],
+  "detailMeshes": [],
+  "lods": {
+   "LOD0": {
+    "triangles": 7992,
+    "triangles_without_detail": 7992,
+    "objects": 1,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "VG06_Albedo.png": [
+      1024,
+      1024
+     ],
+     "VG06_Normal.png": [
+      1024,
+      1024
+     ],
+     "VG06_ORM.png": [
+      1024,
+      1024
+     ],
+     "VG06_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD1": {
+    "triangles": 3996,
+    "triangles_without_detail": 3996,
+    "objects": 1,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "VG06_Albedo.png": [
+      1024,
+      1024
+     ],
+     "VG06_Normal.png": [
+      1024,
+      1024
+     ],
+     "VG06_ORM.png": [
+      1024,
+      1024
+     ],
+     "VG06_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD2": {
+    "triangles": 1198,
+    "triangles_without_detail": 1198,
+    "objects": 1,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "VG06_Albedo.png": [
+      1024,
+      1024
+     ],
+     "VG06_Normal.png": [
+      1024,
+      1024
+     ],
+     "VG06_ORM.png": [
+      1024,
+      1024
+     ],
+     "VG06_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   }
+  },
+  "objects": {
+   "Body": [
+    "VG06_Body_LOD0",
+    "VG06_Body_LOD1",
+    "VG06_Body_LOD2"
+   ]
+  },
+  "material": "M_VG06_CarryingPoleBaskets",
+  "textures": "one set: Albedo (sRGB) / Normal (OpenGL, +Y) / ORM (R AO, G roughness, B metal) / MaskURP (R metal, G AO, A smoothness)",
+  "source_parts": 41,
+  "coplanar_lifted": 2,
+  "reference": "art/references/VG06/prompt.txt",
+  "origin": "footprint centre, bottom z = 0, front = -Y (Blender) / -Z (FBX, Unity)",
+  "collision": "none in the model",
+  "notes": [
+   "set down: the baskets stand on the ground, the pole lies across both rims and the cords hang slack",
+   "the weave is in the texture (the wall is a plain bowl with thickness); modelled: rim hoop with eight bindings, two split-bamboo strips crossing under the bottom, four cords per basket, the wraps round the pole, two pegs",
+   "the middle of the pole is painted paler and smoother (polished by the shoulder); bamboo nodes are painted"
+  ]
+ },
+ "VG07": {
+  "id": "VG07",
+  "name": "StoneMill",
+  "version": "v001",
+  "files": {
+   "fbx": "art/exports/yard-roadside-c/VG07_v001.fbx",
+   "glb": "art/exports/yard-roadside-c/VG07_v001.glb",
+   "blend": "art/source/yard-roadside-c/VG07_v001.blend"
+  },
+  "bake_device": "OPTIX",
+  "dimensions_xyz_m": [
+   0.983,
+   0.975,
+   0.846
+  ],
+  "body_dimensions_xyz_m": [
+   0.983,
+   0.975,
+   0.846
+  ],
+  "size_limit_xyz_m": [
+   1,
+   1,
+   0.9
+  ],
+  "within_limit": true,
+  "minTier": "standard",
+  "detailObjects": [],
+  "detailMeshes": [],
+  "lods": {
+   "LOD0": {
+    "triangles": 5586,
+    "triangles_without_detail": 5586,
+    "objects": 1,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "VG07_Albedo.png": [
+      1024,
+      1024
+     ],
+     "VG07_Normal.png": [
+      1024,
+      1024
+     ],
+     "VG07_ORM.png": [
+      1024,
+      1024
+     ],
+     "VG07_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD1": {
+    "triangles": 2792,
+    "triangles_without_detail": 2792,
+    "objects": 1,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "VG07_Albedo.png": [
+      1024,
+      1024
+     ],
+     "VG07_Normal.png": [
+      1024,
+      1024
+     ],
+     "VG07_ORM.png": [
+      1024,
+      1024
+     ],
+     "VG07_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD2": {
+    "triangles": 836,
+    "triangles_without_detail": 836,
+    "objects": 1,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "VG07_Albedo.png": [
+      1024,
+      1024
+     ],
+     "VG07_Normal.png": [
+      1024,
+      1024
+     ],
+     "VG07_ORM.png": [
+      1024,
+      1024
+     ],
+     "VG07_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   }
+  },
+  "objects": {
+   "Body": [
+    "VG07_Body_LOD0",
+    "VG07_Body_LOD1",
+    "VG07_Body_LOD2"
+   ]
+  },
+  "material": "M_VG07_StoneMill",
+  "textures": "one set: Albedo (sRGB) / Normal (OpenGL, +Y) / ORM (R AO, G roughness, B metal) / MaskURP (R metal, G AO, A smoothness)",
+  "source_parts": 31,
+  "coplanar_lifted": 0,
+  "reference": "art/references/VG07/prompt.txt",
+  "origin": "footprint centre, bottom z = 0, front = -Y (Blender) / -Z (FBX, Unity)",
+  "collision": {
+   "mesh": "VG07_Collision",
+   "primitives": [
+    {
+     "type": "box",
+     "size_xyz_m": [
+      0.86,
+      0.86,
+      0.8
+     ],
+     "center_xyz_m": [
+      -0.064,
+      0.041,
+      0.401
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "notes": [
+   "two cylinders stacked: the lower millstone fixed in the catch tray, the upper one on it with a feed hole and dressing notches cut down its side (in the shape); pick marks and the radial furrows on top are painted",
+   "the catch tray has a ring channel and an outlet cut through its wall; the spout is a grooved stone lip running out to the front, an upright slab under it",
+   "the push handle goes through a wooden socket block let into the upper stone, bound with cord; the base is thirteen fieldstones piled round a core, small stones at the foot",
+   "the collision box covers the tray and base, not the handle or the spout tip"
+  ]
+ },
+ "VG08": {
+  "id": "VG08",
+  "name": "StoneTrough",
+  "version": "v001",
+  "files": {
+   "fbx": "art/exports/yard-roadside-c/VG08_v001.fbx",
+   "glb": "art/exports/yard-roadside-c/VG08_v001.glb",
+   "blend": "art/source/yard-roadside-c/VG08_v001.blend"
+  },
+  "bake_device": "OPTIX",
+  "dimensions_xyz_m": [
+   1.511,
+   0.469,
+   0.414
+  ],
+  "body_dimensions_xyz_m": [
+   1.511,
+   0.469,
+   0.414
+  ],
+  "size_limit_xyz_m": [
+   1.6,
+   0.5,
+   0.45
+  ],
+  "within_limit": true,
+  "minTier": "standard",
+  "detailObjects": [],
+  "detailMeshes": [],
+  "lods": {
+   "LOD0": {
+    "triangles": 2032,
+    "triangles_without_detail": 2032,
+    "objects": 1,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "VG08_Albedo.png": [
+      1024,
+      1024
+     ],
+     "VG08_Normal.png": [
+      1024,
+      1024
+     ],
+     "VG08_ORM.png": [
+      1024,
+      1024
+     ],
+     "VG08_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD1": {
+    "triangles": 1016,
+    "triangles_without_detail": 1016,
+    "objects": 1,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "VG08_Albedo.png": [
+      1024,
+      1024
+     ],
+     "VG08_Normal.png": [
+      1024,
+      1024
+     ],
+     "VG08_ORM.png": [
+      1024,
+      1024
+     ],
+     "VG08_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD2": {
+    "triangles": 304,
+    "triangles_without_detail": 304,
+    "objects": 1,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "VG08_Albedo.png": [
+      1024,
+      1024
+     ],
+     "VG08_Normal.png": [
+      1024,
+      1024
+     ],
+     "VG08_ORM.png": [
+      1024,
+      1024
+     ],
+     "VG08_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   }
+  },
+  "objects": {
+   "Body": [
+    "VG08_Body_LOD0",
+    "VG08_Body_LOD1",
+    "VG08_Body_LOD2"
+   ]
+  },
+  "material": "M_VG08_StoneTrough",
+  "textures": "one set: Albedo (sRGB) / Normal (OpenGL, +Y) / ORM (R AO, G roughness, B metal) / MaskURP (R metal, G AO, A smoothness)",
+  "source_parts": 3,
+  "coplanar_lifted": 0,
+  "reference": "art/references/VG08/prompt.txt",
+  "origin": "footprint centre, bottom z = 0, front = -Y (Blender) / -Z (FBX, Unity)",
+  "collision": {
+   "mesh": "VG08_Collision",
+   "primitives": [
+    {
+     "type": "box",
+     "size_xyz_m": [
+      1.48,
+      0.43,
+      0.4
+     ],
+     "center_xyz_m": [
+      -0.0,
+      0.0,
+      0.2
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "notes": [
+   "one block hollowed out: the walls are 6–9 cm thick and uneven, the inside narrows to a flat floor; the rim is chipped in the shape, one corner broken off",
+   "it sits on two flat stones; no iron staples (the pack asks for stone only)",
+   "painted: the old water line with dark algae below it and streaks above, silt on the floor, moss low on the outside and along the rim, pale lichen, rusty runs",
+   "the collision box is the whole block with its two stones"
+  ]
  }
 }
