@@ -1,0 +1,309 @@
+{
+  "asset": "PV01_02_TeaPavilion",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "PV01_02_TeaPavilion_Detail_Small"
+  ],
+  "name_zh": "六角瓦頂涼亭",
+  "slot": "A1_QingxiVillage_Pavilion",
+  "note": "六角瓦頂涼亭第二種（出口路的茶亭）：亭身同 PV01_01，入口三級石階；亭中改成一張長木茶几、兩張矮凳、一個陶爐上坐鐵壺、三個茶杯。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 47530,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 3
+    },
+    "LOD1": {
+      "triangles": 23764,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 3
+    },
+    "LOD2": {
+      "triangles": 6796,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 3
+    }
+  },
+  "texture_resolution_px": {
+    "PV01_02_TeaPavilion_Stone_Albedo.png": [
+      2048,
+      2048
+    ],
+    "PV01_02_TeaPavilion_Stone_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "PV01_02_TeaPavilion_Stone_Normal.png": [
+      2048,
+      2048
+    ],
+    "PV01_02_TeaPavilion_Stone_ORM.png": [
+      2048,
+      2048
+    ],
+    "PV01_02_TeaPavilion_Wood_Albedo.png": [
+      2048,
+      2048
+    ],
+    "PV01_02_TeaPavilion_Wood_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "PV01_02_TeaPavilion_Wood_Normal.png": [
+      2048,
+      2048
+    ],
+    "PV01_02_TeaPavilion_Wood_ORM.png": [
+      2048,
+      2048
+    ],
+    "VL_RoofTiles_BaseColor.png": [
+      1024,
+      1024
+    ],
+    "VL_RoofTiles_MetallicSmoothness.png": [
+      1024,
+      1024
+    ],
+    "VL_RoofTiles_Normal.png": [
+      1024,
+      1024
+    ],
+    "VL_RoofTiles_Roughness.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "the pavilion's centre axis at ground level (z = 0 under the platform), entrance steps toward -Y",
+  "dimensions_m": [
+    5.0512,
+    5.0567,
+    4.5
+  ],
+  "bounds_min_m": [
+    -2.5256,
+    -2.754,
+    0.0
+  ],
+  "bounds_max_m": [
+    2.5256,
+    2.3027,
+    4.5
+  ],
+  "size_limit_m": [
+    5.2,
+    5.2,
+    4.55
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        5.0512,
+        4.9757,
+        4.5
+      ],
+      "min": [
+        -2.5256,
+        -2.754,
+        0.0
+      ],
+      "max": [
+        2.5256,
+        2.2217,
+        4.5
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        4.538,
+        4.2119,
+        0.9301
+      ],
+      "min": [
+        -2.2257,
+        -1.9092,
+        0.0
+      ],
+      "max": [
+        2.3122,
+        2.3027,
+        0.9301
+      ]
+    }
+  },
+  "lods": {
+    "Stone": {
+      "LOD0": 16056,
+      "LOD1": 8028,
+      "LOD2": 2408
+    },
+    "Wood": {
+      "LOD0": 21736,
+      "LOD1": 10868,
+      "LOD2": 3260
+    },
+    "Main": {
+      "LOD0": 1916,
+      "LOD1": 958,
+      "LOD2": 286
+    },
+    "Detail_Small": {
+      "LOD0": 1774,
+      "LOD1": 886,
+      "LOD2": 266
+    },
+    "Roof": {
+      "LOD0": 6048,
+      "LOD1": 3024,
+      "LOD2": 576
+    }
+  },
+  "lod_totals": {
+    "LOD0": 47530,
+    "LOD1": 23764,
+    "LOD2": 6796
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_PV01_02_TeaPavilion_RoofTiles",
+    "M_PV01_02_TeaPavilion_Stone",
+    "M_PV01_02_TeaPavilion_Wood"
+  ],
+  "textures": [
+    "PV01_02_TeaPavilion_Stone_Albedo.png",
+    "PV01_02_TeaPavilion_Stone_MaskURP.png",
+    "PV01_02_TeaPavilion_Stone_Normal.png",
+    "PV01_02_TeaPavilion_Stone_ORM.png",
+    "PV01_02_TeaPavilion_Wood_Albedo.png",
+    "PV01_02_TeaPavilion_Wood_MaskURP.png",
+    "PV01_02_TeaPavilion_Wood_Normal.png",
+    "PV01_02_TeaPavilion_Wood_ORM.png",
+    "VL_RoofTiles_BaseColor.png",
+    "VL_RoofTiles_MetallicSmoothness.png",
+    "VL_RoofTiles_Normal.png",
+    "VL_RoofTiles_Roughness.png"
+  ],
+  "texture_size_px": 2048,
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_PV01_02_TeaPavilion_RoofTiles": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "VL_RoofTiles_BaseColor.png",
+        "Normal": "VL_RoofTiles_Normal.png",
+        "MetallicSmoothness": "VL_RoofTiles_MetallicSmoothness.png",
+        "uv": "own (tile cells, shared VL texture)"
+      },
+      "M_PV01_02_TeaPavilion_Stone": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "PV01_02_TeaPavilion_Stone_Albedo.png",
+        "Normal": "PV01_02_TeaPavilion_Stone_Normal.png",
+        "MetallicSmoothness": "PV01_02_TeaPavilion_Stone_MaskURP.png",
+        "Occlusion": "PV01_02_TeaPavilion_Stone_MaskURP.png (G)",
+        "ORM": "PV01_02_TeaPavilion_Stone_ORM.png"
+      },
+      "M_PV01_02_TeaPavilion_Wood": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "PV01_02_TeaPavilion_Wood_Albedo.png",
+        "Normal": "PV01_02_TeaPavilion_Wood_Normal.png",
+        "MetallicSmoothness": "PV01_02_TeaPavilion_Wood_MaskURP.png",
+        "Occlusion": "PV01_02_TeaPavilion_Wood_MaskURP.png (G)",
+        "ORM": "PV01_02_TeaPavilion_Wood_ORM.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "PV01_02_TeaPavilion_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": true,
+  "sockets_blender_xyz": {
+    "Socket_Entrance": [
+      -0.0,
+      -2.7521,
+      0.0
+    ],
+    "Socket_Centre": [
+      0.0,
+      0.0,
+      0.42
+    ]
+  },
+  "sockets_fbx_reimport_xyz": {
+    "Socket_Centre.001": [
+      0.0,
+      0.0,
+      0.42
+    ],
+    "Socket_Entrance.001": [
+      -0.0,
+      -2.7521,
+      0.0
+    ]
+  },
+  "fbx_objects": [
+    "PV01_02_TeaPavilion.001",
+    "PV01_02_TeaPavilion_Collision.001",
+    "PV01_02_TeaPavilion_Detail_Small_LOD0.001",
+    "PV01_02_TeaPavilion_Detail_Small_LOD1.001",
+    "PV01_02_TeaPavilion_Detail_Small_LOD2.001",
+    "PV01_02_TeaPavilion_LOD0.001",
+    "PV01_02_TeaPavilion_LOD1.001",
+    "PV01_02_TeaPavilion_LOD2.001",
+    "Socket_Centre.001",
+    "Socket_Entrance.001"
+  ],
+  "glb": "PV01_02_TeaPavilion_v001.glb",
+  "interface": {},
+  "modeling_method": "procedural mesh construction (art/source/a1-pavilion-cottage-c/pv01.py on the village-houses-b kit: vl_roof tile strips laid on a six-sided pyramidal roof, cr_parts stones, vh_wood timber); procedural shaders baked to two 2048 atlases (Stone with the small Main parts, Wood); roof tiles on the shared 1024 VL tile texture (VL_Shared)",
+  "texel_density_px_per_m": {
+    "Stone": {
+      "visible": {
+        "p10": 183.3,
+        "median": 252.6,
+        "p90": 256.5,
+        "area_m2": 25.5
+      },
+      "inside_or_covered": {
+        "p10": 24.1,
+        "median": 98.4,
+        "p90": 244.0,
+        "area_m2": 72.3
+      },
+      "atlas_px": 2048,
+      "style_spec_target": "256 px/m for buildings"
+    },
+    "Wood": {
+      "visible": {
+        "p10": 146.0,
+        "median": 187.3,
+        "p90": 198.0,
+        "area_m2": 44.7
+      },
+      "inside_or_covered": {
+        "p10": 10.7,
+        "median": 47.4,
+        "p90": 138.0,
+        "area_m2": 66.7
+      },
+      "atlas_px": 2048,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": [
+    5917,
+    12561
+  ],
+  "reference": "art/references/PV01/prompt.txt (three-view PV01-cand-1; sizes from the work pack)",
+  "unity_import_verified": "see art/previews/a1-pavilion-cottage-c/unity/report.txt",
+  "based_on": "three-view PV01-cand-1, the grey model (build_pv.py) and the work pack sizes; materials, tile cells and part builders from art/source/village-houses-b/ (Josh)",
+  "textures_note": "baked atlases: Albedo (sRGB), Normal (OpenGL +Y), ORM (R AO, G roughness, B metallic), MaskURP (R metallic, G AO, A smoothness); roof tiles: shared VL_RoofTiles_* (Josh)"
+}
