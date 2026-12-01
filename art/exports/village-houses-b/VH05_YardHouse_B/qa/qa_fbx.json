@@ -1,0 +1,88 @@
+{
+ "asset": "VH05_YardHouse_B_v001",
+ "tris": 236384,
+ "objects": [
+  "VH05_YardHouse_B_Detail_Small_LOD0",
+  "VH05_YardHouse_B_LOD0"
+ ],
+ "near_coplanar": {
+  "1mm": {
+   "state_alternatives": 0,
+   "same_underside_on_ground": 0,
+   "same_between": 0,
+   "same_inside": 0,
+   "same": 0,
+   "two_sides": 1125,
+   "groups": {
+    "B|two_sides_between": {
+     "pairs": 1118,
+     "overlap_cm2": 164869.92
+    },
+    "B_Detail_Small|two_sides_inside": {
+     "pairs": 7,
+     "overlap_cm2": 8.85
+    }
+   },
+   "same_at": []
+  },
+  "0.5mm": {
+   "state_alternatives": 0,
+   "same_underside_on_ground": 0,
+   "same_between": 0,
+   "same_inside": 0,
+   "same": 0,
+   "two_sides": 866,
+   "groups": {
+    "B|two_sides_between": {
+     "pairs": 860,
+     "overlap_cm2": 157655.25
+    },
+    "B_Detail_Small|two_sides_inside": {
+     "pairs": 6,
+     "overlap_cm2": 8.2
+    }
+   },
+   "same_at": []
+  },
+  "0.1mm": {
+   "state_alternatives": 0,
+   "same_underside_on_ground": 0,
+   "same_between": 0,
+   "same_inside": 0,
+   "same": 0,
+   "two_sides": 863,
+   "groups": {
+    "B|two_sides_between": {
+     "pairs": 860,
+     "overlap_cm2": 157655.25
+    },
+    "B_Detail_Small|two_sides_inside": {
+     "pairs": 3,
+     "overlap_cm2": 1.14
+    }
+   },
+   "same_at": []
+  }
+ },
+ "zero_uv": {
+  "1e-12": 0,
+  "1e-10": 0,
+  "1e-09": 8,
+  "1e-08": 108
+ },
+ "zero_uv_by_object": {
+  "1e-12": {},
+  "1e-10": {},
+  "1e-09": {
+   "VH05_YardHouse_B_Detail_Small_LOD0": 1,
+   "VH05_YardHouse_B_LOD0": 7
+  },
+  "1e-08": {
+   "VH05_YardHouse_B_Detail_Small_LOD0": 33,
+   "VH05_YardHouse_B_LOD0": 75
+  }
+ },
+ "pieces": 3157,
+ "loose_over_5mm": 0,
+ "loose_list": []
+}
