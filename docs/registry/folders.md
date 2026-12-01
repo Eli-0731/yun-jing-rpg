@@ -7,6 +7,7 @@
 | `art/exports/a1-pavilion-cottage-c` | C | [#147](https://github.com/z1nnz/chengtian/pull/147) 【C】11/28 PV01、VH06：A1 涼亭和小屋 | — |
 | `art/exports/aptitude-plaza-v1` | 核心組 | [#5](https://github.com/z1nnz/chengtian/pull/5) art: add world direction and aptitude pl | — |
 | `art/exports/c2-home-interior-v1` | 核心組 | [#110](https://github.com/z1nnz/chengtian/pull/110) 【核心組】11/08 C2：借住處後門與室內配置對位（Codex） | — |
+| `art/exports/core-d2-v1` | 核心組 | [#118](https://github.com/z1nnz/chengtian/pull/118) 【核心組】11/14 AL01：D2 樹根下祭壇台石 | — |
 | `art/exports/creek-repair-b` | B | [#70](https://github.com/z1nnz/chengtian/pull/70) B：工地和三種修法模型 CR03–CR09（外加 CR14、CR15、F01_F | #72、#73 |
 | `art/exports/creek-repair-b-props` | B | [#71](https://github.com/z1nnz/chengtian/pull/71) B：修水路玩法（清淤、接渠、通水）與測試場景 | — |
 | `art/exports/creekside-life-c` | C | [#88](https://github.com/z1nnz/chengtian/pull/88) 【C】11/07 WL01–WL05：西溪洗衣小物五件 | #93 |
@@ -395,6 +396,8 @@
 | `art/references/YP12` | C | [#137](https://github.com/z1nnz/chengtian/pull/137) 【C】11/14 YP01–YP13：院子小物十三種（23 個模型） | — |
 | `art/references/YP13` | C | [#137](https://github.com/z1nnz/chengtian/pull/137) 【C】11/14 YP01–YP13：院子小物十三種（23 個模型） | — |
 | `art/references/b-1108-threeviews-v001` | B | [#87](https://github.com/z1nnz/chengtian/pull/87) 【B】11/08 FP01–FP05：古林步道套件 | — |
+| `art/references/core-d2-models-v1` | 核心組 | [#118](https://github.com/z1nnz/chengtian/pull/118) 【核心組】11/14 AL01：D2 樹根下祭壇台石 | — |
+| `art/references/core-d2-v1` | 核心組 | [#118](https://github.com/z1nnz/chengtian/pull/118) 【核心組】11/14 AL01：D2 樹根下祭壇台石 | — |
 | `art/references/elder-world-tree-faithful-v11` | 核心組 | [#17](https://github.com/z1nnz/chengtian/pull/17) 整合青溪世界分支並還原樹伴原樹葉冠 | — |
 | `art/references/ground-textures-v1` | 核心組 | [#112](https://github.com/z1nnz/chengtian/pull/112) 【核心組】11/12 KA05–KA13、SK01–06、CL01–03、MC- | — |
 | `art/references/harvest-market-b-v2` | B | [#63](https://github.com/z1nnz/chengtian/pull/63) 工作包 02-B：第 4 天・第一次收成（拔草、3D 分揀、秤重販售） | — |
@@ -444,6 +447,7 @@
 | `art/references/world-vision-v2` | 核心組 | [#17](https://github.com/z1nnz/chengtian/pull/17) 整合青溪世界分支並還原樹伴原樹葉冠 | — |
 | `art/source/a1-pavilion-cottage-c` | C | [#147](https://github.com/z1nnz/chengtian/pull/147) 【C】11/28 PV01、VH06：A1 涼亭和小屋 | — |
 | `art/source/c2-home-interior-v1` | 核心組 | [#110](https://github.com/z1nnz/chengtian/pull/110) 【核心組】11/08 C2：借住處後門與室內配置對位（Codex） | — |
+| `art/source/core-d2-v1` | 核心組 | [#118](https://github.com/z1nnz/chengtian/pull/118) 【核心組】11/14 AL01：D2 樹根下祭壇台石 | — |
 | `art/source/creek-repair-b` | B | [#70](https://github.com/z1nnz/chengtian/pull/70) B：工地和三種修法模型 CR03–CR09（外加 CR14、CR15、F01_F | #72、#73 |
 | `art/source/creekside-life-c` | C | [#88](https://github.com/z1nnz/chengtian/pull/88) 【C】11/07 WL01–WL05：西溪洗衣小物五件 | #93 |
 | `art/source/d2-floor-c` | C | [#141](https://github.com/z1nnz/chengtian/pull/141) 【C】11/15 DP14–DP22：D2 地上的小東西與全包檢查 | — |
