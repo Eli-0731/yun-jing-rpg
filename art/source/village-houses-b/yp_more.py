@@ -6,6 +6,9 @@ Garlic (GarlicString_A-E): bulbs braided by their dried stems into a three-stran
 Hats (BambooHat_A-E): a woven split-bamboo cone with a knob on the crown, double rim hoops, hung brim-on by its hemp strap
   with the crown towards the viewer (-Y).
 Sieves (Sieve_A-F): the BK01 shallow tray woven in geometry, hung upright on a hemp loop tied to the rim (concept 2's wall).
+Herb bundles (HerbBundle_A-E): dried herbs hung upside down to dry (concept 3, right: a row of bundles on the stall's bar): cut stem ends up,
+  tied tight with hemp, the stems fanning out below into a broom shape. A, E mugwort (leafy, drooping dried leaves; E older and yellower),
+  B golden grain heads (beaded spikelets), C pale yellow and D purple floret clusters at the nodes, a few narrow leaves.
 Origin: bottom centre (z = 0 at the lowest point), front -Y; Socket_Hang at the nail. No collision.
 """
 import math, random
@@ -50,6 +53,14 @@ SIEVES = {
     'E': dict(rt=.27, H=.065, pitch=.019, age=.9, seed=45, mend=True),
     'F': dict(rt=.32, H=.07, pitch=.021, age=.45, seed=46, twill=2),
 }
+HERB_BUNDLES = {   # kind, length loop top to the lowest leaf (m), stems, how far the broom spreads, seed
+    'A': dict(kind='mugwort', L=.56, n=40, spread=.1, seed='HerbBA'),
+    'B': dict(kind='spike', L=.54, n=34, spread=.095, seed='HerbBB'),
+    'C': dict(kind='flower', L=.5, n=26, spread=.1, seed='HerbBC', colour='pale'),
+    'D': dict(kind='flower', L=.52, n=24, spread=.11, seed='HerbBD', colour='purple'),
+    'E': dict(kind='mugwort', L=.46, n=32, spread=.085, seed='HerbBE', old=True),
+}
+HB_ZH = dict(mugwort='乾艾草', spike='帶穗的乾草藥（穀精草一類）', flower='帶花的乾草藥（益母草一類）')
 
 
 def mix(a, b, t): return tuple(x + (y - x) * t for x, y in zip(a, b))
@@ -125,6 +136,28 @@ def palette_weave(age, oiled=False):
     P['rattan'] = mm.hemp('BK_Rattan', mix((.2, .13, .055), (.13, .1, .065), age), twist=260.0)
     P['hemp'] = mm.hemp('BK_Hemp', (.15, .11, .06), twist=200.0)
     P['sheath'] = mm.bamboo('Hat_Sheath', green=(.09, .065, .03), straw=(.15, .1, .045))   # dried bamboo-sheath leaves under the weave
+    return P
+
+
+def palette_herb_bundle(v):
+    import st_goods as SG                       # (st_goods imports this module: import here, not at the top)
+    V = HERB_BUNDLES[v]; P = vl_mats.palette('diligent'); k = V['kind']
+    stem = {'mugwort': (.15, .14, .055), 'spike': (.32, .24, .085), 'flower': (.14, .14, .06)}[k]
+    if V.get('old'): stem = mix(stem, (.3, .24, .1), .5)
+    P['stem'] = SG.streak_mat('Herb_Stem', stem, var=.3, bump=.3)          # dried green-straw stems (concept 3); straw-yellow for the spikes
+    # dried mugwort: a dusty grey-green, paler and yellower than the fresh leaf; three tones mixed leaf by leaf
+    lf = (.16, .19, .065) if not V.get('old') else (.22, .21, .075)
+    P['leaf'] = SG.skin('Herb_Leaf_Dry', lf, rough=.82, noise=.4, scale=70., bump=.3)
+    P['leaf2'] = SG.skin('Herb_Leaf_Pale', (.25, .24, .095), rough=.85, noise=.35, scale=70., bump=.3)
+    P['leaf3'] = SG.skin('Herb_Leaf_Yellow', (.3, .26, .085), rough=.85, noise=.35, scale=70., bump=.3)    # leaves dried furthest, turning straw-yellow
+    if k == 'spike':
+        P['head'] = SG.streak_mat('Herb_Seed_Spike', (.5, .36, .08), var=.4, bump=.9, scale=(60., 60., 60.))        # golden grain heads (concept 3)
+        P['head2'] = SG.streak_mat('Herb_Seed_Spike_Pale', (.6, .48, .16), var=.4, bump=.9, scale=(60., 60., 60.))
+    if k == 'flower':
+        c1, c2 = {'pale': ((.6, .47, .16), (.68, .57, .26)), 'purple': ((.3, .13, .28), (.42, .24, .4))}[V['colour']]
+        P['head'] = SG.skin('Herb_Flower_Whorl', c1, rough=.85, noise=.4, scale=260., bump=.5)
+        P['head2'] = SG.skin('Herb_Flower_Whorl_Pale', c2, rough=.85, noise=.4, scale=260., bump=.5)
+    P['twine'] = mm.hemp('String_Hemp', (.15, .11, .06), twist=220.0)
     return P
 
 
@@ -352,6 +385,108 @@ def build_sieve(P, v):
     to_ground(zt + .004)
 
 
+# ------------------------------------------------------------------ herb bundles
+def build_herb_bundle(P, v):
+    """Stems packed sunflower-fashion at the tie (neighbours just touch), cut ends a few cm above it; below the tie each stem runs down
+    and out along its own bearing, so the bundle opens into a broom. Leaves: pinnate dried mugwort leaves, ribbons with lobed edges,
+    drooping out and down from the lower three quarters of each stem."""
+    V = HERB_BUNDLES[v]; R = random.Random(V['seed']); L = V['L']; n = V['n']
+    z_top = L; zt = L - .085                                     # loop top; the tie
+    r_s = .0019
+    rb = r_s * 2 * math.sqrt(n / math.pi) * 1.08                  # packed bundle radius at the tie
+    hang_loop(P, zt + .004, z_top, P['twine'], w=rb + .012)
+    for k in range(5):
+        torus('Herb_Tie', (0., 0., zt - .012 + k * .006), rb + .0032, .0028, P['twine'], major=20, minor=5, uvw=.4)
+    S['items'] = n
+    low = 1e9
+    for i in range(n):
+        a = i * 2.39996 + R.uniform(-.15, .15); rr = rb * math.sqrt((i + .5) / n)
+        c0 = Vector((rr * math.cos(a), rr * math.sin(a), 0.))
+        out = Vector((math.cos(a), math.sin(a) * .8, 0.))        # the broom a little flatter front to back (it hangs against the bar)
+        Ls = R.uniform(.72, 1.) * (zt - .05)                    # stem length below the tie; tips at different heights
+        spread = V['spread'] * R.uniform(.55, 1.15) * (.35 + .65 * rr / rb)
+        top = R.uniform(.025, .05)                              # cut stub above the tie
+        def at(t, c0=c0, out=out, Ls=Ls, spread=spread, top=top):
+            # t 0 the cut end, t 1 the tip; tie at t = top / (top + Ls)
+            s_ = t * (top + Ls) - top                            # metres below the tie (negative: above)
+            f = max(0., s_) / Ls
+            pinch = .9 if s_ < 0 else 1.
+            return Vector((0, 0, zt - s_)) + c0 * pinch + out * (spread * f ** 1.25 + (-.004 * s_ / top if s_ < 0 else 0.))
+        pts = [at(q / 12) for q in range(13)]
+        loft(f'Herb_Stem_{i}', pts, lambda t: r_s * (1 - .45 * t), 5, P['stem'], R, spin=i * 2.39996, grain='z', uvw=.5)
+        low = min(low, pts[-1].z)
+        # leaves all down the stem below a short bare stretch under the tie; hung upside down, the leaves that grew up the stem now
+        # point down along it, a little out from it, smaller towards the tip (the top of the plant). Spikes and flowers: a few
+        # narrow leaves only, high on the stem (the plant's lower leaves)
+        kind = V['kind']; mug = kind == 'mugwort'
+        nl = R.randint(9, 12) if mug else (R.randint(1, 3) if kind == 'flower' else R.randint(2, 4))
+        for j in range(nl):
+            t = (.16 + .82 * (j + R.uniform(.1, .9)) / nl) if mug else R.uniform(.12, .5 if kind == 'flower' else .34); p = at(t)
+            tang = (at(min(1, t + .02)) - at(max(0, t - .02))).normalized()
+            side = Vector((-out.y, out.x, 0.)) * (1 if j % 2 else -1)
+            d = (tang + out * R.uniform(.2, .55) + side * R.uniform(.1, .35)).normalized()
+            Ll = R.uniform(.028, .045) * (1.2 - .45 * t); ns = 6
+            nrm = d.cross(Vector((0, 0, 1))).normalized().cross(d).normalized()
+            tw = Vector((R.uniform(-.5, .5), R.uniform(-.5, .5), R.uniform(-.3, .3)))
+            lp, ln, ws = [], [], []
+            for q in range(ns + 1):
+                u = q / ns
+                curl = out * (.18 * Ll * math.sin(math.pi * u))                        # the blade bows out from the stem as it dried
+                lp.append(p + d * (Ll * u) + curl + Vector((0, 0, -.25 * Ll * u * u)))      # dried leaves curl down
+                ln.append((nrm + tw * u + d * (.9 * u * u * (1 if j % 3 else -1))).normalized())   # and the blade twists along its length
+                lobe = .3 + .7 * abs(math.sin(math.pi * u * 2.5 + .3))                # deeply cut pinnate lobes along the edge
+                ws.append(.001 + (.011 if mug else .006) * math.sin(math.pi * min(1., u * 1.15)) ** .9 * (1 - u) ** .35 * (lobe if mug else 1.))
+            q_ = R.random() if not V.get('old') else R.uniform(.35, 1.)          # E: more of the yellowed tones
+            BW.ribbons(f'Herb_Leaf_{i}_{j}', [(lp, ln)], [ws], .0009, P['leaf'] if q_ < .55 else (P['leaf2'] if q_ < .85 else P['leaf3']), R, detail=1, uvw=.35)
+            low = min(low, min(q.z for q in lp))
+        if kind == 'spike':                    # a grain head: slender beaded spikelets packed close along the lower stem, leaning a little
+            nsk = R.randint(9, 12)             # out and down, all round it; a long drooping beaded head at the tip
+            for j in range(nsk + 1):
+                tip = j == nsk
+                t = 1. if tip else .5 + .47 * (j + R.uniform(.1, .9)) / nsk; p = at(t)
+                if tip: p = p - (at(1.) - at(.97)).normalized() * .004
+                tang = (at(min(1, t + .02)) - at(max(0, t - .03))).normalized()
+                ang = j * 2.39996 + i
+                side = Vector((-out.y, out.x, 0.))
+                d = tang if tip else (tang + (out * math.cos(ang) + side * math.sin(ang)) * R.uniform(.35, .6)).normalized()
+                Lk = R.uniform(.05, .07) if tip else R.uniform(.016, .028); rk = R.uniform(.0025, .0031) * (1.25 if tip else 1.)
+                nb = 7 if tip else 5
+                sp = [p + d * (Lk * q / nb) + Vector((0, 0, -.1 * Lk * (q / nb) ** 2)) for q in range(nb + 1)]
+                # beaded: the grains swell the outline in rows along the spikelet
+                loft(f'Herb_Spike_{i}_{j}', sp, lambda t, r=rk, nb=nb: r * (.62 + .38 * abs(math.sin(math.pi * t * nb / 2))) * (1 - .5 * t) * min(1., 4 * t + .35) + .0004, 5,
+                     P['head'] if R.random() < .6 else P['head2'], R, lobes=5, lobe_amp=.3, ph=R.uniform(0, 6), spin=R.uniform(0, 6.3), grain='z', detail=1, uvw=.4)
+                low = min(low, min(q.z for q in sp))
+        if kind == 'flower':                   # at each node a ring of small florets on short stalks, smaller towards the tip; a cluster at the tip
+            nw = R.randint(5, 7)
+            side = Vector((-out.y, out.x, 0.))
+            for j in range(nw + 1):
+                tip = j == nw
+                t = 1. if tip else .3 + .64 * (j + R.uniform(.15, .85)) / nw; p = at(t)
+                tang = (at(min(1, t + .02)) - at(max(0, t - .03))).normalized()
+                nf = R.randint(3, 5) if tip else R.randint(2, 3)
+                for k in range(nf):
+                    ang = math.tau * k / nf + j * 1.1 + R.uniform(-.3, .3)
+                    rad = (out * math.cos(ang) + side * math.sin(ang)).normalized()
+                    if tip and k == 0: d = tang
+                    else: d = (tang * R.uniform(.35, .8) + rad).normalized()
+                    q0 = p + d * R.uniform(.001, .0025) + (tang * R.uniform(-.006, .002) if tip else Vector())
+                    hf = R.uniform(.009, .013) * (1.1 - .25 * t); rf = hf * R.uniform(.4, .48)
+                    fp = [q0 + d * (hf * q / 3) for q in range(4)]
+                    # a bell: narrow at the stalk, widest two thirds out, the four petal lobes closing over the mouth
+                    loft(f'Herb_Floret_{i}_{j}_{k}', fp, lambda t, r=rf: r * (.25 + .75 * math.sin(math.pi * min(1., .1 + .75 * t)) ** .8) * (1 - .55 * max(0., t - .75) / .25) + .0003, 8,
+                         P['head'] if R.random() < .6 else P['head2'], R, lobes=4, lobe_amp=.38, ph=R.uniform(0, 6), spin=R.uniform(0, 6.3), grain='z', detail=1, uvw=.4)
+                    low = min(low, min(q.z for q in fp) - rf)
+        # a few tip leaves, small, clustered at the stem tip (mugwort only)
+        for j in range(R.randint(2, 4) if mug else 0):
+            p = pts[-1]; d = ((pts[-1] - pts[-2]).normalized() + Vector((R.uniform(-.7, .7), R.uniform(-.7, .7), 0.))).normalized()
+            Ll = R.uniform(.018, .03); ns = 5
+            nrm = d.cross(Vector((0, 0, 1))).normalized().cross(d).normalized()
+            lp = [p + d * (Ll * q / ns) + Vector((0, 0, -.3 * Ll * (q / ns) ** 2)) for q in range(ns + 1)]
+            BW.ribbons(f'Herb_TipLeaf_{i}_{j}', [(lp, [nrm] * (ns + 1))],
+                       [[.001 + .007 * math.sin(math.pi * min(1., q / ns * 1.2)) ** .8 * (1 - q / ns) ** .3 for q in range(ns + 1)]], .0008, P['leaf2'], R, detail=1, uvw=.3)
+    to_ground(z_top)
+
+
 # ------------------------------------------------------------------ register
 def note_corn(v):
     V = CORN[v]; n = sum(a for a, _ in V['tiers'])
@@ -384,6 +519,17 @@ def note_sieve(v):
             + ('口沿一段用新麻繩補紮；' if V.get('mend') else '') + '直立掛在牆上，口沿頂端綁一個麻繩圈掛釘子，篩面朝外（-Y）。原點在最低點正下方，Socket_Hang 在繩圈頂端。沒有碰撞。')
 
 
+def note_herb_bundle(v):
+    V = HERB_BUNDLES[v]; k = V['kind']
+    body = {'mugwort': '乾掉的羽狀葉從紮口下不遠一路長到尖端，順著莖往下垂、略往外翻（灰綠、淡綠，幾片偏麥稈黃）'
+                       + ('；這束乾得比較久，偏黃的葉子比較多' if V.get('old') else ''),
+            'spike': '莖是麥稈黃，下半段密密長著九到十二根貼著莖、略往外斜的細穗，尖端一根較長、往下垂的穗，穗面一節一節的穀粒起伏做在形狀上；上段幾片細長乾葉',
+            'flower': ('淡黃' if V.get('colour') == 'pale' else '紫') + '色的小花，每個節上兩三朵圍著莖，從莖的上段一路長到尖端，尖端一小簇；每朵是四瓣收口的小鐘形；上段一兩片細長乾葉'}[k]
+    return (f'倒掛藥草束 {v}（長約 {V["L"]:.2f} m，約 {V["n"]} 枝{HB_ZH[k]}；概念圖 3 右側攤位橫桿下那一排倒掛的藥草）：莖的切口朝上，'
+            '在上面用麻繩紮緊，一個麻繩圈掛在釘子或吊環上；紮口以下每枝莖各自往外、往下散開，整束像一把倒過來的掃帚；'
+            + body + '。原點在最低點正下方（z = 0），Socket_Hang 在繩圈頂端。沒有碰撞。')
+
+
 def register(ASSETS):
     common = dict(kind='hang', cond='diligent', tex=1024, ver='v001', slot='A1_QingxiVillage_HangingString', minTier='standard', clamp_max=.03,
                   uv_shape='CONVEX', atlases={'Main': ['Main', 'Detail_Small']}, hidden_uvw_scale=.25, no_collision=True, rebase_lowest=True,
@@ -413,3 +559,11 @@ def register(ASSETS):
             limit=(d, .12, d + .08), box=((-d / 2, -.11, 0.), (d / 2, .03, d + .08)), ref='YP08/YP08-concept2', hang_len=(2 * V['rt'] + .03, 2 * V['rt'] + .09), min_count=1,
             method='procedural mesh construction (art/source/village-houses-b/yp_more.py, bk_baskets.build_tray, bk_weave.py: crossing strips woven in geometry, rim hoops, rattan lashing, hemp loop); one 1024 atlas, one material',
             based_on='BK01 shallow tray build (bk_baskets.py), stood upright and hung on a loop', note=note_sieve(v))
+    for v, V in HERB_BUNDLES.items():
+        w = 2 * V['spread'] + .1
+        ASSETS[f'YP08_HerbBundle_{v}'] = dict(common, zh=f'倒掛藥草束 {v}（{HB_ZH[V["kind"]][:3]}）', palette=(lambda v=v: palette_herb_bundle(v)), build=(lambda P, v=v: build_herb_bundle(P, v)),
+            limit=(w, w * .85, V['L'] + .04), box=((-w / 2, -w * .425, 0.), (w / 2, w * .425, V['L'] + .04)), ref='YP08/YP08-concept2',
+            hang_len=(V['L'] - .1, V['L'] + .04), min_count=V['n'],
+            reference='art/references/YP08/ and art/references/ST01-stall-goods/ST01-concept3-right-herb-bundles.png (A1_concept_3_landmark, right stall)',
+            method='procedural mesh construction (art/source/village-houses-b/yp_more.py: lofted stems packed at the tie and fanned out, lobed leaf ribbons, lofted seed spikes / flower whorls, hemp tie and loop); one 1024 atlas, one material',
+            based_on='new piece (whole-package check against concept 3; not on the 11/28 work pack list); stem and leaf shaders from st_goods (ST01 herbs)', note=note_herb_bundle(v))
