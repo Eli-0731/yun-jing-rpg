@@ -40,11 +40,35 @@ def _n(v, freq, seed):
     return noise.noise(v * freq + Vector((seed * 3.17, seed * 1.73, seed * 2.39)))
 
 
+ROUGH = None     # village-houses-b 2026-11-29 (VH04 B/C, VH05, FG01): dict(div, r, amp, freq) -> coarse Stone parts are cut as rough field stone
+
+
 def rbox(name, p, s, mat, r=.01, amp=0., freq=6., chips=0, hew=0, seed=0, div=.04, rot=(0, 0, 0), flat='', taper=None, skew=None, warp=None, sharp=38, **kw):
     """s = full size. flat: letters x/X/y/Y/z/Z keep that face inside its plane (mating faces, channel walls).
     taper = (sx, sy) scale of the top relative to the bottom. skew = (dx, dy) shift of the top.
     hew = number of chisel facets: planes nearly parallel to a face, so the stone reads cut rather than pillowed.
     warp(q) edits a local vertex in place (sloped tops)."""
+    fi = 0.
+    if ROUGH and kw.get('group') == 'Stone' and div >= .15:
+        fi = .003           # its flat (mating) faces drawn 3 mm in: the rough stone's planes never land on another part's plane, even after the
+                            # export swells a piece 1.6 mm off a shared plane (ti_pipeline.separate_flush)
+        # a stone cut on a 25 cm grid with a 2-3 cm round-over reads as a pillow (smooth, shiny-edged, plastic): a finer grid so the noise
+        # actually breaks the faces, a small round-over, chisel facets and chipped corners
+        r0 = r; div = ROUGH['div']; r = min(r, ROUGH['r']); amp = max(amp, ROUGH['amp']); freq = max(freq, ROUGH['freq']); hew = max(hew, 2); chips = max(chips, 2)
+        # a stone standing on the ground: its underside stays a plane, drawn in from the box by the old round-over (at least 6 mm), so the bumps never dip under the ground
+        # (the export would flatten them onto z = 0) and neighbouring undersides never overlap in that plane; a stone sunk into the ground is
+        # cut level 3 mm above it (hidden in the floor or the earth), clear of the floor slab's own underside at z = 0
+        zb = (S['M'][-1] @ Vector(p)).z - s[2] / 2
+        if zb < .012 and abs(rot[0]) < .05 and abs(rot[1]) < .05:
+            flat = flat + 'z'; ins = max(.006, min(r0, s[0] * .45, s[1] * .45, s[2] * .45))   # the underside kept as small as the old round-over left it
+            bx, by, w0 = s[0] / 2 - ins, s[1] / 2 - ins, warp
+            Mf = S['M'][-1] @ Matrix.Translation(Vector(p)) @ Euler(rot).to_matrix().to_4x4(); kz = max(Mf[2][2], .5); ztop = s[2] / 2 - .004
+            def warp(q, w0=w0):
+                if w0: w0(q)
+                wz = (Mf @ q).z                         # world height of this vertex (a stone may lean a little)
+                if wz < .003 + 1e-6:
+                    q.x = max(-bx, min(bx, q.x)); q.y = max(-by, min(by, q.y)); wz = (Mf @ q).z
+                    q.z = min(q.z + (.003 - wz) / kz, ztop)
     hx, hy, hz = s[0] / 2, s[1] / 2, s[2] / 2
     nx, ny, nz = (max(2, int(round(v / div))) for v in s)
     index, verts, faces = {}, [], []
@@ -67,7 +91,7 @@ def rbox(name, p, s, mat, r=.01, amp=0., freq=6., chips=0, hew=0, seed=0, div=.0
             faces.append((vid(i, j, 0), vid(i, j + 1, 0), vid(i + 1, j + 1, 0), vid(i + 1, j, 0)))
     rr = min(r, hx * .9, hy * .9, hz * .9)
     planes = []
-    R = random.Random(f'{name}:{seed}')
+    R = random.Random(f'{name}:{seed}' + (f':{(S["M"][-1] @ Vector(p)).to_tuple(3)}' if fi else ''))     # rough stones: chips and facets of their own, not shared by every stone of a seed
     for _ in range(chips):
         c = Vector((R.choice((-1, 1)) * (1 + R.random()), R.choice((-1, 1)) * (1 + R.random()), R.choice((-1, 1)) * (1 + R.random()))).normalized()
         corner = Vector((hx * (1 if c.x > 0 else -1), hy * (1 if c.y > 0 else -1), hz * (1 if c.z > 0 else -1)))
@@ -93,12 +117,12 @@ def rbox(name, p, s, mat, r=.01, amp=0., freq=6., chips=0, hew=0, seed=0, div=.0
             t = (q.z + hz) / (2 * hz)
             if taper: q.x *= 1 + (taper[0] - 1) * t; q.y *= 1 + (taper[1] - 1) * t
             if skew: q.x += skew[0] * t; q.y += skew[1] * t
-        if 'x' in flat: q.x = max(q.x, -hx)
-        if 'X' in flat: q.x = min(q.x, hx)
-        if 'y' in flat: q.y = max(q.y, -hy)
-        if 'Y' in flat: q.y = min(q.y, hy)
-        if 'z' in flat: q.z = max(q.z, -hz)
-        if 'Z' in flat: q.z = min(q.z, hz)
+        if 'x' in flat: q.x = max(q.x, -(hx - fi))
+        if 'X' in flat: q.x = min(q.x, hx - fi)
+        if 'y' in flat: q.y = max(q.y, -(hy - fi))
+        if 'Y' in flat: q.y = min(q.y, hy - fi)
+        if 'z' in flat: q.z = max(q.z, -(hz - fi))
+        if 'Z' in flat: q.z = min(q.z, hz - fi)
         if warp: warp(q)       # after the flat clamps, so a sheared piece keeps its shear (SG03 sloped rails)
         v.xyz = q
     kw.setdefault('grain', 'x')
