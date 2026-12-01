@@ -36,16 +36,39 @@ namespace YunJing.Editor
     // the left wall; shop: up the steps against the closed door, along the porch to the counter, pushed at the side and back walls.
     // The smithy's forge embers: <ID>_Emission.png on the Main material (_EmissionMap, HDR white x 3 as the Blender comparison render),
     // checked with two renders of the forge mouth, emission on and off: the centre must be clearly brighter with it on.
+    // Work pack 2026-11-09 (B-112h batch B): PS01 old post station, exported into art/exports/roadside-landmarks-b, its own walks: up the
+    // three steps onto the hall's plinth and against the door; into the open stall B as far as the feed trough; stopped by the shut gate
+    // of stall A and the hanging gate of stall C; stopped by the hitching rail from the road, and round its end to the water trough;
+    // pushed at the hall plinth and the stable's plank wall from behind and at the hall plinth from the left.
+    // The rest of batch B (same kit): BS01 boundary stone, FS01 field shrine, RI04 scarecrows A/B, FE04 net rack, each pushed at from the front
+    // (stops before it); PS02 broken bridge, up the stairs from both road ends, each stopped at its broken edge, and pushed sideways at
+    // the balustrade on the deck; BT01 beacon tower, round the outside stair onto the paved top (feet 5.4 m), and pushed at the
+    // standing wall from outside. Material slots for these come from model_info's materials (one to four atlases each).
+    // Work pack 2026-11-28 (B-150h batch A): VH04 street shop, its own walks: from the street up the step stone into the open right bay
+    // and across the shop floor to the back shelves; inside along the floor to the counter's end; along the front under the awning,
+    // stopped by the goods set out on the ground; pushed at both gables and the back wall from outside.
+    // VH05 house with a side wing round a small yard (same pack, A and B mirrored), its own walks: from the lane across the open yard up the
+    // three steps onto the platform, stopped at the closed door; along the platform, stopped by the bench; across the yard up the step stone
+    // to the kitchen wing's wall; to the water jar; over the vegetable bed's kerb to the main plinth; along the gap between the two houses,
+    // stopped by the firewood; pushed at the main back, the far gable, the wing's outer wall and lane gable from outside. The yard walls are
+    // R01 pieces placed by the layout (sockets only), so the lane side is open here.
+    // FG01 workshop forge shed (same pack): from the front into the shed, stopped by the anvil's stump; up to the forge front; across
+    // from the open left side to the anvil; from the right, stopped by the firewood; from the back, stopped by the tool rack; to the quench
+    // trough. The forge's burning coal: Emission map on the Main material, checked with the emission on and off as RS02.
+    // Optional: -vhOnly <ID>[,<ID>] on the command line checks only those pieces (the rest of the kit is unchanged).
     // Writes artifacts/village-houses-unity/. Run with -executeMethod YunJing.Editor.VillageHousesModelCheck.Run
     // This is an editor batch check, not play in the game: nothing is placed in the main scene.
     public static class VillageHousesModelCheck
     {
         const string Root = "Assets/YunJing/Generated/VillageHousesB";
         static string Repo => Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", ".."));
-        static string Exports(string id) => Path.Combine(Repo, "art", "exports", id.StartsWith("RS") ? "village-reskin-b" : "village-houses-b");
+        static readonly string[] RoadKit = { "PS", "BS", "FS", "RI", "FE", "BT" };
+        static bool Road(string id) => RoadKit.Any(k => id.StartsWith(k));
+        static string Exports(string id) => Path.Combine(Repo, "art", "exports", Road(id) ? "roadside-landmarks-b" : id.StartsWith("RS") ? "village-reskin-b" : "village-houses-b");
         static string Out => Path.Combine(Repo, "artifacts", "village-houses-unity");
-        static readonly string[] Wanted = { "VL01_LongEmptyHouse", "VL02_MovedInHouse", "VL03_HalfCollapsedHouse", "VL04_DiligentFamilyHouse", "VL05_ElderlyCoupleHouse", "VH01_TwoStoreyHouse", "VH02_LCourtyardHouse", "VH03_NarrowCottage", "RS01_TownInn", "RS02_Blacksmith", "RS02_MaterialShop", "RS03_SectGate", "LT01_VillageStoneLantern" };
-        static string[] Slots(string id) => id.StartsWith("LT") ? new[] { "Main" } : id.StartsWith("RS") ? new[] { "Main", "Stone", "Wood", "Tile" } : new[] { "Main", "Stone", "Wood", "RoofTiles" };
+        static readonly string[] Wanted = { "VL01_LongEmptyHouse", "VL02_MovedInHouse", "VL03_HalfCollapsedHouse", "VL04_DiligentFamilyHouse", "VL05_ElderlyCoupleHouse", "VH01_TwoStoreyHouse", "VH02_LCourtyardHouse", "VH03_NarrowCottage", "VH04_StreetShop", "VH04_StreetShop_B", "VH04_StreetShop_C", "VH05_YardHouse_A", "VH05_YardHouse_B", "FG01_ForgeShed", "RS01_TownInn", "RS02_Blacksmith", "RS02_MaterialShop", "RS03_SectGate", "LT01_VillageStoneLantern", "MS01_ClothStall_A", "MS01_ClothStall_B", "MS01_ClothStall_C", "MS01_ClothStall_D", "MS01_ClothStall_E", "MS01_ClothStall_F", "MS01_ClothStall_G", "MS01_ClothStall_H", "MS02_TimberStall_A", "MS02_TimberStall_B", "MS02_TimberStall_C", "YP08_ChiliString_A", "YP08_ChiliString_B", "YP08_ChiliString_C", "YP08_ChiliString_D", "YP08_ChiliString_E", "YP08_ChiliString_F", "YP08_ChiliString_G", "YP08_ChiliString_H", "YP08_CornBunch_A", "YP08_CornBunch_B", "YP08_CornBunch_C", "YP08_CornBunch_D", "YP08_CornBunch_E", "YP08_CornBunch_F", "YP08_GarlicString_A", "YP08_GarlicString_B", "YP08_GarlicString_C", "YP08_GarlicString_D", "YP08_GarlicString_E", "YP08_BambooHat_A", "YP08_BambooHat_B", "YP08_BambooHat_C", "YP08_BambooHat_D", "YP08_BambooHat_E", "YP08_Sieve_A", "YP08_Sieve_B", "YP08_Sieve_C", "YP08_Sieve_D", "YP08_Sieve_E", "YP08_Sieve_F", "YP08_HerbBundle_A", "YP08_HerbBundle_B", "YP08_HerbBundle_C", "YP08_HerbBundle_D", "YP08_HerbBundle_E", "BK01_CarryBasket_A", "BK01_CarryBasket_B", "BK01_CarryBasket_C", "BK01_CarryBasket_D", "BK01_CarryBasket_E", "BK01_CarryBasket_F", "BK01_CarryBasket_G", "BK01_CarryBasket_H", "BK01_CarryBasket_I", "BK01_CarryBasket_J", "BK01_RoundBasket_A", "BK01_RoundBasket_B", "BK01_RoundBasket_C", "BK01_RoundBasket_D", "BK01_RoundBasket_E", "BK01_RoundBasket_F", "BK01_RoundBasket_G", "BK01_RoundBasket_H", "BK01_RoundBasket_I", "BK01_RoundBasket_J", "BK01_ShallowTray_A", "BK01_ShallowTray_B", "BK01_ShallowTray_C", "BK01_ShallowTray_D", "BK01_ShallowTray_E", "BK01_ShallowTray_F", "BK01_ShallowTray_G", "BK01_ShallowTray_H", "BK01_ShallowTray_I", "BK01_ShallowTray_J", "ST01_Beans_A", "ST01_Beans_B", "ST01_Beans_C", "ST01_Beans_D", "ST01_Beans_E", "ST01_Beans_F", "ST01_Beans_G", "ST01_Beans_H", "ST01_Rice_A", "ST01_Rice_B", "ST01_Rice_C", "ST01_Rice_D", "ST01_ChiliTray_A", "ST01_ChiliTray_B", "ST01_ChiliTray_C", "ST01_ChiliTray_D", "ST01_Herb_A", "ST01_Herb_B", "ST01_Herb_C", "ST01_Herb_D", "ST01_Herb_E", "ST01_Herb_F", "ST01_Herb_G", "ST01_Herb_H", "ST01_Herb_I", "ST01_Herb_J", "ST01_Cabbage_A", "ST01_Cabbage_B", "ST01_Radish_A", "ST01_Radish_B", "ST01_Eggplant_A", "ST01_Eggplant_B", "ST01_Pumpkin_A", "ST01_Pumpkin_B", "ST01_Gourd_A", "ST01_Scallion_A", "ST01_Scallion_B", "ST01_BambooShoot_A", "ST01_BambooShoot_B", "ST01_SweetPotato_A", "YP02_DryingRack_A", "YP02_DryingRack_B", "YP02_DryingRack_C", "YP02_DryingRack_D", "YP02_DryingRack_E", "YP02_DryingRack_F", "YP02_DryingRack_G", "YP02_DryingRack_H",
+                                            "PS01_OldPostStation", "BS01_BoundaryStone", "FS01_FieldShrine", "RI04_Scarecrow_A", "RI04_Scarecrow_B", "FE04_NetRackMooring", "PS02_BrokenBridge", "BT01_OldBeaconTower" };
+        static string[] Slots(string id) => id.StartsWith("LT") || id.StartsWith("MS") ? new[] { "Main" } : id.StartsWith("RS") ? new[] { "Main", "Stone", "Wood", "Tile" } : new[] { "Main", "Stone", "Wood", "RoofTiles" };
         static readonly List<string> Report = new List<string>();
         static int failed;
 
@@ -53,7 +76,7 @@ namespace YunJing.Editor
         [Serializable] class BudgetPerLod { public Budget LOD0, LOD1, LOD2; }
         [Serializable] class LodTotals { public int LOD0, LOD1, LOD2; }
         [Serializable] class DetailBox { public string prop; public float yaw; public float[] centre_xy, half_m, z; }
-        [Serializable] class ModelInfo { public string version, minTier; public float[] dimensions_m, bounds_min_m, bounds_max_m; public float ground_z_m; public bool collision; public LodTotals lod_totals; public BudgetPerLod budget_per_lod; public string[] detailObjects; public DetailBox[] detail_collision_boxes; }
+        [Serializable] class ModelInfo { public string version, minTier; public float[] dimensions_m, bounds_min_m, bounds_max_m, size_limit_m; public float ground_z_m; public bool collision; public string[] materials; public LodTotals lod_totals; public BudgetPerLod budget_per_lod; public string[] detailObjects; public DetailBox[] detail_collision_boxes; }
 
         static readonly Dictionary<string, ModelInfo> infos = new Dictionary<string, ModelInfo>();
         static ModelInfo Info(string id)
@@ -62,6 +85,12 @@ namespace YunJing.Editor
             return i;
         }
         static string Fbx(string id) => $"{Root}/{id}/{id}_{Info(id).version}.fbx";
+        static string[] SlotsOf(string id)
+        {
+            var m = Info(id).materials;
+            if (m == null || m.Length == 0) return Slots(id);
+            return m.Select(x => x.Substring(("M_" + id + "_").Length)).ToArray();
+        }
         static void Check(bool ok, string what) { Report.Add((ok ? "PASS " : "FAIL ") + what); if (!ok) failed++; }
 
         static void UsePipeline()
@@ -80,14 +109,16 @@ namespace YunJing.Editor
             if (Directory.Exists(Out)) Directory.Delete(Out, true);
             Directory.CreateDirectory(Out);
             var ids = Wanted.Where(i => File.Exists(Path.Combine(Exports(i), i, "model_info.json"))).ToArray();
+            var args = Environment.GetCommandLineArgs(); int oi = Array.IndexOf(args, "-vhOnly");
+            if (oi >= 0 && oi + 1 < args.Length) { var only = args[oi + 1].Split(','); ids = ids.Where(only.Contains).ToArray(); }
             Report.Add("INFO checked: " + string.Join(", ", ids.Select(i => $"{i} {Info(i).version}")) + "; not exported yet: " + string.Join(", ", Wanted.Except(ids)));
             foreach (var id in ids) Copy(id);
             AssetDatabase.Refresh();
             foreach (var id in ids) Configure(id);
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             Lighting();
-            var ground = GameObject.CreatePrimitive(PrimitiveType.Plane); ground.name = "Placeholder_Ground"; ground.transform.localScale = new Vector3(80, 1, 20);
-            ground.transform.position = new Vector3(ids.Length * 20, -.001f, 0);
+            var ground = GameObject.CreatePrimitive(PrimitiveType.Plane); ground.name = "Placeholder_Ground"; ground.transform.localScale = new Vector3(Mathf.Max(80, ids.Length * 4 + 8), 1, 20);   // the pieces stand 40 m apart from x 0: the ground spans all of them plus 40 m at each end
+            ground.transform.position = new Vector3((ids.Length - 1) * 20, -.001f, 0);
             var gm = new Material(Shader.Find("Universal Render Pipeline/Lit")); gm.SetColor("_BaseColor", new Color(.3f, .29f, .24f)); gm.SetFloat("_Smoothness", 0);
             gm.SetFloat("_SpecularHighlights", 0); gm.EnableKeyword("_SPECULARHIGHLIGHTS_OFF");
             gm.SetFloat("_EnvironmentReflections", 0); gm.EnableKeyword("_ENVIRONMENTREFLECTIONS_OFF");
@@ -96,13 +127,27 @@ namespace YunJing.Editor
             {
                 var id = ids[n];
                 var at = new Vector3(n * 40, -Info(id).ground_z_m, 0);
-                var go = Place(id, at); Verify(id, go); Sockets(id, go);
+                var go = Place(id, at); Verify(id, go); Sockets(id, go); placed[id] = go;
                 var foot = new Vector3(at.x, 0, at.z); feet[id] = foot;
+                bool ps = id.StartsWith("PS01"), prop = Road(id) && !ps;
                 bool vh = id.StartsWith("VH"), rs = id.StartsWith("RS");
-                bool court = id.StartsWith("VH02_"), lane = id.StartsWith("VH03_"), lt = id.StartsWith("LT");
+                bool court = id.StartsWith("VH02_"), lane = id.StartsWith("VH03_"), shop = id.StartsWith("VH04_"), yard = id.StartsWith("VH05_"), lt = id.StartsWith("LT");
                 if (lt) LanternChecks(id, go, foot);
+                else if (id.StartsWith("MS01")) StallWalks(id, foot);
+                else if (id.StartsWith("MS02")) ShedWalks(id, foot);
+                else if (id.StartsWith("YP08")) HangChecks(id, go, foot);
+                else if (id.StartsWith("BK01")) BasketChecks(id, go, foot);
+                else if (id.StartsWith("ST01")) GoodsChecks(id, go, foot);
+                else if (id.StartsWith("YP02")) RackWalks(id, go, foot);
+                else if (ps) PsWalks(id, foot);
+                else if (id.StartsWith("PS02")) BridgeWalks(id, foot);
+                else if (id.StartsWith("BT01")) BeaconWalks(id, foot);
+                else if (prop) FrontPush(id, foot);
                 else if (court) CourtWalks(id, foot);
                 else if (lane) LaneWalks(id, foot);
+                else if (shop) ShopWalks(id, foot);
+                else if (yard) YardWalks(id, foot);
+                else if (id.StartsWith("FG01")) { ForgeShedWalks(id, foot); ForgeShedGlow(id); }
                 else if (vh) { VhDoor(id, foot); VhAlong(id, foot); VhWalls(id, foot); }
                 else if (!rs) { UpTheSteps(id, foot); Walls(id, foot); }
                 else if (Info(id).collision) RsWalks(id, foot);
@@ -117,15 +162,40 @@ namespace YunJing.Editor
                 Shot(id + "_front", c, c + new Vector3(0, .12f, -1).normalized * d, 35);
                 Shot(id + "_back_right", c, c + new Vector3(.85f, .4f, .75f).normalized * d, 35);
                 person.SetActive(false);
-                var on = rs ? Person(foot + new Vector3(8.3f, 0, 0)) : Person(foot + (court ? new Vector3(.1f, .4f, .8f) : lane ? new Vector3(2.15f, .125f, -.9f) : vh ? new Vector3(-.6f, .14f, -2.62f) : new Vector3(-.6f, .54f, -3.1f)));   // where the player stands at the door
-                var dc = foot + (rs ? new Vector3(7.6f, 1.6f, 0) : court ? new Vector3(.6f, 1.6f, .5f) : lane ? new Vector3(1.9f, 1.3f, -1.2f) : vh ? new Vector3(0, 1.6f, -2.8f) : new Vector3(0, 1.4f, -3.2f));
+                if (prop)
+                {
+                    // 1.7 m eye height: a person standing in front of it (and for BT01 on the top, looking out over the breach)
+                    float back = Mathf.Max(3.5f, b.extents.z + 2.5f);
+                    var eye = foot + new Vector3(-.6f, 1.7f, -(b.extents.z + back));
+                    Shot(id + "_eye_1p7", foot + new Vector3(0, Mathf.Min(1.4f, b.size.y * .5f), 0), eye, 50);
+                    if (id.StartsWith("BT01"))
+                    {
+                        var top = foot + new Vector3(-.8f, 5.4f + 1.7f, -.6f);
+                        Shot(id + "_eye_1p7_on_top", top + new Vector3(1, -.35f, 1), top, 70);
+                        var climb = Person(foot + new Vector3(-.9f, 5.42f, -.3f));
+                        Shot(id + "_person_on_top", c, c + new Vector3(-.7f, .45f, -.85f).normalized * d, 35);
+                        UnityEngine.Object.DestroyImmediate(climb);
+                    }
+                    if (id.StartsWith("PS02"))
+                    {
+                        var stand = Person(foot + new Vector3(-1.45f, 3.5f, 0));
+                        Shot(id + "_person_at_gap", c, c + new Vector3(.2f, .3f, -1).normalized * d * .8f, 35);
+                        UnityEngine.Object.DestroyImmediate(stand);
+                        var ledge = foot + new Vector3(-1.5f, 3.5f + 1.7f, -.3f);
+                        Shot(id + "_eye_1p7_at_gap", ledge + new Vector3(1, -.45f, .05f), ledge, 60);
+                    }
+                }
+                // where the player stands at the door (VL / VH / RS); PS01: before the open stall; the road props have no door
+                var on = prop ? null : Person(foot + (ps ? new Vector3(3.6f, .02f, -.7f) : rs ? new Vector3(8.3f, 0, 0) : court ? new Vector3(.1f, .4f, .8f) : lane ? new Vector3(2.15f, .125f, -.9f) : shop ? new Vector3(1.9f, .3f, -.55f) : vh ? new Vector3(-.6f, .14f, -2.62f) : new Vector3(-.6f, .54f, -3.1f)));
+                var dc = prop ? c : foot + (ps ? new Vector3(3.6f, 1.2f, 1.2f) : rs ? new Vector3(7.6f, 1.6f, 0) : court ? new Vector3(.6f, 1.6f, .5f) : lane ? new Vector3(1.9f, 1.3f, -1.2f) : shop ? new Vector3(.2f, 1.5f, -.6f) : vh ? new Vector3(0, 1.6f, -2.8f) : new Vector3(0, 1.4f, -3.2f));
                 if (id.StartsWith("RS01_")) Shot(id + "_street_side", dc, dc + new Vector3(1, .25f, -.55f).normalized * 9f, 40);
                 if (id.StartsWith("RS02_Blacksmith")) { var fa = foot + new Vector3(-.6f, .8f, .1f); Shot(id + "_forge_anvil", fa, fa + new Vector3(.6f, .35f, -1).normalized * 4.6f, 40); ForgeGlow(id); ForgeLight(id, go); }
                 if (id.StartsWith("RS03_")) { var pq = foot + new Vector3(0, 3.6f, -.5f); Shot(id + "_plaque", pq, pq + new Vector3(.3f, -.45f, -1).normalized * 6f, 40); }
                 if (id.StartsWith("RS02_MaterialShop")) { var ct = foot + new Vector3(-2.6f, 1f, -3.4f); Shot(id + "_porch_counter", ct, ct + new Vector3(.45f, .25f, -1).normalized * 4.6f, 40); }
                 var porchDir = lane ? new Vector3(1, .3f, -.45f).normalized : new Vector3(.55f, .25f, -1).normalized;   // VH03: its door is on the long east side
-                if (!rs && !lt) Shot(id + "_porch", dc, dc + porchDir * 6.5f, 40);
-                UnityEngine.Object.DestroyImmediate(on);
+                if (ps) Shot(id + "_stable", dc, dc + new Vector3(-.3f, .3f, -1).normalized * 7.5f, 40);
+                else if (!prop && !rs && !lt) Shot(id + "_porch", dc, dc + porchDir * 6.5f, 40);
+                if (on != null) UnityEngine.Object.DestroyImmediate(on);
                 if (id.StartsWith("VL04_"))
                 {
                     var wp = foot + new Vector3(4.1f, .5f, -.1f);
@@ -147,6 +217,28 @@ namespace YunJing.Editor
                     var sh = foot + new Vector3(.6f, 1.0f, 3.0f);
                     Shot(id + "_shed", sh, sh + new Vector3(1, .3f, .25f).normalized * 4.5f, 45);
                 }
+                else if (id.StartsWith("FG01"))
+                {
+                    var fs = foot + new Vector3(-.4f, 1.0f, .1f);
+                    Shot(id + "_front_eye", fs, foot + new Vector3(.8f, 1.6f, -5.5f), 50);
+                    var fm = foot + new Vector3(-1.5f, .9f, .6f);
+                    Shot(id + "_forge_and_anvil", fm, foot + new Vector3(1.2f, 1.5f, -2.4f), 50);
+                }
+                else if (yard)
+                {
+                    float m = id.EndsWith("_B") ? -1 : 1;
+                    var yd = foot + new Vector3(m * -.8f, 1.6f, -.6f);
+                    Shot(id + "_yard_eye", yd, foot + new Vector3(m * 3.8f, 1.6f, -4.3f), 50);
+                    var ln = foot + new Vector3(0, 2.2f, -1f);
+                    Shot(id + "_from_lane", ln, foot + new Vector3(m * 7.5f, 2.6f, -11.5f), 40);
+                }
+                else if (shop)
+                {
+                    var st = foot + new Vector3(.3f, 2.0f, -.8f);
+                    Shot(id + "_street_eye_1p7", st, foot + new Vector3(9.5f, 1.7f, -6.5f), 40);
+                    var inside = foot + new Vector3(0, 1.2f, 1.0f);
+                    Shot(id + "_shop_inside", inside, foot + new Vector3(.9f, 1.6f, -4.2f), 55);
+                }
                 else if (vh)
                 {
                     var gal = foot + new Vector3(0, 3.5f, -2.7f);
@@ -167,7 +259,8 @@ namespace YunJing.Editor
                 if (det.Length > 0)
                 {
                     foreach (var r in det) r.enabled = false;
-                    Shot(id + "_porch_no_detail", dc, dc + porchDir * 6.5f, 40);
+                    if (prop) Shot(id + "_no_detail", c, c + new Vector3(.75f, .45f, -.85f).normalized * d, 35);
+                    else Shot(id + "_porch_no_detail", dc, dc + porchDir * 6.5f, 40);
                     foreach (var r in det) r.enabled = true;
                 }
                 // LOD1 / LOD2 seen from the three-quarter camera (closer than where the group switches to them, so their loss shows).
@@ -221,7 +314,7 @@ namespace YunJing.Editor
                 bool data = path.EndsWith("_MetallicSmoothness.png") || path.EndsWith("_Roughness.png") || path.EndsWith("_Metallic.png");
                 ti.textureType = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
                 ti.sRGBTexture = !normal && !data; ti.maxTextureSize = 4096;
-                ti.wrapMode = path.Contains("VL_RoofTiles_") ? TextureWrapMode.Repeat : TextureWrapMode.Clamp;
+                ti.wrapMode = path.Contains("VL_RoofTiles_") ? TextureWrapMode.Repeat : TextureWrapMode.Clamp;   // the atlases are clamped
                 ti.SaveAndReimport();
             }
         }
@@ -254,14 +347,14 @@ namespace YunJing.Editor
             var go = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(Fbx(id)));
             PrefabUtility.UnpackPrefabInstance(go, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
             go.transform.position = position;
-            var mats = Slots(id).ToDictionary(s => s, s => Mat(id, s));
+            var slots = SlotsOf(id); var mats = slots.ToDictionary(s => s, s => Mat(id, s));
             foreach (var r in go.GetComponentsInChildren<Renderer>(true))
             {
                 if (r.name == id + "_Collision" || r.name == id + "_Detail_Collision") { r.enabled = false; continue; }
                 r.sharedMaterials = r.sharedMaterials.Select(m =>
                 {
                     var name = m != null ? m.name : "";
-                    var slot = Slots(id).FirstOrDefault(s => name.EndsWith("_" + s));
+                    var slot = slots.OrderByDescending(s => s.Length).FirstOrDefault(s => name.EndsWith("_" + s));
                     if (slot == null) { unmapped[r.name] = name; slot = "Main"; }
                     return mats[slot];
                 }).ToArray();
@@ -313,17 +406,37 @@ namespace YunJing.Editor
                 var bl = new[] { info.budget_per_lod.LOD0, info.budget_per_lod.LOD1, info.budget_per_lod.LOD2 };
                 Check(Enumerable.Range(0, 3).All(i => objs("_LOD" + i) == bl[i].objects), $"{id}: objects per LOD {objs("_LOD0")}/{objs("_LOD1")}/{objs("_LOD2")} equal model_info {bl[0].objects}/{bl[1].objects}/{bl[2].objects}");
             }
-            var body = go.GetComponentsInChildren<Renderer>(true).FirstOrDefault(r => r.name == id + "_LOD0");
-            var names = body != null ? body.sharedMaterials.Select(m => m.name).ToArray() : new string[0];
-            Check(names.Length == Slots(id).Length && Slots(id).All(s => names.Contains($"{id}_{s}")),
-                  $"{id}: {id}_LOD0 has the {Slots(id).Length} material slot(s) {string.Join(" / ", Slots(id))}, each mapped from its FBX slot name ({string.Join(", ", names)})");
+            // every non-Detail LOD0 object together (PS02 exports its balustrade as its own object, PS02_BrokenBridge_Rail_LOD0)
+            var bodies = go.GetComponentsInChildren<Renderer>(true).Where(r => r.name.EndsWith("_LOD0") && !r.name.Contains("_Detail_")).ToArray();
+            var names = bodies.SelectMany(r => r.sharedMaterials.Select(m => m.name)).Distinct().ToArray();
+            var slots = SlotsOf(id);
+            Check(names.Length == slots.Length && slots.All(s => names.Contains($"{id}_{s}")),
+                  $"{id}: the LOD0 objects ({string.Join(", ", bodies.Select(r => r.name))}) carry the {slots.Length} material slot(s) {string.Join(" / ", slots)}, each mapped from its FBX slot name ({string.Join(", ", names)})");
             Check(!unmapped.Keys.Any(k => k.StartsWith(id)), $"{id}: every FBX material slot name was recognised" + (unmapped.Count > 0 ? " (unmapped: " + string.Join("; ", unmapped.Select(kv => kv.Key + "=" + kv.Value)) + ")" : ""));
             foreach (var d in info.detailObjects ?? new string[0])
-                Check(Enumerable.Range(0, 3).All(i => mfs.Any(m => m.name == $"{d}_LOD{i}")), $"{id}: {d} present at LOD0/1/2 as its own object (can be switched off)");
+            {
+                // FE04's net (Detail_Net) is twine that is never decimated: it is whole at LOD0, the main net alone at LOD1, and left out of LOD2
+                bool net = d.EndsWith("_Detail_Net"); int levels = net ? 2 : 3;
+                Check(Enumerable.Range(0, levels).All(i => mfs.Any(m => m.name == $"{d}_LOD{i}")) && (!net || !mfs.Any(m => m.name == $"{d}_LOD2")),
+                      $"{id}: {d} present at LOD0/{(net ? "1 (left out of LOD2 by design)" : "1/2")} as its own object (can be switched off)");
+            }
             var col = go.GetComponentsInChildren<MeshCollider>(true).FirstOrDefault(c => c.name == id + "_Collision");
             if (!info.collision) Report.Add($"INFO {id}: no collision mesh (as its source); not walked");
             else Check(col != null && col.sharedMesh.triangles.Length > 0, $"{id}: {id}_Collision imported as MeshCollider ({(col ? col.sharedMesh.triangles.Length / 3 : 0)} triangles), renderer hidden");
-            if (col != null) { var box = col.bounds; var all = b; all.Expand(.1f); Check(all.Contains(box.min) && all.Contains(box.max), $"{id}: the collider stays on the model"); }
+            if (col != null)
+            {   // the collider stays inside the piece's size limit about its origin (invisible blockers, such as PS02's 1.1 m stop at the gap, may rise above the visible model)
+                var box = col.bounds; var lim = info.size_limit_m;
+                // within the model bounds (+0.1 m), or within the size-limit box centred on the model's footprint (VL houses: the origin is not the footprint centre)
+                var near = b; near.Expand(.1f);
+                bool hasLim = lim != null && lim.Length == 3;
+                Bounds LimAt(float cx, float cz) => new Bounds(new Vector3(cx, o.y + lim[2] / 2, cz), new Vector3(lim[0], lim[2], lim[1]) + Vector3.one * .02f);
+                bool In(Bounds k) => k.Contains(box.min) && k.Contains(box.max);
+                bool inNear = In(near), inOrigin = hasLim && In(LimAt(o.x, o.z)), inFoot = hasLim && In(LimAt(b.center.x, b.center.z));
+                // BK01 baskets: the collider is taken up to 0.5 m on purpose (see BasketChecks), so only its footprint is held to the size limit
+                var raisedLim = hasLim ? new Bounds(new Vector3(b.center.x, o.y + .255f, b.center.z), new Vector3(lim[0] + .02f, .53f, lim[1] + .02f)) : default;
+                bool inRaised = hasLim && id.StartsWith("BK01_") && In(raisedLim);
+                Check(inNear || inOrigin || inFoot || inRaised, $"{id}: the collider ({box.min - o} .. {box.max - o}) stays {(inNear ? "on the model (bounds + 0.1 m)" : inRaised && !inOrigin && !inFoot ? $"inside the {lim[0]} x {lim[1]} m footprint limit, up to 0.5 m (a basket's collider is raised above the walker's step)" : hasLim ? $"inside the {lim[0]} x {lim[1]} x {lim[2]} m size limit ({(inOrigin ? "about the origin" : "about the footprint centre")})" : "on the model")}");
+            }
             if (info.detail_collision_boxes != null && info.detail_collision_boxes.Length > 0)
             {
                 var dcol = go.GetComponentsInChildren<MeshCollider>(true).FirstOrDefault(c => c.name == id + "_Detail_Collision");
@@ -483,6 +596,115 @@ namespace YunJing.Editor
             UnityEngine.Object.DestroyImmediate(cc.gameObject);
         }
 
+        // PS01 (Unity x, up, z = Blender x, z, y): hall plinth y -1.3..4.25 m, 0.4 m high, three steps at x -3; hall front wall z -0.5;
+        // stable posts on z 0.2, stall gates z 1.36 (A x 0.76..2.59 shut, C x 4.66..6.24 hanging), stall B open to the troughs (z 3.68);
+        // hitching rail z -4.5 (x -1.7..5.1), stone water trough x 4.78..6.22, z -1.3..-0.7; stable plank wall z 4.32
+        static void PsWalks(string id, Vector3 o)
+        {
+            Physics.SyncTransforms(); var cc = Walker();
+            var tests = new List<(string what, Vector3 start, Vector3 dir, Func<Vector3, Vector2, bool> ok)>
+            {
+                ("from the yard up the three steps onto the hall plinth stops at the door", new Vector3(-3f, .02f, -4f), Vector3.forward,
+                    (p, f) => p.y > .36f && p.y < .46f && p.z > -.9f && p.z < -.68f),
+                ("into the open stall B stops at the feed trough", new Vector3(3.6f, .02f, -3.5f), Vector3.forward, (p, f) => p.z > 3.25f && p.z < 3.5f && f.y < .16f),
+                ("at the shut gate of stall A stops before it", new Vector3(1.7f, .02f, -3.5f), Vector3.forward, (p, f) => p.z > .95f && p.z < 1.15f),
+                ("at the hanging gate of stall C stops before it", new Vector3(5.4f, .02f, -.3f), Vector3.forward, (p, f) => p.z > .95f && p.z < 1.15f),
+                ("from the road at the hitching rail stops before it", new Vector3(2f, .02f, -6.5f), Vector3.forward, (p, f) => p.z > -4.95f && p.z < -4.78f && f.y < .05f),
+                ("from the road round the rail's end reaches the water trough", new Vector3(5.75f, .02f, -6.5f), Vector3.forward, (p, f) => p.z > -1.65f && p.z < -1.48f && f.y < .06f),
+                ("pushed at the hall plinth from behind stops outside it", new Vector3(-3f, .02f, 6.5f), Vector3.back, (p, f) => p.z > 4.4f && f.y < .05f),
+                ("pushed at the stable's plank wall from behind stops outside it", new Vector3(3.6f, .02f, 6.5f), Vector3.back, (p, f) => p.z > 4.45f && f.y < .05f),
+                ("pushed at the hall plinth from the left stops outside it", new Vector3(-9f, .02f, 1.8f), Vector3.right, (p, f) => p.x < -6.7f && f.y < .05f),
+            };
+            foreach (var t in tests)
+            {
+                cc.transform.position = o + t.start; Physics.SyncTransforms();
+                var feet = Stroll(cc, o, t.dir, 400); var end = cc.transform.position - o;
+                Check(t.ok(end, feet), $"{id}: a walker {t.what} (end x {end.x:F2}, z {end.z:F2} m, feet {end.y:F3} m, lowest-highest {feet.x:F3}-{feet.y:F3} m)");
+            }
+            UnityEngine.Object.DestroyImmediate(cc.gameObject);
+        }
+
+        // BS01 / FS01 / RI04 / FE04: three lines from 2.5 m in front (Unity -z = Blender -Y, the front) pushed straight at the piece:
+        // each stops in front of the origin (nobody walks through it) and stays on the ground or the piece's own low step
+        static void FrontPush(string id, Vector3 o)
+        {
+            Physics.SyncTransforms(); var cc = Walker(); var info = Info(id);
+            float front = info.bounds_min_m[1];
+            float[] xs = id.StartsWith("FE04") ? new[] { -.95f, 0f, .9f } : new[] { -.08f, 0f, .08f };
+            foreach (float x in xs)
+            {
+                cc.transform.position = o + new Vector3(x, .02f, front - 2.5f); Physics.SyncTransforms();
+                var feet = Stroll(cc, o, Vector3.forward, 300); var end = cc.transform.position - o;
+                Check(end.z < -.1f && feet.y < .45f,
+                      $"{id}: a walker on x {x:F2} pushed at it from the front stops in front of it (end z {end.z:F2} m, front face z {front:F2} m, feet {feet.x:F3}-{feet.y:F3} m)");
+            }
+            UnityEngine.Object.DestroyImmediate(cc.gameObject);
+        }
+
+        // PS02 (Unity x, up, z = Blender x, z, y): road ends at x -6.95 / 6.95 (ground), 20 risers of 0.175 m up to the deck at 3.5 m;
+        // the left half breaks at x -0.95, the right at 1.35 (gap 2.3 m), each edge fenced by an invisible 1.1 m lip in the collision.
+        // Up each stair on three lines: the walker climbs and stops at the broken edge, high on the bridge (nobody walks into the gap);
+        // then from there pushed sideways at the balustrade: it stays on the deck (|z| < 1.52 m) and does not fall off.
+        static void BridgeWalks(string id, Vector3 o)
+        {
+            Physics.SyncTransforms(); var cc = Walker();
+            foreach (var (side, edge) in new[] { (-1f, -.95f), (1f, 1.35f) })
+                foreach (float z in new[] { -.6f, 0f, .6f })
+                {
+                    cc.transform.position = o + new Vector3(side * 8.6f, .02f, z); Physics.SyncTransforms();
+                    var feet = Stroll(cc, o, new Vector3(-side, 0, 0), 700); var end = cc.transform.position - o;
+                    Check(side * end.x > side * edge && Mathf.Abs(end.x - edge) < 1.0f && end.y > 3.0f,
+                          $"{id}: from the {(side < 0 ? "left" : "right")} road end on z {z:F1} a walker climbs the stair and stops at the broken edge (end x {end.x:F2} m, edge {edge:F2} m, feet {end.y:F3} m)");
+                    if (z == 0f)
+                        foreach (float dz in new[] { -1f, 1f })
+                        {
+                            var at = cc.transform.position; Stroll(cc, o, new Vector3(0, 0, dz), 200); var s2 = cc.transform.position - o;
+                            Check(Mathf.Abs(s2.z) < 1.52f && s2.y > 3.0f,
+                                  $"{id}: on the {(side < 0 ? "left" : "right")} half near the edge a walker pushed sideways ({(dz < 0 ? "front" : "back")}) stays inside the balustrade (z {s2.z:F2} m, feet {s2.y:F3} m)");
+                            cc.transform.position = at; Physics.SyncTransforms();
+                        }
+                }
+            UnityEngine.Object.DestroyImmediate(cc.gameObject);
+        }
+
+        // BT01: the stair runs round the outside of the wall clockwise from -100 deg (front) to -240 deg (back-left), 27 risers of
+        // 0.2 m, 0.9 m wide on the wall face (radius 2.75 m at the foot, 2.45 m at the 5.4 m top). The walker follows its middle line
+        // (steered along the tangent, pulled to the middle radius), and at the end turns in onto the paved top: feet at 5.4 m, inside
+        // the wall. Then pushed at the standing wall from outside at -60 deg (between the stair foot and the breach): stops outside it.
+        static void BeaconWalks(string id, Vector3 o)
+        {
+            Physics.SyncTransforms(); var cc = Walker();
+            float th0 = -100 * Mathf.Deg2Rad, th1 = -240 * Mathf.Deg2Rad;
+            float rad(float z) => 2.75f + (2.45f - 2.75f) * Mathf.Clamp(z, 0, 5.4f) / 5.4f;
+            float a0 = th0 + 12 * Mathf.Deg2Rad;
+            cc.transform.position = o + new Vector3(Mathf.Cos(a0) * 3.2f, .02f, Mathf.Sin(a0) * 3.2f); Physics.SyncTransforms();
+            float unwrapped = a0, prev = a0, lowest = 99, highest = -99; int f = 0;
+            for (; f < 1400 && unwrapped > th1 + 4 * Mathf.Deg2Rad; f++)      // stop on the last treads (the stair ends at -240 deg; past it the walker steps off into the air)
+            {
+                var p = cc.transform.position - o; float phi = Mathf.Atan2(p.z, p.x);
+                float dphi = Mathf.DeltaAngle(prev * Mathf.Rad2Deg, phi * Mathf.Rad2Deg) * Mathf.Deg2Rad; unwrapped += dphi; prev = phi;
+                float rho = new Vector2(p.x, p.z).magnitude, want = rad(p.y) + .45f;
+                var tangent = new Vector3(Mathf.Sin(phi), 0, -Mathf.Cos(phi)); var radial = new Vector3(Mathf.Cos(phi), 0, Mathf.Sin(phi));
+                var dir = (tangent + radial * Mathf.Clamp((want - rho) * 2f, -.6f, .6f)).normalized;
+                cc.Move(dir * (1.4f / 60f) + Vector3.down * (9.8f / 60f));
+                if (f > 20) { lowest = Mathf.Min(lowest, p.y); highest = Mathf.Max(highest, p.y); }
+            }
+            var atEnd = cc.transform.position - o;
+            Check(atEnd.y > 5.0f, $"{id}: a walker follows the outside stair from the foot round to its top (turned {(a0 - unwrapped) * Mathf.Rad2Deg:F0} deg in {f} frames, feet now {atEnd.y:F3} m)");
+            var inward = -new Vector3(atEnd.x, 0, atEnd.z).normalized;
+            var feet = Stroll(cc, o, inward, 110); var end = cc.transform.position - o; float r = new Vector2(end.x, end.z).magnitude;
+            Check(Mathf.Abs(end.y - 5.4f) < .08f && r < 2.0f,
+                  $"{id}: from the stair head it steps onto the paved top and stands there (radius {r:F2} m, feet {end.y:F3} m, while crossing {feet.x:F3}-{feet.y:F3} m)");
+            Stroll(cc, o, Vector3.zero, 60); var still = cc.transform.position - o;
+            Check(Mathf.Abs(still.y - end.y) < .02f, $"{id}: standing still on the top it stays there (feet {still.y:F3} m)");
+            float aw = -60 * Mathf.Deg2Rad;
+            cc.transform.position = o + new Vector3(Mathf.Cos(aw) * 3.9f, .02f, Mathf.Sin(aw) * 3.9f); Physics.SyncTransforms();
+            var f2 = Stroll(cc, o, -new Vector3(Mathf.Cos(aw), 0, Mathf.Sin(aw)), 240); var e2 = cc.transform.position - o;
+            float r2 = new Vector2(e2.x, e2.z).magnitude;
+            Check(r2 > 2.75f && f2.y < .1f, $"{id}: pushed at the standing wall from outside (-60 deg) a walker stops outside it (radius {r2:F2} m, feet {f2.x:F3}-{f2.y:F3} m)");
+            UnityEngine.Object.DestroyImmediate(cc.gameObject);
+        }
+
         // VH01: from the path 2.4 m in front of the wall on three lines, up the 0.14 m entry step and against the closed door
         // (stone face at z -2.39 m; the walker stops on the step, about 0.27 m out from it)
         static void VhDoor(string id, Vector3 o)
@@ -601,6 +823,112 @@ namespace YunJing.Editor
             UnityEngine.Object.DestroyImmediate(cc.gameObject);
         }
 
+        // VH04 (Unity x, up, z = Blender x, z, y): plinth and shop floor x -3.12..3.12, z -1.65..2.37, top 0.3 m; step stone x 1.35..2.45,
+        // z -2.01..-1.65, top 0.15 m; back shelves' front z 1.48 (x -2.03..-0.63 and 0.63..2.68); counter x -0.89..0.89, z -1.06..-0.46;
+        // goods on the ground x -0.9..1.15, z -2.25..-1.65; gables' outer faces x -/+3.12 (with the footing), back z 2.37.
+        static void ShopWalks(string id, Vector3 o)
+        {
+            Physics.SyncTransforms(); var cc = Walker();
+            var tests = new List<(string what, Vector3 start, Vector3 dir, int n, Func<Vector3, Vector2, bool> ok)>
+            {
+                ("from the street up the step stone into the open right bay and across the floor to the back shelves (feet on the 0.3 m floor)",
+                    new Vector3(1.9f, .02f, -4.5f), Vector3.forward, 420, (p, f) => p.z < 1.48f - .2f && p.z > 1.48f - .4f && Mathf.Abs(p.y - .3f) < .03f),
+                ("inside on the shop floor towards the counter, stopped at its end",
+                    new Vector3(1.9f, .32f, -.75f), Vector3.left, 200, (p, f) => p.x > .89f + .2f && p.x < .89f + .38f && Mathf.Abs(p.y - .3f) < .03f),
+                ("along the shop front under the awning, stopped by the goods on the ground",
+                    new Vector3(-4.6f, .02f, -2.1f), Vector3.right, 300, (p, f) => p.x < -.9f - .2f && p.x > -.9f - .38f && f.y < .05f),
+                ("pushed at the west gable from outside", new Vector3(-5.5f, .02f, .5f), Vector3.right, 220, (p, f) => p.x < -3.12f - .2f && p.x > -3.12f - .38f && f.y < .05f),
+                ("pushed at the east gable from outside", new Vector3(5.5f, .02f, 1.2f), Vector3.left, 220, (p, f) => p.x > 3.12f + .2f && p.x < 3.12f + .38f && f.y < .05f),
+                ("pushed at the back wall from outside", new Vector3(1.5f, .02f, 5.5f), Vector3.back, 220, (p, f) => p.z > 2.37f + .2f && p.z < 2.37f + .38f && f.y < .05f),
+            };
+            foreach (var t in tests)
+            {
+                cc.transform.position = o + t.start; Physics.SyncTransforms();
+                var feet = Stroll(cc, o, t.dir, t.n); var end = cc.transform.position - o;
+                Check(t.ok(end, feet), $"{id}: a walker {t.what} (end x {end.x:F2}, z {end.z:F2} m, feet {feet.x:F3}-{feet.y:F3} m)");
+            }
+            UnityEngine.Object.DestroyImmediate(cc.gameObject);
+        }
+
+        // VH05 A (Unity x, up, z = Blender x, z, y; B mirrors x): main plinth and platform x -5.45..5.45, z 0.1..4.45, top 0.45 m, closed body
+        // from z 1.0 (door at x 0); steps x -0.95..0.95 from z -0.8 (0.15 / 0.3 / 0.45 m); bench x 0.9..2.1, z 0.6..0.9 on the platform;
+        // wing plinth x -5.45..-2.15, z -4.65..-1.05, top 0.25, body x -5.3..-2.3, z -4.5..-1.2; step stone x -2.2..-1.7, z -2.75..-1.65,
+        // 0.12 m; water jar x -2.2..-1.5, z -3.4..-2.7; bed kerb x 2.27..5.13, z -4.13..-1.87, 0.13 m; firewood x -5.0..-3.1, z -0.66..-0.04.
+        static void YardWalks(string id, Vector3 o)
+        {
+            Physics.SyncTransforms(); var cc = Walker(); float m = id.EndsWith("_B") ? -1 : 1;
+            Func<float, float> X = x => m * x;
+            var tests = new List<(string what, Vector3 start, Vector3 dir, int n, Func<Vector3, Vector2, bool> ok)>
+            {
+                ("from the lane across the yard up the three steps onto the platform, stopped at the closed door (feet on the 0.45 m platform)",
+                    new Vector3(0f, .02f, -6.5f), Vector3.forward, 450, (p, f) => p.z > 1.0f - .38f && p.z < 1.0f - .2f && Mathf.Abs(p.y - .45f) < .03f),
+                ("along the platform by the wall from the door, stopped by the bench's end (the platform's front stays open past it)",
+                    new Vector3(0f, .47f, .72f), Vector3.right * m, 200, (p, f) => m * p.x > .9f - .38f && m * p.x < .9f - .2f && Mathf.Abs(f.x - .45f) < .03f),
+                ("across the yard up the step stone to the kitchen wing's wall by its door",
+                    new Vector3(X(2.5f), .02f, -2.2f), Vector3.left * m, 300, (p, f) => m * p.x > -2.3f + .2f && m * p.x < -2.3f + .38f && f.y < .3f),
+                ("across the yard to the water jar by the wing, stopped by it",
+                    new Vector3(X(1.0f), .02f, -3.05f), Vector3.left * m, 200, (p, f) => m * p.x > -1.5f + .2f && m * p.x < -1.5f + .38f && f.y < .05f),
+                ("from the lane over the vegetable bed's kerb (feet 0.13 m) to the main plinth",
+                    new Vector3(X(3.7f), .02f, -6.5f), Vector3.forward, 450, (p, f) => p.z > .1f - .38f && p.z < .1f - .2f && f.y > .1f && f.y < .16f),
+                ("along the gap between the two houses, stopped by the firewood",
+                    new Vector3(X(-1.0f), .02f, -.4f), Vector3.left * m, 200, (p, f) => m * p.x > -3.1f + .2f && m * p.x < -3.1f + .38f && f.y < .05f),
+                ("pushed at the main house's back from outside", new Vector3(0f, .02f, 6.5f), Vector3.back, 200, (p, f) => p.z > 4.45f + .2f && p.z < 4.45f + .38f && f.y < .05f),
+                ("pushed at the main house's far gable from outside", new Vector3(X(7.5f), .02f, 2.5f), Vector3.left * m, 200, (p, f) => m * p.x > 5.45f + .2f && m * p.x < 5.45f + .38f && f.y < .05f),
+                ("pushed at the wing's outer wall from outside (onto its 0.25 m plinth)", new Vector3(X(-7.5f), .02f, -3f), Vector3.right * m, 200, (p, f) => m * p.x < -5.3f - .2f && m * p.x > -5.3f - .4f),
+                ("pushed at the wing's lane gable from the lane (onto its 0.25 m plinth)", new Vector3(X(-3.8f), .02f, -6.5f), Vector3.forward, 200, (p, f) => p.z < -4.5f - .15f && p.z > -4.5f - .4f),
+            };
+            foreach (var t in tests)
+            {
+                cc.transform.position = o + t.start; Physics.SyncTransforms();
+                var feet = Stroll(cc, o, t.dir, t.n); var end = cc.transform.position - o;
+                Check(t.ok(end, feet), $"{id}: a walker {t.what} (end x {end.x:F2}, z {end.z:F2} m, feet {feet.x:F3}-{feet.y:F3} m)");
+            }
+            UnityEngine.Object.DestroyImmediate(cc.gameObject);
+        }
+
+        // FG01 (Unity x, up, z = Blender x, z, y): floor top 0.03; posts at x -2.1/0/2.1, z +-1.55 (0.34 pads); forge x -2.15..-0.85,
+        // z 0.45..1.45; anvil x -0.27..0.81, z -0.52..-0.18, stump x -0.1..0.5, z -0.65..-0.05; trough x 1.3..1.95, z -0.78..-0.3;
+        // tool rack z 1.23..1.47 (x 0.25..1.9); firewood x 2.0..2.45, z -1.3..1.3.
+        static void ForgeShedWalks(string id, Vector3 o)
+        {
+            Physics.SyncTransforms(); var cc = Walker();
+            var tests = new List<(string what, Vector3 start, Vector3 dir, int n, Func<Vector3, Vector2, bool> ok)>
+            {
+                ("from the front into the shed, stopped by the anvil's stump", new Vector3(.2f, .02f, -4f), Vector3.forward, 300, (p, f) => p.z < -.65f - .2f && p.z > -.65f - .38f && f.y < .06f),
+                ("from the front up to the forge's fire mouth", new Vector3(-1.5f, .02f, -4f), Vector3.forward, 300, (p, f) => p.z < .45f - .2f && p.z > .45f - .38f && f.y < .06f),
+                ("in through the open left side, stopped by the anvil's heel", new Vector3(-4f, .02f, -.35f), Vector3.right, 300, (p, f) => p.x < -.27f - .2f && p.x > -.27f - .38f && f.y < .06f),
+                ("from the right, stopped by the firewood along the edge", new Vector3(4f, .02f, -.6f), Vector3.left, 200, (p, f) => p.x > 2.45f + .2f && p.x < 2.45f + .38f && f.y < .06f),
+                ("in from the back between the posts, stopped by the tool rack", new Vector3(1.0f, .02f, 4f), Vector3.back, 250, (p, f) => p.z > 1.47f + .2f && p.z < 1.47f + .38f && f.y < .06f),
+                ("from the front to the quench trough", new Vector3(1.62f, .02f, -4f), Vector3.forward, 300, (p, f) => p.z < -.78f - .2f && p.z > -.78f - .38f && f.y < .06f),
+            };
+            foreach (var t in tests)
+            {
+                cc.transform.position = o + t.start; Physics.SyncTransforms();
+                var feet = Stroll(cc, o, t.dir, t.n); var end = cc.transform.position - o;
+                Check(t.ok(end, feet), $"{id}: a walker {t.what} (end x {end.x:F2}, z {end.z:F2} m, feet {feet.x:F3}-{feet.y:F3} m)");
+            }
+            UnityEngine.Object.DestroyImmediate(cc.gameObject);
+        }
+
+        // FG01's coal (Blender x -1.5, y 0.45..1.15, z 0.43): the forge-mouth picture with the Main emission on, then off (as ForgeGlow)
+        static void ForgeShedGlow(string id)
+        {
+            // the burning coal is baked into every atlas it touches (Main and Stone here): switch them all, and compile the emissive
+            // shader variant before the first picture (async compilation drew the first "on" shot without it)
+            var mats = new[] { "Main", "Stone", "Wood" }.Select(s => Mat(id, s)).Where(m => m.IsKeywordEnabled("_EMISSION")).ToArray();
+            var fire = Foot(id) + new Vector3(-1.5f, .52f, .65f); var eye = fire + new Vector3(.2f, .55f, -1).normalized * 1.9f;
+            bool wasAsync = ShaderUtil.allowAsyncCompilation; ShaderUtil.allowAsyncCompilation = false;
+            Shot(id + "_forge_glow_on", fire, eye, 40, .3f);
+            float on = Shot(id + "_forge_glow_on", fire, eye, 40, .3f);
+            var keep = mats.Select(m => m.GetColor("_EmissionColor")).ToArray();
+            foreach (var m in mats) { m.SetColor("_EmissionColor", Color.black); m.DisableKeyword("_EMISSION"); }
+            Shot(id + "_forge_glow_off", fire, eye, 40, .3f);
+            float off = Shot(id + "_forge_glow_off", fire, eye, 40, .3f);
+            for (int i = 0; i < mats.Length; i++) { mats[i].SetColor("_EmissionColor", keep[i]); mats[i].EnableKeyword("_EMISSION"); }
+            ShaderUtil.allowAsyncCompilation = wasAsync;
+            Check(on > off * 1.25f && on - off > .03f, $"{id}: the forge coal glows: the middle of the forge-mouth picture averages {on:F3} with the emission on and {off:F3} with it off (x {on / Mathf.Max(off, 1e-4f):F2}; atlases switched: {string.Join(" / ", mats.Select(m => m.name))})");
+        }
+
         static void Lighting()
         {
             RenderSettings.ambientMode = AmbientMode.Trilight;
@@ -645,6 +973,109 @@ namespace YunJing.Editor
         // LT01 (2026-11-11): the stone lantern. A walker stops at its base from the front and from the side; the flame glows through
         // the baked emission (on / off, close up in daylight); a point light hung on Socket_Light lights the chamber and the cap's
         // underside (on / off at night: sun off, ambient dimmed, both restored afterwards).
+        // YP08 hanging strings: no collider (a walker goes straight through); the lowest tip on the ground plane; Socket_Hang at the top of the
+        // loop; then the piece is lifted so the socket sits on a 2.0 m nail (an eave or a stall's front bar) and shot from eye height.
+        static void HangChecks(string id, GameObject go, Vector3 o)
+        {
+            Check(go.GetComponentsInChildren<Collider>(true).Length == 0, $"{id}: no collider at all (a hanging decoration)");
+            var rs = go.GetComponentsInChildren<Renderer>(true).Where(r => r.name.EndsWith("_LOD0")).ToArray();
+            var b = rs[0].bounds; foreach (var r in rs) b.Encapsulate(r.bounds);
+            Check(Mathf.Abs(b.min.y - o.y) < .005f, $"{id}: the lowest tip on the origin plane ({b.min.y - o.y:F4} m)");
+            var s = go.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "Socket_Hang");
+            var sp = s != null ? s.position - go.transform.position : Vector3.zero;
+            Check(s != null && Mathf.Abs(sp.y - (b.max.y - o.y)) < .012f && Mathf.Abs(sp.x) < .02f && Mathf.Abs(sp.z) < .02f,
+                  $"{id}: Socket_Hang at the top of the loop ({sp.x:F3}, {sp.y:F3}, {sp.z:F3}; model top {b.max.y - o.y:F3} m)");
+            Physics.SyncTransforms(); var cc = Walker();
+            cc.transform.position = o + new Vector3(0, .02f, -1.2f); Physics.SyncTransforms();
+            Stroll(cc, o, Vector3.forward, 200); var end = cc.transform.position - o;
+            Check(end.z > .8f, $"{id}: a walker from the front goes straight through (ends z {end.z:F2} m)");
+            UnityEngine.Object.DestroyImmediate(cc.gameObject);
+            if (s == null) return;
+            var keep = go.transform.position; go.transform.position += new Vector3(0, 2.0f - sp.y, 0);
+            var mid = o + new Vector3(0, 2.0f - sp.y / 2, 0);
+            Shot(id + "_hung_2m_eye_height", mid, o + new Vector3(.7f, 1.6f, -1.9f), 35, .1f);
+            go.transform.position = keep;
+        }
+
+        static readonly Dictionary<string, GameObject> placed = new Dictionary<string, GameObject>();
+
+        static Bounds Lod0Bounds(GameObject go)
+        {
+            var rs = go.GetComponentsInChildren<Renderer>(true).Where(r => r.name.EndsWith("_LOD0")).ToArray();
+            var b = rs[0].bounds; foreach (var r in rs) b.Encapsulate(r.bounds); return b;
+        }
+
+        // BK01 (work pack 2026-11-28 batch C): bamboo baskets. Carry and round baskets have a collider taken up to 0.5 m (above the walker's
+        // 0.3 m step) so a walker from the front stops at the basket instead of stepping onto it; the shallow trays have none (a walker goes
+        // over them). The base on the ground plane; Socket_Goods inside the basket, on its axis and below the rim.
+        static void BasketChecks(string id, GameObject go, Vector3 o)
+        {
+            bool tray = id.Contains("ShallowTray"); var b = Lod0Bounds(go);
+            int cols = go.GetComponentsInChildren<Collider>(true).Length;
+            Check(Mathf.Abs(b.min.y - o.y) < .005f, $"{id}: the base on the origin plane ({b.min.y - o.y:F4} m)");
+            var s = go.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "Socket_Goods");
+            var sp = s != null ? s.position - go.transform.position : Vector3.zero;
+            float rim = tray ? .1f : b.max.y - o.y;
+            Check(s != null && Mathf.Abs(sp.x) < .01f && Mathf.Abs(sp.z) < .01f && sp.y > 0 && sp.y < rim,
+                  $"{id}: Socket_Goods inside on the axis ({sp.x:F3}, {sp.y:F3}, {sp.z:F3}; top {b.max.y - o.y:F3} m)");
+            Physics.SyncTransforms(); var cc = Walker();
+            cc.transform.position = o + new Vector3(0, .02f, -(b.extents.z + 1.5f)); Physics.SyncTransforms();
+            var f = Stroll(cc, o, Vector3.forward, 220); var e = cc.transform.position - o;
+            if (tray) Check(cols == 0 && e.z > b.extents.z, $"{id}: no collider; a walker from the front goes over the tray (ends z {e.z:F2} m)");
+            else Check(cols > 0 && e.z < -b.extents.z * .8f && e.z > -(b.extents.z + .45f) && f.y < .06f,
+                       $"{id}: a walker from the front stops at the basket and does not step onto it (ends z {e.z:F2} m, front {-b.extents.z:F2} m, feet up to {f.y:F3} m)");
+            UnityEngine.Object.DestroyImmediate(cc.gameObject);
+            var c = o + new Vector3(0, b.size.y * .45f, 0);
+            Shot(id + "_close_from_above", c, c + new Vector3(.45f, .75f, -.85f).normalized * Mathf.Max(1.1f, b.size.magnitude * 1.6f), 35, .1f);
+        }
+
+        // ST01: stall goods. No collider, the base on the ground plane; small enough for MS01's table (0.68 m deep). A heap of beans or rice
+        // is made for one BK01 basket or tray: set on that piece's Socket_Goods it must sit inside the rim (its half width inside the
+        // basket's, its foot above the basket's floor).
+        static readonly Dictionary<string, string> HeapFits = new Dictionary<string, string> {
+            { "ST01_Beans_A", "BK01_CarryBasket_A" }, { "ST01_Beans_B", "BK01_RoundBasket_A" }, { "ST01_Beans_C", "BK01_CarryBasket_H" },
+            { "ST01_Beans_D", "BK01_CarryBasket_D" }, { "ST01_Beans_E", "BK01_ShallowTray_B" }, { "ST01_Beans_F", "BK01_RoundBasket_H" },
+            { "ST01_Beans_G", "BK01_ShallowTray_H" }, { "ST01_Beans_H", "BK01_CarryBasket_E" }, { "ST01_Rice_A", "BK01_RoundBasket_C" },
+            { "ST01_Rice_B", "BK01_RoundBasket_H" }, { "ST01_Rice_C", "BK01_CarryBasket_J" }, { "ST01_Rice_D", "BK01_ShallowTray_A" } };
+        static void GoodsChecks(string id, GameObject go, Vector3 o)
+        {
+            var b = Lod0Bounds(go);
+            Check(go.GetComponentsInChildren<Collider>(true).Length == 0, $"{id}: no collider (small goods on a table or in a basket)");
+            Check(Mathf.Abs(b.min.y - o.y) < .005f, $"{id}: the lowest point on the origin plane ({b.min.y - o.y:F4} m)");
+            Check(Mathf.Min(b.size.x, b.size.z) <= .66f && b.size.y <= .45f, $"{id}: fits on MS01's 0.68 m deep table ({b.size.x:F2} x {b.size.z:F2} m, {b.size.y:F2} m high)");
+            Shot(id + "_close", b.center, b.center + new Vector3(.5f, .55f, -.8f).normalized * Mathf.Max(.7f, b.size.magnitude * 1.7f), 35, .1f);
+            if (!HeapFits.TryGetValue(id, out var bk) || !placed.TryGetValue(bk, out var basket)) return;
+            var s = basket.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "Socket_Goods");
+            if (s == null) { Check(false, $"{id}: {bk} has no Socket_Goods"); return; }
+            var keep = go.transform.position; go.transform.position = s.position; Physics.SyncTransforms();
+            var h = Lod0Bounds(go); var k = Lod0Bounds(basket);
+            float hw = Mathf.Max(h.extents.x, h.extents.z), kw = Mathf.Min(k.extents.x, k.extents.z) * (bk.Contains("ShallowTray") ? 1f : 1f);
+            bool inside = h.min.x > k.min.x && h.max.x < k.max.x && h.min.z > k.min.z && h.max.z < k.max.z && h.min.y > k.min.y;
+            Check(inside, $"{id}: set on {bk}'s Socket_Goods it sits inside the rim (heap half width {hw:F3} m, basket {kw:F3} m; heap foot {h.min.y - k.min.y:F3} m above the basket's)");
+            var c = k.center + new Vector3(0, k.extents.y * .3f, 0);
+            Shot(id + "_in_" + bk, c, c + new Vector3(.4f, .8f, -.8f).normalized * Mathf.Max(1.0f, k.size.magnitude * 1.5f), 35, .1f);
+            go.transform.position = keep; Physics.SyncTransforms();
+        }
+
+        // YP02: the bamboo drying rack. Colliders on the six legs only: a walker from the front between the tripods passes under the bar
+        // and through the hanging clothes; one walking at a tripod stops at its front leg. 2.2 m to the pole tops, about 3 m across.
+        static void RackWalks(string id, GameObject go, Vector3 o)
+        {
+            var b = Lod0Bounds(go);
+            Check(Mathf.Abs(b.max.y - o.y - 2.2f) < .03f && b.size.x > 2.85f && b.size.x < 3.15f, $"{id}: 2.2 m high ({b.max.y - o.y:F3}) and about 3 m across ({b.size.x:F2} m)");
+            Check(go.GetComponentsInChildren<Collider>(true).Length > 0, $"{id}: has a collider (the legs)");
+            Physics.SyncTransforms(); var cc = Walker();
+            cc.transform.position = o + new Vector3(.05f, .02f, -2.2f); Physics.SyncTransforms();
+            var f = Stroll(cc, o, Vector3.forward, 240); var e = cc.transform.position - o;
+            Check(e.z > 1.2f && f.y < .06f, $"{id}: a walker between the tripods passes under the bar and through the clothes (ends z {e.z:F2} m)");
+            float lx = b.max.x - o.x - .16f;
+            cc.transform.position = o + new Vector3(lx, .02f, -2.2f); Physics.SyncTransforms();
+            f = Stroll(cc, o, Vector3.forward, 240); e = cc.transform.position - o;
+            Check(e.z < -.35f && e.z > -1.2f && f.y < .06f, $"{id}: a walker at the right tripod (x {lx:F2}) stops at its front leg (ends z {e.z:F2} m)");
+            UnityEngine.Object.DestroyImmediate(cc.gameObject);
+            Shot(id + "_eye_height", o + new Vector3(0, 1.5f, 0), o + new Vector3(1.6f, 1.6f, -3.6f), 45, .2f);
+        }
+
         static void LanternChecks(string id, GameObject go, Vector3 o)
         {
             Physics.SyncTransforms(); var cc = Walker();
@@ -675,6 +1106,48 @@ namespace YunJing.Editor
             UnityEngine.Object.DestroyImmediate(l.gameObject);
             sun.enabled = true; RenderSettings.ambientSkyColor = sky; RenderSettings.ambientEquatorColor = eq; RenderSettings.ambientGroundColor = gr;
             Check(lon > loff * 1.15f, $"{id}: at night a point light on Socket_Light lights the lantern (middle of the picture {lon:F3} with it, {loff:F3} without, x {lon / Mathf.Max(loff, 1e-4f):F2})");
+        }
+
+        // MS01 (work pack 2026-11-28 batch B): the cloth-awning stall. Unity (x, up, z) = Blender (x, z, y). A customer walks up to the table
+        // and stops at its front (collision y -0.75: capsule 0.25 short); walks along the front under the valance from one side to the other
+        // without being stopped (poles at z -0.8, their boxes 0.07: the path at z -1.2 is clear of them); the stallholder walks up behind the
+        // table and stops at its back (collision y -0.05).
+        static void StallWalks(string id, Vector3 o)
+        {
+            // A-D are 3 x 2 m (table collision front -0.75, back 0.07), E-H 2 x 1.5 m (front -0.50, back 0.32); stops are a capsule radius (0.25 m) short
+            bool small = "EFGH".IndexOf(id[id.Length - 1]) >= 0;
+            float front = small ? -.75f : -1.0f, back = small ? .45f : .2f, lane = small ? -.95f : -1.2f, hx = small ? -.45f : -.3f;
+            Physics.SyncTransforms(); var cc = Walker();
+            cc.transform.position = o + new Vector3(0, .02f, -3f); Physics.SyncTransforms();
+            Stroll(cc, o, Vector3.forward, 200); var e = cc.transform.position - o;
+            Check(Mathf.Abs(e.z - front) < .06f && e.y < .06f, $"{id}: a customer from the street stops at the table front (z {e.z:F2}, expected about {front:F2}; feet {e.y:F3} m)");
+            cc.transform.position = o + new Vector3(-3f, .02f, lane); Physics.SyncTransforms();
+            Stroll(cc, o, Vector3.right, 260); e = cc.transform.position - o;
+            Check(e.x > 2.5f && Mathf.Abs(e.z - lane) < .1f && e.y < .06f, $"{id}: a walker passes along the front under the valance unhindered (end x {e.x:F2}, z {e.z:F2}; feet {e.y:F3} m)");
+            cc.transform.position = o + new Vector3(hx, .02f, 3f); Physics.SyncTransforms();
+            Stroll(cc, o, Vector3.back, 200); e = cc.transform.position - o;
+            Check(Mathf.Abs(e.z - back) < .06f && e.y < .06f, $"{id}: the stallholder from behind stops at the table back (z {e.z:F2}, expected about {back:F2}; feet {e.y:F3} m)");
+            UnityEngine.Object.DestroyImmediate(cc.gameObject);
+        }
+
+        // MS02 (work pack 2026-11-28 batch B): the timber market shed. Counter collision front at -0.84 (Blender y), so a customer stops at
+        // z -1.09; the gap at the counter's end (x +-0.93; B on the left) lets a walker in under the front beam up to the drawer cabinet
+        // (collision front 0.49, C 0.32 with its drawer out); a walker passes along the front under the roof's edge.
+        static void ShedWalks(string id, Vector3 o)
+        {
+            bool left = id.EndsWith("_B"), worn = id.EndsWith("_C");
+            float cx = left ? .41f : -.41f, ex = left ? -.93f : .93f, cab = worn ? .07f : .24f;
+            Physics.SyncTransforms(); var cc = Walker();
+            cc.transform.position = o + new Vector3(cx, .02f, -3f); Physics.SyncTransforms();
+            Stroll(cc, o, Vector3.forward, 200); var e = cc.transform.position - o;
+            Check(Mathf.Abs(e.z + 1.09f) < .06f && e.y < .06f, $"{id}: a customer from the street stops at the counter (z {e.z:F2}, expected about -1.09; feet {e.y:F3} m)");
+            cc.transform.position = o + new Vector3(ex, .02f, -3f); Physics.SyncTransforms();
+            Stroll(cc, o, Vector3.forward, 260); e = cc.transform.position - o;
+            Check(Mathf.Abs(e.z - cab) < .06f && Mathf.Abs(e.x - ex) < .1f && e.y < .06f, $"{id}: the stallholder comes in by the gap at the counter's end and stops at the drawer cabinet (x {e.x:F2}, z {e.z:F2}, expected about {cab:F2}; feet {e.y:F3} m)");
+            cc.transform.position = o + new Vector3(-3f, .02f, -1.6f); Physics.SyncTransforms();
+            Stroll(cc, o, Vector3.right, 260); e = cc.transform.position - o;
+            Check(e.x > 2.5f && Mathf.Abs(e.z + 1.6f) < .1f && e.y < .06f, $"{id}: a walker passes along the front under the roof's edge unhindered (end x {e.x:F2}, z {e.z:F2}; feet {e.y:F3} m)");
+            UnityEngine.Object.DestroyImmediate(cc.gameObject);
         }
 
         static readonly Dictionary<string, Vector3> feet = new Dictionary<string, Vector3>();

@@ -1,0 +1,214 @@
+{
+  "asset": "YP08_GarlicString_E",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "YP08_GarlicString_E_Detail_Small"
+  ],
+  "name_zh": "蒜串 E",
+  "slot": "A1_QingxiVillage_HangingString",
+  "note": "蒜串 E（長約 0.60 m，13 顆；概念圖 2 攤位垂簾下的掛串）：乾蒜莖編成三股辮，蒜頭左右交錯掛在辮子上，每顆有八瓣的起伏、白色帶細紋的蒜皮、少數帶淡紫，底下一小撮乾根；頂上麻繩紮住、繩圈掛在釘子上。原點在最低點正下方（z = 0），Socket_Hang 在繩圈頂端。沒有碰撞。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 13720,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 6860,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 2058,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "texture_resolution_px": {
+    "YP08_GarlicString_E_BaseColor.png": [
+      1024,
+      1024
+    ],
+    "YP08_GarlicString_E_Metallic.png": [
+      1024,
+      1024
+    ],
+    "YP08_GarlicString_E_MetallicSmoothness.png": [
+      1024,
+      1024
+    ],
+    "YP08_GarlicString_E_Normal.png": [
+      1024,
+      1024
+    ],
+    "YP08_GarlicString_E_Roughness.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom centre (z = 0 at the lowest point), front -Y; Socket_Hang at the nail",
+  "dimensions_m": [
+    0.1783,
+    0.1592,
+    0.5416
+  ],
+  "bounds_min_m": [
+    -0.0856,
+    -0.0771,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.0927,
+    0.0821,
+    0.5416
+  ],
+  "size_limit_m": [
+    0.24,
+    0.18,
+    0.62
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        0.1769,
+        0.1592,
+        0.5416
+      ],
+      "min": [
+        -0.0843,
+        -0.0771,
+        0.0
+      ],
+      "max": [
+        0.0925,
+        0.0821,
+        0.5416
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        0.1783,
+        0.1558,
+        0.3512
+      ],
+      "min": [
+        -0.0856,
+        -0.0739,
+        0.0102
+      ],
+      "max": [
+        0.0927,
+        0.0819,
+        0.3614
+      ]
+    }
+  },
+  "lods": {
+    "Main": {
+      "LOD0": 12160,
+      "LOD1": 6080,
+      "LOD2": 1824
+    },
+    "Detail_Small": {
+      "LOD0": 1560,
+      "LOD1": 780,
+      "LOD2": 234
+    }
+  },
+  "lod_totals": {
+    "LOD0": 13720,
+    "LOD1": 6860,
+    "LOD2": 2058
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_YP08_GarlicString_E_Main"
+  ],
+  "textures": [
+    "YP08_GarlicString_E_BaseColor.png",
+    "YP08_GarlicString_E_Metallic.png",
+    "YP08_GarlicString_E_MetallicSmoothness.png",
+    "YP08_GarlicString_E_Normal.png",
+    "YP08_GarlicString_E_Roughness.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_size_px_per_atlas": {
+    "Main": 1024
+  },
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_YP08_GarlicString_E_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "YP08_GarlicString_E_BaseColor.png",
+        "Normal": "YP08_GarlicString_E_Normal.png",
+        "MetallicSmoothness": "YP08_GarlicString_E_MetallicSmoothness.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "YP08_GarlicString_E_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": false,
+  "sockets_blender_xyz": {
+    "Socket_Hang": [
+      0.0,
+      0.0,
+      0.5458
+    ]
+  },
+  "sockets_fbx_reimport_xyz": {
+    "Socket_Hang.001": [
+      0.0,
+      0.0,
+      0.5458
+    ]
+  },
+  "fbx_objects": [
+    "Socket_Hang.001",
+    "YP08_GarlicString_E.001",
+    "YP08_GarlicString_E_Detail_Small_LOD0.001",
+    "YP08_GarlicString_E_Detail_Small_LOD1.001",
+    "YP08_GarlicString_E_Detail_Small_LOD2.001",
+    "YP08_GarlicString_E_LOD0.001",
+    "YP08_GarlicString_E_LOD1.001",
+    "YP08_GarlicString_E_LOD2.001"
+  ],
+  "glb": "YP08_GarlicString_E_v001.glb",
+  "interface": {
+    "length_m": 0.542,
+    "items": 13
+  },
+  "modeling_method": "procedural mesh construction (art/source/village-houses-b/yp_more.py: lofted lobed bulbs, three-strand plaited stems, root tufts, hemp loop); one 1024 atlas, one material",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": {
+        "p10": 1429.9,
+        "median": 1550.4,
+        "p90": 1639.0,
+        "area_m2": 0.1
+      },
+      "inside_or_covered": {
+        "p10": 844.7,
+        "median": 1072.5,
+        "p90": 1167.7,
+        "area_m2": 0.1
+      },
+      "atlas_px": 1024,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": null,
+  "reference": "art/references/YP08/ (crops of A1_concept_6_homes_lane and A1_concept_2_entry)",
+  "unity_import_verified": "see artifacts/village-houses-unity/ (local Unity batch check, not committed)",
+  "based_on": "new piece (work pack 2026-11-28 YP08)"
+}
