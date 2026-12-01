@@ -1,0 +1,18 @@
+VH06 披簷柴屋小屋（11/28 工作包 C 的 A 批；A1 民居巷；概念圖 6）三視圖與自評（2026-11-29）
+選用：VH06-cand-2.png（91分）
+
+物件句照工作包 docs/execution/2026-11-28/C-150h-A1-pavilion-cottage-and-yard.md 和共同標準寫，加 A1 概念圖的光線與色調。評分：形體與尺寸比例 30／和概念圖同一個世界 30／提示詞細節 25／乾淨無字、三面同一地線同比例 15。
+- cand-1：90（27+28+23+12）。披簷和柴堆清楚，但門窗偏小。
+- cand-2：91（28+28+23+12）。選用。單間白灰牆、灰牆剝落露磚、亂石牆腳、雙坡瓦頂正脊兩端微起；山牆一側低披簷兩根木柱，簷下柴堆、竹簍和劈柴墩；正面一扇板門加石門檻、一扇方格窗。
+- cand-3：89（27+27+23+12）。披簷太短，柴堆露出簷外。
+- cand-4：90（27+28+23+12）。乾淨，柴堆少。
+
+建模取捨：照 cand-2。牆、瓦、門窗的顏色和舊化沿用 Josh 的 VL 民居（art/source/village-houses-b/ 的 plaster／瓦／木材質）；簷下柴堆用現成 R03 的做法或直接擺 R03。三種變化：VH06_01 照三視圖、VH06_02 披簷在另一側並加晾竿、VH06_03 牆面較新（補過灰）。
+
+== 正面提示詞（VH06） ==
+Three-view orthographic turnaround sheet of a small old single-room cottage of a southern Chinese mountain village, the main house 6 m wide, 5 m deep and 5 m tall to the ridge, thick white lime-plaster walls with grey water stains, patches where the plaster has fallen off showing rammed earth and brick, a low grey rubble-stone plinth about 0.5 m high, a dark timber eave board, a simple two-slope gable roof of dark blue-grey clay barrel tiles with green moss, a straight ridge with slightly raised ends, gable walls on the two short sides, on one long side a single plank wooden door with a stone threshold and one small square wooden lattice window, on one gable end a low single-slope lean-to side eave about 1.8 m deep held up by two rough timber posts, a neat stack of split firewood logs under the lean-to, weathered and lived-in, natural colours, no writing. Layout: front view, side view and back view side by side in one image, all at the same scale and aligned on the same ground line, orthographic (no perspective), centred, full object visible with margin around it, plain light warm-grey background, even soft studio lighting so shapes and materials read clearly, no cast shadows on the background, one object only.
+Art direction: stylized hand-painted 3D game art for an Eastern xianxia fantasy world (Chinese immortal-cultivation setting), warm golden morning light from a low sun, soft warm rim light on edges and silhouettes, gentle blue-violet shadows (never pure black), painterly textures made of large soft colour gradients with a few visible brush strokes, rich but natural colour palette (warm off-white lime plaster, warm grey stone, aged brown timber, blue-grey roof tiles with green moss), lived-in details: wear on edges, moss and soil in the joints, patched and repaired parts, small cracks, weathered wood grain, high level of detail with clear readable shapes and a strong silhouette, real-world scale and proportions, cohesive with a hand-painted southern Chinese valley village, game-ready asset look, high quality, masterpiece.
+
+== 負面提示詞 ==
+Japanese, shoji, two storeys, courtyard, horse-head wall, red lacquer, gold, ornate, photorealistic, photograph, photo texture, scanned texture, realistic PBR, plastic, glossy, chrome, pure black shadows, harsh contrast, neon colours, oversaturated, flat lighting, modern objects, concrete, glass windows, wires, text, letters, Chinese characters, signature, logo, UI, watermark, frame, border, anime screenshot, cel-shaded flat colour, Genshin Impact, Mihoyo, copy of an existing game asset, blocky low-poly, voxel, cartoon chibi, noisy texture, blurry, low resolution, cropped, cut off, duplicate objects, floating parts, distorted perspective, fisheye
+

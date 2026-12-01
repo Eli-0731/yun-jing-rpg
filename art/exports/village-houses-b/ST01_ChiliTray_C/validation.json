@@ -1,0 +1,149 @@
+{
+  "asset": "ST01_ChiliTray_C",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -0.201,
+          -0.2053,
+          0.0
+        ],
+        "max": [
+          0.2066,
+          0.2053,
+          0.0821
+        ],
+        "box_m": [
+          [
+            -0.31,
+            -0.31,
+            0.0
+          ],
+          [
+            0.31,
+            0.31,
+            0.5
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 0.00011
+      }
+    },
+    {
+      "check": "size_0.2_to_0.6_m",
+      "pass": true,
+      "detail": {
+        "largest_dimension_m": 0.411
+      }
+    },
+    {
+      "check": "fits_on_ms01_table",
+      "pass": true,
+      "detail": {
+        "footprint_m": [
+          0.408,
+          0.411
+        ],
+        "height_m": 0.082,
+        "table_m": [
+          2.16,
+          0.68
+        ],
+        "note": "MS01 A-D table 2.16 x 0.68 m"
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 28592,
+          "LOD1": 14296,
+          "LOD2": 4288
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.15,
+        "per_group": {
+          "Main": {
+            "LOD0": 21616,
+            "LOD1": 10808,
+            "LOD2": 3242
+          },
+          "Detail_Small": {
+            "LOD0": 6976,
+            "LOD1": 3488,
+            "LOD2": 1046
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          0.4076,
+          0.4106,
+          0.0821
+        ],
+        "blend_dims_m": [
+          0.4076,
+          0.4106,
+          0.0821
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 3e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "ST01_ChiliTray_C.001",
+        "ST01_ChiliTray_C_Detail_Small_LOD0.001",
+        "ST01_ChiliTray_C_Detail_Small_LOD1.001",
+        "ST01_ChiliTray_C_Detail_Small_LOD2.001",
+        "ST01_ChiliTray_C_LOD0.001",
+        "ST01_ChiliTray_C_LOD1.001",
+        "ST01_ChiliTray_C_LOD2.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 2844492
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 98,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}

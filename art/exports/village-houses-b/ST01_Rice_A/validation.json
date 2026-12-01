@@ -1,0 +1,158 @@
+{
+  "asset": "ST01_Rice_A",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -0.198,
+          -0.198,
+          0.0
+        ],
+        "max": [
+          0.198,
+          0.198,
+          0.0946
+        ],
+        "box_m": [
+          [
+            -0.31,
+            -0.31,
+            0.0
+          ],
+          [
+            0.31,
+            0.31,
+            0.5
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 0.0
+      }
+    },
+    {
+      "check": "size_0.2_to_0.6_m",
+      "pass": true,
+      "detail": {
+        "largest_dimension_m": 0.396
+      }
+    },
+    {
+      "check": "fits_on_ms01_table",
+      "pass": true,
+      "detail": {
+        "footprint_m": [
+          0.396,
+          0.396
+        ],
+        "height_m": 0.095,
+        "table_m": [
+          2.16,
+          0.68
+        ],
+        "note": "MS01 A-D table 2.16 x 0.68 m"
+      }
+    },
+    {
+      "check": "fits_named_basket",
+      "pass": true,
+      "detail": {
+        "basket": "BK01_RoundBasket_C",
+        "basket_inner_radius_m": 0.198,
+        "heap_half_width_m": 0.198
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 5632,
+          "LOD1": 2816,
+          "LOD2": 842
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.15,
+        "per_group": {
+          "Main": {
+            "LOD0": 1344,
+            "LOD1": 672,
+            "LOD2": 200
+          },
+          "Detail_Small": {
+            "LOD0": 4288,
+            "LOD1": 2144,
+            "LOD2": 642
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          0.396,
+          0.396,
+          0.0946
+        ],
+        "blend_dims_m": [
+          0.396,
+          0.396,
+          0.0946
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 1e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "ST01_Rice_A.001",
+        "ST01_Rice_A_Detail_Small_LOD0.001",
+        "ST01_Rice_A_Detail_Small_LOD1.001",
+        "ST01_Rice_A_Detail_Small_LOD2.001",
+        "ST01_Rice_A_LOD0.001",
+        "ST01_Rice_A_LOD1.001",
+        "ST01_Rice_A_LOD2.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 1108708
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 408,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}
