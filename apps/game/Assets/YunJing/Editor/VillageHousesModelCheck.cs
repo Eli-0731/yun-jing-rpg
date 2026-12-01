@@ -66,7 +66,7 @@ namespace YunJing.Editor
         static bool Road(string id) => RoadKit.Any(k => id.StartsWith(k));
         static string Exports(string id) => Path.Combine(Repo, "art", "exports", Road(id) ? "roadside-landmarks-b" : id.StartsWith("RS") ? "village-reskin-b" : "village-houses-b");
         static string Out => Path.Combine(Repo, "artifacts", "village-houses-unity");
-        static readonly string[] Wanted = { "VL01_LongEmptyHouse", "VL02_MovedInHouse", "VL03_HalfCollapsedHouse", "VL04_DiligentFamilyHouse", "VL05_ElderlyCoupleHouse", "VH01_TwoStoreyHouse", "VH02_LCourtyardHouse", "VH03_NarrowCottage", "VH04_StreetShop", "VH04_StreetShop_B", "VH04_StreetShop_C", "VH05_YardHouse_A", "VH05_YardHouse_B", "FG01_ForgeShed", "RS01_TownInn", "RS02_Blacksmith", "RS02_MaterialShop", "RS03_SectGate", "LT01_VillageStoneLantern", "MS01_ClothStall_A", "MS01_ClothStall_B", "MS01_ClothStall_C", "MS01_ClothStall_D", "MS01_ClothStall_E", "MS01_ClothStall_F", "MS01_ClothStall_G", "MS01_ClothStall_H", "MS02_TimberStall_A", "MS02_TimberStall_B", "MS02_TimberStall_C",
+        static readonly string[] Wanted = { "VL01_LongEmptyHouse", "VL02_MovedInHouse", "VL03_HalfCollapsedHouse", "VL04_DiligentFamilyHouse", "VL05_ElderlyCoupleHouse", "VH01_TwoStoreyHouse", "VH02_LCourtyardHouse", "VH03_NarrowCottage", "VH04_StreetShop", "VH04_StreetShop_B", "VH04_StreetShop_C", "VH05_YardHouse_A", "VH05_YardHouse_B", "FG01_ForgeShed", "RS01_TownInn", "RS02_Blacksmith", "RS02_MaterialShop", "RS03_SectGate", "LT01_VillageStoneLantern", "MS01_ClothStall_A", "MS01_ClothStall_B", "MS01_ClothStall_C", "MS01_ClothStall_D", "MS01_ClothStall_E", "MS01_ClothStall_F", "MS01_ClothStall_G", "MS01_ClothStall_H", "MS02_TimberStall_A", "MS02_TimberStall_B", "MS02_TimberStall_C", "YP08_ChiliString_A", "YP08_ChiliString_B", "YP08_ChiliString_C", "YP08_ChiliString_D", "YP08_ChiliString_E", "YP08_ChiliString_F", "YP08_ChiliString_G", "YP08_ChiliString_H", "YP08_CornBunch_A", "YP08_CornBunch_B", "YP08_CornBunch_C", "YP08_CornBunch_D", "YP08_CornBunch_E", "YP08_CornBunch_F", "YP08_GarlicString_A", "YP08_GarlicString_B", "YP08_GarlicString_C", "YP08_GarlicString_D", "YP08_GarlicString_E", "YP08_BambooHat_A", "YP08_BambooHat_B", "YP08_BambooHat_C", "YP08_BambooHat_D", "YP08_BambooHat_E", "YP08_Sieve_A", "YP08_Sieve_B", "YP08_Sieve_C", "YP08_Sieve_D", "YP08_Sieve_E", "YP08_Sieve_F", "YP08_HerbBundle_A", "YP08_HerbBundle_B", "YP08_HerbBundle_C", "YP08_HerbBundle_D", "YP08_HerbBundle_E", "BK01_CarryBasket_A", "BK01_CarryBasket_B", "BK01_CarryBasket_C", "BK01_CarryBasket_D", "BK01_CarryBasket_E", "BK01_CarryBasket_F", "BK01_CarryBasket_G", "BK01_CarryBasket_H", "BK01_CarryBasket_I", "BK01_CarryBasket_J", "BK01_RoundBasket_A", "BK01_RoundBasket_B", "BK01_RoundBasket_C", "BK01_RoundBasket_D", "BK01_RoundBasket_E", "BK01_RoundBasket_F", "BK01_RoundBasket_G", "BK01_RoundBasket_H", "BK01_RoundBasket_I", "BK01_RoundBasket_J", "BK01_ShallowTray_A", "BK01_ShallowTray_B", "BK01_ShallowTray_C", "BK01_ShallowTray_D", "BK01_ShallowTray_E", "BK01_ShallowTray_F", "BK01_ShallowTray_G", "BK01_ShallowTray_H", "BK01_ShallowTray_I", "BK01_ShallowTray_J", "ST01_Beans_A", "ST01_Beans_B", "ST01_Beans_C", "ST01_Beans_D", "ST01_Beans_E", "ST01_Beans_F", "ST01_Beans_G", "ST01_Beans_H", "ST01_Rice_A", "ST01_Rice_B", "ST01_Rice_C", "ST01_Rice_D", "ST01_ChiliTray_A", "ST01_ChiliTray_B", "ST01_ChiliTray_C", "ST01_ChiliTray_D", "ST01_Herb_A", "ST01_Herb_B", "ST01_Herb_C", "ST01_Herb_D", "ST01_Herb_E", "ST01_Herb_F", "ST01_Herb_G", "ST01_Herb_H", "ST01_Herb_I", "ST01_Herb_J", "ST01_Cabbage_A", "ST01_Cabbage_B", "ST01_Radish_A", "ST01_Radish_B", "ST01_Eggplant_A", "ST01_Eggplant_B", "ST01_Pumpkin_A", "ST01_Pumpkin_B", "ST01_Gourd_A", "ST01_Scallion_A", "ST01_Scallion_B", "ST01_BambooShoot_A", "ST01_BambooShoot_B", "ST01_SweetPotato_A", "YP02_DryingRack_A", "YP02_DryingRack_B", "YP02_DryingRack_C", "YP02_DryingRack_D", "YP02_DryingRack_E", "YP02_DryingRack_F", "YP02_DryingRack_G", "YP02_DryingRack_H",
                                             "PS01_OldPostStation", "BS01_BoundaryStone", "FS01_FieldShrine", "RI04_Scarecrow_A", "RI04_Scarecrow_B", "FE04_NetRackMooring", "PS02_BrokenBridge", "BT01_OldBeaconTower" };
         static string[] Slots(string id) => id.StartsWith("LT") || id.StartsWith("MS") ? new[] { "Main" } : id.StartsWith("RS") ? new[] { "Main", "Stone", "Wood", "Tile" } : new[] { "Main", "Stone", "Wood", "RoofTiles" };
         static readonly List<string> Report = new List<string>();
@@ -127,7 +127,7 @@ namespace YunJing.Editor
             {
                 var id = ids[n];
                 var at = new Vector3(n * 40, -Info(id).ground_z_m, 0);
-                var go = Place(id, at); Verify(id, go); Sockets(id, go);
+                var go = Place(id, at); Verify(id, go); Sockets(id, go); placed[id] = go;
                 var foot = new Vector3(at.x, 0, at.z); feet[id] = foot;
                 bool ps = id.StartsWith("PS01"), prop = Road(id) && !ps;
                 bool vh = id.StartsWith("VH"), rs = id.StartsWith("RS");
@@ -135,6 +135,10 @@ namespace YunJing.Editor
                 if (lt) LanternChecks(id, go, foot);
                 else if (id.StartsWith("MS01")) StallWalks(id, foot);
                 else if (id.StartsWith("MS02")) ShedWalks(id, foot);
+                else if (id.StartsWith("YP08")) HangChecks(id, go, foot);
+                else if (id.StartsWith("BK01")) BasketChecks(id, go, foot);
+                else if (id.StartsWith("ST01")) GoodsChecks(id, go, foot);
+                else if (id.StartsWith("YP02")) RackWalks(id, go, foot);
                 else if (ps) PsWalks(id, foot);
                 else if (id.StartsWith("PS02")) BridgeWalks(id, foot);
                 else if (id.StartsWith("BT01")) BeaconWalks(id, foot);
@@ -428,7 +432,10 @@ namespace YunJing.Editor
                 Bounds LimAt(float cx, float cz) => new Bounds(new Vector3(cx, o.y + lim[2] / 2, cz), new Vector3(lim[0], lim[2], lim[1]) + Vector3.one * .02f);
                 bool In(Bounds k) => k.Contains(box.min) && k.Contains(box.max);
                 bool inNear = In(near), inOrigin = hasLim && In(LimAt(o.x, o.z)), inFoot = hasLim && In(LimAt(b.center.x, b.center.z));
-                Check(inNear || inOrigin || inFoot, $"{id}: the collider ({box.min - o} .. {box.max - o}) stays {(inNear ? "on the model (bounds + 0.1 m)" : hasLim ? $"inside the {lim[0]} x {lim[1]} x {lim[2]} m size limit ({(inOrigin ? "about the origin" : "about the footprint centre")})" : "on the model")}");
+                // BK01 baskets: the collider is taken up to 0.5 m on purpose (see BasketChecks), so only its footprint is held to the size limit
+                var raisedLim = hasLim ? new Bounds(new Vector3(b.center.x, o.y + .255f, b.center.z), new Vector3(lim[0] + .02f, .53f, lim[1] + .02f)) : default;
+                bool inRaised = hasLim && id.StartsWith("BK01_") && In(raisedLim);
+                Check(inNear || inOrigin || inFoot || inRaised, $"{id}: the collider ({box.min - o} .. {box.max - o}) stays {(inNear ? "on the model (bounds + 0.1 m)" : inRaised && !inOrigin && !inFoot ? $"inside the {lim[0]} x {lim[1]} m footprint limit, up to 0.5 m (a basket's collider is raised above the walker's step)" : hasLim ? $"inside the {lim[0]} x {lim[1]} x {lim[2]} m size limit ({(inOrigin ? "about the origin" : "about the footprint centre")})" : "on the model")}");
             }
             if (info.detail_collision_boxes != null && info.detail_collision_boxes.Length > 0)
             {
@@ -966,6 +973,109 @@ namespace YunJing.Editor
         // LT01 (2026-11-11): the stone lantern. A walker stops at its base from the front and from the side; the flame glows through
         // the baked emission (on / off, close up in daylight); a point light hung on Socket_Light lights the chamber and the cap's
         // underside (on / off at night: sun off, ambient dimmed, both restored afterwards).
+        // YP08 hanging strings: no collider (a walker goes straight through); the lowest tip on the ground plane; Socket_Hang at the top of the
+        // loop; then the piece is lifted so the socket sits on a 2.0 m nail (an eave or a stall's front bar) and shot from eye height.
+        static void HangChecks(string id, GameObject go, Vector3 o)
+        {
+            Check(go.GetComponentsInChildren<Collider>(true).Length == 0, $"{id}: no collider at all (a hanging decoration)");
+            var rs = go.GetComponentsInChildren<Renderer>(true).Where(r => r.name.EndsWith("_LOD0")).ToArray();
+            var b = rs[0].bounds; foreach (var r in rs) b.Encapsulate(r.bounds);
+            Check(Mathf.Abs(b.min.y - o.y) < .005f, $"{id}: the lowest tip on the origin plane ({b.min.y - o.y:F4} m)");
+            var s = go.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "Socket_Hang");
+            var sp = s != null ? s.position - go.transform.position : Vector3.zero;
+            Check(s != null && Mathf.Abs(sp.y - (b.max.y - o.y)) < .012f && Mathf.Abs(sp.x) < .02f && Mathf.Abs(sp.z) < .02f,
+                  $"{id}: Socket_Hang at the top of the loop ({sp.x:F3}, {sp.y:F3}, {sp.z:F3}; model top {b.max.y - o.y:F3} m)");
+            Physics.SyncTransforms(); var cc = Walker();
+            cc.transform.position = o + new Vector3(0, .02f, -1.2f); Physics.SyncTransforms();
+            Stroll(cc, o, Vector3.forward, 200); var end = cc.transform.position - o;
+            Check(end.z > .8f, $"{id}: a walker from the front goes straight through (ends z {end.z:F2} m)");
+            UnityEngine.Object.DestroyImmediate(cc.gameObject);
+            if (s == null) return;
+            var keep = go.transform.position; go.transform.position += new Vector3(0, 2.0f - sp.y, 0);
+            var mid = o + new Vector3(0, 2.0f - sp.y / 2, 0);
+            Shot(id + "_hung_2m_eye_height", mid, o + new Vector3(.7f, 1.6f, -1.9f), 35, .1f);
+            go.transform.position = keep;
+        }
+
+        static readonly Dictionary<string, GameObject> placed = new Dictionary<string, GameObject>();
+
+        static Bounds Lod0Bounds(GameObject go)
+        {
+            var rs = go.GetComponentsInChildren<Renderer>(true).Where(r => r.name.EndsWith("_LOD0")).ToArray();
+            var b = rs[0].bounds; foreach (var r in rs) b.Encapsulate(r.bounds); return b;
+        }
+
+        // BK01 (work pack 2026-11-28 batch C): bamboo baskets. Carry and round baskets have a collider taken up to 0.5 m (above the walker's
+        // 0.3 m step) so a walker from the front stops at the basket instead of stepping onto it; the shallow trays have none (a walker goes
+        // over them). The base on the ground plane; Socket_Goods inside the basket, on its axis and below the rim.
+        static void BasketChecks(string id, GameObject go, Vector3 o)
+        {
+            bool tray = id.Contains("ShallowTray"); var b = Lod0Bounds(go);
+            int cols = go.GetComponentsInChildren<Collider>(true).Length;
+            Check(Mathf.Abs(b.min.y - o.y) < .005f, $"{id}: the base on the origin plane ({b.min.y - o.y:F4} m)");
+            var s = go.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "Socket_Goods");
+            var sp = s != null ? s.position - go.transform.position : Vector3.zero;
+            float rim = tray ? .1f : b.max.y - o.y;
+            Check(s != null && Mathf.Abs(sp.x) < .01f && Mathf.Abs(sp.z) < .01f && sp.y > 0 && sp.y < rim,
+                  $"{id}: Socket_Goods inside on the axis ({sp.x:F3}, {sp.y:F3}, {sp.z:F3}; top {b.max.y - o.y:F3} m)");
+            Physics.SyncTransforms(); var cc = Walker();
+            cc.transform.position = o + new Vector3(0, .02f, -(b.extents.z + 1.5f)); Physics.SyncTransforms();
+            var f = Stroll(cc, o, Vector3.forward, 220); var e = cc.transform.position - o;
+            if (tray) Check(cols == 0 && e.z > b.extents.z, $"{id}: no collider; a walker from the front goes over the tray (ends z {e.z:F2} m)");
+            else Check(cols > 0 && e.z < -b.extents.z * .8f && e.z > -(b.extents.z + .45f) && f.y < .06f,
+                       $"{id}: a walker from the front stops at the basket and does not step onto it (ends z {e.z:F2} m, front {-b.extents.z:F2} m, feet up to {f.y:F3} m)");
+            UnityEngine.Object.DestroyImmediate(cc.gameObject);
+            var c = o + new Vector3(0, b.size.y * .45f, 0);
+            Shot(id + "_close_from_above", c, c + new Vector3(.45f, .75f, -.85f).normalized * Mathf.Max(1.1f, b.size.magnitude * 1.6f), 35, .1f);
+        }
+
+        // ST01: stall goods. No collider, the base on the ground plane; small enough for MS01's table (0.68 m deep). A heap of beans or rice
+        // is made for one BK01 basket or tray: set on that piece's Socket_Goods it must sit inside the rim (its half width inside the
+        // basket's, its foot above the basket's floor).
+        static readonly Dictionary<string, string> HeapFits = new Dictionary<string, string> {
+            { "ST01_Beans_A", "BK01_CarryBasket_A" }, { "ST01_Beans_B", "BK01_RoundBasket_A" }, { "ST01_Beans_C", "BK01_CarryBasket_H" },
+            { "ST01_Beans_D", "BK01_CarryBasket_D" }, { "ST01_Beans_E", "BK01_ShallowTray_B" }, { "ST01_Beans_F", "BK01_RoundBasket_H" },
+            { "ST01_Beans_G", "BK01_ShallowTray_H" }, { "ST01_Beans_H", "BK01_CarryBasket_E" }, { "ST01_Rice_A", "BK01_RoundBasket_C" },
+            { "ST01_Rice_B", "BK01_RoundBasket_H" }, { "ST01_Rice_C", "BK01_CarryBasket_J" }, { "ST01_Rice_D", "BK01_ShallowTray_A" } };
+        static void GoodsChecks(string id, GameObject go, Vector3 o)
+        {
+            var b = Lod0Bounds(go);
+            Check(go.GetComponentsInChildren<Collider>(true).Length == 0, $"{id}: no collider (small goods on a table or in a basket)");
+            Check(Mathf.Abs(b.min.y - o.y) < .005f, $"{id}: the lowest point on the origin plane ({b.min.y - o.y:F4} m)");
+            Check(Mathf.Min(b.size.x, b.size.z) <= .66f && b.size.y <= .45f, $"{id}: fits on MS01's 0.68 m deep table ({b.size.x:F2} x {b.size.z:F2} m, {b.size.y:F2} m high)");
+            Shot(id + "_close", b.center, b.center + new Vector3(.5f, .55f, -.8f).normalized * Mathf.Max(.7f, b.size.magnitude * 1.7f), 35, .1f);
+            if (!HeapFits.TryGetValue(id, out var bk) || !placed.TryGetValue(bk, out var basket)) return;
+            var s = basket.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "Socket_Goods");
+            if (s == null) { Check(false, $"{id}: {bk} has no Socket_Goods"); return; }
+            var keep = go.transform.position; go.transform.position = s.position; Physics.SyncTransforms();
+            var h = Lod0Bounds(go); var k = Lod0Bounds(basket);
+            float hw = Mathf.Max(h.extents.x, h.extents.z), kw = Mathf.Min(k.extents.x, k.extents.z) * (bk.Contains("ShallowTray") ? 1f : 1f);
+            bool inside = h.min.x > k.min.x && h.max.x < k.max.x && h.min.z > k.min.z && h.max.z < k.max.z && h.min.y > k.min.y;
+            Check(inside, $"{id}: set on {bk}'s Socket_Goods it sits inside the rim (heap half width {hw:F3} m, basket {kw:F3} m; heap foot {h.min.y - k.min.y:F3} m above the basket's)");
+            var c = k.center + new Vector3(0, k.extents.y * .3f, 0);
+            Shot(id + "_in_" + bk, c, c + new Vector3(.4f, .8f, -.8f).normalized * Mathf.Max(1.0f, k.size.magnitude * 1.5f), 35, .1f);
+            go.transform.position = keep; Physics.SyncTransforms();
+        }
+
+        // YP02: the bamboo drying rack. Colliders on the six legs only: a walker from the front between the tripods passes under the bar
+        // and through the hanging clothes; one walking at a tripod stops at its front leg. 2.2 m to the pole tops, about 3 m across.
+        static void RackWalks(string id, GameObject go, Vector3 o)
+        {
+            var b = Lod0Bounds(go);
+            Check(Mathf.Abs(b.max.y - o.y - 2.2f) < .03f && b.size.x > 2.85f && b.size.x < 3.15f, $"{id}: 2.2 m high ({b.max.y - o.y:F3}) and about 3 m across ({b.size.x:F2} m)");
+            Check(go.GetComponentsInChildren<Collider>(true).Length > 0, $"{id}: has a collider (the legs)");
+            Physics.SyncTransforms(); var cc = Walker();
+            cc.transform.position = o + new Vector3(.05f, .02f, -2.2f); Physics.SyncTransforms();
+            var f = Stroll(cc, o, Vector3.forward, 240); var e = cc.transform.position - o;
+            Check(e.z > 1.2f && f.y < .06f, $"{id}: a walker between the tripods passes under the bar and through the clothes (ends z {e.z:F2} m)");
+            float lx = b.max.x - o.x - .16f;
+            cc.transform.position = o + new Vector3(lx, .02f, -2.2f); Physics.SyncTransforms();
+            f = Stroll(cc, o, Vector3.forward, 240); e = cc.transform.position - o;
+            Check(e.z < -.35f && e.z > -1.2f && f.y < .06f, $"{id}: a walker at the right tripod (x {lx:F2}) stops at its front leg (ends z {e.z:F2} m)");
+            UnityEngine.Object.DestroyImmediate(cc.gameObject);
+            Shot(id + "_eye_height", o + new Vector3(0, 1.5f, 0), o + new Vector3(1.6f, 1.6f, -3.6f), 45, .2f);
+        }
+
         static void LanternChecks(string id, GameObject go, Vector3 o)
         {
             Physics.SyncTransforms(); var cc = Walker();
