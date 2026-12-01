@@ -258,7 +258,7 @@ def Euler_from(rot):
 # ---------------------------------------------------------------- attributes
 def write_grain_attributes():
     for o in S['parts']:
-        if o.type != 'MESH': continue
+        if o.type != 'MESH' or o.get('grain_custom'): continue   # woven strips (bk_weave) carry their own per-vertex grain
         R = o.matrix_world.to_3x3().normalized()
         if o['grain'] == 'v': a = R @ Vector(o['grain_vec'])
         else: a = R @ AXES[o['grain']]

@@ -1,0 +1,405 @@
+{
+  "asset": "MS02_TimberStall_B",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "MS02_TimberStall_B_Detail_Small"
+  ],
+  "name_zh": "木棚攤 B（3.5 × 2.5 m，雙坡小黛瓦頂）",
+  "slot": "A1_QingxiVillage_MarketShed",
+  "note": "木棚攤 B（3.5 × 2.5 m，雙坡小黛瓦頂；概念圖 1 樹下廣場一圈木棚、概念圖 2 右側店面的層架與櫃台）：四根方柱立在石柱礎上，前後樑、兩側繫樑，前面兩角有斜撐；雙坡小黛瓦頂：VL 筒瓦板瓦（和 VL01–05、VH01–04 同一套），橫樑上立短柱頂住脊檁和兩道檁條，屋簷一帶有點苔。後面一道直板牆釘在兩道橫檔上；牆前左邊一座藥鋪式抽屜櫃（五層四列二十個抽屜、圓鐵環拉手，底下內縮台座），另一邊一座五層開放層架；前面一道木板櫃台（兩塊厚檯面、直板正面、裡面一層隔板），抽屜櫃那一側留一道缺口給攤主進出，櫃台後一張板凳。貨（ST01、BK01）和掛串（YP08）是別的件，這裡只有接口。碰撞：四根柱、後牆、櫃台（加高到胸口）、層架、抽屜櫃、板凳、屋頂；棚下可以走。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 31352,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 2
+    },
+    "LOD1": {
+      "triangles": 15676,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 2
+    },
+    "LOD2": {
+      "triangles": 4456,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 2
+    }
+  },
+  "texture_resolution_px": {
+    "MS02_TimberStall_B_BaseColor.png": [
+      2048,
+      2048
+    ],
+    "MS02_TimberStall_B_Metallic.png": [
+      2048,
+      2048
+    ],
+    "MS02_TimberStall_B_MetallicSmoothness.png": [
+      2048,
+      2048
+    ],
+    "MS02_TimberStall_B_Normal.png": [
+      2048,
+      2048
+    ],
+    "MS02_TimberStall_B_Roughness.png": [
+      2048,
+      2048
+    ],
+    "VL_RoofTiles_BaseColor.png": [
+      1024,
+      1024
+    ],
+    "VL_RoofTiles_MetallicSmoothness.png": [
+      1024,
+      1024
+    ],
+    "VL_RoofTiles_Normal.png": [
+      1024,
+      1024
+    ],
+    "VL_RoofTiles_Roughness.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "centre of the footprint at ground level, front (the customers' side) -Y",
+  "dimensions_m": [
+    3.4196,
+    2.4838,
+    3.1801
+  ],
+  "bounds_min_m": [
+    -1.7098,
+    -1.2515,
+    0.0
+  ],
+  "bounds_max_m": [
+    1.7098,
+    1.2323,
+    3.1801
+  ],
+  "size_limit_m": [
+    3.5,
+    2.5,
+    3.2
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        3.4196,
+        2.4838,
+        3.1801
+      ],
+      "min": [
+        -1.7098,
+        -1.2515,
+        0.0
+      ],
+      "max": [
+        1.7098,
+        1.2323,
+        3.1801
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        3.145,
+        2.4132,
+        2.6638
+      ],
+      "min": [
+        -1.5618,
+        -1.2099,
+        0.1795
+      ],
+      "max": [
+        1.5832,
+        1.2033,
+        2.8433
+      ]
+    }
+  },
+  "lods": {
+    "Detail_Small": {
+      "LOD0": 5260,
+      "LOD1": 2630,
+      "LOD2": 788
+    },
+    "Wood": {
+      "LOD0": 12128,
+      "LOD1": 6064,
+      "LOD2": 1818
+    },
+    "Stone": {
+      "LOD0": 3596,
+      "LOD1": 1798,
+      "LOD2": 538
+    },
+    "Roof": {
+      "LOD0": 10368,
+      "LOD1": 5184,
+      "LOD2": 1312
+    }
+  },
+  "lod_totals": {
+    "LOD0": 31352,
+    "LOD1": 15676,
+    "LOD2": 4456
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_MS02_TimberStall_B_Main",
+    "M_MS02_TimberStall_B_RoofTiles"
+  ],
+  "textures": [
+    "MS02_TimberStall_B_BaseColor.png",
+    "MS02_TimberStall_B_Metallic.png",
+    "MS02_TimberStall_B_MetallicSmoothness.png",
+    "MS02_TimberStall_B_Normal.png",
+    "MS02_TimberStall_B_Roughness.png",
+    "VL_RoofTiles_BaseColor.png",
+    "VL_RoofTiles_MetallicSmoothness.png",
+    "VL_RoofTiles_Normal.png",
+    "VL_RoofTiles_Roughness.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_size_px_per_atlas": {
+    "Main": 2048
+  },
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_MS02_TimberStall_B_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "MS02_TimberStall_B_BaseColor.png",
+        "Normal": "MS02_TimberStall_B_Normal.png",
+        "MetallicSmoothness": "MS02_TimberStall_B_MetallicSmoothness.png"
+      },
+      "M_MS02_TimberStall_B_RoofTiles": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "VL_RoofTiles_BaseColor.png",
+        "Normal": "VL_RoofTiles_Normal.png",
+        "MetallicSmoothness": "VL_RoofTiles_MetallicSmoothness.png",
+        "uv": "own (tile cells)"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "MS02_TimberStall_B_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": true,
+  "sockets_blender_xyz": {
+    "Socket_Counter_0": [
+      -0.2,
+      -0.55,
+      0.9
+    ],
+    "Socket_Counter_1": [
+      0.41,
+      -0.55,
+      0.9
+    ],
+    "Socket_Counter_2": [
+      1.02,
+      -0.55,
+      0.9
+    ],
+    "Socket_Counter_Under": [
+      0.41,
+      -0.54,
+      0.42
+    ],
+    "Socket_Shelf_0": [
+      0.765,
+      0.762,
+      0.1525
+    ],
+    "Socket_Shelf_1": [
+      0.765,
+      0.762,
+      0.5725
+    ],
+    "Socket_Shelf_2": [
+      0.765,
+      0.762,
+      0.9925
+    ],
+    "Socket_Shelf_3": [
+      0.765,
+      0.762,
+      1.4125
+    ],
+    "Socket_Shelf_4": [
+      0.765,
+      0.762,
+      1.8525
+    ],
+    "Socket_Cabinet_Top": [
+      -0.82,
+      0.722,
+      1.15
+    ],
+    "Socket_Lantern": [
+      1.05,
+      -1.03,
+      2.0576
+    ],
+    "Socket_Sign": [
+      0.0,
+      -0.99,
+      2.1476
+    ],
+    "Socket_Vendor": [
+      0.41,
+      0.0,
+      0.0
+    ],
+    "Socket_Customer": [
+      0.41,
+      -1.5,
+      0.0
+    ]
+  },
+  "sockets_fbx_reimport_xyz": {
+    "Socket_Cabinet_Top.001": [
+      -0.82,
+      0.722,
+      1.15
+    ],
+    "Socket_Counter_0.001": [
+      -0.2,
+      -0.55,
+      0.9
+    ],
+    "Socket_Counter_1.001": [
+      0.41,
+      -0.55,
+      0.9
+    ],
+    "Socket_Counter_2.001": [
+      1.02,
+      -0.55,
+      0.9
+    ],
+    "Socket_Counter_Under.001": [
+      0.41,
+      -0.54,
+      0.42
+    ],
+    "Socket_Customer.001": [
+      0.41,
+      -1.5,
+      0.0
+    ],
+    "Socket_Lantern.001": [
+      1.05,
+      -1.03,
+      2.0576
+    ],
+    "Socket_Shelf_0.001": [
+      0.765,
+      0.762,
+      0.1525
+    ],
+    "Socket_Shelf_1.001": [
+      0.765,
+      0.762,
+      0.5725
+    ],
+    "Socket_Shelf_2.001": [
+      0.765,
+      0.762,
+      0.9925
+    ],
+    "Socket_Shelf_3.001": [
+      0.765,
+      0.762,
+      1.4125
+    ],
+    "Socket_Shelf_4.001": [
+      0.765,
+      0.762,
+      1.8525
+    ],
+    "Socket_Sign.001": [
+      0.0,
+      -0.99,
+      2.1476
+    ],
+    "Socket_Vendor.001": [
+      0.41,
+      0.0,
+      0.0
+    ]
+  },
+  "fbx_objects": [
+    "MS02_TimberStall_B.001",
+    "MS02_TimberStall_B_Collision.001",
+    "MS02_TimberStall_B_Detail_Small_LOD0.001",
+    "MS02_TimberStall_B_Detail_Small_LOD1.001",
+    "MS02_TimberStall_B_Detail_Small_LOD2.001",
+    "MS02_TimberStall_B_LOD0.001",
+    "MS02_TimberStall_B_LOD1.001",
+    "MS02_TimberStall_B_LOD2.001",
+    "Socket_Cabinet_Top.001",
+    "Socket_Counter_0.001",
+    "Socket_Counter_1.001",
+    "Socket_Counter_2.001",
+    "Socket_Counter_Under.001",
+    "Socket_Customer.001",
+    "Socket_Lantern.001",
+    "Socket_Shelf_0.001",
+    "Socket_Shelf_1.001",
+    "Socket_Shelf_2.001",
+    "Socket_Shelf_3.001",
+    "Socket_Shelf_4.001",
+    "Socket_Sign.001",
+    "Socket_Vendor.001"
+  ],
+  "glb": "MS02_TimberStall_B_v001.glb",
+  "interface": {
+    "roof_m": [
+      2.516,
+      2.56,
+      2.552
+    ],
+    "counter_top_m": 0.892,
+    "entry_x_m": -0.93,
+    "entry_first_hit_y_m": 0.492
+  },
+  "modeling_method": "procedural mesh construction (art/source/village-houses-b/ms_shed.py, roof on vh_roof.py); procedural shaders baked to one 2048 atlas (Main, one material); roof tiles on the shared 1024 VL tile texture (VL_Shared)",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": {
+        "p10": 185.9,
+        "median": 284.6,
+        "p90": 293.2,
+        "area_m2": 28.6
+      },
+      "inside_or_covered": {
+        "p10": 9.3,
+        "median": 84.0,
+        "p90": 129.8,
+        "area_m2": 58.2
+      },
+      "atlas_px": 2048,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": [
+    2654,
+    6510
+  ],
+  "reference": "art/references/MS02/ (crops of A1_concept_1_overview plaza sheds and A1_concept_2_entry right-hand shop front; sizes from the work pack)",
+  "unity_import_verified": "see artifacts/village-houses-unity/ (local Unity batch check, not committed)",
+  "based_on": "new piece (work pack 2026-11-28 MS02); timber and board shaders from vh_wood (VH01-05); VL pan-and-roll tiles via vh_roof"
+}
