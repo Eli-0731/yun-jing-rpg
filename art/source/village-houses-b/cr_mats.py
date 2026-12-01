@@ -367,6 +367,20 @@ def moss_tuft(name, slot='Main', soft=False):
     return m
 
 
+def moss_cushion(name, slot='Main'):
+    """Cushion moss on old roof tiles (village-houses-b 2026-11-29): the olive of the moss on the baked tile cells, lifted to yellow-green
+    on the crowns where the light catches the fronds, dark in the hollows, a dense fine bump."""
+    m, g = tm._new(name, slot)
+    P, Z, up = _p(g)
+    n = g.noise(P, 70.0, 4, .62); d = dabs(g, P, 140.0); big = g.noise(P, 9.0, 2, .5)
+    t = g.math('ADD', g.math('ADD', g.math('MULTIPLY', n, .5), g.math('MULTIPLY', d, .3)), g.math('MULTIPLY', big, .2))
+    col = g.ramp(t, [(.28, (.022, .03, .009)), (.5, (.06, .074, .02)), (.7, (.13, .14, .036)), (.85, (.2, .19, .05))])
+    ao = g.ao(.015)
+    col = g.mul(1.0, col, g.ramp(ao, [(0, (.3, .34, .3)), (1, (1, 1, 1))]))
+    tm._finish(g, col, .95, 0.0, g.bump(g.math('ADD', n, g.math('MULTIPLY', d, .7)), .8, .004), spec=.1)
+    return m
+
+
 def lime_plaster(name, base=(.36, .3, .21), grime=(.15, .115, .075), lath=(.115, .08, .05), plinth=.6, slot='Main'):
     """Old lime wall, kept to the same tone as H01: uneven trowelled coats, rain streaks under the eaves, damp and dirt rising from the plinth, hairline cracks, a few spots where the coat fell off the lath."""
     m, g = tm._new(name, slot)
