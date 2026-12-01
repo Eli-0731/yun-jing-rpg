@@ -1,0 +1,166 @@
+{
+  "asset": "VH06_01_WoodshedCottage",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -3.3693,
+          -2.6412,
+          0.0
+        ],
+        "max": [
+          3.4472,
+          2.632,
+          4.985
+        ],
+        "limit_m": [
+          7.0,
+          5.45,
+          5.1
+        ],
+        "note": "footprint centred on the origin; height includes grass on the tread"
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 0.01006
+      }
+    },
+    {
+      "check": "ridge_along_x_over_front",
+      "pass": true,
+      "detail": {
+        "ridge_m": 4.071,
+        "front_eave_m": 2.838,
+        "top_m": 4.985
+      }
+    },
+    {
+      "check": "lean_to_lower_than_eave",
+      "pass": true,
+      "detail": {
+        "lean_to_roof_m": 2.119,
+        "main_eave_m": 2.838
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 64724,
+          "LOD1": 32361,
+          "LOD2": 9269
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.143,
+        "per_group": {
+          "Main": {
+            "LOD0": 1168,
+            "LOD1": 584,
+            "LOD2": 174
+          },
+          "Stone": {
+            "LOD0": 14448,
+            "LOD1": 7224,
+            "LOD2": 2166
+          },
+          "Wood": {
+            "LOD0": 25448,
+            "LOD1": 12724,
+            "LOD2": 3816
+          },
+          "Detail_Small": {
+            "LOD0": 5612,
+            "LOD1": 2805,
+            "LOD2": 841
+          },
+          "Roof": {
+            "LOD0": 18048,
+            "LOD1": 9024,
+            "LOD2": 2272
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          6.8165,
+          5.2732,
+          4.985
+        ],
+        "blend_dims_m": [
+          6.8165,
+          5.2732,
+          4.985
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 5e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "Socket_Door.001",
+        "Socket_Shed.001",
+        "VH06_01_WoodshedCottage.001",
+        "VH06_01_WoodshedCottage_Collision.001",
+        "VH06_01_WoodshedCottage_Detail_Small_LOD0.001",
+        "VH06_01_WoodshedCottage_Detail_Small_LOD1.001",
+        "VH06_01_WoodshedCottage_Detail_Small_LOD2.001",
+        "VH06_01_WoodshedCottage_LOD0.001",
+        "VH06_01_WoodshedCottage_LOD1.001",
+        "VH06_01_WoodshedCottage_LOD2.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {
+        "Socket_Door.001": [
+          -1.815,
+          -2.15,
+          0.3
+        ],
+        "Socket_Shed.001": [
+          2.71,
+          0.0,
+          0.02
+        ]
+      }
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": "collision mesh present"
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 8940056
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 989,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}
