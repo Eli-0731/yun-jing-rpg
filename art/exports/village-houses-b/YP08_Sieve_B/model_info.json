@@ -1,0 +1,209 @@
+{
+  "asset": "YP08_Sieve_B",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "YP08_Sieve_B_Detail_Small"
+  ],
+  "name_zh": "竹篩 B",
+  "slot": "A1_QingxiVillage_HangingString",
+  "note": "竹篩 B（直徑約 0.60 m；概念圖 2、6 掛在牆上的圓竹篩）：和 BK01 淺竹盤同一種做法，竹片十字交錯編在形狀上，口沿內外兩道竹箍、藤條纏綁，底下十字竹撐；直立掛在牆上，口沿頂端綁一個麻繩圈掛釘子，篩面朝外（-Y）。原點在最低點正下方，Socket_Hang 在繩圈頂端。沒有碰撞。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 18562,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 9280,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 3128,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "texture_resolution_px": {
+    "YP08_Sieve_B_BaseColor.png": [
+      1024,
+      1024
+    ],
+    "YP08_Sieve_B_Metallic.png": [
+      1024,
+      1024
+    ],
+    "YP08_Sieve_B_MetallicSmoothness.png": [
+      1024,
+      1024
+    ],
+    "YP08_Sieve_B_Normal.png": [
+      1024,
+      1024
+    ],
+    "YP08_Sieve_B_Roughness.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom centre (z = 0 at the lowest point), front -Y; Socket_Hang at the nail",
+  "dimensions_m": [
+    0.6132,
+    0.0794,
+    0.6742
+  ],
+  "bounds_min_m": [
+    -0.3066,
+    -0.0686,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.3066,
+    0.0108,
+    0.6742
+  ],
+  "size_limit_m": [
+    0.63,
+    0.12,
+    0.71
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        0.6015,
+        0.0741,
+        0.6683
+      ],
+      "min": [
+        -0.3008,
+        -0.066,
+        0.0058
+      ],
+      "max": [
+        0.3008,
+        0.0081,
+        0.6742
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        0.6132,
+        0.0794,
+        0.6154
+      ],
+      "min": [
+        -0.3066,
+        -0.0686,
+        0.0
+      ],
+      "max": [
+        0.3066,
+        0.0108,
+        0.6154
+      ]
+    }
+  },
+  "lods": {
+    "Main": {
+      "LOD0": 14146,
+      "LOD1": 7072,
+      "LOD2": 2120
+    },
+    "Detail_Small": {
+      "LOD0": 4416,
+      "LOD1": 2208,
+      "LOD2": 1008
+    }
+  },
+  "lod_totals": {
+    "LOD0": 18562,
+    "LOD1": 9280,
+    "LOD2": 3128
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_YP08_Sieve_B_Main"
+  ],
+  "textures": [
+    "YP08_Sieve_B_BaseColor.png",
+    "YP08_Sieve_B_Metallic.png",
+    "YP08_Sieve_B_MetallicSmoothness.png",
+    "YP08_Sieve_B_Normal.png",
+    "YP08_Sieve_B_Roughness.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_size_px_per_atlas": {
+    "Main": 1024
+  },
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_YP08_Sieve_B_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "YP08_Sieve_B_BaseColor.png",
+        "Normal": "YP08_Sieve_B_Normal.png",
+        "MetallicSmoothness": "YP08_Sieve_B_MetallicSmoothness.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "YP08_Sieve_B_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": false,
+  "sockets_blender_xyz": {
+    "Socket_Hang": [
+      0.0,
+      0.0,
+      0.6706
+    ]
+  },
+  "sockets_fbx_reimport_xyz": {
+    "Socket_Hang.001": [
+      0.0,
+      0.0,
+      0.6706
+    ]
+  },
+  "fbx_objects": [
+    "Socket_Hang.001",
+    "YP08_Sieve_B.001",
+    "YP08_Sieve_B_Detail_Small_LOD0.001",
+    "YP08_Sieve_B_Detail_Small_LOD1.001",
+    "YP08_Sieve_B_Detail_Small_LOD2.001",
+    "YP08_Sieve_B_LOD0.001",
+    "YP08_Sieve_B_LOD1.001",
+    "YP08_Sieve_B_LOD2.001"
+  ],
+  "glb": "YP08_Sieve_B_v001.glb",
+  "interface": {
+    "length_m": 0.674,
+    "items": 1
+  },
+  "modeling_method": "procedural mesh construction (art/source/village-houses-b/yp_more.py, bk_baskets.build_tray, bk_weave.py: crossing strips woven in geometry, rim hoops, rattan lashing, hemp loop); one 1024 atlas, one material",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": null,
+      "inside_or_covered": {
+        "p10": 329.3,
+        "median": 361.3,
+        "p90": 368.0,
+        "area_m2": 1.4
+      },
+      "atlas_px": 1024,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": null,
+  "reference": "art/references/YP08/ (crops of A1_concept_6_homes_lane and A1_concept_2_entry)",
+  "unity_import_verified": "see artifacts/village-houses-unity/ (local Unity batch check, not committed)",
+  "based_on": "BK01 shallow tray build (bk_baskets.py), stood upright and hung on a loop"
+}
