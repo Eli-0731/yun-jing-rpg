@@ -1,0 +1,318 @@
+{
+  "asset": "MS01_ClothStall_E",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "MS01_ClothStall_E_Detail_Small"
+  ],
+  "name_zh": "布篷攤 E（2 × 1.5 m，米黃）",
+  "slot": "A1_QingxiVillage_MarketStall",
+  "note": "布篷攤 E（2 × 1.5 m，米黃；概念圖 3 左右兩側、概念圖 1）：四根粗的老竹竿直接插在地上，竿頭高出竹框；前橫桿、較高的後橫桿綁在竹竿外側，兩側橫桿與中間一根椽架在上面，每個接點都用麻繩纏綁。褪色的米黃布鬆鬆蓋在竹框上，在橫桿之間下垂，兩側垂過側桿；前緣翻過前橫桿垂下，下緣磨破成不規則的缺口、掛著幾條鬆脫的布條；補了 1 塊；四個角和前橫桿中間用麻繩綁住。布篷下一張竹框木板桌（三塊桌板、前後緣竹壓邊，下層一排板條架），桌後一張小板凳給攤主坐。前橫桿下三個麻繩吊環掛貨，左前方是掛秤的位置。桌上的貨（ST01、BK01）、掛串（YP08）和秤（MK01）是別的件，這裡只有接口。碰撞：四根竹竿、桌子（加高到胸口，不讓人站上去）、板凳；布篷下可以走。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 39878,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 19938,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 6648,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "texture_resolution_px": {
+    "MS01_ClothStall_E_BaseColor.png": [
+      2048,
+      2048
+    ],
+    "MS01_ClothStall_E_Metallic.png": [
+      2048,
+      2048
+    ],
+    "MS01_ClothStall_E_MetallicSmoothness.png": [
+      2048,
+      2048
+    ],
+    "MS01_ClothStall_E_Normal.png": [
+      2048,
+      2048
+    ],
+    "MS01_ClothStall_E_Roughness.png": [
+      2048,
+      2048
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "centre of the footprint at ground level, front (the customers' side) -Y",
+  "dimensions_m": [
+    2.0,
+    1.4975,
+    2.6568
+  ],
+  "bounds_min_m": [
+    -1.0,
+    -0.7665,
+    0.0
+  ],
+  "bounds_max_m": [
+    1.0,
+    0.7311,
+    2.6568
+  ],
+  "size_limit_m": [
+    2.0,
+    1.5,
+    2.8
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        2.0,
+        1.4884,
+        2.6568
+      ],
+      "min": [
+        -1.0,
+        -0.7573,
+        0.0
+      ],
+      "max": [
+        1.0,
+        0.7311,
+        2.6568
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        1.62,
+        1.4482,
+        2.4145
+      ],
+      "min": [
+        -0.8105,
+        -0.7665,
+        0.1069
+      ],
+      "max": [
+        0.8095,
+        0.6818,
+        2.5214
+      ]
+    }
+  },
+  "lods": {
+    "Main": {
+      "LOD0": 10324,
+      "LOD1": 5162,
+      "LOD2": 1548
+    },
+    "Detail_Small": {
+      "LOD0": 29554,
+      "LOD1": 14776,
+      "LOD2": 5100
+    }
+  },
+  "lod_totals": {
+    "LOD0": 39878,
+    "LOD1": 19938,
+    "LOD2": 6648
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_MS01_ClothStall_E_Main"
+  ],
+  "textures": [
+    "MS01_ClothStall_E_BaseColor.png",
+    "MS01_ClothStall_E_Metallic.png",
+    "MS01_ClothStall_E_MetallicSmoothness.png",
+    "MS01_ClothStall_E_Normal.png",
+    "MS01_ClothStall_E_Roughness.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_size_px_per_atlas": {
+    "Main": 2048
+  },
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_MS01_ClothStall_E_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "MS01_ClothStall_E_BaseColor.png",
+        "Normal": "MS01_ClothStall_E_Normal.png",
+        "MetallicSmoothness": "MS01_ClothStall_E_MetallicSmoothness.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "MS01_ClothStall_E_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": true,
+  "sockets_blender_xyz": {
+    "Socket_Hang_0": [
+      -0.3168,
+      -0.642,
+      1.7802
+    ],
+    "Socket_Hang_1": [
+      0.0623,
+      -0.642,
+      1.7803
+    ],
+    "Socket_Hang_2": [
+      0.4415,
+      -0.642,
+      1.766
+    ],
+    "Socket_Table_0": [
+      -0.3383,
+      -0.15,
+      0.78
+    ],
+    "Socket_Table_1": [
+      0.0,
+      -0.15,
+      0.78
+    ],
+    "Socket_Table_2": [
+      0.3383,
+      -0.15,
+      0.78
+    ],
+    "Socket_Shelf": [
+      0.0,
+      -0.15,
+      0.369
+    ],
+    "Socket_Scale": [
+      -0.4,
+      -0.664,
+      2.11
+    ],
+    "Socket_Vendor": [
+      0.0,
+      0.59,
+      0.0
+    ],
+    "Socket_Customer": [
+      0.0,
+      -1.35,
+      0.0
+    ]
+  },
+  "sockets_fbx_reimport_xyz": {
+    "Socket_Customer.001": [
+      0.0,
+      -1.35,
+      0.0
+    ],
+    "Socket_Hang_0.001": [
+      -0.3168,
+      -0.642,
+      1.7802
+    ],
+    "Socket_Hang_1.001": [
+      0.0623,
+      -0.642,
+      1.7803
+    ],
+    "Socket_Hang_2.001": [
+      0.4415,
+      -0.642,
+      1.766
+    ],
+    "Socket_Scale.001": [
+      -0.4,
+      -0.664,
+      2.11
+    ],
+    "Socket_Shelf.001": [
+      0.0,
+      -0.15,
+      0.369
+    ],
+    "Socket_Table_0.001": [
+      -0.3383,
+      -0.15,
+      0.78
+    ],
+    "Socket_Table_1.001": [
+      0.0,
+      -0.15,
+      0.78
+    ],
+    "Socket_Table_2.001": [
+      0.3383,
+      -0.15,
+      0.78
+    ],
+    "Socket_Vendor.001": [
+      0.0,
+      0.59,
+      -0.0
+    ]
+  },
+  "fbx_objects": [
+    "MS01_ClothStall_E.001",
+    "MS01_ClothStall_E_Collision.001",
+    "MS01_ClothStall_E_Detail_Small_LOD0.001",
+    "MS01_ClothStall_E_Detail_Small_LOD1.001",
+    "MS01_ClothStall_E_Detail_Small_LOD2.001",
+    "MS01_ClothStall_E_LOD0.001",
+    "MS01_ClothStall_E_LOD1.001",
+    "MS01_ClothStall_E_LOD2.001",
+    "Socket_Customer.001",
+    "Socket_Hang_0.001",
+    "Socket_Hang_1.001",
+    "Socket_Hang_2.001",
+    "Socket_Scale.001",
+    "Socket_Shelf.001",
+    "Socket_Table_0.001",
+    "Socket_Table_1.001",
+    "Socket_Table_2.001",
+    "Socket_Vendor.001"
+  ],
+  "glb": "MS01_ClothStall_E_v001.glb",
+  "interface": {
+    "canopy_m": [
+      2.245,
+      2.313,
+      2.239
+    ],
+    "table_top_m": 0.783
+  },
+  "modeling_method": "procedural mesh construction (art/source/village-houses-b/ms_stall.py: bamboo frame with hemp lashings, draped canvas sheets, bamboo-framed plank table); procedural shaders baked to one 2048 atlas (Main), one material",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": {
+        "p10": 291.6,
+        "median": 318.7,
+        "p90": 333.8,
+        "area_m2": 17.9
+      },
+      "inside_or_covered": {
+        "p10": 209.7,
+        "median": 230.8,
+        "p90": 269.6,
+        "area_m2": 1.8
+      },
+      "atlas_px": 2048,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": null,
+  "reference": "art/references/MS01/ (crops of A1_concept_3_landmark left and right foreground stalls; sizes from the work pack)",
+  "unity_import_verified": "see artifacts/village-houses-unity/ (local Unity batch check, not committed)",
+  "based_on": "new piece (work pack 2026-11-28 MS01); canvas, bamboo and hemp shaders shared with VH04 (cr_mats.canvas, mk_mats.bamboo, mk_mats.hemp); same build as MS01_ClothStall_A with its own size, cloth, patches, wear and seed"
+}

@@ -1,0 +1,209 @@
+{
+  "asset": "ST01_Beans_G",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "ST01_Beans_G_Detail_Small"
+  ],
+  "name_zh": "黑豆堆 G",
+  "slot": "A1_QingxiVillage_StallGoods",
+  "note": "黑豆一堆（概念圖 3 攤上竹籃裡的豆和米）：底圈直徑 0.36 m，正好是 BK01_ShallowTray_H 的內口，放在它的 Socket_Goods 上；堆高 0.04 m，表面一顆一顆的豆粒烘在法線和顏色貼圖，上面再撒一層真的幾何豆粒，輪廓看得出是豆。原點在底部中心。沒有碰撞。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 19024,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 9512,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 2852,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "texture_resolution_px": {
+    "ST01_Beans_G_BaseColor.png": [
+      1024,
+      1024
+    ],
+    "ST01_Beans_G_Metallic.png": [
+      1024,
+      1024
+    ],
+    "ST01_Beans_G_MetallicSmoothness.png": [
+      1024,
+      1024
+    ],
+    "ST01_Beans_G_Normal.png": [
+      1024,
+      1024
+    ],
+    "ST01_Beans_G_Roughness.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom centre (z = 0 at the lowest point), front -Y",
+  "dimensions_m": [
+    0.36,
+    0.36,
+    0.0555
+  ],
+  "bounds_min_m": [
+    -0.18,
+    -0.18,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.18,
+    0.18,
+    0.0555
+  ],
+  "size_limit_m": [
+    0.62,
+    0.62,
+    0.5
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        0.36,
+        0.36,
+        0.0508
+      ],
+      "min": [
+        -0.18,
+        -0.18,
+        0.0
+      ],
+      "max": [
+        0.18,
+        0.18,
+        0.0508
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        0.346,
+        0.3503,
+        0.051
+      ],
+      "min": [
+        -0.174,
+        -0.1759,
+        0.0045
+      ],
+      "max": [
+        0.172,
+        0.1744,
+        0.0555
+      ]
+    }
+  },
+  "lods": {
+    "Main": {
+      "LOD0": 1344,
+      "LOD1": 672,
+      "LOD2": 200
+    },
+    "Detail_Small": {
+      "LOD0": 17680,
+      "LOD1": 8840,
+      "LOD2": 2652
+    }
+  },
+  "lod_totals": {
+    "LOD0": 19024,
+    "LOD1": 9512,
+    "LOD2": 2852
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_ST01_Beans_G_Main"
+  ],
+  "textures": [
+    "ST01_Beans_G_BaseColor.png",
+    "ST01_Beans_G_Metallic.png",
+    "ST01_Beans_G_MetallicSmoothness.png",
+    "ST01_Beans_G_Normal.png",
+    "ST01_Beans_G_Roughness.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_size_px_per_atlas": {
+    "Main": 1024
+  },
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_ST01_Beans_G_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "ST01_Beans_G_BaseColor.png",
+        "Normal": "ST01_Beans_G_Normal.png",
+        "MetallicSmoothness": "ST01_Beans_G_MetallicSmoothness.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "ST01_Beans_G_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": false,
+  "sockets_blender_xyz": {},
+  "sockets_fbx_reimport_xyz": {},
+  "fbx_objects": [
+    "ST01_Beans_G.001",
+    "ST01_Beans_G_Detail_Small_LOD0.001",
+    "ST01_Beans_G_Detail_Small_LOD1.001",
+    "ST01_Beans_G_Detail_Small_LOD2.001",
+    "ST01_Beans_G_LOD0.001",
+    "ST01_Beans_G_LOD1.001",
+    "ST01_Beans_G_LOD2.001"
+  ],
+  "glb": "ST01_Beans_G_v001.glb",
+  "interface": {
+    "dims_m": [
+      0.36,
+      0.36,
+      0.055
+    ],
+    "kind": "heap",
+    "fit_r": 0.18,
+    "target": "BK01_ShallowTray_H",
+    "h": 0.04,
+    "loose": 888
+  },
+  "modeling_method": "procedural mesh construction (art/source/village-houses-b/st_goods.py, heap); procedural shaders baked to one 1024 atlas (Main), one material",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": {
+        "p10": 1139.9,
+        "median": 1165.5,
+        "p90": 1194.1,
+        "area_m2": 0.2
+      },
+      "inside_or_covered": {
+        "p10": 627.0,
+        "median": 712.1,
+        "p90": 760.5,
+        "area_m2": 0.1
+      },
+      "atlas_px": 1024,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": null,
+  "reference": "art/references/ST01-stall-goods/ (crops of A1_concept_3_landmark stall goods; the older art/references/ST01/ is the mountain-city street furniture set)",
+  "unity_import_verified": "see artifacts/village-houses-unity/ (local Unity batch check, not committed)",
+  "based_on": "new piece (work pack 2026-11-28 ST01)"
+}
