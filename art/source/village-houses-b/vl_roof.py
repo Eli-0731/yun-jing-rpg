@@ -205,14 +205,14 @@ def tiles(P, side, hole=lambda side, x, k: False, cell=None):
         return lambda dx, t, dz: (x0 + (dx if side < 0 else -dx), side * t * D, roof_z(x0 + (dx if side < 0 else -dx), t) + dz)
     if cell is None: cell = lambda kind, side, x, k, r: (0 if r < .55 else 1 if r < .85 else 2) + (4 if kind == 'roll' else 0)
     gone_pan = {(j, k) for j in range(N_PAN) for k in range(N_COURSE) if hole(side, pan_x(j), k)}
-    jits = {}
+    jits = {}; spots = []
     for lod, (nu_p, nu_r, grp, mask) in enumerate(((4, 4, 1, 1), (2, 2, 1, 2), (1, 2, 3, 4))):
         V, F, UV, M = [], [], [], []
         for j in range(N_PAN):
             x0 = pan_x(j); ks = [k for k in range(N_COURSE) if (j, k) not in gone_pan]
             if lod == 2: ks = [k for k in ks if all((j, kk) not in gone_pan for kk in range(k - k % 3, k - k % 3 + 3))]
             rs = {k: R.random() for k in range(N_COURSE)} if lod == 0 else jits[('p', j)][1]
-            if lod == 0: jits[('p', j)] = (None, rs)
+            if lod == 0: jits[('p', j)] = (None, rs); spots += [('pan', x0, k) for k in ks if cell('pan', side, x0, k, rs[k]) % 4 == 2]
             strip(V, F, UV, M, place(x0), 'pan', nu_p, ks, lambda k, j=j, x0=x0, rs=rs: cell('pan', side, x0, k, rs[k]), lambda k: k % 3, mask, grp,
                   jit=lambda k, rs=rs: ((rs[k] - .5) * .006, (rs[(k + 5) % N_COURSE] - .5) * .003))
         for i in range(N_ROLL):
@@ -220,10 +220,141 @@ def tiles(P, side, hole=lambda side, x, k: False, cell=None):
             ks = [k for k in range(N_COURSE) if not any((jj, k) in gone_pan for jj in (jl, jr) if 0 <= jj < N_PAN)]
             if lod == 2: ks = [k for k in ks if all(not any((jj, kk) in gone_pan for jj in (jl, jr) if 0 <= jj < N_PAN) for kk in range(k - k % 3, k - k % 3 + 3))]
             rs = {k: R.random() for k in range(N_COURSE)} if lod == 0 else jits[('r', i)][1]
-            if lod == 0: jits[('r', i)] = (None, rs)
+            if lod == 0: jits[('r', i)] = (None, rs); spots += [('roll', x0, k) for k in ks if cell('roll', side, x0, k, rs[k]) % 4 == 2]
             strip(V, F, UV, M, place(x0), 'roll', nu_r, ks, lambda k, x0=x0, rs=rs: cell('roll', side, x0, k, rs[k]), lambda k: (k + 1) % 3, mask, grp,
                   jit=lambda k, rs=rs: ((rs[k] - .5) * .004, .0))
         uv_part(f'Roof_Tiles_{side}_LOD{lod}', V, F, UV, M, P['roof'])
+        if lod == 0: tiles0 = (list(V), list(F))
+    moss_cushions(P, side, spots, tiles0)
+
+
+# ------------------------------------------------------------------ moss cushions on the tiles (village-houses-b 2026-11-29)
+# Moss on the baked cells is only colour: from the eye height of the street it reads as paint. Where a tile's cell is mossy, cushions of
+# real moss sit on it: in the pan channel at the foot of the course above (where grit gathers), and over the backs of the rolls. Off by
+# default (VL01-05, VH01-03 and VH04 A keep their roofs as pushed); a build sets MOSS3D = dict(p_pan, p_roll) to turn it on.
+MOSS3D = None
+
+
+def _surface(kind, u, t):
+    """(dx, dz, normal (nx, nz)) on the tiles at t (the course that t falls in: a cushion running over a course's foot steps down
+    onto the course below, as moss drapes over the lip): u in -1..1 across. Follows the LOD0 tile's own polyline (4 segments across),
+    not the ideal curve: on a roll the chords sit up to 4 mm inside the circle."""
+    k = max(0, min(N_COURSE - 1, int((1 - t) * N_COURSE))); ta, tb = course_t(k)
+    lift = LIFT * max(0., min(1., (t - tb) / max(ta - tb, 1e-6)))
+    prof = _profile(kind, 4)
+    i = max(0, min(3, int((u + 1) / 2 * 4))); (u0, x0, z0), (u1, x1, z1) = prof[i], prof[i + 1]
+    w = (u - u0) / (u1 - u0); ex, ez = x1 - x0, z1 - z0
+    return x0 + ex * w, z0 + ez * w + lift, (-ez, ex)
+
+
+def _cushion(V, F, R, kind, place, side, uc, tc, a, b, H):
+    """One cushion: a lumpy dome on the tile surface, its rim tucked 4.5 mm under (it still touches the tile within 5 mm), closed below.
+    a = half width (as u on the tile), b = half length (as t), H = height (m)."""
+    lo, hi = course_t(N_COURSE - 1)[1] + .002, 1. - .006            # keep the whole cushion on the slope: move it, never squash it
+    ext = b * 1.36; b = min(b, (hi - lo) / 2.8); ext = b * 1.36; tc = max(lo + ext, min(hi - ext, tc))
+    a = min(a, .7); uc = max(-1. + a * 1.36, min(1. - a * 1.36, uc))       # and across the tile
+    big = H > .018                                          # a big cushion keeps more rings for its lumps; a tuft is a few faces
+    seg, rings = (12, (.0, .35, .65, .87, 1.)) if big else (8, (.0, .55, .88, 1.)) if H > .01 else (6, (.0, .6, .88, 1.))
+    ph = [R.uniform(0, math.tau) for _ in range(3)]
+    rho = lambda th: 1 + .16 * math.sin(2 * th + ph[0]) + .1 * math.sin(3 * th + ph[1]) + .06 * math.sin(5 * th + ph[2])
+    bumps = [(R.uniform(-.6, .6), R.uniform(-.6, .6), R.uniform(.25, .45), R.uniform(.12, .3)) for _ in range(4)]
+    def pt(u, t, h):
+        dx, dz, (nx, nz) = _surface(kind, max(-1., min(1., u)), t)
+        L = math.hypot(nx, nz); nx, nz = nx / L, nz / L
+        if side > 0: nx = -nx                               # place() mirrors the tile across x on the back slope
+        x, y, z = place(dx, t, dz)
+        return (x + nx * h, y, z + nz * h)
+    top, bot = [], []
+    for fi, f in enumerate(rings):
+        rt, rb = [], []
+        for j in range(seg if f else 1):
+            th = math.tau * j / seg; r = f * rho(th)
+            su, sv = r * math.cos(th), r * math.sin(th)
+            lump = 1 + sum(k * math.exp(-((su - bx) ** 2 + (sv - by) ** 2) / (2 * w * w)) for bx, by, w, k in bumps) + R.uniform(-.08, .08)
+            h = H * max(0., 1 - f * f) ** .65 * lump if f < 1 else -.0045
+            u, t = uc + su * a, tc + sv * b
+            q = pt(u, t, h)
+            if f == 1:                                      # the tucked rim leans out 4 mm, so its wall slopes into the tile rather
+                o = pt(uc, tc, h); dv = [q[i] - o[i] for i in range(3)]   # than standing up where it could lie on a tile's lip or side
+                L = math.sqrt(sum(c * c for c in dv)) or 1.; q = tuple(q[i] + dv[i] / L * .004 for i in range(3))
+            rt.append(len(V)); V.append(q)
+        top.append(rt)
+    c = top[0][0]
+    F += [(c, top[1][j], top[1][(j + 1) % seg]) for j in range(seg)]
+    for A, B in zip(top[1:], top[2:]):
+        F += [(A[j], B[j], B[(j + 1) % seg], A[(j + 1) % seg]) for j in range(seg)]
+    T = top[-1]                                             # closed below the tucked rim: a fan to a point under the tile surface
+    cb = len(V); V.append(pt(uc, tc, -.01))
+    F += [(cb, T[(j + 1) % seg], T[j]) for j in range(seg)]
+    return seg
+
+
+def moss_cushions(P, side, spots, tiles0=None):
+    """spots: [(kind, x0, k)] of mossy tiles (lod 0). Moss grows in patches, not one lump a tile: a smooth clump field over the slope
+    picks the tiles that carry it. On a pan: a cushion in the channel at the foot of the course, now and then a long run down the
+    channel draping over the lip below; on a roll: thin lines in the crevices where it meets the pans, rarely a cushion on its back;
+    round them all, a scatter of small tufts."""
+    if not MOSS3D: return
+    if 'roof_moss3d' not in P: P['roof_moss3d'] = cm.moss_cushion('Roof_Moss_Cushion')
+    R = random.Random(f'moss3d{side}'); D = DEPTH[side]
+    ph = [R.uniform(0, math.tau) for _ in range(6)]
+    def clump(x, k):
+        c = (math.sin(x * 1.9 + ph[0]) * math.cos(k * .62 + ph[1]) + .6 * math.sin(x * 3.7 - k * .9 + ph[2]) + .4 * math.cos(x * 6.1 + k * 1.3 + ph[3]))
+        return max(0., min(1., (c / 2. + .5 - .3) / .45))
+    def place(x0):
+        return lambda dx, t, dz: (x0 + (dx if side < 0 else -dx), side * t * D, roof_z(x0 + (dx if side < 0 else -dx), t) + dz)
+    V, F = [], []
+    from mathutils.bvhtree import BVHTree
+    bvh = BVHTree.FromPolygons(*tiles0) if tiles0 else None
+    def cushion(V, F, R, *args):
+        # a cushion whose foot is not on a tile (where the courses curl up at the gable ends) is dropped; its random draws are kept
+        nv, nf = len(V), len(F); seg = _cushion(V, F, R, *args)
+        # V[-1]: the closing point 10 mm under the tile surface
+        # and so is one with no point inside a tile (it would float: its rim is meant to sit 4.5 mm into the tile)
+        def under(q):
+            loc, nrm, _, d = bvh.find_nearest(Vector(q)); return d < .001 or (Vector(q) - loc).dot(nrm) < 0
+        # and so is one whose dome sinks into a tile anywhere (the tile there is not where the course should be: it curls up at
+        # a gable end, or a roll is lifted): its faces would lie in the tile's
+        def flat_on(f):                                     # a face of it lying on a tile face (as where a run's end meets a lip)
+            a, b, c = (Vector(V[i]) for i in f[:3]); n = (b - a).cross(c - a)
+            if n.length < 1e-12: return False
+            loc, nrm, _, d = bvh.find_nearest(sum((Vector(V[i]) for i in f), Vector()) / len(f))
+            return d < .0015 and abs(n.normalized().dot(nrm)) > .95
+        def sunk(q):
+            loc, nrm, _, d = bvh.find_nearest(Vector(q)); return d > .0005 and (Vector(q) - loc).dot(nrm) < 0
+        if bvh is not None and (bvh.find_nearest(Vector(V[-1]))[3] > .025 or not any(under(q) for q in V[nv:])
+                                or any(sunk(q) for q in V[nv:len(V) - seg - 1]) or any(flat_on(f) for f in F[nf:])):
+            del V[nv:]; del F[nf:]; S['roof_moss3d_dropped'] = S.get('roof_moss3d_dropped', 0) + 1
+    def specks(pl, kind, uc, tc, n):
+        for _ in range(n):
+            cushion(V, F, R, kind, pl, side, uc + R.uniform(-.45, .45) * (1 if kind == 'pan' else .3), tc + R.uniform(-.09, .09) / D,
+                     R.uniform(.1, .17), R.uniform(.012, .026) / D, R.uniform(.006, .011))
+    for kind, x0, k in spots:
+        w = clump(x0, k)
+        if R.random() > MOSS3D['p_pan' if kind == 'pan' else 'p_roll'] * w * 1.4: continue
+        ta, tb = course_t(k); pl = place(x0)
+        if kind == 'pan':
+            if R.random() < .3 * w:              # a run down the channel, over the lip of the course below
+                tc = ta; b = R.uniform(.14, .24) / D; a = R.uniform(.38, .55); H = R.uniform(.022, .034)
+            else:
+                tc = ta - (ta - tb) * R.uniform(.1, .4); b = R.uniform(.035, .13) / D; a = R.uniform(.28, .5); H = R.uniform(.012, .028)
+            cushion(V, F, R, 'pan', pl, side, R.uniform(-.1, .1), tc, a, b, H)
+            specks(pl, 'pan', 0., tc, R.choice((1, 2, 3)))
+        else:
+            for sgn in (-1, 1):                  # crevice lines on the flanks
+                if R.random() < .7:
+                    tc = ta - (ta - tb) * R.uniform(.2, .7)
+                    cushion(V, F, R, 'roll', pl, side, sgn * R.uniform(.78, .86), tc, R.uniform(.14, .2), R.uniform(.05, .12) / D, R.uniform(.008, .014))
+            if R.random() < .2:
+                cushion(V, F, R, 'roll', pl, side, R.uniform(-.1, .1), ta - (ta - tb) * R.uniform(.2, .5), R.uniform(.4, .6), R.uniform(.03, .07) / D,
+                         R.uniform(.01, .016))
+            specks(pl, 'roll', 0., ta - (ta - tb) * .4, R.choice((0, 1, 2)))
+    if F:
+        # moss is fine noise: a low texel weight leaves the Main atlas to the walls and woodwork
+        o = mesh(f'Roof_Moss_{side}', V, F, P['roof_moss3d'], smooth=True, group='Main', grain='y', detail=1, uvw=.4)
+        bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(o.data); bm.free()
+        S.setdefault('roof_moss3d_tris', 0); S['roof_moss3d_tris'] += sum(len(f) - 2 for f in F)
+    print('MOSS3D', side, 'tris', sum(len(f) - 2 for f in F), 'dropped_total', S.get('roof_moss3d_dropped', 0), flush=True)
 
 
 # ------------------------------------------------------------------ boards under the tiles, barge boards, eave rafters, ridge

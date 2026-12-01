@@ -1,0 +1,150 @@
+{
+  "asset": "PV01_03_CreeksidePavilionRect",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -3.0628,
+          -2.4619,
+          0.0
+        ],
+        "max": [
+          3.0628,
+          2.1128,
+          4.2326
+        ],
+        "box_m": [
+          [
+            -3.15,
+            -2.55,
+            0.0
+          ],
+          [
+            3.15,
+            2.25,
+            4.3
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 0.01006
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 49606,
+          "LOD1": 24803,
+          "LOD2": 6922
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.14,
+        "per_group": {
+          "Stone": {
+            "LOD0": 17480,
+            "LOD1": 8740,
+            "LOD2": 2622
+          },
+          "Wood": {
+            "LOD0": 21176,
+            "LOD1": 10588,
+            "LOD2": 3176
+          },
+          "Detail_Small": {
+            "LOD0": 1254,
+            "LOD1": 627,
+            "LOD2": 188
+          },
+          "Roof": {
+            "LOD0": 9696,
+            "LOD1": 4848,
+            "LOD2": 936
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          6.1257,
+          4.5747,
+          4.2326
+        ],
+        "blend_dims_m": [
+          6.1257,
+          4.5747,
+          4.2326
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 3e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "PV01_03_CreeksidePavilionRect.001",
+        "PV01_03_CreeksidePavilionRect_Collision.001",
+        "PV01_03_CreeksidePavilionRect_Detail_Small_LOD0.001",
+        "PV01_03_CreeksidePavilionRect_Detail_Small_LOD1.001",
+        "PV01_03_CreeksidePavilionRect_Detail_Small_LOD2.001",
+        "PV01_03_CreeksidePavilionRect_LOD0.001",
+        "PV01_03_CreeksidePavilionRect_LOD1.001",
+        "PV01_03_CreeksidePavilionRect_LOD2.001",
+        "Socket_Centre.001",
+        "Socket_Entrance.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {
+        "Socket_Centre.001": [
+          0.0,
+          0.0,
+          0.45
+        ],
+        "Socket_Entrance.001": [
+          -0.94,
+          -2.46,
+          0.0
+        ]
+      }
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": "collision mesh present"
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 6563144
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 361,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}

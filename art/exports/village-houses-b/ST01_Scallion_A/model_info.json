@@ -1,0 +1,201 @@
+{
+  "asset": "ST01_Scallion_A",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "ST01_Scallion_A_Detail_Small"
+  ],
+  "name_zh": "蔥 A",
+  "slot": "A1_QingxiVillage_StallGoods",
+  "note": "蔥（16 個；概念圖 3 攤上的蔬菜）：形狀的起伏做在幾何上（南瓜的瓣、白菜一片片的葉、竹筍一層層的殼、蔥一根根），大小放得進 BK01 提籃或大圓籃，也可以直接放在 MS01 桌面。原點在底部中心。沒有碰撞。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 21600,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 10800,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 3238,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "texture_resolution_px": {
+    "ST01_Scallion_A_BaseColor.png": [
+      1024,
+      1024
+    ],
+    "ST01_Scallion_A_Metallic.png": [
+      1024,
+      1024
+    ],
+    "ST01_Scallion_A_MetallicSmoothness.png": [
+      1024,
+      1024
+    ],
+    "ST01_Scallion_A_Normal.png": [
+      1024,
+      1024
+    ],
+    "ST01_Scallion_A_Roughness.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom centre (z = 0 at the lowest point), front -Y",
+  "dimensions_m": [
+    0.4495,
+    0.094,
+    0.094
+  ],
+  "bounds_min_m": [
+    -0.2335,
+    -0.047,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.216,
+    0.047,
+    0.094
+  ],
+  "size_limit_m": [
+    0.62,
+    0.62,
+    0.5
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        0.426,
+        0.094,
+        0.094
+      ],
+      "min": [
+        -0.21,
+        -0.047,
+        0.0
+      ],
+      "max": [
+        0.216,
+        0.047,
+        0.094
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        0.4263,
+        0.0854,
+        0.074
+      ],
+      "min": [
+        -0.2335,
+        -0.0405,
+        0.0044
+      ],
+      "max": [
+        0.1929,
+        0.0449,
+        0.0785
+      ]
+    }
+  },
+  "lods": {
+    "Main": {
+      "LOD0": 10416,
+      "LOD1": 5208,
+      "LOD2": 1562
+    },
+    "Detail_Small": {
+      "LOD0": 11184,
+      "LOD1": 5592,
+      "LOD2": 1676
+    }
+  },
+  "lod_totals": {
+    "LOD0": 21600,
+    "LOD1": 10800,
+    "LOD2": 3238
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_ST01_Scallion_A_Main"
+  ],
+  "textures": [
+    "ST01_Scallion_A_BaseColor.png",
+    "ST01_Scallion_A_Metallic.png",
+    "ST01_Scallion_A_MetallicSmoothness.png",
+    "ST01_Scallion_A_Normal.png",
+    "ST01_Scallion_A_Roughness.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_size_px_per_atlas": {
+    "Main": 1024
+  },
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_ST01_Scallion_A_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "ST01_Scallion_A_BaseColor.png",
+        "Normal": "ST01_Scallion_A_Normal.png",
+        "MetallicSmoothness": "ST01_Scallion_A_MetallicSmoothness.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "ST01_Scallion_A_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": false,
+  "sockets_blender_xyz": {},
+  "sockets_fbx_reimport_xyz": {},
+  "fbx_objects": [
+    "ST01_Scallion_A.001",
+    "ST01_Scallion_A_Detail_Small_LOD0.001",
+    "ST01_Scallion_A_Detail_Small_LOD1.001",
+    "ST01_Scallion_A_Detail_Small_LOD2.001",
+    "ST01_Scallion_A_LOD0.001",
+    "ST01_Scallion_A_LOD1.001",
+    "ST01_Scallion_A_LOD2.001"
+  ],
+  "glb": "ST01_Scallion_A_v001.glb",
+  "interface": {
+    "dims_m": [
+      0.449,
+      0.094,
+      0.094
+    ],
+    "kind": "scallion",
+    "items": 16
+  },
+  "modeling_method": "procedural mesh construction (art/source/village-houses-b/st_goods.py, veg); procedural shaders baked to one 1024 atlas (Main), one material",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": null,
+      "inside_or_covered": {
+        "p10": 702.0,
+        "median": 755.2,
+        "p90": 806.2,
+        "area_m2": 0.5
+      },
+      "atlas_px": 1024,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": null,
+  "reference": "art/references/ST01-stall-goods/ (crops of A1_concept_3_landmark stall goods; the older art/references/ST01/ is the mountain-city street furniture set)",
+  "unity_import_verified": "see artifacts/village-houses-unity/ (local Unity batch check, not committed)",
+  "based_on": "new piece (work pack 2026-11-28 ST01)"
+}
