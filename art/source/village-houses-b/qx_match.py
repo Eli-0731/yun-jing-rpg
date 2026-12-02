@@ -71,6 +71,9 @@ def render(arg):
         sc.render.use_border = True; sc.render.use_crop_to_border = False
         cam = DATA['cameras'][v['view']]
         bpy.ops.object.camera_add(location=cam['loc']); c = bpy.context.object; c.data.lens = cam['lens_mm']; c.data.sensor_width = cam.get('sensor_mm', 36)
+        if arg.get('sun_per_view'):     # a house seen from both its front and its back: the same 55-degree sun taken from each camera
+            az = math.atan2(cam['loc'][1] - Hs['y'], cam['loc'][0] - Hs['x']) + math.radians(float(arg.get('sun', 55)))
+            s.rotation_euler = Vector((math.cos(az) * math.cos(el), math.sin(az) * math.cos(el), math.sin(el))).to_track_quat('Z', 'Y').to_euler()
         c.data.sensor_fit = 'HORIZONTAL'; c.data.clip_end = 2000
         c.rotation_euler = (Vector(cam['target']) - Vector(cam['loc'])).to_track_quat('-Z', 'Y').to_euler(); sc.camera = c
         x0, y0, x1, y1 = padded(v['box'], W, H)

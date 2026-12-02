@@ -25,7 +25,7 @@ sys.path.insert(0, str(HERE))
 import numpy as np
 from mathutils import Vector, Matrix
 import ti_core, ti_mats, ti_pipeline as pl
-import vl_house, vl_roof, qx_house, vh_house, vh_court, vh_lane, vh_shop, vh_yard, fg_forge, lt_lantern, ms_stall, ms_shed, yp_strings, bk_baskets, yp_more, st_goods, yp_rack
+import vl_house, vl_roof, qx_house, qx_h04, vh_house, vh_court, vh_lane, vh_shop, vh_yard, fg_forge, lt_lantern, ms_stall, ms_shed, yp_strings, bk_baskets, yp_more, st_goods, yp_rack
 from ti_core import S
 
 KIT = 'village-houses-b'
@@ -50,6 +50,7 @@ yp_strings.register(ASSETS)
 yp_rack.register(ASSETS)     # YP02 (work pack 2026-11-28 B-150h batch C, bamboo drying racks)
 st_goods.register(ASSETS)    # ST01 (work pack 2026-11-28 B-150h batch C, stall goods)
 qx_house.register(ASSETS)    # H08.. (work pack 2026-12-01 B-150h, Qingxi village 16 houses)
+qx_h04.register(ASSETS)      # H04 (the same work pack, batch B sample; after qx_house)
 yp_more.register(ASSETS)     # YP08 corn, garlic, hats, sieves # YP08 (work pack 2026-11-28 B-150h batch C, hanging strings)
 
 
@@ -510,6 +511,7 @@ from bk_baskets import basket_checks   # noqa: F401
 from st_goods import goods_checks   # noqa: F401
 from yp_rack import rack_checks   # noqa: F401
 from qx_house import qx_checks as qxhouse_checks   # noqa: F401
+from qx_h04 import qx_checks as qxh04_checks   # noqa: F401
 
 
 def spec_checks(aid, check):
