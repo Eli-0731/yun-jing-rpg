@@ -25,7 +25,7 @@ sys.path.insert(0, str(HERE))
 import numpy as np
 from mathutils import Vector, Matrix
 import ti_core, ti_mats, ti_pipeline as pl
-import vl_house, vl_roof, vh_house, vh_court, vh_lane, vh_shop, vh_yard, fg_forge, lt_lantern, ms_stall, ms_shed, yp_strings, bk_baskets, yp_more, st_goods, yp_rack
+import vl_house, vl_roof, qx_house, vh_house, vh_court, vh_lane, vh_shop, vh_yard, fg_forge, lt_lantern, ms_stall, ms_shed, yp_strings, bk_baskets, yp_more, st_goods, yp_rack
 from ti_core import S
 
 KIT = 'village-houses-b'
@@ -49,6 +49,7 @@ bk_baskets.register(ASSETS)  # BK01 (work pack 2026-11-28 B-150h batch C, bamboo
 yp_strings.register(ASSETS)
 yp_rack.register(ASSETS)     # YP02 (work pack 2026-11-28 B-150h batch C, bamboo drying racks)
 st_goods.register(ASSETS)    # ST01 (work pack 2026-11-28 B-150h batch C, stall goods)
+qx_house.register(ASSETS)    # H08.. (work pack 2026-12-01 B-150h, Qingxi village 16 houses)
 yp_more.register(ASSETS)     # YP08 corn, garlic, hats, sieves # YP08 (work pack 2026-11-28 B-150h batch C, hanging strings)
 
 
@@ -138,7 +139,7 @@ def roof_lods(src, tex_dir):
     """Roof tiles: built per LOD (lod_mask bit 0/1/2), not decimated; the shared tile texture is copied into this piece's Textures."""
     import shutil
     tex_dir.mkdir(parents=True, exist_ok=True)
-    for f in vl_roof.TILE_DIR.glob('VL_RoofTiles_*.png'): shutil.copy2(f, tex_dir / f.name)
+    for f in vl_roof.TILE_DIR.glob(f'{vl_roof.TILE_PREFIX}_*.png'): shutil.copy2(f, tex_dir / f.name)
     rep = {}; orig = src.data
     for lv in (0, 1, 2):
         me = orig.copy(); bm = bmesh.new(); bm.from_mesh(me); lay = bm.faces.layers.int.get('lod_mask')
@@ -180,8 +181,8 @@ def export_materials_multi(cfg):
                 m = me.materials[0]
                 if not m.name.startswith('M_'):
                     m.name = f'M_{a}_RoofTiles'
-                    m['unity'] = {'shader': 'Universal Render Pipeline/Lit', 'BaseColor': 'VL_RoofTiles_BaseColor.png', 'Normal': 'VL_RoofTiles_Normal.png',
-                                  'MetallicSmoothness': 'VL_RoofTiles_MetallicSmoothness.png', 'uv': 'own (tile cells)'}
+                    m['unity'] = {'shader': 'Universal Render Pipeline/Lit', 'BaseColor': f'{vl_roof.TILE_PREFIX}_BaseColor.png', 'Normal': f'{vl_roof.TILE_PREFIX}_Normal.png',
+                                  'MetallicSmoothness': f'{vl_roof.TILE_PREFIX}_MetallicSmoothness.png', 'uv': 'own (tile cells)'}
                 roofm = m; continue
             me.materials.clear(); me.materials.append(baked(atlas_of[g]))
             me.polygons.foreach_set('material_index', [0] * len(me.polygons)); me.update()
@@ -508,6 +509,7 @@ from yp_strings import hang_checks   # noqa: F401
 from bk_baskets import basket_checks   # noqa: F401
 from st_goods import goods_checks   # noqa: F401
 from yp_rack import rack_checks   # noqa: F401
+from qx_house import qx_checks as qxhouse_checks   # noqa: F401
 
 
 def spec_checks(aid, check):

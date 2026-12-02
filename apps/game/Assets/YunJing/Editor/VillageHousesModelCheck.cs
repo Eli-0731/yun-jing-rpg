@@ -66,7 +66,7 @@ namespace YunJing.Editor
         static bool Road(string id) => RoadKit.Any(k => id.StartsWith(k));
         static string Exports(string id) => Path.Combine(Repo, "art", "exports", Road(id) ? "roadside-landmarks-b" : id.StartsWith("RS") ? "village-reskin-b" : "village-houses-b");
         static string Out => Path.Combine(Repo, "artifacts", "village-houses-unity");
-        static readonly string[] Wanted = { "VL01_LongEmptyHouse", "VL02_MovedInHouse", "VL03_HalfCollapsedHouse", "VL04_DiligentFamilyHouse", "VL05_ElderlyCoupleHouse", "VH01_TwoStoreyHouse", "VH02_LCourtyardHouse", "VH03_NarrowCottage", "VH04_StreetShop", "VH04_StreetShop_B", "VH04_StreetShop_C", "VH05_YardHouse_A", "VH05_YardHouse_B", "FG01_ForgeShed", "RS01_TownInn", "RS02_Blacksmith", "RS02_MaterialShop", "RS03_SectGate", "LT01_VillageStoneLantern", "MS01_ClothStall_A", "MS01_ClothStall_B", "MS01_ClothStall_C", "MS01_ClothStall_D", "MS01_ClothStall_E", "MS01_ClothStall_F", "MS01_ClothStall_G", "MS01_ClothStall_H", "MS02_TimberStall_A", "MS02_TimberStall_B", "MS02_TimberStall_C", "YP08_ChiliString_A", "YP08_ChiliString_B", "YP08_ChiliString_C", "YP08_ChiliString_D", "YP08_ChiliString_E", "YP08_ChiliString_F", "YP08_ChiliString_G", "YP08_ChiliString_H", "YP08_CornBunch_A", "YP08_CornBunch_B", "YP08_CornBunch_C", "YP08_CornBunch_D", "YP08_CornBunch_E", "YP08_CornBunch_F", "YP08_GarlicString_A", "YP08_GarlicString_B", "YP08_GarlicString_C", "YP08_GarlicString_D", "YP08_GarlicString_E", "YP08_BambooHat_A", "YP08_BambooHat_B", "YP08_BambooHat_C", "YP08_BambooHat_D", "YP08_BambooHat_E", "YP08_Sieve_A", "YP08_Sieve_B", "YP08_Sieve_C", "YP08_Sieve_D", "YP08_Sieve_E", "YP08_Sieve_F", "YP08_HerbBundle_A", "YP08_HerbBundle_B", "YP08_HerbBundle_C", "YP08_HerbBundle_D", "YP08_HerbBundle_E", "BK01_CarryBasket_A", "BK01_CarryBasket_B", "BK01_CarryBasket_C", "BK01_CarryBasket_D", "BK01_CarryBasket_E", "BK01_CarryBasket_F", "BK01_CarryBasket_G", "BK01_CarryBasket_H", "BK01_CarryBasket_I", "BK01_CarryBasket_J", "BK01_RoundBasket_A", "BK01_RoundBasket_B", "BK01_RoundBasket_C", "BK01_RoundBasket_D", "BK01_RoundBasket_E", "BK01_RoundBasket_F", "BK01_RoundBasket_G", "BK01_RoundBasket_H", "BK01_RoundBasket_I", "BK01_RoundBasket_J", "BK01_ShallowTray_A", "BK01_ShallowTray_B", "BK01_ShallowTray_C", "BK01_ShallowTray_D", "BK01_ShallowTray_E", "BK01_ShallowTray_F", "BK01_ShallowTray_G", "BK01_ShallowTray_H", "BK01_ShallowTray_I", "BK01_ShallowTray_J", "ST01_Beans_A", "ST01_Beans_B", "ST01_Beans_C", "ST01_Beans_D", "ST01_Beans_E", "ST01_Beans_F", "ST01_Beans_G", "ST01_Beans_H", "ST01_Rice_A", "ST01_Rice_B", "ST01_Rice_C", "ST01_Rice_D", "ST01_ChiliTray_A", "ST01_ChiliTray_B", "ST01_ChiliTray_C", "ST01_ChiliTray_D", "ST01_Herb_A", "ST01_Herb_B", "ST01_Herb_C", "ST01_Herb_D", "ST01_Herb_E", "ST01_Herb_F", "ST01_Herb_G", "ST01_Herb_H", "ST01_Herb_I", "ST01_Herb_J", "ST01_Cabbage_A", "ST01_Cabbage_B", "ST01_Radish_A", "ST01_Radish_B", "ST01_Eggplant_A", "ST01_Eggplant_B", "ST01_Pumpkin_A", "ST01_Pumpkin_B", "ST01_Gourd_A", "ST01_Scallion_A", "ST01_Scallion_B", "ST01_BambooShoot_A", "ST01_BambooShoot_B", "ST01_SweetPotato_A", "YP02_DryingRack_A", "YP02_DryingRack_B", "YP02_DryingRack_C", "YP02_DryingRack_D", "YP02_DryingRack_E", "YP02_DryingRack_F", "YP02_DryingRack_G", "YP02_DryingRack_H",
+        static readonly string[] Wanted = { "VL01_LongEmptyHouse", "VL02_MovedInHouse", "VL03_HalfCollapsedHouse", "VL04_DiligentFamilyHouse", "VL05_ElderlyCoupleHouse", "VH01_TwoStoreyHouse", "VH02_LCourtyardHouse", "VH03_NarrowCottage", "VH04_StreetShop", "VH04_StreetShop_B", "VH04_StreetShop_C", "VH05_YardHouse_A", "VH05_YardHouse_B", "H08_Lane1", "FG01_ForgeShed", "RS01_TownInn", "RS02_Blacksmith", "RS02_MaterialShop", "RS03_SectGate", "LT01_VillageStoneLantern", "MS01_ClothStall_A", "MS01_ClothStall_B", "MS01_ClothStall_C", "MS01_ClothStall_D", "MS01_ClothStall_E", "MS01_ClothStall_F", "MS01_ClothStall_G", "MS01_ClothStall_H", "MS02_TimberStall_A", "MS02_TimberStall_B", "MS02_TimberStall_C", "YP08_ChiliString_A", "YP08_ChiliString_B", "YP08_ChiliString_C", "YP08_ChiliString_D", "YP08_ChiliString_E", "YP08_ChiliString_F", "YP08_ChiliString_G", "YP08_ChiliString_H", "YP08_CornBunch_A", "YP08_CornBunch_B", "YP08_CornBunch_C", "YP08_CornBunch_D", "YP08_CornBunch_E", "YP08_CornBunch_F", "YP08_GarlicString_A", "YP08_GarlicString_B", "YP08_GarlicString_C", "YP08_GarlicString_D", "YP08_GarlicString_E", "YP08_BambooHat_A", "YP08_BambooHat_B", "YP08_BambooHat_C", "YP08_BambooHat_D", "YP08_BambooHat_E", "YP08_Sieve_A", "YP08_Sieve_B", "YP08_Sieve_C", "YP08_Sieve_D", "YP08_Sieve_E", "YP08_Sieve_F", "YP08_HerbBundle_A", "YP08_HerbBundle_B", "YP08_HerbBundle_C", "YP08_HerbBundle_D", "YP08_HerbBundle_E", "BK01_CarryBasket_A", "BK01_CarryBasket_B", "BK01_CarryBasket_C", "BK01_CarryBasket_D", "BK01_CarryBasket_E", "BK01_CarryBasket_F", "BK01_CarryBasket_G", "BK01_CarryBasket_H", "BK01_CarryBasket_I", "BK01_CarryBasket_J", "BK01_RoundBasket_A", "BK01_RoundBasket_B", "BK01_RoundBasket_C", "BK01_RoundBasket_D", "BK01_RoundBasket_E", "BK01_RoundBasket_F", "BK01_RoundBasket_G", "BK01_RoundBasket_H", "BK01_RoundBasket_I", "BK01_RoundBasket_J", "BK01_ShallowTray_A", "BK01_ShallowTray_B", "BK01_ShallowTray_C", "BK01_ShallowTray_D", "BK01_ShallowTray_E", "BK01_ShallowTray_F", "BK01_ShallowTray_G", "BK01_ShallowTray_H", "BK01_ShallowTray_I", "BK01_ShallowTray_J", "ST01_Beans_A", "ST01_Beans_B", "ST01_Beans_C", "ST01_Beans_D", "ST01_Beans_E", "ST01_Beans_F", "ST01_Beans_G", "ST01_Beans_H", "ST01_Rice_A", "ST01_Rice_B", "ST01_Rice_C", "ST01_Rice_D", "ST01_ChiliTray_A", "ST01_ChiliTray_B", "ST01_ChiliTray_C", "ST01_ChiliTray_D", "ST01_Herb_A", "ST01_Herb_B", "ST01_Herb_C", "ST01_Herb_D", "ST01_Herb_E", "ST01_Herb_F", "ST01_Herb_G", "ST01_Herb_H", "ST01_Herb_I", "ST01_Herb_J", "ST01_Cabbage_A", "ST01_Cabbage_B", "ST01_Radish_A", "ST01_Radish_B", "ST01_Eggplant_A", "ST01_Eggplant_B", "ST01_Pumpkin_A", "ST01_Pumpkin_B", "ST01_Gourd_A", "ST01_Scallion_A", "ST01_Scallion_B", "ST01_BambooShoot_A", "ST01_BambooShoot_B", "ST01_SweetPotato_A", "YP02_DryingRack_A", "YP02_DryingRack_B", "YP02_DryingRack_C", "YP02_DryingRack_D", "YP02_DryingRack_E", "YP02_DryingRack_F", "YP02_DryingRack_G", "YP02_DryingRack_H",
                                             "PS01_OldPostStation", "BS01_BoundaryStone", "FS01_FieldShrine", "RI04_Scarecrow_A", "RI04_Scarecrow_B", "FE04_NetRackMooring", "PS02_BrokenBridge", "BT01_OldBeaconTower" };
         static string[] Slots(string id) => id.StartsWith("LT") || id.StartsWith("MS") ? new[] { "Main" } : id.StartsWith("RS") ? new[] { "Main", "Stone", "Wood", "Tile" } : new[] { "Main", "Stone", "Wood", "RoofTiles" };
         static readonly List<string> Report = new List<string>();
@@ -147,6 +147,7 @@ namespace YunJing.Editor
                 else if (lane) LaneWalks(id, foot);
                 else if (shop) ShopWalks(id, foot);
                 else if (yard) YardWalks(id, foot);
+                else if (id.StartsWith("H08_")) QxWalks(id, foot);
                 else if (id.StartsWith("FG01")) { ForgeShedWalks(id, foot); ForgeShedGlow(id); }
                 else if (vh) { VhDoor(id, foot); VhAlong(id, foot); VhWalls(id, foot); }
                 else if (!rs) { UpTheSteps(id, foot); Walls(id, foot); }
@@ -161,6 +162,7 @@ namespace YunJing.Editor
                 Shot(id + "_three_quarter", c, c + new Vector3(.75f, .45f, -.85f).normalized * d, 35);
                 Shot(id + "_front", c, c + new Vector3(0, .12f, -1).normalized * d, 35);
                 Shot(id + "_back_right", c, c + new Vector3(.85f, .4f, .75f).normalized * d, 35);
+                if (id.StartsWith("H08_")) VillageLight(id, c, d);
                 person.SetActive(false);
                 if (prop)
                 {
@@ -314,14 +316,14 @@ namespace YunJing.Editor
                 bool data = path.EndsWith("_MetallicSmoothness.png") || path.EndsWith("_Roughness.png") || path.EndsWith("_Metallic.png");
                 ti.textureType = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
                 ti.sRGBTexture = !normal && !data; ti.maxTextureSize = 4096;
-                ti.wrapMode = path.Contains("VL_RoofTiles_") ? TextureWrapMode.Repeat : TextureWrapMode.Clamp;   // the atlases are clamped
+                ti.wrapMode = path.Contains("_RoofTiles_") ? TextureWrapMode.Repeat : TextureWrapMode.Clamp;   // the atlases are clamped
                 ti.SaveAndReimport();
             }
         }
 
         static Texture2D Tex(string id, string file) => AssetDatabase.LoadAssetAtPath<Texture2D>($"{Root}/{id}/Textures/{file}");
 
-        static string Prefix(string id, string slot) => slot == "Main" ? id : slot == "RoofTiles" ? "VL_RoofTiles" : $"{id}_{slot}";
+        static string Prefix(string id, string slot) => slot == "Main" ? id : slot == "RoofTiles" ? (id.StartsWith("H08_") ? "QX_RoofTiles" : "VL_RoofTiles") : $"{id}_{slot}";
 
         static Material Mat(string id, string slot)
         {
@@ -348,6 +350,7 @@ namespace YunJing.Editor
             PrefabUtility.UnpackPrefabInstance(go, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
             go.transform.position = position;
             var slots = SlotsOf(id); var mats = slots.ToDictionary(s => s, s => Mat(id, s));
+            foreach (var s in slots) Check(new[] { "_BaseMap", "_BumpMap", "_MetallicGlossMap" }.All(t => mats[s].GetTexture(t) != null), $"{id}: material {s} has its BaseColor, Normal and MetallicSmoothness textures");
             foreach (var r in go.GetComponentsInChildren<Renderer>(true))
             {
                 if (r.name == id + "_Collision" || r.name == id + "_Detail_Collision") { r.enabled = false; continue; }
@@ -850,6 +853,34 @@ namespace YunJing.Editor
             UnityEngine.Object.DestroyImmediate(cc.gameObject);
         }
 
+        // Work pack 2026-12-01 (B-150h A1 16 houses): H08 lane house (Unity x, up, z = Blender x, z, y): the closed house box x -3.15..2.35,
+        // z -2.07..1.27; west door step x -3.55..-3.15, z -1.63..-0.47, top 0.175 m; back shed open, posts at z 2.75 (x -3.05, -1.3, 0.45, 2.25,
+        // 0.26 m square), jars and basket x -3.8..-1.5, z 2.05..2.98; east stall rack x 2.35..3.0, z -1.65..0.85, awning poles at x 3.75.
+        static void QxWalks(string id, Vector3 o)
+        {
+            Physics.SyncTransforms(); var cc = Walker();
+            var tests = new List<(string what, Vector3 start, Vector3 dir, int n, Func<Vector3, Vector2, bool> ok)>
+            {
+                ("from the west lane up the door step against the closed door (feet on the 0.175 m step)",
+                    new Vector3(-5.5f, .02f, -1.05f), Vector3.right, 220, (p, f) => p.x < -3.15f - .2f && p.x > -3.15f - .38f && Mathf.Abs(p.y - .175f) < .03f),
+                ("into the open back shed between two posts, stopped at the back wall",
+                    new Vector3(-.4f, .02f, 5.0f), Vector3.back, 260, (p, f) => p.z > 1.27f + .2f && p.z < 1.27f + .38f && f.y < .05f),
+                ("inside the shed towards its west end, stopped by the jars and the basket",
+                    new Vector3(1.5f, .02f, 2.2f), Vector3.left, 220, (p, f) => p.x > -1.5f + .2f && p.x < -1.5f + .38f && f.y < .05f),
+                ("from the east between the awning poles, stopped by the herb rack",
+                    new Vector3(5.5f, .02f, -.4f), Vector3.left, 220, (p, f) => p.x > 3.0f + .2f && p.x < 3.0f + .38f && f.y < .05f),
+                ("pushed at the front wall from outside", new Vector3(-.4f, .02f, -4.5f), Vector3.forward, 200, (p, f) => p.z < -2.07f - .2f && p.z > -2.07f - .38f && f.y < .05f),
+                ("pushed at the west gable beside the door from outside", new Vector3(-5.5f, .02f, .6f), Vector3.right, 220, (p, f) => p.x < -3.15f - .2f && p.x > -3.15f - .38f && f.y < .05f),
+            };
+            foreach (var t in tests)
+            {
+                cc.transform.position = o + t.start; Physics.SyncTransforms();
+                var feet = Stroll(cc, o, t.dir, t.n); var end = cc.transform.position - o;
+                Check(t.ok(end, feet), $"{id}: a walker {t.what} (end x {end.x:F2}, z {end.z:F2} m, feet {feet.x:F3}-{feet.y:F3} m)");
+            }
+            UnityEngine.Object.DestroyImmediate(cc.gameObject);
+        }
+
         // VH05 A (Unity x, up, z = Blender x, z, y; B mirrors x): main plinth and platform x -5.45..5.45, z 0.1..4.45, top 0.45 m, closed body
         // from z 1.0 (door at x 0); steps x -0.95..0.95 from z -0.8 (0.15 / 0.3 / 0.45 m); bench x 0.9..2.1, z 0.6..0.9 on the platform;
         // wing plinth x -5.45..-2.15, z -4.65..-1.05, top 0.25, body x -5.3..-2.3, z -4.5..-1.2; step stone x -2.2..-1.7, z -2.75..-1.65,
@@ -938,6 +969,36 @@ namespace YunJing.Editor
             var cam = new GameObject("Main Camera", typeof(Camera)).GetComponent<Camera>(); cam.tag = "MainCamera"; cam.nearClipPlane = .02f; cam.farClipPlane = 300;
             cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = new Color(.74f, .82f, .84f);
             cam.GetUniversalAdditionalCameraData().renderPostProcessing = false;
+        }
+
+        // Work pack 2026-12-01: the same house in the Qingxi village's own light, not this check's: QingxiDayNight's 8:00 and 16:00 keys and
+        // QingxiNoviceVillageBuilder.PostCard's grade, copied here (no fog, the profile lives in memory only). Everything is put back afterwards.
+        static void VillageLight(string id, Vector3 c, float d)
+        {
+            var sun = GameObject.Find("Sun").GetComponent<Light>(); var rot = sun.transform.rotation; var col = sun.color; var inten = sun.intensity;
+            var sky = RenderSettings.ambientSkyColor; var eq = RenderSettings.ambientEquatorColor; var gr = RenderSettings.ambientGroundColor;
+            var profile = ScriptableObject.CreateInstance<VolumeProfile>();
+            profile.Add<Tonemapping>(true).mode.Override(TonemappingMode.ACES);
+            var ca = profile.Add<ColorAdjustments>(true); ca.postExposure.Override(.25f); ca.contrast.Override(12); ca.saturation.Override(10);
+            var wb = profile.Add<WhiteBalance>(true); wb.temperature.Override(8); wb.tint.Override(-3);
+            var vo = new GameObject("VillageLight_Volume").AddComponent<Volume>(); vo.isGlobal = true; vo.sharedProfile = profile;
+            var data = Camera.main.GetUniversalAdditionalCameraData(); bool post = data.renderPostProcessing; data.renderPostProcessing = true;
+            void Set(Vector3 e, float i, Color l, Color s, Color q, Color g)
+            {
+                sun.transform.rotation = Quaternion.Euler(e); sun.intensity = i; sun.color = l;
+                RenderSettings.ambientSkyColor = s; RenderSettings.ambientEquatorColor = q; RenderSettings.ambientGroundColor = g;
+            }
+            void Both(string tag)
+            {
+                Shot(id + "_village_" + tag + "_front", c, c + new Vector3(.75f, .45f, -.85f).normalized * d, 35);
+                Shot(id + "_village_" + tag + "_back", c, c + new Vector3(.85f, .4f, .75f).normalized * d, 35);
+                Shot(id + "_village_" + tag + "_west", c, c + new Vector3(-.9f, .12f, -.35f).normalized * d, 35);
+            }
+            Set(new Vector3(48, -35, 0), 1.15f, new Color(1f, .95f, .86f), new Color(.62f, .7f, .78f), new Color(.55f, .58f, .52f), new Color(.32f, .3f, .26f)); Both("08h");
+            Set(new Vector3(34, 60, 0), 1.1f, new Color(1f, .9f, .76f), new Color(.62f, .66f, .72f), new Color(.58f, .56f, .5f), new Color(.32f, .28f, .24f)); Both("16h");
+            sun.transform.rotation = rot; sun.color = col; sun.intensity = inten; data.renderPostProcessing = post;
+            RenderSettings.ambientSkyColor = sky; RenderSettings.ambientEquatorColor = eq; RenderSettings.ambientGroundColor = gr;
+            UnityEngine.Object.DestroyImmediate(vo.gameObject); UnityEngine.Object.DestroyImmediate(profile);
         }
 
         // the smithy's forge mouth (Blender x -2.2..-1.4, y 0.31..1.54, z 0.66..0.85: the burning coal), seen from the front:
