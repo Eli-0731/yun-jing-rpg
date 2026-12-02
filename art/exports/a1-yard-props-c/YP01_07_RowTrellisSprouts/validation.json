@@ -1,0 +1,145 @@
+{
+  "asset": "YP01_07_RowTrellisSprouts",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -0.25,
+          -1.4201,
+          0.0
+        ],
+        "max": [
+          0.25,
+          1.4201,
+          1.3341
+        ],
+        "box_m": [
+          [
+            -0.3,
+            -1.5,
+            0.0
+          ],
+          [
+            0.3,
+            1.5,
+            1.45
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 0
+      }
+    },
+    {
+      "check": "crop_cap_on_ridge",
+      "pass": true,
+      "detail": {
+        "cap_z_at_0p2_m": [
+          0.133
+        ],
+        "bare_ridge_z_m": [
+          0.132
+        ],
+        "note": "the cap rims sit 4 mm under the bare ridge, its crown 9 mm over it"
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 16304,
+          "LOD1": 8152,
+          "LOD2": 2442
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.15,
+        "per_group": {
+          "Main": {
+            "LOD0": 1144,
+            "LOD1": 572,
+            "LOD2": 170
+          },
+          "Wood": {
+            "LOD0": 8272,
+            "LOD1": 4136,
+            "LOD2": 1240
+          },
+          "Detail_Small": {
+            "LOD0": 6888,
+            "LOD1": 3444,
+            "LOD2": 1032
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          0.5,
+          2.8401,
+          1.3341
+        ],
+        "blend_dims_m": [
+          0.5,
+          2.8401,
+          1.3341
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 2e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "YP01_07_RowTrellisSprouts.001",
+        "YP01_07_RowTrellisSprouts_Collision.001",
+        "YP01_07_RowTrellisSprouts_Detail_Small_LOD0.001",
+        "YP01_07_RowTrellisSprouts_Detail_Small_LOD1.001",
+        "YP01_07_RowTrellisSprouts_Detail_Small_LOD2.001",
+        "YP01_07_RowTrellisSprouts_LOD0.001",
+        "YP01_07_RowTrellisSprouts_LOD1.001",
+        "YP01_07_RowTrellisSprouts_LOD2.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": "collision mesh present"
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 1604736
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 205,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}

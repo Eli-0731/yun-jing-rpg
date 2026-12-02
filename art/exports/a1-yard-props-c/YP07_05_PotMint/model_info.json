@@ -1,0 +1,190 @@
+{
+  "asset": "YP07_05_PotMint",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "YP07_05_PotMint_Detail_Small"
+  ],
+  "name_zh": "盆栽：大陶盆種薄荷",
+  "slot": "A1_QingxiVillage_PottedPlant",
+  "note": "盆栽（大陶盆種薄荷；三視圖 YP07-cand-4）：素燒紅陶盆（厚捲口、口沿有缺角和苔），高 0.32 m，種薄荷（小葉）；土面看得到。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 9068,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 4534,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1358,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "texture_resolution_px": {
+    "YP07_05_PotMint_Albedo.png": [
+      1024,
+      1024
+    ],
+    "YP07_05_PotMint_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "YP07_05_PotMint_Normal.png": [
+      1024,
+      1024
+    ],
+    "YP07_05_PotMint_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "footprint centre, z = 0 on the sill / ground",
+  "dimensions_m": [
+    0.3527,
+    0.3494,
+    0.4617
+  ],
+  "bounds_min_m": [
+    -0.1772,
+    -0.1741,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.1755,
+    0.1753,
+    0.4617
+  ],
+  "size_limit_m": [
+    0.72,
+    0.5,
+    0.66
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        0.3508,
+        0.3494,
+        0.4617
+      ],
+      "min": [
+        -0.1753,
+        -0.1741,
+        0.0
+      ],
+      "max": [
+        0.1755,
+        0.1753,
+        0.4617
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        0.3012,
+        0.2587,
+        0.3791
+      ],
+      "min": [
+        -0.1772,
+        -0.0936,
+        0.0698
+      ],
+      "max": [
+        0.124,
+        0.1651,
+        0.4489
+      ]
+    }
+  },
+  "lods": {
+    "Main": {
+      "LOD0": 8344,
+      "LOD1": 4172,
+      "LOD2": 1250
+    },
+    "Detail_Small": {
+      "LOD0": 724,
+      "LOD1": 362,
+      "LOD2": 108
+    }
+  },
+  "lod_totals": {
+    "LOD0": 9068,
+    "LOD1": 4534,
+    "LOD2": 1358
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_YP07_05_PotMint_Main"
+  ],
+  "textures": [
+    "YP07_05_PotMint_Albedo.png",
+    "YP07_05_PotMint_MaskURP.png",
+    "YP07_05_PotMint_Normal.png",
+    "YP07_05_PotMint_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_YP07_05_PotMint_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "YP07_05_PotMint_Albedo.png",
+        "Normal": "YP07_05_PotMint_Normal.png",
+        "MetallicSmoothness": "YP07_05_PotMint_MaskURP.png",
+        "Occlusion": "YP07_05_PotMint_MaskURP.png (G)",
+        "ORM": "YP07_05_PotMint_ORM.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "YP07_05_PotMint_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": false,
+  "sockets_blender_xyz": {},
+  "sockets_fbx_reimport_xyz": {},
+  "fbx_objects": [
+    "YP07_05_PotMint.001",
+    "YP07_05_PotMint_Detail_Small_LOD0.001",
+    "YP07_05_PotMint_Detail_Small_LOD1.001",
+    "YP07_05_PotMint_Detail_Small_LOD2.001",
+    "YP07_05_PotMint_LOD0.001",
+    "YP07_05_PotMint_LOD1.001",
+    "YP07_05_PotMint_LOD2.001"
+  ],
+  "glb": "YP07_05_PotMint_v001.glb",
+  "interface": {
+    "largest_m": 0.462
+  },
+  "modeling_method": "procedural mesh construction (art/source/a1-yard-props-c/yp07.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": {
+        "p10": 778.7,
+        "median": 832.7,
+        "p90": 874.0,
+        "area_m2": 0.9
+      },
+      "inside_or_covered": null,
+      "atlas_px": 1024,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": null,
+  "reference": "art/references/YP07/prompt.txt (three-view YP07-cand-4; sizes from the work pack)",
+  "unity_import_verified": "see art/previews/a1-yard-props-c/unity/report.txt",
+  "based_on": "three-view YP07 (cand-4) and concept 2; clay, wood, bamboo and soil materials from art/source/village-houses-b/ (Josh)",
+  "textures_note": "baked atlas: Albedo (sRGB), Normal (OpenGL +Y), ORM (R AO, G roughness, B metallic), MaskURP (R metallic, G AO, A smoothness)"
+}

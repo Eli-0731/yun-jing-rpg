@@ -1,0 +1,159 @@
+{
+  "asset": "YP01_01_VegBed",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -1.069,
+          -1.5498,
+          0.0
+        ],
+        "max": [
+          1.0475,
+          1.5632,
+          0.2038
+        ],
+        "box_m": [
+          [
+            -1.1,
+            -1.6,
+            0.0
+          ],
+          [
+            1.1,
+            1.6,
+            0.4
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 0.02074
+      }
+    },
+    {
+      "check": "ridge_crowns_at_x_-0p62_0_0p62",
+      "pass": true,
+      "detail": {
+        "crown_z_m": [
+          0.2,
+          0.199,
+          0.2
+        ],
+        "design_m": 0.2,
+        "tolerance_m": 0.02
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 10758,
+          "LOD1": 5379,
+          "LOD2": 1613
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.15,
+        "per_group": {
+          "Main": {
+            "LOD0": 8120,
+            "LOD1": 4060,
+            "LOD2": 1218
+          },
+          "Detail_Small": {
+            "LOD0": 2638,
+            "LOD1": 1319,
+            "LOD2": 395
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          2.1165,
+          3.1129,
+          0.2038
+        ],
+        "blend_dims_m": [
+          2.1165,
+          3.1129,
+          0.2038
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 4e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "Socket_Ridge_C.001",
+        "Socket_Ridge_L.001",
+        "Socket_Ridge_R.001",
+        "YP01_01_VegBed.001",
+        "YP01_01_VegBed_Collision.001",
+        "YP01_01_VegBed_Detail_Small_LOD0.001",
+        "YP01_01_VegBed_Detail_Small_LOD1.001",
+        "YP01_01_VegBed_Detail_Small_LOD2.001",
+        "YP01_01_VegBed_LOD0.001",
+        "YP01_01_VegBed_LOD1.001",
+        "YP01_01_VegBed_LOD2.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {
+        "Socket_Ridge_C.001": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "Socket_Ridge_L.001": [
+          -0.62,
+          0.0,
+          0.2
+        ],
+        "Socket_Ridge_R.001": [
+          0.62,
+          0.0,
+          0.2
+        ]
+      }
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": "collision mesh present"
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 1100596
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 145,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}

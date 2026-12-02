@@ -1,0 +1,143 @@
+{
+  "asset": "YP07_14_SillTrio",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -0.3973,
+          -0.1169,
+          0.0
+        ],
+        "max": [
+          0.3099,
+          0.1602,
+          0.449
+        ],
+        "box_m": [
+          [
+            -0.44,
+            -0.25,
+            0.0
+          ],
+          [
+            0.44,
+            0.25,
+            0.66
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 0.00061
+      }
+    },
+    {
+      "check": "size_0p3_to_0p6",
+      "pass": true,
+      "detail": {
+        "size_m": [
+          0.707,
+          0.277,
+          0.449
+        ],
+        "largest_m": 0.707,
+        "design_m": [
+          0.3,
+          0.6
+        ],
+        "note": "pack: 0.3-0.6 m per pot; YP07_14 is three small pots on one plank (up to 0.75 m)"
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 23836,
+          "LOD1": 11917,
+          "LOD2": 3575
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.15,
+        "per_group": {
+          "Main": {
+            "LOD0": 21700,
+            "LOD1": 10849,
+            "LOD2": 3255
+          },
+          "Detail_Small": {
+            "LOD0": 2136,
+            "LOD1": 1068,
+            "LOD2": 320
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          0.7072,
+          0.2771,
+          0.449
+        ],
+        "blend_dims_m": [
+          0.7072,
+          0.2771,
+          0.449
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 3e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "YP07_14_SillTrio.001",
+        "YP07_14_SillTrio_Detail_Small_LOD0.001",
+        "YP07_14_SillTrio_Detail_Small_LOD1.001",
+        "YP07_14_SillTrio_Detail_Small_LOD2.001",
+        "YP07_14_SillTrio_LOD0.001",
+        "YP07_14_SillTrio_LOD1.001",
+        "YP07_14_SillTrio_LOD2.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 2277800
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 164,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "asset": "YP17_02_BambooLadle",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "竹柄木勺",
+  "slot": "A1_QingxiVillage_WaterBasins",
+  "note": "竹柄木勺：一個小木筒（木片拼成、內有底）從筒壁靠口的地方插一支竹柄，長約 0.45 m。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 956,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 478,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 142,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "texture_resolution_px": {
+    "YP17_02_BambooLadle_Albedo.png": [
+      1024,
+      1024
+    ],
+    "YP17_02_BambooLadle_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "YP17_02_BambooLadle_Normal.png": [
+      1024,
+      1024
+    ],
+    "YP17_02_BambooLadle_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "footprint centre, z = 0 on the ground",
+  "dimensions_m": [
+    0.4518,
+    0.1,
+    0.1397
+  ],
+  "bounds_min_m": [
+    -0.22,
+    -0.05,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.2318,
+    0.05,
+    0.1397
+  ],
+  "size_limit_m": [
+    0.6,
+    0.2,
+    0.2
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        0.4518,
+        0.1,
+        0.1397
+      ],
+      "min": [
+        -0.22,
+        -0.05,
+        0.0
+      ],
+      "max": [
+        0.2318,
+        0.05,
+        0.1397
+      ]
+    }
+  },
+  "lods": {
+    "Main": {
+      "LOD0": 956,
+      "LOD1": 478,
+      "LOD2": 142
+    }
+  },
+  "lod_totals": {
+    "LOD0": 956,
+    "LOD1": 478,
+    "LOD2": 142
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_YP17_02_BambooLadle_Main"
+  ],
+  "textures": [
+    "YP17_02_BambooLadle_Albedo.png",
+    "YP17_02_BambooLadle_MaskURP.png",
+    "YP17_02_BambooLadle_Normal.png",
+    "YP17_02_BambooLadle_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_YP17_02_BambooLadle_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "YP17_02_BambooLadle_Albedo.png",
+        "Normal": "YP17_02_BambooLadle_Normal.png",
+        "MetallicSmoothness": "YP17_02_BambooLadle_MaskURP.png",
+        "Occlusion": "YP17_02_BambooLadle_MaskURP.png (G)",
+        "ORM": "YP17_02_BambooLadle_ORM.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "YP17_02_BambooLadle_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": false,
+  "sockets_blender_xyz": {},
+  "sockets_fbx_reimport_xyz": {},
+  "fbx_objects": [
+    "YP17_02_BambooLadle.001",
+    "YP17_02_BambooLadle_LOD0.001",
+    "YP17_02_BambooLadle_LOD1.001",
+    "YP17_02_BambooLadle_LOD2.001"
+  ],
+  "glb": "YP17_02_BambooLadle_v001.glb",
+  "interface": {
+    "span_m": 0.452
+  },
+  "modeling_method": "procedural mesh construction (art/source/a1-yard-props-c/yp17.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": {
+        "p10": 2301.3,
+        "median": 2475.9,
+        "p90": 2607.4,
+        "area_m2": 0.1
+      },
+      "inside_or_covered": null,
+      "atlas_px": 1024,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": null,
+  "reference": "art/references/YP17/prompt.txt (three-view YP17-cand-1; sizes from the work pack)",
+  "unity_import_verified": "see art/previews/a1-yard-props-c/unity/report.txt",
+  "based_on": "three-view YP17 (cand-1; the bamboo dipper after cand-2) and concept 6; materials (vh_wood, mk_mats bamboo) from art/source/village-houses-b/ (Josh)",
+  "textures_note": "baked atlas: Albedo (sRGB), Normal (OpenGL +Y), ORM (R AO, G roughness, B metallic), MaskURP (R metallic, G AO, A smoothness)"
+}

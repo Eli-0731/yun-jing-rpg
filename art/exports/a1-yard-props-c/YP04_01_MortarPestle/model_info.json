@@ -1,0 +1,204 @@
+{
+  "asset": "YP04_01_MortarPestle",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "YP04_01_MortarPestle_Detail_Small"
+  ],
+  "name_zh": "石臼與木杵（照三視圖）",
+  "slot": "A1_QingxiVillage_Mortar",
+  "note": "石臼與木杵（照三視圖 YP04-cand-3）：灰色花崗岩鑿成的矮圓柱，高 0.5 m、寬約 0.5 m，表面有鑿面和起伏，口沿磨圓，碗形深凹約 0.27 m；底部有苔、雜草。木杵約 1 m，一頭粗圓（杵頭）著地，中段握的地方磨亮，斜靠在臼的右邊。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 5512,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 2756,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 824,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "texture_resolution_px": {
+    "YP04_01_MortarPestle_Albedo.png": [
+      1024,
+      1024
+    ],
+    "YP04_01_MortarPestle_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "YP04_01_MortarPestle_Normal.png": [
+      1024,
+      1024
+    ],
+    "YP04_01_MortarPestle_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "the mortar's footprint centre, z = 0 on the ground",
+  "dimensions_m": [
+    0.8157,
+    0.5461,
+    0.9677
+  ],
+  "bounds_min_m": [
+    -0.3087,
+    -0.2872,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.507,
+    0.2588,
+    0.9677
+  ],
+  "size_limit_m": [
+    1.0,
+    0.8,
+    1.5
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        0.7733,
+        0.5123,
+        0.9677
+      ],
+      "min": [
+        -0.2663,
+        -0.2535,
+        0.0
+      ],
+      "max": [
+        0.507,
+        0.2588,
+        0.9677
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        0.6431,
+        0.4334,
+        0.127
+      ],
+      "min": [
+        -0.3087,
+        -0.2872,
+        0.0
+      ],
+      "max": [
+        0.3344,
+        0.1462,
+        0.127
+      ]
+    }
+  },
+  "lods": {
+    "Main": {
+      "LOD0": 5052,
+      "LOD1": 2526,
+      "LOD2": 756
+    },
+    "Detail_Small": {
+      "LOD0": 460,
+      "LOD1": 230,
+      "LOD2": 68
+    }
+  },
+  "lod_totals": {
+    "LOD0": 5512,
+    "LOD1": 2756,
+    "LOD2": 824
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_YP04_01_MortarPestle_Main"
+  ],
+  "textures": [
+    "YP04_01_MortarPestle_Albedo.png",
+    "YP04_01_MortarPestle_MaskURP.png",
+    "YP04_01_MortarPestle_Normal.png",
+    "YP04_01_MortarPestle_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_YP04_01_MortarPestle_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "YP04_01_MortarPestle_Albedo.png",
+        "Normal": "YP04_01_MortarPestle_Normal.png",
+        "MetallicSmoothness": "YP04_01_MortarPestle_MaskURP.png",
+        "Occlusion": "YP04_01_MortarPestle_MaskURP.png (G)",
+        "ORM": "YP04_01_MortarPestle_ORM.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "YP04_01_MortarPestle_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": true,
+  "sockets_blender_xyz": {
+    "Socket_Bowl": [
+      0.0,
+      0.0,
+      0.23
+    ]
+  },
+  "sockets_fbx_reimport_xyz": {
+    "Socket_Bowl.001": [
+      0.0,
+      0.0,
+      0.23
+    ]
+  },
+  "fbx_objects": [
+    "Socket_Bowl.001",
+    "YP04_01_MortarPestle.001",
+    "YP04_01_MortarPestle_Collision.001",
+    "YP04_01_MortarPestle_Detail_Small_LOD0.001",
+    "YP04_01_MortarPestle_Detail_Small_LOD1.001",
+    "YP04_01_MortarPestle_Detail_Small_LOD2.001",
+    "YP04_01_MortarPestle_LOD0.001",
+    "YP04_01_MortarPestle_LOD1.001",
+    "YP04_01_MortarPestle_LOD2.001"
+  ],
+  "glb": "YP04_01_MortarPestle_v001.glb",
+  "interface": {
+    "mortar_height_m": 0.5
+  },
+  "modeling_method": "procedural mesh construction (art/source/a1-yard-props-c/yp04.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": {
+        "p10": 556.2,
+        "median": 612.4,
+        "p90": 644.0,
+        "area_m2": 1.6
+      },
+      "inside_or_covered": null,
+      "atlas_px": 1024,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": null,
+  "reference": "art/references/YP04/prompt.txt (three-view YP04-cand-3; sizes from the work pack)",
+  "unity_import_verified": "see art/previews/a1-yard-props-c/unity/report.txt",
+  "based_on": "three-view YP04 (cand-3); materials (cr_mats stone, vh_wood) from art/source/village-houses-b/ (Josh)",
+  "textures_note": "baked atlas: Albedo (sRGB), Normal (OpenGL +Y), ORM (R AO, G roughness, B metallic), MaskURP (R metallic, G AO, A smoothness)"
+}

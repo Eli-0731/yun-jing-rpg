@@ -1,0 +1,190 @@
+{
+  "asset": "YP07_01_PotScallion",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "YP07_01_PotScallion_Detail_Small"
+  ],
+  "name_zh": "盆栽：素燒陶盆種蔥",
+  "slot": "A1_QingxiVillage_PottedPlant",
+  "note": "盆栽（素燒陶盆種蔥；三視圖 YP07-cand-4）：素燒紅陶盆（厚捲口、口沿有缺角和苔），高 0.25 m，種一叢叢蔥；土面看得到。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 3172,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 1584,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 474,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "texture_resolution_px": {
+    "YP07_01_PotScallion_Albedo.png": [
+      1024,
+      1024
+    ],
+    "YP07_01_PotScallion_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "YP07_01_PotScallion_Normal.png": [
+      1024,
+      1024
+    ],
+    "YP07_01_PotScallion_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "footprint centre, z = 0 on the sill / ground",
+  "dimensions_m": [
+    0.3455,
+    0.2884,
+    0.5482
+  ],
+  "bounds_min_m": [
+    -0.1641,
+    -0.1389,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.1814,
+    0.1495,
+    0.5482
+  ],
+  "size_limit_m": [
+    0.72,
+    0.5,
+    0.66
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        0.3455,
+        0.2859,
+        0.5482
+      ],
+      "min": [
+        -0.1641,
+        -0.1365,
+        0.0
+      ],
+      "max": [
+        0.1814,
+        0.1495,
+        0.5482
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        0.1839,
+        0.2288,
+        0.0482
+      ],
+      "min": [
+        -0.1301,
+        -0.1389,
+        0.0516
+      ],
+      "max": [
+        0.0538,
+        0.0899,
+        0.0998
+      ]
+    }
+  },
+  "lods": {
+    "Main": {
+      "LOD0": 2916,
+      "LOD1": 1457,
+      "LOD2": 436
+    },
+    "Detail_Small": {
+      "LOD0": 256,
+      "LOD1": 127,
+      "LOD2": 38
+    }
+  },
+  "lod_totals": {
+    "LOD0": 3172,
+    "LOD1": 1584,
+    "LOD2": 474
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_YP07_01_PotScallion_Main"
+  ],
+  "textures": [
+    "YP07_01_PotScallion_Albedo.png",
+    "YP07_01_PotScallion_MaskURP.png",
+    "YP07_01_PotScallion_Normal.png",
+    "YP07_01_PotScallion_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_YP07_01_PotScallion_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "YP07_01_PotScallion_Albedo.png",
+        "Normal": "YP07_01_PotScallion_Normal.png",
+        "MetallicSmoothness": "YP07_01_PotScallion_MaskURP.png",
+        "Occlusion": "YP07_01_PotScallion_MaskURP.png (G)",
+        "ORM": "YP07_01_PotScallion_ORM.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "YP07_01_PotScallion_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": false,
+  "sockets_blender_xyz": {},
+  "sockets_fbx_reimport_xyz": {},
+  "fbx_objects": [
+    "YP07_01_PotScallion.001",
+    "YP07_01_PotScallion_Detail_Small_LOD0.001",
+    "YP07_01_PotScallion_Detail_Small_LOD1.001",
+    "YP07_01_PotScallion_Detail_Small_LOD2.001",
+    "YP07_01_PotScallion_LOD0.001",
+    "YP07_01_PotScallion_LOD1.001",
+    "YP07_01_PotScallion_LOD2.001"
+  ],
+  "glb": "YP07_01_PotScallion_v001.glb",
+  "interface": {
+    "largest_m": 0.548
+  },
+  "modeling_method": "procedural mesh construction (art/source/a1-yard-props-c/yp07.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": {
+        "p10": 666.3,
+        "median": 704.3,
+        "p90": 735.3,
+        "area_m2": 0.8
+      },
+      "inside_or_covered": null,
+      "atlas_px": 1024,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": null,
+  "reference": "art/references/YP07/prompt.txt (three-view YP07-cand-4; sizes from the work pack)",
+  "unity_import_verified": "see art/previews/a1-yard-props-c/unity/report.txt",
+  "based_on": "three-view YP07 (cand-4) and concept 2; clay, wood, bamboo and soil materials from art/source/village-houses-b/ (Josh)",
+  "textures_note": "baked atlas: Albedo (sRGB), Normal (OpenGL +Y), ORM (R AO, G roughness, B metallic), MaskURP (R metallic, G AO, A smoothness)"
+}

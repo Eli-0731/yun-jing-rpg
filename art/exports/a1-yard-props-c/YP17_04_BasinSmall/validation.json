@@ -1,0 +1,136 @@
+{
+  "asset": "YP17_04_BasinSmall",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -0.1809,
+          -0.1809,
+          0.0
+        ],
+        "max": [
+          0.1809,
+          0.1809,
+          0.1617
+        ],
+        "box_m": [
+          [
+            -0.42,
+            -0.42,
+            0.0
+          ],
+          [
+            0.42,
+            0.42,
+            0.5
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 0.01003
+      }
+    },
+    {
+      "check": "size_0p2_to_0p6_per_piece",
+      "pass": true,
+      "detail": {
+        "largest_horizontal_m": 0.362,
+        "design_m": 0.36,
+        "note": "single pieces 0.2-0.6 m; the set and the stool add the pieces beside / under the basin"
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 2702,
+          "LOD1": 1350,
+          "LOD2": 402
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.149,
+        "per_group": {
+          "Main": {
+            "LOD0": 1664,
+            "LOD1": 832,
+            "LOD2": 248
+          },
+          "Detail_Small": {
+            "LOD0": 1038,
+            "LOD1": 518,
+            "LOD2": 154
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          0.3617,
+          0.3617,
+          0.1617
+        ],
+        "blend_dims_m": [
+          0.3617,
+          0.3617,
+          0.1617
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 5e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "YP17_04_BasinSmall.001",
+        "YP17_04_BasinSmall_Collision.001",
+        "YP17_04_BasinSmall_Detail_Small_LOD0.001",
+        "YP17_04_BasinSmall_Detail_Small_LOD1.001",
+        "YP17_04_BasinSmall_Detail_Small_LOD2.001",
+        "YP17_04_BasinSmall_LOD0.001",
+        "YP17_04_BasinSmall_LOD1.001",
+        "YP17_04_BasinSmall_LOD2.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": "collision mesh present"
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 388140
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 274,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}

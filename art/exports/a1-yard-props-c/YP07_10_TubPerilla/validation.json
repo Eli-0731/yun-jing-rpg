@@ -1,0 +1,142 @@
+{
+  "asset": "YP07_10_TubPerilla",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -0.1751,
+          -0.1751,
+          0.0
+        ],
+        "max": [
+          0.1751,
+          0.1751,
+          0.5109
+        ],
+        "box_m": [
+          [
+            -0.36,
+            -0.25,
+            0.0
+          ],
+          [
+            0.36,
+            0.25,
+            0.66
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 0.0002
+      }
+    },
+    {
+      "check": "size_0p3_to_0p6",
+      "pass": true,
+      "detail": {
+        "size_m": [
+          0.35,
+          0.35,
+          0.511
+        ],
+        "largest_m": 0.511,
+        "design_m": [
+          0.3,
+          0.6
+        ]
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 8264,
+          "LOD1": 4132,
+          "LOD2": 1239
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.15,
+        "per_group": {
+          "Main": {
+            "LOD0": 6980,
+            "LOD1": 3490,
+            "LOD2": 1047
+          },
+          "Detail_Small": {
+            "LOD0": 1284,
+            "LOD1": 642,
+            "LOD2": 192
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          0.3502,
+          0.3502,
+          0.5109
+        ],
+        "blend_dims_m": [
+          0.3502,
+          0.3502,
+          0.5109
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 4e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "YP07_10_TubPerilla.001",
+        "YP07_10_TubPerilla_Detail_Small_LOD0.001",
+        "YP07_10_TubPerilla_Detail_Small_LOD1.001",
+        "YP07_10_TubPerilla_Detail_Small_LOD2.001",
+        "YP07_10_TubPerilla_LOD0.001",
+        "YP07_10_TubPerilla_LOD1.001",
+        "YP07_10_TubPerilla_LOD2.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 886460
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 372,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}

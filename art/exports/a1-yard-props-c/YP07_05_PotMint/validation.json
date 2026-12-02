@@ -1,0 +1,142 @@
+{
+  "asset": "YP07_05_PotMint",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -0.1772,
+          -0.1741,
+          0.0
+        ],
+        "max": [
+          0.1755,
+          0.1753,
+          0.4617
+        ],
+        "box_m": [
+          [
+            -0.36,
+            -0.25,
+            0.0
+          ],
+          [
+            0.36,
+            0.25,
+            0.66
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 4e-05
+      }
+    },
+    {
+      "check": "size_0p3_to_0p6",
+      "pass": true,
+      "detail": {
+        "size_m": [
+          0.353,
+          0.349,
+          0.462
+        ],
+        "largest_m": 0.462,
+        "design_m": [
+          0.3,
+          0.6
+        ]
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 9068,
+          "LOD1": 4534,
+          "LOD2": 1358
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.15,
+        "per_group": {
+          "Main": {
+            "LOD0": 8344,
+            "LOD1": 4172,
+            "LOD2": 1250
+          },
+          "Detail_Small": {
+            "LOD0": 724,
+            "LOD1": 362,
+            "LOD2": 108
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          0.3527,
+          0.3494,
+          0.4617
+        ],
+        "blend_dims_m": [
+          0.3527,
+          0.3494,
+          0.4617
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 5e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "YP07_05_PotMint.001",
+        "YP07_05_PotMint_Detail_Small_LOD0.001",
+        "YP07_05_PotMint_Detail_Small_LOD1.001",
+        "YP07_05_PotMint_Detail_Small_LOD2.001",
+        "YP07_05_PotMint_LOD0.001",
+        "YP07_05_PotMint_LOD1.001",
+        "YP07_05_PotMint_LOD2.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 947652
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 375,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}

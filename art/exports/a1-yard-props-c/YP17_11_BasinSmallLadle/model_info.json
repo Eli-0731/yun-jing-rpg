@@ -1,0 +1,190 @@
+{
+  "asset": "YP17_11_BasinSmallLadle",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "YP17_11_BasinSmallLadle_Detail_Small"
+  ],
+  "name_zh": "小木盆加木勺",
+  "slot": "A1_QingxiVillage_WaterBasins",
+  "note": "小木盆裝水，竹柄木勺放在盆裡。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 3830,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 1914,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 573,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "texture_resolution_px": {
+    "YP17_11_BasinSmallLadle_Albedo.png": [
+      1024,
+      1024
+    ],
+    "YP17_11_BasinSmallLadle_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "YP17_11_BasinSmallLadle_Normal.png": [
+      1024,
+      1024
+    ],
+    "YP17_11_BasinSmallLadle_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "footprint centre, z = 0 on the ground",
+  "dimensions_m": [
+    0.5323,
+    0.4727,
+    0.1637
+  ],
+  "bounds_min_m": [
+    -0.1809,
+    -0.223,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.3514,
+    0.2497,
+    0.1637
+  ],
+  "size_limit_m": [
+    0.84,
+    0.84,
+    0.5
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        0.5258,
+        0.3826,
+        0.1637
+      ],
+      "min": [
+        -0.1744,
+        -0.174,
+        0.0
+      ],
+      "max": [
+        0.3514,
+        0.2086,
+        0.1637
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        0.4276,
+        0.4727,
+        0.1236
+      ],
+      "min": [
+        -0.1809,
+        -0.223,
+        0.0
+      ],
+      "max": [
+        0.2467,
+        0.2497,
+        0.1236
+      ]
+    }
+  },
+  "lods": {
+    "Main": {
+      "LOD0": 2620,
+      "LOD1": 1310,
+      "LOD2": 392
+    },
+    "Detail_Small": {
+      "LOD0": 1210,
+      "LOD1": 604,
+      "LOD2": 181
+    }
+  },
+  "lod_totals": {
+    "LOD0": 3830,
+    "LOD1": 1914,
+    "LOD2": 573
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_YP17_11_BasinSmallLadle_Main"
+  ],
+  "textures": [
+    "YP17_11_BasinSmallLadle_Albedo.png",
+    "YP17_11_BasinSmallLadle_MaskURP.png",
+    "YP17_11_BasinSmallLadle_Normal.png",
+    "YP17_11_BasinSmallLadle_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_YP17_11_BasinSmallLadle_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "YP17_11_BasinSmallLadle_Albedo.png",
+        "Normal": "YP17_11_BasinSmallLadle_Normal.png",
+        "MetallicSmoothness": "YP17_11_BasinSmallLadle_MaskURP.png",
+        "Occlusion": "YP17_11_BasinSmallLadle_MaskURP.png (G)",
+        "ORM": "YP17_11_BasinSmallLadle_ORM.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "YP17_11_BasinSmallLadle_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": false,
+  "sockets_blender_xyz": {},
+  "sockets_fbx_reimport_xyz": {},
+  "fbx_objects": [
+    "YP17_11_BasinSmallLadle.001",
+    "YP17_11_BasinSmallLadle_Detail_Small_LOD0.001",
+    "YP17_11_BasinSmallLadle_Detail_Small_LOD1.001",
+    "YP17_11_BasinSmallLadle_Detail_Small_LOD2.001",
+    "YP17_11_BasinSmallLadle_LOD0.001",
+    "YP17_11_BasinSmallLadle_LOD1.001",
+    "YP17_11_BasinSmallLadle_LOD2.001"
+  ],
+  "glb": "YP17_11_BasinSmallLadle_v001.glb",
+  "interface": {
+    "span_m": 0.532
+  },
+  "modeling_method": "procedural mesh construction (art/source/a1-yard-props-c/yp17.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": {
+        "p10": 886.3,
+        "median": 945.1,
+        "p90": 981.4,
+        "area_m2": 0.7
+      },
+      "inside_or_covered": null,
+      "atlas_px": 1024,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": null,
+  "reference": "art/references/YP17/prompt.txt (three-view YP17-cand-1; sizes from the work pack)",
+  "unity_import_verified": "see art/previews/a1-yard-props-c/unity/report.txt",
+  "based_on": "three-view YP17 (cand-1; the bamboo dipper after cand-2) and concept 6; materials (vh_wood, mk_mats bamboo) from art/source/village-houses-b/ (Josh)",
+  "textures_note": "baked atlas: Albedo (sRGB), Normal (OpenGL +Y), ORM (R AO, G roughness, B metallic), MaskURP (R metallic, G AO, A smoothness)"
+}

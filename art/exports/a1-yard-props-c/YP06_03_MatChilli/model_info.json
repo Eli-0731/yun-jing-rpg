@@ -1,0 +1,193 @@
+{
+  "asset": "YP06_03_MatChilli",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "YP06_03_MatChilli_Detail_Small"
+  ],
+  "name_zh": "曬穀竹蓆（曬辣椒）",
+  "slot": "A1_QingxiVillage_DryingMat",
+  "note": "曬穀竹蓆：同 YP06_01，滿滿攤著乾辣椒（約 420 根，部分疊兩層）。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 27332,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 13666,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 4098,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "texture_resolution_px": {
+    "YP06_03_MatChilli_Albedo.png": [
+      1024,
+      1024
+    ],
+    "YP06_03_MatChilli_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "YP06_03_MatChilli_Normal.png": [
+      1024,
+      1024
+    ],
+    "YP06_03_MatChilli_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "footprint centre, z = 0 on the ground; the mat's long side along Y",
+  "dimensions_m": [
+    2.06,
+    3.06,
+    0.0601
+  ],
+  "bounds_min_m": [
+    -1.03,
+    -1.53,
+    0.0
+  ],
+  "bounds_max_m": [
+    1.03,
+    1.53,
+    0.0601
+  ],
+  "size_limit_m": [
+    2.12,
+    3.12,
+    0.12
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        2.06,
+        3.06,
+        0.0572
+      ],
+      "min": [
+        -1.03,
+        -1.53,
+        0.0
+      ],
+      "max": [
+        1.03,
+        1.53,
+        0.0572
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        2.0336,
+        3.0336,
+        0.0542
+      ],
+      "min": [
+        -1.017,
+        -1.5167,
+        0.0059
+      ],
+      "max": [
+        1.0167,
+        1.517,
+        0.0601
+      ]
+    }
+  },
+  "lods": {
+    "Main": {
+      "LOD0": 18548,
+      "LOD1": 9274,
+      "LOD2": 2782
+    },
+    "Detail_Small": {
+      "LOD0": 8784,
+      "LOD1": 4392,
+      "LOD2": 1316
+    }
+  },
+  "lod_totals": {
+    "LOD0": 27332,
+    "LOD1": 13666,
+    "LOD2": 4098
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_YP06_03_MatChilli_Main"
+  ],
+  "textures": [
+    "YP06_03_MatChilli_Albedo.png",
+    "YP06_03_MatChilli_MaskURP.png",
+    "YP06_03_MatChilli_Normal.png",
+    "YP06_03_MatChilli_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_YP06_03_MatChilli_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "YP06_03_MatChilli_Albedo.png",
+        "Normal": "YP06_03_MatChilli_Normal.png",
+        "MetallicSmoothness": "YP06_03_MatChilli_MaskURP.png",
+        "Occlusion": "YP06_03_MatChilli_MaskURP.png (G)",
+        "ORM": "YP06_03_MatChilli_ORM.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "YP06_03_MatChilli_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": false,
+  "sockets_blender_xyz": {},
+  "sockets_fbx_reimport_xyz": {},
+  "fbx_objects": [
+    "YP06_03_MatChilli.001",
+    "YP06_03_MatChilli_Detail_Small_LOD0.001",
+    "YP06_03_MatChilli_Detail_Small_LOD1.001",
+    "YP06_03_MatChilli_Detail_Small_LOD2.001",
+    "YP06_03_MatChilli_LOD0.001",
+    "YP06_03_MatChilli_LOD1.001",
+    "YP06_03_MatChilli_LOD2.001"
+  ],
+  "glb": "YP06_03_MatChilli_v001.glb",
+  "interface": {
+    "mat_m": [
+      2.0,
+      3.0
+    ]
+  },
+  "modeling_method": "procedural mesh construction (art/source/a1-yard-props-c/yp06.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": {
+        "p10": 146.3,
+        "median": 146.9,
+        "p90": 153.1,
+        "area_m2": 15.0
+      },
+      "inside_or_covered": null,
+      "atlas_px": 1024,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": null,
+  "reference": "art/references/YP06/prompt.txt (three-view YP06-cand-4; sizes from the work pack)",
+  "unity_import_verified": "see art/previews/a1-yard-props-c/unity/report.txt",
+  "based_on": "three-view YP06 (cand-4; the fold after cand-3); weave, bamboo and hemp materials from art/source/village-houses-b/ (Josh)",
+  "textures_note": "baked atlas: Albedo (sRGB), Normal (OpenGL +Y), ORM (R AO, G roughness, B metallic), MaskURP (R metallic, G AO, A smoothness)"
+}

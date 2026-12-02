@@ -1,0 +1,190 @@
+{
+  "asset": "YP07_14_SillTrio",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "YP07_14_SillTrio_Detail_Small"
+  ],
+  "name_zh": "盆栽：窗台三盆（蔥、薄荷、小花）",
+  "slot": "A1_QingxiVillage_PottedPlant",
+  "note": "盆栽（窗台三盆（蔥、薄荷、小花）；三視圖 YP07-cand-4）：一片短木板上三個小素燒陶盆：蔥、薄荷、小花；放窗台用。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 23836,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 11917,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 3575,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "texture_resolution_px": {
+    "YP07_14_SillTrio_Albedo.png": [
+      1024,
+      1024
+    ],
+    "YP07_14_SillTrio_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "YP07_14_SillTrio_Normal.png": [
+      1024,
+      1024
+    ],
+    "YP07_14_SillTrio_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "footprint centre, z = 0 on the sill / ground",
+  "dimensions_m": [
+    0.7072,
+    0.2771,
+    0.449
+  ],
+  "bounds_min_m": [
+    -0.3973,
+    -0.1169,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.3099,
+    0.1602,
+    0.449
+  ],
+  "size_limit_m": [
+    0.88,
+    0.5,
+    0.66
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        0.7072,
+        0.2771,
+        0.449
+      ],
+      "min": [
+        -0.3973,
+        -0.1169,
+        0.0
+      ],
+      "max": [
+        0.3099,
+        0.1602,
+        0.449
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        0.5473,
+        0.1763,
+        0.2734
+      ],
+      "min": [
+        -0.2646,
+        -0.0869,
+        0.0402
+      ],
+      "max": [
+        0.2827,
+        0.0894,
+        0.3136
+      ]
+    }
+  },
+  "lods": {
+    "Main": {
+      "LOD0": 21700,
+      "LOD1": 10849,
+      "LOD2": 3255
+    },
+    "Detail_Small": {
+      "LOD0": 2136,
+      "LOD1": 1068,
+      "LOD2": 320
+    }
+  },
+  "lod_totals": {
+    "LOD0": 23836,
+    "LOD1": 11917,
+    "LOD2": 3575
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_YP07_14_SillTrio_Main"
+  ],
+  "textures": [
+    "YP07_14_SillTrio_Albedo.png",
+    "YP07_14_SillTrio_MaskURP.png",
+    "YP07_14_SillTrio_Normal.png",
+    "YP07_14_SillTrio_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_YP07_14_SillTrio_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "YP07_14_SillTrio_Albedo.png",
+        "Normal": "YP07_14_SillTrio_Normal.png",
+        "MetallicSmoothness": "YP07_14_SillTrio_MaskURP.png",
+        "Occlusion": "YP07_14_SillTrio_MaskURP.png (G)",
+        "ORM": "YP07_14_SillTrio_ORM.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "YP07_14_SillTrio_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": false,
+  "sockets_blender_xyz": {},
+  "sockets_fbx_reimport_xyz": {},
+  "fbx_objects": [
+    "YP07_14_SillTrio.001",
+    "YP07_14_SillTrio_Detail_Small_LOD0.001",
+    "YP07_14_SillTrio_Detail_Small_LOD1.001",
+    "YP07_14_SillTrio_Detail_Small_LOD2.001",
+    "YP07_14_SillTrio_LOD0.001",
+    "YP07_14_SillTrio_LOD1.001",
+    "YP07_14_SillTrio_LOD2.001"
+  ],
+  "glb": "YP07_14_SillTrio_v001.glb",
+  "interface": {
+    "largest_m": 0.707
+  },
+  "modeling_method": "procedural mesh construction (art/source/a1-yard-props-c/yp07.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": {
+        "p10": 442.1,
+        "median": 451.8,
+        "p90": 473.3,
+        "area_m2": 1.6
+      },
+      "inside_or_covered": null,
+      "atlas_px": 1024,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": null,
+  "reference": "art/references/YP07/prompt.txt (three-view YP07-cand-4; sizes from the work pack)",
+  "unity_import_verified": "see art/previews/a1-yard-props-c/unity/report.txt",
+  "based_on": "three-view YP07 (cand-4) and concept 2; clay, wood, bamboo and soil materials from art/source/village-houses-b/ (Josh)",
+  "textures_note": "baked atlas: Albedo (sRGB), Normal (OpenGL +Y), ORM (R AO, G roughness, B metallic), MaskURP (R metallic, G AO, A smoothness)"
+}

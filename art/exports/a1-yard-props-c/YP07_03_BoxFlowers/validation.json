@@ -1,0 +1,143 @@
+{
+  "asset": "YP07_03_BoxFlowers",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -0.301,
+          -0.1119,
+          0.0
+        ],
+        "max": [
+          0.3011,
+          0.107,
+          0.2619
+        ],
+        "box_m": [
+          [
+            -0.36,
+            -0.25,
+            0.0
+          ],
+          [
+            0.36,
+            0.25,
+            0.66
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 0.00109
+      }
+    },
+    {
+      "check": "size_0p3_to_0p6",
+      "pass": true,
+      "detail": {
+        "size_m": [
+          0.602,
+          0.219,
+          0.262
+        ],
+        "largest_m": 0.602,
+        "design_m": [
+          0.3,
+          0.6
+        ],
+        "note": ""
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 18764,
+          "LOD1": 9381,
+          "LOD2": 2813
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.15,
+        "per_group": {
+          "Main": {
+            "LOD0": 17044,
+            "LOD1": 8521,
+            "LOD2": 2555
+          },
+          "Detail_Small": {
+            "LOD0": 1720,
+            "LOD1": 860,
+            "LOD2": 258
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          0.6021,
+          0.2189,
+          0.2619
+        ],
+        "blend_dims_m": [
+          0.6021,
+          0.2189,
+          0.2619
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 5e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "YP07_03_BoxFlowers.001",
+        "YP07_03_BoxFlowers_Detail_Small_LOD0.001",
+        "YP07_03_BoxFlowers_Detail_Small_LOD1.001",
+        "YP07_03_BoxFlowers_Detail_Small_LOD2.001",
+        "YP07_03_BoxFlowers_LOD0.001",
+        "YP07_03_BoxFlowers_LOD1.001",
+        "YP07_03_BoxFlowers_LOD2.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 1947028
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 299,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}

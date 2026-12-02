@@ -1,0 +1,131 @@
+{
+  "asset": "YP01_05_RowCabbageYoung",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -0.25,
+          -1.4,
+          0.0
+        ],
+        "max": [
+          0.25,
+          1.4,
+          0.2383
+        ],
+        "box_m": [
+          [
+            -0.35,
+            -1.5,
+            0.0
+          ],
+          [
+            0.35,
+            1.5,
+            0.7
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 0
+      }
+    },
+    {
+      "check": "crop_cap_on_ridge",
+      "pass": true,
+      "detail": {
+        "cap_z_at_0p2_m": [
+          0.133
+        ],
+        "bare_ridge_z_m": [
+          0.132
+        ],
+        "note": "the cap rims sit 4 mm under the bare ridge, its crown 9 mm over it"
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 6296,
+          "LOD1": 3148,
+          "LOD2": 944
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.15,
+        "per_group": {
+          "Main": {
+            "LOD0": 6296,
+            "LOD1": 3148,
+            "LOD2": 944
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          0.5,
+          2.8,
+          0.2383
+        ],
+        "blend_dims_m": [
+          0.5,
+          2.8,
+          0.2383
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 4e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "YP01_05_RowCabbageYoung.001",
+        "YP01_05_RowCabbageYoung_LOD0.001",
+        "YP01_05_RowCabbageYoung_LOD1.001",
+        "YP01_05_RowCabbageYoung_LOD2.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 741464
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 280,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}

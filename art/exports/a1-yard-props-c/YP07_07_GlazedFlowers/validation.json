@@ -1,0 +1,143 @@
+{
+  "asset": "YP07_07_GlazedFlowers",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -0.143,
+          -0.143,
+          0.0
+        ],
+        "max": [
+          0.143,
+          0.143,
+          0.3408
+        ],
+        "box_m": [
+          [
+            -0.36,
+            -0.25,
+            0.0
+          ],
+          [
+            0.36,
+            0.25,
+            0.66
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 5e-05
+      }
+    },
+    {
+      "check": "size_0p3_to_0p6",
+      "pass": true,
+      "detail": {
+        "size_m": [
+          0.286,
+          0.286,
+          0.341
+        ],
+        "largest_m": 0.341,
+        "design_m": [
+          0.3,
+          0.6
+        ],
+        "note": ""
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 13708,
+          "LOD1": 6854,
+          "LOD2": 2056
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.15,
+        "per_group": {
+          "Main": {
+            "LOD0": 12568,
+            "LOD1": 6284,
+            "LOD2": 1884
+          },
+          "Detail_Small": {
+            "LOD0": 1140,
+            "LOD1": 570,
+            "LOD2": 172
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          0.286,
+          0.286,
+          0.3408
+        ],
+        "blend_dims_m": [
+          0.286,
+          0.286,
+          0.3408
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 4e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "YP07_07_GlazedFlowers.001",
+        "YP07_07_GlazedFlowers_Detail_Small_LOD0.001",
+        "YP07_07_GlazedFlowers_Detail_Small_LOD1.001",
+        "YP07_07_GlazedFlowers_Detail_Small_LOD2.001",
+        "YP07_07_GlazedFlowers_LOD0.001",
+        "YP07_07_GlazedFlowers_LOD1.001",
+        "YP07_07_GlazedFlowers_LOD2.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 1413652
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 343,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}

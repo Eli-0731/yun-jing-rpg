@@ -1,0 +1,151 @@
+{
+  "asset": "YP05_05_BenchLongMended",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -0.8994,
+          -0.1638,
+          0.0
+        ],
+        "max": [
+          0.9008,
+          0.1919,
+          0.462
+        ],
+        "box_m": [
+          [
+            -1.01,
+            -0.3,
+            0.0
+          ],
+          [
+            1.01,
+            0.3,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 0.01007
+      }
+    },
+    {
+      "check": "seat_top_0p45",
+      "pass": true,
+      "detail": {
+        "seat_z_m": [
+          0.449,
+          0.447,
+          0.45
+        ],
+        "design_m": 0.45,
+        "probes_x_m": [
+          -0.84,
+          0.0,
+          0.84
+        ]
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 4324,
+          "LOD1": 2162,
+          "LOD2": 646
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.149,
+        "per_group": {
+          "Main": {
+            "LOD0": 2592,
+            "LOD1": 1296,
+            "LOD2": 388
+          },
+          "Detail_Small": {
+            "LOD0": 1732,
+            "LOD1": 866,
+            "LOD2": 258
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          1.8002,
+          0.3557,
+          0.462
+        ],
+        "blend_dims_m": [
+          1.8002,
+          0.3557,
+          0.462
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 2e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "Socket_Seat.001",
+        "YP05_05_BenchLongMended.001",
+        "YP05_05_BenchLongMended_Collision.001",
+        "YP05_05_BenchLongMended_Detail_Small_LOD0.001",
+        "YP05_05_BenchLongMended_Detail_Small_LOD1.001",
+        "YP05_05_BenchLongMended_Detail_Small_LOD2.001",
+        "YP05_05_BenchLongMended_LOD0.001",
+        "YP05_05_BenchLongMended_LOD1.001",
+        "YP05_05_BenchLongMended_LOD2.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {
+        "Socket_Seat.001": [
+          0.0,
+          0.0,
+          0.45
+        ]
+      }
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": "collision mesh present"
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 608224
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 209,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}

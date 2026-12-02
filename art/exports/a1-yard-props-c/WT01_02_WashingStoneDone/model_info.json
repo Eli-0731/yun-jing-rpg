@@ -1,0 +1,204 @@
+{
+  "asset": "WT01_02_WashingStoneDone",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "WT01_02_WashingStoneDone_Detail_Small"
+  ],
+  "name_zh": "洗衣石台（洗完）",
+  "slot": "A1_QingxiVillage_WashingStone",
+  "note": "洗衣石台（洗完）：同一塊石頭；搓衣板立著靠在水那一面，石上攤著三捲擰乾的布、一支搗衣棒和幾個皂角。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 19998,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 9999,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 2999,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "texture_resolution_px": {
+    "WT01_02_WashingStoneDone_Albedo.png": [
+      1024,
+      1024
+    ],
+    "WT01_02_WashingStoneDone_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "WT01_02_WashingStoneDone_Normal.png": [
+      1024,
+      1024
+    ],
+    "WT01_02_WashingStoneDone_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "footprint centre, z = 0 on the bank; -Y faces the water",
+  "dimensions_m": [
+    1.6591,
+    1.2792,
+    0.5298
+  ],
+  "bounds_min_m": [
+    -0.832,
+    -0.6622,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.8272,
+    0.6169,
+    0.5298
+  ],
+  "size_limit_m": [
+    1.8,
+    1.4,
+    0.7
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        1.458,
+        1.1185,
+        0.5298
+      ],
+      "min": [
+        -0.7327,
+        -0.6622,
+        0.0
+      ],
+      "max": [
+        0.7254,
+        0.4563,
+        0.5298
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        1.6591,
+        1.2167,
+        0.3957
+      ],
+      "min": [
+        -0.832,
+        -0.5998,
+        0.0
+      ],
+      "max": [
+        0.8272,
+        0.6169,
+        0.3957
+      ]
+    }
+  },
+  "lods": {
+    "Main": {
+      "LOD0": 17228,
+      "LOD1": 8614,
+      "LOD2": 2584
+    },
+    "Detail_Small": {
+      "LOD0": 2770,
+      "LOD1": 1385,
+      "LOD2": 415
+    }
+  },
+  "lod_totals": {
+    "LOD0": 19998,
+    "LOD1": 9999,
+    "LOD2": 2999
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_WT01_02_WashingStoneDone_Main"
+  ],
+  "textures": [
+    "WT01_02_WashingStoneDone_Albedo.png",
+    "WT01_02_WashingStoneDone_MaskURP.png",
+    "WT01_02_WashingStoneDone_Normal.png",
+    "WT01_02_WashingStoneDone_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_WT01_02_WashingStoneDone_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "WT01_02_WashingStoneDone_Albedo.png",
+        "Normal": "WT01_02_WashingStoneDone_Normal.png",
+        "MetallicSmoothness": "WT01_02_WashingStoneDone_MaskURP.png",
+        "Occlusion": "WT01_02_WashingStoneDone_MaskURP.png (G)",
+        "ORM": "WT01_02_WashingStoneDone_ORM.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "WT01_02_WashingStoneDone_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": true,
+  "sockets_blender_xyz": {
+    "Socket_WaterSide": [
+      0.0,
+      -0.5,
+      0.0
+    ]
+  },
+  "sockets_fbx_reimport_xyz": {
+    "Socket_WaterSide.001": [
+      0.0,
+      -0.5,
+      0.0
+    ]
+  },
+  "fbx_objects": [
+    "Socket_WaterSide.001",
+    "WT01_02_WashingStoneDone.001",
+    "WT01_02_WashingStoneDone_Collision.001",
+    "WT01_02_WashingStoneDone_Detail_Small_LOD0.001",
+    "WT01_02_WashingStoneDone_Detail_Small_LOD1.001",
+    "WT01_02_WashingStoneDone_Detail_Small_LOD2.001",
+    "WT01_02_WashingStoneDone_LOD0.001",
+    "WT01_02_WashingStoneDone_LOD1.001",
+    "WT01_02_WashingStoneDone_LOD2.001"
+  ],
+  "glb": "WT01_02_WashingStoneDone_v001.glb",
+  "interface": {
+    "stone_top_m": 0.35
+  },
+  "modeling_method": "procedural mesh construction (art/source/a1-yard-props-c/wt01.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": {
+        "p10": 378.3,
+        "median": 412.1,
+        "p90": 419.5,
+        "area_m2": 4.5
+      },
+      "inside_or_covered": null,
+      "atlas_px": 1024,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": null,
+  "reference": "art/references/WT01/prompt.txt (three-view WT01-cand-1; sizes from the work pack)",
+  "unity_import_verified": "see art/previews/a1-yard-props-c/unity/report.txt",
+  "based_on": "three-view WT01 (cand-1); materials (cr_mats stone, vh_wood, mk_mats bamboo) from art/source/village-houses-b/ (Josh)",
+  "textures_note": "baked atlas: Albedo (sRGB), Normal (OpenGL +Y), ORM (R AO, G roughness, B metallic), MaskURP (R metallic, G AO, A smoothness)"
+}

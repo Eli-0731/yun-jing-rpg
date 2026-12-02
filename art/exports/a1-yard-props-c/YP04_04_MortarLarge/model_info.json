@@ -1,0 +1,204 @@
+{
+  "asset": "YP04_04_MortarLarge",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "YP04_04_MortarLarge_Detail_Small"
+  ],
+  "name_zh": "大石臼與長杵",
+  "slot": "A1_QingxiVillage_Mortar",
+  "note": "大石臼與長杵：放大 1.2 倍（高 0.6 m），杵長約 1.4 m，靠在臼邊。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 5476,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 2738,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 819,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "texture_resolution_px": {
+    "YP04_04_MortarLarge_Albedo.png": [
+      1024,
+      1024
+    ],
+    "YP04_04_MortarLarge_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "YP04_04_MortarLarge_Normal.png": [
+      1024,
+      1024
+    ],
+    "YP04_04_MortarLarge_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "the mortar's footprint centre, z = 0 on the ground",
+  "dimensions_m": [
+    0.8544,
+    0.731,
+    1.3655
+  ],
+  "bounds_min_m": [
+    -0.3354,
+    -0.364,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.519,
+    0.367,
+    1.3655
+  ],
+  "size_limit_m": [
+    1.2,
+    0.96,
+    1.5
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        0.8327,
+        0.6107,
+        1.3655
+      ],
+      "min": [
+        -0.3137,
+        -0.3067,
+        0.0
+      ],
+      "max": [
+        0.519,
+        0.304,
+        1.3655
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        0.6131,
+        0.731,
+        0.1125
+      ],
+      "min": [
+        -0.3354,
+        -0.364,
+        0.0
+      ],
+      "max": [
+        0.2778,
+        0.367,
+        0.1125
+      ]
+    }
+  },
+  "lods": {
+    "Main": {
+      "LOD0": 5052,
+      "LOD1": 2526,
+      "LOD2": 756
+    },
+    "Detail_Small": {
+      "LOD0": 424,
+      "LOD1": 212,
+      "LOD2": 63
+    }
+  },
+  "lod_totals": {
+    "LOD0": 5476,
+    "LOD1": 2738,
+    "LOD2": 819
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_YP04_04_MortarLarge_Main"
+  ],
+  "textures": [
+    "YP04_04_MortarLarge_Albedo.png",
+    "YP04_04_MortarLarge_MaskURP.png",
+    "YP04_04_MortarLarge_Normal.png",
+    "YP04_04_MortarLarge_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_YP04_04_MortarLarge_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "YP04_04_MortarLarge_Albedo.png",
+        "Normal": "YP04_04_MortarLarge_Normal.png",
+        "MetallicSmoothness": "YP04_04_MortarLarge_MaskURP.png",
+        "Occlusion": "YP04_04_MortarLarge_MaskURP.png (G)",
+        "ORM": "YP04_04_MortarLarge_ORM.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "YP04_04_MortarLarge_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": true,
+  "sockets_blender_xyz": {
+    "Socket_Bowl": [
+      0.0,
+      0.0,
+      0.276
+    ]
+  },
+  "sockets_fbx_reimport_xyz": {
+    "Socket_Bowl.001": [
+      0.0,
+      0.0,
+      0.276
+    ]
+  },
+  "fbx_objects": [
+    "Socket_Bowl.001",
+    "YP04_04_MortarLarge.001",
+    "YP04_04_MortarLarge_Collision.001",
+    "YP04_04_MortarLarge_Detail_Small_LOD0.001",
+    "YP04_04_MortarLarge_Detail_Small_LOD1.001",
+    "YP04_04_MortarLarge_Detail_Small_LOD2.001",
+    "YP04_04_MortarLarge_LOD0.001",
+    "YP04_04_MortarLarge_LOD1.001",
+    "YP04_04_MortarLarge_LOD2.001"
+  ],
+  "glb": "YP04_04_MortarLarge_v001.glb",
+  "interface": {
+    "mortar_height_m": 0.6
+  },
+  "modeling_method": "procedural mesh construction (art/source/a1-yard-props-c/yp04.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": {
+        "p10": 468.7,
+        "median": 513.4,
+        "p90": 538.0,
+        "area_m2": 2.2
+      },
+      "inside_or_covered": null,
+      "atlas_px": 1024,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": null,
+  "reference": "art/references/YP04/prompt.txt (three-view YP04-cand-3; sizes from the work pack)",
+  "unity_import_verified": "see art/previews/a1-yard-props-c/unity/report.txt",
+  "based_on": "three-view YP04 (cand-3); materials (cr_mats stone, vh_wood) from art/source/village-houses-b/ (Josh)",
+  "textures_note": "baked atlas: Albedo (sRGB), Normal (OpenGL +Y), ORM (R AO, G roughness, B metallic), MaskURP (R metallic, G AO, A smoothness)"
+}
