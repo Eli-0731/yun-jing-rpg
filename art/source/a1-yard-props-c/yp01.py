@@ -94,6 +94,7 @@ def crown(y):
 def cabbage(acc_o, acc_i, P, R, c, s=1.):
     """Napa cabbage: an upright oblong head of wrapped pale leaves with thick white stalks, ringed by spreading outer leaves."""
     c = Vector(c); H, Rh = .3 * s, .14 * s
+    acc_o.at(c); acc_i.at(c)
     g0 = R.uniform(0, math.tau)
     for k in range(7):                                  # head: wrapped leaves, outer ones larger
         sk = .8 + .2 * k / 6; th0 = g0 + k * 2.4; span = 2.3
@@ -116,7 +117,7 @@ def cabbage(acc_o, acc_i, P, R, c, s=1.):
 
 
 def young_cabbage(acc, P, R, c, s=1.):
-    c = Vector(c); g0 = R.uniform(0, math.tau)
+    c = Vector(c); g0 = R.uniform(0, math.tau); acc.at(c)
     for k in range(7):
         a = g0 + k * 2.4; d = Vector((math.cos(a), math.sin(a), 0)); sd = Vector((-d.y, d.x, 0))
         Lo = (.06 + .012 * k) * s; W = Lo * .42; f0 = .35 + .08 * k
@@ -128,7 +129,7 @@ def young_cabbage(acc, P, R, c, s=1.):
 
 def stump(acc_o, acc_s, P, R, c):
     """A cut cabbage: a short white stalk with a pale cut top, two or three outer leaves left wilting flat on the soil."""
-    c = Vector(c)
+    c = Vector(c); acc_o.at(c)
     acc_s.tube([c - Vector((0, 0, .01)), c + Vector((0, 0, .02)), c + Vector((0, 0, .034))], [.032, .03, .028], sides=9)
     for k in range(R.randint(2, 3)):
         a = R.uniform(0, math.tau); d = Vector((math.cos(a), math.sin(a), 0)); sd = Vector((-d.y, d.x, 0))
@@ -235,8 +236,8 @@ def row(P, R, x0, kind):
             elif kind == 'young': young_cabbage(ao, P, R, c, R.uniform(.85, 1.1))
             elif i in (1, 2, 4): stump(ao, ast, P, R, c)
             else: cabbage(ao, ai, P, R, c, R.uniform(.92, 1.04))
-        ao.build('Cabbage_Leaf', P['cabbage'], solid=.002, group='Main')
-        ai.build('Cabbage_Head', P['heart'], solid=.002, group='Main')
+        ao.build('Cabbage_Leaf', P['cabbage'], solid=.002, group='Main', back_w=.1, rim_w=.04)
+        ai.build('Cabbage_Head', P['heart'], solid=.002, group='Main', back_w=.1, rim_w=.04)
         ast.build('Cabbage_Stump', P['stump'], group='Main')
     elif kind == 'scallion':
         a, w = Acc(), Acc()
@@ -256,8 +257,14 @@ def palette():
                                 dry_low=.17, dry_top=.26, strata_amt=0.)
     P['stone'] = cm.stone('Edge_Stone', light=(.13, .12, .1), dark=(.055, .05, .042), ochre=(.2, .16, .11), moss=.8, lichen=.4, crack=.4)
     P['grass'] = cm.weed_leaf('Edge_Weed', (.03, .06, .02), (.1, .17, .045), (.2, .24, .07))
-    P['cabbage'] = veg_leaf('Cabbage_Leaf', (.2, .31, .07), (.09, .24, .03), (.05, .17, .02), rib=(.44, .5, .26), rib_w=.07, rim=(.17, .3, .03), crinkle=1.2, spots=.25, rough=.66, bloom=.32, age=.2, veins=.7)
-    P['heart'] = veg_leaf('Cabbage_Heart', (.24, .33, .08), (.16, .29, .045), (.1, .23, .03), rib=(.46, .52, .25), rib_w=.08, crinkle=1.3, rough=.6, age=0., young=.35, net=.7, veins=.6)
+    # napa cabbage after a photo: broad white midribs tapering up the leaf, white side veins branching out to the rim, a puckered
+    # bright yellow-green lamina, paler and yellower toward the ruffled top; the spreading outer leaves are a deeper green
+    P['cabbage'] = veg_leaf('Cabbage_Leaf', (.2, .34, .07), (.12, .29, .035), (.2, .37, .05), rib=(.74, .78, .6), rib_w=.04, rib_taper=8.,
+                            rim=(.28, .42, .07), crinkle=1.1, rough=.55, age=.18, var=.2, veins=1., vein_freq=22., vein_slope=.8,
+                            branch=.7, pucker=.7, cells=1.2, vein_w=.42)
+    P['heart'] = veg_leaf('Cabbage_Heart', (.36, .5, .14), (.27, .46, .075), (.42, .58, .1), rib=(.82, .85, .7), rib_w=.045, rib_taper=8.,
+                          rim=(.52, .64, .14), crinkle=1.3, rough=.5, age=0., young=.3, var=.14, net=.8, veins=1., vein_freq=22., vein_slope=.8,
+                          branch=.8, pucker=.85, cells=1.3, vein_w=.42)
     P['stump'] = stalk('Cabbage_Stump', (.45, .44, .3), (.55, .56, .42), (.62, .62, .5), rough=.6)
     P['scallion'] = stalk('Scallion_Leaf', (.42, .45, .3), (.06, .17, .03), (.07, .2, .04), rough=.4, var=.16, dry=.4, bloom=.18)
     P['scallion_w'] = stalk('Scallion_Base', (.3, .26, .18), (.46, .47, .37), (.3, .4, .17), rough=.45)

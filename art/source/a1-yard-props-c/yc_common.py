@@ -27,6 +27,87 @@ if not getattr(ti_core.write_grain_attributes, 'staves', False):
     import ti_pipeline; ti_pipeline.write_grain_attributes = _grain_attrs_with_staves
 
 
+def leaf_uv_from_cuv():
+    """Right after the kit's smart_project: faces marked 'leafuv' (the seen side of a leaf, see Acc.build back_w) get their UVs from
+    the leaf's own 'cuv' (u across, v along), scaled to the leaf's real width and length, so each leaf is one whole island instead of
+    a scatter of one-face chips (on YP01_02 the median island was 17 texels, too small for any rib or vein). Everything after it -
+    average_islands_scale, the 'uvw' weights, packing - runs as before."""
+    import bpy, bmesh
+    import numpy as np
+    objs = [o for o in S['lod0'].values() if 'leafuv' in o.data.attributes]
+    if not objs: return
+    bpy.ops.object.mode_set(mode='OBJECT')
+    for o in objs:
+        me = o.data
+        lu = np.zeros(len(me.polygons), np.float32); me.attributes['leafuv'].data.foreach_get('value', lu)
+        if 'cuv' not in me.attributes or not lu.any(): continue
+        cuv = np.zeros(len(me.vertices) * 3, np.float32); me.attributes['cuv'].data.foreach_get('vector', cuv); cuv = cuv.reshape(-1, 3)
+        bm = bmesh.new(); bm.from_mesh(me); bm.faces.ensure_lookup_table(); uvl = bm.loops.layers.uv.active
+        mark = [f for f in bm.faces if lu[f.index] > .5]
+        par = {}
+        def find(i):
+            while par[i] != i:
+                par[i] = par[par[i]]; i = par[i]
+            return i
+        for f in mark:
+            vs = [v.index for v in f.verts]
+            for v in vs: par.setdefault(v, v)
+            r0 = find(vs[0])
+            for v in vs[1:]:
+                rv = find(v)
+                if rv != r0: par[rv] = r0
+        comps = {}
+        for f in mark: comps.setdefault(find(f.verts[0].index), []).append(f)
+        for k, faces in enumerate(comps.values()):
+            A = np.zeros((2, 2)); b = np.zeros(2); seen = set()
+            for f in faces:
+                for e in f.edges:
+                    if e.index in seen: continue
+                    seen.add(e.index); i, j = e.verts[0].index, e.verts[1].index
+                    du, dv = cuv[i, 0] - cuv[j, 0], cuv[i, 1] - cuv[j, 1]; d2 = (e.verts[0].co - e.verts[1].co).length_squared
+                    x = np.array([du * du, dv * dv]); A += np.outer(x, x); b += x * d2
+            try: sx2, sy2 = np.linalg.solve(A + np.eye(2) * 1e-12, b)
+            except np.linalg.LinAlgError: sx2 = sy2 = 0.
+            sx, sy = math.sqrt(max(sx2, 1e-8)), math.sqrt(max(sy2, 1e-8))
+            ox = (k % 64) * 2.; oy = (k // 64) * 2.
+            for f in faces:
+                for l in f.loops:
+                    c = cuv[l.vert.index]; l[uvl].uv = (ox + c[0] * sx, oy + c[1] * sy)
+        bm.to_mesh(me); bm.free(); me.update()
+        print('LEAF_UV', o.name, len(comps), 'leaves', flush=True)
+    bpy.ops.object.mode_set(mode='EDIT')
+
+
+class _UVOps:
+    def __getattr__(self, k):
+        import bpy
+        f = getattr(bpy.ops.uv, k)
+        if k != 'smart_project': return f
+        def wrapped(*a, **kw):
+            r = f(*a, **kw); leaf_uv_from_cuv(); return r
+        return wrapped
+
+
+class _Ops:
+    uv = _UVOps()
+    def __getattr__(self, k):
+        import bpy
+        return getattr(bpy.ops, k)
+
+
+class _Bpy:
+    """ti_pipeline's own 'bpy', with bpy.ops.uv.smart_project followed by leaf_uv_from_cuv; everything else is the real bpy."""
+    ops = _Ops()
+    def __getattr__(self, k):
+        import bpy
+        return getattr(bpy, k)
+
+
+import ti_pipeline as _tp
+if not isinstance(_tp.bpy, _Bpy): _tp.bpy = _Bpy()
+from ti_core import S
+
+
 def smooth(a, b, x):
     t = min(1., max(0., (x - a) / (b - a))) if b != a else float(x >= b)
     return t * t * (3 - 2 * t)
@@ -35,6 +116,11 @@ def smooth(a, b, x):
 class Acc:
     def __init__(self):
         self.V, self.F, self.C = [], [], []
+        self.hints = []                  # (first vertex, plant centre): where each plant's leaves start, for build(back_w=...)
+
+    def at(self, c):
+        """The leaves added from here on belong to the plant standing at c (tells build which leaf side faces out)."""
+        self.hints.append((len(self.V), Vector(c)))
 
     def grid(self, fn, nu, nv, closed_u=False, flip=False):
         """fn(u, v) -> xyz over u, v in [0, 1]."""
@@ -86,14 +172,56 @@ class Acc:
             return q
         return self.grid(fn, nu, nv)
 
-    def build(self, name, mat, solid=None, recalc=False, **kw):
+    def build(self, name, mat, solid=None, recalc=False, back_w=None, rim_w=.12, **kw):
+        """back_w (with solid): apply the thickness here and weight the atlas per face ('uvw'): of each leaf face and its copy on the
+        other side, the one facing up / out from its plant (see at) keeps full texel density, the other gets back_w, the thin rims
+        rim_w. A leaf's hidden side then stops taking half the atlas, and its seen side gets the texels for ribs and veins."""
         if not self.F: return None
         o = mesh(name, self.V, self.F, mat, smooth=True, solid=solid, **kw)
         if recalc:                       # closed solids: let bmesh point every face outward
             import bmesh
             bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(o.data); bm.free()
         set_attr_list(o, 'cuv', self.part_ids())
+        if solid and back_w is not None:
+            self._weight_sides(o, back_w, rim_w)
         return o
+
+    def _weight_sides(self, o, back_w, rim_w):
+        import bpy, bisect
+        n = len(self.F)
+        dg = bpy.context.evaluated_depsgraph_get()
+        me = bpy.data.meshes.new_from_object(o.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg)
+        o.modifiers.clear(); o.data = me                    # solidify order: the n original faces, their n copies, then the rims
+        P = me.polygons
+        if len(P) < 2 * n: return
+        starts = [h[0] for h in self.hints]
+        M = o.matrix_world
+        W = [rim_w] * len(P)
+        # one side per whole leaf (a cupped leaf would otherwise flip from face to face): sum each face's vote, area-weighted
+        par = list(range(len(self.V)))
+        def find(i):
+            while par[i] != i:
+                par[i] = par[par[i]]; i = par[i]
+            return i
+        for f in self.F:
+            r0 = find(f[0])
+            for q in f[1:]:
+                rq = find(q)
+                if rq != r0: par[rq] = r0
+        vote = {}
+        for i in range(n):
+            a, b = P[i], P[i + n]
+            k = bisect.bisect_right(starts, self.F[i][0]) - 1
+            d = Vector((0, 0, .7))
+            if k >= 0:
+                r = M @ a.center - self.hints[k][1]; r.z = 0.
+                if r.length > 1e-6: d += r.normalized()
+            na, nb = (M.to_3x3() @ a.normal), (M.to_3x3() @ b.normal)
+            c = find(self.F[i][0]); vote[c] = vote.get(c, 0.) + (na.dot(d) - nb.dot(d)) * a.area
+        for i in range(n):
+            W[i], W[i + n] = (1., back_w) if vote[find(self.F[i][0])] >= 0 else (back_w, 1.)
+        at = me.attributes.new('uvw', 'FLOAT', 'FACE'); at.data.foreach_set('value', W)
+        lu = me.attributes.new('leafuv', 'FLOAT', 'FACE'); lu.data.foreach_set('value', [float(w == 1.) for w in W])
 
     def part_ids(self):
         """cuv with z = one random value per connected piece (a leaf, a blade, a petal), so the leaf / stalk shaders can give every
@@ -140,7 +268,8 @@ def _bloom(g, P, col, bloom):
 
 
 def veg_leaf(name, base, mid, tip, rib=None, rib_w=.07, rim=None, crinkle=.6, spots=0., slot='Main', rough=.45,
-             var=.28, age=.16, young=.14, net=1., bloom=0., veins=.35):
+             var=.28, age=.16, young=.14, net=1., bloom=0., veins=.35, rib_taper=0., vein_freq=40., vein_slope=.6, branch=0.,
+             pucker=0., cells=1., vein_w=.14):
     """Leaf on 'cuv': base -> mid -> tip along v, a pale midrib (u = 0.5) that fades toward the tip, rims tinted, crinkle bump.
     cuv.z (one value per leaf) gives each leaf its own shade; the oldest `age` share yellow from the tip and rim and the very
     oldest brown at the tip; the youngest `young` share are paler and fresher; a fine vein net with puffed lamina between; bloom
@@ -154,19 +283,35 @@ def veg_leaf(name, base, mid, tip, rib=None, rib_w=.07, rim=None, crinkle=.6, sp
     col = g.ramp(g.math('ADD', v, g.math('MULTIPLY', g.math('SUBTRACT', n, .5), .18)), [(.0, base), (.45, mid), (.92, tip)])
     rb = None
     if rib:
-        rb = g.math('MULTIPLY', g.maprange(au, rib_w, rib_w * .35), g.maprange(v, .95, .35))
+        # rib_taper widens the midrib toward the base (napa cabbage: a broad white stalk tapering up the leaf)
+        aur = au if not rib_taper else g.math('DIVIDE', au, g.math('ADD', 1., g.math('MULTIPLY', g.math('POWER', g.math('SUBTRACT', 1., v), 2.), rib_taper)))
+        rb = g.math('MULTIPLY', g.maprange(aur, rib_w, rib_w * .35), g.maprange(v, .95, .35))
         col = g.mix(rb, col, rib)
-        vn = g.math('MULTIPLY', g.maprange(g.math('ABSOLUTE', g.math('SINE', g.math('MULTIPLY', g.math('SUBTRACT', v, g.math('MULTIPLY', au, .6)), 40.0))), .14, .0),
-                       g.maprange(au, rib_w, rib_w * 2.5))
+        # side veins run out and up from the midrib, thinning toward the rim; branch adds a second, finer set past the middle
+        sv = g.math('ABSOLUTE', g.math('SINE', g.math('MULTIPLY', g.math('SUBTRACT', v, g.math('MULTIPLY', au, vein_slope)), vein_freq)))
+        vn = g.math('MULTIPLY', g.maprange(g.math('MULTIPLY', sv, g.math('ADD', 1., g.math('MULTIPLY', au, 4.))), vein_w, .0),
+                    g.maprange(aur, rib_w, rib_w * 2.5))
+        if branch:
+            sv2 = g.math('ABSOLUTE', g.math('SINE', g.math('MULTIPLY', g.math('SUBTRACT', g.math('ADD', v, .07), g.math('MULTIPLY', au, vein_slope * 1.7)), vein_freq * 2.)))
+            vn2 = g.math('MULTIPLY', g.maprange(g.math('MULTIPLY', sv2, g.math('ADD', 1., g.math('MULTIPLY', au, 5.))), vein_w * .75, .0), g.maprange(au, .1, .26, 0., branch))
+            vn = g.math('MAXIMUM', vn, vn2)
+        vn = g.math('MULTIPLY', vn, g.maprange(v, 1., .82))
         col = g.mix(g.math('MULTIPLY', vn, veins), col, rib)
     # fine vein net: small islands of lamina between thin, slightly paler veinlets
     lc = g.node('ShaderNodeCombineXYZ')
-    g.link(g.math('MULTIPLY', u, 7.), lc.inputs[0])
-    g.link(g.math('ADD', g.math('MULTIPLY', v, 11.), g.math('MULTIPLY', lid, 13.)), lc.inputs[1])
+    g.link(g.math('MULTIPLY', u, 7. * cells), lc.inputs[0])
+    g.link(g.math('ADD', g.math('MULTIPLY', v, 11. * cells), g.math('MULTIPLY', lid, 13.)), lc.inputs[1])
     g.link(g.math('MULTIPLY', lid, 41.), lc.inputs[2])
     netm = g.math('MULTIPLY', g.maprange(g.voronoi(lc.outputs[0], 1.), .07, .0), g.maprange(v, .97, .78))
     if net:
         col = g.mix(g.math('MULTIPLY', netm, .2 * net), col, g.vmath('MULTIPLY', col, (1.5, 1.45, 1.25)))
+    pk = None
+    if pucker:
+        # savoyed lamina: each little cell between the veinlets bulges, lit on top and shadowed in its hollow rim
+        f1 = g.voronoi(lc.outputs[0], 1., 'F1')
+        pk = g.maprange(f1, .05, .6)
+        if rb is not None: pk = g.math('MULTIPLY', pk, g.math('SUBTRACT', 1., g.math('MAXIMUM', rb, vn)))
+        col = g.vmath('MULTIPLY', col, g.maprange(pk, 0., 1., 1. + .1 * pucker, 1. - .2 * pucker))
     mot = g.noise(P, 320.0, 2, .5)
     col = g.vmath('MULTIPLY', col, g.maprange(mot, 0., 1., .91, 1.08))
     if rim:
@@ -201,8 +346,10 @@ def veg_leaf(name, base, mid, tip, rib=None, rib_w=.07, rim=None, crinkle=.6, sp
     cr = g.noise(P, 90.0, 3, .6)
     nrm = g.bump(cr, crinkle, .0015)
     nrm = g.bump(g.math('SUBTRACT', 1., netm), .3 * net, .0005, nrm)        # veinlets sit in shallow grooves, the lamina puffs
+    if pk is not None:
+        nrm = g.bump(g.math('SUBTRACT', 1., pk), .55 * pucker, .0012, nrm)
     if rb is not None:
-        nrm = g.bump(g.math('SUBTRACT', 1., rb), .25, .0007, nrm)
+        nrm = g.bump(g.math('ADD', rb, g.math('MULTIPLY', vn, .6)), .3, .0008, nrm)   # midrib and side veins stand proud
     tm._finish(g, col, rs, 0.0, nrm, spec=.38)
     return m
 
