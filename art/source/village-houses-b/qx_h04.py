@@ -33,6 +33,7 @@ BAY = (.15, 2.4, PL + 2.4)                        # timber bay: centre, width, h
 DOOR_X, DOOR_W = .75, 1.1
 STEP_W = 1.6
 SHX, SHE, SHT, SHL, SHY = 4.4, 4.7, 2.62, 2.1, (-.25, 2.35)      # east shed: posts' x, eave x, top at the gable, top at the eave, y
+PX0, PX1, PYE, PZT, PZE, PYP = 1.64, 2.84, -1.98, 2.84, 2.34, -1.5     # tiled porch right of the steps (P3): x, eave y, top at the wall, top at the eave, posts' y
 R_ = {}
 
 
@@ -164,6 +165,22 @@ def bay(P, R, cx):
     Q.sheet('Transom_Paper', 4, 2, lambda u, v: (a + w * u, .04, z0 + (z1 - z0) * v), P['paper'], solid=.003, grain='x')
 
 
+def corner_stone(p, s, mat, R):
+    """A field stone worn round, like the foot's stones (the panel's shoulders), not a sawn block: a cube grid pulled to a superellipsoid."""
+    bm = bmesh.new(); bmesh.ops.create_cube(bm, size=2.)
+    bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=3, use_grid_fill=True)
+    ph = [R.uniform(0, 6.28) for _ in range(6)]; tw = R.uniform(-.07, .07); tz = R.uniform(-.05, .05)
+    for v in bm.verts:
+        q = Vector([math.sin(c * math.pi / 2) if abs(c) < .99 else c for c in v.co]); n = (abs(q.x) ** 5 + abs(q.y) ** 5 + abs(q.z) ** 6) ** .2
+        d = q / n * (1. + .035 * math.sin(2.3 * q.x + ph[0]) * math.sin(2.1 * q.y + ph[1]) + .03 * math.sin(3.1 * q.z + 1.7 * q.x + ph[2]) + .02 * math.sin(4.1 * q.y + ph[3]))
+        v.co = Vector((d.x * s[0] / 2, d.y * s[1] / 2, d.z * s[2] / 2 + tz * d.x * s[0]))
+        v.co.x += tw * d.y * s[1]
+    if p[2] - s[2] / 2 < .02:
+        for v in bm.verts: v.co.z = max(v.co.z, -p[2] + .004)
+    bm.verts.index_update(); V = [tuple(v.co + Vector(p)) for v in bm.verts]; F = [tuple(v.index for v in f.verts) for f in bm.faces]; bm.free()
+    mesh('Corner_Quoin', V, F, mat, smooth=True, grain='x', group='Stone')
+
+
 def walls(P, R):
     for name, (c, ang, L, ops, lng, fl, top, spans, fz) in walls_spec().items():
         with xf(T(c[0], c[1], 0.) @ RZ(ang)):
@@ -185,12 +202,12 @@ def walls(P, R):
     box('Wing_Junction_Post', (X0 - .03, YF, (.9 + WTOP_S) / 2), (.12, .15, WTOP_S - .9), P['timber'], bevel=.012, seg=2, group='Wood', grain='z')
     k = 0
     for cx, cy, sx, sy, z in ((X1, YF, 1, -1, PL), (X1, YB, 1, 1, 0.), (X0, YB, -1, 1, 0.), (W0, WF, -1, -1, 0.), (W1, WF, 1, -1, 0.)):
-        top = R.uniform(1.4, 1.9); turn = R.randrange(2)
+        top = R.uniform(1.0, 1.5); turn = R.randrange(2)
         while z < top:
-            h = R.uniform(.16, .24); a, b = R.uniform(.36, .5), R.uniform(.22, .3)
-            lx, ly = (a, b) if turn else (b, a); o = Q.foot_proud(z + h / 2) + R.uniform(.02, .035)
-            rbox('Corner_Quoin', (cx + sx * (o - lx / 2), cy + sy * (o - ly / 2), z + h / 2), (lx, ly, h - .012), R.choice(P['wall_stone']), r=.065, amp=.018, freq=2.4, hew=1,
-                 chips=2, seed=900 + k, div=.2, group='Stone')
+            h = R.uniform(.13, .29); a, b = R.uniform(.3, .5), R.uniform(.2, .3)
+            if z > Q.FOOT_TOP: a *= 1.05; b *= 1.15
+            lx, ly = (a, b) if turn else (b, a); o = Q.foot_proud(z + h / 2) + R.uniform(.02, .035) if z < Q.FOOT_TOP - .05 else R.uniform(.014, .02)
+            corner_stone((cx + sx * (o - lx / 2), cy + sy * (o - ly / 2), z + h / 2), (lx, ly, h + .004), R.choice(P['wall_stone']), random.Random(900 + k))
             k += 1; z += h; turn = 1 - turn
 
 
@@ -280,10 +297,13 @@ def corn_bunch(P, top, R, n=3):
 
 def dried(P, R):
     z = 2.78; y = -1.0                                  # one bamboo pole under the front eave: chillies left, corn right (cand-2)
-    along('Corn_Pole', (-.95, y, z), (2.75, y, z), .022, P['pole'], verts=8, group='Main', grain='x')
-    for x in (-.8, .85, 2.55): along('Corn_Pole_Tie', (x, y, z), (x, y, under('main', x, y)), .008, P['twine'], verts=5, group='Main')
+    along('Corn_Pole', (-.95, y, z), (1.5, y, z), .022, P['pole'], verts=8, group='Main', grain='x')
+    for x in (-.8, .35, 1.35): along('Corn_Pole_Tie', (x, y, z), (x, y, under('main', x, y)), .008, P['twine'], verts=5, group='Main')
     for x in (-.62, -.3, .02): chilli_string(P, (x, y, z - .01), R.uniform(.72, .85), R)
-    for i in range(12): corn_bunch(P, (.95 + i * .145 + R.uniform(-.02, .02), y + R.uniform(-.015, .015), z - .015 - R.uniform(0, .04)), R)
+    zc = PZE - .2; yc = PYP - .16                       # P3: the corn hangs across the porch front
+    along('Porch_Pole', (PX0 - .02, yc, zc), (PX1 + .02, yc, zc), .02, P['pole'], verts=8, group='Main', grain='x')
+    for x in (PX0 + .1, PX1 - .1): along('Porch_Pole_Tie', (x, yc, zc), (x, PYP, zc + .1), .008, P['twine'], verts=5, group='Main')
+    for i in range(9): corn_bunch(P, (PX0 + .06 + i * (PX1 - PX0 - .12) / 8 + R.uniform(-.015, .015), yc + R.uniform(-.015, .015), zc - .015 - R.uniform(0, .04)), R)
     zb = 2.45; yb = YB + .14                            # back: a pole on two pegs left of the bigger window (seen from behind: right)
     for x in (-1.7, -.15): cyl('Peg', (x, YB + .07, zb - .02), .018, .18, P['timber'], axis='y', verts=8, group='Wood')
     along('Back_Pole', (-1.85, yb, zb), (0., yb, zb), .02, P['pole'], verts=8, group='Main', grain='x')
@@ -322,6 +342,40 @@ def shed(P, R):
     with xf(T(X1 + .09, .0, 1.25) @ RZ(math.pi / 2)): bamboo_tray(P, (0., 0., 0.), R=.32, tilt=math.radians(83))
 
 
+def porch(P, R):
+    """P3: a small tiled porch on two posts over the window right of the steps, its top under the main eave, with a plank counter."""
+    xc, w = (PX0 + PX1) / 2, PX1 - PX0; yt = YF - .03; sl = math.atan2(PZT - PZE, yt - PYE); zt = lambda y: PZE + (PZT - PZE) * (y - PYE) / (yt - PYE); L = (yt - PYE) / math.cos(sl); ym = (yt + PYE) / 2
+    for x in (PX0 + .08, PX1 - .08):
+        rbox('Porch_Post_Pad', (x, PYP, PL + .05), (.2, .2, .1), P['stone'][1], r=.02, amp=.004, freq=3., hew=1, chips=1, seed=int(x * 10) + 540, div=.25, flat='zZ', group='Stone')
+        box('Porch_Post', (x, PYP, (PL + .1 + zt(PYP) - .2) / 2), (.1, .1, zt(PYP) - .3 - PL), P['timber'], bevel=.01, seg=2, group='Wood', grain='z')
+        s = 1 if x < xc else -1
+        along('Porch_Brace', (x, PYP, zt(PYP) - .58), (x + s * .34, PYP, zt(PYP) - .2), .026, P['timber'], verts=6, group='Wood', grain='z', detail=1)
+        box('Porch_Tie', (x, (YF + PYP) / 2, zt(PYP) - .23), (.075, YF - PYP, .08), P['timber'], bevel=.008, seg=1, group='Wood', grain='y')
+    box('Porch_Beam', (xc, PYP, zt(PYP) - .125), (w + .06, .11, .12), P['timber'], bevel=.01, seg=2, group='Wood', grain='x')
+    box('Porch_Ledger', (xc, YF - .06, zt(YF - .06) - .15), (w, .12, .12), P['timber'], bevel=.01, seg=2, group='Wood', grain='x')
+    for i in range(5): box('Porch_Rafter', (PX0 + .06 + (w - .12) * i / 4, ym, zt(ym) - .07), (.06, L, .08), P['timber'], bevel=.007, seg=1, rot=(sl, 0, 0), group='Wood', grain='y')
+    box('Porch_Boards', (xc, ym, zt(ym) - .016), (w + .12, L, .03), P['boards'], bevel=.004, seg=1, rot=(sl, 0, 0), group='Wood', grain='y')
+    box('Porch_Fascia', (xc, PYE + .02, PZE - .06), (w + .12, .03, .11), P['timber'], bevel=.005, seg=1, group='Wood', grain='x')
+    QR.mono_tiles(P, 'Porch', (xc, PYE, PZE), (0., -math.cos(sl), -math.sin(sl)), (1., 0., 0.), L - .02, w + .12,
+                  cell=lambda kind, k, r: (2 if (r < .3 and k < 2) or r < .1 else 0 if r < .65 else 1) + (4 if kind == 'roll' else 0))
+    box('Porch_Flashing', (xc, YF - .04, PZT + .1), (w + .1, .08, .1), P['ridge_mortar'], bevel=.02, seg=2, grain='x')
+    for x in (PX0 + .22, PX1 - .22):
+        for y in (YF - .22, YF - .5): box('Counter_Leg', (x, y, PL + .3), (.055, .055, .6), P['timber'], bevel=.006, seg=1, group='Wood', grain='z')
+    for j in range(3): box('Counter_Plank', (xc, YF - .2 - j * .16, PL + .62 + .002 * (j % 2)), (w - .18 + .03 * (j % 2), .15, .04), P['plank'], bevel=.006, seg=1, group='Wood', grain='x')
+    for i, x in enumerate((PX0 + .25, PX0 + .5)): clay_jar(P, f'Counter_Jar_{i}', (x, YF - .34, PL + .642), (.34, .27)[i], lid=False, seed=3. + i)
+    bamboo_basket(P, 'Counter_Basket', (PX1 - .36, YF - .34, PL + .642), s=.8)
+
+
+def lighten(P):
+    """Round-overs a centimetre wide on parts the size of a coin: one segment is enough."""
+    for o in S['parts']:
+        if o.name.startswith(('Eave_Cap', 'Shed_Eave_Cap', 'Porch_Eave_Cap', 'Verge_Rolls', 'Ridge_Cap', 'Verge_Bed')):
+            for m in list(o.modifiers):
+                if m.type == 'BEVEL':
+                    if 'Boss' in o.name: o.modifiers.remove(m)
+                    else: m.segments = 1
+
+
 def potted(P, R, name, p, s):
     x, y, z = p
     lathe(name, [(0., 0.), (.11, 0.), (.125, .02), (.165, .2), (.175, .22), (.15, .22), (.14, .17), (0., .17)], p, P['clay'], seg=18, uvw=1.)
@@ -337,10 +391,9 @@ def potted(P, R, name, p, s):
 
 
 def props(P, R):
-    potted(P, R, 'Pot_0', (1.5, YF - .32, PL), 1.); potted(P, R, 'Pot_1', (-1.18, -.75, PL), .85)
-    for i, (x, s) in enumerate(((-1.2, .62), (-.88, .5), (-.6, .66), (-.28, .46), (1.85, .55), (2.15, .7), (2.5, .5), (2.8, .6))):
+    potted(P, R, 'Pot_0', (1.48, YF - .24, PL), .9); potted(P, R, 'Pot_1', (-1.18, -.75, PL), .85)
+    for i, (x, s) in enumerate(((-1.2, .62), (-.88, .5), (-.6, .66), (-.28, .46), (1.97, .55), (2.26, .66), (2.56, .46))):
         clay_jar(P, f'Terrace_Jar_{i}', (x, TER[2] + .3 + R.uniform(-.03, .03), PL), s, lid=i % 3 != 1, seed=.7 + i * .9)
-    bamboo_basket(P, 'Terrace_Basket', (2.2, YF - .4, PL), s=.95)
     clay_jar(P, 'Yard_Jar', (W1 + .42, -2.8, 0.), .85, lid=True, seed=2.4)
     with xf(T(2.1, YB + .16, 0.) @ RZ(math.pi)):               # firewood along the back wall
         for ys in (-.08, -.32): along('Firewood_Sleeper', (-.72, ys, .031), (.72, ys, .031), .03, P['timber'], verts=8, group='Wood', grain='x')
@@ -360,7 +413,9 @@ def collision():
     prism(W1 + .13, TER[1], TER[2] - .03, YF - .05, 0., PL)
     for j in range(3): prism(DOOR_X - STEP_W / 2, DOOR_X + STEP_W / 2, TER[2] - .32 * (3 - j) - .03, TER[2] - .03, 0., PL * (j + 1) / 4)
     prism(W1 + .13, W1 + .54, -2.43, -1.38, 0., PL_S / 2)
-    prism(-1.4, -.1, TER[2] + .1, TER[2] + .5, PL, PL + .55); prism(1.7, 3.0, TER[2] + .1, TER[2] + .5, PL, PL + .55)
+    prism(-1.4, -.1, TER[2] + .1, TER[2] + .5, PL, PL + .55); prism(1.8, 2.72, TER[2] + .1, TER[2] + .5, PL, PL + .55)
+    for x in (PX0 + .08, PX1 - .08): prism(x - .1, x + .1, PYP - .1, PYP + .1, PL, PZE)
+    prism(PX0 + .1, PX1 - .1, YF - .58, YF - .12, PL, PL + .66)
     prism(X1 + .13, X1 + .68, .35, 2.35, 0., 1.35)
     for y in (SHY[0] + .12, SHY[1] - .12): prism(SHX - .13, SHX + .13, y - .13, y + .13, 0., SHL)
     prism(3.75, 4.15, -.1, .3, 0., .45)
@@ -370,7 +425,9 @@ def collision():
 
 
 def palette():
-    P = Q.palette()
+    keep = QR.PREFIX, QR.QX_CELLS, QR.RIDGE_TILE
+    QR.lighter(); P = Q.palette()                         # the lighter tile set (QX2_RoofTiles): H04's big slopes face away from the village sun
+    QR.PREFIX, QR.QX_CELLS, QR.RIDGE_TILE = keep
     P['chili'] = [YS.chili_mat('QX_Chili_Red', (.22, .024, .011), .42, 'YP08a'), YS.chili_mat('QX_Chili_Deep', (.15, .017, .008), .42, 'YP08b'), YS.chili_mat('QX_Chili_Brown', (.19, .042, .016), .48, 'YP08c')]
     P['firewood'] = vw.firewood('QX_Firewood', bark=((.055, .042, .03), (.13, .1, .07)), split=((.17, .11, .06), (.36, .25, .145)), heart=(.24, .135, .06))
     P['pot_leaf'] = Q.cm.weed_leaf('QX_Pot_Leaf', (.05, .085, .025), (.12, .19, .05), (.2, .24, .07))
@@ -394,22 +451,22 @@ def build(P):
     for o in S['parts']:
         m = re.fullmatch(r'Roof_Tiles_(-?1)_LOD(\d)\.\d+', o.name)
         if m: o.name = f'Roof_Tiles_Side_{m.group(1)}_LOD{m.group(2)}'
-    valley(P); shed(P, R); dried(P, R); props(P, R)
+    valley(P); shed(P, R); porch(P, R); dried(P, R); props(P, R); lighten(P)
     socket('Socket_Door', (DOOR_X, YF, PL), rot=(0, 0, math.pi)); socket('Socket_Wing_Door', (W1, -1.9, PL_S), rot=(0, 0, math.pi / 2)); socket('Socket_Shed', (3.8, 1., .08))
     S['collision_mesh'] = collision(); S['prop'] = dict(kind='qxh04')
     __import__('vl_house').occluded_uvw()
 
 
 NOTE = ('青溪村 H04 樹後 L 院（工作包 2026-12-01 B 批樣品）：10 × 7 m 地塊，一層，正面（落點圖紅邊）。正房在後、屋脊順長邊；左側廂房較矮、山牆朝前，屋頂鑽進正房簷下，屋脊插進正房前坡，交線鋪天溝瓦。'
-        '正面照 P3：0.5 m 亂石台、四級登台、台邊一排陶罐；深褐木板壁、雙扇木門、三串辣椒，簷下竹竿掛玉米（P1、P3）。東端開敞小棚和柴架、背面窗旁掛玉米辣椒（工作包 N1 文字）。'
-        '屋頂接合同 H08（qx_roof.py），黛黑瓦用 QX_Shared 共用貼圖。碰撞：正房、廂房、石台石階、廂房踏石、陶罐、柴架、棚柱、砍柴墩、後牆柴堆。')
+        '正面照 P3：0.5 m 亂石台、四級登台、台邊一排陶罐；深褐木板壁、雙扇木門、三串辣椒，台右小瓦棚掛玉米、棚下木板台（P1、P3）。東端開敞小棚和柴架、背面窗旁掛玉米辣椒（工作包 N1 文字）。'
+        '屋頂接合同 H08（qx_roof.py），黛黑瓦用 QX_Shared 較亮的第二套貼圖 QX2_RoofTiles。碰撞：正房、廂房、石台石階、廂房踏石、陶罐、小瓦棚柱與木板台、柴架、棚柱、砍柴墩、後牆柴堆。')
 
 
 def register(ASSETS):
     common = {k: v for k, v in ASSETS['H08_Lane1'].items() if k not in ('zh', 'palette', 'build', 'limit', 'box', 'ref', 'reference', 'slot_xy', 'rot_z_deg', 'note')}
     common.update(kind='qxh04', method='procedural mesh construction (art/source/village-houses-b/qx_h04.py on qx_house.py, qx_roof.py, vh_roof.py); procedural shaders baked to '
-                  'three atlases (Main 4096, Stone 2048, Wood 4096); roof tiles on the shared 1024 QX tile texture (QX_Shared)')
-    ASSETS['H04_TreeYard'] = dict(common, zh='青溪民居 H04 樹後 L 院', palette=palette, build=build, limit=(10., 7., 6.), box=((-5., -3.5, 0.), (5., 3.5, 6.)),
+                  'three atlases (Main 4096, Stone 2048, Wood 4096); roof tiles on the shared 1024 QX tile texture, lighter set QX2_RoofTiles (QX_Shared)')
+    ASSETS['H04_TreeYard'] = dict(common, ver='v002', zh='青溪民居 H04 樹後 L 院', palette=palette, build=build, limit=(10., 7., 6.), box=((-5., -3.5, 0.), (5., 3.5, 6.)),
                                   ref='H04/H04-cand-2', reference='art/references/H04/ (AI three-view, Codex image_gen; proportions from the work pack)',
                                   slot_xy=(-9.68, 19.21), rot_z_deg=21.01, note=NOTE)
 

@@ -34,9 +34,20 @@ RIDGE_TILE = dict(base=(.067, .055, .044), light=(.159, .133, .103), edge_amt=.3
 EAVE_CAP = dict(base=(.115, .097, .074), light=(.265, .224, .172), edge_amt=.6, **DRY)          # the pale worn faces of the eave caps (cand-1)
 
 
+def lighter(k=1.5):
+    """Switch this run to the second QX tile set (QX2_RoofTiles): same cells, hollows opened up and every fired colour k times lighter, for slopes
+    that face away from the village sun. The first set (QX_RoofTiles, H08) stays as baked."""
+    global PREFIX, QX_CELLS, RIDGE_TILE
+    up = lambda d, kk: dict(d, base=tuple(c * kk for c in d['base']), light=tuple(c * kk for c in d['light']), ao_dark=(.5, .46, .4))
+    PREFIX = 'QX2_RoofTiles'; QX_CELLS = tuple(up(d, k) for d in QX_CELLS); RIDGE_TILE = up(RIDGE_TILE, k)
+
+
+PREFIX = 'QX_RoofTiles'
+
+
 def use_qx_tiles():
     """Point vl_roof at the QX tile texture (baked on first use) and return the roof material."""
-    RF.TILE_DIR = QX_DIR; RF.TILE_PREFIX = 'QX_RoofTiles'; RF.CELL_TILES = QX_CELLS
+    RF.TILE_DIR = QX_DIR; RF.TILE_PREFIX = PREFIX; RF.CELL_TILES = QX_CELLS
     RF.ROLL_H, RF.ROLL_HW = .075, .076                   # fuller rolls: the concept's heavy half-round tiles
     return RF.roof_material()
 

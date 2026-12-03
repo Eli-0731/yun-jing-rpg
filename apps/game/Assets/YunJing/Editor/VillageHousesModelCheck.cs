@@ -325,7 +325,7 @@ namespace YunJing.Editor
 
         static Texture2D Tex(string id, string file) => AssetDatabase.LoadAssetAtPath<Texture2D>($"{Root}/{id}/Textures/{file}");
 
-        static string Prefix(string id, string slot) => slot == "Main" ? id : slot == "RoofTiles" ? (Qx(id) ? "QX_RoofTiles" : "VL_RoofTiles") : $"{id}_{slot}";
+        static string Prefix(string id, string slot) => slot == "Main" ? id : slot == "RoofTiles" ? (id.StartsWith("H04") ? "QX2_RoofTiles" : Qx(id) ? "QX_RoofTiles" : "VL_RoofTiles") : $"{id}_{slot}";
 
         static Material Mat(string id, string slot)
         {
