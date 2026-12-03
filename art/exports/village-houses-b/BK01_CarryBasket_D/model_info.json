@@ -1,0 +1,226 @@
+{
+  "asset": "BK01_CarryBasket_D",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "BK01_CarryBasket_D_Detail_Small"
+  ],
+  "name_zh": "竹籃：提籃 D",
+  "slot": "A1_QingxiVillage_Basket",
+  "note": "提籃（口徑約 0.25 m、口沿高 0.14 m，新竹、帶青；概念圖 3、6）：竹篾一條一條真的上下交錯編在形狀上（不是貼圖），底是十字交錯的竹片；口沿內外兩道扁竹箍夾住、用藤條纏綁，底下一道竹圈墊腳。一條彎的竹片提把跨過籃口，兩端插在外壁、用藤條綁住，中段纏藤當握把（提把頂高 0.30 m）。原點在底部中心（z = 0），Socket_Goods 是 ST01 貨品放進去的位置。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 15828,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 7914,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 2700,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "texture_resolution_px": {
+    "BK01_CarryBasket_D_BaseColor.png": [
+      1024,
+      1024
+    ],
+    "BK01_CarryBasket_D_Metallic.png": [
+      1024,
+      1024
+    ],
+    "BK01_CarryBasket_D_MetallicSmoothness.png": [
+      1024,
+      1024
+    ],
+    "BK01_CarryBasket_D_Normal.png": [
+      1024,
+      1024
+    ],
+    "BK01_CarryBasket_D_Roughness.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom centre (z = 0 under the foot hoop or the braces), front -Y; Socket_Goods where ST01 goods sit",
+  "dimensions_m": [
+    0.2926,
+    0.2706,
+    0.3061
+  ],
+  "bounds_min_m": [
+    -0.1463,
+    -0.1353,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.1463,
+    0.1353,
+    0.3061
+  ],
+  "size_limit_m": [
+    0.31,
+    0.33,
+    0.32000000000000006
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        0.2702,
+        0.2694,
+        0.2957
+      ],
+      "min": [
+        -0.1351,
+        -0.1347,
+        0.0
+      ],
+      "max": [
+        0.1351,
+        0.1347,
+        0.2957
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        0.2926,
+        0.2706,
+        0.1939
+      ],
+      "min": [
+        -0.1463,
+        -0.1353,
+        0.1122
+      ],
+      "max": [
+        0.1463,
+        0.1353,
+        0.3061
+      ]
+    }
+  },
+  "lods": {
+    "Main": {
+      "LOD0": 11700,
+      "LOD1": 5850,
+      "LOD2": 1754
+    },
+    "Detail_Small": {
+      "LOD0": 4128,
+      "LOD1": 2064,
+      "LOD2": 946
+    }
+  },
+  "lod_totals": {
+    "LOD0": 15828,
+    "LOD1": 7914,
+    "LOD2": 2700
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_BK01_CarryBasket_D_Main"
+  ],
+  "textures": [
+    "BK01_CarryBasket_D_BaseColor.png",
+    "BK01_CarryBasket_D_Metallic.png",
+    "BK01_CarryBasket_D_MetallicSmoothness.png",
+    "BK01_CarryBasket_D_Normal.png",
+    "BK01_CarryBasket_D_Roughness.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_size_px_per_atlas": {
+    "Main": 1024
+  },
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_BK01_CarryBasket_D_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "BK01_CarryBasket_D_BaseColor.png",
+        "Normal": "BK01_CarryBasket_D_Normal.png",
+        "MetallicSmoothness": "BK01_CarryBasket_D_MetallicSmoothness.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "BK01_CarryBasket_D_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": true,
+  "sockets_blender_xyz": {
+    "Socket_Hang": [
+      0.0,
+      0.0,
+      0.296
+    ],
+    "Socket_Goods": [
+      0.0,
+      0.0,
+      0.102
+    ]
+  },
+  "sockets_fbx_reimport_xyz": {
+    "Socket_Goods.001": [
+      0.0,
+      0.0,
+      0.102
+    ],
+    "Socket_Hang.001": [
+      0.0,
+      0.0,
+      0.296
+    ]
+  },
+  "fbx_objects": [
+    "BK01_CarryBasket_D.001",
+    "BK01_CarryBasket_D_Collision.001",
+    "BK01_CarryBasket_D_Detail_Small_LOD0.001",
+    "BK01_CarryBasket_D_Detail_Small_LOD1.001",
+    "BK01_CarryBasket_D_Detail_Small_LOD2.001",
+    "BK01_CarryBasket_D_LOD0.001",
+    "BK01_CarryBasket_D_LOD1.001",
+    "BK01_CarryBasket_D_LOD2.001",
+    "Socket_Goods.001",
+    "Socket_Hang.001"
+  ],
+  "glb": "BK01_CarryBasket_D_v001.glb",
+  "interface": {
+    "largest_dimension_m": 0.306,
+    "kind": "carry",
+    "stakes": 50,
+    "weavers": 8,
+    "rim_z": 0.132,
+    "top": 0.296,
+    "inner_r": 0.113
+  },
+  "modeling_method": "procedural mesh construction (art/source/village-houses-b/bk_baskets.py, bk_weave.py: every split-bamboo strip a flat ribbon woven over and under in the geometry, rim hoops, rattan lashing, bent handle); procedural shaders baked to one 1024 atlas (Main), one material",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": null,
+      "inside_or_covered": {
+        "p10": 516.9,
+        "median": 569.7,
+        "p90": 586.9,
+        "area_m2": 0.6
+      },
+      "atlas_px": 1024,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": null,
+  "reference": "art/references/BK01/ (crops of A1_concept_6_homes_lane and A1_concept_3_landmark baskets and sieves)",
+  "unity_import_verified": "see artifacts/village-houses-unity/ (local Unity batch check, not committed)",
+  "based_on": "new piece (work pack 2026-11-28 BK01); bamboo and hemp shaders from mk_mats"
+}

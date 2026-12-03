@@ -1,0 +1,156 @@
+{
+ "asset": "VH04_StreetShop_B_v001",
+ "tris": 135818,
+ "objects": [
+  "VH04_StreetShop_B_Detail_Small_LOD0",
+  "VH04_StreetShop_B_LOD0"
+ ],
+ "near_coplanar": {
+  "1mm": {
+   "state_alternatives": 0,
+   "same_underside_on_ground": 1,
+   "same_between": 1,
+   "same_inside": 1,
+   "same": 2,
+   "two_sides": 1355,
+   "groups": {
+    "B|two_sides_between": {
+     "pairs": 1283,
+     "overlap_cm2": 80398.77
+    },
+    "B/B_Detail_Small|two_sides_between": {
+     "pairs": 69,
+     "overlap_cm2": 261.38
+    },
+    "B|two_sides_inside": {
+     "pairs": 2,
+     "overlap_cm2": 0.03
+    },
+    "B_Detail_Small|two_sides_inside": {
+     "pairs": 1,
+     "overlap_cm2": 0.78
+    },
+    "B|same_inside": {
+     "pairs": 1,
+     "overlap_cm2": 0.01
+    },
+    "B|same_between": {
+     "pairs": 1,
+     "overlap_cm2": 1.99
+    }
+   },
+   "same_at": [
+    [
+     -0.92,
+     2.24,
+     0.99,
+     1
+    ],
+    [
+     -2.39,
+     -1.79,
+     0.0,
+     1
+    ]
+   ]
+  },
+  "0.5mm": {
+   "state_alternatives": 0,
+   "same_underside_on_ground": 0,
+   "same_between": 0,
+   "same_inside": 1,
+   "same": 1,
+   "two_sides": 1121,
+   "groups": {
+    "B|two_sides_between": {
+     "pairs": 1049,
+     "overlap_cm2": 75866.13
+    },
+    "B/B_Detail_Small|two_sides_between": {
+     "pairs": 69,
+     "overlap_cm2": 261.38
+    },
+    "B|two_sides_inside": {
+     "pairs": 2,
+     "overlap_cm2": 0.03
+    },
+    "B_Detail_Small|two_sides_inside": {
+     "pairs": 1,
+     "overlap_cm2": 0.78
+    },
+    "B|same_inside": {
+     "pairs": 1,
+     "overlap_cm2": 0.01
+    }
+   },
+   "same_at": [
+    [
+     -0.92,
+     2.24,
+     0.99,
+     1
+    ]
+   ]
+  },
+  "0.1mm": {
+   "state_alternatives": 0,
+   "same_underside_on_ground": 0,
+   "same_between": 0,
+   "same_inside": 1,
+   "same": 1,
+   "two_sides": 916,
+   "groups": {
+    "B|two_sides_between": {
+     "pairs": 844,
+     "overlap_cm2": 75493.62
+    },
+    "B/B_Detail_Small|two_sides_between": {
+     "pairs": 69,
+     "overlap_cm2": 261.38
+    },
+    "B|two_sides_inside": {
+     "pairs": 2,
+     "overlap_cm2": 0.03
+    },
+    "B_Detail_Small|two_sides_inside": {
+     "pairs": 1,
+     "overlap_cm2": 0.78
+    },
+    "B|same_inside": {
+     "pairs": 1,
+     "overlap_cm2": 0.01
+    }
+   },
+   "same_at": [
+    [
+     -0.92,
+     2.24,
+     0.99,
+     1
+    ]
+   ]
+  }
+ },
+ "zero_uv": {
+  "1e-12": 0,
+  "1e-10": 1,
+  "1e-09": 22,
+  "1e-08": 398
+ },
+ "zero_uv_by_object": {
+  "1e-12": {},
+  "1e-10": {
+   "VH04_StreetShop_B_LOD0": 1
+  },
+  "1e-09": {
+   "VH04_StreetShop_B_LOD0": 22
+  },
+  "1e-08": {
+   "VH04_StreetShop_B_Detail_Small_LOD0": 34,
+   "VH04_StreetShop_B_LOD0": 364
+  }
+ },
+ "pieces": 1128,
+ "loose_over_5mm": 0,
+ "loose_list": []
+}

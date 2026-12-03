@@ -1,36 +1,46 @@
 # 分支總帳
 
-> 由 `tools/registry/build-registry.mjs` 產生，**不要手改**；人工判斷寫在 `tools/registry/notes.json`。產生時間：2026-11-24 15:10 UTC。
+> 由 `tools/registry/build-registry.mjs` 產生，**不要手改**；人工判斷寫在 `tools/registry/notes.json`。產生時間：2026-12-01 12:18 UTC。
 > 「main 沒有的檔案」= 這條分支改過、而現在內容和 main 不一樣的檔案數（用內容比，不是比提交編號）。0 代表分支裡的東西都已在 main，刪掉也不會遺失，但先保留不刪。
 
 - 主線：1 條
-- 內容都在 main，可封存：79 條
-- 待審：8 條
-- 舊版或試驗，保留參考：21 條
+- 內容都在 main，可封存：90 條
+- 待審：7 條
 - 核心組進行中：1 條
+- 舊版或試驗，保留參考：21 條
 - 內容都在 main（只差幾個小檔）：6 條
 
 | 分支 | 分類 | 最後更新 | 最後提交者 | main 沒有的檔案 | PR | 做了什麼 | 備註 |
 |---|---|---|---|---:|---|---|---|
-| `main` | 主線 | 2026-11-24 | z1nnz | 0 | 沒有 PR | Merge pull request #127 from z1nnz/art/b-1115-dr08-rotten-logs |  |
-| `art/b-1115-dr08-rotten-logs` | 內容都在 main，可封存 | 2026-11-24 | joshsu54 | 0 | [#127](https://github.com/z1nnz/chengtian/pull/127) 已合併 | 【B】11/15 DR08 長滿蕈和苔的朽木 A／B／C v001 |  |
-| `art/b-1115-dr09-branch-piles` | 待審 | 2026-11-24 | joshsu54 | 136 | [#128](https://github.com/z1nnz/chengtian/pull/128) 開啟中 | 【B】11/15 DR09 斷枝堆 S／M／L v001 |  |
+| `main` | 主線 | 2026-12-01 | z1nnz | 0 | 沒有 PR | Merge pull request #144 from z1nnz/game/core-1126-d2-unity |  |
+| `art/a-1114-tg-rd-ts-yard-and-road` | 內容都在 main，可封存 | 2026-12-01 | z1nnz | 0 | [#119](https://github.com/z1nnz/chengtian/pull/119) 已合併 | 【A】11/14 TG01–06、RD01–04、TS01：演武場、官道、茶棚道具 |  |
+| `art/b-1115-dr09-branch-piles` | 內容都在 main，可封存 | 2026-12-01 | z1nnz | 0 | [#128](https://github.com/z1nnz/chengtian/pull/128) 已合併 | 【B】11/15 DR09 斷枝堆 L v029（S／M v002） |  |
+| `art/b-1115-dr10-snags` | 內容都在 main，可封存 | 2026-12-01 | z1nnz | 0 | [#131](https://github.com/z1nnz/chengtian/pull/131) 已合併 | 【B】11/15 DR10 枯立木 A／B v001 |  |
+| `art/b-1128-bk-st-yp-hanging-props` | 內容都在 main，可封存 | 2026-12-01 | z1nnz | 0 | [#149](https://github.com/z1nnz/chengtian/pull/149) 已合併 | 【B】11/28 BK01、ST01、YP08、YP02：A1 坊市貨品與掛件 |  |
+| `art/b-1128-ms-market-stalls` | 內容都在 main，可封存 | 2026-12-01 | z1nnz | 0 | [#148](https://github.com/z1nnz/chengtian/pull/148) 已合併 | 【B】11/28 MS01–02：A1 坊市攤位 |  |
+| `docs/core-1201-registry` | 內容都在 main，可封存 | 2026-12-01 | z1nnz | 0 | [#151](https://github.com/z1nnz/chengtian/pull/151) 已合併 | 【核心組】12/01 帳本：合併 18 張 PR 後重新產生 |  |
+| `fix/core-1201-lfs-check` | 內容都在 main，可封存 | 2026-12-01 | z1nnz | 0 | [#150](https://github.com/z1nnz/chengtian/pull/150) 已合併 | 【核心組】12/01 CI：LFS 檢查改成只驗指標檔（不再整包下載超時） |  |
+| `art/b-1128-vh-fg-houses-and-forge` | 內容都在 main，可封存 | 2026-11-30 | joshsu54 | 0 | [#146](https://github.com/z1nnz/chengtian/pull/146) 已合併 | 【B】11/28 VH04–05、FG01：A1 店屋、小院、工坊爐棚 |  |
+| `art/b-1115-dr12-bark-burls` | 待審 | 2026-11-28 | joshsu54 | 104 | [#145](https://github.com/z1nnz/chengtian/pull/145) 開啟中 | 【B】11/15 DR12 地上的大片剝落樹皮 L v001（樣品，D2 收尾） |  |
+| `feature/qingxi-creek-chapter` | 核心組進行中 | 2026-11-28 | z1nnz | 467 | 沒有 PR | docs: 11/28 三份 150 小時 A1 青溪村建模包，附六張新概念圖 | 核心組進行中：故事定稿、工作包、區塊資料、11/07 文件。尚未合回 main（待整併）。 |
+| `game/core-1126-d2-unity` | 內容都在 main，可封存 | 2026-11-28 | z1nnz | 0 | [#144](https://github.com/z1nnz/chengtian/pull/144) 已合併 | 【核心組】11/28 D2：古樹神木 Unity 場景＋專案改 Linear |  |
+| `art/a-1114-tr-trees-v2-shaped` | 待審 | 2026-11-27 | Johnnnny0823 | 512 | [#120](https://github.com/z1nnz/chengtian/pull/120) 開啟中 | 【A】11/14 TR04／06／07／08／09 v002：照世界樹做法重做 |  |
+| `art/b-1115-dr11-root-plate` | 待審 | 2026-11-27 | joshsu54 | 49 | [#143](https://github.com/z1nnz/chengtian/pull/143) 開啟中 | 【B】11/15 DR11 翻起的倒樹根盤 A v001／B v001、v002 |  |
+| `art/core-1114-d2-altar-terrace` | 內容都在 main，可封存 | 2026-11-27 | z1nnz | 0 | [#118](https://github.com/z1nnz/chengtian/pull/118) 已合併 | 【核心組】11/14 AL01：D2 樹根下祭壇台石 |  |
+| `art/b-1115-dr05-hollow-log` | 內容都在 main，可封存 | 2026-11-24 | z1nnz | 0 | [#125](https://github.com/z1nnz/chengtian/pull/125) 已合併 | 【B】11/15 DR05 空心倒木 v001 |  |
+| `art/b-1115-dr07-stumps` | 內容都在 main，可封存 | 2026-11-24 | z1nnz | 0 | [#126](https://github.com/z1nnz/chengtian/pull/126) 已合併 | 【B】11/15 DR07 巨樹樁 A／B v001（有水／沒水） |  |
+| `art/b-1115-dr08-rotten-logs` | 內容都在 main，可封存 | 2026-11-24 | z1nnz | 0 | [#127](https://github.com/z1nnz/chengtian/pull/127) 已合併 | 【B】11/15 DR08 長滿蕈和苔的朽木 A／B／C v001 |  |
 | `art/codex-1113-ground-textures-v2` | 舊版或試驗，保留參考 | 2026-11-24 | z1nnz | 76 | 沒有 PR | docs: 記錄 v7 八種地形材質驗收範圍 |  |
-| `art/core-1114-d2-altar-terrace` | 待審 | 2026-11-24 | z1nnz | 336 | [#118](https://github.com/z1nnz/chengtian/pull/118) 開啟中 | 【核心組】11/14 AL01：D2 樹根下祭壇台石 |  |
+| `docs/core-1124-registry-after-127` | 內容都在 main，可封存 | 2026-11-24 | z1nnz | 0 | [#129](https://github.com/z1nnz/chengtian/pull/129) 已合併 | docs: 重新產生帳本（#125–#127 合併後） |  |
 | `art/b-1115-d2-logs-stumps` | 內容都在 main，可封存 | 2026-11-21 | z1nnz | 0 | [#124](https://github.com/z1nnz/chengtian/pull/124) 已合併 | 【B】11/15 DR05–12：D2 倒木、樹樁、朽木（DR06 樣品） |  |
-| `art/b-1115-dr05-hollow-log` | 內容都在 main，可封存 | 2026-11-21 | joshsu54 | 0 | [#125](https://github.com/z1nnz/chengtian/pull/125) 已合併 | 【B】11/15 DR05 空心倒木 v001 |  |
-| `art/b-1115-dr07-stumps` | 內容都在 main，可封存 | 2026-11-21 | joshsu54 | 0 | [#126](https://github.com/z1nnz/chengtian/pull/126) 已合併 | 【B】11/15 DR07 巨樹樁 A／B v001（有水／沒水） |  |
 | `art/b-1111-cw-yard-walls-and-well` | 舊版或試驗，保留參考 | 2026-11-20 | z1nnz | 125 | [#104](https://github.com/z1nnz/chengtian/pull/104) 已合併 | 【B】11/11 WE01、CW01、CW02、XB01：水井、院牆、院門、石板橋，加院門開關元件 |  |
 | `art/b-1115-d2-root-arch-walls` | 內容都在 main，可封存 | 2026-11-20 | z1nnz | 0 | [#122](https://github.com/z1nnz/chengtian/pull/122) 已合併 | 【B】11/15 DR01–04：南入口大根拱、板根牆 A／B／C、根牆收頭與交叉件、根間的樹洞 |  |
 | `docs/core-1120-registry-after-122` | 內容都在 main，可封存 | 2026-11-20 | z1nnz | 0 | [#123](https://github.com/z1nnz/chengtian/pull/123) 已合併 | 【核心組】11/20 重新產生帳本（#102、#104、#105、#117、#122 合併後） |  |
 | `art/b-1114-tr-trees-v2-conifer-broadleaf` | 待審 | 2026-11-16 | joshsu54 | 471 | [#121](https://github.com/z1nnz/chengtian/pull/121) 開啟中 | 【B】11/14 TR01／02／03／05 v002：照世界樹做法重做 |  |
-| `art/core-1113-co-ruins-v2` | 舊版或試驗，保留參考 | 2026-11-16 | z1nnz | 700 | 沒有 PR | Merge approved GT01 seed-4 shape and record Blender review |  |
-| `game/codex-1113-world-plan` | 舊版或試驗，保留參考 | 2026-11-16 | z1nnz | 904 | 沒有 PR | 整理 D2 11/15 工作包定位並穩定場景 smoke 驗證 |  |
-| `art/a-1114-tr-trees-v2-shaped` | 待審 | 2026-11-15 | Johnnnny0823 | 460 | [#120](https://github.com/z1nnz/chengtian/pull/120) 開啟中 | 【A】11/14 TR04／06／07／08／09 v002：照世界樹做法重做 |  |
+| `art/core-1113-co-ruins-v2` | 舊版或試驗，保留參考 | 2026-11-16 | z1nnz | 491 | 沒有 PR | Merge approved GT01 seed-4 shape and record Blender review |  |
+| `game/codex-1113-world-plan` | 舊版或試驗，保留參考 | 2026-11-16 | z1nnz | 690 | 沒有 PR | 整理 D2 11/15 工作包定位並穩定場景 smoke 驗證 |  |
 | `art/b-1109-ps-roadside-landmarks` | 內容都在 main，可封存 | 2026-11-15 | joshsu54 | 0 | [#102](https://github.com/z1nnz/chengtian/pull/102) 已合併 | 【B】11/09 PS01–02、BT01、FS01、RI04、FE04、BS01：路上地標 |  |
 | `art/b-1111-gn-granary-and-shed` | 舊版或試驗，保留參考 | 2026-11-15 | joshsu54 | 125 | [#105](https://github.com/z1nnz/chengtian/pull/105) 已合併 | 【B】11/11 GN01、AN01：穀倉、牛棚與食槽（接在院落 A 段之後） |  |
-| `feature/qingxi-creek-chapter` | 核心組進行中 | 2026-11-15 | z1nnz | 456 | 沒有 PR | docs: 11/15 三份 300 小時包改為全部做 D2 古樹神木的物件，附 D2 完成度估算 | 核心組進行中：故事定稿、工作包、區塊資料、11/07 文件。尚未合回 main（待整併）。 |
-| `art/a-1114-tg-rd-ts-yard-and-road` | 待審 | 2026-11-14 | Johnnnny0823 | 36 | [#119](https://github.com/z1nnz/chengtian/pull/119) 開啟中 | 【A】11/14 TG01–06、RD01–04、TS01：演武場、官道、茶棚道具 |  |
 | `art/codex-1108-c2-home-interior` | 內容都在 main，可封存 | 2026-11-14 | z1nnz | 0 | [#110](https://github.com/z1nnz/chengtian/pull/110) 已合併 | 【核心組】11/08 C2：借住處後門與室內配置對位（Codex） |  |
 | `art/core-1112-codex-keyart-distance` | 內容都在 main，可封存 | 2026-11-14 | z1nnz | 0 | [#112](https://github.com/z1nnz/chengtian/pull/112) 已合併 | 【核心組】11/12 KA05–KA13、SK01–06、CL01–03、MC-S、FA01：主視覺補齊與天空遠景（Codex v6 A、B） |  |
 | `game/core-1110-hud-redesign` | 舊版或試驗，保留參考 | 2026-11-14 | z1nnz | 615 | 沒有 PR | art,docs: A1 青溪村六角度設定圖與物件清單 v1（約 80 種、約 1,100 件） |  |
@@ -61,7 +71,7 @@
 | `docs/core-1109-registry-after-88` | 內容都在 main，可封存 | 2026-11-09 | z1nnz | 0 | [#91](https://github.com/z1nnz/chengtian/pull/91) 已合併 | docs: 重新產生帳本（#88 合併後） |  |
 | `docs/core-1109-registry-after-90` | 內容都在 main，可封存 | 2026-11-09 | z1nnz | 0 | [#95](https://github.com/z1nnz/chengtian/pull/95) 已合併 | docs: 重新產生帳本（#90 合併後） |  |
 | `docs/core-1109-registry-after-92` | 內容都在 main，可封存 | 2026-11-09 | z1nnz | 0 | [#94](https://github.com/z1nnz/chengtian/pull/94) 已合併 | docs: 重新產生帳本（#90、#92 合併後） |  |
-| `game/core-1109-unity63` | 舊版或試驗，保留參考 | 2026-11-09 | z1nnz | 536 | 沒有 PR | FIX: 上游河道檢查改比對所有同名物件，D1 也有一條短河道 |  |
+| `game/core-1109-unity63` | 舊版或試驗，保留參考 | 2026-11-09 | z1nnz | 538 | 沒有 PR | FIX: 上游河道檢查改比對所有同名物件，D1 也有一條短河道 |  |
 | `game/core-1109-unity63-main` | 內容都在 main，可封存 | 2026-11-09 | z1nnz | 0 | [#92](https://github.com/z1nnz/chengtian/pull/92) 已合併 | 【核心組】11/09 Unity 升級到 6000.3.28f1（6.3 LTS） |  |
 | `art/b-1107-te04-te05-ri03-tea-wheel` | 內容都在 main，可封存 | 2026-11-08 | z1nnz | 0 | [#79](https://github.com/z1nnz/chengtian/pull/79) 已合併 | 【B】11/07 TE04、TE05、RI03：採茶竹簍與晾茶竹匾、東坡觀景亭、稻田灌溉大水車 |  |
 | `docs/core-1108-registry-after-79` | 內容都在 main，可封存 | 2026-11-08 | z1nnz | 0 | [#82](https://github.com/z1nnz/chengtian/pull/82) 已合併 | docs: 重新產生帳本（#79 合併後） |  |
@@ -126,5 +136,5 @@
 | `feature/qingxi-world-foundation-v1` | 舊版或試驗，保留參考 | 2026-10-25 | z1nnz | 24 | 沒有 PR | Add browser route walkthrough for Qingxi blockout | 核心組 10/25 青溪世界雛形與瀏覽器走線；已被後續版本取代。保留參考。 |
 | `very-strong` | 舊版或試驗，保留參考 | 2026-10-25 | joshsu54 | 72 | 沒有 PR | feat: playable first-person Qingxi world (town + hunt area) in apps/game | B 10/25 第一人稱青溪世界（城鎮＋狩獵區）原型；後來改走 #27、#49 的整合。保留參考，不再合。 |
 | `assets/dondon-import` | 內容都在 main，可封存 | 2026-10-24 | z1nnz | 0 | [#2](https://github.com/z1nnz/chengtian/pull/2) 關閉未合併 | dondon2.0 素材交接：第一批與第二批（art/incoming/dondon） | #2 關閉；Dondon 交接改由 #3 合併，內容都在 main。 |
-| `chore/collaboration-workflow` | 內容都在 main（只差幾個小檔） | 2026-10-24 | z1nnz | 3 | [#1](https://github.com/z1nnz/chengtian/pull/1) 已合併 | 建立協作者自行合併流程與素材檢查 |  |
+| `chore/collaboration-workflow` | 內容都在 main（只差幾個小檔） | 2026-10-24 | z1nnz | 4 | [#1](https://github.com/z1nnz/chengtian/pull/1) 已合併 | 建立協作者自行合併流程與素材檢查 |  |
 | `very-string-donon` | 內容都在 main（只差幾個小檔） | 2026-10-24 | joshsu54 | 1 | [#3](https://github.com/z1nnz/chengtian/pull/3) 已合併 | assets: dondon2.0 素材交接第一批與第二批（art/incoming/dondon） |  |
