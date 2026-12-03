@@ -138,7 +138,7 @@ def perilla_veins(material, color):
     midrib = g.math('MULTIPLY', g.maprange(width, .047, .012), taper)
     mask = g.math('MAXIMUM', midrib, g.math('MULTIPLY', g.math('MULTIPLY', branch, fade), .77))
     out = g.n['OUT_COLOR'].inputs['Color']
-    g.link(g.mix(mask, out.links[0].from_socket, color), out)
+    g.link(g.mix(g.math('MULTIPLY', mask, .55), out.links[0].from_socket, color), out)
     normal = next(node for node in g.n if node.type == 'BSDF_PRINCIPLED').inputs['Normal']
     g.link(g.bump(mask, .32, .0007, normal.links[0].from_socket), normal)
     return material
@@ -152,13 +152,13 @@ def palette():
     P['tub'] = vw.old_wood('Planter_Tub', (.075, .045, .025), (.25, .16, .085), weather=(.2, .16, .11), grey=.3, ground_h=.05, checks=.7, wear=.6, period=.03)
     P['hoop'] = mm.bamboo('Split_Bamboo_Hoop', green=(.09, .085, .05), straw=(.32, .24, .12))
     P['soil'] = mm.soil('Pot_Soil')
-    P['scallion'] = stalk('Scallion_Leaf', (.36, .43, .16), (.087, .207, .025), (.11, .245, .032), rough=.45)
+    P['scallion'] = stalk('Scallion_Leaf', (.36, .43, .16), (.087, .207, .025), (.11, .245, .032), rough=.45, var=.16, dry=.4, bloom=.18)
     P['scallion_w'] = stalk('Scallion_Base', (.49, .43, .20), (.78, .73, .43), (.46, .54, .17), rough=.45)
     P['perilla'] = perilla_veins(veg_leaf('Perilla_Leaf', (.052, .088, .017), (.105, .218, .028), (.181, .293, .044),
-                                        rim=(.112, .046, .035), crinkle=.93),
+                                        rim=(.112, .046, .035), crinkle=.93, net=.5),
                                  (.430, .486, .125))
     P['perilla_back'] = perilla_veins(veg_leaf('Perilla_Underside', (.065, .022, .028), (.141, .039, .058), (.22, .074, .084),
-                                             crinkle=.75),
+                                             crinkle=.75, net=.5, age=0.),
                                       (.24, .104, .105))
     P['perilla_stem'] = stalk('Perilla_Stem', (.095, .036, .025), (.135, .047, .025), (.18, .077, .032), rough=.6)
     P['mint'] = veg_leaf('Mint_Leaf', (.03, .075, .02), (.05, .14, .03), (.08, .19, .04), rib=(.08, .17, .05), rib_w=.05, crinkle=1.2)

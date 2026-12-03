@@ -29,7 +29,7 @@ def palette():
     P['culm'] = cm.culm('Ladle_Bamboo', green=(.11, .095, .035), straw=(.34, .24, .095), mud_h=0.)
     P['water'] = tm.plain('Basin_Water', (.035, .045, .04), rough=.06, noise=.2, scale=5.)
     P['cloth'] = mm.cloth('Soaking_Cloth', (.06, .075, .1), dirt=.3, coarse=1.4)
-    P['greens'] = veg_leaf('Bok_Choy_Leaf', (.5, .53, .4), (.14, .3, .05), (.08, .22, .03), rib=(.55, .58, .44), rib_w=.12, crinkle=.5)
+    P['greens'] = veg_leaf('Bok_Choy_Leaf', (.5, .53, .4), (.14, .3, .05), (.08, .22, .03), rib=(.55, .58, .44), rib_w=.12, crinkle=.5, age=.1)
     P['radish'] = tm.plain('Radish', (.6, .58, .5), rough=.45, noise=.3, scale=20.)
     P['stool'] = vw.old_wood('Stool_Wood', (.07, .045, .026), (.22, .15, .085), weather=(.2, .17, .13), grey=.3, ground_h=.1, wear=.6, sheen=.2)
     P['stone'] = cm.stone('Prop_Stone', light=(.15, .14, .125), dark=(.06, .058, .05), ochre=(.17, .15, .11), moss=.7)

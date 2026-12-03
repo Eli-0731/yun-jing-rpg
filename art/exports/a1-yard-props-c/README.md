@@ -7,7 +7,7 @@
 | 版本 | v001 |
 | 狀態 | Exported ／ Imported（Unity 6000.3.28f1 獨立匯入檢查，見下）／ Visually Verified（Blender 與 Unity 審圖、和概念圖或三視圖並排）／ In-game Verified：未驗（沒放進正式場景） |
 | 素材來源 | 原創；三視圖參考在 `art/references/YP01/`、`YP04/`、`YP05/`、`YP06/`、`YP07/`、`YP17/`、`WT01/`；材質與零件函式沿用 Josh 的 `art/source/village-houses-b/`，烘焙與貼圖輸出沿用 A 批的 `art/source/a1-pavilion-cottage-c/build_a1.py`（同一個專案內，都未複製、未修改）；沒有用外部掃描素材 |
-| 實際工時 | 約 4.5 小時（2026-12-02 05:20–09:50，七件三視圖、57 件建模與烘焙、四輪修正、對圖、Unity 檢查；12-02 至 12-03 另做多輪對圖修正與重建）；工作包估 42 小時 |
+| 實際工時 | 約 4.5 小時（2026-12-02 05:20–09:50，七件三視圖、57 件建模與烘焙、四輪修正、對圖、Unity 檢查；12-02 至 12-03 另做多輪對圖修正與重建；12-03 植物材質改版，重建 21 件）；工作包估 42 小時 |
 
 # A1 青溪村 院子小物（YP01、YP04–YP07、YP17、WT01）
 
@@ -20,6 +20,7 @@
 - 顏色和舊化以 Josh 的 VL／VH 民居為準：直接用 `village-houses-b` 的材質（vh_wood、cr_mats、mk_mats、ti_mats）和零件（cr_parts、fr_parts、vh_court 的竹簍）。這一批自己的零件在 `yc_common.py`（葉片、管狀莖、木盆、葫蘆瓢、竹柄木勺、布堆）。
 - 建置走 Josh 的流程（`build_village_houses_b.run`：合併、UV 圖集、烘焙、LOD、碰撞、FBX／GLB、十視圖、驗收），貼圖輸出用 A 批換好的 **Albedo／Normal／ORM（R AO、G 粗糙、B 金屬）／MaskURP（R 金屬、G AO、A 光滑）**；每件一張 1024 圖集。
 - 葉子、蔥、花瓣、豆藤都是做出來的形狀（沒有透明葉片卡）。
+- 植物材質（`yc_common.py` 的 `veg_leaf`、`stalk`）：每片葉子、每根蔥葉各有自己的深淺與冷暖；少數老葉從葉尖和葉緣泛黃、最老的葉尖焦褐，嫩葉偏淺；葉面有細網脈和微凹的脈溝，粗糙度隨處起伏；白菜外葉和蔥有一層藍灰蠟粉，白菜主脈、側脈較淺較明顯；部分蔥葉尖乾枯。紫蘇的葉脈調淡。
 - LOD0 不減細節；LOD1 約 50%、LOD2 約 15%。
 - 碰撞：會擋路的件有 `<ID>_Collision`（Unity 用 MeshCollider）；作物排（竹架那兩排除外）、攤平的竹蓆、盆栽、水瓢和小木盆加木勺沒有。
 - 原點：底部中心、地面 z = 0。Blender −Y 是正面，FBX／Unity 是 −Z。

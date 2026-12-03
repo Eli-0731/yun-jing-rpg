@@ -256,15 +256,15 @@ def palette():
                                 dry_low=.17, dry_top=.26, strata_amt=0.)
     P['stone'] = cm.stone('Edge_Stone', light=(.13, .12, .1), dark=(.055, .05, .042), ochre=(.2, .16, .11), moss=.8, lichen=.4, crack=.4)
     P['grass'] = cm.weed_leaf('Edge_Weed', (.03, .06, .02), (.1, .17, .045), (.2, .24, .07))
-    P['cabbage'] = veg_leaf('Cabbage_Leaf', (.2, .31, .07), (.09, .24, .03), (.05, .17, .02), rib=(.3, .37, .13), rib_w=.07, rim=(.17, .3, .03), crinkle=1.2, spots=.25, rough=.72)
-    P['heart'] = veg_leaf('Cabbage_Heart', (.24, .33, .08), (.16, .29, .045), (.1, .23, .03), rib=(.33, .39, .14), rib_w=.08, crinkle=1.3, rough=.7)
+    P['cabbage'] = veg_leaf('Cabbage_Leaf', (.2, .31, .07), (.09, .24, .03), (.05, .17, .02), rib=(.44, .5, .26), rib_w=.07, rim=(.17, .3, .03), crinkle=1.2, spots=.25, rough=.66, bloom=.32, age=.2, veins=.7)
+    P['heart'] = veg_leaf('Cabbage_Heart', (.24, .33, .08), (.16, .29, .045), (.1, .23, .03), rib=(.46, .52, .25), rib_w=.08, crinkle=1.3, rough=.6, age=0., young=.35, net=.7, veins=.6)
     P['stump'] = stalk('Cabbage_Stump', (.45, .44, .3), (.55, .56, .42), (.62, .62, .5), rough=.6)
-    P['scallion'] = stalk('Scallion_Leaf', (.42, .45, .3), (.06, .17, .03), (.07, .2, .04), rough=.4)
+    P['scallion'] = stalk('Scallion_Leaf', (.42, .45, .3), (.06, .17, .03), (.07, .2, .04), rough=.4, var=.16, dry=.4, bloom=.18)
     P['scallion_w'] = stalk('Scallion_Base', (.3, .26, .18), (.46, .47, .37), (.3, .4, .17), rough=.45)
     P['culm'] = cm.culm('Bean_Pole_Culm', green=(.11, .095, .035), straw=(.34, .24, .095), mud_h=.1)
     P['twine'] = mm.hemp('Bean_Twine', (.2, .14, .065), twist=220.0)
     P['vine'] = stalk('Bean_Vine', (.08, .1, .03), (.1, .16, .04), (.12, .2, .05), rough=.6)
-    P['bean_leaf'] = veg_leaf('Bean_Leaf', (.05, .13, .025), (.09, .2, .04), (.13, .25, .05), rib=(.14, .24, .07), rib_w=.05, rim=(.07, .16, .03), crinkle=.4, spots=.15)
+    P['bean_leaf'] = veg_leaf('Bean_Leaf', (.05, .13, .025), (.09, .2, .04), (.13, .25, .05), rib=(.14, .24, .07), rib_w=.05, rim=(.07, .16, .03), crinkle=.4, spots=.15, age=.12)
     return P
 
 

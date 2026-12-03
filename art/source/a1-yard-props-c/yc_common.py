@@ -92,8 +92,29 @@ class Acc:
         if recalc:                       # closed solids: let bmesh point every face outward
             import bmesh
             bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(o.data); bm.free()
-        set_attr_list(o, 'cuv', self.C)
+        set_attr_list(o, 'cuv', self.part_ids())
         return o
+
+    def part_ids(self):
+        """cuv with z = one random value per connected piece (a leaf, a blade, a petal), so the leaf / stalk shaders can give every
+        piece its own tone and age; nothing else reads cuv.z."""
+        par = list(range(len(self.V)))
+        def find(i):
+            while par[i] != i:
+                par[i] = par[par[i]]; i = par[i]
+            return i
+        for f in self.F:
+            r0 = find(f[0])
+            for k in f[1:]:
+                rk = find(k)
+                if rk != r0: par[rk] = r0
+        ids = {}
+        out = []
+        for i, (u, v, _) in enumerate(self.C):
+            r = find(i)
+            if r not in ids: ids[r] = random.Random(r * 7919 + len(self.V)).random()
+            out.append((u, v, ids[r]))
+        return out
 
 
 def nz(x, y, z=0., s=1.):
@@ -101,46 +122,120 @@ def nz(x, y, z=0., s=1.):
 
 
 # ------------------------------------------------------------------ materials (on the kit's node helper, read 'cuv')
-def veg_leaf(name, base, mid, tip, rib=None, rib_w=.07, rim=None, crinkle=.6, spots=0., slot='Main', rough=.55):
-    """Leaf on 'cuv': base -> mid -> tip along v, a pale midrib (u = 0.5) that fades toward the tip, rims tinted, crinkle bump."""
+def _piece_tone(g, col, lid, var, warm=.22):
+    """Every leaf / blade its own shade: a little lighter or darker, a little warmer or cooler (lid = the piece's cuv.z)."""
+    l2 = g.math('FRACT', g.math('MULTIPLY', lid, 37.17)); l3 = g.math('FRACT', g.math('MULTIPLY', lid, 91.3))
+    col = g.vmath('MULTIPLY', col, g.maprange(l3, 0., 1., 1. - var, 1. + var * .75))
+    col = g.mix(g.maprange(l2, .55, 1., 0., warm), col, g.vmath('MULTIPLY', col, (1.14, 1.05, .7)))
+    col = g.mix(g.maprange(l2, .45, 0., 0., warm * .8), col, g.vmath('MULTIPLY', col, (.88, 1., 1.12)))
+    return col, l2
+
+
+def _bloom(g, P, col, bloom):
+    """Waxy blue-grey bloom (cabbage, scallion), patchy, also a touch rougher."""
+    bn = g.maprange(g.noise(P, 16.0, 3, .6), .3, .72, .45, 1.)
+    bf = g.math('MULTIPLY', bn, bloom)
+    blue = g.vmath('ADD', g.vmath('MULTIPLY', col, (.78, .95, 1.45)), (.035, .045, .055))
+    return g.mix(bf, col, blue), bf
+
+
+def veg_leaf(name, base, mid, tip, rib=None, rib_w=.07, rim=None, crinkle=.6, spots=0., slot='Main', rough=.45,
+             var=.28, age=.16, young=.14, net=1., bloom=0., veins=.35):
+    """Leaf on 'cuv': base -> mid -> tip along v, a pale midrib (u = 0.5) that fades toward the tip, rims tinted, crinkle bump.
+    cuv.z (one value per leaf) gives each leaf its own shade; the oldest `age` share yellow from the tip and rim and the very
+    oldest brown at the tip; the youngest `young` share are paler and fresher; a fine vein net with puffed lamina between; bloom
+    is a waxy blue-grey film; roughness varies over the leaf."""
     m, g = tm._new(name, slot)
     P = g.geo('Position')
     C = g.attr('cuv'); cs = g.node('ShaderNodeSeparateXYZ'); g.link(C, cs.inputs[0])
-    u, v = cs.outputs['X'], cs.outputs['Y']
+    u, v, lid = cs.outputs['X'], cs.outputs['Y'], cs.outputs['Z']
     au = g.math('ABSOLUTE', g.math('SUBTRACT', u, .5))
     n = g.noise(P, 55.0, 3, .55)
     col = g.ramp(g.math('ADD', v, g.math('MULTIPLY', g.math('SUBTRACT', n, .5), .18)), [(.0, base), (.45, mid), (.92, tip)])
+    rb = None
     if rib:
         rb = g.math('MULTIPLY', g.maprange(au, rib_w, rib_w * .35), g.maprange(v, .95, .35))
         col = g.mix(rb, col, rib)
-        veins = g.math('MULTIPLY', g.maprange(g.math('ABSOLUTE', g.math('SINE', g.math('MULTIPLY', g.math('SUBTRACT', v, g.math('MULTIPLY', au, .6)), 40.0))), .14, .0),
+        vn = g.math('MULTIPLY', g.maprange(g.math('ABSOLUTE', g.math('SINE', g.math('MULTIPLY', g.math('SUBTRACT', v, g.math('MULTIPLY', au, .6)), 40.0))), .14, .0),
                        g.maprange(au, rib_w, rib_w * 2.5))
-        col = g.mix(g.math('MULTIPLY', veins, .35), col, rib)
+        col = g.mix(g.math('MULTIPLY', vn, veins), col, rib)
+    # fine vein net: small islands of lamina between thin, slightly paler veinlets
+    lc = g.node('ShaderNodeCombineXYZ')
+    g.link(g.math('MULTIPLY', u, 7.), lc.inputs[0])
+    g.link(g.math('ADD', g.math('MULTIPLY', v, 11.), g.math('MULTIPLY', lid, 13.)), lc.inputs[1])
+    g.link(g.math('MULTIPLY', lid, 41.), lc.inputs[2])
+    netm = g.math('MULTIPLY', g.maprange(g.voronoi(lc.outputs[0], 1.), .07, .0), g.maprange(v, .97, .78))
+    if net:
+        col = g.mix(g.math('MULTIPLY', netm, .2 * net), col, g.vmath('MULTIPLY', col, (1.5, 1.45, 1.25)))
+    mot = g.noise(P, 320.0, 2, .5)
+    col = g.vmath('MULTIPLY', col, g.maprange(mot, 0., 1., .91, 1.08))
     if rim:
         col = g.mix(g.math('MULTIPLY', g.maprange(au, .38, .5), .5), col, rim)
     if spots:
         sp = g.maprange(g.noise(P, 140.0, 2, .5), .66, .72)
         col = g.mix(g.math('MULTIPLY', sp, spots), col, (.09, .07, .03))
+    col, l2 = _piece_tone(g, col, lid, var)
+    bf = None
+    if bloom:
+        col, bf = _bloom(g, P, col, bloom)
+    if young:
+        yng = g.maprange(lid, young, 0., 0., .55)
+        col = g.mix(yng, col, g.vmath('ADD', g.vmath('MULTIPLY', col, (1.3, 1.3, .95)), (.02, .03, .0)))
+    agef = None
+    if age:
+        old = g.maprange(lid, 1. - age, 1. - age + .06)
+        spread = g.maprange(g.math('ADD', g.math('ADD', v, g.math('MULTIPLY', au, 1.2)), g.math('MULTIPLY', g.math('SUBTRACT', n, .5), .3)), .5, 1.25, .25, 1.)
+        agef = g.math('MULTIPLY', old, spread)
+        yel = tuple(min(1., c) for c in (tip[0] * 1.9 + .06, tip[1] * 1.22 + .035, tip[2] * .55))
+        col = g.mix(g.math('MULTIPLY', agef, .72), col, yel)
+        oldest = g.maprange(lid, 1. - age * .45, 1. - age * .45 + .04)
+        burn = g.math('MULTIPLY', oldest, g.maprange(g.math('ADD', g.math('ADD', v, g.math('MULTIPLY', au, .9)), g.math('MULTIPLY', g.math('SUBTRACT', n, .5), .3)), 1.06, 1.18))
+        col = g.mix(burn, col, (.15, .1, .035))
+        agef = g.math('MAXIMUM', agef, burn)
     ao = g.ao(.025)
     col = g.mul(1.0, col, g.ramp(ao, [(0, (.42, .44, .38)), (1, (1, 1, 1))]))
+    rs = g.math('ADD', rough, g.math('MULTIPLY', g.math('SUBTRACT', g.noise(P, 30.0, 3, .5), .5), .2))
+    if agef is not None: rs = g.math('ADD', rs, g.math('MULTIPLY', agef, .16))
+    if bf is not None: rs = g.math('ADD', rs, g.math('MULTIPLY', bf, .14))
+    if rb is not None: rs = g.math('SUBTRACT', rs, g.math('MULTIPLY', rb, .1))
     cr = g.noise(P, 90.0, 3, .6)
-    tm._finish(g, col, rough, 0.0, g.bump(cr, crinkle, .0015), spec=.35)
+    nrm = g.bump(cr, crinkle, .0015)
+    nrm = g.bump(g.math('SUBTRACT', 1., netm), .3 * net, .0005, nrm)        # veinlets sit in shallow grooves, the lamina puffs
+    if rb is not None:
+        nrm = g.bump(g.math('SUBTRACT', 1., rb), .25, .0007, nrm)
+    tm._finish(g, col, rs, 0.0, nrm, spec=.38)
     return m
 
 
-def stalk(name, base, mid, tip, slot='Main', rough=.5, ribs=.3):
-    """Stalk / scallion / vine on 'cuv' (v along): base -> tip ramp, fine lengthwise ribs."""
+def stalk(name, base, mid, tip, slot='Main', rough=.5, ribs=.3, var=.12, dry=0., dry_col=(.4, .32, .14), bloom=0.):
+    """Stalk / scallion / vine / petal on 'cuv' (v along): base -> tip ramp, fine lengthwise ribs. Each piece (cuv.z) its own
+    shade; the `dry` share of blades wither from the tip (straw, with a yellowing band before it); bloom = waxy blue-grey film."""
     m, g = tm._new(name, slot)
     P = g.geo('Position')
     C = g.attr('cuv'); cs = g.node('ShaderNodeSeparateXYZ'); g.link(C, cs.inputs[0])
-    u, v = cs.outputs['X'], cs.outputs['Y']
+    u, v, lid = cs.outputs['X'], cs.outputs['Y'], cs.outputs['Z']
     n = g.noise(P, 40.0, 3, .5)
     col = g.ramp(g.math('ADD', v, g.math('MULTIPLY', g.math('SUBTRACT', n, .5), .12)), [(.0, base), (.3, mid), (1., tip)])
     rb = g.maprange(g.math('ABSOLUTE', g.math('SINE', g.math('MULTIPLY', u, 31.4))), .2, 1.)
     col = g.mix(g.math('MULTIPLY', rb, ribs * .3), col, tuple(c * .78 for c in mid))
+    col = g.vmath('MULTIPLY', col, g.maprange(g.noise(P, 260.0, 2, .5), 0., 1., .93, 1.06))
+    col, l2 = _piece_tone(g, col, lid, var)
+    bf = None
+    if bloom:
+        col, bf = _bloom(g, P, col, bloom)
+    df = None
+    if dry:
+        old = g.maprange(lid, 1. - dry, 1. - dry + .05)
+        x = g.math('SUBTRACT', g.math('ADD', v, g.math('MULTIPLY', g.math('SUBTRACT', n, .5), .06)), g.math('SUBTRACT', .88, g.math('MULTIPLY', l2, .1)))
+        col = g.mix(g.math('MULTIPLY', old, g.maprange(x, -.07, 0., 0., .6)), col, tuple(min(1., c) for c in (mid[0] * 2.4 + .1, mid[1] * 1.3 + .05, mid[2] * .7)))
+        df = g.math('MULTIPLY', old, g.maprange(x, 0., .025))
+        col = g.mix(df, col, dry_col)
     ao = g.ao(.02)
     col = g.mul(1.0, col, g.ramp(ao, [(0, (.45, .45, .42)), (1, (1, 1, 1))]))
-    tm._finish(g, col, rough, 0.0, g.bump(rb, .15, .0004), spec=.4)
+    rs = g.math('ADD', rough, g.math('MULTIPLY', g.math('SUBTRACT', g.noise(P, 25.0, 3, .5), .5), .14))
+    if bf is not None: rs = g.math('ADD', rs, g.math('MULTIPLY', bf, .14))
+    if df is not None: rs = g.math('ADD', rs, g.math('MULTIPLY', df, .25))
+    tm._finish(g, col, rs, 0.0, g.bump(rb, .15, .0004), spec=.4)
     return m
 
 
