@@ -24,7 +24,7 @@ HEAD = f"""| 項目 | 內容 |
 | 誰做的 | C（Eli-0731） |
 | 工作包 | docs/execution/2026-11-28/C-150h-A1-pavilion-cottage-and-yard.md C 批（共同標準：00-150h-A1-共同標準.md） |
 | ID | YP01（8 件）、YP05（10 件）、YP07（15 件）、YP04（4 件）、WT01（2 件）、YP06（6 件）、YP17（12 件），共 57 件 |
-| 分支／PR | {BRANCH} ／ 未開 |
+| 分支／PR | {BRANCH} ／ #157 |
 | 版本 | v001 |
 | 狀態 | Exported ／ Imported（Unity 6000.3.28f1 獨立匯入檢查，見下）／ Visually Verified（Blender 與 Unity 審圖、和概念圖或三視圖並排）／ In-game Verified：未驗（沒放進正式場景） |
 | 素材來源 | 原創；三視圖參考在 `art/references/YP01/`、`YP04/`、`YP05/`、`YP06/`、`YP07/`、`YP17/`、`WT01/`；材質與零件函式沿用 Josh 的 `art/source/village-houses-b/`，烘焙與貼圖輸出沿用 A 批的 `art/source/a1-pavilion-cottage-c/build_a1.py`（同一個專案內，都未複製、未修改）；沒有用外部掃描素材 |
