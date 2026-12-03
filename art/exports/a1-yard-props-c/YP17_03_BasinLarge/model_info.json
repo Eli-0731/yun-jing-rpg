@@ -7,22 +7,22 @@
   ],
   "name_zh": "大木盆",
   "slot": "A1_QingxiVillage_WaterBasins",
-  "note": "大木盆：直徑 0.6 m、高 0.2 m，木片拼成，兩道竹箍，上寬下窄，盆底濕深色。",
+  "note": "大木盆：直徑 0.6 m、高 0.31 m，木片拼成，兩道竹箍，上寬下窄，盆底濕深色。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 3698,
+      "triangles": 10378,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 1848,
+      "triangles": 5189,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 552,
+      "triangles": 1555,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
@@ -51,19 +51,19 @@
   "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
   "origin": "footprint centre, z = 0 on the ground",
   "dimensions_m": [
-    0.6034,
-    0.6027,
-    0.202
+    0.6014,
+    0.6014,
+    0.3129
   ],
   "bounds_min_m": [
-    -0.3017,
-    -0.3014,
+    -0.3007,
+    -0.3007,
     0.0
   ],
   "bounds_max_m": [
-    0.3017,
-    0.3014,
-    0.202
+    0.3007,
+    0.3007,
+    0.3129
   ],
   "size_limit_m": [
     0.84,
@@ -73,55 +73,55 @@
   "pieces": {
     "Main": {
       "dims_m": [
-        0.5994,
-        0.5992,
-        0.202
+        0.5987,
+        0.6007,
+        0.3129
       ],
       "min": [
+        -0.2997,
         -0.3,
-        -0.2993,
         0.0
       ],
       "max": [
-        0.2993,
-        0.2999,
-        0.202
+        0.299,
+        0.3007,
+        0.3129
       ]
     },
     "Detail_Small": {
       "dims_m": [
-        0.6034,
-        0.6027,
-        0.1532
+        0.6014,
+        0.6014,
+        0.2456
       ],
       "min": [
-        -0.3017,
-        -0.3014,
+        -0.3007,
+        -0.3007,
         0.0
       ],
       "max": [
-        0.3017,
-        0.3014,
-        0.1532
+        0.3007,
+        0.3007,
+        0.2456
       ]
     }
   },
   "lods": {
     "Main": {
-      "LOD0": 2288,
-      "LOD1": 1144,
-      "LOD2": 342
+      "LOD0": 5824,
+      "LOD1": 2912,
+      "LOD2": 872
     },
     "Detail_Small": {
-      "LOD0": 1410,
-      "LOD1": 704,
-      "LOD2": 210
+      "LOD0": 4554,
+      "LOD1": 2277,
+      "LOD2": 683
     }
   },
   "lod_totals": {
-    "LOD0": 3698,
-    "LOD1": 1848,
-    "LOD2": 552
+    "LOD0": 10378,
+    "LOD1": 5189,
+    "LOD2": 1555
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -167,16 +167,16 @@
   ],
   "glb": "YP17_03_BasinLarge_v001.glb",
   "interface": {
-    "span_m": 0.603
+    "span_m": 0.601
   },
   "modeling_method": "procedural mesh construction (art/source/a1-yard-props-c/yp17.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas",
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 576.7,
-        "median": 616.5,
-        "p90": 642.2,
-        "area_m2": 1.2
+        "p10": 456.0,
+        "median": 482.9,
+        "p90": 496.6,
+        "area_m2": 1.8
       },
       "inside_or_covered": null,
       "atlas_px": 1024,

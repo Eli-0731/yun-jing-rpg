@@ -5,22 +5,22 @@
   "detailObjects": [],
   "name_zh": "葫蘆水瓢",
   "slot": "A1_QingxiVillage_WaterBasins",
-  "note": "葫蘆水瓢：半個曬乾的葫蘆，圓碗形，頸子彎出來當柄、尖端略勾；長約 0.25 m。",
+  "note": "葫蘆水瓢：一整顆曬乾的葫蘆，大肚子側面切開一個橢圓口當瓢（裡面是淡色的纖維、切口一圈淡綠白），葫蘆頸子直接當握柄、末端圓鈍；外皮光滑金黃。長約 0.29 m，放在地上時瓢肚和柄尾著地。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 668,
+      "triangles": 12456,
       "objects": 1,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 334,
+      "triangles": 6228,
       "objects": 1,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 100,
+      "triangles": 1868,
       "objects": 1,
       "objects_without_detail": 1,
       "materials": 1
@@ -49,55 +49,55 @@
   "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
   "origin": "footprint centre, z = 0 on the ground",
   "dimensions_m": [
-    0.3137,
-    0.176,
-    0.1938
+    0.3299,
+    0.1535,
+    0.1034
   ],
   "bounds_min_m": [
-    -0.148,
-    -0.088,
+    -0.1363,
+    -0.0768,
     0.0
   ],
   "bounds_max_m": [
-    0.1657,
-    0.088,
-    0.1938
+    0.1936,
+    0.0768,
+    0.1034
   ],
   "size_limit_m": [
-    0.4,
+    0.44,
     0.24,
     0.25
   ],
   "pieces": {
     "Main": {
       "dims_m": [
-        0.3137,
-        0.176,
-        0.1938
+        0.3299,
+        0.1535,
+        0.1034
       ],
       "min": [
-        -0.148,
-        -0.088,
+        -0.1363,
+        -0.0768,
         0.0
       ],
       "max": [
-        0.1657,
-        0.088,
-        0.1938
+        0.1936,
+        0.0768,
+        0.1034
       ]
     }
   },
   "lods": {
     "Main": {
-      "LOD0": 668,
-      "LOD1": 334,
-      "LOD2": 100
+      "LOD0": 12456,
+      "LOD1": 6228,
+      "LOD2": 1868
     }
   },
   "lod_totals": {
-    "LOD0": 668,
-    "LOD1": 334,
-    "LOD2": 100
+    "LOD0": 12456,
+    "LOD1": 6228,
+    "LOD2": 1868
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -139,15 +139,15 @@
   ],
   "glb": "YP17_01_GourdDipper_v001.glb",
   "interface": {
-    "span_m": 0.314
+    "span_m": 0.33
   },
   "modeling_method": "procedural mesh construction (art/source/a1-yard-props-c/yp17.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas",
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 2130.3,
-        "median": 2317.9,
-        "p90": 2463.4,
+        "p10": 2009.8,
+        "median": 2177.4,
+        "p90": 2289.9,
         "area_m2": 0.1
       },
       "inside_or_covered": null,

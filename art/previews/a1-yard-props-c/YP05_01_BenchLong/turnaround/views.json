@@ -12,9 +12,9 @@
         0
       ],
       "camera_location": [
-        0.0,
-        -4.6816,
-        0.231
+        0.0001,
+        -4.7358,
+        0.2439
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -27,9 +27,9 @@
         0
       ],
       "camera_location": [
-        4.6818,
+        4.7361,
         0.0001,
-        0.231
+        0.2439
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -42,9 +42,9 @@
         0
       ],
       "camera_location": [
-        0.0,
-        4.6819,
-        0.231
+        0.0001,
+        4.7361,
+        0.2439
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -57,9 +57,9 @@
         0
       ],
       "camera_location": [
-        -4.6817,
+        -4.7359,
         0.0001,
-        0.231
+        0.2439
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -72,9 +72,9 @@
         0.45
       ],
       "camera_location": [
-        3.1547,
-        -3.1545,
-        1.6506
+        3.1913,
+        -3.191,
+        1.68
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -87,9 +87,9 @@
         0.45
       ],
       "camera_location": [
-        3.1547,
-        3.1548,
-        1.6506
+        3.1913,
+        3.1913,
+        1.68
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -102,9 +102,9 @@
         0.45
       ],
       "camera_location": [
-        -3.1546,
-        3.1548,
-        1.6506
+        -3.1911,
+        3.1913,
+        1.68
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -117,9 +117,9 @@
         0.45
       ],
       "camera_location": [
-        -3.1546,
-        -3.1545,
-        1.6506
+        -3.1911,
+        -3.191,
+        1.68
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -132,9 +132,9 @@
         1
       ],
       "camera_location": [
-        0.0,
         0.0001,
-        4.9127
+        0.0001,
+        4.9799
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -147,9 +147,9 @@
         1
       ],
       "camera_location": [
-        0.0,
-        -3.3104,
-        3.5415
+        0.0001,
+        -3.3487,
+        3.5928
       ],
       "projection": "orthographic",
       "framing_checked": true

@@ -7,22 +7,22 @@
   ],
   "name_zh": "盆栽：大陶盆種薄荷",
   "slot": "A1_QingxiVillage_PottedPlant",
-  "note": "盆栽（大陶盆種薄荷；三視圖 YP07-cand-4）：素燒紅陶盆（厚捲口、口沿有缺角和苔），高 0.32 m，種薄荷（小葉）；土面看得到。",
+  "note": "盆栽（大陶盆種薄荷；三視圖 YP07-cand-4）：素燒紅陶盆（圓肩平口，前緣有約 12–18 mm 缺角，盆腳有斑駁的橄欖色苔痕），高 0.32 m，種薄荷（小葉）；土面看得到。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 9068,
+      "triangles": 11344,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 4534,
+      "triangles": 5672,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 1358,
+      "triangles": 1700,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
@@ -51,77 +51,77 @@
   "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
   "origin": "footprint centre, z = 0 on the sill / ground",
   "dimensions_m": [
-    0.3527,
-    0.3494,
-    0.4617
+    0.364,
+    0.3621,
+    0.4938
   ],
   "bounds_min_m": [
-    -0.1772,
-    -0.1741,
+    -0.1819,
+    -0.1802,
     0.0
   ],
   "bounds_max_m": [
-    0.1755,
-    0.1753,
-    0.4617
+    0.1822,
+    0.1818,
+    0.4938
   ],
   "size_limit_m": [
     0.72,
-    0.5,
+    0.56,
     0.66
   ],
   "pieces": {
     "Main": {
       "dims_m": [
-        0.3508,
-        0.3494,
-        0.4617
+        0.364,
+        0.3621,
+        0.4938
       ],
       "min": [
-        -0.1753,
-        -0.1741,
+        -0.1819,
+        -0.1802,
         0.0
       ],
       "max": [
-        0.1755,
-        0.1753,
-        0.4617
+        0.1822,
+        0.1818,
+        0.4938
       ]
     },
     "Detail_Small": {
       "dims_m": [
-        0.3012,
-        0.2587,
-        0.3791
+        0.2412,
+        0.2572,
+        0.1929
       ],
       "min": [
-        -0.1772,
-        -0.0936,
-        0.0698
+        -0.1275,
+        -0.1337,
+        0.2882
       ],
       "max": [
-        0.124,
-        0.1651,
-        0.4489
+        0.1138,
+        0.1235,
+        0.4811
       ]
     }
   },
   "lods": {
     "Main": {
-      "LOD0": 8344,
-      "LOD1": 4172,
-      "LOD2": 1250
+      "LOD0": 10876,
+      "LOD1": 5438,
+      "LOD2": 1630
     },
     "Detail_Small": {
-      "LOD0": 724,
-      "LOD1": 362,
-      "LOD2": 108
+      "LOD0": 468,
+      "LOD1": 234,
+      "LOD2": 70
     }
   },
   "lod_totals": {
-    "LOD0": 9068,
-    "LOD1": 4534,
-    "LOD2": 1358
+    "LOD0": 11344,
+    "LOD1": 5672,
+    "LOD2": 1700
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -166,15 +166,15 @@
   ],
   "glb": "YP07_05_PotMint_v001.glb",
   "interface": {
-    "largest_m": 0.462
+    "largest_m": 0.494
   },
   "modeling_method": "procedural mesh construction (art/source/a1-yard-props-c/yp07.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas",
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 778.7,
-        "median": 832.7,
-        "p90": 874.0,
+        "p10": 729.4,
+        "median": 779.9,
+        "p90": 820.0,
         "area_m2": 0.9
       },
       "inside_or_covered": null,

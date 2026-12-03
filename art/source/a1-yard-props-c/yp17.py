@@ -14,17 +14,18 @@ import ti_mats as tm
 import cr_mats as cm
 import mk_mats as mm
 import vh_wood as vw
-from yc_common import Acc, tub, disc, cloth_heap, gourd_dipper, bamboo_ladle, veg_leaf, stalk
+from yc_common import Acc, tub, disc, cloth_heap, gourd_dipper, gourd_mat, bamboo_ladle, round_dipper, veg_leaf, stalk
 
 V = {}
 
 
 def palette():
     P = {}
-    P['tub'] = vw.old_wood('Basin_Staves', (.075, .045, .025), (.25, .16, .085), weather=(.2, .16, .11), grey=.25, ground_h=.05, checks=.7, wear=.6, period=.03)
-    P['tub_old'] = vw.old_wood('Basin_Staves_Old', (.06, .04, .026), (.2, .14, .09), weather=(.18, .17, .15), grey=.5, ground_h=.07, checks=1.2, wear=.6, period=.03)
-    P['hoop'] = mm.bamboo('Split_Bamboo_Hoop', green=(.09, .085, .05), straw=(.32, .24, .12))
-    P['gourd'] = tm.plain('Dried_Gourd', (.34, .22, .09), rough=.45, noise=.5, scale=14., bump=.3)
+    P['tub'] = vw.old_wood('Basin_Staves', (.2, .085, .032), (.56, .29, .12), weather=(.34, .19, .095), grey=.03, ground_h=.065, checks=.8, wear=.85, period=.022)
+    P['tub_old'] = vw.old_wood('Basin_Staves_Old', (.05, .03, .016), (.23, .14, .075), weather=(.18, .16, .13), grey=.5, ground_h=.08, checks=1.8, wear=.8, period=.022)
+    P['hoop'] = mm.bamboo('Split_Bamboo_Hoop', green=(.2, .13, .04), straw=(.56, .38, .11))
+    P['moss'] = cm.moss_tuft('Basin_Moss', soft=True)
+    P['gourd'] = gourd_mat('Dried_Gourd')
     P['culm'] = cm.culm('Ladle_Bamboo', green=(.11, .095, .035), straw=(.34, .24, .095), mud_h=0.)
     P['water'] = tm.plain('Basin_Water', (.035, .045, .04), rough=.06, noise=.2, scale=5.)
     P['cloth'] = mm.cloth('Soaking_Cloth', (.06, .075, .1), dirt=.3, coarse=1.4)
@@ -37,11 +38,20 @@ def palette():
 
 
 def big(P, c=(0., 0., 0.), old=False, seed=1):
-    return tub('Basin_Large', c, .3, .2, P['tub_old'] if old else P['tub'], P['hoop'], staves=22, flare=.1, base=.022, seed=seed)
+    t = tub('Basin_Large', c, .3, .31, P['tub_old'] if old else P['tub'], P['hoop'], staves=28, flare=.1, base=.022, seed=seed, band=.025)
+    foot_moss(P, c, t, seed, 3); return t
 
 
-def small(P, c=(0., 0., 0.), seed=2, H=.16):
-    return tub('Basin_Small', c, .175, H, P['tub'], P['hoop'], staves=16, flare=.08, base=.02, seed=seed)
+def small(P, c=(0., 0., 0.), seed=2, H=.2, R0=.16, hoops=(.22, .74)):
+    t = tub('Basin_Small', c, R0, H, P['tub'], P['hoop'], staves=16, flare=.08, base=.02, seed=seed, hoops=hoops)
+    foot_moss(P, c, t, seed, 2); return t
+
+
+def foot_moss(P, c, t, seed, n):
+    """Olive moss in a few stave joints just above the damp foot."""
+    for k in range(n):
+        a = 1.9 + k * 2.3 + seed * .7; r = t['Rb'] + .003
+        FP.moss_patch('Basin_Moss', (c[0] + r * math.cos(a), c[1] + r * math.sin(a), c[2] + .025), (math.cos(a), math.sin(a), 0), .045, P['moss'], seed=seed * 7 + k, detail=1)
 
 
 def water(P, c, t, level):
@@ -90,7 +100,7 @@ VAR = {
     2: ('BambooLadle', '竹柄木勺', .45),
     3: ('BasinLarge', '大木盆', .62),
     4: ('BasinSmall', '小木盆', .36),
-    5: ('BasinSet', '木盆組（照三視圖）', 1.1),
+    5: ('BasinSet', '木盆組（照三視圖）', .92),
     6: ('BasinStack', '疊起來的木盆', .62),
     7: ('BasinGreens', '木盆洗菜', .62),
     8: ('BasinCloth', '木盆泡衣', .62),
@@ -121,15 +131,15 @@ def build_for(var):
             elif var == 8:
                 water(P, (0., 0., z0), t, .6); cloth_heap('Soaking_Cloth', (.02, -.02, z0 + t['Hh'] * .45), .22, .1, P['cloth'], seed=4.)
             elif var == 12:
-                water(P, (0., 0., z0), t, .5); gourd_dipper('Gourd_Dipper', (.18, .05, z0 + t['Hh'] - .03), P['gourd'], yaw=math.radians(20), tilt=math.radians(10))
+                water(P, (0., 0., z0), t, .5); gourd_dipper('Gourd_Dipper', (.05, .05, z0 + t['Hh'] * .5 + .01), P['gourd'], yaw=math.radians(20), pitch=math.radians(-14))
             col = (t['R0'], z0 + t['Hh'])
         elif var == 4:
             t = small(P); col = (t['R0'], t['Hh'])
         elif var == 5:   # the three-view: big basin with water, the gourd dipper across its rim, the small basin and the ladle beside it
-            t = big(P, (-.2, 0., 0.)); water(P, (-.2, 0., 0.), t, .45)
-            gourd_dipper('Gourd_Dipper', (-.2 + .14, .02, t['Hh'] - .045), P['gourd'], yaw=math.radians(-160), tilt=math.radians(8))
-            small(P, (.33, .05, 0.), seed=5)
-            bamboo_ladle('Ladle', (.32, -.24, 0.), P['tub'], P['culm'], yaw=math.radians(-150))
+            t = big(P, (-.2, 0., 0.)); water(P, (-.2, 0., 0.), t, .78)
+            gourd_dipper('Gourd_Dipper', (-.33, .08, t['Hh'] - .07), P['gourd'], yaw=math.radians(18), pitch=math.radians(-16), tilt=math.radians(14), s=1.1)
+            small(P, (.25, .06, 0.), seed=5, R0=.135, hoops=())
+            round_dipper('Dipper', (.18, -.057, .2), P['tub'], P['culm'], yaw=math.radians(60), lean=math.radians(62), L=.42)   # on the small basin's rim
             col = (t['R0'], t['Hh'], -.2)
         elif var == 9:
             t = tub('Basin_Handled', (0., 0., 0.), .27, .24, P['tub'], P['hoop'], staves=20, flare=.08, seed=9); ears(P, t)
@@ -161,11 +171,11 @@ def build_for(var):
 
 
 NOTES = {
-    1: '葫蘆水瓢：半個曬乾的葫蘆，圓碗形，頸子彎出來當柄、尖端略勾；長約 0.25 m。',
+    1: '葫蘆水瓢：一整顆曬乾的葫蘆，大肚子側面切開一個橢圓口當瓢（裡面是淡色的纖維、切口一圈淡綠白），葫蘆頸子直接當握柄、末端圓鈍；外皮光滑金黃。長約 0.29 m，放在地上時瓢肚和柄尾著地。',
     2: '竹柄木勺：一個小木筒（木片拼成、內有底）從筒壁靠口的地方插一支竹柄，長約 0.45 m。',
-    3: '大木盆：直徑 0.6 m、高 0.2 m，木片拼成，兩道竹箍，上寬下窄，盆底濕深色。',
-    4: '小木盆：直徑 0.35 m、高 0.16 m。',
-    5: '木盆組（照三視圖 YP17-cand-1）：大木盆裝一點水，葫蘆瓢擱在盆沿，旁邊一個小木盆和一支竹柄木勺。',
+    3: '大木盆：直徑 0.6 m、高 0.31 m，木片拼成，兩道竹箍，上寬下窄，盆底濕深色。',
+    4: '小木盆：直徑 0.32 m、高 0.2 m（高筒形）。',
+    5: '木盆組（照三視圖 YP17-cand-1）：大木盆裝水，葫蘆瓢擱在盆沿；旁邊一個高筒小木盆，一支圓碗竹柄木勺碗口朝前、竹柄斜靠在小盆口沿上。',
     6: '三個木盆疊在一起（大、中、小），舊一點。',
     7: '大木盆裝水，泡著幾把小白菜和兩根白蘿蔔。',
     8: '大木盆裝水，泡著一團深藍色的衣服。',
@@ -193,7 +203,7 @@ def register(ASSETS):
                   based_on='three-view YP17 (cand-1; the bamboo dipper after cand-2) and concept 6; materials (vh_wood, mk_mats bamboo) from art/source/village-houses-b/ (Josh)',
                   method='procedural mesh construction (art/source/a1-yard-props-c/yp17.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas')
     for var, (name, zh, span) in VAR.items():
-        hb = {1: (.2, .12, .25), 2: (.3, .1, .2), 5: (.6, .42, .4), 10: (.4, .45, .7), 12: (.4, .4, .7)}.get(var, (.42, .42, .5))
+        hb = {1: (.22, .12, .25), 2: (.3, .1, .2), 5: (.6, .5, .6), 10: (.4, .45, .7), 12: (.4, .4, .8)}.get(var, (.42, .42, .5))
         extra = {'no_collision': True} if var in (1, 2, 11) else {}
         ASSETS[f'YP17_{var:02d}_{name}'] = dict(common, zh=zh, build=build_for(var), box=((-hb[0], -hb[1], 0.), (hb[0], hb[1], hb[2])), limit=(2 * hb[0], 2 * hb[1], hb[2]),
                                                  note=NOTES[var], **extra)

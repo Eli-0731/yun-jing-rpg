@@ -5,24 +5,24 @@
   "detailObjects": [
     "YP07_14_SillTrio_Detail_Small"
   ],
-  "name_zh": "盆栽：窗台三盆（蔥、薄荷、小花）",
+  "name_zh": "盆栽：窗台三盆（蔥、紫蘇、小花）",
   "slot": "A1_QingxiVillage_PottedPlant",
-  "note": "盆栽（窗台三盆（蔥、薄荷、小花）；三視圖 YP07-cand-4）：一片短木板上三個小素燒陶盆：蔥、薄荷、小花；放窗台用。",
+  "note": "盆栽（窗台三盆（蔥、紫蘇、小花）；三視圖 YP07-cand-4）：0.95 m 長、14 mm 厚的窗台木板前緣比原先內縮 10 mm。板上依次擺著素燒紅陶蔥盆、雙峰紫蘇的深褐釉盆，以及 0.47 × 0.165 × 0.12 m 的風化木花槽。淡色蔥白露出土面，平口前有約 12–18 mm 的缺角。紫蘇峰下添有兩支短枝，朝前可見綠葉的鋸齒與分岔葉脈，間有紫紅葉背，釉盆下方露出暖色陶胎。花槽左側白花較低，右側鮭粉色花較高，短枝密生，幾枝垂過前緣。木板正面可見兩處深裂木節和淺色磨痕，底縫和角木腳留有零散苔斑。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 23836,
+      "triangles": 51530,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 11917,
+      "triangles": 25763,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 3575,
+      "triangles": 7728,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
@@ -51,77 +51,77 @@
   "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
   "origin": "footprint centre, z = 0 on the sill / ground",
   "dimensions_m": [
-    0.7072,
-    0.2771,
-    0.449
+    0.9929,
+    0.3135,
+    0.399
   ],
   "bounds_min_m": [
-    -0.3973,
-    -0.1169,
+    -0.5082,
+    -0.1738,
     0.0
   ],
   "bounds_max_m": [
-    0.3099,
-    0.1602,
-    0.449
+    0.4847,
+    0.1398,
+    0.399
   ],
   "size_limit_m": [
-    0.88,
+    1.04,
     0.5,
-    0.66
+    0.44
   ],
   "pieces": {
     "Main": {
       "dims_m": [
-        0.7072,
-        0.2771,
-        0.449
+        0.9929,
+        0.3135,
+        0.399
       ],
       "min": [
-        -0.3973,
-        -0.1169,
+        -0.5082,
+        -0.1738,
         0.0
       ],
       "max": [
-        0.3099,
-        0.1602,
-        0.449
+        0.4847,
+        0.1398,
+        0.399
       ]
     },
     "Detail_Small": {
       "dims_m": [
-        0.5473,
-        0.1763,
-        0.2734
+        0.7091,
+        0.2224,
+        0.3327
       ],
       "min": [
-        -0.2646,
-        -0.0869,
-        0.0402
+        -0.2569,
+        -0.1183,
+        0.0405
       ],
       "max": [
-        0.2827,
-        0.0894,
-        0.3136
+        0.4522,
+        0.1041,
+        0.3732
       ]
     }
   },
   "lods": {
     "Main": {
-      "LOD0": 21700,
-      "LOD1": 10849,
-      "LOD2": 3255
+      "LOD0": 45816,
+      "LOD1": 22907,
+      "LOD2": 6872
     },
     "Detail_Small": {
-      "LOD0": 2136,
-      "LOD1": 1068,
-      "LOD2": 320
+      "LOD0": 5714,
+      "LOD1": 2856,
+      "LOD2": 856
     }
   },
   "lod_totals": {
-    "LOD0": 23836,
-    "LOD1": 11917,
-    "LOD2": 3575
+    "LOD0": 51530,
+    "LOD1": 25763,
+    "LOD2": 7728
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -166,16 +166,16 @@
   ],
   "glb": "YP07_14_SillTrio_v001.glb",
   "interface": {
-    "largest_m": 0.707
+    "largest_m": 0.993
   },
   "modeling_method": "procedural mesh construction (art/source/a1-yard-props-c/yp07.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas",
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 442.1,
-        "median": 451.8,
-        "p90": 473.3,
-        "area_m2": 1.6
+        "p10": 202.0,
+        "median": 209.3,
+        "p90": 238.9,
+        "area_m2": 3.6
       },
       "inside_or_covered": null,
       "atlas_px": 1024,

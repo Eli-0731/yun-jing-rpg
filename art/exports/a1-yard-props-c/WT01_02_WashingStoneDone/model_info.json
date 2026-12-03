@@ -10,19 +10,19 @@
   "note": "洗衣石台（洗完）：同一塊石頭；搓衣板立著靠在水那一面，石上攤著三捲擰乾的布、一支搗衣棒和幾個皂角。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 19998,
+      "triangles": 23118,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 9999,
+      "triangles": 11559,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 2999,
+      "triangles": 3467,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
@@ -52,18 +52,18 @@
   "origin": "footprint centre, z = 0 on the bank; -Y faces the water",
   "dimensions_m": [
     1.6591,
-    1.2792,
-    0.5298
+    1.2904,
+    0.5715
   ],
   "bounds_min_m": [
     -0.832,
-    -0.6622,
+    -0.6734,
     0.0
   ],
   "bounds_max_m": [
     0.8272,
     0.6169,
-    0.5298
+    0.5715
   ],
   "size_limit_m": [
     1.8,
@@ -73,19 +73,19 @@
   "pieces": {
     "Main": {
       "dims_m": [
-        1.458,
-        1.1185,
-        0.5298
+        1.4926,
+        1.1751,
+        0.5715
       ],
       "min": [
-        -0.7327,
-        -0.6622,
+        -0.7417,
+        -0.6734,
         0.0
       ],
       "max": [
-        0.7254,
-        0.4563,
-        0.5298
+        0.7509,
+        0.5017,
+        0.5715
       ]
     },
     "Detail_Small": {
@@ -108,9 +108,9 @@
   },
   "lods": {
     "Main": {
-      "LOD0": 17228,
-      "LOD1": 8614,
-      "LOD2": 2584
+      "LOD0": 20348,
+      "LOD1": 10174,
+      "LOD2": 3052
     },
     "Detail_Small": {
       "LOD0": 2770,
@@ -119,9 +119,9 @@
     }
   },
   "lod_totals": {
-    "LOD0": 19998,
-    "LOD1": 9999,
-    "LOD2": 2999
+    "LOD0": 23118,
+    "LOD1": 11559,
+    "LOD2": 3467
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -186,10 +186,10 @@
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 378.3,
-        "median": 412.1,
-        "p90": 419.5,
-        "area_m2": 4.5
+        "p10": 351.6,
+        "median": 375.7,
+        "p90": 388.2,
+        "area_m2": 5.0
       },
       "inside_or_covered": null,
       "atlas_px": 1024,

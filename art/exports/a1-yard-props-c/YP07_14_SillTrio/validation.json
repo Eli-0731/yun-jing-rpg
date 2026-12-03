@@ -6,25 +6,25 @@
       "pass": true,
       "detail": {
         "min": [
-          -0.3973,
-          -0.1169,
+          -0.5082,
+          -0.1738,
           0.0
         ],
         "max": [
-          0.3099,
-          0.1602,
-          0.449
+          0.4847,
+          0.1398,
+          0.399
         ],
         "box_m": [
           [
-            -0.44,
+            -0.52,
             -0.25,
             0.0
           ],
           [
-            0.44,
+            0.52,
             0.25,
-            0.66
+            0.44
           ]
         ]
       }
@@ -35,24 +35,24 @@
       "detail": {
         "min_z": 0.0,
         "design_min_z": 0.0,
-        "largest_clamp_m": 0.00061
+        "largest_clamp_m": 6e-05
       }
     },
     {
-      "check": "size_0p3_to_0p6",
+      "check": "prop_overall_size",
       "pass": true,
       "detail": {
         "size_m": [
-          0.707,
-          0.277,
-          0.449
+          0.993,
+          0.314,
+          0.399
         ],
-        "largest_m": 0.707,
+        "largest_m": 0.993,
         "design_m": [
-          0.3,
-          0.6
+          0.94,
+          1.02
         ],
-        "note": "pack: 0.3-0.6 m per pot; YP07_14 is three small pots on one plank (up to 0.75 m)"
+        "note": "三盆共用 0.95 m 窗台木板。"
       }
     },
     {
@@ -60,22 +60,22 @@
       "pass": true,
       "detail": {
         "triangles": {
-          "LOD0": 23836,
-          "LOD1": 11917,
-          "LOD2": 3575
+          "LOD0": 51530,
+          "LOD1": 25763,
+          "LOD2": 7728
         },
         "LOD1": 0.5,
         "LOD2": 0.15,
         "per_group": {
           "Main": {
-            "LOD0": 21700,
-            "LOD1": 10849,
-            "LOD2": 3255
+            "LOD0": 45816,
+            "LOD1": 22907,
+            "LOD2": 6872
           },
           "Detail_Small": {
-            "LOD0": 2136,
-            "LOD1": 1068,
-            "LOD2": 320
+            "LOD0": 5714,
+            "LOD1": 2856,
+            "LOD2": 856
           }
         }
       }
@@ -85,17 +85,17 @@
       "pass": true,
       "detail": {
         "fbx_lod0_dims_m": [
-          0.7072,
-          0.2771,
-          0.449
+          0.9929,
+          0.3135,
+          0.399
         ],
         "blend_dims_m": [
-          0.7072,
-          0.2771,
-          0.449
+          0.9929,
+          0.3135,
+          0.399
         ],
         "tolerance_m": 0.02,
-        "max_error_m": 3e-05
+        "max_error_m": 5e-05
       }
     },
     {
@@ -125,7 +125,7 @@
       "check": "glb_written",
       "pass": true,
       "detail": {
-        "bytes": 2277800
+        "bytes": 4484680
       }
     },
     {
@@ -135,7 +135,7 @@
     }
   ],
   "all_pass": true,
-  "seconds": 164,
+  "seconds": 267,
   "not_checked": [
     "in-engine lighting and walking (see the Unity report)",
     "mobile frame rate (not measured)"

@@ -8,19 +8,19 @@
   "note": "一排收過一半的白菜：3 棵還在，3 棵割掉只剩白色菜頭和兩三片攤在土上的老葉；放法同 YP01_02。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 9542,
+      "triangles": 10766,
       "objects": 1,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 4770,
+      "triangles": 5382,
       "objects": 1,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 1430,
+      "triangles": 1614,
       "objects": 1,
       "objects_without_detail": 1,
       "materials": 1
@@ -49,55 +49,55 @@
   "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
   "origin": "footprint centre, z = 0 on the ground; crop rows: origin on the ground under the ridge centre line (place at x = -0.62, 0 or +0.62 m on YP01_01)",
   "dimensions_m": [
-    0.5,
+    0.5377,
     2.8,
-    0.5052
+    0.554
   ],
   "bounds_min_m": [
-    -0.25,
+    -0.263,
     -1.4,
     0.0
   ],
   "bounds_max_m": [
-    0.25,
+    0.2746,
     1.4,
-    0.5052
+    0.554
   ],
   "size_limit_m": [
-    0.7,
+    0.8,
     3.0,
-    0.7
+    0.8
   ],
   "pieces": {
     "Main": {
       "dims_m": [
-        0.5,
+        0.5377,
         2.8,
-        0.5052
+        0.554
       ],
       "min": [
-        -0.25,
+        -0.263,
         -1.4,
         0.0
       ],
       "max": [
-        0.25,
+        0.2746,
         1.4,
-        0.5052
+        0.554
       ]
     }
   },
   "lods": {
     "Main": {
-      "LOD0": 9542,
-      "LOD1": 4770,
-      "LOD2": 1430
+      "LOD0": 10766,
+      "LOD1": 5382,
+      "LOD2": 1614
     }
   },
   "lod_totals": {
-    "LOD0": 9542,
-    "LOD1": 4770,
-    "LOD2": 1430
+    "LOD0": 10766,
+    "LOD1": 5382,
+    "LOD2": 1614
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -144,16 +144,16 @@
       0.0,
       0.62
     ],
-    "ridge_crown_z_m": 0.2
+    "ridge_crown_z_m": 0.26
   },
   "modeling_method": "procedural mesh construction (art/source/a1-yard-props-c/yp01.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas",
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 245.9,
-        "median": 263.0,
-        "p90": 279.1,
-        "area_m2": 6.6
+        "p10": 180.9,
+        "median": 195.3,
+        "p90": 208.1,
+        "area_m2": 11.2
       },
       "inside_or_covered": null,
       "atlas_px": 1024,

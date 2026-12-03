@@ -10,19 +10,19 @@
   "note": "小木盆裝水，竹柄木勺放在盆裡。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 3830,
+      "triangles": 7574,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 1914,
+      "triangles": 3787,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 573,
+      "triangles": 1135,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
@@ -51,19 +51,19 @@
   "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
   "origin": "footprint centre, z = 0 on the ground",
   "dimensions_m": [
-    0.5323,
+    0.5212,
     0.4727,
-    0.1637
+    0.2025
   ],
   "bounds_min_m": [
-    -0.1809,
+    -0.1698,
     -0.223,
     0.0
   ],
   "bounds_max_m": [
     0.3514,
     0.2497,
-    0.1637
+    0.2025
   ],
   "size_limit_m": [
     0.84,
@@ -73,55 +73,55 @@
   "pieces": {
     "Main": {
       "dims_m": [
-        0.5258,
-        0.3826,
-        0.1637
+        0.5115,
+        0.3682,
+        0.2025
       ],
       "min": [
-        -0.1744,
-        -0.174,
+        -0.1601,
+        -0.1596,
         0.0
       ],
       "max": [
         0.3514,
         0.2086,
-        0.1637
+        0.2025
       ]
     },
     "Detail_Small": {
       "dims_m": [
-        0.4276,
+        0.4165,
         0.4727,
-        0.1236
+        0.1597
       ],
       "min": [
-        -0.1809,
+        -0.1698,
         -0.223,
         0.0
       ],
       "max": [
         0.2467,
         0.2497,
-        0.1236
+        0.1597
       ]
     }
   },
   "lods": {
     "Main": {
-      "LOD0": 2620,
-      "LOD1": 1310,
-      "LOD2": 392
+      "LOD0": 4284,
+      "LOD1": 2142,
+      "LOD2": 642
     },
     "Detail_Small": {
-      "LOD0": 1210,
-      "LOD1": 604,
-      "LOD2": 181
+      "LOD0": 3290,
+      "LOD1": 1645,
+      "LOD2": 493
     }
   },
   "lod_totals": {
-    "LOD0": 3830,
-    "LOD1": 1914,
-    "LOD2": 573
+    "LOD0": 7574,
+    "LOD1": 3787,
+    "LOD2": 1135
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -166,16 +166,16 @@
   ],
   "glb": "YP17_11_BasinSmallLadle_v001.glb",
   "interface": {
-    "span_m": 0.532
+    "span_m": 0.521
   },
   "modeling_method": "procedural mesh construction (art/source/a1-yard-props-c/yp17.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas",
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 886.3,
-        "median": 945.1,
-        "p90": 981.4,
-        "area_m2": 0.7
+        "p10": 761.8,
+        "median": 804.5,
+        "p90": 836.1,
+        "area_m2": 0.8
       },
       "inside_or_covered": null,
       "atlas_px": 1024,

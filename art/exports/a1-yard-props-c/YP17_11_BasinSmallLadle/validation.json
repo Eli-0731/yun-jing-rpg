@@ -6,14 +6,14 @@
       "pass": true,
       "detail": {
         "min": [
-          -0.1809,
+          -0.1698,
           -0.223,
           0.0
         ],
         "max": [
           0.3514,
           0.2497,
-          0.1637
+          0.2025
         ],
         "box_m": [
           [
@@ -42,7 +42,7 @@
       "check": "size_0p2_to_0p6_per_piece",
       "pass": true,
       "detail": {
-        "largest_horizontal_m": 0.532,
+        "largest_horizontal_m": 0.521,
         "design_m": 0.6,
         "note": "single pieces 0.2-0.6 m; the set and the stool add the pieces beside / under the basin"
       }
@@ -52,22 +52,22 @@
       "pass": true,
       "detail": {
         "triangles": {
-          "LOD0": 3830,
-          "LOD1": 1914,
-          "LOD2": 573
+          "LOD0": 7574,
+          "LOD1": 3787,
+          "LOD2": 1135
         },
         "LOD1": 0.5,
         "LOD2": 0.15,
         "per_group": {
           "Main": {
-            "LOD0": 2620,
-            "LOD1": 1310,
-            "LOD2": 392
+            "LOD0": 4284,
+            "LOD1": 2142,
+            "LOD2": 642
           },
           "Detail_Small": {
-            "LOD0": 1210,
-            "LOD1": 604,
-            "LOD2": 181
+            "LOD0": 3290,
+            "LOD1": 1645,
+            "LOD2": 493
           }
         }
       }
@@ -77,14 +77,14 @@
       "pass": true,
       "detail": {
         "fbx_lod0_dims_m": [
-          0.5323,
+          0.5212,
           0.4727,
-          0.1637
+          0.2025
         ],
         "blend_dims_m": [
-          0.5323,
+          0.5212,
           0.4727,
-          0.1637
+          0.2025
         ],
         "tolerance_m": 0.02,
         "max_error_m": 3e-05
@@ -117,7 +117,7 @@
       "check": "glb_written",
       "pass": true,
       "detail": {
-        "bytes": 461584
+        "bytes": 761504
       }
     },
     {
@@ -127,7 +127,7 @@
     }
   ],
   "all_pass": true,
-  "seconds": 272,
+  "seconds": 232,
   "not_checked": [
     "in-engine lighting and walking (see the Unity report)",
     "mobile frame rate (not measured)"

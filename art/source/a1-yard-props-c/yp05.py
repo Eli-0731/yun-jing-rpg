@@ -9,7 +9,7 @@ Origin: footprint centre, z = 0 on the ground; long axis X, -Y is the front.
 import math, random
 from mathutils import Vector
 from ti_core import S, cyl, sphere, lathe, socket
-from cr_parts import rbox, between, xlash, lash, rope, set_attr_list
+from cr_parts import rbox, between, xlash, lash, set_attr_list, set_float
 import fr_parts as FP
 import ti_mats as tm
 import cr_mats as cm
@@ -18,21 +18,131 @@ import vh_wood as vw
 import vh_court as vc
 
 H = .45                      # seat top
-ST = .085                    # seat thickness
-LEG = (.066, .078)           # leg section (across x, across y)
-SPLAY_X, SPLAY_Y = .05, .035 # how far each foot sits outside its top
+ST = .105                    # seat thickness (a heavy slab, as the three-view)
+LEG = (.097, .1)           # leg section (across x, across y)
+SPLAY_X, SPLAY_Y = .06, .035 # how far each foot sits outside its top
 V = {}
+
+
+def _madd(g, a, b, c):
+    return g.math('ADD', g.math('MULTIPLY', a, b), c)
+
+
+def _wood_finish(m, kind, old=False):
+    g = tm.G(m)
+    color_in = g.n['OUT_COLOR'].inputs[0]
+    rough_in = g.n['OUT_ROUGH'].inputs[0]
+    color = color_in.links[0].from_socket
+    pos, z, up, xyz = vw._p(g)
+    x, y = xyz.outputs['X'], xyz.outputs['Y']
+    grain, _ = tm._grain_coords(g)
+    streak = g.noise(g.vmath('MULTIPLY', grain, (8., 120., 120.)), 1., 3, .66)
+    fibre = g.noise(g.vmath('MULTIPLY', grain, (21., 310., 310.)), 1., 2, .6)
+    rub = g.attr('bench_rub', 'Fac')
+    rough = rough_in.links[0].from_socket
+    if kind == 'seat':
+        hx, hy, split = vw._sep(g, g.attr('bench_span'))
+        xn = g.math('DIVIDE', x, hx)
+        yn = g.math('DIVIDE', y, hy)
+        top = g.maprange(up, .25, .92)
+        broken_color = g.ramp(streak, [(.23, (.075, .033, .015)), (.48, (.18, .085, .04)), (.73, (.34, .18, .082))])
+        if old:
+            broken_color = g.mix(.62, broken_color, (.19, .152, .113))
+        color = g.mix(.33, color, broken_color)
+        fire = g.noise(g.vmath('MULTIPLY', grain, (14., 61., 61.)), 1., 4, .61)
+        front_grain = g.math('MULTIPLY', g.maprange(up, .65, .03), g.maprange(fire, .42, .72))
+        color = g.mix(g.math('MULTIPLY', front_grain, .82), color, (.084, .033, .015) if not old else (.069, .047, .032))
+        oxidized = g.ramp(fire, [(.20, (.098, .040, .018)), (.52, (.207, .089, .039)), (.77, (.35, .172, .073))])
+        if old:
+            oxidized = g.mix(.58, oxidized, (.17, .136, .106))
+        color = g.mix(g.math('MULTIPLY', top, .51), color, oxidized)
+        patches = []
+        for center, offset in ((-.47, -.11), (.46, .08)):
+            d = g.vmath('LENGTH', vw._vec(g, g.math('MULTIPLY', g.math('SUBTRACT', xn, center), 3.9),
+                                         g.math('MULTIPLY', g.math('SUBTRACT', yn, offset), .91), 0.))
+            d = g.math('ADD', d, _madd(g, g.noise(pos, 18., 3, .62), .48, -.24))
+            patches.append(g.maprange(d, 1.08, .20))
+        polished = g.math('MULTIPLY', top, g.math('MAXIMUM', *patches))
+        honey = g.ramp(streak, [(.28, (.40, .202, .076)), (.72, (.68, .42, .187))])
+        if old:
+            honey = g.mix(.58, honey, (.29, .213, .125))
+        color = g.mix(g.math('MULTIPLY', polished, .88), color, honey)
+        rough = _madd(g, polished, -.265, g.maprange(fibre, 0., 1., .608, .692))
+
+        # The front check follows the corner and tapers out across the end grain.
+        end = g.maprange(xn, .89, .984)
+        around = g.math('MULTIPLY', end, g.math('MAXIMUM', 0., g.math('ADD', y, hy)))
+        run = g.math('ADD', g.math('SUBTRACT', x, hx), around)
+        jitter = _madd(g, g.noise(pos, 57., 2, .55), .004, -.002)
+        line_z = g.math('ADD', g.maprange(run, -.40, .17, H - ST * .43, H - ST * .78), jitter)
+        front = g.math('MAXIMUM', end, g.maprange(yn, -.83, -.98))
+        seam = _check_mask(g, run, g.math('SUBTRACT', z, line_z), -.40, .165, .0031)
+        branch_z = g.math('ADD', line_z, g.maprange(run, -.29, -.13, .013, 0.))
+        branch = _check_mask(g, run, g.math('SUBTRACT', z, branch_z), -.30, -.124, .00165)
+        check = g.math('MULTIPLY', g.math('MULTIPLY', split, front), g.math('MAXIMUM', seam, branch))
+    elif kind == 'tenon':
+        u, v, _ = vw._sep(g, g.attr('tenon_coord'))
+        ring_r = g.vmath('LENGTH', vw._vec(g, g.math('SUBTRACT', u, .22), g.math('ADD', v, .14), 0.))
+        rings = g.maprange(g.math('SINE', _madd(g, ring_r, 21., g.math('MULTIPLY', streak, 3.))), -.65, .86)
+        sawn = g.mix(g.math('MULTIPLY', rings, .46), (.47, .236, .1), (.15, .068, .024))
+        color = g.mix(g.maprange(up, .28, .94), color, sawn)
+        check = 0.
+    elif kind == 'leg':
+        olive = g.noise(g.vmath('MULTIPLY', pos, (64., 64., 25.)), 1., 3, .65)
+        stain_top = g.maprange(g.noise(pos, 31., 2, .55), .25, .72, .060, .090)
+        below = g.maprange(g.math('SUBTRACT', stain_top, z), 0., .035)
+        stain = g.math('MULTIPLY', below, g.maprange(olive, .35, .66))
+        olive_color = g.ramp(olive, [(.30, (.076, .069, .025)), (.72, (.17, .17, .060))])
+        color = g.mix(g.math('MULTIPLY', stain, .91), color, olive_color)
+        rub = g.math('MULTIPLY', rub, g.maprange(z, .104, .018))
+        grain_loss = g.maprange(streak, .53, .74)
+        color = g.mix(g.math('MULTIPLY', grain_loss, .53), color, (.093, .040, .017) if not old else (.068, .042, .022))
+        check = 0.
+    else:
+        marks = []
+        for center, span, height in ((-.41, .18, .146), (-.10, .105, .158), (.32, .16, .145)):
+            line = _madd(g, g.noise(pos, 63., 2, .6), .003, height - .0015)
+            marks.append(_check_mask(g, x, g.math('SUBTRACT', z, line), center - span / 2, center + span / 2, .0018))
+        check = g.math('MAXIMUM', g.math('MAXIMUM', marks[0], marks[1]), marks[2])
+    scuff = g.math('MULTIPLY', rub, g.maprange(fibre, .32, .66, .43, 1.))
+    pale = (.46, .30, .157) if old else (.58, .37, .164)
+    color = g.mix(scuff, color, pale)
+    color = g.mix(g.math('MULTIPLY', check, .88), color, (.048, .020, .009))
+    g.link(color, color_in)
+    g.link(rough, rough_in)
+    if kind in ('seat', 'leg', 'stretcher'):
+        normal = next(n for n in g.n if n.type == 'BSDF_PRINCIPLED').inputs['Normal']
+        base = normal.links[0].from_socket
+        base.node.inputs['Strength'].default_value = .38
+        base.node.inputs['Distance'].default_value = .0019
+        heights = g.math('SUBTRACT', _madd(g, streak, .57, g.math('MULTIPLY', fibre, .27)), check)
+        g.link(g.bump(heights, .68, .0025, normal=base), normal)
+    return m
+
+
+def _check_mask(g, along, across, start, end, width):
+    tip = g.math('MINIMUM', g.maprange(along, start, start + .085), g.maprange(along, end, end - .065))
+    half_width = g.math('MULTIPLY', tip, width)
+    d = g.math('SUBTRACT', half_width, g.math('ABSOLUTE', across))
+    return g.math('MULTIPLY', tip, g.maprange(d, 0., .0011))
 
 
 def palette():
     P = {}
-    P['seat'] = vw.old_wood('Bench_Seat', (.085, .028, .009), (.36, .13, .04), weather=(.3, .15, .065), grey=.04, ground_h=0., checks=.8, wear=.75, sheen=.35)
-    P['seat_old'] = vw.old_wood('Bench_Seat_Old', (.075, .045, .026), (.25, .155, .085), weather=(.2, .17, .13), grey=.4, ground_h=0., checks=1.5, wear=.8, sheen=.3)
-    P['leg'] = vw.old_wood('Bench_Leg', (.065, .022, .008), (.28, .1, .032), weather=(.24, .12, .055), grey=.05, ground_h=.12, checks=.8, wear=.5)
-    P['leg_old'] = vw.old_wood('Bench_Leg_Old', (.055, .034, .02), (.19, .12, .07), weather=(.17, .15, .12), grey=.45, ground_h=.16, checks=1.3, wear=.55)
-    P['new'] = vw.old_wood('Bench_New_Wood', (.13, .085, .045), (.33, .23, .13), weather=(.22, .2, .16), grey=.1, ground_h=.08, checks=.3, wear=.35)
+    for suffix, old in (('', False), ('_old', True)):
+        dark, light = ((.088, .054, .033), (.27, .17, .098)) if old else ((.13, .045, .016), (.36, .135, .048))
+        weather = (.22, .18, .127) if old else (.25, .125, .062)
+        for part, wear in (('seat', .56), ('leg', .58), ('stretcher', .66)):
+            mat = vw.old_wood('Bench_' + part.title() + suffix, dark, light, weather=weather,
+                              grey=.38 if old else .12, ground_h=0., period=.025 if part == 'seat' else .041,
+                              checks=1.45 if part == 'seat' else 1.8, wear=wear)
+            P[part + suffix] = _wood_finish(mat, part, old)
+    P['new'] = vw.old_wood('Bench_New_Wood', (.13, .085, .045), (.33, .23, .13), weather=(.22, .2, .16), grey=.1, ground_h=0., checks=.3, wear=.35)
+    P['leg_new'] = _wood_finish(vw.old_wood('Bench_Replacement_Leg', (.13, .085, .045), (.33, .23, .13),
+                                           weather=(.22, .2, .16), grey=.1, ground_h=0., checks=.3, wear=.35), 'leg')
     P['wedge'] = vw.old_wood('Bench_Wedge', (.035, .022, .013), (.09, .055, .03), grey=.1, ground_h=0.)
-    P['tenon'] = vw.old_wood('Bench_Tenon', (.045, .018, .007), (.17, .07, .025), grey=.05, ground_h=0., wear=.6, sheen=.2)
+    P['tenon'] = _wood_finish(vw.old_wood('Bench_Tenon', (.18, .073, .026), (.43, .222, .09),
+                                         grey=.08, ground_h=0., wear=.82), 'tenon')
     P['twine'] = mm.hemp('Hemp_Twine', (.2, .14, .065), twist=220.0)
     P['moss'] = cm.moss_tuft('Foot_Moss', soft=True)
     P['grass'] = cm.weed_leaf('Foot_Grass', (.03, .06, .02), (.1, .17, .045), (.2, .24, .07))
@@ -48,19 +158,84 @@ def palette():
 
 
 # ------------------------------------------------------------------ the bench
+def _ramp(a, b, x):
+    return min(1., max(0., (x - a) / (b - a)))
+
+
+def _nick(x, center, span):
+    return max(0., 1. - abs(x - center) / span)
+
+
+def _tenon(P, R, top, index):
+    rise, corner, angle, tilt, width, depth = (
+        (.030, .0028, -.17, .057, .063, .069),
+        (.025, .0021, .12, -.052, .061, .064),
+        (.034, .0027, .24, -.071, .060, .072),
+        (.028, .0024, -.10, .049, .066, .065),
+    )[index]
+    z0 = H - ST - .004
+    z1 = H + rise
+    mid = (z0 + z1) / 2
+    tx, ty = top.x, top.y
+
+    def trim(q):
+        q.z += q.y * tilt + q.x * .027
+
+    o = rbox('Tenon', (tx, ty, mid), (width, depth, z1 - z0), P['tenon'], r=corner,
+             amp=.00065, taper=(.94, .91), skew=(.003 * (index - 1.5), -.002),
+             div=.012, warp=trim, seed=R.randrange(99), group='Main', grain='z')
+    set_attr_list(o, 'tenon_coord', [tuple((v.co.x / (width / 2), v.co.y / (depth / 2), 0.)) for v in o.data.vertices])
+    shift = .003 * (index - 1.5)
+    rbox('Tenon_Wedge', (tx + shift, ty - .002, z1 + .0004), (.005, depth * .84, .003),
+         P['wedge'], r=.0008, amp=.00035, warp=trim, rot=(0., 0., angle),
+         seed=R.randrange(99), group='Main', detail=1)
+
+
 def bench(P, R, L, old=False, mend=False, crack=False, two=False):
-    W = .3 if L > 1.5 else .28
+    W = .34 if L > 1.5 else .3
     inset = .17 if L > 1.5 else .13
     seat_m = P['seat_old'] if old else P['seat']; leg_m = P['leg_old'] if old else P['leg']
     zt = H - ST / 2
-    def sag(q, L=L):                             # a slight dip in the middle where people sit, the ends a hair proud
-        t = q.x / (L / 2); q.z -= .004 * (1 - t * t) * (q.z > 0)
+    nicks = ((-.74, -1, .036, .004), (-.38, -1, .027, .0055), (.05, -1, .033, .0065),
+             (.64, -1, .024, .0035), (-.53, 1, .033, .0045), (.29, 1, .028, .006))
+
+    def slab(name, p, length, width, single):
+        half_w = width / 2
+        def wear(q):
+            t = q.x / (length / 2)
+            q.z -= .004 * (1 - t * t) * (q.z > 0)
+            for center, side, span, depth in nicks:
+                edge = _ramp(half_w - .046, half_w, side * q.y) * _ramp(.012, .042, q.z)
+                t0 = center * length / 2
+                cut = depth * _nick(q.x, t0, span) * edge
+                q.y -= side * cut
+                q.z -= cut * (.65 + .25 * (q.x > t0))
+            if single and not crack:
+                end = _ramp(.89, .984, t)
+                run = q.x - length / 2 + end * max(0., q.y + half_w)
+                line = ST * (.07 - .35 * _ramp(-.40, .17, run))
+                depth = .004 * _ramp(-.40, -.315, run) * _ramp(.165, .1, run)
+                bite = depth * max(0., 1. - abs(q.z - line) / .018)
+                q.y += bite * (1. - end) * _ramp(-half_w * .83, -half_w, q.y)
+                q.x -= bite * end
+
+        o = rbox(name, p, (length, width, ST), seat_m, r=.026 if single else .013,
+                 amp=.004 if single else .002, freq=4., chips=4 if old else 2,
+                 seed=R.randrange(999), div=.017, warp=wear, group='Main')
+        set_attr_list(o, 'bench_span', [(L / 2, W / 2, float(single and not crack))] * len(o.data.vertices))
+        def rubbed(q):
+            side = -1 if q.y < 0. else 1
+            run = max((_nick(q.x, c * length / 2, span * 2.8) for c, sy, span, d in nicks if sy == side), default=0.)
+            edge = _ramp(half_w - .041 - .008 * run, half_w - .021, abs(q.y))
+            return edge * _ramp(.027 - .013 * run, .047, q.z) * (.29 + .70 * run)
+        set_float(o, 'bench_rub', rubbed)
+
     if two:                                      # two planks side by side, a 6 mm gap
         for k, sy in enumerate((-1, 1)):
-            rbox(f'Seat_Plank_{k}', (R.uniform(-.006, .006), sy * (W / 4 + .002), zt), (L + R.uniform(-.02, .01), W / 2 - .006, ST), seat_m, r=.013, amp=.002, freq=4.,
-                 chips=2, seed=R.randrange(999), div=.05, warp=sag, group='Main')
+            slab(f'Seat_Plank_{k}', (R.uniform(-.006, .006), sy * (W / 4 + .002), zt),
+                 L + R.uniform(-.02, .01), W / 2 - .006, False)
     else:
-        rbox('Seat', (0., 0., zt), (L, W, ST), seat_m, r=.016, amp=.0025, freq=4., chips=3 if old else 1, seed=R.randrange(999), div=.05, warp=sag, group='Main')
+        slab('Seat', (0., 0., zt), L, W, True)
     if crack:                                    # a split run in from one end, held by two butterfly keys inlaid across it
         x0 = L / 2 - .32
         rbox('Seat_Crack', (x0 + .16, -.02, H - .002), (.34, .004, .012), P['wedge'], r=.001, seed=3, group='Main', detail=1)
@@ -69,20 +244,20 @@ def bench(P, R, L, old=False, mend=False, crack=False, two=False):
             bw = .05; pts = [(-bw / 2, -.022), (bw / 2, -.022), (bw * .2, 0.), (bw / 2, .022), (-bw / 2, .022), (-bw * .2, 0.)]
             extrude_profile('Seat_Key', [(px, py) for px, py in pts], .006, P['new'], plane='xy', p=(x, -.02, H - .0015), rot=(0, 0, math.pi / 2),
                             group='Main', detail=1)
+    if not two and not crack:
+        rbox('Seat_Split_Top', (-L / 2 + .09, .03, H - .0005), (.16, .0035, .003), P['wedge'], r=.001, seed=5, group='Main', detail=1)
     legs = []
     for sx in (-1, 1):
         for sy in (-1, 1):
             top = Vector((sx * (L / 2 - inset), sy * (W / 2 - .06), H - ST))
             foot = Vector((top.x + sx * SPLAY_X, top.y + sy * SPLAY_Y, 0.))
-            m = P['new'] if (mend and sx > 0 and sy < 0) else leg_m
+            m = P['leg_new'] if (mend and sx > 0 and sy < 0) else leg_m
             a = foot; b = top + (top - foot).normalized() * .012                      # the leg shoulders 1.2 cm into the seat underside
-            between(f'Leg_{"LR"[sx > 0]}{"FB"[sy > 0]}', tuple(a), tuple(b), LEG[0], LEG[1], m, r=.009, amp=.0015, chips=2 if old else 1,
-                    seed=R.randrange(999), div=.05, group='Main', flat='')
-            # its tenon runs on up through the seat and stands 1 cm proud of the top (rounded by hands), darker end grain, a wedge driven across it
-            tx, ty = top.x + sx * SPLAY_X * ST / (H - ST) * .5, top.y + sy * SPLAY_Y * ST / (H - ST) * .5
-            rbox('Tenon', (tx, ty, H - ST / 2 + .005), (LEG[0] * .62, LEG[1] * .7, ST + .01), P['tenon'], r=.0045, amp=.001, seed=R.randrange(99),
-                 group='Main', grain='z')
-            rbox('Tenon_Wedge', (tx, ty, H + .0105), (.007, LEG[1] * .72, .003), P['wedge'], r=.0012, seed=R.randrange(99), group='Main', detail=1)
+            leg = between(f'Leg_{"LR"[sx > 0]}{"FB"[sy > 0]}', tuple(a), tuple(b), *LEG, m, r=.009, amp=.0019,
+                          chips=2 if old else 1, seed=R.randrange(999), div=.016, group='Main')
+            set_float(leg, 'bench_rub', lambda q: .94 * _ramp(.026, .045, abs(q.y)) * _ramp(.027, .046, abs(q.z)))
+            center = top + (top - foot) * (ST / (H - ST) * .5)
+            _tenon(P, R, center, len(legs))
             legs.append((sx, sy, foot, top))
     # stretchers: across each leg pair low down, and one long one along the middle tenoned through the cross ones
     zs, zl = .13, .15
@@ -92,13 +267,17 @@ def bench(P, R, L, old=False, mend=False, crack=False, two=False):
         a = p[0] + (p[0] - p[1]).normalized() * .02; b = p[1] + (p[1] - p[0]).normalized() * .02
         between(f'Stretcher_End_{sx}', tuple(a), tuple(b), .04, .045, leg_m, r=.007, amp=.0015, chips=1, seed=R.randrange(999), div=.05, group='Main')
     xe = L / 2 - inset + SPLAY_X * (1 - zs / (H - ST)) + .025
-    between('Stretcher_Long', (-xe, 0., zl), (xe, 0., zl + R.uniform(-.004, .004)), .035, .045, leg_m, r=.007, amp=.0015, chips=1, seed=R.randrange(999), div=.06, group='Main')
+    long_m = P['stretcher_old'] if old else P['stretcher']
+    rail = between('Stretcher_Long', (-xe, 0., zl), (xe, 0., zl + R.uniform(-.004, .004)), .04, .056, long_m,
+                   r=.007, amp=.0018, chips=1, seed=R.randrange(999), div=.019, group='Main')
+    set_float(rail, 'bench_rub', lambda q: _ramp(.009, .018, abs(q.y)) * _ramp(.013, .025, q.z)
+              * (.65 + .28 * math.sin(q.x * 21. + .7) ** 2))
     if mend:   # the cracked long stretcher bound with hemp at its middle
         xlash('Stretcher_Lash', (.08, 0., zl), (1, 0, 0), .028, (0, 0, 1), .028, .0035, P['twine'], seg=4, step=.02)
         lash('Stretcher_Bind', (.05, 0., zl), (1, 0, 0), .027, .06, .0035, P['twine'], turns=7, seg=4, step=.02)
     # a little moss and grass at the feet of the old ones
     for sx, sy, foot, top in legs:
-        if old:
+        if old or (sx + sy) % 4 == 0:
             FP.moss_patch('Foot_Moss', (foot.x - sx * LEG[0] / 2 - .002 * sx, foot.y, .04), (sx, 0, 0), .03, P['moss'], seed=R.randrange(99), detail=1)
         if old or R.random() < .4:
             FP.grass_tuft('Foot_Grass', (foot.x + sx * .04, foot.y + sy * .03, .0), R.randint(3, 5), R.uniform(.06, .12), P['grass'], R, lean=.4, detail=2, spread=.02)
@@ -204,8 +383,9 @@ def checks(aid, check, cfg):
     return {'seat_top_m': H, 'length_m': L}
 
 
-NOTE = ('木長凳（{zh}；三視圖 YP05-cand-2）：長 {L} m、坐面高 0.45 m。單塊厚坐板（{tw}），上面中間磨亮、略凹，邊緣磨圓；兩對方腳往外八字斜，'
-        '腳的榫頭穿過坐板、頂上看得到榫頭和一道楔子；每對腳之間一根短橫撐，中間一根長橫撐穿過短橫撐。{ex}')
+NOTE = ('木長凳（{zh}；三視圖 YP05-cand-2）：長 {L} m、坐面高 0.45 m。坐板（{tw}）略凹，上面有兩處磨亮，圓邊局部有 3–7 mm 缺口；兩對方腳往外八字斜，'
+        '腳底 6–9 cm 有斑駁的橄欖色痕跡。四個榫頭穿過坐板，露出約 25–34 mm，各有一道楔線；每對腳之間一根短橫撐，'
+        '中間的長橫撐穿過短橫撐，上緣磨亮並有短乾裂。{ex}')
 EX = {1: '', 2: '', 3: '舊一點：木色偏灰、乾裂多、腳下長苔和草。', 4: '舊一點：木色偏灰、乾裂多、腳下長苔和草。',
       5: '右前腳換過一支新木（顏色淺），長橫撐裂了用麻繩綁住。', 6: '舊；坐板一端裂開，嵌了兩個蝴蝶榫拉住。', 7: '一端放一個竹盤曬著乾辣椒。',
       8: '舊；放著一個竹簍，裡面是帶葉的白蘿蔔。', 9: '舊；放著一頂斗笠和一塊折好的藍布。', 10: '坐面是兩片並排的木板（中間 6 mm 縫）。'}
@@ -220,4 +400,4 @@ def register(ASSETS):
     for var, (name, zh, L, kw, extra) in VAR.items():
         hx = L / 2 + SPLAY_X + .06
         ASSETS[f'YP05_{var:02d}_{name}'] = dict(common, zh='木' + zh, build=build_for(var), box=((-hx, -.3, 0.), (hx, .3, .8)), limit=(2 * hx, .6, .8),
-                                                 note=NOTE.format(zh=zh, L=L, tw='兩片' if kw.get('two') else '約 8.5 cm 厚', ex=EX[var]))
+                                                 note=NOTE.format(zh=zh, L=L, tw='兩片' if kw.get('two') else '約 10.5 cm 厚', ex=EX[var]))

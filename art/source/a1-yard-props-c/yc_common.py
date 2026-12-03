@@ -8,6 +8,23 @@ from mathutils import Vector, noise
 from ti_core import mesh
 from cr_parts import set_attr_list
 import ti_mats as tm
+import ti_core
+
+
+def _grain_attrs_with_staves():
+    """ti_core.write_grain_attributes gives every part one random tone (part_rand); a staved tub is one mesh, so afterwards each stave
+    gets its own value from the list the tub stored on the object (o['stave_rand']), and the staves read as separate boards."""
+    _grain_attrs_with_staves.orig()
+    for o in ti_core.S['parts']:
+        sr = o.get('stave_rand') if o.type == 'MESH' else None
+        if sr is not None and len(sr) == len(o.data.vertices):
+            o.data.attributes['part_rand'].data.foreach_set('value', list(sr))
+
+
+if not getattr(ti_core.write_grain_attributes, 'staves', False):
+    _grain_attrs_with_staves.orig = ti_core.write_grain_attributes; _grain_attrs_with_staves.staves = True
+    ti_core.write_grain_attributes = _grain_attrs_with_staves
+    import ti_pipeline; ti_pipeline.write_grain_attributes = _grain_attrs_with_staves
 
 
 def smooth(a, b, x):
@@ -149,21 +166,22 @@ def tub_profile(R0, Hh, flare=.1, base=.022, wall=.018):
             (Rib + (Ri0 - Rib) * .5, (Hh + base) * .5), (Rib, base + .004), (Rib - .006, base), (.004, base)]
 
 
-def tub(name, c, R0, Hh, mat, hoop, staves=18, flare=.1, base=.022, seed=0, hoops=(.22, .74), group='Main', detail=0, n=None):
-    """A staved wooden tub (washing basin): staves with seams and a little hand-made unevenness, two split-bamboo hoops."""
-    from ti_core import torus
-    R = random.Random(seed); off = [R.uniform(-.0012, .0012) for _ in range(staves)]; top = [R.uniform(-.003, .002) for _ in range(staves)]
+def tub(name, c, R0, Hh, mat, hoop, staves=18, flare=.1, base=.022, seed=0, hoops=(.22, .74), group='Main', detail=0, n=None, band=.018, seam_d=.007,
+        overlap=-math.pi / 2 + .45, xtie=False):
+    """A staved wooden tub (washing basin): staves with deep seams, uneven tops and a little hand-made unevenness, held by two flat
+    split-bamboo bands (band = the band's height, about 5 mm proud of the staves) whose overlapping ends show at angle `overlap`."""
+    from cr_parts import rbox
+    R = random.Random(seed); off = [R.uniform(-.0015, .0015) for _ in range(staves)]; top = [R.uniform(-.007, .003) for _ in range(staves)]
     prof = tub_profile(R0, Hh, flare, base)
     c = Vector(c)
     def rfn(r, z, a, v):
         k = (a / math.tau * staves) % staves; i = int(k); fr = k - i
-        seam = math.exp(-(min(fr, 1 - fr) / .035) ** 2)
-        if r > .02 and z > .004: r += off[i] - .0022 * seam
+        seam = math.exp(-(min(fr, 1 - fr) / .055) ** 2)
+        if r > .02 and z > .004: r += off[i] - seam_d * seam
         return r
     acc = Acc()
-    def fn_wrap(u, v):
-        return None
-    revolve(acc, c, prof, n or staves * 4, rfn)
+    n = n or staves * 8                           # eight columns a stave, so the V seam between staves is really cut
+    revolve(acc, c, prof, n, rfn)
     # uneven stave tops: lift the rim rows by each stave's own amount
     for j, (r, z) in enumerate(prof):
         if abs(z - Hh) < .0065:
@@ -172,10 +190,29 @@ def tub(name, c, R0, Hh, mat, hoop, staves=18, flare=.1, base=.022, seed=0, hoop
                 a = k / (n or staves * 4) * staves
                 x, y, zz = acc.V[idx]; acc.V[idx] = (x, y, zz + top[int(a) % staves])
     o = acc.build(name, mat, recalc=True, group=group, grain='z', detail=detail)
+    tone = [R.random() for _ in range(staves)]
+    if len(o.data.vertices) == len(acc.V):
+        o['stave_rand'] = [tone[int(((math.atan2(y - c.y, x - c.x) / math.tau) % 1.) * staves) % staves] for x, y, z in acc.V]
     Rb = R0 * (1 - flare)
     for h in hoops:
-        z = Hh * h; rr = Rb + (R0 - Rb) * z / Hh + .004
-        torus(name + '_Hoop', (c.x, c.y, c.z + z), rr, .0055, hoop, major=max(32, staves * 3), minor=5, group=group, detail=max(detail, 1), grain='z')
+        z = Hh * h; rr = Rb + (R0 - Rb) * z / Hh; bh = band
+        hb = Acc()
+        rnd = [(rr - .002 + bh * .42 * math.cos(t), bh / 2 * math.sin(t)) for t in [math.pi * (i / 8 - .5) for i in range(9)]]   # a round split culm
+        revolve(hb, (c.x, c.y, c.z + z), rnd + [rnd[0]], max(48, staves * 3))
+        hb.build(name + '_Hoop', hoop, recalc=True, group=group, detail=max(detail, 1), grain='z')
+        ao = overlap + (.35 if h > .5 and not xtie else 0.)   # the band's two ends lap over each other here (tied laps line up on the front)
+        rbox(name + '_Hoop_Lap', (c.x + math.cos(ao) * (rr + .0065), c.y + math.sin(ao) * (rr + .0065), c.z + z), (.05, .004, bh * .86), hoop, r=.0015,
+             rot=(0, 0, ao + math.pi / 2), group=group, detail=max(detail, 1))
+        if xtie:                                     # a cane X-tie over the lap, as on the WT01 three-view
+            for sg in (-1, 1):
+                rbox(name + '_Hoop_Tie', (c.x + math.cos(ao) * (rr + .008), c.y + math.sin(ao) * (rr + .008), c.z + z), (.05, .004, .006), hoop, r=.0018,
+                     rot=(0, sg * .62, ao + math.pi / 2), group=group, detail=max(detail, 1))
+        for k in range(1, 4):                        # cane lashings binding the band at a few points round it: three or four thin turns each
+            al = ao + k * math.tau / 4 + .2 * (h > .5)
+            for j in range(3 + (k == 2)):
+                aj = al + (j - 1.5) * .0075 / rr
+                rbox(name + '_Hoop_Lash', (c.x + math.cos(aj) * (rr + .0062), c.y + math.sin(aj) * (rr + .0062), c.z + z), (.0045, .004, bh * 1.3), hoop, r=.0016,
+                     rot=(0, 0, aj + math.pi / 2), group=group, detail=max(detail, 1))
     return dict(R0=R0, Hh=Hh, Rb=Rb, base=base, inner=lambda z: Rb - .018 + (R0 - Rb) * z / Hh)
 
 
@@ -186,29 +223,128 @@ def disc(acc, c, r, z, bump=0., seed=0., n=28, rings=4, dome=0.):
                     n, rings, closed_u=True)
 
 
-def gourd_dipper(name, c, mat, yaw=0., s=1., tilt=0., group='Main', detail=0):
-    """Half a dried bottle gourd: a round shell bowl (open on top) and its neck curving out and up as the handle, a little hook at the tip."""
+def gourd_mat(name, slot='Main'):
+    """A dried bottle gourd cut open as a dipper: smooth satin golden-yellow skin with faint mottling outside, pale cream fibrous flesh
+    inside with yellower patches, a cream band on the cut edge. Inside / outside / edge come from the face normal against the gourd's
+    own axis (the per-vertex attribute 'gax' holds the nearest point on that axis)."""
+    m, g = tm._new(name, slot)
+    P = g.geo('Position'); N = g.geo('Normal')
+    radial = g.vmath('NORMALIZE', g.vmath('SUBTRACT', P, g.attr('gax')))
+    d = g.vmath('DOT_PRODUCT', N, radial)
+    inner = g.maprange(d, -.05, -.35)
+    edge = g.math('SUBTRACT', 1., g.maprange(g.math('ABSOLUTE', d), .12, .38))
+    mott = g.noise(P, 9., 3, .5); fine = g.noise(P, 90., 2, .5)
+    skin = g.ramp(g.math('ADD', g.math('MULTIPLY', mott, .75), g.math('MULTIPLY', fine, .25)),
+                  [(.3, (.5, .26, .04)), (.52, (.64, .38, .07)), (.75, (.74, .48, .11))])
+    fib = g.noise(g.vmath('MULTIPLY', P, (40., 40., 160.)), 1., 3, .6)
+    patch = g.maprange(g.noise(P, 16., 2, .5), .5, .64)
+    flesh = g.ramp(fib, [(.35, (.58, .48, .28)), (.6, (.74, .65, .44)), (.8, (.8, .73, .54))])
+    flesh = g.mix(g.math('MULTIPLY', patch, .7), flesh, (.62, .45, .14))
+    col = g.mix(inner, skin, flesh)
+    col = g.mix(edge, col, (.8, .74, .54))
+    rough = g.math('ADD', .34, g.math('MULTIPLY', inner, .5))
+    tm._finish(g, col, rough, 0.0, g.bump(g.math('ADD', g.math('MULTIPLY', fib, inner), g.math('MULTIPLY', fine, .2)), .25, .001), spec=.45)
+    return m
+
+
+def gourd_dipper(name, c, mat, yaw=0., s=1., tilt=0., pitch=math.radians(12), group='Main', detail=0):
+    """A whole dried bottle gourd made into a dipper: the big round bulb is cut open by a plane through its top (tipped a little toward
+    the bulb's far end), the waist, the small bulb and the tapering neck make the handle, which ends in a short dry stem. pitch tips the
+    handle down so a dipper left on the ground rests on its bulb and handle; c is where its lowest point sits."""
     from mathutils import Matrix
-    M = Matrix.Translation(Vector(c)) @ Matrix.Rotation(yaw, 4, 'Z') @ Matrix.Rotation(tilt, 4, 'X') @ Matrix.Diagonal((s, s, s, 1.))
-    acc = Acc(); Rb = .085
-    prof = [(.004, .0), (.045, .004), (.075, .02), (.088, .045), (.086, .068), (.081, .075), (.077, .07), (.078, .048), (.066, .022), (.04, .01), (.004, .008)]
-    revolve(acc, (0, 0, 0), prof, 28)
-    pts = [Vector((Rb * .78, 0, .055)), Vector((.13, 0, .07)), Vector((.18, 0, .1)), Vector((.21, 0, .14)), Vector((.215, 0, .17)), Vector((.2, 0, .185)), Vector((.188, 0, .175))]
-    acc.tube(pts, [.032, .022, .016, .013, .011, .009, .007], sides=8)
+    R = .075
+    prof = [(-1., .005), (-.95, .31), (-.8, .6), (-.5, .87), (-.2, .98), (.1, .99), (.4, .9), (.65, .72), (.85, .52), (1., .38),
+            (1.1, .3), (1.2, .32), (1.35, .41), (1.53, .44), (1.72, .4), (1.92, .3), (2.15, .22), (2.45, .17), (2.8, .14), (3.05, .125),
+            (3.15, .1), (3.2, .065), (3.23, .055), (3.38, .05), (3.42, .03), (3.435, .005)]
+    prof = [(x * R, r * R) for x, r in prof]
+    def rad(x):                                       # Catmull-Rom through the profile: a smooth skin, no flat steps
+        for i in range(len(prof) - 1):
+            if x <= prof[i + 1][0]: break
+        p0, p1, p2, p3 = (prof[max(0, i - 1)], prof[i], prof[i + 1], prof[min(len(prof) - 1, i + 2)])
+        t = (x - p1[0]) / (p2[0] - p1[0])
+        r = .5 * (2 * p1[1] + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t * t + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t ** 3)
+        return max(.0005, r)
+    h = lambda x: .28 * R + .3 * x                     # the cut plane z = h(x): high on the handle side, lower toward the far end
+    def phi(x):
+        r = rad(x); return math.acos(max(-1., min(1., h(x) / r))) if r > h(x) and x < R * 1.1 else 0.
+    x0, x1 = prof[0][0], prof[-1][0]
+    xs = [x0 + (x1 - x0) * k / 2000 for k in range(2001)]
+    ends = [xs[k] for k in range(1, 2001) if (phi(xs[k]) > 0) != (phi(xs[k - 1]) > 0)]
+    dens = lambda x: 1. + sum(9. * math.exp(-((x - e) / (.06 * R)) ** 2) for e in ends)
+    cum = [0.]
+    for k in range(1, 2001): cum.append(cum[-1] + dens(xs[k]))
+    NV = 96
+    def x_of(v):                                      # rows packed tight where the rim closes, so its ends stay round
+        t = v * cum[-1]; k = min(2000, max(1, next((i for i in range(1, 2001) if cum[i] >= t), 2000)))
+        f = (t - cum[k - 1]) / max(1e-9, cum[k] - cum[k - 1]); return xs[k - 1] + (xs[k] - xs[k - 1]) * f
+    XS = [x_of(j / NV) for j in range(NV + 1)]
+    acc = Acc()
+    def fn(u, v):
+        x = XS[round(v * NV)]; r = rad(x); ph = phi(x)
+        a = ph + u * (math.tau - 2 * ph)                  # angle from the top (+z); the opening is the sector |a| < phi
+        return Vector((x, r * math.sin(a), r * math.cos(a)))
+    acc.grid(fn, 32, NV)
+    key, idx, V, C = {}, [], [], []                    # weld the seam of the uncut rings, so the skin shades as one surface
+    for v, cc in zip(acc.V, acc.C):
+        k = tuple(round(q, 7) for q in v)
+        if k not in key: key[k] = len(V); V.append(v); C.append(cc)
+        idx.append(key[k])
+    F = []
+    for f in acc.F:
+        g = [idx[i] for i in f]; g = [q for n, q in enumerate(g) if q not in g[:n]]
+        if len(g) >= 3: F.append(tuple(g))
+    acc.V, acc.C, acc.F = V, C, F
+    M = Matrix.Rotation(yaw, 4, 'Z') @ Matrix.Rotation(tilt, 4, 'X') @ Matrix.Rotation(pitch, 4, 'Y') @ Matrix.Diagonal((s, s, s, 1.))
     acc.V = [tuple(M @ Vector(v)) for v in acc.V]
-    return acc.build(name, mat, group=group, detail=detail, grain='z', recalc=False)
+    off = Vector(c) - Vector((0., 0., min(v[2] for v in acc.V) - .002 * s))
+    acc.V = [tuple(Vector(v) + off) for v in acc.V]
+    o = acc.build(name, mat, solid=.004 * s, group=group, detail=detail, grain='x')
+    p0 = M @ Vector((0., 0., 0.)) + off; d = (M.to_3x3() @ Vector((1., 0., 0.))).normalized()
+    # the nearest axis point, but the bulb's own centre over its far half, so the round far end still reads as skin
+    set_attr_list(o, 'gax', [tuple(p0 + d * max(0., d.dot(Vector(v.co) - p0))) for v in o.data.vertices])
+    return o
 
 
-def bamboo_ladle(name, c, cup_mat, handle_mat, yaw=0., s=1., group='Main', detail=0):
+def bamboo_ladle(name, c, cup_mat, handle_mat, yaw=0., s=1., group='Main', detail=0, lift=0.):
     """A wooden dipper (cand-2 of YP17): a small staved cup with a bamboo handle pushed through its wall near the rim."""
     from mathutils import Matrix
     from cr_parts import pole
-    M = Matrix.Translation(Vector(c)) @ Matrix.Rotation(yaw, 4, 'Z') @ Matrix.Diagonal((s, s, s, 1.))
+    M = Matrix.Rotation(yaw, 4, 'Z') @ Matrix.Rotation(-lift, 4, 'Y') @ Matrix.Diagonal((s, s, s, 1.))   # lift: handle raised, leaning on something
     acc = Acc(); revolve(acc, (0, 0, 0), tub_profile(.05, .085, .04, .012, .009), 24)
     acc.V = [tuple(M @ Vector(v)) for v in acc.V]
+    dz = -min(v[2] for v in acc.V)                  # the tipped cup still stands on the ground
+    M = Matrix.Translation(Vector(c) + Vector((0, 0, dz))) @ M
+    acc.V = [(x + c[0], y + c[1], z + c[2] + dz) for x, y, z in acc.V]
     o = acc.build(name + '_Cup', cup_mat, recalc=True, group=group, detail=detail, grain='z')
     a = M @ Vector((.02, 0, .062)); b = M @ Vector((.4, 0, .13))
     pole(name + '_Handle', tuple(a), tuple(b), .011 * s, .01 * s, handle_mat, node_gap=.16, seed=3, seg=8, group=group, detail=detail)
+    return o
+
+
+def round_dipper(name, rest, cup_mat, handle_mat, yaw=0., lean=math.radians(62), L=.52, Rc=.078, roll=None, group='Main', detail=0):
+    """The dipper of the YP17 three-view (cand-1): a round turned wooden bowl with a bamboo handle socketed into its rim, stood on the
+    bowl's edge and leaning back so the handle rests on a rim at `rest` (x, y, z); the bowl's mouth faces the viewer.
+    yaw: the direction the handle leans toward; lean: the handle's angle above the ground."""
+    from mathutils import Matrix
+    from cr_parts import pole, lash
+    D = Rc * .62                                     # bowl depth
+    prof = [(.004, 0.), (Rc * .45, .004), (Rc * .78, D * .3), (Rc * .97, D * .72), (Rc, D), (Rc - .007, D + .001), (Rc - .009, D * .75),
+            (Rc * .74, D * .38), (Rc * .4, D * .2), (.004, D * .17)]
+    acc = Acc(); revolve(acc, (0, 0, 0), prof, 28)
+    # bowl axis local z -> -y (mouth toward the viewer), then the whole dipper tipped back so the handle (local +z after that) leans to yaw
+    roll = -yaw if roll is None else roll          # turned about its handle so the mouth still faces the viewer (-Y)
+    M = Matrix.Rotation(yaw, 4, 'Z') @ Matrix.Rotation(math.pi / 2 - lean, 4, 'Y') @ Matrix.Rotation(roll, 4, 'Z') @ Matrix.Rotation(math.pi / 2, 4, 'X')
+    acc.V = [tuple(M @ Vector(v)) for v in acc.V]
+    a0 = M @ Vector((0., Rc - .004, D * .55)); a1 = a0 + (M.to_3x3() @ Vector((0., 1., 0.))) * L
+    dz = -min(v[2] for v in acc.V)
+    t = (rest[2] - .012 - (a0.z + dz)) / max(1e-6, (a1.z - a0.z))           # where the handle's underside meets the rim it leans on
+    q = a0 + (a1 - a0) * t
+    off = Vector((rest[0] - q.x, rest[1] - q.y, dz))
+    acc.V = [(x + off.x, y + off.y, z + off.z) for x, y, z in acc.V]
+    o = acc.build(name + '_Bowl', cup_mat, recalc=True, group=group, detail=detail, grain='z')
+    a0 += off; a1 += off
+    pole(name + '_Handle', tuple(a0 + (a1 - a0).normalized() * .004), tuple(a1), .012, .011, handle_mat, node_gap=.17, seed=3, seg=8, group=group, detail=detail)
+    lash(name + '_Binding', tuple(a0 + (a1 - a0).normalized() * .03), tuple((a1 - a0).normalized()), .014, .03, .0025, handle_mat, turns=5, seg=4, step=.02)
     return o
 
 

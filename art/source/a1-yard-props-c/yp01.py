@@ -3,14 +3,14 @@
 Work pack: one 2 x 3 m plot (ridges, Chinese cabbage, spring onions, bean seedlings on bamboo supports); the three crops can be swapped;
 the bamboo supports are A-frames. Three-view: art/references/YP01/ (picked candidate in prompt.txt).
 
-Swappable crops: YP01_01 is the earth alone, three rounded ridges along Y with their crowns at x = -0.62, 0, +0.62 m (z = 0.17 m). Each
+Swappable crops: YP01_01 is the earth alone, three rounded ridges along Y with their crowns at x = -0.62, 0, +0.62 m (z = 0.26 m). Each
 crop row (YP01_02 - _07) is its own piece, origin on the ground under the ridge centre line, and carries a thin hilled-soil cap that
 follows the ridge exactly and sits 4-9 mm proud of it, so any row drops onto any ridge (place it at x = -0.62, 0 or +0.62 m on the bed)
 and hides the bare ridge under it. YP01_08 is the whole plot as in the three-view (cabbage, spring onions, beans), for quick placing.
 Origin: footprint centre, z = 0 on the ground. Long axis Y.
 """
 import math, random
-from mathutils import Vector
+from mathutils import Vector, Quaternion
 from ti_core import S, cyl, socket
 from cr_parts import pole, xlash, rope
 import fr_parts as FP
@@ -21,7 +21,7 @@ from yc_common import Acc, smooth, nz, veg_leaf, stalk
 
 BW, BL = 2.0, 3.0                 # bed width (X) and length (Y)
 RX = (-.62, 0., .62)              # ridge centre lines
-BASE, RID = .06, .14              # furrow floor and ridge rise (crown at BASE + RID = 0.20)
+BASE, RID = .06, .2               # furrow floor and ridge rise (crown at BASE + RID = 0.26)
 RHW = .285                        # ridge half width
 REND = (1.2, 1.37)                # ridges round off between these |y|
 CAPW = .25                        # crop cap half width
@@ -38,7 +38,7 @@ def ridge(d, y):
 
 
 def bed_h(x, y):
-    m = min(BW / 2 - abs(x), BL / 2 - abs(y)) - .03 * abs(nz(x * 2.2, y * 2.2, 4.1))
+    m = min(BW / 2 - abs(x), BL / 2 - abs(y)) - .05 * abs(nz(x * 2.2, y * 2.2, 4.1))
     edge = smooth(0., .09, m)
     d = min((x - c for c in RX), key=abs)
     pr = math.cos(math.pi / 2 * min(abs(d) / RHW, 1.)) ** .85
@@ -93,7 +93,7 @@ def crown(y):
 # ------------------------------------------------------------------ crops
 def cabbage(acc_o, acc_i, P, R, c, s=1.):
     """Napa cabbage: an upright oblong head of wrapped pale leaves with thick white stalks, ringed by spreading outer leaves."""
-    c = Vector(c); H, Rh = .3 * s, .082 * s
+    c = Vector(c); H, Rh = .3 * s, .14 * s
     g0 = R.uniform(0, math.tau)
     for k in range(7):                                  # head: wrapped leaves, outer ones larger
         sk = .8 + .2 * k / 6; th0 = g0 + k * 2.4; span = 2.3
@@ -105,14 +105,14 @@ def cabbage(acc_o, acc_i, P, R, c, s=1.):
             r = Rh * sk * pr * (1 - .07 * (2 * u - 1) ** 2) + .012 * s * v ** 3 * math.sin(u * 17 + k) + .004 * s * math.sin(v * 21 + u * 5 + k)
             return c + Vector((math.cos(th) * r, math.sin(th) * r, v * Hk))
         acc_i.grid(fn, 6, 6)
-    for k in range(8):                                  # outer leaves: the inner ones hug the head, the outer ones flop out
-        a = g0 + k * math.tau / 8 * 2.9 + R.uniform(-.2, .2); d = Vector((math.cos(a), math.sin(a), 0)); sd = Vector((-d.y, d.x, 0))
-        Lo = R.uniform(.22, .29) * s * (1 + .08 * (k % 2)); W = R.uniform(.09, .11) * s; f0 = .12 + .05 * k + R.uniform(-.04, .04); f1 = R.uniform(.45, .85) + .06 * k
+    for k in range(11):                                 # outer leaves: the inner ones hug the head, the outer ones flop out
+        a = g0 + k * math.tau / 11 * 2.9 + R.uniform(-.2, .2); d = Vector((math.cos(a), math.sin(a), 0)); sd = Vector((-d.y, d.x, 0))
+        Lo = R.uniform(.24, .31) * s * (1 + .08 * (k % 2)); W = R.uniform(.18, .22) * s * R.uniform(.88, 1.12); f0 = (.04 if k < 3 else .1 + .037 * k) + R.uniform(-.04, .04); f1 = R.uniform(.45, .85) + .06 * k
         b0 = c + d * Rh * .5 + Vector((0, 0, .005))
         def spine(v, b0=b0, d=d, Lo=Lo, f0=f0, f1=f1):
             ang = f0 + f1 * v
             return b0 + d * (Lo * (v * math.sin(f0) + .5 * v * v * (math.sin(ang) - math.sin(f0)))) + Vector((0, 0, Lo * (v * math.cos(f0) - .5 * v * v * (math.cos(f0) - math.cos(ang)))))
-        acc_o.leaf(spine, sd, lambda v, W=W: W * math.sin(math.pi * (.1 + .84 * v)) ** .6, nu=4, nv=6, cup=.45, ruffle=.012 * s, seed=R.uniform(0, 9))
+        acc_o.leaf(spine, sd, lambda v, W=W: W * math.sin(math.pi * (.1 + .84 * v)) ** .6, nu=4, nv=6, cup=.45, ruffle=.018 * s, seed=R.uniform(0, 9))
 
 
 def young_cabbage(acc, P, R, c, s=1.):
@@ -158,22 +158,22 @@ def trellis(P, R, x0, sprouts=False):
     """A-frame bean supports along the ridge: pairs of thin bamboo poles from both sides of the ridge, crossed and tied near the top,
     one ridge pole laid in the crossings; climbing beans wound up the poles (or, sprouts=True, only young bean sprouts at the feet)."""
     ys = [-1.2 + i * .4 for i in range(7)]
-    zc, half = 1.18, .2                          # crossing height, pole foot offset from the ridge centre
+    zc, half = 1.18, .37                         # crossing height, pole foot offset from the ridge centre
     tops = []
     for i, y in enumerate(ys):
         y += R.uniform(-.02, .02); feet = []
         for sx in (-1, 1):
             fx = x0 + sx * half + R.uniform(-.015, .015); fz = cap_h(fx - x0, y) - .06
-            top = Vector((x0 - sx * .085, y + R.uniform(-.01, .01), zc + .13 + R.uniform(-.03, .03)))
+            top = Vector((x0 - sx * .033, y + R.uniform(-.01, .01), zc + .13 + R.uniform(-.03, .06)))   # crossing at about zc
             foot = Vector((fx, y, fz))
-            pole(f'Bean_Pole_{i}{sx}', tuple(foot), tuple(top), .0125, .009, P['culm'], node_gap=.32, seed=R.randrange(999), seg=6, group='Wood')
+            pole(f'Bean_Pole_{i}{sx}', tuple(foot), tuple(top), .022, .015, P['culm'], node_gap=.32, seed=R.randrange(999), seg=6, group='Wood')
             feet.append((foot, top))
         cpt = Vector((x0, y, zc))
         a1 = (feet[0][1] - feet[0][0]).normalized(); a2 = (feet[1][1] - feet[1][0]).normalized()
-        xlash(f'Bean_Lash_{i}', tuple(cpt), tuple(a1), .0125, tuple(a2), .0125, .003, P['twine'], seg=4, step=.02)
+        xlash(f'Bean_Lash_{i}', tuple(cpt), tuple(a1), .022, tuple(a2), .022, .0048, P['twine'], seg=4, step=.02)
         tops.append((y, feet))
     rz = zc + .03
-    pole('Bean_Ridge_Pole', (x0 + .005, ys[0] - .22, rz), (x0 - .005, ys[-1] + .22, rz + .01), .013, .011, P['culm'], node_gap=.38, seed=5, seg=7, group='Wood')
+    pole('Bean_Ridge_Pole', (x0 + .005, ys[0] - .22, rz), (x0 - .005, ys[-1] + .22, rz + .01), .021, .017, P['culm'], node_gap=.38, seed=5, seg=7, group='Wood')
     vine, leaves, sp = Acc(), Acc(), Acc()
     for y, feet in tops:
         for foot, top in feet:
@@ -197,11 +197,25 @@ def trellis(P, R, x0, sprouts=False):
                 t = k / 20 * top_t; a = ph + t * turns * math.tau
                 pts.append(foot + ax * (Lp * t) + (u_ * math.cos(a) + w_ * math.sin(a)) * .017)
             vine.tube(pts, [.0028] * 20 + [.0012], sides=3, cap=False)
-            for k in range(1, 20):
-                if R.random() < .15 + .3 * k / 20: continue
+            for k in range(3, 20):     # (none in the lowest stretch: the wider-set feet would push those leaves into the soil)
+                if R.random() < .02 + .06 * k / 20 or (k + 5 * (y > 0) + int(foot.x * 7)) % 13 == 4: continue   # a few bare stretches of pole
                 b0 = pts[k]; out = (b0 - (foot + ax * ax.dot(b0 - foot))).normalized()
-                d = (out * .8 + Vector((0, 0, -.25)) + Vector((R.uniform(-.3, .3), R.uniform(-.3, .3), 0))).normalized()
-                Ll = R.uniform(.075, .11) * (1.15 - .35 * k / 20)
+                for side in ((0., 1.25 if k % 2 else -1.25, -2.3 if k % 2 else 2.3) if k > 5 else (0., 1.25 if k % 2 else -1.25)):          # a leaf on each side of the node, the vine reads leafy
+                    o2 = Quaternion(ax, side) @ out
+                    d = (o2 * .8 + Vector((0, 0, -.25)) + Vector((R.uniform(-.3, .3), R.uniform(-.3, .3), 0))).normalized()
+                    Ll = R.uniform(.105, .14) * (1.15 - .3 * k / 20) * (1. if side == 0. else .85)
+                    sd = d.cross(Vector((0, 0, 1))).normalized()
+                    leaves.leaf(lambda v, b0=b0, d=d, Ll=Ll: b0 + d * (Ll * v) + Vector((0, 0, .01 * math.sin(math.pi * v))), sd,
+                                lambda v, Ll=Ll: Ll * .5 * math.sin(math.pi * min(.06 + v, 1.) ** .72), nu=2, nv=4, cup=.25, ruffle=.002, seed=k + side)
+    if not sprouts:          # a few runners have reached the ridge pole and trail along it, their leaves hanging down between the frames
+        for i in range(len(ys) - 1):
+            if R.random() < .08: continue
+            y0_ = ys[i] + R.uniform(.02, .08); y1_ = y0_ + R.uniform(.25, .38)
+            pts = [Vector((x0 + .022 * math.sin(k * 1.7 + i), y0_ + (y1_ - y0_) * k / 10, rz + .018 + .012 * math.sin(k * 1.3 + i))) for k in range(11)]
+            vine.tube(pts, [.0026] * 10 + [.0012], sides=3, cap=False)
+            for k in range(1, 10):
+                b0 = pts[k]; a = R.uniform(0, math.tau)
+                d = Vector((math.cos(a) * .7, math.sin(a) * .35, -.6)).normalized(); Ll = R.uniform(.09, .125)
                 sd = d.cross(Vector((0, 0, 1))).normalized()
                 leaves.leaf(lambda v, b0=b0, d=d, Ll=Ll: b0 + d * (Ll * v) + Vector((0, 0, .01 * math.sin(math.pi * v))), sd,
                             lambda v, Ll=Ll: Ll * .5 * math.sin(math.pi * min(.06 + v, 1.) ** .72), nu=2, nv=4, cup=.25, ruffle=.002, seed=k)
@@ -238,12 +252,12 @@ def row(P, R, x0, kind):
 # ------------------------------------------------------------------ build
 def palette():
     P = {}
-    P['soil'] = cm.packed_earth('Garden_Soil', dark=(.026, .012, .006), light=(.085, .04, .019), rough=.9, crumb=1., wet_top=-1., wet_low=-1.1,
+    P['soil'] = cm.packed_earth('Garden_Soil', dark=(.022, .013, .007), light=(.07, .042, .024), rough=.9, crumb=1., wet_top=-1., wet_low=-1.1,
                                 dry_low=.17, dry_top=.26, strata_amt=0.)
     P['stone'] = cm.stone('Edge_Stone', light=(.13, .12, .1), dark=(.055, .05, .042), ochre=(.2, .16, .11), moss=.8, lichen=.4, crack=.4)
     P['grass'] = cm.weed_leaf('Edge_Weed', (.03, .06, .02), (.1, .17, .045), (.2, .24, .07))
-    P['cabbage'] = veg_leaf('Cabbage_Leaf', (.5, .53, .38), (.11, .29, .07), (.065, .2, .065), rib=(.55, .58, .44), rib_w=.08, rim=(.2, .38, .06), crinkle=1.2, spots=.25)
-    P['heart'] = veg_leaf('Cabbage_Heart', (.58, .6, .45), (.3, .46, .1), (.17, .36, .05), rib=(.62, .63, .5), rib_w=.09, crinkle=1.3)
+    P['cabbage'] = veg_leaf('Cabbage_Leaf', (.2, .31, .07), (.09, .24, .03), (.05, .17, .02), rib=(.3, .37, .13), rib_w=.07, rim=(.17, .3, .03), crinkle=1.2, spots=.25, rough=.72)
+    P['heart'] = veg_leaf('Cabbage_Heart', (.24, .33, .08), (.16, .29, .045), (.1, .23, .03), rib=(.33, .39, .14), rib_w=.08, crinkle=1.3, rough=.7)
     P['stump'] = stalk('Cabbage_Stump', (.45, .44, .3), (.55, .56, .42), (.62, .62, .5), rough=.6)
     P['scallion'] = stalk('Scallion_Leaf', (.42, .45, .3), (.06, .17, .03), (.07, .2, .04), rough=.4)
     P['scallion_w'] = stalk('Scallion_Base', (.3, .26, .18), (.46, .47, .37), (.3, .4, .17), rough=.45)
@@ -265,7 +279,7 @@ def collision_bed():
 
 
 def collision_trellis(Vv, F, x0):
-    FP.hull_loft(Vv, F, [[(x0 - .22, -1.45, z), (x0 + .22, -1.45, z), (x0 + .22, 1.45, z), (x0 - .22, 1.45, z)] for z in (0., 1.3)])
+    FP.hull_loft(Vv, F, [[(x0 - .39, -1.45, z), (x0 + .39, -1.45, z), (x0 + .39, 1.45, z), (x0 - .39, 1.45, z)] for z in (0., 1.3)])
 
 
 def build_for(var):
@@ -296,22 +310,23 @@ def checks(aid, check, cfg):
     xs = RX if kind in ('bed', 'plot') else (0.,)
     tops = []
     for x in xs:
-        h = cast((x + .2, 0., 3.), (0, 0, -1)) if kind != 'bed' else cast((x, 0., 3.), (0, 0, -1))
+        yp = .2 if kind in ('beans', 'sprouts') or (kind == 'plot' and x == RX[2]) else 0.   # between two A-frames (one stands at y = 0)
+        h = cast((x + .2, yp, 3.), (0, 0, -1)) if kind != 'bed' else cast((x, 0., 3.), (0, 0, -1))
         tops.append(round(h[0].z, 3) if h else None)
     if kind == 'bed':
         ok = all(t is not None and abs(t - (BASE + RID)) < .02 for t in tops)
         check('ridge_crowns_at_x_-0p62_0_0p62', ok, {'crown_z_m': tops, 'design_m': BASE + RID, 'tolerance_m': .02})
     else:
         # beside the plants (0.2 m off the centre line) the probe lands on the cap: it must lie on top of the bare ridge, within 1.5 cm
-        ref = [round(ridge(.2, 0.), 3)] * len(xs)
+        ref = [round(ridge(.2, .2), 3)] * len(xs)
         ok = all(t is not None and -.002 < t - r < .03 for t, r in zip(tops, ref))
         check('crop_cap_on_ridge', ok, {'cap_z_at_0p2_m': tops, 'bare_ridge_z_m': ref, 'note': 'the cap rims sit 4 mm under the bare ridge, its crown 9 mm over it'})
     return {'ridge_x_m': list(RX), 'ridge_crown_z_m': round(BASE + RID, 3)}
 
 
 NOTES = {
-    1: '菜圃的土（三條空壟）：2 × 3 m，沿長邊三條圓頂的壟（中線 x = −0.62、0、+0.62 m，壟頂 0.20 m），壟溝有土塊，四周不規則地斜到地面；邊上小石、雜草。作物是另外的件，可以放到任一條壟上（壟上有 Socket_Ridge_L／C／R）。',
-    2: '一排白菜（6 棵）：直立的長圓形包心白菜，白色厚梗、淡綠起皺的葉，外圈 8 片葉子（內圈貼著菜頭、外圈往外攤）；放在 YP01_01 的任一條壟上（原點在壟中線下的地面，自帶一層培土蓋住空壟）。',
+    1: '菜圃的土（三條空壟）：2 × 3 m，沿長邊三條圓頂的壟（中線 x = −0.62、0、+0.62 m，壟頂 0.26 m），壟溝有土塊，四周不規則地斜到地面；邊上小石、雜草。作物是另外的件，可以放到任一條壟上（壟上有 Socket_Ridge_L／C／R）。',
+    2: '一排白菜（6 棵）：直立的長圓形包心白菜，白色厚梗、淡綠起皺的葉，外圈 11 片葉子（內圈貼著菜頭、外圈往外攤）；放在 YP01_01 的任一條壟上（原點在壟中線下的地面，自帶一層培土蓋住空壟）。',
     3: '一排蔥（9 叢）：每叢 18–24 根中空的蔥葉，白色蔥白，大多直立、少數尖端垂下；放法同 YP01_02。',
     4: '一排豆苗竹支架（A 字形）：7 對細竹竿從壟的兩側插入、在 1.18 m 處交叉綁麻繩，上面擱一根橫竿；豆藤繞著竹竿往上爬，心形葉。放法同 YP01_02；這一排有碰撞（竹架擋路）。',
     5: '一排白菜苗（8 棵）：剛種下的小白菜，6–7 片小葉攤開；放法同 YP01_02。',
@@ -332,10 +347,10 @@ def register(ASSETS):
     for var in range(1, 9):
         kind = VAR[var][0]
         if kind in ('bed', 'plot'):
-            box = ((-1.1, -1.6, 0.), (1.1, 1.6, 1.5 if kind == 'plot' else .4)); lim = (2.2, 3.2, 1.5 if kind == 'plot' else .4)
+            box = ((-1.2, -1.6, 0.), (1.2, 1.6, 1.5 if kind == 'plot' else .4)); lim = (2.4, 3.2, 1.5 if kind == 'plot' else .4)
         elif kind in ('beans', 'sprouts'):
-            box = ((-.3, -1.5, 0.), (.3, 1.5, 1.45)); lim = (.6, 3.0, 1.45)
+            box = ((-.56, -1.5, 0.), (.56, 1.5, 1.45)); lim = (1.12, 3.0, 1.45)
         else:
-            box = ((-.35, -1.5, 0.), (.35, 1.5, .7)); lim = (.7, 3.0, .7)
+            box = ((-.4, -1.5, 0.), (.4, 1.5, .8)); lim = (.8, 3.0, .8)
         extra = {} if kind in ('bed', 'plot', 'beans', 'sprouts') else {'no_collision': True}
         ASSETS[f'YP01_0{var}_{NAMES[var]}'] = dict(common, zh=ZH[var], build=build_for(var), box=box, limit=lim, note=NOTES[var], **extra)

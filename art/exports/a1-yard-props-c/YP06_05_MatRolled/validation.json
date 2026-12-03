@@ -6,14 +6,14 @@
       "pass": true,
       "detail": {
         "min": [
-          -1.0,
+          -1.0043,
           -0.1288,
           0.0
         ],
         "max": [
-          1.0,
+          1.0043,
           0.1885,
-          0.2451
+          0.2574
         ],
         "box_m": [
           [
@@ -35,14 +35,14 @@
       "detail": {
         "min_z": 0.0,
         "design_min_z": 0.0,
-        "largest_clamp_m": 0.01229
+        "largest_clamp_m": 0
       }
     },
     {
       "check": "roll_2m",
       "pass": true,
       "detail": {
-        "roll_length_m": 2.0,
+        "roll_length_m": 2.009,
         "design_m": 2.0
       }
     },
@@ -51,17 +51,17 @@
       "pass": true,
       "detail": {
         "triangles": {
-          "LOD0": 9136,
-          "LOD1": 4568,
-          "LOD2": 1368
+          "LOD0": 16098,
+          "LOD1": 8048,
+          "LOD2": 2412
         },
         "LOD1": 0.5,
         "LOD2": 0.15,
         "per_group": {
           "Main": {
-            "LOD0": 8676,
-            "LOD1": 4338,
-            "LOD2": 1300
+            "LOD0": 15638,
+            "LOD1": 7818,
+            "LOD2": 2344
           },
           "Detail_Small": {
             "LOD0": 460,
@@ -76,17 +76,17 @@
       "pass": true,
       "detail": {
         "fbx_lod0_dims_m": [
-          2.0,
+          2.0086,
           0.3173,
-          0.2451
+          0.2574
         ],
         "blend_dims_m": [
-          2.0,
+          2.0086,
           0.3173,
-          0.2451
+          0.2574
         ],
         "tolerance_m": 0.02,
-        "max_error_m": 3e-05
+        "max_error_m": 4e-05
       }
     },
     {
@@ -117,7 +117,7 @@
       "check": "glb_written",
       "pass": true,
       "detail": {
-        "bytes": 754416
+        "bytes": 1284540
       }
     },
     {
@@ -127,7 +127,7 @@
     }
   ],
   "all_pass": true,
-  "seconds": 105,
+  "seconds": 177,
   "not_checked": [
     "in-engine lighting and walking (see the Unity report)",
     "mobile frame rate (not measured)"

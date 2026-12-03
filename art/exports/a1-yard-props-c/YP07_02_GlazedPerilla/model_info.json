@@ -7,22 +7,22 @@
   ],
   "name_zh": "盆栽：釉陶盆種紫蘇",
   "slot": "A1_QingxiVillage_PottedPlant",
-  "note": "盆栽（釉陶盆種紫蘇；三視圖 YP07-cand-4）：深褐釉陶盆（圓肚、短頸，釉到下半截一條不規則的線，底部露胎），高 0.30 m，種紫蘇（大葉、葉背帶紫）；土面看得到。",
+  "note": "盆栽（釉陶盆種紫蘇；三視圖 YP07-cand-4）：深褐釉陶盆（前緣有缺角，肩部光亮釉面帶冷色斑，盆身下方約四分之一斑駁露出暖色陶胎，盆腳有苔痕），高 0.30 m，種紫蘇（雙峰高低錯落，朝前葉面可見鋸齒與分岔葉脈，翻起的葉片露出紫紅葉背）；土面看得到。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 6576,
+      "triangles": 16238,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 3288,
+      "triangles": 8118,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 984,
+      "triangles": 2462,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
@@ -51,77 +51,77 @@
   "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
   "origin": "footprint centre, z = 0 on the sill / ground",
   "dimensions_m": [
-    0.33,
-    0.33,
-    0.5672
+    0.5101,
+    0.4959,
+    0.6527
   ],
   "bounds_min_m": [
-    -0.165,
-    -0.165,
+    -0.2512,
+    -0.2353,
     0.0
   ],
   "bounds_max_m": [
-    0.165,
-    0.165,
-    0.5672
+    0.2589,
+    0.2606,
+    0.6527
   ],
   "size_limit_m": [
-    0.72,
-    0.5,
-    0.66
+    0.68,
+    0.68,
+    0.67
   ],
   "pieces": {
     "Main": {
       "dims_m": [
-        0.33,
-        0.33,
-        0.5672
+        0.5101,
+        0.4959,
+        0.6527
       ],
       "min": [
-        -0.165,
-        -0.165,
+        -0.2512,
+        -0.2353,
         0.0
       ],
       "max": [
-        0.165,
-        0.165,
-        0.5672
+        0.2589,
+        0.2606,
+        0.6527
       ]
     },
     "Detail_Small": {
       "dims_m": [
-        0.1718,
-        0.2307,
-        0.2873
+        0.361,
+        0.3644,
+        0.3315
       ],
       "min": [
-        -0.0871,
-        -0.1204,
-        0.2565
+        -0.1881,
+        -0.176,
+        0.2726
       ],
       "max": [
-        0.0847,
-        0.1103,
-        0.5438
+        0.1728,
+        0.1884,
+        0.6041
       ]
     }
   },
   "lods": {
     "Main": {
-      "LOD0": 6252,
-      "LOD1": 3126,
-      "LOD2": 936
+      "LOD0": 14912,
+      "LOD1": 7456,
+      "LOD2": 2236
     },
     "Detail_Small": {
-      "LOD0": 324,
-      "LOD1": 162,
-      "LOD2": 48
+      "LOD0": 1326,
+      "LOD1": 662,
+      "LOD2": 226
     }
   },
   "lod_totals": {
-    "LOD0": 6576,
-    "LOD1": 3288,
-    "LOD2": 984
+    "LOD0": 16238,
+    "LOD1": 8118,
+    "LOD2": 2462
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -166,16 +166,16 @@
   ],
   "glb": "YP07_02_GlazedPerilla_v001.glb",
   "interface": {
-    "largest_m": 0.567
+    "largest_m": 0.653
   },
   "modeling_method": "procedural mesh construction (art/source/a1-yard-props-c/yp07.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas",
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 692.3,
-        "median": 727.4,
-        "p90": 762.2,
-        "area_m2": 1.1
+        "p10": 393.5,
+        "median": 417.3,
+        "p90": 437.2,
+        "area_m2": 2.4
       },
       "inside_or_covered": null,
       "atlas_px": 1024,

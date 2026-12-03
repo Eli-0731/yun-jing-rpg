@@ -10,19 +10,19 @@
   "note": "盆栽（木盆種小花；三視圖 YP07-cand-4）：木片拼成、兩道竹箍的木盆（直徑 0.34 m），種白色和粉紅色的五瓣小花；土面看得到。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 18556,
+      "triangles": 13970,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 9278,
+      "triangles": 6984,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 2782,
+      "triangles": 2093,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
@@ -51,77 +51,77 @@
   "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
   "origin": "footprint centre, z = 0 on the sill / ground",
   "dimensions_m": [
-    0.3502,
-    0.3502,
-    0.3326
+    0.3423,
+    0.3429,
+    0.3422
   ],
   "bounds_min_m": [
-    -0.1751,
-    -0.1751,
+    -0.1711,
+    -0.1718,
     0.0
   ],
   "bounds_max_m": [
-    0.1751,
-    0.1751,
-    0.3326
+    0.1711,
+    0.1711,
+    0.3422
   ],
   "size_limit_m": [
     0.72,
-    0.5,
+    0.56,
     0.66
   ],
   "pieces": {
     "Main": {
       "dims_m": [
-        0.3397,
-        0.3394,
-        0.3326
+        0.3412,
+        0.3418,
+        0.3422
       ],
       "min": [
-        -0.1701,
-        -0.17,
+        -0.1708,
+        -0.1718,
         0.0
       ],
       "max": [
-        0.1696,
-        0.1694,
-        0.3326
+        0.1703,
+        0.1701,
+        0.3422
       ]
     },
     "Detail_Small": {
       "dims_m": [
-        0.3502,
-        0.3502,
-        0.2829
+        0.3423,
+        0.3423,
+        0.2957
       ],
       "min": [
-        -0.1751,
-        -0.1751,
-        0.0476
+        -0.1711,
+        -0.1711,
+        0.0411
       ],
       "max": [
-        0.1751,
-        0.1751,
-        0.3304
+        0.1711,
+        0.1711,
+        0.3368
       ]
     }
   },
   "lods": {
     "Main": {
-      "LOD0": 16160,
-      "LOD1": 8080,
-      "LOD2": 2424
+      "LOD0": 9824,
+      "LOD1": 4912,
+      "LOD2": 1473
     },
     "Detail_Small": {
-      "LOD0": 2396,
-      "LOD1": 1198,
-      "LOD2": 358
+      "LOD0": 4146,
+      "LOD1": 2072,
+      "LOD2": 620
     }
   },
   "lod_totals": {
-    "LOD0": 18556,
-    "LOD1": 9278,
-    "LOD2": 2782
+    "LOD0": 13970,
+    "LOD1": 6984,
+    "LOD2": 2093
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -166,15 +166,15 @@
   ],
   "glb": "YP07_11_TubFlowers_v001.glb",
   "interface": {
-    "largest_m": 0.35
+    "largest_m": 0.343
   },
   "modeling_method": "procedural mesh construction (art/source/a1-yard-props-c/yp07.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas",
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
         "p10": 534.4,
-        "median": 567.2,
-        "p90": 595.5,
+        "median": 558.1,
+        "p90": 575.4,
         "area_m2": 1.2
       },
       "inside_or_covered": null,

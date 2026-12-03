@@ -6,23 +6,23 @@
       "pass": true,
       "detail": {
         "min": [
-          -0.6094,
+          -0.6194,
           -0.2202,
           0.0
         ],
         "max": [
-          0.6007,
+          0.6019,
           0.2007,
           0.7637
         ],
         "box_m": [
           [
-            -0.71,
+            -0.72,
             -0.3,
             0.0
           ],
           [
-            0.71,
+            0.72,
             0.3,
             0.8
           ]
@@ -43,7 +43,7 @@
       "pass": true,
       "detail": {
         "seat_z_m": [
-          0.449
+          0.45
         ],
         "design_m": 0.45,
         "probes_x_m": [
@@ -56,22 +56,22 @@
       "pass": true,
       "detail": {
         "triangles": {
-          "LOD0": 7912,
-          "LOD1": 3956,
-          "LOD2": 1186
+          "LOD0": 21928,
+          "LOD1": 10963,
+          "LOD2": 3288
         },
         "LOD1": 0.5,
         "LOD2": 0.15,
         "per_group": {
           "Main": {
-            "LOD0": 2080,
-            "LOD1": 1040,
-            "LOD2": 312
+            "LOD0": 16016,
+            "LOD1": 8008,
+            "LOD2": 2402
           },
           "Detail_Small": {
-            "LOD0": 5832,
-            "LOD1": 2916,
-            "LOD2": 874
+            "LOD0": 5912,
+            "LOD1": 2955,
+            "LOD2": 886
           }
         }
       }
@@ -81,17 +81,17 @@
       "pass": true,
       "detail": {
         "fbx_lod0_dims_m": [
-          1.2101,
+          1.2213,
           0.4208,
           0.7637
         ],
         "blend_dims_m": [
-          1.2101,
+          1.2213,
           0.4208,
           0.7637
         ],
         "tolerance_m": 0.02,
-        "max_error_m": 3e-05
+        "max_error_m": 4e-05
       }
     },
     {
@@ -129,7 +129,7 @@
       "check": "glb_written",
       "pass": true,
       "detail": {
-        "bytes": 920496
+        "bytes": 1490108
       }
     },
     {
@@ -139,7 +139,7 @@
     }
   ],
   "all_pass": true,
-  "seconds": 384,
+  "seconds": 286,
   "not_checked": [
     "in-engine lighting and walking (see the Unity report)",
     "mobile frame rate (not measured)"

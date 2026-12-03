@@ -51,7 +51,7 @@
   "dimensions_m": [
     0.5,
     2.8,
-    0.2383
+    0.2983
   ],
   "bounds_min_m": [
     -0.25,
@@ -61,19 +61,19 @@
   "bounds_max_m": [
     0.25,
     1.4,
-    0.2383
+    0.2983
   ],
   "size_limit_m": [
-    0.7,
+    0.8,
     3.0,
-    0.7
+    0.8
   ],
   "pieces": {
     "Main": {
       "dims_m": [
         0.5,
         2.8,
-        0.2383
+        0.2983
       ],
       "min": [
         -0.25,
@@ -83,7 +83,7 @@
       "max": [
         0.25,
         1.4,
-        0.2383
+        0.2983
       ]
     }
   },
@@ -144,16 +144,16 @@
       0.0,
       0.62
     ],
-    "ridge_crown_z_m": 0.2
+    "ridge_crown_z_m": 0.26
   },
   "modeling_method": "procedural mesh construction (art/source/a1-yard-props-c/yp01.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas",
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 327.8,
-        "median": 345.4,
-        "p90": 360.6,
-        "area_m2": 2.9
+        "p10": 309.6,
+        "median": 334.5,
+        "p90": 357.9,
+        "area_m2": 3.2
       },
       "inside_or_covered": null,
       "atlas_px": 1024,

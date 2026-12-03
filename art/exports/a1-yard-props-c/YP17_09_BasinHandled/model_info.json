@@ -10,19 +10,19 @@
   "note": "提耳木盆：兩片木片高出盆口當耳朵，中間穿一根竹竿當提把；裝一半水。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 4124,
+      "triangles": 8220,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 2062,
+      "triangles": 4110,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 617,
+      "triangles": 1232,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
@@ -74,17 +74,17 @@
     "Main": {
       "dims_m": [
         0.5801,
-        0.5389,
+        0.5402,
         0.3354
       ],
       "min": [
         -0.29,
-        -0.2697,
+        -0.2704,
         0.0
       ],
       "max": [
         0.29,
-        0.2692,
+        0.2698,
         0.3354
       ]
     },
@@ -92,7 +92,7 @@
       "dims_m": [
         0.5828,
         0.5733,
-        0.1828
+        0.1893
       ],
       "min": [
         -0.2959,
@@ -102,26 +102,26 @@
       "max": [
         0.2869,
         0.2924,
-        0.1828
+        0.1893
       ]
     }
   },
   "lods": {
     "Main": {
-      "LOD0": 2668,
-      "LOD1": 1334,
-      "LOD2": 399
+      "LOD0": 4748,
+      "LOD1": 2374,
+      "LOD2": 712
     },
     "Detail_Small": {
-      "LOD0": 1456,
-      "LOD1": 728,
-      "LOD2": 218
+      "LOD0": 3472,
+      "LOD1": 1736,
+      "LOD2": 520
     }
   },
   "lod_totals": {
-    "LOD0": 4124,
-    "LOD1": 2062,
-    "LOD2": 617
+    "LOD0": 8220,
+    "LOD1": 4110,
+    "LOD2": 1232
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -173,10 +173,10 @@
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 609.2,
-        "median": 644.1,
-        "p90": 671.2,
-        "area_m2": 1.5
+        "p10": 523.8,
+        "median": 552.5,
+        "p90": 569.4,
+        "area_m2": 1.6
       },
       "inside_or_covered": null,
       "atlas_px": 1024,

@@ -7,22 +7,22 @@
   ],
   "name_zh": "盆栽：長木盒種蔥",
   "slot": "A1_QingxiVillage_PottedPlant",
-  "note": "盆栽（長木盒種蔥；三視圖 YP07-cand-4）：風化木板釘成的長木盒（0.6 × 0.2 m），種一叢叢蔥；土面看得到。",
+  "note": "盆栽（長木盒種蔥；三視圖 YP07-cand-4）：三層風化灰褐木板拼成的長木盒（0.60 × 0.20 × 0.17 m，板縫起伏約 3 mm，板角有缺口，正面木節有深裂紋，接縫和底緣留下潮痕和成片青苔），種一叢叢扇形展開、彎度各異的粗蔥管，土面露出淡色蔥白；土面看得到。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 3986,
+      "triangles": 4956,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 1992,
+      "triangles": 2478,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 596,
+      "triangles": 740,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
@@ -51,77 +51,77 @@
   "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
   "origin": "footprint centre, z = 0 on the sill / ground",
   "dimensions_m": [
-    0.6055,
-    0.3549,
-    0.441
+    0.6005,
+    0.2577,
+    0.4554
   ],
   "bounds_min_m": [
-    -0.3004,
-    -0.179,
+    -0.3003,
+    -0.1363,
     0.0
   ],
   "bounds_max_m": [
-    0.3051,
-    0.1759,
-    0.441
+    0.3002,
+    0.1214,
+    0.4554
   ],
   "size_limit_m": [
     0.72,
-    0.5,
+    0.56,
     0.66
   ],
   "pieces": {
     "Main": {
       "dims_m": [
-        0.6055,
-        0.3549,
-        0.441
+        0.6005,
+        0.2577,
+        0.4554
       ],
       "min": [
-        -0.3004,
-        -0.179,
+        -0.3003,
+        -0.1363,
         0.0
       ],
       "max": [
-        0.3051,
-        0.1759,
-        0.441
+        0.3002,
+        0.1214,
+        0.4554
       ]
     },
     "Detail_Small": {
       "dims_m": [
-        0.568,
-        0.206,
-        0.08
+        0.5765,
+        0.2031,
+        0.0956
       ],
       "min": [
-        -0.284,
-        -0.103,
-        0.045
+        -0.2882,
+        -0.1015,
+        0.039
       ],
       "max": [
-        0.284,
-        0.103,
-        0.125
+        0.2883,
+        0.1016,
+        0.1346
       ]
     }
   },
   "lods": {
     "Main": {
-      "LOD0": 3794,
-      "LOD1": 1896,
-      "LOD2": 568
+      "LOD0": 4572,
+      "LOD1": 2286,
+      "LOD2": 684
     },
     "Detail_Small": {
-      "LOD0": 192,
-      "LOD1": 96,
-      "LOD2": 28
+      "LOD0": 384,
+      "LOD1": 192,
+      "LOD2": 56
     }
   },
   "lod_totals": {
-    "LOD0": 3986,
-    "LOD1": 1992,
-    "LOD2": 596
+    "LOD0": 4956,
+    "LOD1": 2478,
+    "LOD2": 740
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -166,16 +166,16 @@
   ],
   "glb": "YP07_08_BoxScallion_v001.glb",
   "interface": {
-    "largest_m": 0.606
+    "largest_m": 0.6
   },
   "modeling_method": "procedural mesh construction (art/source/a1-yard-props-c/yp07.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas",
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 632.2,
-        "median": 633.4,
-        "p90": 634.8,
-        "area_m2": 1.3
+        "p10": 676.2,
+        "median": 677.1,
+        "p90": 678.7,
+        "area_m2": 1.2
       },
       "inside_or_covered": null,
       "atlas_px": 1024,

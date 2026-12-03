@@ -2,28 +2,26 @@
   "asset": "YP07_04_PotScallionSmall",
   "version": "v001",
   "minTier": "standard",
-  "detailObjects": [
-    "YP07_04_PotScallionSmall_Detail_Small"
-  ],
+  "detailObjects": [],
   "name_zh": "盆栽：小陶盆種蔥",
   "slot": "A1_QingxiVillage_PottedPlant",
-  "note": "盆栽（小陶盆種蔥；三視圖 YP07-cand-4）：素燒紅陶盆（厚捲口、口沿有缺角和苔），高 0.17 m，種一叢叢蔥；土面看得到。",
+  "note": "盆栽（小陶盆種蔥；三視圖 YP07-cand-4）：素燒紅陶盆（圓肩平口，前緣有約 12–18 mm 缺角，盆腳有斑駁的橄欖色苔痕），高 0.17 m，種一叢叢扇形展開、彎度各異的粗蔥管，土面露出淡色蔥白；土面看得到。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 3128,
-      "objects": 2,
+      "triangles": 4532,
+      "objects": 1,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 1563,
-      "objects": 2,
+      "triangles": 2266,
+      "objects": 1,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 468,
-      "objects": 2,
+      "triangles": 679,
+      "objects": 1,
       "objects_without_detail": 1,
       "materials": 1
     }
@@ -51,77 +49,55 @@
   "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
   "origin": "footprint centre, z = 0 on the sill / ground",
   "dimensions_m": [
-    0.1851,
-    0.2644,
-    0.4517
+    0.3079,
+    0.2785,
+    0.3995
   ],
   "bounds_min_m": [
-    -0.0925,
-    -0.0934,
+    -0.1537,
+    -0.1728,
     0.0
   ],
   "bounds_max_m": [
-    0.0926,
-    0.171,
-    0.4517
+    0.1542,
+    0.1057,
+    0.3995
   ],
   "size_limit_m": [
     0.72,
-    0.5,
+    0.56,
     0.66
   ],
   "pieces": {
     "Main": {
       "dims_m": [
-        0.1851,
-        0.2644,
-        0.4517
+        0.3079,
+        0.2785,
+        0.3995
       ],
       "min": [
-        -0.0925,
-        -0.0934,
+        -0.1537,
+        -0.1728,
         0.0
       ],
       "max": [
-        0.0926,
-        0.171,
-        0.4517
-      ]
-    },
-    "Detail_Small": {
-      "dims_m": [
-        0.1054,
-        0.1902,
-        0.0393
-      ],
-      "min": [
-        -0.0136,
-        -0.0918,
-        0.0284
-      ],
-      "max": [
-        0.0918,
-        0.0984,
-        0.0677
+        0.1542,
+        0.1057,
+        0.3995
       ]
     }
   },
   "lods": {
     "Main": {
-      "LOD0": 2872,
-      "LOD1": 1436,
-      "LOD2": 430
-    },
-    "Detail_Small": {
-      "LOD0": 256,
-      "LOD1": 127,
-      "LOD2": 38
+      "LOD0": 4532,
+      "LOD1": 2266,
+      "LOD2": 679
     }
   },
   "lod_totals": {
-    "LOD0": 3128,
-    "LOD1": 1563,
-    "LOD2": 468
+    "LOD0": 4532,
+    "LOD1": 2266,
+    "LOD2": 679
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -157,25 +133,22 @@
   "sockets_fbx_reimport_xyz": {},
   "fbx_objects": [
     "YP07_04_PotScallionSmall.001",
-    "YP07_04_PotScallionSmall_Detail_Small_LOD0.001",
-    "YP07_04_PotScallionSmall_Detail_Small_LOD1.001",
-    "YP07_04_PotScallionSmall_Detail_Small_LOD2.001",
     "YP07_04_PotScallionSmall_LOD0.001",
     "YP07_04_PotScallionSmall_LOD1.001",
     "YP07_04_PotScallionSmall_LOD2.001"
   ],
   "glb": "YP07_04_PotScallionSmall_v001.glb",
   "interface": {
-    "largest_m": 0.452
+    "largest_m": 0.4
   },
   "modeling_method": "procedural mesh construction (art/source/a1-yard-props-c/yp07.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas",
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 848.1,
-        "median": 878.0,
-        "p90": 914.2,
-        "area_m2": 0.5
+        "p10": 916.4,
+        "median": 956.5,
+        "p90": 990.8,
+        "area_m2": 0.4
       },
       "inside_or_covered": null,
       "atlas_px": 1024,

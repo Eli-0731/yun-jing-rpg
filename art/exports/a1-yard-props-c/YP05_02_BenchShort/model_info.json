@@ -7,22 +7,22 @@
   ],
   "name_zh": "木短凳",
   "slot": "A1_QingxiVillage_Bench",
-  "note": "木長凳（短凳；三視圖 YP05-cand-2）：長 1.2 m、坐面高 0.45 m。單塊厚坐板（約 8.5 cm 厚），上面中間磨亮、略凹，邊緣磨圓；兩對方腳往外八字斜，腳的榫頭穿過坐板、頂上看得到榫頭和一道楔子；每對腳之間一根短橫撐，中間一根長橫撐穿過短橫撐。",
+  "note": "木長凳（短凳；三視圖 YP05-cand-2）：長 1.2 m、坐面高 0.45 m。坐板（約 10.5 cm 厚）略凹，上面有兩處磨亮，圓邊局部有 3–7 mm 缺口；兩對方腳往外八字斜，腳底 6–9 cm 有斑駁的橄欖色痕跡。四個榫頭穿過坐板，露出約 25–34 mm，各有一道楔線；每對腳之間一根短橫撐，中間的長橫撐穿過短橫撐，上緣磨亮並有短乾裂。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 2338,
+      "triangles": 16592,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 1168,
+      "triangles": 8295,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 350,
+      "triangles": 2488,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
@@ -51,77 +51,77 @@
   "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
   "origin": "footprint centre, z = 0 on the ground; long axis X, -Y is the front",
   "dimensions_m": [
-    1.2006,
-    0.3504,
-    0.462
+    1.2024,
+    0.358,
+    0.488
   ],
   "bounds_min_m": [
-    -0.6,
-    -0.1729,
+    -0.6005,
+    -0.1829,
     0.0
   ],
   "bounds_max_m": [
-    0.6006,
-    0.1776,
-    0.462
+    0.6019,
+    0.1752,
+    0.488
   ],
   "size_limit_m": [
-    1.42,
+    1.44,
     0.6,
     0.8
   ],
   "pieces": {
     "Main": {
       "dims_m": [
-        1.2006,
-        0.2948,
-        0.4604
+        1.2024,
+        0.3509,
+        0.4864
       ],
       "min": [
-        -0.6,
-        -0.1478,
+        -0.6005,
+        -0.1757,
         0.0
       ],
       "max": [
-        0.6006,
-        0.147,
-        0.4604
+        0.6019,
+        0.1752,
+        0.4864
       ]
     },
     "Detail_Small": {
       "dims_m": [
-        1.1721,
-        0.3504,
-        0.462
+        1.1701,
+        0.3251,
+        0.488
       ],
       "min": [
-        -0.5866,
-        -0.1729,
+        -0.5966,
+        -0.1829,
         0.0
       ],
       "max": [
-        0.5855,
-        0.1776,
-        0.462
+        0.5735,
+        0.1423,
+        0.488
       ]
     }
   },
   "lods": {
     "Main": {
-      "LOD0": 2080,
-      "LOD1": 1040,
-      "LOD2": 312
+      "LOD0": 16016,
+      "LOD1": 8008,
+      "LOD2": 2402
     },
     "Detail_Small": {
-      "LOD0": 258,
-      "LOD1": 128,
-      "LOD2": 38
+      "LOD0": 576,
+      "LOD1": 287,
+      "LOD2": 86
     }
   },
   "lod_totals": {
-    "LOD0": 2338,
-    "LOD1": 1168,
-    "LOD2": 350
+    "LOD0": 16592,
+    "LOD1": 8295,
+    "LOD2": 2488
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -187,10 +187,10 @@
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 700.1,
-        "median": 702.4,
-        "p90": 704.5,
-        "area_m2": 1.6
+        "p10": 626.5,
+        "median": 639.0,
+        "p90": 644.4,
+        "area_m2": 2.0
       },
       "inside_or_covered": null,
       "atlas_px": 1024,

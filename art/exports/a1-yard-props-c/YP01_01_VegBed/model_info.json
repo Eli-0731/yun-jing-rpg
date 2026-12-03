@@ -7,16 +7,16 @@
   ],
   "name_zh": "菜圃的土",
   "slot": "A1_QingxiVillage_VegPlot",
-  "note": "菜圃的土（三條空壟）：2 × 3 m，沿長邊三條圓頂的壟（中線 x = −0.62、0、+0.62 m，壟頂 0.20 m），壟溝有土塊，四周不規則地斜到地面；邊上小石、雜草。作物是另外的件，可以放到任一條壟上（壟上有 Socket_Ridge_L／C／R）。",
+  "note": "菜圃的土（三條空壟）：2 × 3 m，沿長邊三條圓頂的壟（中線 x = −0.62、0、+0.62 m，壟頂 0.26 m），壟溝有土塊，四周不規則地斜到地面；邊上小石、雜草。作物是另外的件，可以放到任一條壟上（壟上有 Socket_Ridge_L／C／R）。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 10758,
+      "triangles": 10764,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 5379,
+      "triangles": 5381,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
@@ -53,7 +53,7 @@
   "dimensions_m": [
     2.1165,
     3.1129,
-    0.2038
+    0.2638
   ],
   "bounds_min_m": [
     -1.069,
@@ -63,10 +63,10 @@
   "bounds_max_m": [
     1.0475,
     1.5632,
-    0.2038
+    0.2638
   ],
   "size_limit_m": [
-    2.2,
+    2.4,
     3.2,
     0.4
   ],
@@ -75,7 +75,7 @@
       "dims_m": [
         2.0,
         3.0,
-        0.2038
+        0.2638
       ],
       "min": [
         -1.0,
@@ -85,14 +85,14 @@
       "max": [
         1.0,
         1.5,
-        0.2038
+        0.2638
       ]
     },
     "Detail_Small": {
       "dims_m": [
         2.1165,
         3.1129,
-        0.1523
+        0.1503
       ],
       "min": [
         -1.069,
@@ -102,25 +102,25 @@
       "max": [
         1.0475,
         1.5632,
-        0.1523
+        0.1503
       ]
     }
   },
   "lods": {
     "Main": {
       "LOD0": 8120,
-      "LOD1": 4060,
-      "LOD2": 1218
+      "LOD1": 4059,
+      "LOD2": 1217
     },
     "Detail_Small": {
-      "LOD0": 2638,
-      "LOD1": 1319,
-      "LOD2": 395
+      "LOD0": 2644,
+      "LOD1": 1322,
+      "LOD2": 396
     }
   },
   "lod_totals": {
-    "LOD0": 10758,
-    "LOD1": 5379,
+    "LOD0": 10764,
+    "LOD1": 5381,
     "LOD2": 1613
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
@@ -157,34 +157,34 @@
     "Socket_Ridge_L": [
       -0.62,
       0.0,
-      0.2
+      0.26
     ],
     "Socket_Ridge_C": [
       0.0,
       0.0,
-      0.2
+      0.26
     ],
     "Socket_Ridge_R": [
       0.62,
       0.0,
-      0.2
+      0.26
     ]
   },
   "sockets_fbx_reimport_xyz": {
     "Socket_Ridge_C.001": [
       0.0,
       0.0,
-      0.2
+      0.26
     ],
     "Socket_Ridge_L.001": [
       -0.62,
       0.0,
-      0.2
+      0.26
     ],
     "Socket_Ridge_R.001": [
       0.62,
       0.0,
-      0.2
+      0.26
     ]
   },
   "fbx_objects": [
@@ -207,16 +207,16 @@
       0.0,
       0.62
     ],
-    "ridge_crown_z_m": 0.2
+    "ridge_crown_z_m": 0.26
   },
   "modeling_method": "procedural mesh construction (art/source/a1-yard-props-c/yp01.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas",
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 237.4,
-        "median": 257.7,
-        "p90": 273.4,
-        "area_m2": 7.4
+        "p10": 288.8,
+        "median": 304.4,
+        "p90": 307.4,
+        "area_m2": 7.9
       },
       "inside_or_covered": null,
       "atlas_px": 1024,

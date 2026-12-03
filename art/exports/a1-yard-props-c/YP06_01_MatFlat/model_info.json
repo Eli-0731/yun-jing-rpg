@@ -7,22 +7,22 @@
   ],
   "name_zh": "曬穀竹蓆（攤平、空）",
   "slot": "A1_QingxiVillage_DryingMat",
-  "note": "曬穀竹蓆（攤平、空的）：2 × 3 m，淺黃竹篾編成人字紋，蓆子很薄、跟著地面微微起伏、邊緣略翹；四邊夾一圈細竹竿，每隔約 0.4 m 用麻繩綁住。",
+  "note": "曬穀竹蓆（攤平、空的）：2 × 3 m，寬約 54 mm 的竹篾以人字紋交疊，可見順紋纖維；四邊夾約 44 × 34 mm 的扁竹竿，綁繩間距不一，角綁和沿邊綁繩都有散鬚。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 11428,
+      "triangles": 15168,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 5714,
+      "triangles": 7584,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 1712,
+      "triangles": 2274,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
@@ -51,19 +51,19 @@
   "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
   "origin": "footprint centre, z = 0 on the ground; the mat's long side along Y",
   "dimensions_m": [
-    2.06,
-    3.06,
-    0.0601
+    2.0868,
+    3.0779,
+    0.0541
   ],
   "bounds_min_m": [
-    -1.03,
-    -1.53,
+    -1.0344,
+    -1.5481,
     0.0
   ],
   "bounds_max_m": [
-    1.03,
-    1.53,
-    0.0601
+    1.0523,
+    1.5298,
+    0.0541
   ],
   "size_limit_m": [
     2.12,
@@ -73,55 +73,55 @@
   "pieces": {
     "Main": {
       "dims_m": [
-        2.06,
-        3.06,
-        0.0573
+        2.0687,
+        3.0604,
+        0.0471
       ],
       "min": [
-        -1.03,
-        -1.53,
+        -1.0344,
+        -1.5306,
         0.0
       ],
       "max": [
-        1.03,
-        1.53,
-        0.0573
+        1.0343,
+        1.5298,
+        0.0471
       ]
     },
     "Detail_Small": {
       "dims_m": [
-        2.0336,
-        3.0336,
-        0.0542
+        2.0861,
+        3.0772,
+        0.0532
       ],
       "min": [
-        -1.017,
-        -1.5167,
-        0.0059
+        -1.0338,
+        -1.5481,
+        0.0009
       ],
       "max": [
-        1.0167,
-        1.517,
-        0.0601
+        1.0523,
+        1.5291,
+        0.0541
       ]
     }
   },
   "lods": {
     "Main": {
-      "LOD0": 7684,
-      "LOD1": 3842,
-      "LOD2": 1152
+      "LOD0": 8496,
+      "LOD1": 4248,
+      "LOD2": 1274
     },
     "Detail_Small": {
-      "LOD0": 3744,
-      "LOD1": 1872,
-      "LOD2": 560
+      "LOD0": 6672,
+      "LOD1": 3336,
+      "LOD2": 1000
     }
   },
   "lod_totals": {
-    "LOD0": 11428,
-    "LOD1": 5714,
-    "LOD2": 1712
+    "LOD0": 15168,
+    "LOD1": 7584,
+    "LOD2": 2274
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -175,10 +175,10 @@
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 212.4,
-        "median": 212.8,
-        "p90": 212.8,
-        "area_m2": 13.2
+        "p10": 189.5,
+        "median": 190.0,
+        "p90": 190.0,
+        "area_m2": 13.5
       },
       "inside_or_covered": null,
       "atlas_px": 1024,

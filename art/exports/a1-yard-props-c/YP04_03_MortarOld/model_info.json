@@ -10,19 +10,19 @@
   "note": "舊石臼：沒有杵，青苔和地衣多、口沿磨得更凹，臼底積了雨水和幾片落葉。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 5392,
+      "triangles": 21922,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 2694,
+      "triangles": 10960,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 807,
+      "triangles": 3287,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
@@ -51,19 +51,19 @@
   "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
   "origin": "the mortar's footprint centre, z = 0 on the ground",
   "dimensions_m": [
-    0.5653,
-    0.5758,
-    0.5017
+    0.6328,
+    0.637,
+    0.5044
   ],
   "bounds_min_m": [
-    -0.2508,
-    -0.2973,
+    -0.315,
+    -0.3206,
     0.0
   ],
   "bounds_max_m": [
-    0.3145,
-    0.2785,
-    0.5017
+    0.3178,
+    0.3164,
+    0.5044
   ],
   "size_limit_m": [
     1.0,
@@ -73,55 +73,55 @@
   "pieces": {
     "Main": {
       "dims_m": [
-        0.5124,
-        0.5259,
-        0.5017
+        0.6094,
+        0.6247,
+        0.5044
       ],
       "min": [
-        -0.2508,
-        -0.2582,
+        -0.306,
+        -0.3129,
         0.0
       ],
       "max": [
-        0.2616,
-        0.2678,
-        0.5017
+        0.3035,
+        0.3118,
+        0.5044
       ]
     },
     "Detail_Small": {
       "dims_m": [
-        0.5492,
-        0.5758,
+        0.6328,
+        0.637,
         0.3475
       ],
       "min": [
-        -0.2347,
-        -0.2973,
+        -0.315,
+        -0.3206,
         0.0
       ],
       "max": [
-        0.3145,
-        0.2785,
+        0.3178,
+        0.3164,
         0.3475
       ]
     }
   },
   "lods": {
     "Main": {
-      "LOD0": 4480,
-      "LOD1": 2239,
-      "LOD2": 672
+      "LOD0": 19260,
+      "LOD1": 9630,
+      "LOD2": 2888
     },
     "Detail_Small": {
-      "LOD0": 912,
-      "LOD1": 455,
-      "LOD2": 135
+      "LOD0": 2662,
+      "LOD1": 1330,
+      "LOD2": 399
     }
   },
   "lod_totals": {
-    "LOD0": 5392,
-    "LOD1": 2694,
-    "LOD2": 807
+    "LOD0": 21922,
+    "LOD1": 10960,
+    "LOD2": 3287
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -186,10 +186,10 @@
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 650.4,
-        "median": 682.4,
-        "p90": 714.7,
-        "area_m2": 1.4
+        "p10": 503.6,
+        "median": 538.0,
+        "p90": 572.7,
+        "area_m2": 2.0
       },
       "inside_or_covered": null,
       "atlas_px": 1024,

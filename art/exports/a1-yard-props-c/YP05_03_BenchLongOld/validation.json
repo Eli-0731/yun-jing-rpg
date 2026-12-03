@@ -6,23 +6,23 @@
       "pass": true,
       "detail": {
         "min": [
-          -0.8999,
-          -0.1944,
+          -0.9005,
+          -0.2144,
           0.0
         ],
         "max": [
-          0.9008,
-          0.1909,
-          0.462
+          0.9015,
+          0.2109,
+          0.4879
         ],
         "box_m": [
           [
-            -1.01,
+            -1.02,
             -0.3,
             0.0
           ],
           [
-            1.01,
+            1.02,
             0.3,
             0.8
           ]
@@ -43,7 +43,7 @@
       "pass": true,
       "detail": {
         "seat_z_m": [
-          0.449,
+          0.448,
           0.446,
           0.45
         ],
@@ -60,22 +60,22 @@
       "pass": true,
       "detail": {
         "triangles": {
-          "LOD0": 3386,
-          "LOD1": 1693,
-          "LOD2": 507
+          "LOD0": 21718,
+          "LOD1": 10859,
+          "LOD2": 3257
         },
         "LOD1": 0.5,
         "LOD2": 0.15,
         "per_group": {
           "Main": {
-            "LOD0": 2592,
-            "LOD1": 1296,
-            "LOD2": 388
+            "LOD0": 20844,
+            "LOD1": 10422,
+            "LOD2": 3126
           },
           "Detail_Small": {
-            "LOD0": 794,
-            "LOD1": 397,
-            "LOD2": 119
+            "LOD0": 874,
+            "LOD1": 437,
+            "LOD2": 131
           }
         }
       }
@@ -85,17 +85,17 @@
       "pass": true,
       "detail": {
         "fbx_lod0_dims_m": [
-          1.8007,
-          0.3853,
-          0.462
+          1.8019,
+          0.4253,
+          0.4879
         ],
         "blend_dims_m": [
-          1.8007,
-          0.3853,
-          0.462
+          1.8019,
+          0.4253,
+          0.4879
         ],
         "tolerance_m": 0.02,
-        "max_error_m": 2e-05
+        "max_error_m": 3e-05
       }
     },
     {
@@ -133,7 +133,7 @@
       "check": "glb_written",
       "pass": true,
       "detail": {
-        "bytes": 466848
+        "bytes": 1230924
       }
     },
     {
@@ -143,7 +143,7 @@
     }
   ],
   "all_pass": true,
-  "seconds": 228,
+  "seconds": 129,
   "not_checked": [
     "in-engine lighting and walking (see the Unity report)",
     "mobile frame rate (not measured)"

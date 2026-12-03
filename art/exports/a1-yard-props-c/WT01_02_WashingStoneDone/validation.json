@@ -7,13 +7,13 @@
       "detail": {
         "min": [
           -0.832,
-          -0.6622,
+          -0.6734,
           0.0
         ],
         "max": [
           0.8272,
           0.6169,
-          0.5298
+          0.5715
         ],
         "box_m": [
           [
@@ -35,7 +35,7 @@
       "detail": {
         "min_z": 0.0,
         "design_min_z": 0.0,
-        "largest_clamp_m": 0.06362
+        "largest_clamp_m": 0.03719
       }
     },
     {
@@ -44,8 +44,8 @@
       "detail": {
         "top_z_m": [
           0.327,
-          0.341,
-          0.345
+          0.342,
+          0.332
         ],
         "design_m": 0.35,
         "probes": "three points on the top inside the rounded edge (clear of the board, basin and paddle)"
@@ -56,17 +56,17 @@
       "pass": true,
       "detail": {
         "triangles": {
-          "LOD0": 19998,
-          "LOD1": 9999,
-          "LOD2": 2999
+          "LOD0": 23118,
+          "LOD1": 11559,
+          "LOD2": 3467
         },
         "LOD1": 0.5,
         "LOD2": 0.15,
         "per_group": {
           "Main": {
-            "LOD0": 17228,
-            "LOD1": 8614,
-            "LOD2": 2584
+            "LOD0": 20348,
+            "LOD1": 10174,
+            "LOD2": 3052
           },
           "Detail_Small": {
             "LOD0": 2770,
@@ -82,13 +82,13 @@
       "detail": {
         "fbx_lod0_dims_m": [
           1.6591,
-          1.2792,
-          0.5298
+          1.2904,
+          0.5715
         ],
         "blend_dims_m": [
           1.6591,
-          1.2792,
-          0.5298
+          1.2904,
+          0.5715
         ],
         "tolerance_m": 0.02,
         "max_error_m": 5e-05
@@ -129,7 +129,7 @@
       "check": "glb_written",
       "pass": true,
       "detail": {
-        "bytes": 1289828
+        "bytes": 1551896
       }
     },
     {
@@ -139,7 +139,7 @@
     }
   ],
   "all_pass": true,
-  "seconds": 385,
+  "seconds": 160,
   "not_checked": [
     "in-engine lighting and walking (see the Unity report)",
     "mobile frame rate (not measured)"

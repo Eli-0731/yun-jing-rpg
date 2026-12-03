@@ -6,25 +6,25 @@
       "pass": true,
       "detail": {
         "min": [
-          -0.25,
-          -1.4,
+          -0.3199,
+          -1.4439,
           0.0
         ],
         "max": [
-          0.25,
-          1.4205,
-          0.507
+          0.3206,
+          1.4419,
+          0.5698
         ],
         "box_m": [
           [
-            -0.35,
+            -0.4,
             -1.5,
             0.0
           ],
           [
-            0.35,
+            0.4,
             1.5,
-            0.7
+            0.8
           ]
         ]
       }
@@ -43,10 +43,10 @@
       "pass": true,
       "detail": {
         "cap_z_at_0p2_m": [
-          0.133
+          0.163
         ],
         "bare_ridge_z_m": [
-          0.132
+          0.163
         ],
         "note": "the cap rims sit 4 mm under the bare ridge, its crown 9 mm over it"
       }
@@ -56,17 +56,17 @@
       "pass": true,
       "detail": {
         "triangles": {
-          "LOD0": 15736,
-          "LOD1": 7868,
-          "LOD2": 2360
+          "LOD0": 18184,
+          "LOD1": 9092,
+          "LOD2": 2726
         },
         "LOD1": 0.5,
         "LOD2": 0.15,
         "per_group": {
           "Main": {
-            "LOD0": 15736,
-            "LOD1": 7868,
-            "LOD2": 2360
+            "LOD0": 18184,
+            "LOD1": 9092,
+            "LOD2": 2726
           }
         }
       }
@@ -76,14 +76,14 @@
       "pass": true,
       "detail": {
         "fbx_lod0_dims_m": [
-          0.5,
-          2.8205,
-          0.507
+          0.6405,
+          2.8858,
+          0.5698
         ],
         "blend_dims_m": [
-          0.5,
-          2.8205,
-          0.507
+          0.6405,
+          2.8858,
+          0.5698
         ],
         "tolerance_m": 0.02,
         "max_error_m": 4e-05
@@ -113,7 +113,7 @@
       "check": "glb_written",
       "pass": true,
       "detail": {
-        "bytes": 1452940
+        "bytes": 1721572
       }
     },
     {
@@ -123,7 +123,7 @@
     }
   ],
   "all_pass": true,
-  "seconds": 187,
+  "seconds": 123,
   "not_checked": [
     "in-engine lighting and walking (see the Unity report)",
     "mobile frame rate (not measured)"

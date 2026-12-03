@@ -10,19 +10,19 @@
   "note": "三個木盆疊在一起（大、中、小），舊一點。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 9274,
+      "triangles": 23490,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 4636,
+      "triangles": 11745,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 1389,
+      "triangles": 3522,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
@@ -51,19 +51,19 @@
   "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
   "origin": "footprint centre, z = 0 on the ground",
   "dimensions_m": [
-    0.6034,
-    0.6027,
-    0.2137
+    0.6014,
+    0.6014,
+    0.3129
   ],
   "bounds_min_m": [
-    -0.3017,
-    -0.3014,
+    -0.3007,
+    -0.3007,
     0.0
   ],
   "bounds_max_m": [
-    0.3017,
-    0.3014,
-    0.2137
+    0.3007,
+    0.3007,
+    0.3129
   ],
   "size_limit_m": [
     0.84,
@@ -73,55 +73,55 @@
   "pieces": {
     "Main": {
       "dims_m": [
-        0.5994,
-        0.5992,
-        0.2137
+        0.5987,
+        0.6007,
+        0.3129
       ],
       "min": [
+        -0.2997,
         -0.3,
-        -0.2993,
         0.0
       ],
       "max": [
-        0.2993,
-        0.2999,
-        0.2137
+        0.299,
+        0.3007,
+        0.3129
       ]
     },
     "Detail_Small": {
       "dims_m": [
-        0.6034,
-        0.6027,
-        0.173
+        0.6014,
+        0.6014,
+        0.2456
       ],
       "min": [
-        -0.3017,
-        -0.3014,
+        -0.3007,
+        -0.3007,
         0.0
       ],
       "max": [
-        0.3017,
-        0.3014,
-        0.173
+        0.3007,
+        0.3007,
+        0.2456
       ]
     }
   },
   "lods": {
     "Main": {
-      "LOD0": 5824,
-      "LOD1": 2912,
-      "LOD2": 873
+      "LOD0": 12896,
+      "LOD1": 6448,
+      "LOD2": 1933
     },
     "Detail_Small": {
-      "LOD0": 3450,
-      "LOD1": 1724,
-      "LOD2": 516
+      "LOD0": 10594,
+      "LOD1": 5297,
+      "LOD2": 1589
     }
   },
   "lod_totals": {
-    "LOD0": 9274,
-    "LOD1": 4636,
-    "LOD2": 1389
+    "LOD0": 23490,
+    "LOD1": 11745,
+    "LOD2": 3522
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -167,16 +167,16 @@
   ],
   "glb": "YP17_06_BasinStack_v001.glb",
   "interface": {
-    "span_m": 0.603
+    "span_m": 0.601
   },
   "modeling_method": "procedural mesh construction (art/source/a1-yard-props-c/yp17.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas",
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 397.9,
-        "median": 429.0,
-        "p90": 448.0,
-        "area_m2": 2.5
+        "p10": 338.2,
+        "median": 359.7,
+        "p90": 372.5,
+        "area_m2": 3.2
       },
       "inside_or_covered": null,
       "atlas_px": 1024,

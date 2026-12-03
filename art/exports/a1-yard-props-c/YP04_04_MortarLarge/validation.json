@@ -6,14 +6,14 @@
       "pass": true,
       "detail": {
         "min": [
-          -0.3354,
-          -0.364,
+          -0.373,
+          -0.3749,
           0.0
         ],
         "max": [
-          0.519,
-          0.367,
-          1.3655
+          0.6169,
+          0.373,
+          1.3664
         ],
         "box_m": [
           [
@@ -42,9 +42,9 @@
       "check": "mortar_height_and_bowl",
       "pass": true,
       "detail": {
-        "rim_z_m": 0.601,
+        "rim_z_m": 0.603,
         "design_m": 0.6,
-        "first_hit_in_the_bowl_z_m": 0.308,
+        "first_hit_in_the_bowl_z_m": 0.286,
         "note": "the bowl probe may land on rice / rain water / the pestle"
       }
     },
@@ -53,22 +53,22 @@
       "pass": true,
       "detail": {
         "triangles": {
-          "LOD0": 5476,
-          "LOD1": 2738,
-          "LOD2": 819
+          "LOD0": 24984,
+          "LOD1": 12491,
+          "LOD2": 3747
         },
         "LOD1": 0.5,
         "LOD2": 0.15,
         "per_group": {
           "Main": {
-            "LOD0": 5052,
-            "LOD1": 2526,
-            "LOD2": 756
+            "LOD0": 22696,
+            "LOD1": 11348,
+            "LOD2": 3404
           },
           "Detail_Small": {
-            "LOD0": 424,
-            "LOD1": 212,
-            "LOD2": 63
+            "LOD0": 2288,
+            "LOD1": 1143,
+            "LOD2": 343
           }
         }
       }
@@ -78,17 +78,17 @@
       "pass": true,
       "detail": {
         "fbx_lod0_dims_m": [
-          0.8544,
-          0.731,
-          1.3655
+          0.9899,
+          0.7479,
+          1.3664
         ],
         "blend_dims_m": [
-          0.8544,
-          0.731,
-          1.3655
+          0.9899,
+          0.7479,
+          1.3664
         ],
         "tolerance_m": 0.02,
-        "max_error_m": 5e-05
+        "max_error_m": 4e-05
       }
     },
     {
@@ -126,7 +126,7 @@
       "check": "glb_written",
       "pass": true,
       "detail": {
-        "bytes": 601880
+        "bytes": 1616964
       }
     },
     {
@@ -136,7 +136,7 @@
     }
   ],
   "all_pass": true,
-  "seconds": 233,
+  "seconds": 156,
   "not_checked": [
     "in-engine lighting and walking (see the Unity report)",
     "mobile frame rate (not measured)"

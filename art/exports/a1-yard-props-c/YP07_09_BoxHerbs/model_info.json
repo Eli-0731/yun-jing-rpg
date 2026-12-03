@@ -7,22 +7,22 @@
   ],
   "name_zh": "盆栽：長木盒種紫蘇和薄荷",
   "slot": "A1_QingxiVillage_PottedPlant",
-  "note": "盆栽（長木盒種紫蘇和薄荷；三視圖 YP07-cand-4）：風化木板釘成的長木盒（0.6 × 0.2 m），一頭紫蘇一頭薄荷；土面看得到。",
+  "note": "盆栽（長木盒種紫蘇和薄荷；三視圖 YP07-cand-4）：三層風化灰褐木板拼成的長木盒（0.60 × 0.20 × 0.17 m，板縫起伏約 3 mm，板角有缺口，正面木節有深裂紋，接縫和底緣留下潮痕和成片青苔），一頭紫蘇一頭薄荷；土面看得到。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 9328,
+      "triangles": 16180,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 4664,
+      "triangles": 8089,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 1398,
+      "triangles": 2426,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
@@ -52,76 +52,76 @@
   "origin": "footprint centre, z = 0 on the sill / ground",
   "dimensions_m": [
     0.6006,
-    0.225,
-    0.3997
+    0.2335,
+    0.4533
   ],
   "bounds_min_m": [
-    -0.3003,
-    -0.1098,
+    -0.3004,
+    -0.1266,
     0.0
   ],
   "bounds_max_m": [
-    0.3003,
-    0.1151,
-    0.3997
+    0.3002,
+    0.1069,
+    0.4533
   ],
   "size_limit_m": [
     0.72,
-    0.5,
+    0.56,
     0.66
   ],
   "pieces": {
     "Main": {
       "dims_m": [
         0.6006,
-        0.225,
-        0.3997
+        0.2335,
+        0.4533
       ],
       "min": [
-        -0.3003,
-        -0.1098,
+        -0.3004,
+        -0.1266,
         0.0
       ],
       "max": [
-        0.3003,
-        0.1151,
-        0.3997
+        0.3002,
+        0.1069,
+        0.4533
       ]
     },
     "Detail_Small": {
       "dims_m": [
-        0.568,
-        0.206,
-        0.3312
+        0.5765,
+        0.2031,
+        0.3937
       ],
       "min": [
-        -0.284,
-        -0.103,
-        0.045
+        -0.2883,
+        -0.1015,
+        0.039
       ],
       "max": [
-        0.284,
-        0.103,
-        0.3762
+        0.2882,
+        0.1015,
+        0.4327
       ]
     }
   },
   "lods": {
     "Main": {
-      "LOD0": 8668,
-      "LOD1": 4334,
-      "LOD2": 1300
+      "LOD0": 14700,
+      "LOD1": 7349,
+      "LOD2": 2204
     },
     "Detail_Small": {
-      "LOD0": 660,
-      "LOD1": 330,
-      "LOD2": 98
+      "LOD0": 1480,
+      "LOD1": 740,
+      "LOD2": 222
     }
   },
   "lod_totals": {
-    "LOD0": 9328,
-    "LOD1": 4664,
-    "LOD2": 1398
+    "LOD0": 16180,
+    "LOD1": 8089,
+    "LOD2": 2426
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -172,10 +172,10 @@
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 679.0,
-        "median": 680.6,
-        "p90": 684.3,
-        "area_m2": 1.3
+        "p10": 569.6,
+        "median": 572.7,
+        "p90": 580.4,
+        "area_m2": 1.5
       },
       "inside_or_covered": null,
       "atlas_px": 1024,

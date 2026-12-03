@@ -13,18 +13,18 @@
         "max": [
           0.25,
           1.4,
-          0.6973
+          0.7573
         ],
         "box_m": [
           [
-            -0.35,
+            -0.4,
             -1.5,
             0.0
           ],
           [
-            0.35,
+            0.4,
             1.5,
-            0.7
+            0.8
           ]
         ]
       }
@@ -43,10 +43,10 @@
       "pass": true,
       "detail": {
         "cap_z_at_0p2_m": [
-          0.133
+          0.163
         ],
         "bare_ridge_z_m": [
-          0.132
+          0.163
         ],
         "note": "the cap rims sit 4 mm under the bare ridge, its crown 9 mm over it"
       }
@@ -78,12 +78,12 @@
         "fbx_lod0_dims_m": [
           0.5,
           2.8,
-          0.6973
+          0.7573
         ],
         "blend_dims_m": [
           0.5,
           2.8,
-          0.6973
+          0.7573
         ],
         "tolerance_m": 0.02,
         "max_error_m": 1e-05
@@ -113,7 +113,7 @@
       "check": "glb_written",
       "pass": true,
       "detail": {
-        "bytes": 1124352
+        "bytes": 1136656
       }
     },
     {
@@ -123,7 +123,7 @@
     }
   ],
   "all_pass": true,
-  "seconds": 242,
+  "seconds": 111,
   "not_checked": [
     "in-engine lighting and walking (see the Unity report)",
     "mobile frame rate (not measured)"

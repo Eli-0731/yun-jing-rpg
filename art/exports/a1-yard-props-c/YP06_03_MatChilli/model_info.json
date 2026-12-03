@@ -10,19 +10,19 @@
   "note": "曬穀竹蓆：同 YP06_01，滿滿攤著乾辣椒（約 420 根，部分疊兩層）。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 27332,
+      "triangles": 29688,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 13666,
+      "triangles": 14844,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 4098,
+      "triangles": 4452,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
@@ -51,19 +51,19 @@
   "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
   "origin": "footprint centre, z = 0 on the ground; the mat's long side along Y",
   "dimensions_m": [
-    2.06,
-    3.06,
-    0.0601
+    2.0978,
+    3.0723,
+    0.0541
   ],
   "bounds_min_m": [
-    -1.03,
-    -1.53,
+    -1.0464,
+    -1.5369,
     0.0
   ],
   "bounds_max_m": [
-    1.03,
-    1.53,
-    0.0601
+    1.0514,
+    1.5355,
+    0.0541
   ],
   "size_limit_m": [
     2.12,
@@ -73,55 +73,55 @@
   "pieces": {
     "Main": {
       "dims_m": [
-        2.06,
-        3.06,
-        0.0572
+        2.0681,
+        3.0719,
+        0.0473
       ],
       "min": [
-        -1.03,
-        -1.53,
+        -1.0332,
+        -1.5364,
         0.0
       ],
       "max": [
-        1.03,
-        1.53,
-        0.0572
+        1.0349,
+        1.5355,
+        0.0473
       ]
     },
     "Detail_Small": {
       "dims_m": [
-        2.0336,
-        3.0336,
-        0.0542
+        2.0978,
+        3.0686,
+        0.0525
       ],
       "min": [
-        -1.017,
-        -1.5167,
-        0.0059
+        -1.0464,
+        -1.5369,
+        0.0016
       ],
       "max": [
-        1.0167,
-        1.517,
-        0.0601
+        1.0514,
+        1.5318,
+        0.0541
       ]
     }
   },
   "lods": {
     "Main": {
-      "LOD0": 18548,
-      "LOD1": 9274,
-      "LOD2": 2782
+      "LOD0": 19656,
+      "LOD1": 9828,
+      "LOD2": 2948
     },
     "Detail_Small": {
-      "LOD0": 8784,
-      "LOD1": 4392,
-      "LOD2": 1316
+      "LOD0": 10032,
+      "LOD1": 5016,
+      "LOD2": 1504
     }
   },
   "lod_totals": {
-    "LOD0": 27332,
-    "LOD1": 13666,
-    "LOD2": 4098
+    "LOD0": 29688,
+    "LOD1": 14844,
+    "LOD2": 4452
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -175,10 +175,10 @@
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 146.3,
-        "median": 146.9,
-        "p90": 153.1,
-        "area_m2": 15.0
+        "p10": 140.9,
+        "median": 141.4,
+        "p90": 142.6,
+        "area_m2": 15.2
       },
       "inside_or_covered": null,
       "atlas_px": 1024,

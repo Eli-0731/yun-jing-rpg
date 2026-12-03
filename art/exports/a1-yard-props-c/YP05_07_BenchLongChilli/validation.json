@@ -6,23 +6,23 @@
       "pass": true,
       "detail": {
         "min": [
-          -0.9005,
+          -0.9012,
           -0.215,
           0.0
         ],
         "max": [
-          0.9004,
+          0.9008,
           0.215,
           0.493
         ],
         "box_m": [
           [
-            -1.01,
+            -1.02,
             -0.3,
             0.0
           ],
           [
-            1.01,
+            1.02,
             0.3,
             0.8
           ]
@@ -35,7 +35,7 @@
       "detail": {
         "min_z": 0.0,
         "design_min_z": 0.0,
-        "largest_clamp_m": 0.00414
+        "largest_clamp_m": 0.01007
       }
     },
     {
@@ -56,22 +56,22 @@
       "pass": true,
       "detail": {
         "triangles": {
-          "LOD0": 5664,
-          "LOD1": 2832,
-          "LOD2": 848
+          "LOD0": 24276,
+          "LOD1": 12138,
+          "LOD2": 3639
         },
         "LOD1": 0.5,
         "LOD2": 0.15,
         "per_group": {
           "Main": {
-            "LOD0": 2592,
-            "LOD1": 1296,
-            "LOD2": 388
+            "LOD0": 20844,
+            "LOD1": 10422,
+            "LOD2": 3126
           },
           "Detail_Small": {
-            "LOD0": 3072,
-            "LOD1": 1536,
-            "LOD2": 460
+            "LOD0": 3432,
+            "LOD1": 1716,
+            "LOD2": 513
           }
         }
       }
@@ -81,12 +81,12 @@
       "pass": true,
       "detail": {
         "fbx_lod0_dims_m": [
-          1.8009,
+          1.8021,
           0.43,
           0.493
         ],
         "blend_dims_m": [
-          1.8009,
+          1.8021,
           0.43,
           0.493
         ],
@@ -129,7 +129,7 @@
       "check": "glb_written",
       "pass": true,
       "detail": {
-        "bytes": 712144
+        "bytes": 1479156
       }
     },
     {
@@ -139,7 +139,7 @@
     }
   ],
   "all_pass": true,
-  "seconds": 363,
+  "seconds": 222,
   "not_checked": [
     "in-engine lighting and walking (see the Unity report)",
     "mobile frame rate (not measured)"

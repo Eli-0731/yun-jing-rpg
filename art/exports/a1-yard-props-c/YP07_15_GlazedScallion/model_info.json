@@ -5,22 +5,22 @@
   "detailObjects": [],
   "name_zh": "盆栽：釉陶盆種蔥",
   "slot": "A1_QingxiVillage_PottedPlant",
-  "note": "盆栽（釉陶盆種蔥；三視圖 YP07-cand-4）：深褐釉陶盆（圓肚、短頸，釉到下半截一條不規則的線，底部露胎），高 0.26 m，種一叢叢蔥；土面看得到。",
+  "note": "盆栽（釉陶盆種蔥；三視圖 YP07-cand-4）：深褐釉陶盆（前緣有缺角，肩部光亮釉面帶冷色斑，盆身下方約四分之一斑駁露出暖色陶胎，盆腳有苔痕），高 0.26 m，種一叢叢扇形展開、彎度各異的粗蔥管，土面露出淡色蔥白；土面看得到。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 3340,
+      "triangles": 5652,
       "objects": 1,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 1670,
+      "triangles": 2826,
       "objects": 1,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 500,
+      "triangles": 846,
       "objects": 1,
       "objects_without_detail": 1,
       "materials": 1
@@ -49,55 +49,55 @@
   "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
   "origin": "footprint centre, z = 0 on the sill / ground",
   "dimensions_m": [
-    0.3102,
-    0.3238,
-    0.5694
+    0.4345,
+    0.4145,
+    0.5468
   ],
   "bounds_min_m": [
-    -0.1569,
-    -0.143,
+    -0.2123,
+    -0.2413,
     0.0
   ],
   "bounds_max_m": [
-    0.1534,
-    0.1808,
-    0.5694
+    0.2222,
+    0.1731,
+    0.5468
   ],
   "size_limit_m": [
     0.72,
-    0.5,
+    0.56,
     0.66
   ],
   "pieces": {
     "Main": {
       "dims_m": [
-        0.3102,
-        0.3238,
-        0.5694
+        0.4345,
+        0.4145,
+        0.5468
       ],
       "min": [
-        -0.1569,
-        -0.143,
+        -0.2123,
+        -0.2413,
         0.0
       ],
       "max": [
-        0.1534,
-        0.1808,
-        0.5694
+        0.2222,
+        0.1731,
+        0.5468
       ]
     }
   },
   "lods": {
     "Main": {
-      "LOD0": 3340,
-      "LOD1": 1670,
-      "LOD2": 500
+      "LOD0": 5652,
+      "LOD1": 2826,
+      "LOD2": 846
     }
   },
   "lod_totals": {
-    "LOD0": 3340,
-    "LOD1": 1670,
-    "LOD2": 500
+    "LOD0": 5652,
+    "LOD1": 2826,
+    "LOD2": 846
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -139,16 +139,16 @@
   ],
   "glb": "YP07_15_GlazedScallion_v001.glb",
   "interface": {
-    "largest_m": 0.569
+    "largest_m": 0.547
   },
   "modeling_method": "procedural mesh construction (art/source/a1-yard-props-c/yp07.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas",
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 652.7,
-        "median": 676.3,
-        "p90": 700.9,
-        "area_m2": 1.0
+        "p10": 668.4,
+        "median": 718.0,
+        "p90": 757.4,
+        "area_m2": 0.8
       },
       "inside_or_covered": null,
       "atlas_px": 1024,

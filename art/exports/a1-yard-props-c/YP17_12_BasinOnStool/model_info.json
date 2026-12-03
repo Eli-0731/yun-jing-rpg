@@ -10,19 +10,19 @@
   "note": "大木盆放在一張矮木凳上（洗衣、洗菜的高度），盆裡有水，葫蘆瓢擱在盆裡。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 5568,
+      "triangles": 24036,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 2783,
+      "triangles": 12018,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 835,
+      "triangles": 3604,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
@@ -51,77 +51,77 @@
   "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
   "origin": "footprint centre, z = 0 on the ground",
   "dimensions_m": [
-    0.7017,
-    0.6027,
-    0.6409
+    0.6014,
+    0.6014,
+    0.5929
   ],
   "bounds_min_m": [
-    -0.3017,
-    -0.3014,
+    -0.3007,
+    -0.3007,
     0.0
   ],
   "bounds_max_m": [
-    0.4,
-    0.3014,
-    0.6409
+    0.3007,
+    0.3007,
+    0.5929
   ],
   "size_limit_m": [
     0.8,
     0.8,
-    0.7
+    0.8
   ],
   "pieces": {
     "Main": {
       "dims_m": [
-        0.7,
-        0.5992,
-        0.6409
+        0.5987,
+        0.6007,
+        0.5929
       ],
       "min": [
+        -0.2997,
         -0.3,
-        -0.2993,
         0.0
       ],
       "max": [
-        0.4,
-        0.2999,
-        0.6409
+        0.299,
+        0.3007,
+        0.5929
       ]
     },
     "Detail_Small": {
       "dims_m": [
-        0.6034,
-        0.6027,
-        0.4332
+        0.6014,
+        0.6014,
+        0.5257
       ],
       "min": [
-        -0.3017,
-        -0.3014,
+        -0.3007,
+        -0.3007,
         0.0
       ],
       "max": [
-        0.3017,
-        0.3014,
-        0.4332
+        0.3007,
+        0.3007,
+        0.5257
       ]
     }
   },
   "lods": {
     "Main": {
-      "LOD0": 3980,
-      "LOD1": 1989,
-      "LOD2": 597
+      "LOD0": 19304,
+      "LOD1": 9652,
+      "LOD2": 2895
     },
     "Detail_Small": {
-      "LOD0": 1588,
-      "LOD1": 794,
-      "LOD2": 238
+      "LOD0": 4732,
+      "LOD1": 2366,
+      "LOD2": 709
     }
   },
   "lod_totals": {
-    "LOD0": 5568,
-    "LOD1": 2783,
-    "LOD2": 835
+    "LOD0": 24036,
+    "LOD1": 12018,
+    "LOD2": 3604
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -167,16 +167,16 @@
   ],
   "glb": "YP17_12_BasinOnStool_v001.glb",
   "interface": {
-    "span_m": 0.702
+    "span_m": 0.601
   },
   "modeling_method": "procedural mesh construction (art/source/a1-yard-props-c/yp17.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas",
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 484.4,
-        "median": 507.0,
-        "p90": 527.9,
-        "area_m2": 2.2
+        "p10": 397.3,
+        "median": 411.3,
+        "p90": 421.2,
+        "area_m2": 2.8
       },
       "inside_or_covered": null,
       "atlas_px": 1024,

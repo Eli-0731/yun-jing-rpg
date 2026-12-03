@@ -6,23 +6,23 @@
       "pass": true,
       "detail": {
         "min": [
-          -0.3,
+          -0.4545,
           -1.4201,
           0.0
         ],
         "max": [
-          0.293,
+          0.4855,
           1.4201,
-          1.341
+          1.3727
         ],
         "box_m": [
           [
-            -0.3,
+            -0.56,
             -1.5,
             0.0
           ],
           [
-            0.3,
+            0.56,
             1.5,
             1.45
           ]
@@ -35,7 +35,7 @@
       "detail": {
         "min_z": 0.0,
         "design_min_z": 0.0,
-        "largest_clamp_m": 0.00644
+        "largest_clamp_m": 0.00991
       }
     },
     {
@@ -43,10 +43,10 @@
       "pass": true,
       "detail": {
         "cap_z_at_0p2_m": [
-          0.133
+          0.163
         ],
         "bare_ridge_z_m": [
-          0.132
+          0.163
         ],
         "note": "the cap rims sit 4 mm under the bare ridge, its crown 9 mm over it"
       }
@@ -56,9 +56,9 @@
       "pass": true,
       "detail": {
         "triangles": {
-          "LOD0": 24688,
-          "LOD1": 12344,
-          "LOD2": 3700
+          "LOD0": 53540,
+          "LOD1": 26770,
+          "LOD2": 8026
         },
         "LOD1": 0.5,
         "LOD2": 0.15,
@@ -69,14 +69,14 @@
             "LOD2": 170
           },
           "Wood": {
-            "LOD0": 8200,
-            "LOD1": 4100,
-            "LOD2": 1230
+            "LOD0": 8692,
+            "LOD1": 4346,
+            "LOD2": 1302
           },
           "Detail_Small": {
-            "LOD0": 15344,
-            "LOD1": 7672,
-            "LOD2": 2300
+            "LOD0": 43704,
+            "LOD1": 21852,
+            "LOD2": 6554
           }
         }
       }
@@ -86,17 +86,17 @@
       "pass": true,
       "detail": {
         "fbx_lod0_dims_m": [
-          0.593,
-          2.8401,
-          1.341
+          0.94,
+          2.8402,
+          1.3727
         ],
         "blend_dims_m": [
-          0.593,
-          2.8401,
-          1.341
+          0.94,
+          2.8402,
+          1.3727
         ],
         "tolerance_m": 0.02,
-        "max_error_m": 5e-05
+        "max_error_m": 4e-05
       }
     },
     {
@@ -127,7 +127,7 @@
       "check": "glb_written",
       "pass": true,
       "detail": {
-        "bytes": 2270884
+        "bytes": 4408192
       }
     },
     {
@@ -137,7 +137,7 @@
     }
   ],
   "all_pass": true,
-  "seconds": 265,
+  "seconds": 146,
   "not_checked": [
     "in-engine lighting and walking (see the Unity report)",
     "mobile frame rate (not measured)"

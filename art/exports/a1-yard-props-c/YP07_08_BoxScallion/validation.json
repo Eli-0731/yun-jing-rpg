@@ -6,24 +6,24 @@
       "pass": true,
       "detail": {
         "min": [
-          -0.3004,
-          -0.179,
+          -0.3003,
+          -0.1363,
           0.0
         ],
         "max": [
-          0.3051,
-          0.1759,
-          0.441
+          0.3002,
+          0.1214,
+          0.4554
         ],
         "box_m": [
           [
             -0.36,
-            -0.25,
+            -0.28,
             0.0
           ],
           [
             0.36,
-            0.25,
+            0.28,
             0.66
           ]
         ]
@@ -35,23 +35,24 @@
       "detail": {
         "min_z": 0.0,
         "design_min_z": 0.0,
-        "largest_clamp_m": 0.00084
+        "largest_clamp_m": 3e-05
       }
     },
     {
-      "check": "size_0p3_to_0p6",
+      "check": "prop_overall_size",
       "pass": true,
       "detail": {
         "size_m": [
-          0.606,
-          0.355,
-          0.441
+          0.6,
+          0.258,
+          0.455
         ],
-        "largest_m": 0.606,
+        "largest_m": 0.6,
         "design_m": [
-          0.3,
-          0.6
-        ]
+          0.28,
+          0.7
+        ],
+        "note": "尺寸含葉冠與花枝。"
       }
     },
     {
@@ -59,22 +60,22 @@
       "pass": true,
       "detail": {
         "triangles": {
-          "LOD0": 3986,
-          "LOD1": 1992,
-          "LOD2": 596
+          "LOD0": 4956,
+          "LOD1": 2478,
+          "LOD2": 740
         },
         "LOD1": 0.5,
-        "LOD2": 0.15,
+        "LOD2": 0.149,
         "per_group": {
           "Main": {
-            "LOD0": 3794,
-            "LOD1": 1896,
-            "LOD2": 568
+            "LOD0": 4572,
+            "LOD1": 2286,
+            "LOD2": 684
           },
           "Detail_Small": {
-            "LOD0": 192,
-            "LOD1": 96,
-            "LOD2": 28
+            "LOD0": 384,
+            "LOD1": 192,
+            "LOD2": 56
           }
         }
       }
@@ -84,17 +85,17 @@
       "pass": true,
       "detail": {
         "fbx_lod0_dims_m": [
-          0.6055,
-          0.3549,
-          0.441
+          0.6005,
+          0.2577,
+          0.4554
         ],
         "blend_dims_m": [
-          0.6055,
-          0.3549,
-          0.441
+          0.6005,
+          0.2577,
+          0.4554
         ],
         "tolerance_m": 0.02,
-        "max_error_m": 4e-05
+        "max_error_m": 3e-05
       }
     },
     {
@@ -124,7 +125,7 @@
       "check": "glb_written",
       "pass": true,
       "detail": {
-        "bytes": 557368
+        "bytes": 682024
       }
     },
     {
@@ -134,7 +135,7 @@
     }
   ],
   "all_pass": true,
-  "seconds": 301,
+  "seconds": 214,
   "not_checked": [
     "in-engine lighting and walking (see the Unity report)",
     "mobile frame rate (not measured)"

@@ -23,14 +23,14 @@ V = {}
 
 def palette():
     P = {}
-    P['stone'] = cm.stone('Washing_Stone', light=(.135, .125, .108), dark=(.05, .047, .042), ochre=(.17, .14, .1), moss=1.3, lichen=.5, crack=.35, wet_z=.2)
+    P['stone'] = cm.stone('Washing_Stone', light=(.27, .23, .18), dark=(.075, .065, .055), ochre=(.34, .25, .14), moss=1.2, lichen=.4, crack=.75, wet_z=.16, moss_low_z=.16)
     P['pebble'] = cm.stone('Bank_Pebble', light=(.15, .14, .125), dark=(.06, .058, .05), ochre=(.17, .15, .11), moss=.6, wet_z=.03)
-    P['board'] = vw.old_wood('Washboard_Wood', (.08, .05, .028), (.26, .17, .095), weather=(.2, .17, .12), grey=.25, ground_h=0., checks=.8, wear=.7, sheen=.3)
-    P['tub'] = vw.old_wood('Basin_Staves', (.075, .045, .025), (.25, .16, .085), weather=(.2, .16, .11), grey=.25, ground_h=.04, checks=.7, wear=.6, period=.03)
-    P['hoop'] = mm.bamboo('Split_Bamboo_Hoop', green=(.09, .085, .05), straw=(.32, .24, .12))
-    P['cloth'] = mm.cloth('Wet_Cloth', (.055, .07, .095), dirt=.3, coarse=1.4)
+    P['board'] = vw.old_wood('Washboard_Wood', (.085, .034, .012), (.34, .155, .058), weather=(.22, .16, .1), grey=.05, ground_h=0., checks=.5, wear=.7, sheen=.3)
+    P['tub'] = vw.old_wood('Basin_Staves', (.22, .11, .045), (.6, .35, .15), weather=(.24, .18, .12), grey=.15, ground_h=.04, checks=.7, wear=.6, period=.03)
+    P['hoop'] = mm.bamboo('Split_Bamboo_Hoop', green=(.2, .12, .03), straw=(.42, .25, .05))
+    P['cloth'] = mm.cloth('Wet_Cloth', (.06, .07, .09), dirt=.25, coarse=1.4)
     P['cloth2'] = mm.cloth('Wet_Cloth_Grey', (.13, .125, .11), dirt=.4, coarse=1.4)
-    P['paddle'] = vw.old_wood('Paddle_Wood', (.07, .045, .026), (.24, .16, .09), weather=(.2, .17, .12), grey=.2, ground_h=0., wear=.8, sheen=.4)
+    P['paddle'] = vw.old_wood('Paddle_Wood', (.09, .036, .013), (.36, .165, .062), weather=(.22, .16, .1), grey=.06, ground_h=0., wear=.8, sheen=.4)
     P['pod'] = tm.plain('Soap_Pod', (.09, .045, .02), rough=.35, noise=.4, scale=40.)
     P['moss'] = cm.moss_tuft('Stone_Moss', soft=True)
     P['grass'] = cm.weed_leaf('Bank_Grass', (.03, .06, .02), (.1, .17, .045), (.2, .24, .07))
@@ -43,8 +43,8 @@ def stone(P, R):
         q.x *= k; q.y *= k * (1 + .03 * math.sin(a + 1.))
         if q.z > 0: q.z -= .012 * max(0., 1 - (q.x / (SL * .42)) ** 2 - (q.y / (SW * .4)) ** 2)
         q.z += .015 * math.sin(q.x * 2.1 + .5) * (q.z > 0)
-    rbox('Washing_Stone', (0., 0., SH / 2 - .02), (SL * .95, SW * .95, SH + .04), P['stone'], r=.15, amp=.03, freq=2.4, chips=4, hew=5, seed=11, div=.05,
-         taper=(.88, .84), warp=warp, group='Main')
+    rbox('Washing_Stone', (0., 0., SH / 2 - .02), (SL * .95, SW * .95, SH + .04), P['stone'], r=.16, amp=.04, freq=2.2, chips=9, hew=13, seed=11, div=.05,
+         taper=(.97, .96), warp=warp, group='Main')
     for k in range(14):
         a = R.uniform(0, math.tau); rx, ry = SL / 2 + R.uniform(.0, .1), SW / 2 + R.uniform(.0, .1)
         FP.pebble('Bank_Pebble', (rx * math.cos(a), ry * math.sin(a), .0), R.uniform(.035, .075), P['pebble'], seed=R.randrange(999), flat=.5, seg=10, ring=6,
@@ -64,13 +64,15 @@ def top_z(x, y):
 
 def washboard(P, R, c, yaw=0., lean=None):
     """A board 0.56 x 0.3 m with 14 rounded ridges carved across it between a plain head and foot."""
-    Lb, Wb, T = .56, .3, .026
-    def warp(q):
+    Lb, Wb, T = .6, .32, .038
+    def warp(q):            # q is the board's local vertex (u along its length): ridges across it between a plain head and foot
         if q.z > 0 and abs(q.x) < Lb / 2 - .07 and abs(q.y) < Wb / 2 - .012:
-            q.z += .0045 * (.5 + .5 * math.cos((q.x + Lb / 2) / .03 * math.tau))
+            c = .5 + .5 * math.cos((q.x + Lb / 2) / .04 * math.tau)      # rounded crests, narrow troughs
+            q.z += .022 * min(1., 1.6 * c) ** .7
     if lean is None:
         x, y = c
-        rbox('Washboard', (x, y, top_z(x, y) + T / 2), (Lb, Wb, T), P['board'], r=.006, amp=.001, chips=1, seed=21, div=.0075, rot=(0, 0, yaw), warp=warp,
+        tilt = math.radians(13)      # its head propped up on a pebble, the foot on the stone
+        rbox('Washboard', (x, y, top_z(x, y) + T / 2 + Lb / 2 * math.sin(tilt) - .004), (Lb, Wb, T), P['board'], r=.006, amp=.001, chips=1, seed=21, div=.0075, rot=(0, -tilt, yaw), warp=warp,
              group='Main')
     else:   # stood on its foot on the bank, leaning back (+Y) against the stone's water side, the ridged face toward the water
         from mathutils import Matrix
@@ -81,14 +83,26 @@ def washboard(P, R, c, yaw=0., lean=None):
         rbox('Washboard', tuple(ctr), (Lb, Wb, T), P['board'], r=.006, amp=.001, chips=1, seed=21, div=.0075, rot=tuple(e), warp=warp, group='Main')
 
 
+def basin_cloth(P, c):
+    """Three heavy twisted folds of wet cloth heaped in the basin over a low pile, the back one just above the rim."""
+    x, y, z = c
+    z += .08
+    cloth_heap('Basin_Cloth', (x, y, z + .1), .2, .07, P['cloth'], seed=2.)
+    for k, (p0, p1, p2, zz, rr) in enumerate((((-.15, -.07), (0., -.11), (.15, -.06), .155, .042), ((-.14, .02), (0., .0), (.14, .05), .19, .046),
+                                              ((-.12, .1), (.0, .13), (.13, .08), .215, .04))):
+        pts = [Vector((x + p0[0], y + p0[1], z + zz - .03)), Vector((x + p1[0], y + p1[1], z + zz + .01)), Vector((x + p2[0], y + p2[1], z + zz - .025))]
+        acc = Acc(); acc.tube(pts, [rr * .95, rr * 1.2, rr * .9], sides=10)
+        o = acc.build('Basin_Cloth_Fold', P['cloth'], group='Main', detail=0)
+
+
 def paddle(P, c, yaw):
     """Laundry beating paddle: a flat blade 0.26 m long, a round handle 0.14 m."""
     x, y = c; z = top_z(x, y)
     d = Vector((math.cos(yaw), math.sin(yaw), 0))
     b = Vector((x, y, z + .011))
-    rbox('Paddle_Blade', tuple(b), (.26, .075, .022), P['paddle'], r=.009, amp=.001, seed=31, div=.03, rot=(0, 0, yaw), group='Main')
-    h0 = b + d * .12 + Vector((0, 0, .003)); h1 = b + d * .28 + Vector((0, 0, .006))
-    acc = Acc(); acc.tube([h0, h0 + (h1 - h0) * .5, h1], [.015, .016, .017], sides=10); acc.build('Paddle_Handle', P['paddle'], group='Main', grain=tuple(d))
+    rbox('Paddle_Blade', tuple(b), (.32, .178, .028), P['paddle'], r=.026, amp=.001, seed=31, div=.03, rot=(0, 0, yaw), group='Main')
+    h0 = b + d * .1 + Vector((0, 0, .003)); h1 = b + d * .36 + Vector((0, 0, .008))
+    acc = Acc(); acc.tube([h0, b + d * .14 + Vector((0, 0, .004)), h0 + (h1 - h0) * .6, h1 - d * .014, h1], [.03, .016, .016, .028, .016], sides=10); acc.build('Paddle_Handle', P['paddle'], group='Main', grain=tuple(d))
 
 
 def soap_pods(P, R, c):
@@ -117,11 +131,11 @@ def build_for(var):
         V.clear(); R = random.Random(f'WT01_{var:02d}')
         stone(P, R)
         if var == 1:
-            washboard(P, R, (-.44, .02), yaw=math.radians(8))
+            washboard(P, R, (-.45, .0), yaw=math.radians(76))
             zt = top_z(.15, .1)
-            t = tub('Washing_Basin', (.15, .1, zt), .25, .22, P['tub'], P['hoop'], staves=18, seed=5)
-            cloth_heap('Basin_Cloth', (.15, .1, zt + .1), .2, .1, P['cloth'], seed=2.)
-            paddle(P, (.36, -.28), math.radians(35))
+            t = tub('Washing_Basin', (.15, .1, zt), .25, .3, P['tub'], P['hoop'], staves=18, seed=5, band=.027, overlap=-math.pi / 2 - .1, xtie=True)
+            basin_cloth(P, (.15, .1, zt))
+            paddle(P, (.4, -.27), math.radians(30))
         else:
             washboard(P, R, (-.2, -SW / 2 - .14), lean=math.radians(21))
             paddle(P, (-.35, .12), math.radians(-15))
@@ -140,7 +154,7 @@ def checks(aid, check, cfg):
     from vl_checks import _bvh
     objs = [o for g, o in S['lods'][0].items() if not g.startswith('Detail_')]
     cast = _bvh(objs)
-    hits = [cast((x, y, 3.), (0, 0, -1)) for x, y in ((-.48, -.22), (.5, .2), (.45, -.25))]   # on the top, inside the rounded edge
+    hits = [cast((x, y, 3.), (0, 0, -1)) for x, y in ((-.2, -.3), (.5, .2), (.45, -.25))]   # on the top, inside the rounded edge
     zs = [round(h[0].z, 3) if h else None for h in hits]
     check('stone_top_0p35', all(z is not None and abs(z - SH) < .04 for z in zs), {'top_z_m': zs, 'design_m': SH, 'probes': 'three points on the top inside the rounded edge (clear of the board, basin and paddle)'})
     return {'stone_top_m': SH}
@@ -148,7 +162,7 @@ def checks(aid, check, cfg):
 
 NOTES = {
     1: '洗衣石台（照三視圖 WT01-cand-1）：溪邊一塊 1.5 × 1 m、高約 0.35 m 的扁平大河石，頂面磨平、中間略凹，下半濕深、帶苔，底邊小石和草；'
-       '左端擱一塊刻了橫槽的搓衣板，中間一個兩道竹箍的木盆裝著灰藍色濕布，右前方一支搗衣棒。',
+       '左端縱放一塊刻了深橫槽的搓衣板，中間一個兩道扁竹箍的木盆裝著三摺灰藍色濕布，右前方一支寬板搗衣棒。',
     2: '洗衣石台（洗完）：同一塊石頭；搓衣板立著靠在水那一面，石上攤著三捲擰乾的布、一支搗衣棒和幾個皂角。',
 }
 
@@ -158,5 +172,5 @@ def register(ASSETS):
                   atlases={'Main': ['Main', 'Wood', 'Stone', 'Detail_Small']}, origin='footprint centre, z = 0 on the bank; -Y faces the water',
                   based_on='three-view WT01 (cand-1); materials (cr_mats stone, vh_wood, mk_mats bamboo) from art/source/village-houses-b/ (Josh)',
                   method='procedural mesh construction (art/source/a1-yard-props-c/wt01.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas')
-    ASSETS['WT01_01_WashingStone'] = dict(common, zh='洗衣石台', build=build_for(1), box=((-.9, -.65, 0.), (.9, .65, .7)), limit=(1.8, 1.3, .7), note=NOTES[1])
+    ASSETS['WT01_01_WashingStone'] = dict(common, zh='洗衣石台', build=build_for(1), box=((-.9, -.65, 0.), (.9, .65, .8)), limit=(1.8, 1.3, .8), note=NOTES[1])
     ASSETS['WT01_02_WashingStoneDone'] = dict(common, zh='洗衣石台（洗完）', build=build_for(2), box=((-.9, -.75, 0.), (.9, .65, .7)), limit=(1.8, 1.4, .7), note=NOTES[2])

@@ -10,19 +10,19 @@
   "note": "曬穀竹蓆捲起來立著：同 YP06_05，立在地上（高 2 m）。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 9136,
+      "triangles": 16098,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 4568,
+      "triangles": 8048,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 1368,
+      "triangles": 2412,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
@@ -53,7 +53,7 @@
   "dimensions_m": [
     0.3183,
     0.2574,
-    1.998
+    2.0086
   ],
   "bounds_min_m": [
     -0.1288,
@@ -63,7 +63,7 @@
   "bounds_max_m": [
     0.1895,
     0.1281,
-    1.998
+    2.0086
   ],
   "size_limit_m": [
     0.5,
@@ -75,7 +75,7 @@
       "dims_m": [
         0.2584,
         0.2574,
-        1.998
+        2.0086
       ],
       "min": [
         -0.1288,
@@ -85,7 +85,7 @@
       "max": [
         0.1296,
         0.1281,
-        1.998
+        2.0086
       ]
     },
     "Detail_Small": {
@@ -97,20 +97,20 @@
       "min": [
         0.1095,
         -0.0944,
-        0.4422
+        0.4485
       ],
       "max": [
         0.1895,
         -0.045,
-        1.6025
+        1.6087
       ]
     }
   },
   "lods": {
     "Main": {
-      "LOD0": 8676,
-      "LOD1": 4338,
-      "LOD2": 1300
+      "LOD0": 15638,
+      "LOD1": 7818,
+      "LOD2": 2344
     },
     "Detail_Small": {
       "LOD0": 460,
@@ -119,9 +119,9 @@
     }
   },
   "lod_totals": {
-    "LOD0": 9136,
-    "LOD1": 4568,
-    "LOD2": 1368
+    "LOD0": 16098,
+    "LOD1": 8048,
+    "LOD2": 2412
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -176,10 +176,10 @@
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 226.8,
-        "median": 252.2,
-        "p90": 260.3,
-        "area_m2": 8.0
+        "p10": 211.2,
+        "median": 233.3,
+        "p90": 242.0,
+        "area_m2": 12.3
       },
       "inside_or_covered": null,
       "atlas_px": 1024,

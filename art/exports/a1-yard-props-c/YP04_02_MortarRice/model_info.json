@@ -7,22 +7,22 @@
   ],
   "name_zh": "石臼（舂米中）",
   "slot": "A1_QingxiVillage_Mortar",
-  "note": "石臼舂米中：同一個石臼，臼裡有米，木杵插在臼裡、靠在口沿上。",
+  "note": "石臼舂米中：臼裡有米，圓頭直徑約 21 cm 的木杵插在臼裡、靠在口沿上。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 5740,
+      "triangles": 25242,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 2869,
+      "triangles": 12620,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 859,
+      "triangles": 3784,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
@@ -51,19 +51,19 @@
   "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
   "origin": "the mortar's footprint centre, z = 0 on the ground",
   "dimensions_m": [
-    0.6081,
-    0.5049,
-    1.1588
+    0.6328,
+    0.6391,
+    1.1619
   ],
   "bounds_min_m": [
-    -0.3138,
-    -0.2536,
+    -0.315,
+    -0.3192,
     0.0
   ],
   "bounds_max_m": [
-    0.2942,
-    0.2513,
-    1.1588
+    0.3178,
+    0.3199,
+    1.1619
   ],
   "size_limit_m": [
     1.0,
@@ -73,55 +73,55 @@
   "pieces": {
     "Main": {
       "dims_m": [
-        0.5667,
-        0.5024,
-        1.1588
+        0.6208,
+        0.6214,
+        1.1619
       ],
       "min": [
-        -0.2725,
-        -0.2512,
+        -0.3116,
+        -0.3192,
         0.0
       ],
       "max": [
-        0.2942,
-        0.2513,
-        1.1588
+        0.3091,
+        0.3022,
+        1.1619
       ]
     },
     "Detail_Small": {
       "dims_m": [
-        0.5995,
-        0.4277,
+        0.6328,
+        0.6371,
         0.4058
       ],
       "min": [
-        -0.3138,
-        -0.2536,
+        -0.315,
+        -0.3171,
         0.0
       ],
       "max": [
-        0.2857,
-        0.1741,
+        0.3178,
+        0.3199,
         0.4058
       ]
     }
   },
   "lods": {
     "Main": {
-      "LOD0": 5052,
-      "LOD1": 2526,
-      "LOD2": 756
+      "LOD0": 22696,
+      "LOD1": 11348,
+      "LOD2": 3404
     },
     "Detail_Small": {
-      "LOD0": 688,
-      "LOD1": 343,
-      "LOD2": 103
+      "LOD0": 2546,
+      "LOD1": 1272,
+      "LOD2": 380
     }
   },
   "lod_totals": {
-    "LOD0": 5740,
-    "LOD1": 2869,
-    "LOD2": 859
+    "LOD0": 25242,
+    "LOD1": 12620,
+    "LOD2": 3784
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -186,10 +186,10 @@
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 594.6,
-        "median": 643.8,
-        "p90": 684.0,
-        "area_m2": 1.6
+        "p10": 480.9,
+        "median": 519.4,
+        "p90": 553.2,
+        "area_m2": 2.4
       },
       "inside_or_covered": null,
       "atlas_px": 1024,

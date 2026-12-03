@@ -10,19 +10,19 @@
   "note": "一排豆苗竹支架（A 字形）：7 對細竹竿從壟的兩側插入、在 1.18 m 處交叉綁麻繩，上面擱一根橫竿；豆藤繞著竹竿往上爬，心形葉。放法同 YP01_02；這一排有碰撞（竹架擋路）。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 24688,
+      "triangles": 53540,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 12344,
+      "triangles": 26770,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 3700,
+      "triangles": 8026,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
@@ -51,58 +51,58 @@
   "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
   "origin": "footprint centre, z = 0 on the ground; crop rows: origin on the ground under the ridge centre line (place at x = -0.62, 0 or +0.62 m on YP01_01)",
   "dimensions_m": [
-    0.593,
-    2.8401,
-    1.341
+    0.94,
+    2.8402,
+    1.3727
   ],
   "bounds_min_m": [
-    -0.3,
+    -0.4545,
     -1.4201,
     0.0
   ],
   "bounds_max_m": [
-    0.293,
+    0.4855,
     1.4201,
-    1.341
+    1.3727
   ],
   "size_limit_m": [
-    0.6,
+    1.12,
     3.0,
     1.45
   ],
   "pieces": {
     "Main": {
       "dims_m": [
-        0.5,
-        2.8401,
-        1.341
+        0.8004,
+        2.8402,
+        1.3727
       ],
       "min": [
-        -0.25,
+        -0.3979,
         -1.4201,
         0.0
       ],
       "max": [
-        0.25,
+        0.4025,
         1.4201,
-        1.341
+        1.3727
       ]
     },
     "Detail_Small": {
       "dims_m": [
-        0.593,
-        2.6287,
-        1.2305
+        0.94,
+        2.6851,
+        1.2899
       ],
       "min": [
-        -0.3,
-        -1.2893,
-        0.0621
+        -0.4545,
+        -1.3339,
+        0.0
       ],
       "max": [
-        0.293,
-        1.3394,
-        1.2926
+        0.4855,
+        1.3512,
+        1.2899
       ]
     }
   },
@@ -113,20 +113,20 @@
       "LOD2": 170
     },
     "Wood": {
-      "LOD0": 8200,
-      "LOD1": 4100,
-      "LOD2": 1230
+      "LOD0": 8692,
+      "LOD1": 4346,
+      "LOD2": 1302
     },
     "Detail_Small": {
-      "LOD0": 15344,
-      "LOD1": 7672,
-      "LOD2": 2300
+      "LOD0": 43704,
+      "LOD1": 21852,
+      "LOD2": 6554
     }
   },
   "lod_totals": {
-    "LOD0": 24688,
-    "LOD1": 12344,
-    "LOD2": 3700
+    "LOD0": 53540,
+    "LOD1": 26770,
+    "LOD2": 8026
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -177,16 +177,16 @@
       0.0,
       0.62
     ],
-    "ridge_crown_z_m": 0.2
+    "ridge_crown_z_m": 0.26
   },
   "modeling_method": "procedural mesh construction (art/source/a1-yard-props-c/yp01.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas",
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 189.0,
-        "median": 204.8,
-        "p90": 213.8,
-        "area_m2": 6.1
+        "p10": 103.0,
+        "median": 109.6,
+        "p90": 118.1,
+        "area_m2": 16.2
       },
       "inside_or_covered": null,
       "atlas_px": 1024,

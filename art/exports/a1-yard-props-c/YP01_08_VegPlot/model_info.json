@@ -10,19 +10,19 @@
   "note": "整塊菜圃（照三視圖）：YP01_01 的土，左壟白菜、中壟蔥、右壟豆苗 A 字竹架，一件擺好。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 61494,
+      "triangles": 91074,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 30746,
+      "triangles": 45537,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 9223,
+      "triangles": 13659,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
@@ -51,9 +51,9 @@
   "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
   "origin": "footprint centre, z = 0 on the ground; crop rows: origin on the ground under the ridge centre line (place at x = -0.62, 0 or +0.62 m on YP01_01)",
   "dimensions_m": [
-    2.0754,
+    2.0988,
     3.0925,
-    1.3323
+    1.3642
   ],
   "bounds_min_m": [
     -1.0284,
@@ -61,21 +61,21 @@
     0.0
   ],
   "bounds_max_m": [
-    1.047,
+    1.0704,
     1.5365,
-    1.3323
+    1.3642
   ],
   "size_limit_m": [
-    2.2,
+    2.4,
     3.2,
     1.5
   ],
   "pieces": {
     "Main": {
       "dims_m": [
-        2.0,
+        2.0191,
         3.0,
-        1.3323
+        1.3642
       ],
       "min": [
         -1.0,
@@ -83,16 +83,16 @@
         0.0
       ],
       "max": [
-        1.0,
+        1.0191,
         1.5,
-        1.3323
+        1.3642
       ]
     },
     "Detail_Small": {
       "dims_m": [
-        2.0754,
+        2.0988,
         3.0925,
-        1.2908
+        1.3562
       ],
       "min": [
         -1.0284,
@@ -100,33 +100,33 @@
         0.0
       ],
       "max": [
-        1.047,
+        1.0704,
         1.5365,
-        1.2908
+        1.3562
       ]
     }
   },
   "lods": {
     "Main": {
-      "LOD0": 34812,
-      "LOD1": 17405,
-      "LOD2": 5221
+      "LOD0": 36688,
+      "LOD1": 18344,
+      "LOD2": 5503
     },
     "Detail_Small": {
-      "LOD0": 18482,
-      "LOD1": 9241,
-      "LOD2": 2772
+      "LOD0": 45610,
+      "LOD1": 22805,
+      "LOD2": 6840
     },
     "Wood": {
-      "LOD0": 8200,
-      "LOD1": 4100,
-      "LOD2": 1230
+      "LOD0": 8776,
+      "LOD1": 4388,
+      "LOD2": 1316
     }
   },
   "lod_totals": {
-    "LOD0": 61494,
-    "LOD1": 30746,
-    "LOD2": 9223
+    "LOD0": 91074,
+    "LOD1": 45537,
+    "LOD2": 13659
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -162,34 +162,34 @@
     "Socket_Ridge_L": [
       -0.62,
       0.0,
-      0.2
+      0.26
     ],
     "Socket_Ridge_C": [
       0.0,
       0.0,
-      0.2
+      0.26
     ],
     "Socket_Ridge_R": [
       0.62,
       0.0,
-      0.2
+      0.26
     ]
   },
   "sockets_fbx_reimport_xyz": {
     "Socket_Ridge_C.001": [
       0.0,
       0.0,
-      0.2
+      0.26
     ],
     "Socket_Ridge_L.001": [
       -0.62,
       0.0,
-      0.2
+      0.26
     ],
     "Socket_Ridge_R.001": [
       0.62,
       0.0,
-      0.2
+      0.26
     ]
   },
   "fbx_objects": [
@@ -212,16 +212,16 @@
       0.0,
       0.62
     ],
-    "ridge_crown_z_m": 0.2
+    "ridge_crown_z_m": 0.26
   },
   "modeling_method": "procedural mesh construction (art/source/a1-yard-props-c/yp01.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas",
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 84.0,
-        "median": 90.7,
-        "p90": 113.4,
-        "area_m2": 28.8
+        "p10": 49.0,
+        "median": 52.9,
+        "p90": 77.7,
+        "area_m2": 51.1
       },
       "inside_or_covered": null,
       "atlas_px": 1024,

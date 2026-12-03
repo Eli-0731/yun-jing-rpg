@@ -7,22 +7,22 @@
   ],
   "name_zh": "盆栽：長木盒種小花",
   "slot": "A1_QingxiVillage_PottedPlant",
-  "note": "盆栽（長木盒種小花；三視圖 YP07-cand-4）：風化木板釘成的長木盒（0.6 × 0.2 m），種白色和粉紅色的五瓣小花；土面看得到。",
+  "note": "盆栽（長木盒種小花；概念圖 6 巷弄）：三層風化灰褐木板拼成的長木盒（0.60 × 0.20 × 0.17 m，板縫起伏約 3 mm，板角有缺口，正面木節有深裂紋，接縫和底緣留下潮痕和成片青苔）。四簇花枝由中層橫枝串連，右端最高離土約 0.42 m，左側展寬。粉紅與珊瑚色花朵、花苞和少數白花錯落成簇，窄葉由橄欖綠漸轉黃綠。五枝越過前框，其中數枝下垂約 8–12 cm。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 18764,
+      "triangles": 52214,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 9381,
+      "triangles": 26106,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 2813,
+      "triangles": 7854,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
@@ -51,77 +51,77 @@
   "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
   "origin": "footprint centre, z = 0 on the sill / ground",
   "dimensions_m": [
-    0.6021,
-    0.2189,
-    0.2619
+    0.6004,
+    0.3272,
+    0.5856
   ],
   "bounds_min_m": [
-    -0.301,
-    -0.1119,
+    -0.3002,
+    -0.2064,
     0.0
   ],
   "bounds_max_m": [
-    0.3011,
-    0.107,
-    0.2619
+    0.3002,
+    0.1208,
+    0.5856
   ],
   "size_limit_m": [
     0.72,
-    0.5,
+    0.56,
     0.66
   ],
   "pieces": {
     "Main": {
       "dims_m": [
-        0.6021,
-        0.2189,
-        0.2619
+        0.6004,
+        0.3272,
+        0.5856
       ],
       "min": [
-        -0.301,
-        -0.1119,
+        -0.3002,
+        -0.2064,
         0.0
       ],
       "max": [
-        0.3011,
-        0.107,
-        0.2619
+        0.3002,
+        0.1208,
+        0.5856
       ]
     },
     "Detail_Small": {
       "dims_m": [
-        0.568,
-        0.206,
-        0.2154
+        0.5763,
+        0.2986,
+        0.5407
       ],
       "min": [
-        -0.284,
-        -0.103,
-        0.045
+        -0.2883,
+        -0.1969,
+        0.039
       ],
       "max": [
-        0.284,
-        0.103,
-        0.2604
+        0.288,
+        0.1016,
+        0.5797
       ]
     }
   },
   "lods": {
     "Main": {
-      "LOD0": 17044,
-      "LOD1": 8521,
-      "LOD2": 2555
+      "LOD0": 45444,
+      "LOD1": 22722,
+      "LOD2": 6816
     },
     "Detail_Small": {
-      "LOD0": 1720,
-      "LOD1": 860,
-      "LOD2": 258
+      "LOD0": 6770,
+      "LOD1": 3384,
+      "LOD2": 1038
     }
   },
   "lod_totals": {
-    "LOD0": 18764,
-    "LOD1": 9381,
-    "LOD2": 2813
+    "LOD0": 52214,
+    "LOD1": 26106,
+    "LOD2": 7854
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -166,16 +166,16 @@
   ],
   "glb": "YP07_03_BoxFlowers_v001.glb",
   "interface": {
-    "largest_m": 0.602
+    "largest_m": 0.6
   },
   "modeling_method": "procedural mesh construction (art/source/a1-yard-props-c/yp07.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas",
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 584.8,
-        "median": 585.8,
-        "p90": 587.5,
-        "area_m2": 1.3
+        "p10": 154.8,
+        "median": 159.7,
+        "p90": 281.5,
+        "area_m2": 3.2
       },
       "inside_or_covered": null,
       "atlas_px": 1024,

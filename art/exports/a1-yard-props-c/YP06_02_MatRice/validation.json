@@ -6,14 +6,14 @@
       "pass": true,
       "detail": {
         "min": [
-          -1.03,
-          -1.53,
+          -1.0369,
+          -1.5389,
           0.0
         ],
         "max": [
-          1.03,
-          1.53,
-          0.0601
+          1.0475,
+          1.5311,
+          0.054
         ],
         "box_m": [
           [
@@ -35,7 +35,7 @@
       "detail": {
         "min_z": 0.0,
         "design_min_z": 0.0,
-        "largest_clamp_m": 0.00188
+        "largest_clamp_m": 0.00041
       }
     },
     {
@@ -43,15 +43,15 @@
       "pass": true,
       "detail": {
         "size_m": [
-          2.06,
-          3.06,
-          0.06
+          2.084,
+          3.07,
+          0.054
         ],
         "design_m": [
           2.0,
           3.0
         ],
-        "note": "border rods reach 3 cm past the mat at the corners"
+        "note": "flattened 44 × 34 mm culms and hemp lashings included"
       }
     },
     {
@@ -59,22 +59,22 @@
       "pass": true,
       "detail": {
         "triangles": {
-          "LOD0": 17190,
-          "LOD1": 8594,
-          "LOD2": 2576
+          "LOD0": 28690,
+          "LOD1": 14344,
+          "LOD2": 4302
         },
         "LOD1": 0.5,
         "LOD2": 0.15,
         "per_group": {
           "Main": {
-            "LOD0": 13446,
-            "LOD1": 6722,
-            "LOD2": 2016
+            "LOD0": 22010,
+            "LOD1": 11004,
+            "LOD2": 3300
           },
           "Detail_Small": {
-            "LOD0": 3744,
-            "LOD1": 1872,
-            "LOD2": 560
+            "LOD0": 6680,
+            "LOD1": 3340,
+            "LOD2": 1002
           }
         }
       }
@@ -84,17 +84,17 @@
       "pass": true,
       "detail": {
         "fbx_lod0_dims_m": [
-          2.06,
-          3.06,
-          0.0601
+          2.0844,
+          3.07,
+          0.054
         ],
         "blend_dims_m": [
-          2.06,
-          3.06,
-          0.0601
+          2.0844,
+          3.07,
+          0.054
         ],
         "tolerance_m": 0.02,
-        "max_error_m": 3e-05
+        "max_error_m": 5e-05
       }
     },
     {
@@ -124,7 +124,7 @@
       "check": "glb_written",
       "pass": true,
       "detail": {
-        "bytes": 1350640
+        "bytes": 2502656
       }
     },
     {
@@ -134,7 +134,7 @@
     }
   ],
   "all_pass": true,
-  "seconds": 112,
+  "seconds": 246,
   "not_checked": [
     "in-engine lighting and walking (see the Unity report)",
     "mobile frame rate (not measured)"

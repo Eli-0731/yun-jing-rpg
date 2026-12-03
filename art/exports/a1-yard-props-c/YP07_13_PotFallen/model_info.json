@@ -7,22 +7,22 @@
   ],
   "name_zh": "盆栽：倒在地上的空陶盆",
   "slot": "A1_QingxiVillage_PottedPlant",
-  "note": "盆栽（倒在地上的空陶盆；三視圖 YP07-cand-4）：一個空的素燒陶盆（高 0.25 m）側倒在地上，盆口灑出一小片土，長了兩叢雜草。",
+  "note": "盆栽（倒在地上的空陶盆；三視圖 YP07-cand-4）：一個破口的空素燒陶盆（高 0.25 m）側倒在地上，盆口灑出一小片土，長了兩叢雜草。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 1288,
+      "triangles": 3376,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 644,
+      "triangles": 1687,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 191,
+      "triangles": 506,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
@@ -51,77 +51,77 @@
   "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
   "origin": "footprint centre, z = 0 on the sill / ground",
   "dimensions_m": [
-    0.2734,
-    0.4428,
-    0.2741
+    0.2837,
+    0.4437,
+    0.2897
   ],
   "bounds_min_m": [
-    -0.1366,
-    -0.33,
+    -0.1419,
+    -0.2219,
     0.0
   ],
   "bounds_max_m": [
-    0.1368,
-    0.1128,
-    0.2741
+    0.1419,
+    0.2219,
+    0.2897
   ],
   "size_limit_m": [
     0.6,
-    0.6799999999999999,
+    0.6,
     0.45
   ],
   "pieces": {
     "Main": {
       "dims_m": [
-        0.2734,
-        0.4428,
-        0.2732
+        0.2837,
+        0.4437,
+        0.2813
       ],
       "min": [
-        -0.1366,
-        -0.33,
-        0.0009
+        -0.1419,
+        -0.2219,
+        0.0085
       ],
       "max": [
-        0.1368,
-        0.1128,
-        0.2741
+        0.1419,
+        0.2219,
+        0.2897
       ]
     },
     "Detail_Small": {
       "dims_m": [
-        0.2572,
-        0.3496,
-        0.1826
+        0.1236,
+        0.0641,
+        0.0827
       ],
       "min": [
-        -0.1355,
-        -0.2888,
+        -0.061,
+        -0.1578,
         0.0
       ],
       "max": [
-        0.1217,
-        0.0608,
-        0.1826
+        0.0626,
+        -0.0937,
+        0.0827
       ]
     }
   },
   "lods": {
     "Main": {
-      "LOD0": 984,
-      "LOD1": 492,
-      "LOD2": 146
+      "LOD0": 3316,
+      "LOD1": 1657,
+      "LOD2": 497
     },
     "Detail_Small": {
-      "LOD0": 304,
-      "LOD1": 152,
-      "LOD2": 45
+      "LOD0": 60,
+      "LOD1": 30,
+      "LOD2": 9
     }
   },
   "lod_totals": {
-    "LOD0": 1288,
-    "LOD1": 644,
-    "LOD2": 191
+    "LOD0": 3376,
+    "LOD1": 1687,
+    "LOD2": 506
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -166,16 +166,16 @@
   ],
   "glb": "YP07_13_PotFallen_v001.glb",
   "interface": {
-    "largest_m": 0.443
+    "largest_m": 0.444
   },
   "modeling_method": "procedural mesh construction (art/source/a1-yard-props-c/yp07.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas",
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 1061.2,
-        "median": 1151.2,
-        "p90": 1210.5,
-        "area_m2": 0.4
+        "p10": 1063.0,
+        "median": 1154.8,
+        "p90": 1209.1,
+        "area_m2": 0.5
       },
       "inside_or_covered": null,
       "atlas_px": 1024,

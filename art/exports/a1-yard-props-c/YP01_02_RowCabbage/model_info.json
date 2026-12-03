@@ -5,22 +5,22 @@
   "detailObjects": [],
   "name_zh": "一排白菜",
   "slot": "A1_QingxiVillage_VegPlot",
-  "note": "一排白菜（6 棵）：直立的長圓形包心白菜，白色厚梗、淡綠起皺的葉，外圈 8 片葉子（內圈貼著菜頭、外圈往外攤）；放在 YP01_01 的任一條壟上（原點在壟中線下的地面，自帶一層培土蓋住空壟）。",
+  "note": "一排白菜（6 棵）：直立的長圓形包心白菜，白色厚梗、淡綠起皺的葉，外圈 11 片葉子（內圈貼著菜頭、外圈往外攤）；放在 YP01_01 的任一條壟上（原點在壟中線下的地面，自帶一層培土蓋住空壟）。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 15736,
+      "triangles": 18184,
       "objects": 1,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 7868,
+      "triangles": 9092,
       "objects": 1,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 2360,
+      "triangles": 2726,
       "objects": 1,
       "objects_without_detail": 1,
       "materials": 1
@@ -49,55 +49,55 @@
   "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
   "origin": "footprint centre, z = 0 on the ground; crop rows: origin on the ground under the ridge centre line (place at x = -0.62, 0 or +0.62 m on YP01_01)",
   "dimensions_m": [
-    0.5,
-    2.8205,
-    0.507
+    0.6405,
+    2.8858,
+    0.5698
   ],
   "bounds_min_m": [
-    -0.25,
-    -1.4,
+    -0.3199,
+    -1.4439,
     0.0
   ],
   "bounds_max_m": [
-    0.25,
-    1.4205,
-    0.507
+    0.3206,
+    1.4419,
+    0.5698
   ],
   "size_limit_m": [
-    0.7,
+    0.8,
     3.0,
-    0.7
+    0.8
   ],
   "pieces": {
     "Main": {
       "dims_m": [
-        0.5,
-        2.8205,
-        0.507
+        0.6405,
+        2.8858,
+        0.5698
       ],
       "min": [
-        -0.25,
-        -1.4,
+        -0.3199,
+        -1.4439,
         0.0
       ],
       "max": [
-        0.25,
-        1.4205,
-        0.507
+        0.3206,
+        1.4419,
+        0.5698
       ]
     }
   },
   "lods": {
     "Main": {
-      "LOD0": 15736,
-      "LOD1": 7868,
-      "LOD2": 2360
+      "LOD0": 18184,
+      "LOD1": 9092,
+      "LOD2": 2726
     }
   },
   "lod_totals": {
-    "LOD0": 15736,
-    "LOD1": 7868,
-    "LOD2": 2360
+    "LOD0": 18184,
+    "LOD1": 9092,
+    "LOD2": 2726
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -144,16 +144,16 @@
       0.0,
       0.62
     ],
-    "ridge_crown_z_m": 0.2
+    "ridge_crown_z_m": 0.26
   },
   "modeling_method": "procedural mesh construction (art/source/a1-yard-props-c/yp01.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas",
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 191.3,
-        "median": 205.9,
-        "p90": 217.7,
-        "area_m2": 10.0
+        "p10": 122.6,
+        "median": 131.8,
+        "p90": 138.6,
+        "area_m2": 20.5
       },
       "inside_or_covered": null,
       "atlas_px": 1024,

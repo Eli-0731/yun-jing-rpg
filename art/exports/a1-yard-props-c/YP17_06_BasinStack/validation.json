@@ -6,14 +6,14 @@
       "pass": true,
       "detail": {
         "min": [
-          -0.3017,
-          -0.3014,
+          -0.3007,
+          -0.3007,
           0.0
         ],
         "max": [
-          0.3017,
-          0.3014,
-          0.2137
+          0.3007,
+          0.3007,
+          0.3129
         ],
         "box_m": [
           [
@@ -42,7 +42,7 @@
       "check": "size_0p2_to_0p6_per_piece",
       "pass": true,
       "detail": {
-        "largest_horizontal_m": 0.603,
+        "largest_horizontal_m": 0.601,
         "design_m": 0.62,
         "note": "single pieces 0.2-0.6 m; the set and the stool add the pieces beside / under the basin"
       }
@@ -52,22 +52,22 @@
       "pass": true,
       "detail": {
         "triangles": {
-          "LOD0": 9274,
-          "LOD1": 4636,
-          "LOD2": 1389
+          "LOD0": 23490,
+          "LOD1": 11745,
+          "LOD2": 3522
         },
         "LOD1": 0.5,
         "LOD2": 0.15,
         "per_group": {
           "Main": {
-            "LOD0": 5824,
-            "LOD1": 2912,
-            "LOD2": 873
+            "LOD0": 12896,
+            "LOD1": 6448,
+            "LOD2": 1933
           },
           "Detail_Small": {
-            "LOD0": 3450,
-            "LOD1": 1724,
-            "LOD2": 516
+            "LOD0": 10594,
+            "LOD1": 5297,
+            "LOD2": 1589
           }
         }
       }
@@ -77,14 +77,14 @@
       "pass": true,
       "detail": {
         "fbx_lod0_dims_m": [
-          0.6034,
-          0.6027,
-          0.2137
+          0.6014,
+          0.6014,
+          0.3129
         ],
         "blend_dims_m": [
-          0.6034,
-          0.6027,
-          0.2137
+          0.6014,
+          0.6014,
+          0.3129
         ],
         "tolerance_m": 0.02,
         "max_error_m": 3e-05
@@ -118,7 +118,7 @@
       "check": "glb_written",
       "pass": true,
       "detail": {
-        "bytes": 807284
+        "bytes": 1783676
       }
     },
     {
@@ -128,7 +128,7 @@
     }
   ],
   "all_pass": true,
-  "seconds": 333,
+  "seconds": 258,
   "not_checked": [
     "in-engine lighting and walking (see the Unity report)",
     "mobile frame rate (not measured)"
