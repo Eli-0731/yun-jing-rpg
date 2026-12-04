@@ -7,22 +7,22 @@
   ],
   "name_zh": "洗衣石台",
   "slot": "A1_QingxiVillage_WashingStone",
-  "note": "洗衣石台（照三視圖 WT01-cand-1）：溪邊一塊 1.5 × 1 m、高約 0.35 m 的扁平大河石，頂面磨平、中間略凹，下半濕深、帶苔，底邊小石和草；左端縱放一塊刻了深橫槽的搓衣板，中間一個兩道扁竹箍的木盆裝著三摺灰藍色濕布，右前方一支寬板搗衣棒。",
+  "note": "洗衣石台（照三視圖 WT01-cand-1）：溪邊一塊約 1.5 × 1 m、高約 0.35 m 的扁平天然河石，輪廓不規則，頂面磨平、中間略凹，側面有幾個斜切的大平面；中間洗衣的地方磨得較亮、有水跡較濕，下半濕深、帶苔，底邊小石和草；左端縱放一塊刻了深橫槽的搓衣板，中間一個兩道扁竹箍的木盆裝著三摺灰藍色濕布，右前方一支寬板搗衣棒。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 28188,
+      "triangles": 42752,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 14094,
+      "triangles": 21375,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 4227,
+      "triangles": 6410,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
@@ -51,18 +51,18 @@
   "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
   "origin": "footprint centre, z = 0 on the bank; -Y faces the water",
   "dimensions_m": [
-    1.7207,
-    1.2125,
+    1.7577,
+    1.1876,
     0.6902
   ],
   "bounds_min_m": [
-    -0.8775,
-    -0.6486,
+    -0.8857,
+    -0.5947,
     0.0
   ],
   "bounds_max_m": [
-    0.8432,
-    0.5638,
+    0.8719,
+    0.5929,
     0.6902
   ],
   "size_limit_m": [
@@ -73,55 +73,55 @@
   "pieces": {
     "Main": {
       "dims_m": [
-        1.4926,
-        0.984,
+        1.5593,
+        0.9494,
         0.6902
       ],
       "min": [
-        -0.7417,
-        -0.4824,
+        -0.7536,
+        -0.4488,
         0.0
       ],
       "max": [
-        0.7509,
-        0.5017,
+        0.8056,
+        0.5006,
         0.6902
       ]
     },
     "Detail_Small": {
       "dims_m": [
-        1.7207,
-        1.2125,
+        1.7577,
+        1.1876,
         0.579
       ],
       "min": [
-        -0.8775,
-        -0.6486,
+        -0.8857,
+        -0.5947,
         0.0
       ],
       "max": [
-        0.8432,
-        0.5638,
+        0.8719,
+        0.5929,
         0.579
       ]
     }
   },
   "lods": {
     "Main": {
-      "LOD0": 23540,
-      "LOD1": 11770,
-      "LOD2": 3530
+      "LOD0": 37264,
+      "LOD1": 18632,
+      "LOD2": 5588
     },
     "Detail_Small": {
-      "LOD0": 4648,
-      "LOD1": 2324,
-      "LOD2": 697
+      "LOD0": 5488,
+      "LOD1": 2743,
+      "LOD2": 822
     }
   },
   "lod_totals": {
-    "LOD0": 28188,
-    "LOD1": 14094,
-    "LOD2": 4227
+    "LOD0": 42752,
+    "LOD1": 21375,
+    "LOD2": 6410
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -134,6 +134,9 @@
     "WT01_01_WashingStone_ORM.png"
   ],
   "texture_size_px": 1024,
+  "texture_size_px_per_atlas": {
+    "Main": 1024
+  },
   "unity": {
     "pipeline": "URP Lit",
     "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
@@ -186,10 +189,10 @@
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 280.4,
-        "median": 298.7,
-        "p90": 308.3,
-        "area_m2": 6.8
+        "p10": 281.6,
+        "median": 297.6,
+        "p90": 311.1,
+        "area_m2": 6.6
       },
       "inside_or_covered": null,
       "atlas_px": 1024,

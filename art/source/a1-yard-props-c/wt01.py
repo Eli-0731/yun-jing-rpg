@@ -1,7 +1,7 @@
 """WT01 creekside washing stone (C's 11/28 A1 pack, batch C; the creek side), on Josh's village-houses-b kit.
 
 Work pack: 1.5 x 1 m; one big flat stone by the creek with a washboard and a wooden basin on it. Three-view: art/references/WT01/ (cand-1):
-a flat grey river stone about 0.35 m thick with rounded worn edges, its top worn smooth and damp; a ridged washboard on one end, a
+a flat grey river stone about 0.35 m thick, an irregular outline, a few big oblique flat faces on the sides, its top worn flat, lighter and wet where the washing is done; a ridged washboard on one end, a
 staved basin with two split-bamboo hoops holding grey-blue cloth, a wooden beating paddle beside it; the lower half darker and damp with
 moss, small pebbles round the foot.
 Origin: footprint centre, z = 0 on the bank; long axis X; -Y faces the water.
@@ -9,13 +9,13 @@ Origin: footprint centre, z = 0 on the bank; long axis X; -Y faces the water.
 import math, random
 from mathutils import Vector
 from ti_core import S, cyl, socket
-from cr_parts import rbox, between
+from cr_parts import rbox, between, set_attr_list, _sharp
 import fr_parts as FP
 import ti_mats as tm
 import cr_mats as cm
 import mk_mats as mm
 import vh_wood as vw
-from yc_common import Acc, tub, cloth_heap, nz
+from yc_common import Acc, tub, cloth_heap, nz, smooth
 
 SL, SW, SH = 1.5, 1.0, .35       # stone length, width, height above the bank
 V = {}
@@ -23,7 +23,7 @@ V = {}
 
 def palette():
     P = {}
-    P['stone'] = cm.stone('Washing_Stone', light=(.27, .23, .18), dark=(.075, .065, .055), ochre=(.34, .25, .14), moss=1.2, lichen=.4, crack=.75, wet_z=.16, moss_low_z=.16)
+    P['stone'] = wash_stone_mat()
     P['pebble'] = cm.stone('Bank_Pebble', light=(.15, .14, .125), dark=(.06, .058, .05), ochre=(.17, .15, .11), moss=.6, wet_z=.03)
     P['board'] = vw.old_wood('Washboard_Wood', (.085, .034, .012), (.34, .155, .058), weather=(.22, .16, .1), grey=.05, ground_h=0., checks=.5, wear=.7, sheen=.3)
     P['tub'] = vw.old_wood('Basin_Staves', (.22, .11, .045), (.6, .35, .15), weather=(.24, .18, .12), grey=.15, ground_h=.04, checks=.7, wear=.6, period=.03)
@@ -37,25 +37,113 @@ def palette():
     return P
 
 
+def wash_stone_mat():
+    """The kit's river stone, with the washing place in the middle of the top (attribute 'wash', x) rubbed lighter over the years and
+    wet: smooth and glossy, thin sheets of water lying on it a little darker."""
+    m = cm.stone('Washing_Stone', light=(.27, .23, .18), dark=(.075, .065, .055), ochre=(.34, .25, .14), moss=1.2, lichen=.4, crack=.45,
+                 wet_z=.16, moss_low_z=.16, wear='wash', polish=(.5, .47, .42))
+    g = tm.G(m)
+    color_in = g.n['OUT_COLOR'].inputs[0]; rough_in = g.n['OUT_ROUGH'].inputs[0]
+    color = color_in.links[0].from_socket; rough = rough_in.links[0].from_socket
+    pos = g.geo('Position')
+    wash, _, _ = vw._sep(g, g.attr('wash'))
+    sheets = g.maprange(g.noise(g.vmath('MULTIPLY', pos, (1., 1.6, 1.)), 3.4, 3, .62), .45, .5)      # water lying in thin sheets
+    wet = g.math('MULTIPLY', wash, g.math('ADD', .5, g.math('MULTIPLY', sheets, .5)))
+    color = g.mix(g.math('MULTIPLY', wash, .2), color, (.48, .46, .42))
+    color = g.mix(g.math('MULTIPLY', g.math('MULTIPLY', wash, sheets), .78), color, (.085, .09, .088))
+    # a few runs where the water goes over the edge on the creek side (-Y) and down the face
+    sp = g.node('ShaderNodeSeparateXYZ'); g.link(pos, sp.inputs[0])
+    front = g.math('MULTIPLY', g.maprange(sp.outputs['Y'], -.22, -.36), g.math('MULTIPLY', g.maprange(sp.outputs['X'], -.55, -.3), g.maprange(sp.outputs['X'], .45, .2)))
+    runs = g.maprange(g.noise(g.vmath('MULTIPLY', pos, (9., 9., .5)), 1., 2, .55), .52, .6)
+    runs = g.math('MULTIPLY', g.math('MULTIPLY', front, runs), g.maprange(sp.outputs['Z'], .1, .3))
+    color = g.mix(g.math('MULTIPLY', runs, .7), color, (.07, .07, .065))
+    wet = g.math('MAXIMUM', wet, g.math('MULTIPLY', runs, .8))
+    rough = g.math('ADD', g.math('MULTIPLY', rough, g.math('SUBTRACT', 1., wet)), g.math('MULTIPLY', wet, .06))
+    g.link(color, color_in); g.link(rough, rough_in)
+    return m
+
+
+# big flat breaks on the sides (three-view WT01): (direction round the outline, how far the face leans back from upright (+ faces up,
+# - faces down), how deep it cuts in at its edge, which edge: 'top' bevels the top edge, 'foot' undercuts the bulge near the ground)
+CUTS = ((.28, .55, .055, 'top'), (1.2, .38, .035, 'top'), (2.35, .62, .05, 'top'), (3.55, -.42, .045, 'foot'), (4.3, .5, .06, 'top'),
+        (5.05, .32, .04, 'top'), (5.75, -.35, .04, 'foot'), (1.75, -.3, .03, 'foot'))
+# quieter broken faces down the sides: (direction, lean, depth at mid-height)
+FACES = ((.75, .1, .022), (2.0, -.05, .02), (2.9, .14, .026), (3.9, .06, .02), (4.75, -.08, .024), (5.45, .12, .018))
+
+
+def outline(phi):
+    """Footprint scale along direction phi (normalised coordinates, x by SL / 2, y by SW / 2): a rounded, squarish river-stone
+    outline, uneven in a few long swells, no bumps."""
+    c, s_ = abs(math.cos(phi)), abs(math.sin(phi)); n = 2.6
+    return (c ** n + s_ ** n) ** (-1 / n) * (1 + .05 * math.sin(2 * phi + .7) + .035 * math.sin(3 * phi + 2.1) + .018 * math.sin(5 * phi + .4))
+
+
 def stone(P, R):
-    def warp(q):            # an irregular river-stone outline, the top dished a little where it has been rubbed for years
-        a = math.atan2(q.y / SW, q.x / SL); k = 1 + .05 * math.sin(2 * a + .7) + .035 * math.sin(3 * a + 2.1) + .02 * math.sin(5 * a)
-        q.x *= k; q.y *= k * (1 + .03 * math.sin(a + 1.))
-        if q.z > 0: q.z -= .012 * max(0., 1 - (q.x / (SL * .42)) ** 2 - (q.y / (SW * .4)) ** 2)
-        q.z += .015 * math.sin(q.x * 2.1 + .5) * (q.z > 0)
-    rbox('Washing_Stone', (0., 0., SH / 2 - .02), (SL * .95, SW * .95, SH + .04), P['stone'], r=.16, amp=.04, freq=2.2, chips=9, hew=13, seed=11, div=.05,
-         taper=(.97, .96), warp=warp, group='Main')
+    """A flat river stone (three-view WT01): an irregular rounded outline about 1.5 x 1 m, 0.35 m high; the top worn flat (dished a
+    little where it is rubbed), its edge rounded; the sides broken by a few big oblique flat faces. The washing place in the middle
+    of the top carries 'wash' (lighter, wet)."""
+    A, B = SL / 2, SW / 2
+    # profile from the underside centre out to the foot, up the side, over the worn edge, in across the top: (scale, z)
+    prof = [(.006, 0.), (.55, 0.), (.95, 0.), (.975, .025), (1., .075), (.995, .14), (.975, .21), (.955, .26), (.935, .3),
+            (.912, .325), (.885, .34), (.855, SH - .002), (.8, SH), (.62, SH), (.4, SH), (.18, SH), (.006, SH)]
+    rings = []
+    for p, q in zip(prof, prof[1:]):
+        span = math.hypot((q[0] - p[0]) * A, q[1] - p[1])
+        k = max(1, math.ceil(span / ((.06 if p[1] else .3) if p[1] == q[1] else .018)))     # the top coarser, the hidden underside one step
+        rings.extend((p[0] + (q[0] - p[0]) * j / k, p[1] + (q[1] - p[1]) * j / k) for j in range(k))
+    rings.append(prof[-1])
+    planes = []
+    def at(phi, sc, z):
+        k = outline(phi) * sc
+        return Vector((A * k * math.cos(phi), B * k * math.sin(phi), z))
+    def out_dir(phi):
+        e = Vector((math.cos(phi) / A, math.sin(phi) / B, 0.)); return e.normalized()
+    for phi, lean, depth, where in CUTS:
+        o = out_dir(phi); n = (o * math.cos(lean) + Vector((0., 0., math.sin(lean)))).normalized()
+        e = at(phi, .912, .325) if where == 'top' else at(phi, 1., .075)
+        planes.append((n, n.dot(e) - depth))
+    for phi, lean, depth in FACES:
+        o = out_dir(phi); n = (o * math.cos(lean) + Vector((0., 0., math.sin(lean)))).normalized()
+        planes.append((n, n.dot(at(phi, .99, .17)) - depth))
+    sd = R.uniform(0, 50)
+
+    def fn(u, v):
+        i = round(v * (len(rings) - 1)); sc, z = rings[i]
+        phi = u * math.tau
+        q = at(phi, sc, z)
+        if 0. < z < SH - .001:          # the sides: a slow unevenness, a centimetre at most
+            k = 1 + .01 * nz(math.cos(phi) * 1.3 + sd, math.sin(phi) * 1.3, z * 3.); q.x *= k; q.y *= k
+        if z >= SH - .002:
+            q.z = top_z(q.x, q.y) + .0015 * nz(q.x * 6. + sd, q.y * 6.) - (SH - z)
+        for n, d in planes:
+            ex = q.dot(n) - d
+            if ex > 0.: q -= n * ex
+        q.z = max(q.z, 0.)
+        return tuple(q)
+    sides = 176
+    a = Acc(); a.grid(fn, sides, len(rings) - 1, closed_u=True)
+    a.F.extend((tuple(reversed(range(sides))), tuple(range(len(a.V) - sides, len(a.V)))))
+    o = a.build('Washing_Stone', P['stone'], group='Main', grain='x', recalc=True)
+    wash = []
+    for vtx in o.data.vertices:
+        x, y, z = vtx.co
+        zone = 1. - smooth(.55, 1.05, math.hypot((x + .05) / .52, (y + .04) / .33))
+        wash.append((zone * smooth(SH - .03, SH - .008, z), 0., 0.))
+    set_attr_list(o, 'wash', wash)
+    _sharp(o.data, 24)
     for k in range(14):
-        a = R.uniform(0, math.tau); rx, ry = SL / 2 + R.uniform(.0, .1), SW / 2 + R.uniform(.0, .1)
-        FP.pebble('Bank_Pebble', (rx * math.cos(a), ry * math.sin(a), .0), R.uniform(.035, .075), P['pebble'], seed=R.randrange(999), flat=.5, seg=10, ring=6,
+        a_ = R.uniform(0, math.tau); rx, ry = SL / 2 + R.uniform(.0, .1), SW / 2 + R.uniform(.0, .1)
+        FP.pebble('Bank_Pebble', (rx * math.cos(a_), ry * math.sin(a_), .0), R.uniform(.035, .075), P['pebble'], seed=R.randrange(999), flat=.5, seg=10, ring=6,
                   group='Detail_Small', detail=1)
     for k in range(5):
-        a = R.uniform(0, math.tau)
-        FP.moss_patch('Stone_Moss', (SL / 2 * .97 * math.cos(a), SW / 2 * .97 * math.sin(a), .1), (math.cos(a), math.sin(a), 0), .1, P['moss'], seed=R.randrange(99),
+        a_ = R.uniform(0, math.tau)
+        FP.moss_patch('Stone_Moss', (SL / 2 * .97 * math.cos(a_), SW / 2 * .97 * math.sin(a_), .1), (math.cos(a_), math.sin(a_), 0), .1, P['moss'], seed=R.randrange(99),
                       detail=1, snap_each=True)
     for k in range(10):
-        a = R.uniform(0, math.tau); rx, ry = SL / 2 + .05, SW / 2 + .05
-        FP.grass_tuft('Bank_Grass', (rx * math.cos(a), ry * math.sin(a), 0.), R.randint(4, 7), R.uniform(.1, .2), P['grass'], R, lean=.45, detail=2, spread=.03)
+        a_ = R.uniform(0, math.tau); rx, ry = SL / 2 + .05, SW / 2 + .05
+        FP.grass_tuft('Bank_Grass', (rx * math.cos(a_), ry * math.sin(a_), 0.), R.randint(4, 7), R.uniform(.1, .2), P['grass'], R, lean=.45, detail=2, spread=.03)
+    V['stone'] = o
+    return o
 
 
 def top_z(x, y):
@@ -126,6 +214,13 @@ def wrung(P, R, c, yaw, n=3):
         acc.build('Wrung_Cloth', P['cloth'] if k % 2 == 0 else P['cloth2'], group='Main', detail=1)
 
 
+def lean_foot(x, half, lean):
+    """Where on the bank (y) a board standing at x, half as wide, leaning back by lean, must stand so its back just rests on the
+    stone's water side."""
+    o = V['stone']; t = math.tan(lean)
+    return min(v.co.y - v.co.z * t for v in o.data.vertices if abs(v.co.x - x) < half and v.co.y < 0.) - .003
+
+
 def build_for(var):
     def build(P):
         V.clear(); R = random.Random(f'WT01_{var:02d}')
@@ -137,7 +232,8 @@ def build_for(var):
             basin_cloth(P, (.15, .1, zt))
             paddle(P, (.4, -.27), math.radians(30))
         else:
-            washboard(P, R, (-.2, -SW / 2 - .14), lean=math.radians(21))
+            lean = math.radians(21)
+            washboard(P, R, (-.2, lean_foot(-.2, .16, lean)), lean=lean)
             paddle(P, (-.35, .12), math.radians(-15))
             soap_pods(P, R, (.45, -.25))
             wrung(P, R, (.2, .12), math.radians(80), 3)
@@ -161,7 +257,7 @@ def checks(aid, check, cfg):
 
 
 NOTES = {
-    1: '洗衣石台（照三視圖 WT01-cand-1）：溪邊一塊 1.5 × 1 m、高約 0.35 m 的扁平大河石，頂面磨平、中間略凹，下半濕深、帶苔，底邊小石和草；'
+    1: '洗衣石台（照三視圖 WT01-cand-1）：溪邊一塊約 1.5 × 1 m、高約 0.35 m 的扁平天然河石，輪廓不規則，頂面磨平、中間略凹，側面有幾個斜切的大平面；中間洗衣的地方磨得較亮、有水跡較濕，下半濕深、帶苔，底邊小石和草；'
        '左端縱放一塊刻了深橫槽的搓衣板，中間一個兩道扁竹箍的木盆裝著三摺灰藍色濕布，右前方一支寬板搗衣棒。',
     2: '洗衣石台（洗完）：同一塊石頭；搓衣板立著靠在水那一面，石上攤著三捲擰乾的布、一支搗衣棒和幾個皂角。',
 }

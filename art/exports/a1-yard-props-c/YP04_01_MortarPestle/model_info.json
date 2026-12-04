@@ -7,22 +7,22 @@
   ],
   "name_zh": "石臼與木杵（照三視圖）",
   "slot": "A1_QingxiVillage_Mortar",
-  "note": "石臼與木杵（照三視圖 YP04-cand-3）：灰色花崗岩鑿成的矮圓柱，高 0.5 m、寬約 0.57 m，表面有約 6–10 cm 的鑿面，圓口沿最深崩口約 18 mm，臼深約 0.27 m；底緣有 8–12 cm 的橄欖色斑、貼邊泥土、碎礫和闊葉嫩芽。木杵約 1.1 m，杵身粗約 9–10 cm，圓頭直徑約 21 cm、著地，中央約 18 cm 的握段磨亮，斜靠在臼的右邊。",
+  "note": "石臼與木杵（照三視圖 YP04-cand-3）：灰色花崗岩鑿成的矮圓柱，高 0.5 m、寬約 0.57 m，外壁是一片片約 4–7 cm 的小平鑿面、鑿面之間有清楚的稜，口沿外緣有 6 處敲掉的缺角，臼口和臼內磨得平滑，臼深約 0.27 m；底緣有 8–12 cm 的橄欖色斑、貼邊泥土、碎礫和闊葉嫩芽。木杵約 1.1 m，杵身粗約 9–10 cm，圓頭直徑約 21 cm、著地，中央約 18 cm 的握段磨亮，斜靠在臼的右邊。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 24990,
+      "triangles": 12299,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 12495,
+      "triangles": 6148,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 3748,
+      "triangles": 1842,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
@@ -52,17 +52,17 @@
   "origin": "the mortar's footprint centre, z = 0 on the ground",
   "dimensions_m": [
     0.865,
-    0.6411,
+    0.6406,
     1.0719
   ],
   "bounds_min_m": [
     -0.315,
-    -0.325,
+    -0.3171,
     0.0
   ],
   "bounds_max_m": [
     0.55,
-    0.3162,
+    0.3235,
     1.0719
   ],
   "size_limit_m": [
@@ -73,55 +73,55 @@
   "pieces": {
     "Main": {
       "dims_m": [
-        0.8507,
-        0.6142,
+        0.8515,
+        0.6005,
         1.0719
       ],
       "min": [
-        -0.3007,
-        -0.3081,
+        -0.3015,
+        -0.2999,
         0.0
       ],
       "max": [
         0.55,
-        0.3062,
+        0.3006,
         1.0719
       ]
     },
     "Detail_Small": {
       "dims_m": [
         0.6345,
-        0.6411,
-        0.0962
+        0.6406,
+        0.1011
       ],
       "min": [
         -0.315,
-        -0.325,
+        -0.3171,
         0.0
       ],
       "max": [
         0.3195,
-        0.3162,
-        0.0962
+        0.3235,
+        0.1011
       ]
     }
   },
   "lods": {
     "Main": {
-      "LOD0": 22696,
-      "LOD1": 11348,
-      "LOD2": 3404
+      "LOD0": 10053,
+      "LOD1": 5025,
+      "LOD2": 1507
     },
     "Detail_Small": {
-      "LOD0": 2294,
-      "LOD1": 1147,
-      "LOD2": 344
+      "LOD0": 2246,
+      "LOD1": 1123,
+      "LOD2": 335
     }
   },
   "lod_totals": {
-    "LOD0": 24990,
-    "LOD1": 12495,
-    "LOD2": 3748
+    "LOD0": 12299,
+    "LOD1": 6148,
+    "LOD2": 1842
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -134,6 +134,9 @@
     "YP04_01_MortarPestle_ORM.png"
   ],
   "texture_size_px": 1024,
+  "texture_size_px_per_atlas": {
+    "Main": 1024
+  },
   "unity": {
     "pipeline": "URP Lit",
     "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
@@ -186,10 +189,10 @@
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 450.4,
-        "median": 481.8,
-        "p90": 504.4,
-        "area_m2": 2.4
+        "p10": 468.7,
+        "median": 500.7,
+        "p90": 526.0,
+        "area_m2": 2.3
       },
       "inside_or_covered": null,
       "atlas_px": 1024,

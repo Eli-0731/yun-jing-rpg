@@ -10,19 +10,19 @@
   "note": "石臼舂米中：臼裡有米，圓頭直徑約 21 cm 的木杵插在臼裡、靠在口沿上。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 25242,
+      "triangles": 12619,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 12620,
+      "triangles": 6308,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 3784,
+      "triangles": 1892,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
@@ -52,17 +52,17 @@
   "origin": "the mortar's footprint centre, z = 0 on the ground",
   "dimensions_m": [
     0.6328,
-    0.6391,
+    0.6358,
     1.1619
   ],
   "bounds_min_m": [
     -0.315,
-    -0.3192,
+    -0.3196,
     0.0
   ],
   "bounds_max_m": [
     0.3178,
-    0.3199,
+    0.3162,
     1.1619
   ],
   "size_limit_m": [
@@ -73,55 +73,55 @@
   "pieces": {
     "Main": {
       "dims_m": [
-        0.6208,
-        0.6214,
+        0.6076,
+        0.6017,
         1.1619
       ],
       "min": [
-        -0.3116,
-        -0.3192,
+        -0.3013,
+        -0.3012,
         0.0
       ],
       "max": [
-        0.3091,
-        0.3022,
+        0.3063,
+        0.3006,
         1.1619
       ]
     },
     "Detail_Small": {
       "dims_m": [
         0.6328,
-        0.6371,
+        0.6358,
         0.4058
       ],
       "min": [
         -0.315,
-        -0.3171,
+        -0.3196,
         0.0
       ],
       "max": [
         0.3178,
-        0.3199,
+        0.3162,
         0.4058
       ]
     }
   },
   "lods": {
     "Main": {
-      "LOD0": 22696,
-      "LOD1": 11348,
-      "LOD2": 3404
+      "LOD0": 10055,
+      "LOD1": 5027,
+      "LOD2": 1508
     },
     "Detail_Small": {
-      "LOD0": 2546,
-      "LOD1": 1272,
-      "LOD2": 380
+      "LOD0": 2564,
+      "LOD1": 1281,
+      "LOD2": 384
     }
   },
   "lod_totals": {
-    "LOD0": 25242,
-    "LOD1": 12620,
-    "LOD2": 3784
+    "LOD0": 12619,
+    "LOD1": 6308,
+    "LOD2": 1892
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -134,6 +134,9 @@
     "YP04_02_MortarRice_ORM.png"
   ],
   "texture_size_px": 1024,
+  "texture_size_px_per_atlas": {
+    "Main": 1024
+  },
   "unity": {
     "pipeline": "URP Lit",
     "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
@@ -186,10 +189,10 @@
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 480.9,
-        "median": 519.4,
-        "p90": 553.2,
-        "area_m2": 2.4
+        "p10": 474.7,
+        "median": 511.7,
+        "p90": 539.3,
+        "area_m2": 2.2
       },
       "inside_or_covered": null,
       "atlas_px": 1024,

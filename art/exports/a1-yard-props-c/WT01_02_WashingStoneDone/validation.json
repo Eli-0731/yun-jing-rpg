@@ -6,13 +6,13 @@
       "pass": true,
       "detail": {
         "min": [
-          -0.832,
-          -0.6734,
+          -0.8557,
+          -0.5999,
           0.0
         ],
         "max": [
           0.8272,
-          0.6169,
+          0.6057,
           0.5715
         ],
         "box_m": [
@@ -35,7 +35,7 @@
       "detail": {
         "min_z": 0.0,
         "design_min_z": 0.0,
-        "largest_clamp_m": 0.03719
+        "largest_clamp_m": 0.03732
       }
     },
     {
@@ -43,9 +43,9 @@
       "pass": true,
       "detail": {
         "top_z_m": [
-          0.327,
-          0.342,
-          0.332
+          0.346,
+          0.348,
+          0.349
         ],
         "design_m": 0.35,
         "probes": "three points on the top inside the rounded edge (clear of the board, basin and paddle)"
@@ -56,22 +56,22 @@
       "pass": true,
       "detail": {
         "triangles": {
-          "LOD0": 23118,
-          "LOD1": 11559,
-          "LOD2": 3467
+          "LOD0": 34970,
+          "LOD1": 17485,
+          "LOD2": 5244
         },
         "LOD1": 0.5,
         "LOD2": 0.15,
         "per_group": {
           "Main": {
-            "LOD0": 20348,
-            "LOD1": 10174,
-            "LOD2": 3052
+            "LOD0": 32200,
+            "LOD1": 16100,
+            "LOD2": 4830
           },
           "Detail_Small": {
             "LOD0": 2770,
             "LOD1": 1385,
-            "LOD2": 415
+            "LOD2": 414
           }
         }
       }
@@ -81,13 +81,13 @@
       "pass": true,
       "detail": {
         "fbx_lod0_dims_m": [
-          1.6591,
-          1.2904,
+          1.6829,
+          1.2056,
           0.5715
         ],
         "blend_dims_m": [
-          1.6591,
-          1.2904,
+          1.6829,
+          1.2056,
           0.5715
         ],
         "tolerance_m": 0.02,
@@ -129,7 +129,7 @@
       "check": "glb_written",
       "pass": true,
       "detail": {
-        "bytes": 1551896
+        "bytes": 2036772
       }
     },
     {
@@ -139,7 +139,7 @@
     }
   ],
   "all_pass": true,
-  "seconds": 160,
+  "seconds": 149,
   "not_checked": [
     "in-engine lighting and walking (see the Unity report)",
     "mobile frame rate (not measured)"

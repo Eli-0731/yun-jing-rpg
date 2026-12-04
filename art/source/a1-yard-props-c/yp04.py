@@ -1,12 +1,13 @@
 """YP04 stone mortar and wooden pestle (C's 11/28 A1 pack, batch C; a yard corner), on Josh's village-houses-b kit.
 
-Work pack: 0.5 m. Three-view: art/references/YP04/ (cand-3): a squat block of grey granite, roughly rounded with chisel facets, a deep
-round bowl in the top, the rim worn smooth, moss and soil at the foot; a pestle about 1 m long with a heavier rounded end, polished in
+Work pack: 0.5 m. Three-view: art/references/YP04/ (cand-3): a squat block of grey granite worked round in small flat chisel facets, a deep
+round bowl in the top, the outer rim edge chipped, the lip worn smooth, moss and soil at the foot; a pestle about 1 m long with a heavier rounded end, polished in
 the middle where it is held, leaning on the mortar.
 Origin: the mortar's footprint centre, z = 0 on the ground.
 """
 import math, random
-from mathutils import Vector, noise
+import numpy as np
+from mathutils import Vector, noise, geometry as mg
 from ti_core import S, leaf_petal, socket, sphere
 from cr_parts import set_attr_list
 import fr_parts as FP
@@ -26,7 +27,7 @@ def _granite(old=False):
     ochre = (.24, .193, .13) if old else (.32, .245, .166)
     m = cm.stone('Mortar_Granite_Old' if old else 'Mortar_Granite', light=light, dark=dark,
                  ochre=ochre, moss=.56 if old else .18, lichen=.65 if old else .20,
-                 crack=.8 if old else .56, moss_low_z=.11)
+                 crack=.4 if old else .15, moss_low_z=.11)
     g = tm.G(m)
     color_in = g.n['OUT_COLOR'].inputs[0]
     color = color_in.links[0].from_socket
@@ -34,7 +35,9 @@ def _granite(old=False):
     cut, shoulder, rim = vw._sep(g, g.attr('mortar_surface'))
     mottles = g.noise(pos, 22., 3, .62)
     cool = g.ramp(mottles, [(.26, (.085, .075, .064)), (.76, (.28, .25, .21))])
-    color = g.mix(g.math('MULTIPLY', cut, .45), color, cool)
+    # cut = each chisel flake's own tone (a face attribute): some flakes fresh and pale, some weathered dark, so the facets read
+    color = g.mix(g.math('MULTIPLY', g.maprange(cut, .62, 1.), .7), color, cool)
+    color = g.mix(g.math('MULTIPLY', g.maprange(cut, .34, 0.), .42), color, (.40, .36, .30) if old else (.50, .45, .37))
     grains = g.noise(pos, 128., 2, .65)
     coarse = g.noise(pos, 63., 2, .59)
     flecks = g.maprange(g.math('MAXIMUM', grains, coarse), .55, .74)
@@ -111,94 +114,223 @@ def palette():
     return P
 
 
+def flakes(R, L, t0, t1, h, deep, tilt):
+    """Point-chisel flakes over a strip that wraps in a (a in [0, L)) and runs over t0..t1 (and a row past both ends): centres about
+    h apart, jittered (two rows past both ends, so every flake near the edges has its full ring of neighbours); each flake is a plane with its own depth, tilt and tone: [a, t, depth, tilt along a, tilt along t, tone, chip]."""
+    N = max(6, round(L / h)); ha = L / N; cells = []
+    for j in range(int(math.ceil((t1 - t0) / h)) + 5):
+        for i in range(N):
+            a = ((i + .5 * (j % 2) + R.uniform(-.3, .3)) * ha) % L
+            t = t0 - 2 * h + (j + R.uniform(-.3, .3)) * h
+            d = R.uniform(0., deep) if R.random() > .14 else R.uniform(deep, deep * 2.)
+            turn, g = R.uniform(0., math.tau), R.uniform(tilt * .25, tilt)
+            cells.append([a, t, d, g * math.cos(turn), g * math.sin(turn), R.random(), 0.])
+    return cells
+
+
+def _cut(c, a, t, flat, ac=None):
+    """Flake c's plane: how deep it cuts at (a, t), a unwrapped next to the flake (or next to ac, where the flake sits one turn
+    round). flat = 1 / (2 R) on a wall of radius R makes it a true plane rather than a strip of the cylinder."""
+    da = a - (c[0] if ac is None else ac)
+    return c[2] + c[3] * da + c[4] * (t - c[1]) - flat * da * da
+
+
+def _corner(cells, key, L, flat):
+    """Where the planes of three neighbouring flakes meet: (a, t, cut). Kept inside the triangle of their centres (nearly parallel
+    planes meet far off, and a corner pulled right up to a flake centre leaves a needle), so every facet stays star-shaped round
+    its own centre; where the three do not quite meet there, the corner takes their mean cut (at most 3 mm past the shallowest)."""
+    P = [(cells[k][0] + sh * L, cells[k]) for k, sh in key]
+    def lin(i, j):                       # cut_i - cut_j = ca * a + ct * t + c0
+        (ai, ci), (aj, cj) = P[i], P[j]
+        return (ci[3] - cj[3] + 2 * flat * (ai - aj), ci[4] - cj[4],
+                ci[2] - cj[2] - ci[3] * ai + cj[3] * aj - ci[4] * ci[1] + cj[4] * cj[1] - flat * (ai * ai - aj * aj))
+    (a1, t1, c1), (a2, t2, c2) = lin(0, 1), lin(0, 2)
+    xs = [q[0] for q in P]; ys = [q[1][1] for q in P]
+    det = a1 * t2 - a2 * t1
+    pa, pt = ((-c1 * t2 + c2 * t1) / det, (-a1 * c2 + a2 * c1) / det) if abs(det) > 1e-9 else (sum(xs) / 3, sum(ys) / 3)
+    d = (ys[1] - ys[2]) * (xs[0] - xs[2]) + (xs[2] - xs[1]) * (ys[0] - ys[2])
+    l0 = ((ys[1] - ys[2]) * (pa - xs[2]) + (xs[2] - xs[1]) * (pt - ys[2])) / d
+    l1 = ((ys[2] - ys[0]) * (pa - xs[2]) + (xs[0] - xs[2]) * (pt - ys[2])) / d
+    lam = [max(.2, l) for l in (l0, l1, 1. - l0 - l1)]; sm = sum(lam)
+    pa = sum(l * x for l, x in zip(lam, xs)) / sm; pt = sum(l * y for l, y in zip(lam, ys)) / sm
+    cuts = [_cut(q[1], pa, pt, flat, q[0]) for q in P]
+    return pa % L, pt, min(sum(cuts) / 3, min(cuts) + .003)        # never a deep notch where they miss each other
+
+
+def facet_shell(cells, L, ta, tb, flat, nring, dish, h):
+    """The flakes as one flat facet each over ta <= t <= tb: the dual of the flakes' Delaunay triangulation (a facet corner wherever
+    three flake planes meet), cut off straight at ta and tb, fanned from the flake centre (on the plane fitted through its corners,
+    pressed in by dish: a shallow scoop).
+    The edges at ta and tb carry nring evenly spaced points besides the facet corners, so the smooth parts can be stitched on.
+    Returns verts {key: (a, t, cut)}, faces [(keys, cell)], bottom and top edge keys sorted by a."""
+    n = len(cells)
+    pts = [Vector((c[0] + sh * L, c[1])) for sh in (-1, 0, 1) for c in cells]
+    out = mg.delaunay_2d_cdt(pts, [], [], 0, 1e-7)
+    corners, around = {}, [[] for _ in range(n)]
+    span = 2.6 * h                       # the long slivers along the outer edge are not flake corners
+    for tri in out[2]:
+        ext = [(out[3][i][0] % n, out[3][i][0] // n - 1) for i in tri]
+        if all(sh for _, sh in ext): continue
+        if max((out[0][i] - out[0][j]).length for i, j in ((tri[0], tri[1]), (tri[1], tri[2]), (tri[2], tri[0]))) > span: continue
+        m = min(sh for _, sh in ext); key = tuple(sorted((c, sh - m) for c, sh in ext))
+        if key not in corners: corners[key] = _corner(cells, key, L, flat)
+        for c, sh in ext:
+            if sh == 0: around[c].append(key)
+    wrap = lambda x: (x + L / 2) % L - L / 2
+    # where three planes did not quite meet, the facets round that corner are not flat: nudge every corner's cut to the mean of
+    # the planes fitted through its facets' corners, a few times over, until the facets lie (nearly) flat
+    live = [ci for ci in range(n) if around[ci] and ta - 1.5 * h < cells[ci][1] < tb + 1.5 * h]
+    for _ in range(6):
+        fits = {}
+        for ci in live:
+            c = cells[ci]; rows = [(1., wrap(corners[k][0] - c[0]), corners[k][1] - c[1]) for k in around[ci]]
+            fits[ci] = np.linalg.lstsq(np.array(rows), np.array([corners[k][2] for k in around[ci]]), rcond=None)[0]
+        for key, (a, t, f) in list(corners.items()):
+            got = [fits[k][0] + fits[k][1] * wrap(a - cells[k][0]) + fits[k][2] * (t - cells[k][1]) for k, _ in key if k in fits]
+            if len(got) == 3: corners[key] = (a, t, float(sum(got)) / 3)
+    V = dict(corners); faces = []; polys = []; edge = {'bot': set(), 'top': set()}
+    for ci, c in enumerate(cells):
+        if not around[ci] or not ta - 1.2 * h < c[1] < tb + 1.2 * h: continue
+        poly = []
+        for key in around[ci]:
+            a, t, f = corners[key]
+            poly.append((key, c[0] + wrap(a - c[0]), t, f))
+        poly.sort(key=lambda q: math.atan2(q[2] - c[1], q[1] - c[0]))
+        for side, lim in (('top', tb), ('bot', ta)):
+            inside = (lambda q: q[2] <= lim + 1e-9) if side == 'top' else (lambda q: q[2] >= lim - 1e-9)
+            if all(inside(q) for q in poly): continue
+            if not any(inside(q) for q in poly): poly = []; break
+            clipped = []
+            for i, q in enumerate(poly):
+                nq = poly[(i + 1) % len(poly)]
+                if inside(q): clipped.append(q)
+                if inside(q) != inside(nq):
+                    xk = ('x', side, frozenset((q[0], nq[0])))
+                    if xk not in V:
+                        u = (lim - q[2]) / (nq[2] - q[2])
+                        V[xk] = ((q[1] + u * (nq[1] - q[1])) % L, lim, q[3] + u * (nq[3] - q[3]))
+                    clipped.append((xk, c[0] + wrap(V[xk][0] - c[0]), lim, V[xk][2]))
+                    if not inside(nq):                # leaving: walk along the edge to where the polygon comes back in
+                        j = (i + 1) % len(poly)
+                        while not inside(poly[(j + 1) % len(poly)]): j = (j + 1) % len(poly)
+                        back = poly[j]; bn = poly[(j + 1) % len(poly)]
+                        u = (lim - back[2]) / (bn[2] - back[2])
+                        a_in = back[1] + u * (bn[1] - back[1])
+                        a_out = clipped[-1][1]; step = L / nring
+                        ks = range(math.ceil(a_out / step - .5), math.floor(a_in / step - .5) + 1) if a_in > a_out else \
+                            range(math.floor(a_out / step - .5), math.ceil(a_in / step - .5) - 1, -1)
+                        for k in ks:
+                            au = (k + .5) * step
+                            if min(abs(au - a_out), abs(au - a_in)) < .35 * step: continue
+                            uk = ('u', side, k % nring)
+                            V[uk] = (au % L, lim, None)       # its cut comes from this facet's fitted plane, below
+                            clipped.append((uk, au, lim, None))
+            poly = clipped
+        if len(poly) < 3: continue
+        polys.append((ci, poly))
+    for ci, poly in polys:
+        # the facet's own plane, fitted through its corners (they are where it meets its neighbours, so the fan cannot fold);
+        # the evenly spaced edge points and the centre (pressed in by dish) are put on it
+        c = cells[ci]
+        known = [(q[1] - c[0], q[2] - c[1], V[q[0]][2]) for q in poly if V[q[0]][2] is not None]
+        if len(known) >= 3:
+            A = np.array([(1., x, y) for x, y, _ in known]); fit = np.linalg.lstsq(A, np.array([f for _, _, f in known]), rcond=None)[0]
+            plane = lambda x, y: float(fit[0] + fit[1] * x + fit[2] * y)
+        else:
+            plane = lambda x, y: _cut(c, c[0] + x, c[1] + y, flat)
+        for q in poly:
+            if V[q[0]][2] is None: V[q[0]] = (V[q[0]][0], q[2], plane(q[1] - c[0], q[2] - c[1]))
+        inner = ta <= c[1] <= tb
+        ca = c[0] if inner else sum(q[1] for q in poly) / len(poly)
+        ct = c[1] if inner else sum(q[2] for q in poly) / len(poly)
+        ck = ('c', ci); V[ck] = (ca % L, ct, plane(ca - c[0], ct - c[1]) + dish)
+        for i, q in enumerate(poly):
+            faces.append(((ck, q[0], poly[(i + 1) % len(poly)][0]), ci))
+            for side, lim in (('top', tb), ('bot', ta)):
+                if abs(q[2] - lim) < 1e-9: edge[side].add(q[0])
+    rows = {k: sorted(e, key=lambda kk: V[kk][0]) for k, e in edge.items()}
+    return V, faces, rows['bot'], rows['top']
+
+
 def mortar(P, R, s=1., old=False):
-    """Rounded stone blank with shallow planar cuts around the outer wall."""
+    """A squat block of granite worked round with a point chisel (three-view YP04): the wall is small flat flakes, 4-7 cm, meeting in
+    sharp straight ridges (each flake one flat facet of the mesh); the outer rim edge is knocked off in a few deeper chips; the bowl
+    and its lip are worn smooth. The outline stays a slightly barrelled cylinder: no big waves."""
     Ro, Ht = .29 * s, .5 * s              # outer radius, height
     Ri, D = .205 * s, .27 * s               # bowl radius at the rim, depth
-    # profile from the underside centre out, up the wall, over the rim, down the bowl to its centre: (r, z, facet weight)
-    prof = [(.003 * s, -.02, 0.), (Ro * .86, -.02, 0.), (Ro * .93, .01, .40), (Ro * .99, .08 * s, .94),
-            (Ro * 1.025, .23 * s, 1.), (Ro * 1.055, .36 * s, 1.), (Ro * 1.057, Ht - .061 * s, .95),
-            (Ro * 1.047, Ht - .036 * s, .82), (Ro * 1.023, Ht - .017 * s, .56),
-            (Ro * .984, Ht - .005 * s, .27), (Ro * .943, Ht + .0005 * s, .14),
-            (Ri + .024 * s, Ht + .002 * s, .12), (Ri + .010 * s, Ht - .005 * s, .17),
-            (Ri + .002 * s, Ht - .021 * s, .22), (Ri * .995, Ht - .095 * s, .27),
-            (Ri * .93, Ht - D * .45, .33), (Ri * .72, Ht - D * .8, .25),
-            (Ri * .38, Ht - D * .97, .15), (.003 * s, Ht - D, 0.)]
-    rings = []
+    # profile from the underside centre out, up the wall, over the rim, down the bowl to its centre: (r, z, how much the chisel shows)
+    prof = [(.003 * s, -.02, 0.), (Ro * .86, -.02, 0.), (Ro * .935, .012 * s, .5), (Ro * .99, .07 * s, 1.),
+            (Ro * 1.026, .2 * s, 1.), (Ro * 1.04, .33 * s, 1.), (Ro * 1.03, Ht - .06 * s, 1.),
+            (Ro * 1.017, Ht - .034 * s, 1.), (Ro * .998, Ht - .014 * s, 1.),
+            (Ro * .97, Ht - .003 * s, .75), (Ro * .935, Ht + .0005 * s, .45),
+            (Ri + .024 * s, Ht + .002 * s, .2), (Ri + .010 * s, Ht - .005 * s, 0.),
+            (Ri + .002 * s, Ht - .021 * s, 0.), (Ri * .995, Ht - .095 * s, 0.),
+            (Ri * .93, Ht - D * .45, 0.), (Ri * .72, Ht - D * .8, 0.),
+            (Ri * .38, Ht - D * .97, 0.), (.003 * s, Ht - D, 0.)]
+    arc = [0.]                                   # distance along the profile: the flakes' second coordinate, so they carry on over the rim
     for p, q in zip(prof, prof[1:]):
-        span = math.hypot(q[0] - p[0], q[1] - p[1])
-        working_wall = max(p[2], q[2]) > .5
-        subdivisions = max(1, math.ceil(span / ((.011 if working_wall else .023) * s)))
-        for j in range(subdivisions):
-            t = j / subdivisions
-            rings.append(tuple(a + (b - a) * t for a, b in zip(p, q)))
-    rings.append(prof[-1])
+        arc.append(arc[-1] + math.hypot(q[0] - p[0], q[1] - p[1]))
+    ta, tb = arc[2], arc[11]                     # the chiselled part: from the foot (in the dirt) over the rim to the worn lip
 
-    # Angled cuts of varying width and height leave steep shoulders between the quieter faces.
-    cuts = (
-        (.09, .348, .16, .067, .264, .12), (.66, .398, .18, .052, .266, -.21),
-        (1.38, .347, .15, .051, .267, .19), (1.94, .426, .16, .045, .270, .12),
-        (2.52, .380, .16, .059, .266, -.11), (3.06, .288, .19, .066, .257, .15),
-        (3.63, .399, .17, .057, .265, -.18), (4.13, .347, .18, .057, .262, -.12),
-        (4.76, .411, .19, .055, .263, .18), (5.36, .349, .16, .067, .264, .18),
-        (5.96, .415, .14, .051, .270, -.22),
-        (.55, .198, .23, .056, .254, .16), (2.12, .234, .20, .065, .254, -.16),
-        (3.88, .208, .20, .064, .252, .09), (4.51, .254, .20, .060, .251, .19),
-        (5.69, .202, .21, .065, .252, -.14),
-    )
-    sd = R.uniform(0, 50)
-    surface, planes = [], []
+    def along(t):                                # profile point at distance t: r, z, chisel weight, outward normal (r, z)
+        k = max(0, min(len(prof) - 2, next((i for i in range(len(arc) - 1) if t <= arc[i + 1]), len(arc) - 2)))
+        p, q = prof[k], prof[k + 1]; u = (t - arc[k]) / ((arc[k + 1] - arc[k]) or 1.)
+        dr, dz = q[0] - p[0], q[1] - p[1]; ln = math.hypot(dr, dz) or 1.
+        if k and abs(t - arc[k]) < 1e-9:         # on a profile corner: the mean of the two segments' normals
+            o = prof[k - 1]; er, ez = p[0] - o[0], p[1] - o[1]; lo = math.hypot(er, ez) or 1.
+            nr, nz_ = dz / ln + ez / lo, -dr / ln - er / lo; l2 = math.hypot(nr, nz_) or 1.
+            nr, nz_ = nr / l2, nz_ / l2
+        else:
+            nr, nz_ = dz / ln, -dr / ln
+        return p[0] + u * dr, p[1] + u * dz, p[2] + u * (q[2] - p[2]), nr, nz_
 
-    def fn(u, v):
-        i = round(v * (len(rings) - 1))
-        r, z, w = rings[i]
-        a = (u + .33 * (i % 2) / sides) * math.tau
-        c, sn = math.cos(a), math.sin(a)
-        q = Vector((c * 2.2 + sd, sn * 2.2, z / s * 5.))
-        lump = s * (.022 * noise.noise(q * .8) + .007 * noise.noise(q * 3.1))
-        r += w * lump
-        cut, shoulder, plane_id = 0., 0., -1
-        if r > Ro * .955 and .11 < z / s < .49:
-            for k, (a0, z0, half_arc, half_height, offset, slope) in enumerate(cuts):
-                da = (a - a0 + math.pi) % math.tau - math.pi
-                dz = z / s - z0
-                ua = (da + dz * (1.3 if k % 2 else 2.05)) / half_arc
-                vz = dz / half_height
-                extent = max(abs(.91 * ua + .31 * vz), abs(.43 * ua - .95 * vz), abs(.53 * ua + .72 * vz))
-                if extent >= 1.17:
-                    continue
-                plane = s * (offset + .003 + slope * dz) / math.cos(da)
-                amount = max(0., r - plane)
-                fit = 1. - smooth(.60, 1.17, extent)
-                recess = min(amount, .05 * s * fit)
-                r -= recess
-                cut = max(cut, smooth(.0015 * s, .010 * s, recess))
-                edge = smooth(.001 * s, .005 * s, recess) * smooth(.49, .89, extent)
-                shoulder = max(shoulder, edge * (1. - smooth(.93, 1.16, extent)))
-                if recess > .003 * s and recess == amount:
-                    plane_id = k
-        rim = smooth(Ht - .043 * s, Ht - .008 * s, z)
-        if rim:
-            z += .004 * s * noise.noise(q * 1.3) * rim
-            for a0, width, depth in ((.75, .16, .010), (2.58, .16, .012), (4.32, .176, .018)):
-                da = abs((a - a0 + math.pi) % math.tau - math.pi)
-                chip = max(0., 1. - da / width)
-                z -= (depth + (.002 if old else 0.)) * s * chip * rim
-                shoulder = max(shoulder, .7 * chip * rim)
-        if old and z > .05:
-            r -= .004 * s * w * smooth(.3, .8, noise.noise(q * 2.) + .5)
-        surface.append((cut, shoulder, rim))
-        planes.append(plane_id)
-        return (c * r, sn * r, z)
-    sides = 112
-    a = Acc(); a.grid(fn, sides, len(rings) - 1, closed_u=True)
-    a.F.extend((tuple(reversed(range(sides))), tuple(range(len(a.V) - sides, len(a.V)))))
-    o = a.build('Mortar', P['stone_old'] if old else P['stone'], group='Main', grain='z')
-    for face in o.data.polygons:
-        plane = planes[face.vertices[0]]
-        if plane >= 0 and all(planes[i] == plane for i in face.vertices):
-            face.use_smooth = False
-    set_attr_list(o, 'mortar_surface', surface)
+    def place(a, t, cut):
+        r, z, w, nr, nz_ = along(t)
+        th = a / Ro
+        r *= 1. + smooth(Ri + .02 * s, Ri + .05 * s, r) * (.007 * math.sin(2 * th + .7) + .005 * math.sin(3 * th + 2.1))   # not quite round
+        r -= cut * w * nr; z -= cut * w * nz_
+        return (math.cos(th) * r, math.sin(th) * r, z)
+
+    L = math.tau * Ro; h = .056 * s
+    cells = flakes(R, L, ta, tb, h, (.0025 if old else .003) * s, .2 if old else .26)
+    t_edge = arc[8]                              # the outer rim edge: a few flakes there cut deeper and slope in over it (chips)
+    for th, deeper, slope in ((.75, .008, .2), (1.92, .005, .16), (2.58, .01, .22), (3.55, .006, .18), (4.32, .012, .24), (5.35, .007, .18)):
+        c = min(cells, key=lambda c: (((c[0] - th * Ro + L / 2) % L - L / 2) ** 2 + (c[1] - t_edge) ** 2))
+        c[2] += (deeper + (.003 if old else 0.)) * s; c[3] *= .3; c[4] = slope; c[5] = .12; c[6] = 1.     # a fresh break: pale
+    V3, faces, bot, top = facet_shell(cells, L, ta, tb, .5 / Ro, 96, .001 * s, h)
+
+    a = Acc(); ids = {}; tone, cell_of = [], []
+    def vert(key, a_, t, cut):
+        if key not in ids:
+            ids[key] = len(a.V); a.V.append(place(a_, t, cut)); a.C.append((a_ / L, t / arc[-1], 0.))
+        return ids[key]
+    for keys, ci in faces:
+        a.F.append(tuple(vert(k, *V3[k]) for k in keys)); cell_of.append(ci)
+
+    def rings_between(t0, t1, step):
+        n = max(1, math.ceil((t1 - t0) / step)); return [t0 + (t1 - t0) * j / n for j in range(n + 1)]
+    for edge, ts in ((top, rings_between(tb, arc[-1], .024 * s)[1:]), (bot, rings_between(ta, 0., .03 * s)[1:])):
+        angles = [V3[k][0] for k in edge]; prev = [ids[k] for k in edge]
+        for j, t in enumerate(ts):
+            last = j == len(ts) - 1
+            cur = [vert(('g', t, k), ang, t, 0.) for k, ang in enumerate(angles)]
+            m = len(cur)
+            for k in range(m):
+                a.F.append((prev[k], prev[(k + 1) % m], cur[(k + 1) % m], cur[k])); cell_of.append(-1)
+            prev = cur
+        a.F.append(tuple(prev)); cell_of.append(-1)                      # the bowl's bottom / the underside: a tiny cap
+    o = a.build('Mortar', P['stone_old'] if old else P['stone'], group='Main', grain='z', recalc=True)
+    me = o.data
+    surf = []
+    for f, ci in zip(me.polygons, cell_of):
+        c = cells[ci] if ci >= 0 else None
+        surf.extend((c[5] if c else .5, .55 * c[6] if c else 0., smooth(Ht - .043 * s, Ht - .008 * s, f.center.z)))   # .5: the worn bowl, neither pale nor dark
+    me.attributes.new('mortar_surface', 'FLOAT_VECTOR', 'FACE').data.foreach_set('vector', surf)
+    sharp = me.attributes.get('sharp_edge') or me.attributes.new('sharp_edge', 'BOOLEAN', 'EDGE')
+    owner = {}
+    for f, ci in zip(me.polygons, cell_of):
+        for ek in f.edge_keys: owner.setdefault(ek, set()).add(ci)
+    sharp.data.foreach_set('value', [len(owner.get(e.key, ())) > 1 for e in me.edges])    # flake meets flake (or the smooth lip): a hard edge
     V['mortar'] = dict(Ro=Ro, Ht=Ht, Ri=Ri, D=D)
     return o
 
@@ -335,9 +467,9 @@ def checks(aid, check, cfg):
 
 
 NOTES = {
-    1: '石臼與木杵（照三視圖 YP04-cand-3）：灰色花崗岩鑿成的矮圓柱，高 0.5 m、寬約 0.57 m，表面有約 6–10 cm 的鑿面，圓口沿最深崩口約 18 mm，臼深約 0.27 m；底緣有 8–12 cm 的橄欖色斑、貼邊泥土、碎礫和闊葉嫩芽。木杵約 1.1 m，杵身粗約 9–10 cm，圓頭直徑約 21 cm、著地，中央約 18 cm 的握段磨亮，斜靠在臼的右邊。',
+    1: '石臼與木杵（照三視圖 YP04-cand-3）：灰色花崗岩鑿成的矮圓柱，高 0.5 m、寬約 0.57 m，外壁是一片片約 4–7 cm 的小平鑿面、鑿面之間有清楚的稜，口沿外緣有 6 處敲掉的缺角，臼口和臼內磨得平滑，臼深約 0.27 m；底緣有 8–12 cm 的橄欖色斑、貼邊泥土、碎礫和闊葉嫩芽。木杵約 1.1 m，杵身粗約 9–10 cm，圓頭直徑約 21 cm、著地，中央約 18 cm 的握段磨亮，斜靠在臼的右邊。',
     2: '石臼舂米中：臼裡有米，圓頭直徑約 21 cm 的木杵插在臼裡、靠在口沿上。',
-    3: '舊石臼：沒有杵，青苔和地衣多、口沿磨得更凹，臼底積了雨水和幾片落葉。',
+    3: '舊石臼：沒有杵，鑿面較平緩、缺角較深，青苔和地衣多，臼底積了雨水和幾片落葉。',
     4: '大石臼與長杵：臼放大 1.2 倍（高 0.6 m），木杵長約 1.4 m、圓頭直徑約 20 cm，靠在臼邊。',
 }
 

@@ -10,19 +10,19 @@
   "note": "大石臼與長杵：臼放大 1.2 倍（高 0.6 m），木杵長約 1.4 m、圓頭直徑約 20 cm，靠在臼邊。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 24984,
+      "triangles": 12612,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 12491,
+      "triangles": 6305,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 3747,
+      "triangles": 1890,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
@@ -52,12 +52,12 @@
   "origin": "the mortar's footprint centre, z = 0 on the ground",
   "dimensions_m": [
     0.9899,
-    0.7479,
+    0.7504,
     1.3664
   ],
   "bounds_min_m": [
     -0.373,
-    -0.3749,
+    -0.3774,
     0.0
   ],
   "bounds_max_m": [
@@ -73,55 +73,55 @@
   "pieces": {
     "Main": {
       "dims_m": [
-        0.9806,
-        0.7402,
+        0.9808,
+        0.7275,
         1.3664
       ],
       "min": [
-        -0.3637,
-        -0.3678,
+        -0.3638,
+        -0.3636,
         0.0
       ],
       "max": [
         0.6169,
-        0.3724,
+        0.3639,
         1.3664
       ]
     },
     "Detail_Small": {
       "dims_m": [
         0.7485,
-        0.7479,
-        0.0975
+        0.7504,
+        0.0981
       ],
       "min": [
         -0.373,
-        -0.3749,
+        -0.3774,
         0.0
       ],
       "max": [
         0.3755,
         0.373,
-        0.0975
+        0.0981
       ]
     }
   },
   "lods": {
     "Main": {
-      "LOD0": 22696,
-      "LOD1": 11348,
-      "LOD2": 3404
+      "LOD0": 10348,
+      "LOD1": 5174,
+      "LOD2": 1551
     },
     "Detail_Small": {
-      "LOD0": 2288,
-      "LOD1": 1143,
-      "LOD2": 343
+      "LOD0": 2264,
+      "LOD1": 1131,
+      "LOD2": 339
     }
   },
   "lod_totals": {
-    "LOD0": 24984,
-    "LOD1": 12491,
-    "LOD2": 3747
+    "LOD0": 12612,
+    "LOD1": 6305,
+    "LOD2": 1890
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -134,6 +134,9 @@
     "YP04_04_MortarLarge_ORM.png"
   ],
   "texture_size_px": 1024,
+  "texture_size_px_per_atlas": {
+    "Main": 1024
+  },
   "unity": {
     "pipeline": "URP Lit",
     "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
@@ -186,10 +189,10 @@
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 379.0,
-        "median": 410.2,
-        "p90": 427.5,
-        "area_m2": 3.2
+        "p10": 384.7,
+        "median": 416.3,
+        "p90": 439.7,
+        "area_m2": 3.0
       },
       "inside_or_covered": null,
       "atlas_px": 1024,

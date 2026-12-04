@@ -1,15 +1,15 @@
 Unity 6000.3.28f1, pipeline URP
-PASS WT01_01_WashingStone: imported size 1.721 x 1.213 x 0.690 m matches model_info 1.7207 x 1.2125 x 0.6902 within 2 cm
+PASS WT01_01_WashingStone: imported size 1.758 x 1.188 x 0.690 m matches model_info 1.7577 x 1.1876 x 0.6902 within 2 cm
 PASS WT01_01_WashingStone: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
-PASS WT01_01_WashingStone: triangles LOD0/1/2 = 28188 / 14094 / 4227 (50% / 15%), model_info 28188 / 14094 / 4227
+PASS WT01_01_WashingStone: triangles LOD0/1/2 = 42752 / 21375 / 6410 (50% / 15%), model_info 42752 / 21375 / 6410
 PASS WT01_01_WashingStone: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
 PASS WT01_01_WashingStone: 1 URP Lit materials (WT01_01_WashingStone_Main), every one with base, normal and mask maps
 PASS WT01_01_WashingStone: baked atlases WT01_01_WashingStone_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
 PASS WT01_01_WashingStone: WT01_01_WashingStone_Collision imported as a MeshCollider (12 triangles)
 PASS WT01_01_WashingStone: a ray from behind (+Z) at x = 0.0, y = 0.1 m stops on the collider at z = 0.45
-PASS WT01_02_WashingStoneDone: imported size 1.659 x 1.290 x 0.572 m matches model_info 1.6591 x 1.2904 x 0.5715 within 2 cm
+PASS WT01_02_WashingStoneDone: imported size 1.683 x 1.206 x 0.572 m matches model_info 1.6829 x 1.2056 x 0.5715 within 2 cm
 PASS WT01_02_WashingStoneDone: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
-PASS WT01_02_WashingStoneDone: triangles LOD0/1/2 = 23118 / 11559 / 3467 (50% / 15%), model_info 23118 / 11559 / 3467
+PASS WT01_02_WashingStoneDone: triangles LOD0/1/2 = 34970 / 17485 / 5244 (50% / 15%), model_info 34970 / 17485 / 5244
 PASS WT01_02_WashingStoneDone: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
 PASS WT01_02_WashingStoneDone: 1 URP Lit materials (WT01_02_WashingStoneDone_Main), every one with base, normal and mask maps
 PASS WT01_02_WashingStoneDone: baked atlases WT01_02_WashingStoneDone_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
@@ -75,33 +75,33 @@ PASS YP01_08_VegPlot: 1 URP Lit materials (YP01_08_VegPlot_Main), every one with
 PASS YP01_08_VegPlot: baked atlases YP01_08_VegPlot_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
 PASS YP01_08_VegPlot: YP01_08_VegPlot_Collision imported as a MeshCollider (24 triangles)
 PASS YP01_08_VegPlot: a ray from behind (+Z) at x = 0.0, y = 0.1 m stops on the collider at z = 1.44
-PASS YP04_01_MortarPestle: imported size 0.865 x 0.641 x 1.072 m matches model_info 0.865 x 0.6411 x 1.0719 within 2 cm
+PASS YP04_01_MortarPestle: imported size 0.865 x 0.641 x 1.072 m matches model_info 0.865 x 0.6406 x 1.0719 within 2 cm
 PASS YP04_01_MortarPestle: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
-PASS YP04_01_MortarPestle: triangles LOD0/1/2 = 24990 / 12495 / 3748 (50% / 15%), model_info 24990 / 12495 / 3748
+PASS YP04_01_MortarPestle: triangles LOD0/1/2 = 12299 / 6148 / 1842 (50% / 15%), model_info 12299 / 6148 / 1842
 PASS YP04_01_MortarPestle: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
 PASS YP04_01_MortarPestle: 1 URP Lit materials (YP04_01_MortarPestle_Main), every one with base, normal and mask maps
 PASS YP04_01_MortarPestle: baked atlases YP04_01_MortarPestle_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
 PASS YP04_01_MortarPestle: YP04_01_MortarPestle_Collision imported as a MeshCollider (36 triangles)
 PASS YP04_01_MortarPestle: a ray from behind (+Z) at x = 0.0, y = 0.1 m stops on the collider at z = 0.28
-PASS YP04_02_MortarRice: imported size 0.633 x 0.639 x 1.162 m matches model_info 0.6328 x 0.6391 x 1.1619 within 2 cm
+PASS YP04_02_MortarRice: imported size 0.633 x 0.636 x 1.162 m matches model_info 0.6328 x 0.6358 x 1.1619 within 2 cm
 PASS YP04_02_MortarRice: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
-PASS YP04_02_MortarRice: triangles LOD0/1/2 = 25242 / 12620 / 3784 (50% / 15%), model_info 25242 / 12620 / 3784
+PASS YP04_02_MortarRice: triangles LOD0/1/2 = 12619 / 6308 / 1892 (50% / 15%), model_info 12619 / 6308 / 1892
 PASS YP04_02_MortarRice: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
 PASS YP04_02_MortarRice: 1 URP Lit materials (YP04_02_MortarRice_Main), every one with base, normal and mask maps
 PASS YP04_02_MortarRice: baked atlases YP04_02_MortarRice_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
 PASS YP04_02_MortarRice: YP04_02_MortarRice_Collision imported as a MeshCollider (36 triangles)
 PASS YP04_02_MortarRice: a ray from behind (+Z) at x = 0.0, y = 0.1 m stops on the collider at z = 0.28
-PASS YP04_03_MortarOld: imported size 0.633 x 0.637 x 0.504 m matches model_info 0.6328 x 0.637 x 0.5044 within 2 cm
+PASS YP04_03_MortarOld: imported size 0.633 x 0.638 x 0.502 m matches model_info 0.6328 x 0.638 x 0.5024 within 2 cm
 PASS YP04_03_MortarOld: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
-PASS YP04_03_MortarOld: triangles LOD0/1/2 = 21922 / 10960 / 3287 (50% / 15%), model_info 21922 / 10960 / 3287
+PASS YP04_03_MortarOld: triangles LOD0/1/2 = 9490 / 4745 / 1422 (50% / 15%), model_info 9490 / 4745 / 1422
 PASS YP04_03_MortarOld: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
 PASS YP04_03_MortarOld: 1 URP Lit materials (YP04_03_MortarOld_Main), every one with base, normal and mask maps
 PASS YP04_03_MortarOld: baked atlases YP04_03_MortarOld_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
 PASS YP04_03_MortarOld: YP04_03_MortarOld_Collision imported as a MeshCollider (36 triangles)
 PASS YP04_03_MortarOld: a ray from behind (+Z) at x = 0.0, y = 0.1 m stops on the collider at z = 0.28
-PASS YP04_04_MortarLarge: imported size 0.990 x 0.748 x 1.366 m matches model_info 0.9899 x 0.7479 x 1.3664 within 2 cm
+PASS YP04_04_MortarLarge: imported size 0.990 x 0.750 x 1.366 m matches model_info 0.9899 x 0.7504 x 1.3664 within 2 cm
 PASS YP04_04_MortarLarge: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
-PASS YP04_04_MortarLarge: triangles LOD0/1/2 = 24984 / 12491 / 3747 (50% / 15%), model_info 24984 / 12491 / 3747
+PASS YP04_04_MortarLarge: triangles LOD0/1/2 = 12612 / 6305 / 1890 (50% / 15%), model_info 12612 / 6305 / 1890
 PASS YP04_04_MortarLarge: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
 PASS YP04_04_MortarLarge: 1 URP Lit materials (YP04_04_MortarLarge_Main), every one with base, normal and mask maps
 PASS YP04_04_MortarLarge: baked atlases YP04_04_MortarLarge_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)

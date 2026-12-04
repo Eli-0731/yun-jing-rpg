@@ -10,19 +10,19 @@
   "note": "洗衣石台（洗完）：同一塊石頭；搓衣板立著靠在水那一面，石上攤著三捲擰乾的布、一支搗衣棒和幾個皂角。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 23118,
+      "triangles": 34970,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 11559,
+      "triangles": 17485,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 3467,
+      "triangles": 5244,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
@@ -51,18 +51,18 @@
   "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
   "origin": "footprint centre, z = 0 on the bank; -Y faces the water",
   "dimensions_m": [
-    1.6591,
-    1.2904,
+    1.6829,
+    1.2056,
     0.5715
   ],
   "bounds_min_m": [
-    -0.832,
-    -0.6734,
+    -0.8557,
+    -0.5999,
     0.0
   ],
   "bounds_max_m": [
     0.8272,
-    0.6169,
+    0.6057,
     0.5715
   ],
   "size_limit_m": [
@@ -73,55 +73,55 @@
   "pieces": {
     "Main": {
       "dims_m": [
-        1.4926,
-        1.1751,
+        1.5606,
+        1.0997,
         0.5715
       ],
       "min": [
-        -0.7417,
-        -0.6734,
+        -0.7565,
+        -0.5999,
         0.0
       ],
       "max": [
-        0.7509,
-        0.5017,
+        0.8042,
+        0.4998,
         0.5715
       ]
     },
     "Detail_Small": {
       "dims_m": [
-        1.6591,
-        1.2167,
+        1.6829,
+        1.1861,
         0.3957
       ],
       "min": [
-        -0.832,
-        -0.5998,
+        -0.8557,
+        -0.5803,
         0.0
       ],
       "max": [
         0.8272,
-        0.6169,
+        0.6057,
         0.3957
       ]
     }
   },
   "lods": {
     "Main": {
-      "LOD0": 20348,
-      "LOD1": 10174,
-      "LOD2": 3052
+      "LOD0": 32200,
+      "LOD1": 16100,
+      "LOD2": 4830
     },
     "Detail_Small": {
       "LOD0": 2770,
       "LOD1": 1385,
-      "LOD2": 415
+      "LOD2": 414
     }
   },
   "lod_totals": {
-    "LOD0": 23118,
-    "LOD1": 11559,
-    "LOD2": 3467
+    "LOD0": 34970,
+    "LOD1": 17485,
+    "LOD2": 5244
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -134,6 +134,9 @@
     "WT01_02_WashingStoneDone_ORM.png"
   ],
   "texture_size_px": 1024,
+  "texture_size_px_per_atlas": {
+    "Main": 1024
+  },
   "unity": {
     "pipeline": "URP Lit",
     "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
@@ -186,10 +189,10 @@
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 351.6,
-        "median": 375.7,
-        "p90": 388.2,
-        "area_m2": 5.0
+        "p10": 350.9,
+        "median": 371.3,
+        "p90": 386.2,
+        "area_m2": 4.9
       },
       "inside_or_covered": null,
       "atlas_px": 1024,

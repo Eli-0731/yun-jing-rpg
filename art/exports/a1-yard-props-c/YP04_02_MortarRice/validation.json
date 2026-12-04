@@ -7,12 +7,12 @@
       "detail": {
         "min": [
           -0.315,
-          -0.3192,
+          -0.3196,
           0.0
         ],
         "max": [
           0.3178,
-          0.3199,
+          0.3162,
           1.1619
         ],
         "box_m": [
@@ -35,16 +35,16 @@
       "detail": {
         "min_z": 0.0,
         "design_min_z": 0.0,
-        "largest_clamp_m": 0.02002
+        "largest_clamp_m": 0.02018
       }
     },
     {
       "check": "mortar_height_and_bowl",
       "pass": true,
       "detail": {
-        "rim_z_m": 0.503,
+        "rim_z_m": 0.501,
         "design_m": 0.5,
-        "first_hit_in_the_bowl_z_m": 0.246,
+        "first_hit_in_the_bowl_z_m": 0.248,
         "note": "the bowl probe may land on rice / rain water / the pestle"
       }
     },
@@ -53,22 +53,22 @@
       "pass": true,
       "detail": {
         "triangles": {
-          "LOD0": 25242,
-          "LOD1": 12620,
-          "LOD2": 3784
+          "LOD0": 12619,
+          "LOD1": 6308,
+          "LOD2": 1892
         },
         "LOD1": 0.5,
         "LOD2": 0.15,
         "per_group": {
           "Main": {
-            "LOD0": 22696,
-            "LOD1": 11348,
-            "LOD2": 3404
+            "LOD0": 10055,
+            "LOD1": 5027,
+            "LOD2": 1508
           },
           "Detail_Small": {
-            "LOD0": 2546,
-            "LOD1": 1272,
-            "LOD2": 380
+            "LOD0": 2564,
+            "LOD1": 1281,
+            "LOD2": 384
           }
         }
       }
@@ -79,12 +79,12 @@
       "detail": {
         "fbx_lod0_dims_m": [
           0.6328,
-          0.6391,
+          0.6358,
           1.1619
         ],
         "blend_dims_m": [
           0.6328,
-          0.6391,
+          0.6358,
           1.1619
         ],
         "tolerance_m": 0.02,
@@ -126,7 +126,7 @@
       "check": "glb_written",
       "pass": true,
       "detail": {
-        "bytes": 1602948
+        "bytes": 1099032
       }
     },
     {
@@ -136,7 +136,7 @@
     }
   ],
   "all_pass": true,
-  "seconds": 177,
+  "seconds": 221,
   "not_checked": [
     "in-engine lighting and walking (see the Unity report)",
     "mobile frame rate (not measured)"

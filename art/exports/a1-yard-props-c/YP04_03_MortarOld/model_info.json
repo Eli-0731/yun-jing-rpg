@@ -7,22 +7,22 @@
   ],
   "name_zh": "舊石臼（積雨水）",
   "slot": "A1_QingxiVillage_Mortar",
-  "note": "舊石臼：沒有杵，青苔和地衣多、口沿磨得更凹，臼底積了雨水和幾片落葉。",
+  "note": "舊石臼：沒有杵，鑿面較平緩、缺角較深，青苔和地衣多，臼底積了雨水和幾片落葉。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 21922,
+      "triangles": 9490,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 10960,
+      "triangles": 4745,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 3287,
+      "triangles": 1422,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
@@ -52,18 +52,18 @@
   "origin": "the mortar's footprint centre, z = 0 on the ground",
   "dimensions_m": [
     0.6328,
-    0.637,
-    0.5044
+    0.638,
+    0.5024
   ],
   "bounds_min_m": [
     -0.315,
-    -0.3206,
+    -0.3218,
     0.0
   ],
   "bounds_max_m": [
     0.3178,
-    0.3164,
-    0.5044
+    0.3162,
+    0.5024
   ],
   "size_limit_m": [
     1.0,
@@ -73,55 +73,55 @@
   "pieces": {
     "Main": {
       "dims_m": [
-        0.6094,
-        0.6247,
-        0.5044
+        0.6045,
+        0.6005,
+        0.5024
       ],
       "min": [
-        -0.306,
-        -0.3129,
+        -0.3014,
+        -0.298,
         0.0
       ],
       "max": [
-        0.3035,
-        0.3118,
-        0.5044
+        0.3031,
+        0.3025,
+        0.5024
       ]
     },
     "Detail_Small": {
       "dims_m": [
         0.6328,
-        0.637,
+        0.638,
         0.3475
       ],
       "min": [
         -0.315,
-        -0.3206,
+        -0.3218,
         0.0
       ],
       "max": [
         0.3178,
-        0.3164,
+        0.3162,
         0.3475
       ]
     }
   },
   "lods": {
     "Main": {
-      "LOD0": 19260,
-      "LOD1": 9630,
-      "LOD2": 2888
+      "LOD0": 6816,
+      "LOD1": 3408,
+      "LOD2": 1022
     },
     "Detail_Small": {
-      "LOD0": 2662,
-      "LOD1": 1330,
-      "LOD2": 399
+      "LOD0": 2674,
+      "LOD1": 1337,
+      "LOD2": 400
     }
   },
   "lod_totals": {
-    "LOD0": 21922,
-    "LOD1": 10960,
-    "LOD2": 3287
+    "LOD0": 9490,
+    "LOD1": 4745,
+    "LOD2": 1422
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -134,6 +134,9 @@
     "YP04_03_MortarOld_ORM.png"
   ],
   "texture_size_px": 1024,
+  "texture_size_px_per_atlas": {
+    "Main": 1024
+  },
   "unity": {
     "pipeline": "URP Lit",
     "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
@@ -186,10 +189,10 @@
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 503.6,
-        "median": 538.0,
-        "p90": 572.7,
-        "area_m2": 2.0
+        "p10": 518.6,
+        "median": 550.3,
+        "p90": 575.2,
+        "area_m2": 1.9
       },
       "inside_or_covered": null,
       "atlas_px": 1024,
