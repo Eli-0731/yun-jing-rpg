@@ -12,7 +12,7 @@
 | `art/exports/creek-repair-b-props` | B | [#71](https://github.com/z1nnz/chengtian/pull/71) B：修水路玩法（清淤、接渠、通水）與測試場景 | — |
 | `art/exports/creekside-life-c` | C | [#88](https://github.com/z1nnz/chengtian/pull/88) 【C】11/07 WL01–WL05：西溪洗衣小物五件 | #93 |
 | `art/exports/d2-floor-c` | C | [#141](https://github.com/z1nnz/chengtian/pull/141) 【C】11/15 DP14–DP22：D2 地上的小東西與全包檢查 | — |
-| `art/exports/d2-logs-b` | B | [#124](https://github.com/z1nnz/chengtian/pull/124) 【B】11/15 DR05–12：D2 倒木、樹樁、朽木（DR06 樣品） | #125、#126、#127、#128、#131 |
+| `art/exports/d2-logs-b` | B、核心組 | [#124](https://github.com/z1nnz/chengtian/pull/124) 【B】11/15 DR05–12：D2 倒木、樹樁、朽木（DR06 樣品） | #125、#126、#127、#128、#131、#143、#145、#154 |
 | `art/exports/d2-moss-c` | C | [#140](https://github.com/z1nnz/chengtian/pull/140) 【C】11/15 DP06–DP13：D2 古樹神木的苔與小植物 | — |
 | `art/exports/d2-mushrooms-c` | C | [#132](https://github.com/z1nnz/chengtian/pull/132) 【C】11/15 DP01–DP05：D2 古樹神木的蕈 | — |
 | `art/exports/d2-roots-b` | B | [#122](https://github.com/z1nnz/chengtian/pull/122) 【B】11/15 DR01–04：南入口大根拱、板根牆 A／B／C、根牆收頭與交 | — |
@@ -207,6 +207,7 @@
 | `art/references/DR08` | B | [#127](https://github.com/z1nnz/chengtian/pull/127) 【B】11/15 DR08 長滿蕈和苔的朽木 A／B／C v001 | — |
 | `art/references/DR09` | B | [#128](https://github.com/z1nnz/chengtian/pull/128) 【B】11/15 DR09 斷枝堆 L v029（S／M v002） | — |
 | `art/references/DR10` | B | [#131](https://github.com/z1nnz/chengtian/pull/131) 【B】11/15 DR10 枯立木 A／B v001 | — |
+| `art/references/DR12` | B | [#145](https://github.com/z1nnz/chengtian/pull/145) 【B】11/15 DR12 地上的大片剝落樹皮 L v001（樣品，D2 收尾） | — |
 | `art/references/F01` | B | [#70](https://github.com/z1nnz/chengtian/pull/70) B：工地和三種修法模型 CR03–CR09（外加 CR14、CR15、F01_F | — |
 | `art/references/FE04` | B | [#102](https://github.com/z1nnz/chengtian/pull/102) 【B】11/09 PS01–02、BT01、FS01、RI04、FE04、BS0 | — |
 | `art/references/FG01` | B | [#146](https://github.com/z1nnz/chengtian/pull/146) 【B】11/28 VH04–05、FG01：A1 店屋、小院、工坊爐棚 | — |
@@ -451,7 +452,7 @@
 | `art/source/creek-repair-b` | B | [#70](https://github.com/z1nnz/chengtian/pull/70) B：工地和三種修法模型 CR03–CR09（外加 CR14、CR15、F01_F | #72、#73 |
 | `art/source/creekside-life-c` | C | [#88](https://github.com/z1nnz/chengtian/pull/88) 【C】11/07 WL01–WL05：西溪洗衣小物五件 | #93 |
 | `art/source/d2-floor-c` | C | [#141](https://github.com/z1nnz/chengtian/pull/141) 【C】11/15 DP14–DP22：D2 地上的小東西與全包檢查 | — |
-| `art/source/d2-logs-b` | B | [#124](https://github.com/z1nnz/chengtian/pull/124) 【B】11/15 DR05–12：D2 倒木、樹樁、朽木（DR06 樣品） | #125、#126、#127、#128、#131 |
+| `art/source/d2-logs-b` | B、核心組 | [#124](https://github.com/z1nnz/chengtian/pull/124) 【B】11/15 DR05–12：D2 倒木、樹樁、朽木（DR06 樣品） | #125、#126、#127、#128、#131、#143、#145、#154 |
 | `art/source/d2-moss-c` | C | [#140](https://github.com/z1nnz/chengtian/pull/140) 【C】11/15 DP06–DP13：D2 古樹神木的苔與小植物 | — |
 | `art/source/d2-mushrooms-c` | C | [#132](https://github.com/z1nnz/chengtian/pull/132) 【C】11/15 DP01–DP05：D2 古樹神木的蕈 | — |
 | `art/source/d2-roots-b` | B | [#122](https://github.com/z1nnz/chengtian/pull/122) 【B】11/15 DR01–04：南入口大根拱、板根牆 A／B／C、根牆收頭與交 | — |
