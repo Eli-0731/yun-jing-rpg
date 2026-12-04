@@ -70,10 +70,10 @@ def greens(P, R, c, t):
             Ll = R.uniform(.15, .2)
             a.leaf(lambda v, q=q, d=d, Ll=Ll: q + d * (Ll * v) + Vector((0, 0, .015 * math.sin(math.pi * v) + .004 * j)), sd,
                    lambda v, Ll=Ll: Ll * (.12 + .25 * math.sin(math.pi * min(v * 1.1, 1.)) * (v > .3)), nu=3, nv=6, cup=.35, ruffle=.004, seed=j)
-    a.build('Bok_Choy', P['greens'], solid=.002, group='Main', detail=1, back_w=.1, rim_w=.04)
+    a.build('Bok_Choy', P['greens'], solid=.002, group='Main', detail=1, back_w=.1, rim_w=.04, rows=True, seen_w=3.)
     for k in range(2):
         q = Vector((c[0] + R.uniform(-.08, .08), c[1] + R.uniform(-.08, .08), z + .02)); d = Vector((math.cos(k * 2.), math.sin(k * 2.), .1)).normalized()
-        r_ = Acc(); r_.tube([q - d * .09, q, q + d * .09], [.022, .026, .006], sides=10); r_.build('Radish', P['radish'], group='Main', detail=1)
+        r_ = Acc(); r_.tube([q - d * .09, q, q + d * .09], [.022, .026, .006], sides=10); r_.build('Radish', P['radish'], group='Main', detail=1, rows=True)
 
 
 def stool(P, R, h=.28):

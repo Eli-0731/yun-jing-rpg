@@ -27,22 +27,30 @@ if not getattr(ti_core.write_grain_attributes, 'staves', False):
     import ti_pipeline; ti_pipeline.write_grain_attributes = _grain_attrs_with_staves
 
 
-def leaf_uv_rows():
-    """Right after the kit's smart_project (edit mode, every LOD0 object): the faces marked 'leafuv' (the seen side of a leaf, see
-    Acc.build back_w) get one whole island per leaf instead of a scatter of one-face chips (on YP01_02 the median island was 17
-    texels, too small for any rib or vein). Every leaf here is a grid whose 'cuv' runs u across, v along, so the island is laid out
-    row by row: y is the distance along the leaf's centre line, x the distance across that row on the leaf surface. The midrib then
-    runs straight down the island (a 2-texel rib stays sharp; a freely turned unwrap blurred it on the cabbage row), and a narrow
-    stalk and a broad blade get the same texel density (a plain u x v rectangle starved the bok choy blade). Everything after it -
-    average_islands_scale, the 'uvw' weights, packing - runs as before."""
+ROW_GRID, ROW_TUBE, ROW_STICK = 1, 2, 3        # 'rowuv' per face (Acc.build rows=True); 0 = the kit's unwrap
+
+
+def rows_uv():
+    """Right after the kit's smart_project (edit mode, every LOD0 object), for the plant parts built with Acc.build(rows=True):
+    instead of a scatter of one-face chips (each grown to 3 texels and padded 2.5 - on YP01_04 the chips and their gaps took most of
+    the atlas, only 26 % of it held texels), every piece becomes one whole island laid out along its own 'cuv' (u across / around,
+    v along), row by row:
+    - ROW_GRID (a leaf, a petal, either side): y is the distance along the centre line, x the distance across that row on the
+      surface, so the midrib runs straight down the island (a 2-texel rib stays sharp; a freely turned unwrap blurred it) and a
+      narrow stalk and a broad blade get the same texel density;
+    - ROW_TUBE (a stem, a vine, a scallion blade): opened along u = 0 into one strip, x round the ring, y along it;
+    - ROW_STICK (a leaf's thin rim, a thin stem's end cap, the fans closing a scallion blade): no room of its own, its corners take
+      the UVs of the island beside it (a rim the side with less weight); spread_zero_uv opens the sliver afterwards.
+    Everything after it - average_islands_scale, the 'uvw' weights, packing - runs as before."""
     import bmesh
     import numpy as np
     for o in S['lod0'].values():
-        if o.mode != 'EDIT' or 'leafuv' not in o.data.attributes: continue
-        bm = bmesh.from_edit_mesh(o.data); lay = bm.faces.layers.float.get('leafuv'); cl = bm.verts.layers.float_vector.get('cuv')
-        uvl = bm.loops.layers.uv.active
+        if o.mode != 'EDIT' or 'rowuv' not in o.data.attributes: continue
+        bm = bmesh.from_edit_mesh(o.data); lay = bm.faces.layers.float.get('rowuv'); cl = bm.verts.layers.float_vector.get('cuv')
+        wl = bm.faces.layers.float.get('uvw'); uvl = bm.loops.layers.uv.active
         if lay is None or cl is None: continue
-        mark = [f for f in bm.faces if f[lay] > .5]
+        kind = {f.index: int(round(f[lay])) for f in bm.faces}
+        mark = [f for f in bm.faces if kind[f.index] in (ROW_GRID, ROW_TUBE)]
         par = {}
         def find(i):
             while par[i] != i:
@@ -57,19 +65,24 @@ def leaf_uv_rows():
                 if rv != r0: par[rv] = r0
         comps = {}
         for f in mark: comps.setdefault(find(f.verts[0].index), []).append(f)
-        skipped = 0
-        for k, faces in enumerate(comps.values()):
+        U = {}                                   # vertex -> (uv, component) of the island it was laid out in
+        cw = {}                                  # component -> its weight, for the rims
+        done = skipped = 0
+        for k, (ck, faces) in enumerate(comps.items()):
+            tube = any(kind[f.index] == ROW_TUBE for f in faces)
             verts = {v.index: v for f in faces for v in f.verts}
             rows = {}
             for v in verts.values(): rows.setdefault(round(v[cl][1], 4), []).append(v)
             if any(len({round(v[cl][0], 4) for v in r}) < len(r) for r in rows.values()):
-                skipped += 1; continue           # two leaves welded at the stalk: keep the kit's unwrap for them
-            X, cen = {}, []
+                skipped += 1; continue           # two pieces welded together: keep the kit's unwrap for them
+            X, cen, circ = {}, [], {}
             for key in sorted(rows):
                 row = sorted(rows[key], key=lambda v: v[cl][0])
                 us = np.array([v[cl][0] for v in row]); P = [v.co.copy() for v in row]
                 s = np.concatenate([[0.], np.cumsum([(P[i + 1] - P[i]).length for i in range(len(P) - 1)])])
-                if len(row) > 1 and us[-1] > us[0]:
+                if tube:
+                    sc = 0.; c = sum(P, Vector()) / len(P); circ[key] = float(s[-1]) + (P[0] - P[-1]).length
+                elif len(row) > 1 and us[-1] > us[0]:
                     sc = float(np.interp(.5, us, s)); i = int(np.clip(np.searchsorted(us, .5), 1, len(us) - 1))
                     t = (.5 - us[i - 1]) / max(us[i] - us[i - 1], 1e-9); c = P[i - 1].lerp(P[i], min(max(t, 0.), 1.))
                 else:
@@ -82,10 +95,31 @@ def leaf_uv_rows():
                 Y[key] = acc
             ox = (k % 64) * 2.; oy = (k // 64) * 2.
             for f in faces:
+                wrap = tube and any(l.vert[cl][0] > .5 for l in f.loops)
                 for l in f.loops:
-                    v = l.vert; l[uvl].uv = (ox + X[v.index], oy + Y[round(v[cl][1], 4)])
+                    v = l.vert; key = round(v[cl][1], 4); x = X[v.index]
+                    if wrap and v[cl][0] < 1e-6: x = circ[key]          # the ring's closing face: the strip's far edge
+                    l[uvl].uv = (ox + x, oy + Y[key])
+            for v in verts.values(): U[v.index] = ((ox + X[v.index], oy + Y[round(v[cl][1], 4)]), ck)
+            cw[ck] = min(f[wl] for f in faces) if wl is not None else 1.
+            done += 1
+        stuck = 0
+        for f in bm.faces:
+            if kind[f.index] != ROW_STICK: continue
+            ls = list(f.loops); have = [U.get(l.vert.index) for l in ls]
+            cs = {h[1] for h in have if h}
+            if not cs: continue
+            pick = min(cs, key=lambda c: cw.get(c, 1.))
+            first = next(h[0] for h in have if h and h[1] == pick)
+            for i, l in enumerate(ls):
+                h = have[i]
+                if h and h[1] == pick: l[uvl].uv = h[0]; continue
+                nb = [have[(i - 1) % len(ls)], have[(i + 1) % len(ls)]]
+                nb = [q[0] for q in nb if q and q[1] == pick]
+                l[uvl].uv = nb[0] if nb else first
+            stuck += 1
         bmesh.update_edit_mesh(o.data)
-        print('LEAF_UV', o.name, len(comps), 'leaves', skipped, 'skipped', flush=True)
+        print('ROW_UV', o.name, done, 'pieces', skipped, 'skipped', stuck, 'stuck on', flush=True)
 
 
 class _UVOps:
@@ -94,7 +128,7 @@ class _UVOps:
         f = getattr(bpy.ops.uv, k)
         if k != 'smart_project': return f
         def wrapped(*a, **kw):
-            r = f(*a, **kw); leaf_uv_rows(); return r
+            r = f(*a, **kw); rows_uv(); return r
         return wrapped
 
 
@@ -106,7 +140,7 @@ class _Ops:
 
 
 class _Bpy:
-    """ti_pipeline's own 'bpy', with bpy.ops.uv.smart_project followed by leaf_uv_rows; everything else is the real bpy."""
+    """ti_pipeline's own 'bpy', with bpy.ops.uv.smart_project followed by rows_uv; everything else is the real bpy."""
     ops = _Ops()
     def __getattr__(self, k):
         import bpy
@@ -126,7 +160,12 @@ def smooth(a, b, x):
 class Acc:
     def __init__(self):
         self.V, self.F, self.C = [], [], []
+        self.K = []                      # per face: ROW_GRID / ROW_TUBE / ROW_STICK / 0, for build(rows=True)
         self.hints = []                  # (first vertex, plant centre): where each plant's leaves start, for build(back_w=...)
+
+    def tag(self, kind, since):
+        """Faces since index `since` are of this kind (see rows_uv); faces added without a tag stay 0."""
+        self.K.extend([0] * (since - len(self.K))); self.K.extend([kind] * (len(self.F) - since))
 
     def at(self, c):
         """The leaves added from here on belong to the plant standing at c (tells build which leaf side faces out)."""
@@ -134,7 +173,7 @@ class Acc:
 
     def grid(self, fn, nu, nv, closed_u=False, flip=False):
         """fn(u, v) -> xyz over u, v in [0, 1]."""
-        cu = nu if closed_u else nu + 1; b = len(self.V)
+        cu = nu if closed_u else nu + 1; b = len(self.V); f0 = len(self.F)
         for j in range(nv + 1):
             for i in range(cu):
                 self.V.append(tuple(fn(i / nu, j / nv))); self.C.append((i / nu, j / nv, 0.))
@@ -142,6 +181,7 @@ class Acc:
             for i in range(nu):
                 a = b + j * cu + i; c = b + j * cu + (i + 1) % cu
                 self.F.append((a + cu, c + cu, c, a) if flip else (a, c, c + cu, a + cu))
+        self.tag(ROW_TUBE if closed_u else ROW_GRID, f0)
         return b
 
     def tube(self, pts, radii, sides=5, cap=True, v0=0., v1=1.):
@@ -154,7 +194,7 @@ class Acc:
             if i:
                 u = (u - tans[i] * u.dot(tans[i])).normalized()
             frames.append((u, tans[i].cross(u).normalized()))
-        b = len(self.V)
+        b = len(self.V); f0 = len(self.F)
         for i, (p, (a, c), r) in enumerate(zip(pts, frames, radii)):
             for k in range(sides):
                 t = math.tau * k / sides
@@ -164,9 +204,12 @@ class Acc:
             for k in range(sides):
                 j = (k + 1) % sides
                 self.F.append((b + i * sides + k, b + i * sides + j, b + (i + 1) * sides + j, b + (i + 1) * sides + k))
+        self.tag(ROW_TUBE, f0)
         if cap:
+            f1 = len(self.F)
             self.F.append(tuple(b + k for k in range(sides - 1, -1, -1)))
             self.F.append(tuple(b + (n - 1) * sides + k for k in range(sides)))
+            if max(radii[0], radii[-1]) < .012: self.tag(ROW_STICK, f1)       # a thin stem's ends: no room of their own
         return b
 
     def leaf(self, spine, side, width, nu=4, nv=6, cup=0., ruffle=0., seed=0.):
@@ -182,11 +225,13 @@ class Acc:
             return q
         return self.grid(fn, nu, nv)
 
-    def build(self, name, mat, solid=None, recalc=False, back_w=None, rim_w=.12, back_mat=None, **kw):
+    def build(self, name, mat, solid=None, recalc=False, back_w=None, rim_w=.12, back_mat=None, rows=False, seen_w=1., **kw):
         """back_w (with solid): apply the thickness here and weight the atlas per face ('uvw'): of each leaf face and its copy on the
         other side, the one facing up / out from its plant (see at) keeps full texel density, the other gets back_w, the thin rims
         rim_w. A leaf's hidden side then stops taking half the atlas, and its seen side gets the texels for ribs and veins.
-        back_mat (with solid): the copy on the other side gets this material (perilla's burgundy underside)."""
+        back_mat (with solid): the copy on the other side gets this material (perilla's burgundy underside).
+        rows: lay every leaf / petal / stem out as one whole island along its cuv (see rows_uv); the leaf grids' seen side then
+        weighs seen_w in the atlas (a pot's leaves need the texels more than the pot), the rims stick onto the other side."""
         if not self.F: return None
         o = mesh(name, self.V, self.F, mat, smooth=True, solid=solid, **kw)
         if solid and back_mat is not None:
@@ -195,11 +240,18 @@ class Acc:
             import bmesh
             bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(o.data); bm.free()
         set_attr_list(o, 'cuv', self.part_ids())
-        if solid and back_w is not None:
-            self._weight_sides(o, back_w, rim_w)
+        if solid and (back_w is not None or rows):
+            self._weight_sides(o, back_w, rim_w, rows, seen_w)
+        elif rows:
+            K = self.kinds(); me = o.data
+            me.attributes.new('rowuv', 'FLOAT', 'FACE').data.foreach_set('value', [float(k) for k in K])
+            me.attributes.new('uvw', 'FLOAT', 'FACE').data.foreach_set('value', [seen_w if k == ROW_GRID else 1. for k in K])
         return o
 
-    def _weight_sides(self, o, back_w, rim_w):
+    def kinds(self):
+        return self.K + [0] * (len(self.F) - len(self.K))
+
+    def _weight_sides(self, o, back_w, rim_w, rows=False, seen_w=1.):
         import bpy, bisect
         n = len(self.F)
         dg = bpy.context.evaluated_depsgraph_get()
@@ -231,10 +283,18 @@ class Acc:
                 if r.length > 1e-6: d += r.normalized()
             na, nb = (M.to_3x3() @ a.normal), (M.to_3x3() @ b.normal)
             c = find(self.F[i][0]); vote[c] = vote.get(c, 0.) + (na.dot(d) - nb.dot(d)) * a.area
+        other = seen_w if back_w is None else back_w
+        seen = [False] * len(P)
         for i in range(n):
-            W[i], W[i + n] = (1., back_w) if vote[find(self.F[i][0])] >= 0 else (back_w, 1.)
+            front = back_w is None or vote[find(self.F[i][0])] >= 0
+            W[i], W[i + n] = (seen_w, other) if front else (other, seen_w)
+            seen[i if front else i + n] = True
+        if rows: W[2 * n:] = [other] * (len(P) - 2 * n)            # the rims stick onto the other side's island
         at = me.attributes.new('uvw', 'FLOAT', 'FACE'); at.data.foreach_set('value', W)
-        lu = me.attributes.new('leafuv', 'FLOAT', 'FACE'); lu.data.foreach_set('value', [float(w == 1.) for w in W])
+        lu = me.attributes.new('leafuv', 'FLOAT', 'FACE'); lu.data.foreach_set('value', [float(x) for x in seen])
+        if rows:
+            K = self.kinds()
+            me.attributes.new('rowuv', 'FLOAT', 'FACE').data.foreach_set('value', [float(k) for k in K] * 2 + [float(ROW_STICK)] * (len(P) - 2 * n))
 
     def part_ids(self):
         """cuv with z = one random value per connected piece (a leaf, a blade, a petal), so the leaf / stalk shaders can give every

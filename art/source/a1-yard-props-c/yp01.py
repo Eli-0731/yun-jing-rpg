@@ -221,8 +221,8 @@ def trellis(P, R, x0, sprouts=False):
                 sd = d.cross(Vector((0, 0, 1))).normalized()
                 leaves.leaf(lambda v, b0=b0, d=d, Ll=Ll: b0 + d * (Ll * v) + Vector((0, 0, .01 * math.sin(math.pi * v))), sd,
                             lambda v, Ll=Ll: Ll * .5 * math.sin(math.pi * min(.06 + v, 1.) ** .72), nu=2, nv=4, cup=.25, ruffle=.002, seed=k)
-    vine.build('Bean_Vine', P['vine'], group='Main', detail=1)
-    leaves.build('Bean_Leaf', P['bean_leaf'], solid=.0015, group='Main', detail=1, back_w=.3, rim_w=.04)
+    vine.build('Bean_Vine', P['vine'], group='Main', detail=1, rows=True)
+    leaves.build('Bean_Leaf', P['bean_leaf'], solid=.0015, group='Main', detail=1, back_w=.3, rim_w=.04, rows=True, seen_w=1.5)
 
 
 def row(P, R, x0, kind):
@@ -237,16 +237,16 @@ def row(P, R, x0, kind):
             elif kind == 'young': young_cabbage(ao, P, R, c, R.uniform(.85, 1.1))
             elif i in (1, 2, 4): stump(ao, ast, P, R, c)
             else: cabbage(ao, ai, P, R, c, R.uniform(.92, 1.04))
-        ao.build('Cabbage_Leaf', P['cabbage'], solid=.002, group='Main', back_w=.1, rim_w=.04)
-        ai.build('Cabbage_Head', P['heart'], solid=.002, group='Main', back_w=.1, rim_w=.04)
-        ast.build('Cabbage_Stump', P['stump'], group='Main')
+        ao.build('Cabbage_Leaf', P['cabbage'], solid=.002, group='Main', back_w=.1, rim_w=.04, rows=True, seen_w=1.5)
+        ai.build('Cabbage_Head', P['heart'], solid=.002, group='Main', back_w=.1, rim_w=.04, rows=True, seen_w=1.5)
+        ast.build('Cabbage_Stump', P['stump'], group='Main', rows=True)
     elif kind == 'scallion':
         a, w = Acc(), Acc()
         for i in range(9):
             y = -1.2 + 2.4 * i / 8 + R.uniform(-.03, .03)
             scallion(a, w, P, R, (x0 + R.uniform(-.02, .02), y, crown(y) - .004), R.uniform(.9, 1.08))
-        a.build('Scallion_Leaf', P['scallion'], group='Main')
-        w.build('Scallion_Base', P['scallion_w'], group='Main')
+        a.build('Scallion_Leaf', P['scallion'], group='Main', rows=True)
+        w.build('Scallion_Base', P['scallion_w'], group='Main', rows=True)
     elif kind in ('beans', 'sprouts'):
         trellis(P, R, x0, sprouts=kind == 'sprouts')
 

@@ -148,9 +148,9 @@
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 916.4,
-        "median": 956.5,
-        "p90": 990.8,
+        "p10": 1211.0,
+        "median": 1342.8,
+        "p90": 1388.9,
         "area_m2": 0.4
       },
       "inside_or_covered": null,

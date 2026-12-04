@@ -15,7 +15,7 @@ import ti_mats as tm
 import cr_mats as cm
 import mk_mats as mm
 import vh_wood as vw
-from yc_common import Acc, revolve, disc, nz, smooth, veg_leaf, stalk, tub
+from yc_common import Acc, revolve, disc, nz, smooth, veg_leaf, stalk, tub, ROW_GRID, ROW_STICK
 
 SILL_LENGTH = .95
 
@@ -334,7 +334,7 @@ def soil_top(P, R, c, r, z, rect=None):
 # ------------------------------------------------------------------ plants
 def leaf_lens(acc, spine, side, width, stations, cup=0., ruffle=0., seed=0):
     """A curved blade with shared tips, a centre fold, and room for edge teeth."""
-    root = len(acc.V)
+    root = len(acc.V); f0 = len(acc.F)
     acc.V.append(tuple(spine(0.)))
     acc.C.append((.5, 0., 0.))
     side = side.normalized()
@@ -359,6 +359,7 @@ def leaf_lens(acc, spine, side, width, stations, cup=0., ruffle=0., seed=0):
             acc.F.append((i, i + 3, i + 4, i + 1))
         last = tip - 3 + side_index
         acc.F.append((last, tip, last + 1))
+    acc.tag(ROW_GRID, f0)
 
 
 def scallions(P, R, pts, s=1.):
@@ -405,13 +406,14 @@ def scallions(P, R, pts, s=1.):
             tip = len(a.V)
             a.V.append(tuple(pp[-1]))
             a.C.append((.5, 1., 0.))
-            last = tip - sides
+            last = tip - sides; f0 = len(a.F)
             for j in range(sides):
                 following = (j + 1) % sides
                 a.F.append((root, first + following, first + j))
                 a.F.append((last + j, last + following, tip))
-    a.build('Scallion_Leaf', P['scallion'], group='Main')
-    w.build('Scallion_Base', P['scallion_w'], group='Main')
+            a.tag(ROW_STICK, f0)                   # the fans closing the blade at root and tip
+    a.build('Scallion_Leaf', P['scallion'], group='Main', rows=True)
+    w.build('Scallion_Base', P['scallion_w'], group='Main', rows=True)
 
 
 def perilla(P, R, c, r, h, n):
@@ -521,9 +523,9 @@ def perilla(P, R, c, r, h, n):
                           lambda t, length=length: length * .5 * math.sin(math.pi * t ** .73) ** .87 * (1. - .155 * (.5 + .5 * math.cos(math.tau * 5 * t))),
                           (.12, .25, .42, .6, .78), cup=.12, ruffle=.0012, seed=k * 3 + j)
     if dark.F:
-        dark.build('Perilla_Dark', P['perilla_back'], solid=.00125, group='Main', back_w=.25, rim_w=.04)
-    lv.build('Perilla', P['perilla'], solid=.00125, group='Main', back_mat=P['perilla_back'], back_w=.25, rim_w=.04)
-    st.build('Perilla_Stem', P['perilla_stem'], group='Main', detail=1)
+        dark.build('Perilla_Dark', P['perilla_back'], solid=.00125, group='Main', back_w=.25, rim_w=.04, rows=True, seen_w=3.)
+    lv.build('Perilla', P['perilla'], solid=.00125, group='Main', back_mat=P['perilla_back'], back_w=.25, rim_w=.04, rows=True, seen_w=3.)
+    st.build('Perilla_Stem', P['perilla_stem'], group='Main', detail=1, rows=True)
 
 
 def herb(P, R, c, kind, r=.12, h=.26, n=None):
@@ -551,8 +553,8 @@ def herb(P, R, c, kind, r=.12, h=.26, n=None):
         for side in range(3):
             ang = R.uniform(0, math.tau); dd = Vector((math.cos(ang), math.sin(ang), .6)).normalized(); Ll = .025
             lv.leaf(lambda v, p=top, dd=dd, Ll=Ll: p + dd * (Ll * v), Vector((-dd.y, dd.x, 0)), lambda v, Ll=Ll: Ll * .35 * math.sin(math.pi * min(.05 + v, 1.)), nu=2, nv=3, cup=.4)
-    lv.build('Mint', P['mint'], solid=.0015, group='Main', back_w=.15, rim_w=.04)
-    st.build('Herb_Stem', P['stem'], group='Main', detail=1)
+    lv.build('Mint', P['mint'], solid=.0015, group='Main', back_w=.15, rim_w=.04, rows=True, seen_w=3.)
+    st.build('Herb_Stem', P['stem'], group='Main', detail=1, rows=True)
 
 
 def flowers(P, R, points, h=.13, front_rim=None, tall_end=False, low_shoots=()):
@@ -823,13 +825,13 @@ def flowers(P, R, points, h=.13, front_rim=None, tall_end=False, low_shoots=()):
                           lambda t, rr=rr: rr * .52 * math.sin(math.pi * min(.999, t ** .62)) ** .7, (.35, .7), cup=-.06)
             ey.tube([q - nrm * .001, q + nrm * .003], [rr * .26, rr * .2], sides=6)
             st.tube([Vector((x, y, z0 + top * .6)), q], [.0014, .001], sides=3)
-    lv.build('Flower_Leaf', P['box_flower_leaf' if tall_end else 'flower_leaf'], solid=.00105, group='Main')
-    warm.build('Flower_Leaf_Sunlit', P['flower_leaf_tip'], solid=.00105, group='Main')
-    st.build('Flower_Stem', P['stem'], group='Main', detail=1)
-    pw.build('Petal_White', P['petal_w'], solid=.001, group='Main')
-    pp.build('Petal_Pink', P['box_petal_p' if tall_end else 'petal_p'], solid=.001, group='Main')
-    coral.build('Petal_Coral', P['box_petal_c'], solid=.001, group='Main')
-    ey.build('Flower_Eye', P['flower_eye'], group='Main', detail=1)
+    lv.build('Flower_Leaf', P['box_flower_leaf' if tall_end else 'flower_leaf'], solid=.00105, group='Main', back_w=.3, rim_w=.04, rows=True, seen_w=3.)
+    warm.build('Flower_Leaf_Sunlit', P['flower_leaf_tip'], solid=.00105, group='Main', back_w=.3, rim_w=.04, rows=True, seen_w=3.)
+    st.build('Flower_Stem', P['stem'], group='Main', detail=1, rows=True)
+    pw.build('Petal_White', P['petal_w'], solid=.001, group='Main', back_w=.5, rim_w=.04, rows=True, seen_w=2.)
+    pp.build('Petal_Pink', P['box_petal_p' if tall_end else 'petal_p'], solid=.001, group='Main', back_w=.5, rim_w=.04, rows=True, seen_w=2.)
+    coral.build('Petal_Coral', P['box_petal_c'], solid=.001, group='Main', back_w=.5, rim_w=.04, rows=True, seen_w=2.)
+    ey.build('Flower_Eye', P['flower_eye'], group='Main', detail=1, rows=True)
 
 
 def in_circle(c, r):
