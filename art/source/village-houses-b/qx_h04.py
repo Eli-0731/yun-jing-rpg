@@ -165,8 +165,9 @@ def bay(P, R, cx):
     Q.sheet('Transom_Paper', 4, 2, lambda u, v: (a + w * u, .04, z0 + (z1 - z0) * v), P['paper'], solid=.003, grain='x')
 
 
-def corner_stone(p, s, mat, R):
-    """A field stone worn round, like the foot's stones (the panel's shoulders), not a sawn block: a cube grid pulled to a superellipsoid."""
+def corner_stone(p, s, mat, R, chip=True):
+    """A field stone worn round, like the foot's stones (the panel's shoulders), not a sawn block: a cube grid pulled to a superellipsoid;
+    chip (2026-12-05, the round stone read as plastic): two to four flat knapped facets sliced off its faces, ridges kept sharp."""
     bm = bmesh.new(); bmesh.ops.create_cube(bm, size=2.)
     bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=3, use_grid_fill=True)
     ph = [R.uniform(0, 6.28) for _ in range(6)]; tw = R.uniform(-.07, .07); tz = R.uniform(-.05, .05)
@@ -175,10 +176,18 @@ def corner_stone(p, s, mat, R):
         d = q / n * (1. + .035 * math.sin(2.3 * q.x + ph[0]) * math.sin(2.1 * q.y + ph[1]) + .03 * math.sin(3.1 * q.z + 1.7 * q.x + ph[2]) + .02 * math.sin(4.1 * q.y + ph[3]))
         v.co = Vector((d.x * s[0] / 2, d.y * s[1] / 2, d.z * s[2] / 2 + tz * d.x * s[0]))
         v.co.x += tw * d.y * s[1]
+    if chip:
+        for _ in range(R.randint(2, 4)):
+            a = R.uniform(0, 6.28); n = Vector((math.cos(a), math.sin(a), R.uniform(-.25, .6))).normalized()
+            ext = abs(n.x) * s[0] / 2 + abs(n.y) * s[1] / 2 + abs(n.z) * s[2] / 2; d = ext * R.uniform(.9, .97)
+            for v in bm.verts:
+                k = v.co.dot(n) - d
+                if k > 0: v.co -= n * k
     if p[2] - s[2] / 2 < .02:
         for v in bm.verts: v.co.z = max(v.co.z, -p[2] + .004)
     bm.verts.index_update(); V = [tuple(v.co + Vector(p)) for v in bm.verts]; F = [tuple(v.index for v in f.verts) for f in bm.faces]; bm.free()
-    mesh('Corner_Quoin', V, F, mat, smooth=True, grain='x', group='Stone')
+    o = mesh('Corner_Quoin', V, F, mat, smooth=True, grain='x', group='Stone')
+    if chip: __import__('qx_rubble').sharpen(o, 38.)
 
 
 def walls(P, R):

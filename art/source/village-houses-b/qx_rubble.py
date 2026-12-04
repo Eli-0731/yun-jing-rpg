@@ -1,7 +1,7 @@
 """QX rubble base (A1 16 houses): irregular field stones fitted into each other, from the ground up the foot of a wall.
 
 A panel is a rectangle of a wall's face (local x, z). Its stones lie in wavy, uneven courses (wide rather than tall, as in the concept's
-dry-laid base), joints tilted, drawn in for the joint, corners rounded, then bulged into a smooth boulder face. The face leans back: `out0` proud of the wall at the ground, `out1` at the top.
+dry-laid base), joints tilted, drawn in for the joint, corners rounded, then bulged into a boulder face, with one or two shallow knapped facets and crisp ridges (chip=False: the v1 smooth dome). The face leans back: `out0` proud of the wall at the ground, `out1` at the top.
 The caller wraps it in xf(wall frame): face at y = 0, out is -y.
 """
 import math
@@ -56,7 +56,15 @@ def cells(R, x0, x1, z0, z1, size=(.42, .185)):
     return out
 
 
-def panel(name, R, x0, x1, z0, z1, mats, proud, keep=lambda x, z: True, size=(.42, .185), joint=.011, bulge=(.03, .06), back=.06):
+def sharpen(o, deg):
+    """Mark edges between faces meeting at more than deg degrees sharp (smooth faces, crisp chipped ridges)."""
+    bm = bmesh.new(); bm.from_mesh(o.data); lim = math.radians(deg)
+    for e in bm.edges:
+        if len(e.link_faces) == 2 and e.calc_face_angle(0.) > lim: e.smooth = False
+    bm.to_mesh(o.data); bm.free()
+
+
+def panel(name, R, x0, x1, z0, z1, mats, proud, keep=lambda x, z: True, size=(.42, .185), joint=.011, bulge=(.03, .06), back=.06, chip=True):
     """proud(z): how far the bed stands out of the wall face at height z. keep(x, z): drop a stone by its site (ragged tops)."""
     n = 0
     for P, (sx, sz) in cells(R, x0, x1, z0, z1, size):
@@ -89,19 +97,35 @@ def panel(name, R, x0, x1, z0, z1, mats, proud, keep=lambda x, z: True, size=(.4
         m = len(C); B = min(R.uniform(*bulge), r * .75); tilt = R.uniform(-.1, .1); tz = R.uniform(-.12, .06)
         V, F = [], []
         ph = R.uniform(0, 6.28)
-        for sc, dep in ((1., -back), (1., B * .18), (.935, B * .7), (.72, B * .98)):
+        if not chip:                                  # v1 (to 2026-12-04): a smooth four-ring dome
+            rings = ((1., -back), (1., B * .18), (.935, B * .7), (.72, B * .98))
+        else:                                         # chipped (2026-12-05: the dome read as plastic): six rings, jittered, cut by flat facets
+            rings = ((1., -back), (1., B * .16), (.955, B * .52), (.86, B * .8), (.66, B * .96), (.36, B * 1.02))
+            cuts = [(R.uniform(0, 6.28), R.uniform(.93, 1.) * B, R.uniform(.1, .28) * B / max(r, .05)) for _ in range(R.choice((0, 0, 1, 1, 2)))]
+        for k, (sc, dep) in enumerate(rings):
             for q, (x, z) in enumerate(C):
                 xx, zz = cx + (x - cx) * sc, cz + (z - cz) * sc
                 lump = 0. if sc == 1. else B * .16 * math.sin(q * 6.28 / m * 2 + ph)
+                if chip and k >= 2:
+                    lump += B * R.uniform(-.07, .07)
+                    for a, d0, sl in cuts:            # a knapped facet: a plane leaning off the stone's crown
+                        dep = min(dep, d0 + sl * ((xx - cx) * math.cos(a) + (zz - cz) * math.sin(a)))
+                    dep = max(dep, B * .5)
                 y = -(proud(zz) + dep + lump + (0. if dep < 0 else (xx - cx) * tilt + (zz - cz) * tz))
                 V.append((xx, y, zz))
-        V.append((cx, -(proud(cz) + B * 1.02), cz))
-        for a in range(3):
+        top = B * 1.04
+        if chip:
+            for a, d0, sl in cuts: top = min(top, d0)
+            top = max(top, B * .5)
+        V.append((cx, -(proud(cz) + top), cz))
+        nr = len(rings)
+        for a in range(nr - 1):
             for q in range(m):
                 q2 = (q + 1) % m
                 F.append((a * m + q, a * m + q2, (a + 1) * m + q2, (a + 1) * m + q))
-        for q in range(m): F.append((3 * m + q, 3 * m + (q + 1) % m, 4 * m))
-        mesh(name, V, F, R.choice(mats), smooth=True, grain='x', group='Stone')
+        for q in range(m): F.append(((nr - 1) * m + q, (nr - 1) * m + (q + 1) % m, nr * m))
+        o = mesh(name, V, F, R.choice(mats), smooth=True, grain='x', group='Stone')
+        if chip: sharpen(o, 38.)
         n += 1
     return n
 

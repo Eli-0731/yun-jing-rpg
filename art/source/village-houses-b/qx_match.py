@@ -50,6 +50,19 @@ def render(arg):
         if any(k in o.name for k in ('LOD1', 'LOD2', 'UCX', 'Collision', 'Cutter')) or o.type in ('CAMERA', 'LIGHT') or o.hide_render:
             bpy.data.objects.remove(o, do_unlink=True); continue
         if o.parent is None: o.parent = root
+    if arg.get('glow'):             # light the baked Emission map (<atlas>_Emission.png next to the BaseColor), or a preview's source materials, at this strength
+        for m in bpy.data.materials:
+            if not m.node_tree: continue
+            nt = m.node_tree
+            if 'EMIT_STRENGTH' in nt.nodes: nt.nodes['EMIT_STRENGTH'].outputs[0].default_value = float(arg['glow'])
+            bs = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+            base = next((n for n in nt.nodes if n.type == 'TEX_IMAGE' and n.image and '_BaseColor' in n.image.filepath), None)
+            if not (m.name.startswith('M_') and bs and base): continue
+            f = bpy.path.abspath(base.image.filepath).replace('_BaseColor', '_Emission')
+            if not os.path.exists(f): continue
+            t = nt.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(f, check_existing=True)
+            nt.links.new(t.outputs['Color'], bs.inputs['Emission Color']); bs.inputs['Emission Strength'].default_value = float(arg['glow'])
+            print('GLOW', m.name)
     root.location = (Hs['x'], Hs['y'], 0); root.rotation_euler.z = math.radians(Hs['rot_z_deg'])
     bpy.ops.mesh.primitive_plane_add(size=160, location=(Hs['x'], Hs['y'], -.01))
     g = bpy.context.object; gm = bpy.data.materials.new('Ground'); gm.use_nodes = True

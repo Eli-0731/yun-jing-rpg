@@ -22,6 +22,7 @@ from mathutils import Vector
 from ti_core import S, box, cyl, mesh, socket, xf, T, RZ, RX, RY, lathe, torus, tube
 from cr_parts import rbox, sheet, rope
 import cr_mats as cm
+import qx_stone as QS
 import mk_mats as mm
 import fr_parts as FP
 import vl_mats
@@ -67,11 +68,12 @@ def palette():
     P['mortar'] = cm.stone('QX_Mortar', light=(.36, .29, .2), dark=(.24, .19, .13), ochre=(.32, .24, .15), moss=.7, crack=0., lichen=.2)
     P['ridge_tile'] = QR.ridge_tile_mat()
     P['tile'] = P['ridge_tile']; P['eave_cap'] = QR.eave_cap_mat()
-    # rubble in warm grey-brown with moss (the concept's dado and footing), not the blue-grey of the VL kit
-    P['stone'] = [cm.stone(f'Rubble_Stone_{i}', light=l, dark=d, ochre=(.34, .25, .15), moss=m_, lichen=.7, crack=.5)
+    # rubble in warm grey-brown with moss (the concept's dado and footing), not the blue-grey of the VL kit;
+    # qx_stone (2026-12-05): cr_mats.stone read as plastic here (weak relief, one even tone per stone)
+    P['stone'] = [QS.stone(f'Rubble_Stone_{i}', light=l, dark=d, ochre=(.34, .25, .15), moss=m_, lichen=.7, crack=.5)
                   for i, (l, d, m_) in enumerate((((.4, .345, .27), (.19, .16, .125), .85), ((.36, .3, .22), (.165, .135, .1), .75)))]
-    P['wall_stone'] = P['stone'] + [cm.stone('Dado_Stone_Warm', light=(.44, .35, .25), dark=(.22, .17, .12), ochre=(.42, .29, .16), moss=.6, lichen=.5, crack=.5),
-                                    cm.stone('Dado_Stone_Dark', light=(.25, .225, .19), dark=(.115, .1, .085), ochre=(.26, .2, .13), moss=.9, lichen=.6, crack=.5)]
+    P['wall_stone'] = P['stone'] + [QS.stone('Dado_Stone_Warm', light=(.44, .35, .25), dark=(.22, .17, .12), ochre=(.42, .29, .16), moss=.6, lichen=.5, crack=.5),
+                                    QS.stone('Dado_Stone_Dark', light=(.25, .225, .19), dark=(.115, .1, .085), ochre=(.26, .2, .13), moss=.9, lichen=.6, crack=.5)]
     P['weave_tray'] = mm.weave('Tray_Weave', (.38, .28, .14), (.1, .07, .036), reed=.012, block=.036, green_cast=.12, wobble=.006, strip_var=.42)
     P['weave_basket'] = mm.weave('Basket_Weave', (.3, .22, .11), (.11, .078, .04), reed=.016, block=.03, plain=True, green_cast=.04, wobble=.004)
     P['hoop'] = mm.bamboo('Split_Bamboo_Hoop', green=(.08, .078, .05), straw=(.27, .22, .13))

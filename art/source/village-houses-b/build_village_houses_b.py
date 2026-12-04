@@ -51,6 +51,20 @@ yp_rack.register(ASSETS)     # YP02 (work pack 2026-11-28 B-150h batch C, bamboo
 st_goods.register(ASSETS)    # ST01 (work pack 2026-11-28 B-150h batch C, stall goods)
 qx_house.register(ASSETS)    # H08.. (work pack 2026-12-01 B-150h, Qingxi village 16 houses)
 qx_h04.register(ASSETS)      # H04 (the same work pack, batch B sample; after qx_house)
+import qx_h02
+qx_h02.register(ASSETS)      # H02 (batch B, after qx_h04)
+import qx_h05
+qx_h05.register(ASSETS)      # H05 (batch B, after qx_h02)
+import qx_h25
+qx_h25.register(ASSETS)      # H25 (batch B, after qx_h05)
+import qx_h16
+qx_h16.register(ASSETS)      # H16 (batch B, after qx_h25)
+import qx_h17
+qx_h17.register(ASSETS)      # H17 (batch B, after qx_h16)
+import qx_h19
+qx_h19.register(ASSETS)      # H19 (batch B, after qx_h17)
+import qx_h20
+qx_h20.register(ASSETS)      # H20 (batch B, after qx_h19)
 yp_more.register(ASSETS)     # YP08 corn, garlic, hats, sieves # YP08 (work pack 2026-11-28 B-150h batch C, hanging strings)
 
 
@@ -512,6 +526,13 @@ from st_goods import goods_checks   # noqa: F401
 from yp_rack import rack_checks   # noqa: F401
 from qx_house import qx_checks as qxhouse_checks   # noqa: F401
 from qx_h04 import qx_checks as qxh04_checks   # noqa: F401
+from qx_h02 import qx_checks as qxh02_checks   # noqa: F401
+from qx_h05 import qx_checks as qxh05_checks   # noqa: F401
+from qx_h25 import qx_checks as qxh25_checks   # noqa: F401
+from qx_h16 import qx_checks as qxh16_checks   # noqa: F401
+from qx_h17 import qx_checks as qxh17_checks   # noqa: F401
+from qx_h19 import qx_checks as qxh19_checks   # noqa: F401
+from qx_h20 import qx_checks as qxh20_checks   # noqa: F401
 
 
 def spec_checks(aid, check):
