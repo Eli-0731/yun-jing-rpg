@@ -131,7 +131,7 @@ step = cut_stone('Step', (1.2, .45, .20), granite, seed=3)
 
 1. 把修改器套用，展好不重疊的 UV。
 2. `bake_set(物件, 輸出路徑, 2048)` 會產生 Albedo、Normal、Roughness、AO。
-3. 照 `docs/standards/quality-tiers-v1.md` 合成 ORM 和 MaskURP。
+3. 合成兩張：**ORM**（R＝AO、G＝Roughness、B＝Metallic）和 **MaskURP**（R＝Metallic、G＝AO、A＝1 − Roughness）。LOD 和 `Detail_` 的規定看 `docs/standards/quality-tiers-v1.md`。
 4. **烘完再拍一次，跟烘之前並排。** 顆粒、木紋、裂縫如果糊掉，就加大貼圖或改善 UV。
 
 貼圖密度：近看的東西 256–300 px/m，石頭、牆等大件可以用可重複貼圖加一張細節遮罩。
