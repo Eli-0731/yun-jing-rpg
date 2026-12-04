@@ -53,17 +53,17 @@
       "pass": true,
       "detail": {
         "triangles": {
-          "LOD0": 9490,
-          "LOD1": 4745,
-          "LOD2": 1422
+          "LOD0": 9232,
+          "LOD1": 4615,
+          "LOD2": 1382
         },
         "LOD1": 0.5,
         "LOD2": 0.15,
         "per_group": {
           "Main": {
-            "LOD0": 6816,
-            "LOD1": 3408,
-            "LOD2": 1022
+            "LOD0": 6558,
+            "LOD1": 3278,
+            "LOD2": 982
           },
           "Detail_Small": {
             "LOD0": 2674,
@@ -126,7 +126,7 @@
       "check": "glb_written",
       "pass": true,
       "detail": {
-        "bytes": 951760
+        "bytes": 980092
       }
     },
     {
@@ -136,7 +136,7 @@
     }
   ],
   "all_pass": true,
-  "seconds": 311,
+  "seconds": 195,
   "not_checked": [
     "in-engine lighting and walking (see the Unity report)",
     "mobile frame rate (not measured)"

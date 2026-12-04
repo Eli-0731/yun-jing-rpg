@@ -6,13 +6,13 @@
       "pass": true,
       "detail": {
         "min": [
-          -0.8857,
-          -0.5947,
+          -0.8408,
+          -0.6299,
           0.0
         ],
         "max": [
-          0.8719,
-          0.5929,
+          0.8465,
+          0.6187,
           0.6902
         ],
         "box_m": [
@@ -35,7 +35,7 @@
       "detail": {
         "min_z": 0.0,
         "design_min_z": 0.0,
-        "largest_clamp_m": 0.03404
+        "largest_clamp_m": 0.03485
       }
     },
     {
@@ -56,22 +56,22 @@
       "pass": true,
       "detail": {
         "triangles": {
-          "LOD0": 42752,
-          "LOD1": 21375,
-          "LOD2": 6410
+          "LOD0": 32788,
+          "LOD1": 16392,
+          "LOD2": 4916
         },
         "LOD1": 0.5,
         "LOD2": 0.15,
         "per_group": {
           "Main": {
-            "LOD0": 37264,
-            "LOD1": 18632,
-            "LOD2": 5588
+            "LOD0": 27226,
+            "LOD1": 13612,
+            "LOD2": 4082
           },
           "Detail_Small": {
-            "LOD0": 5488,
-            "LOD1": 2743,
-            "LOD2": 822
+            "LOD0": 5562,
+            "LOD1": 2780,
+            "LOD2": 834
           }
         }
       }
@@ -81,17 +81,17 @@
       "pass": true,
       "detail": {
         "fbx_lod0_dims_m": [
-          1.7577,
-          1.1876,
+          1.6873,
+          1.2485,
           0.6902
         ],
         "blend_dims_m": [
-          1.7577,
-          1.1876,
+          1.6873,
+          1.2485,
           0.6902
         ],
         "tolerance_m": 0.02,
-        "max_error_m": 5e-05
+        "max_error_m": 3e-05
       }
     },
     {
@@ -129,7 +129,7 @@
       "check": "glb_written",
       "pass": true,
       "detail": {
-        "bytes": 2501640
+        "bytes": 2259088
       }
     },
     {
@@ -139,7 +139,7 @@
     }
   ],
   "all_pass": true,
-  "seconds": 190,
+  "seconds": 181,
   "not_checked": [
     "in-engine lighting and walking (see the Unity report)",
     "mobile frame rate (not measured)"

@@ -10,19 +10,19 @@
   "note": "石臼與木杵（照三視圖 YP04-cand-3）：灰色花崗岩鑿成的矮圓柱，高 0.5 m、寬約 0.57 m，外壁是一片片約 4–7 cm 的小平鑿面、鑿面之間有清楚的稜，口沿外緣有 6 處敲掉的缺角，臼口和臼內磨得平滑，臼深約 0.27 m；底緣有 8–12 cm 的橄欖色斑、貼邊泥土、碎礫和闊葉嫩芽。木杵約 1.1 m，杵身粗約 9–10 cm，圓頭直徑約 21 cm、著地，中央約 18 cm 的握段磨亮，斜靠在臼的右邊。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 12299,
+      "triangles": 12095,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 6148,
+      "triangles": 6046,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 1842,
+      "triangles": 1812,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
@@ -108,9 +108,9 @@
   },
   "lods": {
     "Main": {
-      "LOD0": 10053,
-      "LOD1": 5025,
-      "LOD2": 1507
+      "LOD0": 9849,
+      "LOD1": 4923,
+      "LOD2": 1477
     },
     "Detail_Small": {
       "LOD0": 2246,
@@ -119,9 +119,9 @@
     }
   },
   "lod_totals": {
-    "LOD0": 12299,
-    "LOD1": 6148,
-    "LOD2": 1842
+    "LOD0": 12095,
+    "LOD1": 6046,
+    "LOD2": 1812
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -189,12 +189,17 @@
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 468.7,
-        "median": 500.7,
-        "p90": 526.0,
-        "area_m2": 2.3
+        "p10": 395.2,
+        "median": 549.3,
+        "p90": 650.8,
+        "area_m2": 2.0
       },
-      "inside_or_covered": null,
+      "inside_or_covered": {
+        "p10": 90.0,
+        "median": 90.1,
+        "p90": 90.1,
+        "area_m2": 0.2
+      },
       "atlas_px": 1024,
       "style_spec_target": "256 px/m for buildings"
     }

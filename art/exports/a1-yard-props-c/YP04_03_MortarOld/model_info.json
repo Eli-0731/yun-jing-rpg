@@ -10,19 +10,19 @@
   "note": "舊石臼：沒有杵，鑿面較平緩、缺角較深，青苔和地衣多，臼底積了雨水和幾片落葉。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 9490,
+      "triangles": 9232,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 4745,
+      "triangles": 4615,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 1422,
+      "triangles": 1382,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
@@ -108,9 +108,9 @@
   },
   "lods": {
     "Main": {
-      "LOD0": 6816,
-      "LOD1": 3408,
-      "LOD2": 1022
+      "LOD0": 6558,
+      "LOD1": 3278,
+      "LOD2": 982
     },
     "Detail_Small": {
       "LOD0": 2674,
@@ -119,9 +119,9 @@
     }
   },
   "lod_totals": {
-    "LOD0": 9490,
-    "LOD1": 4745,
-    "LOD2": 1422
+    "LOD0": 9232,
+    "LOD1": 4615,
+    "LOD2": 1382
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -189,12 +189,17 @@
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 518.6,
-        "median": 550.3,
-        "p90": 575.2,
-        "area_m2": 1.9
+        "p10": 429.1,
+        "median": 648.8,
+        "p90": 702.4,
+        "area_m2": 1.7
       },
-      "inside_or_covered": null,
+      "inside_or_covered": {
+        "p10": 95.9,
+        "median": 96.0,
+        "p90": 96.0,
+        "area_m2": 0.2
+      },
       "atlas_px": 1024,
       "style_spec_target": "256 px/m for buildings"
     }

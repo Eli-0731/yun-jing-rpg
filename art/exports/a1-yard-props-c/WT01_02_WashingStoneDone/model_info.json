@@ -10,19 +10,19 @@
   "note": "洗衣石台（洗完）：同一塊石頭；搓衣板立著靠在水那一面，石上攤著三捲擰乾的布、一支搗衣棒和幾個皂角。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 34970,
+      "triangles": 24820,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 17485,
+      "triangles": 12408,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 5244,
+      "triangles": 3721,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
@@ -51,18 +51,18 @@
   "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
   "origin": "footprint centre, z = 0 on the bank; -Y faces the water",
   "dimensions_m": [
-    1.6829,
-    1.2056,
+    1.7257,
+    1.2393,
     0.5715
   ],
   "bounds_min_m": [
-    -0.8557,
-    -0.5999,
+    -0.865,
+    -0.6488,
     0.0
   ],
   "bounds_max_m": [
-    0.8272,
-    0.6057,
+    0.8607,
+    0.5905,
     0.5715
   ],
   "size_limit_m": [
@@ -73,55 +73,55 @@
   "pieces": {
     "Main": {
       "dims_m": [
-        1.5606,
-        1.0997,
+        1.5494,
+        1.1519,
         0.5715
       ],
       "min": [
-        -0.7565,
-        -0.5999,
+        -0.7497,
+        -0.6488,
         0.0
       ],
       "max": [
-        0.8042,
-        0.4998,
+        0.7997,
+        0.5031,
         0.5715
       ]
     },
     "Detail_Small": {
       "dims_m": [
-        1.6829,
-        1.1861,
+        1.7257,
+        1.1427,
         0.3957
       ],
       "min": [
-        -0.8557,
-        -0.5803,
+        -0.865,
+        -0.5522,
         0.0
       ],
       "max": [
-        0.8272,
-        0.6057,
+        0.8607,
+        0.5905,
         0.3957
       ]
     }
   },
   "lods": {
     "Main": {
-      "LOD0": 32200,
-      "LOD1": 16100,
-      "LOD2": 4830
+      "LOD0": 22050,
+      "LOD1": 11024,
+      "LOD2": 3306
     },
     "Detail_Small": {
       "LOD0": 2770,
-      "LOD1": 1385,
-      "LOD2": 414
+      "LOD1": 1384,
+      "LOD2": 415
     }
   },
   "lod_totals": {
-    "LOD0": 34970,
-    "LOD1": 17485,
-    "LOD2": 5244
+    "LOD0": 24820,
+    "LOD1": 12408,
+    "LOD2": 3721
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -189,12 +189,17 @@
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 350.9,
-        "median": 371.3,
-        "p90": 386.2,
-        "area_m2": 4.9
+        "p10": 252.4,
+        "median": 448.2,
+        "p90": 490.1,
+        "area_m2": 3.9
       },
-      "inside_or_covered": null,
+      "inside_or_covered": {
+        "p10": 85.8,
+        "median": 87.4,
+        "p90": 88.6,
+        "area_m2": 1.0
+      },
       "atlas_px": 1024,
       "style_spec_target": "256 px/m for buildings"
     }

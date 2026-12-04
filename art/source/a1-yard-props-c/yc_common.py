@@ -4,7 +4,8 @@ Acc gathers many small surfaces (leaves, stalks, vines, grain) into one mesh, so
 hundreds. Every vertex gets a 'cuv' attribute (u across, v along the part), which the leaf / stalk shaders below read.
 """
 import math, random
-from mathutils import Vector, noise
+from mathutils import Vector, noise, geometry as mg
+import numpy as np
 from ti_core import mesh
 from cr_parts import set_attr_list
 import ti_mats as tm
@@ -316,6 +317,222 @@ class Acc:
             if r not in ids: ids[r] = random.Random(r * 7919 + len(self.V)).random()
             out.append((u, v, ids[r]))
         return out
+
+
+def stone_grain(m, dark, pale, amount=1., size=1., pecks=0., mask=None):
+    """Close-up grain over a kit stone material (village-houses-b cr_mats.stone paints big soft shifts and goes flat up close):
+    a salt-and-pepper mosaic of small angular mineral grains (whole Voronoi cells on a wobbled grid, a few millimetres each, some
+    dark, some pale), fine dark pits, a grainy bump over the kit's own; with pecks > 0 a point chisel's peck marks (small dints
+    about 2 cm apart, darker in the bottom) for dressed stone. size scales it all (1 = grains about 4 mm); mask (a socket 0..1)
+    says where the pecks go."""
+    g = tm.G(m)
+    color_in = g.n['OUT_COLOR'].inputs[0]; color = color_in.links[0].from_socket
+    pos = g.geo('Position'); k = 1. / size
+    def cells(scale, wobble=0.):
+        nd = g.node('ShaderNodeTexVoronoi', feature='F1')
+        p = g.vmath('ADD', pos, g.vmath('MULTIPLY', g.vmath('SUBTRACT', g.noise(pos, scale * .35, 2, .5, out='Color'), (.5, .5, .5)),
+                                         (wobble / scale,) * 3)) if wobble else pos
+        g.link(p, nd.inputs['Vector']); nd.inputs['Scale'].default_value = scale
+        sp = g.node('ShaderNodeSeparateXYZ'); g.link(nd.outputs['Color'], sp.inputs[0])
+        return nd.outputs['Distance'], sp.outputs['X'], sp.outputs['Y']
+    _, r1, s1 = cells(230. * k, 1.2)
+    dark_g = g.maprange(r1, .74, .79)
+    pale_g = g.maprange(r1, .24, .19)
+    color = g.mix(g.math('MULTIPLY', dark_g, g.math('MULTIPLY', g.math('ADD', .55, g.math('MULTIPLY', s1, .45)), .4 * amount)), color, dark)
+    color = g.mix(g.math('MULTIPLY', pale_g, g.math('MULTIPLY', g.math('ADD', .5, g.math('MULTIPLY', s1, .5)), .27 * amount)), color, pale)
+    d2, r2, _ = cells(360. * k, .6)
+    pit = g.math('MULTIPLY', g.maprange(d2, .28, .14), g.maprange(r2, .86, .9))
+    color = g.mix(g.math('MULTIPLY', pit, .5 * amount), color, tuple(c * .6 for c in dark))
+    fine = g.noise(pos, 420. * k, 2, .6)
+    h = g.math('SUBTRACT', g.math('MULTIPLY', fine, .35), g.math('ADD', g.math('MULTIPLY', pit, .8), g.math('MULTIPLY', dark_g, .2)))
+    h = g.math('ADD', h, g.math('MULTIPLY', pale_g, .2))
+    if pecks:
+        d3, r3, _ = cells(50. * k, .8)
+        dent = g.math('MULTIPLY', g.maprange(d3, .26, .04), g.maprange(r3, .3, .38))
+        if mask is not None: dent = g.math('MULTIPLY', dent, mask)
+        color = g.mix(g.math('MULTIPLY', dent, .32 * pecks), color, tuple(c * .8 for c in dark))
+        h = g.math('SUBTRACT', h, g.math('MULTIPLY', dent, 1.6 * pecks))
+    g.link(color, color_in)
+    bsdf = next(n for n in g.n if n.type == 'BSDF_PRINCIPLED'); nin = bsdf.inputs['Normal']
+    prev = nin.links[0].from_socket if nin.links else None
+    g.link(g.bump(h, .35 * amount, .0012 * size, normal=prev), nin)
+    return m
+
+
+# ------------------------------------------------------------------ chiselled / broken stone as flat facets (YP04 mortar, WT01 washing stone)
+
+def flakes(R, L, t0, t1, h, deep, tilt, aspect=1.):
+    """Point-chisel flakes over a strip that wraps in a (a in [0, L)) and runs over t0..t1 (and a row past both ends): centres about
+    h apart, jittered (two rows past both ends, so every flake near the edges has its full ring of neighbours); each flake is a plane with its own depth, tilt and tone: [a, t, depth, tilt along a, tilt along t, tone, chip].
+    aspect > 1: flakes wider than tall (h * aspect across, h along t), like a bedded rock breaking in ledges."""
+    N = max(6, round(L / (h * aspect))); ha = L / N; cells = []
+    for j in range(int(math.ceil((t1 - t0) / h)) + 5):
+        for i in range(N):
+            a = ((i + .5 * (j % 2) + R.uniform(-.3, .3)) * ha) % L
+            t = t0 - 2 * h + (j + R.uniform(-.3, .3)) * h
+            d = R.uniform(0., deep) if R.random() > .14 else R.uniform(deep, deep * 2.)
+            turn, g = R.uniform(0., math.tau), R.uniform(tilt * .25, tilt)
+            cells.append([a, t, d, g * math.cos(turn), g * math.sin(turn), R.random(), 0.])
+    return cells
+
+
+def _cut(c, a, t, flat, ac=None):
+    """Flake c's plane: how deep it cuts at (a, t), a unwrapped next to the flake (or next to ac, where the flake sits one turn
+    round). flat = 1 / (2 R) on a wall of radius R makes it a true plane rather than a strip of the cylinder."""
+    da = a - (c[0] if ac is None else ac)
+    return c[2] + c[3] * da + c[4] * (t - c[1]) - flat * da * da
+
+
+def _corner(cells, key, L, flat):
+    """Where the planes of three neighbouring flakes meet: (a, t, cut). Kept inside the triangle of their centres (nearly parallel
+    planes meet far off, and a corner pulled right up to a flake centre leaves a needle), so every facet stays star-shaped round
+    its own centre; where the three do not quite meet there, the corner takes their mean cut (at most 3 mm past the shallowest)."""
+    P = [(cells[k][0] + sh * L, cells[k]) for k, sh in key]
+    def lin(i, j):                       # cut_i - cut_j = ca * a + ct * t + c0
+        (ai, ci), (aj, cj) = P[i], P[j]
+        return (ci[3] - cj[3] + 2 * flat * (ai - aj), ci[4] - cj[4],
+                ci[2] - cj[2] - ci[3] * ai + cj[3] * aj - ci[4] * ci[1] + cj[4] * cj[1] - flat * (ai * ai - aj * aj))
+    (a1, t1, c1), (a2, t2, c2) = lin(0, 1), lin(0, 2)
+    xs = [q[0] for q in P]; ys = [q[1][1] for q in P]
+    det = a1 * t2 - a2 * t1
+    pa, pt = ((-c1 * t2 + c2 * t1) / det, (-a1 * c2 + a2 * c1) / det) if abs(det) > 1e-9 else (sum(xs) / 3, sum(ys) / 3)
+    d = (ys[1] - ys[2]) * (xs[0] - xs[2]) + (xs[2] - xs[1]) * (ys[0] - ys[2])
+    l0 = ((ys[1] - ys[2]) * (pa - xs[2]) + (xs[2] - xs[1]) * (pt - ys[2])) / d
+    l1 = ((ys[2] - ys[0]) * (pa - xs[2]) + (xs[0] - xs[2]) * (pt - ys[2])) / d
+    lam = [max(.2, l) for l in (l0, l1, 1. - l0 - l1)]; sm = sum(lam)
+    pa = sum(l * x for l, x in zip(lam, xs)) / sm; pt = sum(l * y for l, y in zip(lam, ys)) / sm
+    cuts = [_cut(q[1], pa, pt, flat, q[0]) for q in P]
+    return pa % L, pt, min(sum(cuts) / 3, min(cuts) + .003)        # never a deep notch where they miss each other
+
+
+def _ear_clip(pts):
+    """Triangles (index triples) of a simple counter-clockwise polygon, ear by ear; runs of points along a straight edge are fine."""
+    idx = list(range(len(pts))); tris = []
+    cross = lambda o, a, b: (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    def inner(p, a, b, c):
+        return cross(a, b, p) >= -1e-12 and cross(b, c, p) >= -1e-12 and cross(c, a, p) >= -1e-12
+    while len(idx) > 3:
+        n = len(idx)
+        for i in range(n):
+            ia, ib, ic = idx[i - 1], idx[i], idx[(i + 1) % n]
+            if cross(pts[ia], pts[ib], pts[ic]) <= 1e-12: continue
+            if any(inner(pts[j], pts[ia], pts[ib], pts[ic]) for j in idx if j not in (ia, ib, ic) and pts[j] not in (pts[ia], pts[ib], pts[ic])): continue
+            tris.append((ia, ib, ic)); idx.pop(i); break
+        else:                                     # nothing but flat runs left: take the widest corner
+            i = max(range(n), key=lambda i: cross(pts[idx[i - 1]], pts[idx[i]], pts[idx[(i + 1) % n]]))
+            tris.append((idx[i - 1], idx[i], idx[(i + 1) % n])); idx.pop(i)
+    tris.append(tuple(idx))
+    return tris
+
+
+def facet_shell(cells, L, ta, tb, flat, nring, dish, h, aspect=1.):
+    """The flakes as one flat facet each over ta <= t <= tb: the dual of the flakes' Delaunay triangulation (a facet corner wherever
+    three flake planes meet), cut off straight at ta and tb; a whole facet is fanned from the flake centre (on the plane fitted
+    through its corners, pressed in by dish: a shallow scoop), what is left of a cut-off one is cut into flat triangles.
+    The edges at ta and tb carry nring evenly spaced points besides the facet corners, so the smooth parts can be stitched on.
+    Returns verts {key: (a, t, cut)}, faces [(keys, cell)], bottom and top edge keys sorted by a."""
+    n = len(cells)
+    pts = [Vector((c[0] + sh * L, c[1])) for sh in (-1, 0, 1) for c in cells]
+    out = mg.delaunay_2d_cdt(pts, [], [], 0, 1e-7)
+    corners, around = {}, [[] for _ in range(n)]
+    span = 3.6 * h * max(1., aspect)     # the long slivers along the outer edge are not flake corners (a flake made large keeps its own)
+    for tri in out[2]:
+        ext = [(out[3][i][0] % n, out[3][i][0] // n - 1) for i in tri]
+        if all(sh for _, sh in ext): continue
+        if max((out[0][i] - out[0][j]).length for i, j in ((tri[0], tri[1]), (tri[1], tri[2]), (tri[2], tri[0]))) > span: continue
+        m = min(sh for _, sh in ext); key = tuple(sorted((c, sh - m) for c, sh in ext))
+        if key not in corners: corners[key] = _corner(cells, key, L, flat)
+        for c, sh in ext:
+            if sh == 0: around[c].append(key)
+    wrap = lambda x: (x + L / 2) % L - L / 2
+    # where three planes did not quite meet, the facets round that corner are not flat: nudge every corner's cut to the mean of
+    # the planes fitted through its facets' corners, a few times over, until the facets lie (nearly) flat
+    live = [ci for ci in range(n) if around[ci] and ta - 1.5 * h < cells[ci][1] < tb + 1.5 * h]
+    for _ in range(6):
+        fits = {}
+        for ci in live:
+            c = cells[ci]; rows = [(1., wrap(corners[k][0] - c[0]), corners[k][1] - c[1]) for k in around[ci]]
+            fits[ci] = np.linalg.lstsq(np.array(rows), np.array([corners[k][2] for k in around[ci]]), rcond=None)[0]
+        for key, (a, t, f) in list(corners.items()):
+            got = [fits[k][0] + fits[k][1] * wrap(a - cells[k][0]) + fits[k][2] * (t - cells[k][1]) for k, _ in key if k in fits]
+            if len(got) == 3: corners[key] = (a, t, float(sum(got)) / 3)
+    V = dict(corners); faces = []; polys = []; edge = {'bot': set(), 'top': set()}
+    step = L / nring
+
+    def clip(poly, side, lim, c):
+        """Cut a facet polygon (counter-clockwise in a, t) at t = lim, keeping the band side. A facet with a corner reaching back can
+        cross the line more than twice: then it falls into separate pieces. Each piece is closed along the line through the evenly
+        spaced edge points (their cut comes later, from the facet's fitted plane)."""
+        inside = (lambda q: q[2] <= lim + 1e-9) if side == 'top' else (lambda q: q[2] >= lim - 1e-9)
+        if all(inside(q) for q in poly): return [poly]
+        if not any(inside(q) for q in poly): return []
+        k0 = next(i for i, q in enumerate(poly) if not inside(q)); ring = poly[k0:] + poly[:k0]
+        chains, cur = [], None
+        for i, q in enumerate(ring):
+            nq = ring[(i + 1) % len(ring)]
+            if inside(q): cur.append(q)
+            if inside(q) != inside(nq):
+                xk = ('x', side, frozenset((q[0], nq[0])))
+                if xk not in V:
+                    u = (lim - q[2]) / (nq[2] - q[2])
+                    V[xk] = ((q[1] + u * (nq[1] - q[1])) % L, lim, q[3] + u * (nq[3] - q[3]))
+                x = (xk, c[0] + wrap(V[xk][0] - c[0]), lim, V[xk][2])
+                if inside(nq): cur = [x]
+                else: cur.append(x); chains.append(cur); cur = None
+        sgn = -1. if side == 'top' else 1.        # inside the facet the line runs from an exit to the next entry: -a at the top, +a at the foot
+        entries = [ch[0][1] for ch in chains]; pieces, used = [], set()
+        for s0 in range(len(chains)):
+            if s0 in used: continue
+            piece, k = [], s0
+            while k not in used:
+                used.add(k); piece.extend(chains[k]); a_out = chains[k][-1][1]
+                nxt = min((j for j in range(len(chains)) if (entries[j] - a_out) * sgn > 1e-9),
+                          key=lambda j: (entries[j] - a_out) * sgn, default=s0)
+                a_in = entries[nxt]; lo_, hi_ = sorted((a_out, a_in))
+                ks = list(range(math.ceil(lo_ / step - .5), math.floor(hi_ / step - .5) + 1))
+                for k_ in (ks[::-1] if sgn < 0 else ks):
+                    au = (k_ + .5) * step
+                    if min(abs(au - a_out), abs(au - a_in)) < .35 * step: continue
+                    uk = ('u', side, k_ % nring); V[uk] = (au % L, lim, None); piece.append((uk, au, lim, None))
+                k = nxt
+            pieces.append(piece)
+        return pieces
+
+    for ci, c in enumerate(cells):
+        if not around[ci] or not ta - 1.2 * h < c[1] < tb + 1.2 * h: continue
+        poly = []
+        for key in around[ci]:
+            a, t, f = corners[key]
+            poly.append((key, c[0] + wrap(a - c[0]), t, f))
+        poly.sort(key=lambda q: math.atan2(q[2] - c[1], q[1] - c[0]))
+        pieces = [poly]
+        for side, lim in (('top', tb), ('bot', ta)):
+            pieces = [pc for p0 in pieces for pc in clip(p0, side, lim, c)]
+        pieces = [pc for pc in pieces if len(pc) >= 3]
+        if pieces: polys.append((ci, pieces, not (len(pieces) == 1 and pieces[0] is poly)))
+    for ci, pieces, cut_off in polys:
+        # the facet's own plane, fitted through its corners (they are where it meets its neighbours, so it cannot fold);
+        # the evenly spaced edge points and the centre (pressed in by dish) are put on it
+        c = cells[ci]; allv = [q for pc in pieces for q in pc]
+        known = [(q[1] - c[0], q[2] - c[1], V[q[0]][2]) for q in allv if V[q[0]][2] is not None]
+        if len(known) >= 3:
+            A = np.array([(1., x, y) for x, y, _ in known]); fit = np.linalg.lstsq(A, np.array([f for _, _, f in known]), rcond=None)[0]
+            plane = lambda x, y: float(fit[0] + fit[1] * x + fit[2] * y)
+        else:
+            plane = lambda x, y: _cut(c, c[0] + x, c[1] + y, flat)
+        for q in allv:
+            if V[q[0]][2] is None: V[q[0]] = (V[q[0]][0], q[2], plane(q[1] - c[0], q[2] - c[1]))
+        if not cut_off and ta <= c[1] <= tb:      # a whole facet: a fan from the flake centre, pressed in a little
+            poly = pieces[0]; ck = ('c', ci); V[ck] = (c[0] % L, c[1], plane(0., 0.) + dish)
+            tris = [(ck, q[0], poly[(i + 1) % len(poly)][0]) for i, q in enumerate(poly)]
+        else:                                     # what is left of a cut-off facet: flat, cut into triangles ear by ear
+            tris = [tuple(pc[i][0] for i in tri) for pc in pieces for tri in _ear_clip([(q[1], q[2]) for q in pc])]
+        faces.extend((tri, ci) for tri in tris)
+        for q in allv:
+            for side, lim in (('top', tb), ('bot', ta)):
+                if abs(q[2] - lim) < 1e-9: edge[side].add(q[0])
+    rows = {k: sorted(e, key=lambda kk: V[kk][0]) for k, e in edge.items()}
+    return V, faces, rows['bot'], rows['top']
 
 
 def nz(x, y, z=0., s=1.):

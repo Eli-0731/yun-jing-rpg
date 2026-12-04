@@ -1,21 +1,21 @@
 """WT01 creekside washing stone (C's 11/28 A1 pack, batch C; the creek side), on Josh's village-houses-b kit.
 
 Work pack: 1.5 x 1 m; one big flat stone by the creek with a washboard and a wooden basin on it. Three-view: art/references/WT01/ (cand-1):
-a flat grey river stone about 0.35 m thick, an irregular outline, a few big oblique flat faces on the sides, its top worn flat, lighter and wet where the washing is done; a ridged washboard on one end, a
+a flat grey stone slab about 0.35 m thick, an irregular outline, rough broken sides (wide fracture faces in ledges, a few big oblique breaks), its top worn flat, lighter and wet where the washing is done; a ridged washboard on one end, a
 staved basin with two split-bamboo hoops holding grey-blue cloth, a wooden beating paddle beside it; the lower half darker and damp with
 moss, small pebbles round the foot.
 Origin: footprint centre, z = 0 on the bank; long axis X; -Y faces the water.
 """
-import math, random
+import math, random, bisect
 from mathutils import Vector
 from ti_core import S, cyl, socket
-from cr_parts import rbox, between, set_attr_list, _sharp
+from cr_parts import rbox, between, set_attr_list
 import fr_parts as FP
 import ti_mats as tm
 import cr_mats as cm
 import mk_mats as mm
 import vh_wood as vw
-from yc_common import Acc, tub, cloth_heap, nz, smooth
+from yc_common import Acc, tub, cloth_heap, nz, smooth, stone_grain, flakes, facet_shell
 
 SL, SW, SH = 1.5, 1.0, .35       # stone length, width, height above the bank
 V = {}
@@ -40,7 +40,7 @@ def palette():
 def wash_stone_mat():
     """The kit's river stone, with the washing place in the middle of the top (attribute 'wash', x) rubbed lighter over the years and
     wet: smooth and glossy, thin sheets of water lying on it a little darker."""
-    m = cm.stone('Washing_Stone', light=(.27, .23, .18), dark=(.075, .065, .055), ochre=(.34, .25, .14), moss=1.2, lichen=.4, crack=.45,
+    m = cm.stone('Washing_Stone', light=(.27, .23, .18), dark=(.075, .065, .055), ochre=(.34, .25, .14), moss=1.2, lichen=.4, crack=.25,
                  wet_z=.16, moss_low_z=.16, wear='wash', polish=(.5, .47, .42))
     g = tm.G(m)
     color_in = g.n['OUT_COLOR'].inputs[0]; rough_in = g.n['OUT_ROUGH'].inputs[0]
@@ -60,77 +60,120 @@ def wash_stone_mat():
     wet = g.math('MAXIMUM', wet, g.math('MULTIPLY', runs, .8))
     rough = g.math('ADD', g.math('MULTIPLY', rough, g.math('SUBTRACT', 1., wet)), g.math('MULTIPLY', wet, .06))
     g.link(color, color_in); g.link(rough, rough_in)
+    tone = g.attr('rock_tone', out='Fac')            # each fracture face a little paler or darker (fresh break / weathered)
+    color = g.mix(g.math('MULTIPLY', g.maprange(tone, .62, 1.), .45), color_in.links[0].from_socket, (.09, .085, .075))
+    color = g.mix(g.math('MULTIPLY', g.maprange(tone, .34, 0.), .3), color, (.4, .38, .34))
+    g.link(color, color_in)
+    stone_grain(m, (.04, .038, .034), (.46, .44, .4), amount=.9, size=1.1)        # close up: specks, fine pits, a grainy bump
     return m
 
 
-# big flat breaks on the sides (three-view WT01): (direction round the outline, how far the face leans back from upright (+ faces up,
-# - faces down), how deep it cuts in at its edge, which edge: 'top' bevels the top edge, 'foot' undercuts the bulge near the ground)
-CUTS = ((.28, .55, .055, 'top'), (1.2, .38, .035, 'top'), (2.35, .62, .05, 'top'), (3.55, -.42, .045, 'foot'), (4.3, .5, .06, 'top'),
-        (5.05, .32, .04, 'top'), (5.75, -.35, .04, 'foot'), (1.75, -.3, .03, 'foot'))
-# quieter broken faces down the sides: (direction, lean, depth at mid-height)
-FACES = ((.75, .1, .022), (2.0, -.05, .02), (2.9, .14, .026), (3.9, .06, .02), (4.75, -.08, .024), (5.45, .12, .018))
+# big oblique breaks (three-view WT01): one fracture face made large (the faces around it taken out) and leaning back so it bevels
+# the edge: (direction round the outline, height on the side in metres, how far round it reaches, extra depth, lean (+ faces up))
+BIG = ((.28, .29, .16, .012, .55), (1.2, .27, .13, .008, .4), (2.35, .3, .15, .012, .6), (3.55, .09, .14, .01, -.45),
+       (4.3, .29, .17, .014, .5), (5.05, .27, .13, .008, .35), (5.75, .1, .13, .01, -.4))
 
 
 def outline(phi):
-    """Footprint scale along direction phi (normalised coordinates, x by SL / 2, y by SW / 2): a rounded, squarish river-stone
-    outline, uneven in a few long swells, no bumps."""
+    """Footprint scale along direction phi (normalised coordinates, x by SL / 2, y by SW / 2): a squarish natural slab outline,
+    uneven in a few long swells."""
     c, s_ = abs(math.cos(phi)), abs(math.sin(phi)); n = 2.6
     return (c ** n + s_ ** n) ** (-1 / n) * (1 + .05 * math.sin(2 * phi + .7) + .035 * math.sin(3 * phi + 2.1) + .018 * math.sin(5 * phi + .4))
 
 
 def stone(P, R):
-    """A flat river stone (three-view WT01): an irregular rounded outline about 1.5 x 1 m, 0.35 m high; the top worn flat (dished a
-    little where it is rubbed), its edge rounded; the sides broken by a few big oblique flat faces. The washing place in the middle
-    of the top carries 'wash' (lighter, wet)."""
+    """A flat natural stone slab by the creek (three-view WT01, and two photos of flat stone slabs the user gave): an irregular
+    outline about 1.5 x 1 m, 0.35 m high; the top flat and worn (dished a little where it is rubbed), ending in a sharp, chipped
+    break; the sides rough broken rock, wide flat fracture faces in rough ledges (each one flat facet, as YP04's chisel flakes,
+    larger and wider than tall), with a few big oblique breaks (one face made large and leaning). The washing place in the middle of the top carries 'wash'
+    (lighter, wet); every fracture face its own tone ('rock_tone')."""
     A, B = SL / 2, SW / 2
-    # profile from the underside centre out to the foot, up the side, over the worn edge, in across the top: (scale, z)
-    prof = [(.006, 0.), (.55, 0.), (.95, 0.), (.975, .025), (1., .075), (.995, .14), (.975, .21), (.955, .26), (.935, .3),
-            (.912, .325), (.885, .34), (.855, SH - .002), (.8, SH), (.62, SH), (.4, SH), (.18, SH), (.006, SH)]
-    rings = []
-    for p, q in zip(prof, prof[1:]):
-        span = math.hypot((q[0] - p[0]) * A, q[1] - p[1])
-        k = max(1, math.ceil(span / ((.06 if p[1] else .3) if p[1] == q[1] else .018)))     # the top coarser, the hidden underside one step
-        rings.extend((p[0] + (q[0] - p[0]) * j / k, p[1] + (q[1] - p[1]) * j / k) for j in range(k))
-    rings.append(prof[-1])
-    planes = []
     def at(phi, sc, z):
         k = outline(phi) * sc
         return Vector((A * k * math.cos(phi), B * k * math.sin(phi), z))
     def out_dir(phi):
-        e = Vector((math.cos(phi) / A, math.sin(phi) / B, 0.)); return e.normalized()
-    for phi, lean, depth, where in CUTS:
-        o = out_dir(phi); n = (o * math.cos(lean) + Vector((0., 0., math.sin(lean)))).normalized()
-        e = at(phi, .912, .325) if where == 'top' else at(phi, 1., .075)
-        planes.append((n, n.dot(e) - depth))
-    for phi, lean, depth in FACES:
-        o = out_dir(phi); n = (o * math.cos(lean) + Vector((0., 0., math.sin(lean)))).normalized()
-        planes.append((n, n.dot(at(phi, .99, .17)) - depth))
+        return Vector((math.cos(phi) / A, math.sin(phi) / B, 0.)).normalized()
+    n = 1440; ph = [math.tau * i / n for i in range(n + 1)]       # the foot outline by arc length: a = metres round it
+    foot = [at(q, 1., 0.) for q in ph]; S_ = [0.]
+    for p0, p1 in zip(foot, foot[1:]): S_.append(S_[-1] + (p1 - p0).length)
+    L = S_[-1]
+    def phi_of(a):
+        a %= L; i = min(bisect.bisect_right(S_, a) - 1, n - 1)
+        return ph[i] + (a - S_[i]) / ((S_[i + 1] - S_[i]) or 1.) * (ph[i + 1] - ph[i])
+    Rn = (A + B) / 2
+    # profile from the underside centre out to the foot, up the side, over the edge, in across the top: (scale, z, how rough)
+    # a slab: widest just under the top edge, the sides going in towards the foot (it sits on the bank on a smaller footprint)
+    prof = [(.006, 0., 0.), (.5, 0., 0.), (.84, 0., 0.), (.865, .02, .6), (.9, .07, 1.), (.935, .13, 1.), (.965, .2, 1.), (.985, .26, 1.),
+            (.997, .3, 1.), (.985, .33, .85), (.955, SH - .003, .45), (.93, SH, .22), (.86, SH, 0.), (.66, SH, 0.), (.42, SH, 0.),
+            (.18, SH, 0.), (.006, SH, 0.)]
+    arc = [0.]
+    for p, q in zip(prof, prof[1:]): arc.append(arc[-1] + math.hypot((q[0] - p[0]) * Rn, q[1] - p[1]))
+    ta, tb = arc[3], arc[12]                       # the broken band: from the foot over the top edge onto the top
+
+    def along(t):                                  # profile at distance t: scale, z, roughness weight, outward normal (radial, z)
+        k = max(0, min(len(prof) - 2, next((i for i in range(len(arc) - 1) if t <= arc[i + 1]), len(arc) - 2)))
+        p, q = prof[k], prof[k + 1]; u = (t - arc[k]) / ((arc[k + 1] - arc[k]) or 1.)
+        dr, dz = (q[0] - p[0]) * Rn, q[1] - p[1]; ln = math.hypot(dr, dz) or 1.
+        return p[0] + u * (q[0] - p[0]), p[1] + u * dz, p[2] + u * (q[2] - p[2]), dz / ln, -dr / ln
     sd = R.uniform(0, 50)
 
-    def fn(u, v):
-        i = round(v * (len(rings) - 1)); sc, z = rings[i]
-        phi = u * math.tau
+    def place(a, t, cut):
+        phi = phi_of(a); sc, z, w, nr, nz_ = along(t)
         q = at(phi, sc, z)
-        if 0. < z < SH - .001:          # the sides: a slow unevenness, a centimetre at most
-            k = 1 + .01 * nz(math.cos(phi) * 1.3 + sd, math.sin(phi) * 1.3, z * 3.); q.x *= k; q.y *= k
         if z >= SH - .002:
             q.z = top_z(q.x, q.y) + .0015 * nz(q.x * 6. + sd, q.y * 6.) - (SH - z)
-        for n, d in planes:
-            ex = q.dot(n) - d
-            if ex > 0.: q -= n * ex
+        # cut straight in on the sides, straight down on the top, turning slowly over the top edge (along the profile's own normal the
+        # cuts from the side and the top cross each other in the tight edge and fold the mesh over)
+        turn = smooth(arc[7], arc[10], t)
+        q -= (out_dir(phi) * (1. - turn) + Vector((0., 0., turn))).normalized() * (cut * w)
         q.z = max(q.z, 0.)
         return tuple(q)
-    sides = 176
-    a = Acc(); a.grid(fn, sides, len(rings) - 1, closed_u=True)
-    a.F.extend((tuple(reversed(range(sides))), tuple(range(len(a.V) - sides, len(a.V)))))
-    o = a.build('Washing_Stone', P['stone'], group='Main', grain='x', recalc=True)
+
+    h, aspect = .085, 1.6
+    cells = flakes(R, L, ta, tb, h, .018, .42, aspect)
+    for phi, zt, reach, deeper, lean in BIG:
+        ac = S_[min(range(n + 1), key=lambda i: abs(ph[i] - phi))]
+        tc = next(arc[i] + (zt - prof[i][1]) / ((prof[i + 1][1] - prof[i][1]) or 1.) * (arc[i + 1] - arc[i])
+                  for i in range(3, len(prof) - 1) if prof[i][1] <= zt <= prof[i + 1][1])
+        d2 = lambda c: (((c[0] - ac + L / 2) % L - L / 2) / reach) ** 2 + ((c[1] - tc) / (reach * .55)) ** 2
+        big = min(cells, key=d2)
+        cells[:] = [c for c in cells if c is big or d2(c) > 1.]
+        big[0], big[1] = ac, tc
+        big[2] += deeper; big[3] *= .3; big[4] = math.tan(lean) * .5; big[6] = 1.
+    V3, faces, bot, top = facet_shell(cells, L, ta, tb, .4 / Rn, 160, .003, h, aspect)
+    acc = Acc(); ids = {}; cell_of = []
+    def vert(key, a_, t, cut):
+        if key not in ids:
+            ids[key] = len(acc.V); acc.V.append(place(a_, t, cut)); acc.C.append((a_ / L, t / arc[-1], 0.))
+        return ids[key]
+    for keys, ci in faces:
+        acc.F.append(tuple(vert(k, *V3[k]) for k in keys)); cell_of.append(ci)
+    def rings_between(t0, t1, step):
+        k = max(1, math.ceil(abs(t1 - t0) / step)); return [t0 + (t1 - t0) * j / k for j in range(k + 1)]
+    for edge, ts, part in ((top, rings_between(tb, arc[-1], .06)[1:], -1), (bot, rings_between(ta, 0., .3)[1:], -2)):
+        angles = [V3[k][0] for k in edge]; prev = [ids[k] for k in edge]
+        for j, t in enumerate(ts):
+            cur = [vert(('g', t, k), ang, t, 0.) for k, ang in enumerate(angles)]; m = len(cur)
+            for k in range(m):
+                acc.F.append((prev[k], prev[(k + 1) % m], cur[(k + 1) % m], cur[k])); cell_of.append(part)
+            prev = cur
+        acc.F.append(tuple(prev)); cell_of.append(part)
+    o = acc.build('Washing_Stone', P['stone'], group='Main', grain='x', recalc=True)
+    me = o.data
     wash = []
-    for vtx in o.data.vertices:
+    for vtx in me.vertices:
         x, y, z = vtx.co
         zone = 1. - smooth(.55, 1.05, math.hypot((x + .05) / .52, (y + .04) / .33))
         wash.append((zone * smooth(SH - .03, SH - .008, z), 0., 0.))
     set_attr_list(o, 'wash', wash)
-    _sharp(o.data, 24)
+    me.attributes.new('rock_tone', 'FLOAT', 'FACE').data.foreach_set('value', [cells[ci][5] if ci >= 0 else .5 for ci in cell_of])
+    # atlas weight: the broken sides and the top are most of what is seen; the underside on the bank next to none
+    me.attributes.new('uvw', 'FLOAT', 'FACE').data.foreach_set('value', [3.5 if ci >= 0 else 3. if ci == -1 else .05 for ci in cell_of])
+    sharp = me.attributes.get('sharp_edge') or me.attributes.new('sharp_edge', 'BOOLEAN', 'EDGE')
+    owner = {}
+    for f, ci in zip(me.polygons, cell_of):
+        for ek in f.edge_keys: owner.setdefault(ek, set()).add(ci)
+    sharp.data.foreach_set('value', [len(owner.get(e.key, ())) > 1 for e in me.edges])     # face meets face, the top meets the break: hard
     for k in range(14):
         a_ = R.uniform(0, math.tau); rx, ry = SL / 2 + R.uniform(.0, .1), SW / 2 + R.uniform(.0, .1)
         FP.pebble('Bank_Pebble', (rx * math.cos(a_), ry * math.sin(a_), .0), R.uniform(.035, .075), P['pebble'], seed=R.randrange(999), flat=.5, seg=10, ring=6,
@@ -257,7 +300,7 @@ def checks(aid, check, cfg):
 
 
 NOTES = {
-    1: '洗衣石台（照三視圖 WT01-cand-1）：溪邊一塊約 1.5 × 1 m、高約 0.35 m 的扁平天然河石，輪廓不規則，頂面磨平、中間略凹，側面有幾個斜切的大平面；中間洗衣的地方磨得較亮、有水跡較濕，下半濕深、帶苔，底邊小石和草；'
+    1: '洗衣石台（照三視圖 WT01-cand-1）：溪邊一塊約 1.5 × 1 m、高約 0.35 m 的扁平天然石板，輪廓不規則、上寬下縮，頂面平、中間略凹，頂邊是有缺口的斷口；側面是粗糙的破裂岩面：一塊塊寬扁的破裂面成層，加幾個斜切的大面；中間洗衣的地方磨得較亮、有水跡較濕，下半濕深、帶苔，底邊小石和草；'
        '左端縱放一塊刻了深橫槽的搓衣板，中間一個兩道扁竹箍的木盆裝著三摺灰藍色濕布，右前方一支寬板搗衣棒。',
     2: '洗衣石台（洗完）：同一塊石頭；搓衣板立著靠在水那一面，石上攤著三捲擰乾的布、一支搗衣棒和幾個皂角。',
 }

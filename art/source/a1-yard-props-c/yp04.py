@@ -6,8 +6,7 @@ the middle where it is held, leaning on the mortar.
 Origin: the mortar's footprint centre, z = 0 on the ground.
 """
 import math, random
-import numpy as np
-from mathutils import Vector, noise, geometry as mg
+from mathutils import Vector, noise
 from ti_core import S, leaf_petal, socket, sphere
 from cr_parts import set_attr_list
 import fr_parts as FP
@@ -15,7 +14,7 @@ import ti_mats as tm
 import cr_mats as cm
 import vh_wood as vw
 import mk_mats as mm
-from yc_common import Acc, smooth, nz
+from yc_common import Acc, smooth, nz, stone_grain, flakes, facet_shell
 
 V = {}
 PESTLE_CHECKS = ((.70, .985, .49, .034), (.14, .47, .65, .049), (.55, .90, .82, .043))
@@ -53,6 +52,9 @@ def _granite(old=False):
     green = g.ramp(texture, [(.22, (.044, .042, .015)), (.53, (.11, .111, .034)), (.80, (.205, .197, .064))])
     color = g.mix(olive, color, green)
     g.link(color, color_in)
+    # close up: granite specks, fine pits, and the point chisel's pecks on the dressed wall (not in the worn bowl)
+    worked = g.attr('mortar_worked', out='Fac')
+    stone_grain(m, (.045, .04, .035), (.58, .55, .5) if not old else (.44, .42, .38), amount=.8 if old else 1., pecks=.6 if old else 1., mask=worked)
     return m
 
 
@@ -114,144 +116,6 @@ def palette():
     return P
 
 
-def flakes(R, L, t0, t1, h, deep, tilt):
-    """Point-chisel flakes over a strip that wraps in a (a in [0, L)) and runs over t0..t1 (and a row past both ends): centres about
-    h apart, jittered (two rows past both ends, so every flake near the edges has its full ring of neighbours); each flake is a plane with its own depth, tilt and tone: [a, t, depth, tilt along a, tilt along t, tone, chip]."""
-    N = max(6, round(L / h)); ha = L / N; cells = []
-    for j in range(int(math.ceil((t1 - t0) / h)) + 5):
-        for i in range(N):
-            a = ((i + .5 * (j % 2) + R.uniform(-.3, .3)) * ha) % L
-            t = t0 - 2 * h + (j + R.uniform(-.3, .3)) * h
-            d = R.uniform(0., deep) if R.random() > .14 else R.uniform(deep, deep * 2.)
-            turn, g = R.uniform(0., math.tau), R.uniform(tilt * .25, tilt)
-            cells.append([a, t, d, g * math.cos(turn), g * math.sin(turn), R.random(), 0.])
-    return cells
-
-
-def _cut(c, a, t, flat, ac=None):
-    """Flake c's plane: how deep it cuts at (a, t), a unwrapped next to the flake (or next to ac, where the flake sits one turn
-    round). flat = 1 / (2 R) on a wall of radius R makes it a true plane rather than a strip of the cylinder."""
-    da = a - (c[0] if ac is None else ac)
-    return c[2] + c[3] * da + c[4] * (t - c[1]) - flat * da * da
-
-
-def _corner(cells, key, L, flat):
-    """Where the planes of three neighbouring flakes meet: (a, t, cut). Kept inside the triangle of their centres (nearly parallel
-    planes meet far off, and a corner pulled right up to a flake centre leaves a needle), so every facet stays star-shaped round
-    its own centre; where the three do not quite meet there, the corner takes their mean cut (at most 3 mm past the shallowest)."""
-    P = [(cells[k][0] + sh * L, cells[k]) for k, sh in key]
-    def lin(i, j):                       # cut_i - cut_j = ca * a + ct * t + c0
-        (ai, ci), (aj, cj) = P[i], P[j]
-        return (ci[3] - cj[3] + 2 * flat * (ai - aj), ci[4] - cj[4],
-                ci[2] - cj[2] - ci[3] * ai + cj[3] * aj - ci[4] * ci[1] + cj[4] * cj[1] - flat * (ai * ai - aj * aj))
-    (a1, t1, c1), (a2, t2, c2) = lin(0, 1), lin(0, 2)
-    xs = [q[0] for q in P]; ys = [q[1][1] for q in P]
-    det = a1 * t2 - a2 * t1
-    pa, pt = ((-c1 * t2 + c2 * t1) / det, (-a1 * c2 + a2 * c1) / det) if abs(det) > 1e-9 else (sum(xs) / 3, sum(ys) / 3)
-    d = (ys[1] - ys[2]) * (xs[0] - xs[2]) + (xs[2] - xs[1]) * (ys[0] - ys[2])
-    l0 = ((ys[1] - ys[2]) * (pa - xs[2]) + (xs[2] - xs[1]) * (pt - ys[2])) / d
-    l1 = ((ys[2] - ys[0]) * (pa - xs[2]) + (xs[0] - xs[2]) * (pt - ys[2])) / d
-    lam = [max(.2, l) for l in (l0, l1, 1. - l0 - l1)]; sm = sum(lam)
-    pa = sum(l * x for l, x in zip(lam, xs)) / sm; pt = sum(l * y for l, y in zip(lam, ys)) / sm
-    cuts = [_cut(q[1], pa, pt, flat, q[0]) for q in P]
-    return pa % L, pt, min(sum(cuts) / 3, min(cuts) + .003)        # never a deep notch where they miss each other
-
-
-def facet_shell(cells, L, ta, tb, flat, nring, dish, h):
-    """The flakes as one flat facet each over ta <= t <= tb: the dual of the flakes' Delaunay triangulation (a facet corner wherever
-    three flake planes meet), cut off straight at ta and tb, fanned from the flake centre (on the plane fitted through its corners,
-    pressed in by dish: a shallow scoop).
-    The edges at ta and tb carry nring evenly spaced points besides the facet corners, so the smooth parts can be stitched on.
-    Returns verts {key: (a, t, cut)}, faces [(keys, cell)], bottom and top edge keys sorted by a."""
-    n = len(cells)
-    pts = [Vector((c[0] + sh * L, c[1])) for sh in (-1, 0, 1) for c in cells]
-    out = mg.delaunay_2d_cdt(pts, [], [], 0, 1e-7)
-    corners, around = {}, [[] for _ in range(n)]
-    span = 2.6 * h                       # the long slivers along the outer edge are not flake corners
-    for tri in out[2]:
-        ext = [(out[3][i][0] % n, out[3][i][0] // n - 1) for i in tri]
-        if all(sh for _, sh in ext): continue
-        if max((out[0][i] - out[0][j]).length for i, j in ((tri[0], tri[1]), (tri[1], tri[2]), (tri[2], tri[0]))) > span: continue
-        m = min(sh for _, sh in ext); key = tuple(sorted((c, sh - m) for c, sh in ext))
-        if key not in corners: corners[key] = _corner(cells, key, L, flat)
-        for c, sh in ext:
-            if sh == 0: around[c].append(key)
-    wrap = lambda x: (x + L / 2) % L - L / 2
-    # where three planes did not quite meet, the facets round that corner are not flat: nudge every corner's cut to the mean of
-    # the planes fitted through its facets' corners, a few times over, until the facets lie (nearly) flat
-    live = [ci for ci in range(n) if around[ci] and ta - 1.5 * h < cells[ci][1] < tb + 1.5 * h]
-    for _ in range(6):
-        fits = {}
-        for ci in live:
-            c = cells[ci]; rows = [(1., wrap(corners[k][0] - c[0]), corners[k][1] - c[1]) for k in around[ci]]
-            fits[ci] = np.linalg.lstsq(np.array(rows), np.array([corners[k][2] for k in around[ci]]), rcond=None)[0]
-        for key, (a, t, f) in list(corners.items()):
-            got = [fits[k][0] + fits[k][1] * wrap(a - cells[k][0]) + fits[k][2] * (t - cells[k][1]) for k, _ in key if k in fits]
-            if len(got) == 3: corners[key] = (a, t, float(sum(got)) / 3)
-    V = dict(corners); faces = []; polys = []; edge = {'bot': set(), 'top': set()}
-    for ci, c in enumerate(cells):
-        if not around[ci] or not ta - 1.2 * h < c[1] < tb + 1.2 * h: continue
-        poly = []
-        for key in around[ci]:
-            a, t, f = corners[key]
-            poly.append((key, c[0] + wrap(a - c[0]), t, f))
-        poly.sort(key=lambda q: math.atan2(q[2] - c[1], q[1] - c[0]))
-        for side, lim in (('top', tb), ('bot', ta)):
-            inside = (lambda q: q[2] <= lim + 1e-9) if side == 'top' else (lambda q: q[2] >= lim - 1e-9)
-            if all(inside(q) for q in poly): continue
-            if not any(inside(q) for q in poly): poly = []; break
-            clipped = []
-            for i, q in enumerate(poly):
-                nq = poly[(i + 1) % len(poly)]
-                if inside(q): clipped.append(q)
-                if inside(q) != inside(nq):
-                    xk = ('x', side, frozenset((q[0], nq[0])))
-                    if xk not in V:
-                        u = (lim - q[2]) / (nq[2] - q[2])
-                        V[xk] = ((q[1] + u * (nq[1] - q[1])) % L, lim, q[3] + u * (nq[3] - q[3]))
-                    clipped.append((xk, c[0] + wrap(V[xk][0] - c[0]), lim, V[xk][2]))
-                    if not inside(nq):                # leaving: walk along the edge to where the polygon comes back in
-                        j = (i + 1) % len(poly)
-                        while not inside(poly[(j + 1) % len(poly)]): j = (j + 1) % len(poly)
-                        back = poly[j]; bn = poly[(j + 1) % len(poly)]
-                        u = (lim - back[2]) / (bn[2] - back[2])
-                        a_in = back[1] + u * (bn[1] - back[1])
-                        a_out = clipped[-1][1]; step = L / nring
-                        ks = range(math.ceil(a_out / step - .5), math.floor(a_in / step - .5) + 1) if a_in > a_out else \
-                            range(math.floor(a_out / step - .5), math.ceil(a_in / step - .5) - 1, -1)
-                        for k in ks:
-                            au = (k + .5) * step
-                            if min(abs(au - a_out), abs(au - a_in)) < .35 * step: continue
-                            uk = ('u', side, k % nring)
-                            V[uk] = (au % L, lim, None)       # its cut comes from this facet's fitted plane, below
-                            clipped.append((uk, au, lim, None))
-            poly = clipped
-        if len(poly) < 3: continue
-        polys.append((ci, poly))
-    for ci, poly in polys:
-        # the facet's own plane, fitted through its corners (they are where it meets its neighbours, so the fan cannot fold);
-        # the evenly spaced edge points and the centre (pressed in by dish) are put on it
-        c = cells[ci]
-        known = [(q[1] - c[0], q[2] - c[1], V[q[0]][2]) for q in poly if V[q[0]][2] is not None]
-        if len(known) >= 3:
-            A = np.array([(1., x, y) for x, y, _ in known]); fit = np.linalg.lstsq(A, np.array([f for _, _, f in known]), rcond=None)[0]
-            plane = lambda x, y: float(fit[0] + fit[1] * x + fit[2] * y)
-        else:
-            plane = lambda x, y: _cut(c, c[0] + x, c[1] + y, flat)
-        for q in poly:
-            if V[q[0]][2] is None: V[q[0]] = (V[q[0]][0], q[2], plane(q[1] - c[0], q[2] - c[1]))
-        inner = ta <= c[1] <= tb
-        ca = c[0] if inner else sum(q[1] for q in poly) / len(poly)
-        ct = c[1] if inner else sum(q[2] for q in poly) / len(poly)
-        ck = ('c', ci); V[ck] = (ca % L, ct, plane(ca - c[0], ct - c[1]) + dish)
-        for i, q in enumerate(poly):
-            faces.append(((ck, q[0], poly[(i + 1) % len(poly)][0]), ci))
-            for side, lim in (('top', tb), ('bot', ta)):
-                if abs(q[2] - lim) < 1e-9: edge[side].add(q[0])
-    rows = {k: sorted(e, key=lambda kk: V[kk][0]) for k, e in edge.items()}
-    return V, faces, rows['bot'], rows['top']
-
-
 def mortar(P, R, s=1., old=False):
     """A squat block of granite worked round with a point chisel (three-view YP04): the wall is small flat flakes, 4-7 cm, meeting in
     sharp straight ridges (each flake one flat facet of the mesh); the outer rim edge is knocked off in a few deeper chips; the bowl
@@ -309,16 +173,16 @@ def mortar(P, R, s=1., old=False):
 
     def rings_between(t0, t1, step):
         n = max(1, math.ceil((t1 - t0) / step)); return [t0 + (t1 - t0) * j / n for j in range(n + 1)]
-    for edge, ts in ((top, rings_between(tb, arc[-1], .024 * s)[1:]), (bot, rings_between(ta, 0., .03 * s)[1:])):
+    for edge, ts, part in ((top, rings_between(tb, arc[-1], .024 * s)[1:], -1), (bot, rings_between(ta, 0., .03 * s)[1:], -2)):
         angles = [V3[k][0] for k in edge]; prev = [ids[k] for k in edge]
         for j, t in enumerate(ts):
             last = j == len(ts) - 1
             cur = [vert(('g', t, k), ang, t, 0.) for k, ang in enumerate(angles)]
             m = len(cur)
             for k in range(m):
-                a.F.append((prev[k], prev[(k + 1) % m], cur[(k + 1) % m], cur[k])); cell_of.append(-1)
+                a.F.append((prev[k], prev[(k + 1) % m], cur[(k + 1) % m], cur[k])); cell_of.append(part)
             prev = cur
-        a.F.append(tuple(prev)); cell_of.append(-1)                      # the bowl's bottom / the underside: a tiny cap
+        a.F.append(tuple(prev)); cell_of.append(part)                    # the bowl's bottom / the underside: a tiny cap
     o = a.build('Mortar', P['stone_old'] if old else P['stone'], group='Main', grain='z', recalc=True)
     me = o.data
     surf = []
@@ -326,6 +190,9 @@ def mortar(P, R, s=1., old=False):
         c = cells[ci] if ci >= 0 else None
         surf.extend((c[5] if c else .5, .55 * c[6] if c else 0., smooth(Ht - .043 * s, Ht - .008 * s, f.center.z)))   # .5: the worn bowl, neither pale nor dark
     me.attributes.new('mortar_surface', 'FLOAT_VECTOR', 'FACE').data.foreach_set('vector', surf)
+    me.attributes.new('mortar_worked', 'FLOAT', 'FACE').data.foreach_set('value', [float(ci >= 0) for ci in cell_of])
+    # atlas weight: the dressed wall gets most of the texels, the bowl a little more than the rest, the buried underside next to none
+    me.attributes.new('uvw', 'FLOAT', 'FACE').data.foreach_set('value', [2.5 if ci >= 0 else 1.5 if ci == -1 else .05 for ci in cell_of])
     sharp = me.attributes.get('sharp_edge') or me.attributes.new('sharp_edge', 'BOOLEAN', 'EDGE')
     owner = {}
     for f, ci in zip(me.polygons, cell_of):

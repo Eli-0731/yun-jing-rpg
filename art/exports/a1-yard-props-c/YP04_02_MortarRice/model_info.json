@@ -10,19 +10,19 @@
   "note": "石臼舂米中：臼裡有米，圓頭直徑約 21 cm 的木杵插在臼裡、靠在口沿上。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 12619,
+      "triangles": 12402,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 6308,
+      "triangles": 6199,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 1892,
+      "triangles": 1858,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
@@ -108,9 +108,9 @@
   },
   "lods": {
     "Main": {
-      "LOD0": 10055,
-      "LOD1": 5027,
-      "LOD2": 1508
+      "LOD0": 9838,
+      "LOD1": 4918,
+      "LOD2": 1474
     },
     "Detail_Small": {
       "LOD0": 2564,
@@ -119,9 +119,9 @@
     }
   },
   "lod_totals": {
-    "LOD0": 12619,
-    "LOD1": 6308,
-    "LOD2": 1892
+    "LOD0": 12402,
+    "LOD1": 6199,
+    "LOD2": 1858
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -189,12 +189,17 @@
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 474.7,
-        "median": 511.7,
-        "p90": 539.3,
-        "area_m2": 2.2
+        "p10": 409.3,
+        "median": 569.2,
+        "p90": 685.4,
+        "area_m2": 2.0
       },
-      "inside_or_covered": null,
+      "inside_or_covered": {
+        "p10": 92.7,
+        "median": 92.7,
+        "p90": 92.8,
+        "area_m2": 0.2
+      },
       "atlas_px": 1024,
       "style_spec_target": "256 px/m for buildings"
     }
