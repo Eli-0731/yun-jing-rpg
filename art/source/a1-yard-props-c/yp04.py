@@ -14,7 +14,7 @@ import ti_mats as tm
 import cr_mats as cm
 import vh_wood as vw
 import mk_mats as mm
-from yc_common import Acc, smooth, nz, stone_grain, flakes, facet_shell
+from yc_common import Acc, smooth, nz, stone_grain, photo_stone, flakes, facet_shell
 
 V = {}
 PESTLE_CHECKS = ((.70, .985, .49, .034), (.14, .47, .65, .049), (.55, .90, .82, .043))
@@ -54,7 +54,10 @@ def _granite(old=False):
     g.link(color, color_in)
     # close up: granite specks, fine pits, and the point chisel's pecks on the dressed wall (not in the worn bowl)
     worked = g.attr('mortar_worked', out='Fac')
-    stone_grain(m, (.045, .04, .035), (.58, .55, .5) if not old else (.44, .42, .38), amount=.8 if old else 1., pecks=.6 if old else 1., mask=worked)
+    stone_grain(m, (.045, .04, .035), (.58, .55, .5) if not old else (.44, .42, .38), amount=.4, pecks=.6 if old else 1., mask=worked)
+    # photo-scanned grey rock (ambientCG Rock001, CC0) for the real light / dark and relief of the stone, granite specks from
+    # ambientCG Granite002B; the kit's pale edge line toned down (on flat facets it read as cut foam), grime at the foot
+    photo_stone(m, 'Rock001', .5, contrast=1.3, bump=.45, bump_dist=.003, speck=('Granite002B', .35, 1.), edge_dim=.8, ground=.6)
     return m
 
 

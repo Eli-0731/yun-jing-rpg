@@ -3,7 +3,9 @@
 Acc gathers many small surfaces (leaves, stalks, vines, grain) into one mesh, so a row of crops is a handful of objects instead of
 hundreds. Every vertex gets a 'cuv' attribute (u across, v along the part), which the leaf / stalk shaders below read.
 """
-import math, random
+import math, random, os
+from pathlib import Path
+import bpy
 from mathutils import Vector, noise, geometry as mg
 import numpy as np
 from ti_core import mesh
@@ -356,6 +358,76 @@ def stone_grain(m, dark, pale, amount=1., size=1., pecks=0., mask=None):
     bsdf = next(n for n in g.n if n.type == 'BSDF_PRINCIPLED'); nin = bsdf.inputs['Normal']
     prev = nin.links[0].from_socket if nin.links else None
     g.link(g.bump(h, .35 * amount, .0012 * size, normal=prev), nin)
+    return m
+
+
+# ------------------------------------------------------------------ photo-scanned stone (ambientCG, CC0) laid over the kit stone
+
+PHOTO_DIR = Path(os.environ.get('YC_PHOTO_TEX') or Path(__file__).resolve().parents[4] / 'tooling' / 'textures')
+_MEANS = {}
+
+
+def _photo(g, set_id, kind, vec, colour=True, blend=.3):
+    """One map of an ambientCG 2K-JPG set (kept outside the repo, in PHOTO_DIR/<set>/), box-projected on world position, so the photo
+    lies on the stone the same way in the preview and at the bake, whatever the atlas islands are. Returns (colour socket, mean)."""
+    p = PHOTO_DIR / set_id / f'{set_id}_2K-JPG_{kind}.jpg'
+    if not p.exists():
+        raise FileNotFoundError(f'{p} missing: photo-scanned texture ambientCG {set_id} (CC0), 2K-JPG, from https://ambientcg.com/view?id={set_id}')
+    im = bpy.data.images.load(str(p), check_existing=True)
+    if not colour: im.colorspace_settings.name = 'Non-Color'
+    if im.name not in _MEANS:
+        a = np.empty(len(im.pixels), np.float32); im.pixels.foreach_get(a)
+        a = a.reshape(-1, 4)[:, :3]
+        if colour:   # a byte image's pixels are its sRGB values; the texture node gives linear ones
+            a = np.where(a <= .04045, a / 12.92, ((a + .055) / 1.055) ** 2.4)
+        _MEANS[im.name] = a.mean(0)
+    nd = g.node('ShaderNodeTexImage', projection='BOX', projection_blend=blend, interpolation='Linear'); nd.image = im
+    g.link(vec, nd.inputs['Vector'])
+    return nd.outputs['Color'], _MEANS[im.name]
+
+
+def _ratio(g, c, mean, contrast, sat=1.):
+    """photo / its mean, contrast-scaled around 1: the photo's own light and dark (and slight hue) changes, without its overall colour."""
+    r = g.vmath('MULTIPLY', c, tuple(1. / max(x, 1e-3) for x in mean))
+    r = g.vmath('ADD', g.vmath('MULTIPLY', g.vmath('SUBTRACT', r, (1., 1., 1.)), (contrast,) * 3), (1., 1., 1.))
+    r = g.vmath('MAXIMUM', r, (0., 0., 0.))
+    if sat < 1.:   # the photo's own hue shifts (lichen green, iron stains) only partly
+        nd = g.node('ShaderNodeVectorMath', operation='DOT_PRODUCT'); g.link(r, nd.inputs[0]); nd.inputs[1].default_value = (.2126, .7152, .0722)
+        r = g.mix(sat, nd.outputs['Value'], r)
+    return r
+
+
+def photo_stone(m, set_id, tile, contrast=1., bump=.6, bump_dist=.004, rough=.6, speck=None, edge_dim=0., ground=0., sat=.4, seed=(0., 0., 0.)):
+    """Lay a photo-scanned stone over a kit stone material (village-houses-b cr_mats.stone, whose own colours, moss, wet and wear are
+    kept): the photo's light / dark changes multiply the colour (contrast scales them), its height map adds a bump over the kit's, its
+    roughness map varies the roughness. tile = metres one photo covers. speck = (set, tile, contrast): a second photo for mineral grain
+    (granite's black and white specks). sat: how much of the photo's hue shifts to keep. edge_dim (0..1) tones down the kit's pale edge highlight, which reads as a cut foam edge on
+    flat facets. ground (0..1): grime darkening the last few centimetres above z = 0."""
+    g = tm.G(m)
+    color_in = g.n['OUT_COLOR'].inputs[0]; color = color_in.links[0].from_socket
+    rough_in = g.n['OUT_ROUGH'].inputs[0]; rgh = rough_in.links[0].from_socket
+    pos = g.vmath('ADD', g.geo('Position'), seed)
+    vec = g.vmath('MULTIPLY', pos, (1. / tile,) * 3)
+    c, mean = _photo(g, set_id, 'Color', vec)
+    color = g.vmath('MULTIPLY', color, _ratio(g, c, mean, contrast, sat))
+    if speck:
+        sid, stile, scon = speck
+        c2, mean2 = _photo(g, sid, 'Color', g.vmath('MULTIPLY', pos, (1. / stile,) * 3))
+        color = g.vmath('MULTIPLY', color, _ratio(g, c2, mean2, scon, sat))
+    if edge_dim:
+        color = g.mix(g.math('MULTIPLY', g.edge(.006), .5 * edge_dim), color, g.vmath('MULTIPLY', color, (.72, .72, .72)))
+    if ground:
+        sp = g.node('ShaderNodeSeparateXYZ'); g.link(g.geo('Position'), sp.inputs[0])
+        grime = g.math('MULTIPLY', g.maprange(sp.outputs['Z'], .07, 0.), g.maprange(g.noise(pos, 9., 3, .6), .3, .65, .5, 1.))
+        color = g.mix(g.math('MULTIPLY', grime, ground), color, (.035, .03, .024))
+    g.link(color, color_in)
+    r, rmean = _photo(g, set_id, 'Roughness', vec, colour=False)
+    rr = g.math('ADD', 1., g.math('MULTIPLY', g.math('SUBTRACT', g.math('MULTIPLY', r, 1. / max(float(rmean[0]), 1e-3)), 1.), rough))
+    g.link(g.math('MINIMUM', g.math('MULTIPLY', rgh, rr), 1.), rough_in)
+    hgt, _ = _photo(g, set_id, 'Displacement', vec, colour=False)
+    bsdf = next(n for n in g.n if n.type == 'BSDF_PRINCIPLED'); nin = bsdf.inputs['Normal']
+    prev = nin.links[0].from_socket if nin.links else None
+    g.link(g.bump(hgt, bump, bump_dist, normal=prev), nin)
     return m
 
 

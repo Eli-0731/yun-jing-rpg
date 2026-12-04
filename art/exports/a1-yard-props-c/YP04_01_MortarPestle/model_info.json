@@ -189,15 +189,15 @@
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 395.2,
-        "median": 549.3,
-        "p90": 650.8,
+        "p10": 394.1,
+        "median": 547.8,
+        "p90": 649.0,
         "area_m2": 2.0
       },
       "inside_or_covered": {
-        "p10": 90.0,
-        "median": 90.1,
-        "p90": 90.1,
+        "p10": 89.8,
+        "median": 89.8,
+        "p90": 89.8,
         "area_m2": 0.2
       },
       "atlas_px": 1024,

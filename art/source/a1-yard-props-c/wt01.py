@@ -15,7 +15,7 @@ import ti_mats as tm
 import cr_mats as cm
 import mk_mats as mm
 import vh_wood as vw
-from yc_common import Acc, tub, cloth_heap, nz, smooth, stone_grain, flakes, facet_shell
+from yc_common import Acc, tub, cloth_heap, nz, smooth, stone_grain, photo_stone, flakes, facet_shell
 
 SL, SW, SH = 1.5, 1.0, .35       # stone length, width, height above the bank
 V = {}
@@ -64,7 +64,9 @@ def wash_stone_mat():
     color = g.mix(g.math('MULTIPLY', g.maprange(tone, .62, 1.), .45), color_in.links[0].from_socket, (.09, .085, .075))
     color = g.mix(g.math('MULTIPLY', g.maprange(tone, .34, 0.), .3), color, (.4, .38, .34))
     g.link(color, color_in)
-    stone_grain(m, (.04, .038, .034), (.46, .44, .4), amount=.9, size=1.1)        # close up: specks, fine pits, a grainy bump
+    stone_grain(m, (.04, .038, .034), (.46, .44, .4), amount=.4, size=1.1)        # close up: specks, fine pits, a grainy bump
+    # photo-scanned flat grey river rock (ambientCG Rock020, CC0): the real light / dark, relief and roughness of a river stone
+    photo_stone(m, 'Rock020', .9, contrast=1.4, bump=.8, bump_dist=.006, edge_dim=.8, ground=.6)
     return m
 
 
