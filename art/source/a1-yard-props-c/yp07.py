@@ -417,7 +417,7 @@ def scallions(P, R, pts, s=1.):
 def perilla(P, R, c, r, h, n):
     """Tiered broad leaves with a toothed outline and burgundy undersides."""
     lv, st = Acc(), Acc()
-    c = Vector(c)
+    c = Vector(c); lv.at(c)
     for k in range(n + 2):
         peak = k in (0, 3)
         under_peak = k >= n
@@ -503,7 +503,7 @@ def perilla(P, R, c, r, h, n):
                     stations = (.12, .21, .36, .48, .60, .73, .89)
                 leaf_lens(lv, blade, across, width, stations, cup=.12, ruffle=.00145, seed=k + j)
     # inner shoots fill the crown between the main stems: smaller leaves, layered, some of them all burgundy
-    dark = Acc()
+    dark = Acc(); dark.at(c)
     for k in range(int(n * 2.2)):
         a = R.uniform(0, math.tau); d = Vector((math.cos(a), math.sin(a), 0))
         reach = r * R.uniform(.25, .7); rise = h * R.uniform(.35, .92)
@@ -521,10 +521,8 @@ def perilla(P, R, c, r, h, n):
                           lambda t, length=length: length * .5 * math.sin(math.pi * t ** .73) ** .87 * (1. - .155 * (.5 + .5 * math.cos(math.tau * 5 * t))),
                           (.12, .25, .42, .6, .78), cup=.12, ruffle=.0012, seed=k * 3 + j)
     if dark.F:
-        dark.build('Perilla_Dark', P['perilla_back'], solid=.00125, group='Main')
-    leaves = lv.build('Perilla', P['perilla'], solid=.00125, group='Main')
-    leaves.data.materials.append(P['perilla_back'])
-    leaves.modifiers['Thickness'].material_offset = 1
+        dark.build('Perilla_Dark', P['perilla_back'], solid=.00125, group='Main', back_w=.25, rim_w=.04)
+    lv.build('Perilla', P['perilla'], solid=.00125, group='Main', back_mat=P['perilla_back'], back_w=.25, rim_w=.04)
     st.build('Perilla_Stem', P['perilla_stem'], group='Main', detail=1)
 
 
@@ -533,7 +531,7 @@ def herb(P, R, c, kind, r=.12, h=.26, n=None):
     if kind == 'perilla':
         perilla(P, R, c, r, h, n or 9)
         return
-    lv, st = Acc(), Acc(); c = Vector(c)
+    lv, st = Acc(), Acc(); c = Vector(c); lv.at(c)
     n = n or 13
     for k in range(n):
         a = k / n * math.tau + R.uniform(-.3, .3); rr = r * R.uniform(.15, .55); lean = R.uniform(.15, .55)
@@ -553,7 +551,7 @@ def herb(P, R, c, kind, r=.12, h=.26, n=None):
         for side in range(3):
             ang = R.uniform(0, math.tau); dd = Vector((math.cos(ang), math.sin(ang), .6)).normalized(); Ll = .025
             lv.leaf(lambda v, p=top, dd=dd, Ll=Ll: p + dd * (Ll * v), Vector((-dd.y, dd.x, 0)), lambda v, Ll=Ll: Ll * .35 * math.sin(math.pi * min(.05 + v, 1.)), nu=2, nv=3, cup=.4)
-    lv.build('Mint', P['mint'], solid=.0015, group='Main')
+    lv.build('Mint', P['mint'], solid=.0015, group='Main', back_w=.15, rim_w=.04)
     st.build('Herb_Stem', P['stem'], group='Main', detail=1)
 
 

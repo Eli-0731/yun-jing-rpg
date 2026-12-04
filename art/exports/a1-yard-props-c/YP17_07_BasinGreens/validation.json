@@ -118,7 +118,7 @@
       "check": "glb_written",
       "pass": true,
       "detail": {
-        "bytes": 1158356
+        "bytes": 1146860
       }
     },
     {
@@ -128,7 +128,7 @@
     }
   ],
   "all_pass": true,
-  "seconds": 327,
+  "seconds": 179,
   "not_checked": [
     "in-engine lighting and walking (see the Unity report)",
     "mobile frame rate (not measured)"

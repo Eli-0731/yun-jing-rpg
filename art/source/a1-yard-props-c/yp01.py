@@ -180,7 +180,7 @@ def trellis(P, R, x0, sprouts=False):
         for foot, top in feet:
             ax = (top - foot); Lp = ax.length; ax.normalize()
             if sprouts:
-                c = Vector((foot.x + (x0 - foot.x) * .25, y + R.uniform(-.03, .03), cap_h(foot.x - x0, y) - .004))
+                c = Vector((foot.x + (x0 - foot.x) * .25, y + R.uniform(-.03, .03), cap_h(foot.x - x0, y) - .004)); leaves.at(c)
                 for j in range(2):
                     stem = [c + Vector((0, 0, .0)), c + Vector((0, 0, .05)), c + Vector((R.uniform(-.01, .01), 0, .09 + .02 * j))]
                     vine.tube(stem, [.0025, .0022, .0018], sides=4)
@@ -191,6 +191,7 @@ def trellis(P, R, x0, sprouts=False):
                                     lambda v, Ll=Ll: Ll * .42 * math.sin(math.pi * v ** .75), nu=2, nv=4, cup=.3)
                 continue
             # a vine winding up the pole to 0.75-1.05 of its length
+            leaves.at(foot + ax * (Lp * .5))          # leaves face out from their pole
             top_t = R.uniform(.72, 1.0); turns = R.uniform(2.5, 3.5); ph = R.uniform(0, math.tau)
             u_ = ax.cross(Vector((0, 0, 1))).normalized(); w_ = ax.cross(u_).normalized()
             pts = []
@@ -213,7 +214,7 @@ def trellis(P, R, x0, sprouts=False):
             if R.random() < .08: continue
             y0_ = ys[i] + R.uniform(.02, .08); y1_ = y0_ + R.uniform(.25, .38)
             pts = [Vector((x0 + .022 * math.sin(k * 1.7 + i), y0_ + (y1_ - y0_) * k / 10, rz + .018 + .012 * math.sin(k * 1.3 + i))) for k in range(11)]
-            vine.tube(pts, [.0026] * 10 + [.0012], sides=3, cap=False)
+            vine.tube(pts, [.0026] * 10 + [.0012], sides=3, cap=False); leaves.at(Vector((x0, (y0_ + y1_) * .5, rz)))
             for k in range(1, 10):
                 b0 = pts[k]; a = R.uniform(0, math.tau)
                 d = Vector((math.cos(a) * .7, math.sin(a) * .35, -.6)).normalized(); Ll = R.uniform(.09, .125)
@@ -221,7 +222,7 @@ def trellis(P, R, x0, sprouts=False):
                 leaves.leaf(lambda v, b0=b0, d=d, Ll=Ll: b0 + d * (Ll * v) + Vector((0, 0, .01 * math.sin(math.pi * v))), sd,
                             lambda v, Ll=Ll: Ll * .5 * math.sin(math.pi * min(.06 + v, 1.) ** .72), nu=2, nv=4, cup=.25, ruffle=.002, seed=k)
     vine.build('Bean_Vine', P['vine'], group='Main', detail=1)
-    leaves.build('Bean_Leaf', P['bean_leaf'], solid=.0015, group='Main', detail=1)
+    leaves.build('Bean_Leaf', P['bean_leaf'], solid=.0015, group='Main', detail=1, back_w=.3, rim_w=.04)
 
 
 def row(P, R, x0, kind):

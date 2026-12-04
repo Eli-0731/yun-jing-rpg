@@ -27,23 +27,22 @@ if not getattr(ti_core.write_grain_attributes, 'staves', False):
     import ti_pipeline; ti_pipeline.write_grain_attributes = _grain_attrs_with_staves
 
 
-def leaf_uv_from_cuv():
-    """Right after the kit's smart_project: faces marked 'leafuv' (the seen side of a leaf, see Acc.build back_w) get their UVs from
-    the leaf's own 'cuv' (u across, v along), scaled to the leaf's real width and length, so each leaf is one whole island instead of
-    a scatter of one-face chips (on YP01_02 the median island was 17 texels, too small for any rib or vein). Everything after it -
+def leaf_uv_rows():
+    """Right after the kit's smart_project (edit mode, every LOD0 object): the faces marked 'leafuv' (the seen side of a leaf, see
+    Acc.build back_w) get one whole island per leaf instead of a scatter of one-face chips (on YP01_02 the median island was 17
+    texels, too small for any rib or vein). Every leaf here is a grid whose 'cuv' runs u across, v along, so the island is laid out
+    row by row: y is the distance along the leaf's centre line, x the distance across that row on the leaf surface. The midrib then
+    runs straight down the island (a 2-texel rib stays sharp; a freely turned unwrap blurred it on the cabbage row), and a narrow
+    stalk and a broad blade get the same texel density (a plain u x v rectangle starved the bok choy blade). Everything after it -
     average_islands_scale, the 'uvw' weights, packing - runs as before."""
-    import bpy, bmesh
+    import bmesh
     import numpy as np
-    objs = [o for o in S['lod0'].values() if 'leafuv' in o.data.attributes]
-    if not objs: return
-    bpy.ops.object.mode_set(mode='OBJECT')
-    for o in objs:
-        me = o.data
-        lu = np.zeros(len(me.polygons), np.float32); me.attributes['leafuv'].data.foreach_get('value', lu)
-        if 'cuv' not in me.attributes or not lu.any(): continue
-        cuv = np.zeros(len(me.vertices) * 3, np.float32); me.attributes['cuv'].data.foreach_get('vector', cuv); cuv = cuv.reshape(-1, 3)
-        bm = bmesh.new(); bm.from_mesh(me); bm.faces.ensure_lookup_table(); uvl = bm.loops.layers.uv.active
-        mark = [f for f in bm.faces if lu[f.index] > .5]
+    for o in S['lod0'].values():
+        if o.mode != 'EDIT' or 'leafuv' not in o.data.attributes: continue
+        bm = bmesh.from_edit_mesh(o.data); lay = bm.faces.layers.float.get('leafuv'); cl = bm.verts.layers.float_vector.get('cuv')
+        uvl = bm.loops.layers.uv.active
+        if lay is None or cl is None: continue
+        mark = [f for f in bm.faces if f[lay] > .5]
         par = {}
         def find(i):
             while par[i] != i:
@@ -58,24 +57,35 @@ def leaf_uv_from_cuv():
                 if rv != r0: par[rv] = r0
         comps = {}
         for f in mark: comps.setdefault(find(f.verts[0].index), []).append(f)
+        skipped = 0
         for k, faces in enumerate(comps.values()):
-            A = np.zeros((2, 2)); b = np.zeros(2); seen = set()
-            for f in faces:
-                for e in f.edges:
-                    if e.index in seen: continue
-                    seen.add(e.index); i, j = e.verts[0].index, e.verts[1].index
-                    du, dv = cuv[i, 0] - cuv[j, 0], cuv[i, 1] - cuv[j, 1]; d2 = (e.verts[0].co - e.verts[1].co).length_squared
-                    x = np.array([du * du, dv * dv]); A += np.outer(x, x); b += x * d2
-            try: sx2, sy2 = np.linalg.solve(A + np.eye(2) * 1e-12, b)
-            except np.linalg.LinAlgError: sx2 = sy2 = 0.
-            sx, sy = math.sqrt(max(sx2, 1e-8)), math.sqrt(max(sy2, 1e-8))
+            verts = {v.index: v for f in faces for v in f.verts}
+            rows = {}
+            for v in verts.values(): rows.setdefault(round(v[cl][1], 4), []).append(v)
+            if any(len({round(v[cl][0], 4) for v in r}) < len(r) for r in rows.values()):
+                skipped += 1; continue           # two leaves welded at the stalk: keep the kit's unwrap for them
+            X, cen = {}, []
+            for key in sorted(rows):
+                row = sorted(rows[key], key=lambda v: v[cl][0])
+                us = np.array([v[cl][0] for v in row]); P = [v.co.copy() for v in row]
+                s = np.concatenate([[0.], np.cumsum([(P[i + 1] - P[i]).length for i in range(len(P) - 1)])])
+                if len(row) > 1 and us[-1] > us[0]:
+                    sc = float(np.interp(.5, us, s)); i = int(np.clip(np.searchsorted(us, .5), 1, len(us) - 1))
+                    t = (.5 - us[i - 1]) / max(us[i] - us[i - 1], 1e-9); c = P[i - 1].lerp(P[i], min(max(t, 0.), 1.))
+                else:
+                    sc = 0.; c = P[0]
+                for v, si in zip(row, s): X[v.index] = si - sc
+                cen.append((key, c))
+            Y, acc = {}, 0.
+            for n, (key, c) in enumerate(cen):
+                if n: acc += (c - cen[n - 1][1]).length
+                Y[key] = acc
             ox = (k % 64) * 2.; oy = (k // 64) * 2.
             for f in faces:
                 for l in f.loops:
-                    c = cuv[l.vert.index]; l[uvl].uv = (ox + c[0] * sx, oy + c[1] * sy)
-        bm.to_mesh(me); bm.free(); me.update()
-        print('LEAF_UV', o.name, len(comps), 'leaves', flush=True)
-    bpy.ops.object.mode_set(mode='EDIT')
+                    v = l.vert; l[uvl].uv = (ox + X[v.index], oy + Y[round(v[cl][1], 4)])
+        bmesh.update_edit_mesh(o.data)
+        print('LEAF_UV', o.name, len(comps), 'leaves', skipped, 'skipped', flush=True)
 
 
 class _UVOps:
@@ -84,7 +94,7 @@ class _UVOps:
         f = getattr(bpy.ops.uv, k)
         if k != 'smart_project': return f
         def wrapped(*a, **kw):
-            r = f(*a, **kw); leaf_uv_from_cuv(); return r
+            r = f(*a, **kw); leaf_uv_rows(); return r
         return wrapped
 
 
@@ -96,7 +106,7 @@ class _Ops:
 
 
 class _Bpy:
-    """ti_pipeline's own 'bpy', with bpy.ops.uv.smart_project followed by leaf_uv_from_cuv; everything else is the real bpy."""
+    """ti_pipeline's own 'bpy', with bpy.ops.uv.smart_project followed by leaf_uv_rows; everything else is the real bpy."""
     ops = _Ops()
     def __getattr__(self, k):
         import bpy
@@ -172,12 +182,15 @@ class Acc:
             return q
         return self.grid(fn, nu, nv)
 
-    def build(self, name, mat, solid=None, recalc=False, back_w=None, rim_w=.12, **kw):
+    def build(self, name, mat, solid=None, recalc=False, back_w=None, rim_w=.12, back_mat=None, **kw):
         """back_w (with solid): apply the thickness here and weight the atlas per face ('uvw'): of each leaf face and its copy on the
         other side, the one facing up / out from its plant (see at) keeps full texel density, the other gets back_w, the thin rims
-        rim_w. A leaf's hidden side then stops taking half the atlas, and its seen side gets the texels for ribs and veins."""
+        rim_w. A leaf's hidden side then stops taking half the atlas, and its seen side gets the texels for ribs and veins.
+        back_mat (with solid): the copy on the other side gets this material (perilla's burgundy underside)."""
         if not self.F: return None
         o = mesh(name, self.V, self.F, mat, smooth=True, solid=solid, **kw)
+        if solid and back_mat is not None:
+            o.data.materials.append(back_mat); o.modifiers['Thickness'].material_offset = 1
         if recalc:                       # closed solids: let bmesh point every face outward
             import bmesh
             bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(o.data); bm.free()
