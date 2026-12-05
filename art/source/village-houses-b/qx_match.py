@@ -120,9 +120,78 @@ def sheet(slot, tag):
     out = os.path.join(OUT, f'{slot}_{tag}.jpg'); S.save(out, quality=88); print(out)
 
 
+def group(arg):
+    """Work pack's full-pack check: a whole batch placed at its slots and seen from one concept view (P3 for batch B, H1 for batch A).
+    blender -b --python qx_match.py -- group=H02,H04,... view=P3 tag=v1   -> match/_GROUP_P3_v1.png (full frame)"""
+    import bpy, glob
+    from mathutils import Vector
+    slots = arg['group'].split(','); V = arg.get('view', 'P3'); TAG = arg.get('tag', 'v1'); cam = DATA['cameras'][V]
+    for o in list(bpy.data.objects): bpy.data.objects.remove(o, do_unlink=True)
+    sc = bpy.context.scene; bdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'blend')
+    for slot in slots:
+        Hs = DATA['houses'][slot]
+        path = sorted(glob.glob(os.path.join(bdir, f'{slot}_*_v[0-9][0-9][0-9].blend')))[-1]      # latest version of the slot's house
+        before = set(bpy.data.objects)
+        with bpy.data.libraries.load(path, link=False) as (s_, d_): d_.objects = [n for n in s_.objects]
+        for o in d_.objects:
+            if o is not None and o.type in ('MESH', 'CURVE', 'EMPTY'): sc.collection.objects.link(o)
+        root = bpy.data.objects.new(f'ROOT_{slot}', None); sc.collection.objects.link(root)
+        for o in [o for o in bpy.data.objects if o not in before and o is not root]:
+            if any(k in o.name for k in ('LOD1', 'LOD2', 'UCX', 'Collision', 'Cutter')) or o.hide_render:
+                bpy.data.objects.remove(o, do_unlink=True); continue
+            if o.parent is None: o.parent = root
+        root.location = (Hs['x'], Hs['y'], 0); root.rotation_euler.z = math.radians(Hs['rot_z_deg'])
+        print('PLACED', slot, os.path.basename(path))
+    bpy.ops.mesh.primitive_plane_add(size=400, location=(0, 0, -.01))
+    g = bpy.context.object; gm = bpy.data.materials.new('Ground'); gm.use_nodes = True
+    next(n for n in gm.node_tree.nodes if n.type == 'BSDF_PRINCIPLED').inputs['Base Color'].default_value = (.2, .14, .09, 1); g.data.materials.append(gm)
+    bpy.ops.object.light_add(type='SUN'); s = bpy.context.object; s.data.energy = 4.5; s.data.color = (1, .78, .55)
+    az = math.atan2(cam['loc'][1] - cam['target'][1], cam['loc'][0] - cam['target'][0]) + math.radians(float(arg.get('sun', 55))); el = math.radians(32)
+    s.rotation_euler = Vector((math.cos(az) * math.cos(el), math.sin(az) * math.cos(el), math.sin(el))).to_track_quat('Z', 'Y').to_euler()
+    w = bpy.data.worlds.new('W'); sc.world = w; w.use_nodes = True
+    bg = next(n for n in w.node_tree.nodes if n.type == 'BACKGROUND'); bg.inputs['Color'].default_value = (.55, .62, .72, 1); bg.inputs['Strength'].default_value = .9
+    sc.render.engine = 'CYCLES'; sc.cycles.samples = int(arg.get('samples', 64)); sc.cycles.use_denoising = True; sc.view_settings.view_transform = 'AgX'
+    W, H = view_size(V); sc.render.resolution_x, sc.render.resolution_y = W, H
+    bpy.ops.object.camera_add(location=cam['loc']); c = bpy.context.object; c.data.lens = cam['lens_mm']; c.data.sensor_width = cam.get('sensor_mm', 36)
+    c.data.sensor_fit = 'HORIZONTAL'; c.data.clip_end = 2000
+    c.rotation_euler = (Vector(cam['target']) - Vector(cam['loc'])).to_track_quat('-Z', 'Y').to_euler(); sc.camera = c
+    from bpy_extras.object_utils import world_to_camera_view
+    lab = {}; bpy.context.view_layer.update()
+    for slot in slots:              # where each house's roof top lands in the frame (for the sheet's labels; only those in view)
+        Hs = DATA['houses'][slot]; p = world_to_camera_view(sc, c, Vector((Hs['x'], Hs['y'], 5.)))
+        if 0 < p.x < 1 and 0 < p.y < 1 and p.z > 0: lab[slot] = [round(p.x * W), round((1 - p.y) * H), round(p.z, 1)]
+    json.dump(lab, open(os.path.join(OUT, f'_GROUP_{V}_{TAG}.json'), 'w'))
+    sc.render.filepath = os.path.join(OUT, f'_GROUP_{V}_{TAG}.png'); bpy.ops.render.render(write_still=True)
+    print('RENDERED GROUP', V, TAG)
+
+
+def group_sheet(slots, V, tag, name):
+    """Concept view over the render of the whole batch, each house's box (where the pack projects it) drawn and labelled on both."""
+    from PIL import Image, ImageDraw, ImageFont
+    try: F = ImageFont.truetype('C:/Windows/Fonts/msjh.ttc', 24)
+    except OSError: F = None
+    ref = Image.open(os.path.join(PACK, 'views', f'view_{V}.jpg')).convert('RGB'); our = Image.open(os.path.join(OUT, f'_GROUP_{V}_{tag}.png')).convert('RGB')
+    for im, lab in ((ref, f'{V} 設計圖'), (our, f'B 批 {len(slots)} 棟 模型 {tag}')):
+        d = ImageDraw.Draw(im)
+        for slot in slots:
+            for v in DATA['houses'][slot]['views']:
+                if v['view'] == V:
+                    d.rectangle(v['box'], outline=(255, 60, 40), width=3); d.text((v['box'][0] + 6, v['box'][1] + 4), slot, fill=(255, 230, 0), font=F)
+        if im is our:
+            boxed = {s_ for s_ in slots for v in DATA['houses'][s_]['views'] if v['view'] == V}
+            for slot, (x, y, dist) in json.load(open(os.path.join(OUT, f'_GROUP_{V}_{tag}.json'))).items():
+                if slot not in boxed: d.text((x - 20, y - 34), f'{slot} {dist:.0f} m', fill=(255, 230, 0), font=F)
+        d.rectangle((0, 0, 360, 36), fill=(20, 20, 20)); d.text((8, 4), lab, fill=(120, 255, 120), font=F)
+    S = Image.new('RGB', (ref.width, ref.height * 2 + 8), (20, 20, 20)); S.paste(ref, (0, 0)); S.paste(our, (0, ref.height + 8))
+    out = os.path.join(OUT, f'{name}_{V}_{tag}.jpg'); S.save(out, quality=88); print(out)
+
+
 if __name__ == '__main__':
     if 'sheet' in sys.argv[1:2]:
         sheet(sys.argv[2], sys.argv[3])
+    elif 'group_sheet' in sys.argv[1:2]:
+        group_sheet(sys.argv[2].split(','), sys.argv[3], sys.argv[4], sys.argv[5])
     else:
         argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
-        render({a.split('=')[0]: a.split('=', 1)[1] for a in argv if '=' in a})
+        arg = {a.split('=')[0]: a.split('=', 1)[1] for a in argv if '=' in a}
+        group(arg) if 'group' in arg else render(arg)
