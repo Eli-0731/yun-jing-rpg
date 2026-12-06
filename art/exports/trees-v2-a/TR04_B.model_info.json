@@ -13,25 +13,25 @@
  "windBaseMax": 0.05,
  "leanSide": "+X（樹幹和長枝斜向 +X）",
  "dimensions_m": [
-  8.661,
-  9.253,
-  10.589
+  8.6,
+  9.278,
+  10.558
  ],
  "bounds_min_m": [
-  -3.968,
-  -5.262,
+  -3.867,
+  -5.295,
   -0.322
  ],
  "bounds_max_m": [
-  4.693,
-  3.991,
-  10.267
+  4.733,
+  3.983,
+  10.236
  ],
  "origin": "樹幹底部中心，z = 0 是地面；根往下埋 0.3 m",
  "lods": [
   {
    "lod": 0,
-   "triangles": 56461,
+   "triangles": 54497,
    "materials": [
     "M_TR04_B_Bark",
     "M_TreeV2_Bark_Maple",
@@ -40,7 +40,7 @@
   },
   {
    "lod": 1,
-   "triangles": 14600,
+   "triangles": 10576,
    "materials": [
     "M_TR04_B_Bark",
     "M_TreeV2_Leaf"
@@ -48,7 +48,7 @@
   },
   {
    "lod": 2,
-   "triangles": 3899,
+   "triangles": 3900,
    "materials": [
     "M_TR04_B_Bark",
     "M_TreeV2_Leaf"
@@ -69,9 +69,32 @@
   "anchorsFrontWaterSide": 7,
   "anchorsBack": 9,
   "twigStreams": 219,
-  "leavesLOD0": 11071,
+  "leavesLOD0": 5290,
   "blossomsLOD0": 0,
-  "leafVertices": 5
+  "leafVertices": 9,
+  "leafShape": "掌狀五裂（LOD0）；LOD1/2 用 5 頂點葉"
+ },
+ "fbxBaseColor_linear": {
+  "M_TR04_B_Bark": [
+   0.0494,
+   0.0408,
+   0.026
+  ],
+  "M_TreeV2_Leaf": [
+   0.2278,
+   0.0614,
+   0.0334
+  ],
+  "M_TR04_B_Far": [
+   0.0371,
+   0.0132,
+   0.009
+  ],
+  "M_TreeV2_Bark_Maple": [
+   0.12,
+   0.0983,
+   0.0811
+  ]
  },
  "vertexData": {
   "colour": "RGB = 葉色（依樹冠內高度與內外連續混色），A = 樹冠遮蔽；樹皮 RGB 白、A = 根部遮蔽",
