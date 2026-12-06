@@ -1,6 +1,6 @@
 {
   "asset": "YP04_03_MortarOld",
-  "version": "v002",
+  "version": "v003",
   "minTier": "standard",
   "detailObjects": [
     "YP04_03_MortarOld_Detail_Small"
@@ -181,7 +181,7 @@
     "YP04_03_MortarOld_LOD1.001",
     "YP04_03_MortarOld_LOD2.001"
   ],
-  "glb": "YP04_03_MortarOld_v002.glb",
+  "glb": "YP04_03_MortarOld_v003.glb",
   "interface": {
     "mortar_height_m": 0.5
   },
