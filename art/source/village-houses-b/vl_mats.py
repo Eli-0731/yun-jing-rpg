@@ -17,11 +17,12 @@ STONE = ((.111, .147, .144), (.061, .084, .078), (.202, .242, .231))  # #5E6B6A,
 EARTH = ((.262, .144, .065), (.392, .235, .117))        # #8C6A48, #A88560
 
 
-def plaster(name, peel=.3, repair=0., grime=.6, moss=0., damp=1., seed=(0., 0., 0.), blacken=0., slot='Main', tone=1., cracks=1.):
+def plaster(name, peel=.3, repair=0., grime=.6, moss=0., damp=1., seed=(0., 0., 0.), blacken=0., slot='Main', tone=1., cracks=1., under=None, lime=None):
+    """under: None = mud brick under the coat (VL/VH); or dict(c1, c2, mortar, w, h) for coursed rubble (qx_house, 2026-12-01)."""
     m, g = tm._new(name, slot)
     P, Z, up = _p(g)
     Ps = g.vmath('ADD', P, seed)
-    base = tuple(c * tone for c in LIME[0]); low = tuple(c * tone for c in LIME[1])
+    base, low = (tuple(c * tone for c in q) for q in (lime or LIME))
     big = g.noise(Ps, 1.4, 4, .55); mid = g.noise(Ps, 6.5, 4, .55); fine = g.noise(Ps, 55.0, 3, .55)
     d = dabs(g, Ps, 7.0)
     t = g.math('ADD', g.math('ADD', g.math('MULTIPLY', big, .5), g.math('MULTIPLY', mid, .3)), g.math('MULTIPLY', d, .2))
@@ -50,12 +51,20 @@ def plaster(name, peel=.3, repair=0., grime=.6, moss=0., damp=1., seed=(0., 0., 
         uvb = g.node('ShaderNodeCombineXYZ'); g.link(g.math('ADD', sep.outputs['X'], sep.outputs['Y']), uvb.inputs[0]); g.link(Z, uvb.inputs[1])
         br = g.node('ShaderNodeTexBrick'); g.link(uvb.outputs[0], br.inputs['Vector'])
         br.offset = .5; br.squash = 1.
-        br.inputs['Scale'].default_value = 1.; br.inputs['Brick Width'].default_value = .3; br.inputs['Row Height'].default_value = .1
-        br.inputs['Mortar Size'].default_value = .012; br.inputs['Mortar Smooth'].default_value = .3; br.inputs['Bias'].default_value = 0.
-        br.inputs['Color1'].default_value = (*EARTH[0], 1); br.inputs['Color2'].default_value = (*EARTH[1], 1)
-        br.inputs['Mortar'].default_value = (.09, .06, .035, 1)
-        brick = g.mix(g.math('MULTIPLY', g.maprange(g.noise(P, 18., 3, .6), .3, .7), .5), br.outputs['Color'], (.16, .09, .045))
+        U = under if under and 'w' in under else dict(c1=EARTH[0], c2=EARTH[1], mortar=(.09, .06, .035), w=.3, h=.1, ms=.012, dark=(.16, .09, .045))
+        br.inputs['Scale'].default_value = 1.; br.inputs['Brick Width'].default_value = U['w']; br.inputs['Row Height'].default_value = U['h']
+        br.inputs['Mortar Size'].default_value = U.get('ms', .012); br.inputs['Mortar Smooth'].default_value = .3; br.inputs['Bias'].default_value = 0.
+        if under: br.inputs['Bias'].default_value = .0; br.squash = .7; br.squash_frequency = 3
+        br.inputs['Color1'].default_value = (*U['c1'], 1); br.inputs['Color2'].default_value = (*U['c2'], 1)
+        br.inputs['Mortar'].default_value = (*U['mortar'], 1)
+        brick = g.mix(g.math('MULTIPLY', g.maprange(g.noise(P, 18., 3, .6), .3, .7), .5 if not under else .7), br.outputs['Color'], U.get('dark', (.16, .09, .045)))
         mortar = br.outputs['Fac']
+        if under and 'rubble' in under:      # field stones instead of courses: cells with soft joints, each stone its own shade
+            wp = g.vmath('ADD', g.vmath('MULTIPLY', P, (1., 1., 1.5)), g.vmath('MULTIPLY', g.noise(P, 6., 2, .5, out='Color'), (.12, .12, .12)))
+            vd = g.voronoi(wp, under['rubble'])
+            stone_c = g.ramp(g.noise(P, 4.5, 3, .6), [(.36, under['c2']), (.6, under['c1'])])
+            mortar = g.maprange(vd, .11, .03)
+            brick = g.mix(mortar, stone_c, under['mortar'])
         pn = g.math('ADD', g.noise(g.vmath('ADD', Ps, (3.1, 7.7, 1.9)), 1.6, 4, .6), g.math('MULTIPLY', g.noise(Ps, 9., 3, .6), .18))
         bias = g.math('ADD', g.math('MULTIPLY', g.maprange(Z, 2.2, .7), .08), .0)      # more fallen low down, where the damp is
         pv = g.math('ADD', pn, bias)
