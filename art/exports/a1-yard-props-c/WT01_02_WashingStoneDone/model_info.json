@@ -1,6 +1,6 @@
 {
   "asset": "WT01_02_WashingStoneDone",
-  "version": "v001",
+  "version": "v002",
   "minTier": "standard",
   "detailObjects": [
     "WT01_02_WashingStoneDone_Detail_Small"
@@ -181,7 +181,7 @@
     "WT01_02_WashingStoneDone_LOD1.001",
     "WT01_02_WashingStoneDone_LOD2.001"
   ],
-  "glb": "WT01_02_WashingStoneDone_v001.glb",
+  "glb": "WT01_02_WashingStoneDone_v002.glb",
   "interface": {
     "stone_top_m": 0.35
   },

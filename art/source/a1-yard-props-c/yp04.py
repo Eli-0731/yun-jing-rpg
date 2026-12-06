@@ -25,8 +25,8 @@ def _granite(old=False):
     dark = (.065, .058, .048) if old else (.085, .072, .058)
     ochre = (.24, .193, .13) if old else (.32, .245, .166)
     m = cm.stone('Mortar_Granite_Old' if old else 'Mortar_Granite', light=light, dark=dark,
-                 ochre=ochre, moss=.56 if old else .18, lichen=.65 if old else .20,
-                 crack=.4 if old else .15, moss_low_z=.11)
+                 ochre=ochre, moss=.7 if old else .5, lichen=.65 if old else .35,
+                 crack=.4 if old else .25, moss_low_z=.22)
     g = tm.G(m)
     color_in = g.n['OUT_COLOR'].inputs[0]
     color = color_in.links[0].from_socket
@@ -46,10 +46,12 @@ def _granite(old=False):
     color = g.mix(g.math('MULTIPLY', shoulder, pale_grain), color, (.33, .29, .23) if old else (.42, .36, .29))
     damp = g.noise(g.vmath('MULTIPLY', pos, (26., 26., 16.)), 1., 3, .63)
     texture = g.noise(pos, 91., 2, .6)
-    reach = g.maprange(damp, .26, .72, .09, .16 if old else .15)
+    reach = g.maprange(damp, .26, .72, .10, .26 if old else .22)
     band = g.maprange(g.math('SUBTRACT', reach, z), 0., .049)
-    olive = g.math('MULTIPLY', band, g.maprange(damp, .30, .62, .19, 1.))
-    green = g.ramp(texture, [(.22, (.044, .042, .015)), (.53, (.11, .111, .034)), (.80, (.205, .197, .064))])
+    color = g.vmath('MULTIPLY', color, (1.12, 1.02, .86))        # v002: warm beige-grey like the three-view, not cool salt-and-pepper
+    band = g.maprange(g.math('SUBTRACT', reach, z), 0., .09)       # v002: a softer, taller moss edge climbing in streaks
+    olive = g.math('MULTIPLY', band, g.maprange(damp, .26, .58, .3, 1.))
+    green = g.ramp(texture, [(.22, (.05, .06, .016)), (.53, (.12, .15, .035)), (.80, (.24, .25, .07))])
     color = g.mix(olive, color, green)
     g.link(color, color_in)
     # close up: granite specks, fine pits, and the point chisel's pecks on the dressed wall (not in the worn bowl)
@@ -57,7 +59,7 @@ def _granite(old=False):
     stone_grain(m, (.045, .04, .035), (.58, .55, .5) if not old else (.44, .42, .38), amount=.4, pecks=.6 if old else 1., mask=worked)
     # photo-scanned grey rock (ambientCG Rock001, CC0) for the real light / dark and relief of the stone, granite specks from
     # ambientCG Granite002B; the kit's pale edge line toned down (on flat facets it read as cut foam), grime at the foot
-    photo_stone(m, 'Rock001', .5, contrast=1.3, bump=.45, bump_dist=.003, speck=('Granite002B', .35, 1.), edge_dim=.8, ground=.6)
+    photo_stone(m, 'Rock001', .7, contrast=.95, bump=.55, bump_dist=.004, speck=('Granite002B', .35, .35), edge_dim=.9, ground=.6, sat=.5)
     return m
 
 
@@ -158,12 +160,12 @@ def mortar(P, R, s=1., old=False):
         r -= cut * w * nr; z -= cut * w * nz_
         return (math.cos(th) * r, math.sin(th) * r, z)
 
-    L = math.tau * Ro; h = .056 * s
-    cells = flakes(R, L, ta, tb, h, (.0025 if old else .003) * s, .2 if old else .26)
+    L = math.tau * Ro; h = .115 * s     # v002: big shallow scallops 10-15 cm, as in the three-view (v001 .056 read as granite speckle)
+    cells = flakes(R, L, ta, tb, h, (.006 if old else .008) * s, .3 if old else .36)
     t_edge = arc[8]                              # the outer rim edge: a few flakes there cut deeper and slope in over it (chips)
-    for th, deeper, slope in ((.75, .008, .2), (1.92, .005, .16), (2.58, .01, .22), (3.55, .006, .18), (4.32, .012, .24), (5.35, .007, .18)):
+    for th, deeper, slope in ((.75, .01, .14), (2.9, .012, .16), (4.6, .009, .13)):      # v002: three chips, weathered (v001's six pale ones read as a sawtooth)
         c = min(cells, key=lambda c: (((c[0] - th * Ro + L / 2) % L - L / 2) ** 2 + (c[1] - t_edge) ** 2))
-        c[2] += (deeper + (.003 if old else 0.)) * s; c[3] *= .3; c[4] = slope; c[5] = .12; c[6] = 1.     # a fresh break: pale
+        c[2] += (deeper + (.003 if old else 0.)) * s; c[3] *= .3; c[4] = slope; c[5] = .35; c[6] = .3
     V3, faces, bot, top = facet_shell(cells, L, ta, tb, .5 / Ro, 96, .001 * s, h)
 
     a = Acc(); ids = {}; tone, cell_of = [], []
@@ -345,7 +347,7 @@ NOTES = {
 
 
 def register(ASSETS):
-    common = dict(kind='yp04', palette=palette, tex=1024, ver='v001', ref='YP04/YP04-cand-3', slot='A1_QingxiVillage_Mortar', minTier='standard', clamp_max=.03,
+    common = dict(kind='yp04', palette=palette, tex=1024, ver='v002', ref='YP04/YP04-cand-3', slot='A1_QingxiVillage_Mortar', minTier='standard', clamp_max=.03,
                   atlases={'Main': ['Main', 'Wood', 'Stone', 'Detail_Small']}, origin="the mortar's footprint centre, z = 0 on the ground",
                   based_on='three-view YP04 (cand-3); materials (cr_mats stone, vh_wood) from art/source/village-houses-b/ (Josh)',
                   method='procedural mesh construction (art/source/a1-yard-props-c/yp04.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas')

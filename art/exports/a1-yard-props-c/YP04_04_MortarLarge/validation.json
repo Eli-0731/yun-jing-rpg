@@ -7,12 +7,12 @@
       "detail": {
         "min": [
           -0.373,
-          -0.3774,
+          -0.3749,
           0.0
         ],
         "max": [
           0.6169,
-          0.373,
+          0.3826,
           1.3664
         ],
         "box_m": [
@@ -35,14 +35,14 @@
       "detail": {
         "min_z": 0.0,
         "design_min_z": 0.0,
-        "largest_clamp_m": 0.02019
+        "largest_clamp_m": 0.02017
       }
     },
     {
       "check": "mortar_height_and_bowl",
       "pass": true,
       "detail": {
-        "rim_z_m": 0.601,
+        "rim_z_m": 0.586,
         "design_m": 0.6,
         "first_hit_in_the_bowl_z_m": 0.287,
         "note": "the bowl probe may land on rice / rain water / the pestle"
@@ -53,22 +53,22 @@
       "pass": true,
       "detail": {
         "triangles": {
-          "LOD0": 12342,
-          "LOD1": 6169,
-          "LOD2": 1849
+          "LOD0": 10216,
+          "LOD1": 5106,
+          "LOD2": 1530
         },
         "LOD1": 0.5,
         "LOD2": 0.15,
         "per_group": {
           "Main": {
-            "LOD0": 10078,
-            "LOD1": 5038,
-            "LOD2": 1510
+            "LOD0": 7946,
+            "LOD1": 3972,
+            "LOD2": 1190
           },
           "Detail_Small": {
-            "LOD0": 2264,
-            "LOD1": 1131,
-            "LOD2": 339
+            "LOD0": 2270,
+            "LOD1": 1134,
+            "LOD2": 340
           }
         }
       }
@@ -79,12 +79,12 @@
       "detail": {
         "fbx_lod0_dims_m": [
           0.9899,
-          0.7504,
+          0.7575,
           1.3664
         ],
         "blend_dims_m": [
           0.9899,
-          0.7504,
+          0.7575,
           1.3664
         ],
         "tolerance_m": 0.02,
@@ -126,7 +126,7 @@
       "check": "glb_written",
       "pass": true,
       "detail": {
-        "bytes": 1360760
+        "bytes": 1113836
       }
     },
     {
@@ -136,7 +136,7 @@
     }
   ],
   "all_pass": true,
-  "seconds": 156,
+  "seconds": 86,
   "not_checked": [
     "in-engine lighting and walking (see the Unity report)",
     "mobile frame rate (not measured)"

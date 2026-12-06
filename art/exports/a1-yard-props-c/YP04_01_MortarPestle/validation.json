@@ -6,13 +6,13 @@
       "pass": true,
       "detail": {
         "min": [
-          -0.315,
+          -0.3265,
           -0.3171,
           0.0
         ],
         "max": [
           0.55,
-          0.3235,
+          0.3162,
           1.0719
         ],
         "box_m": [
@@ -53,22 +53,22 @@
       "pass": true,
       "detail": {
         "triangles": {
-          "LOD0": 12095,
-          "LOD1": 6046,
-          "LOD2": 1812
+          "LOD0": 10320,
+          "LOD1": 5159,
+          "LOD2": 1547
         },
         "LOD1": 0.5,
         "LOD2": 0.15,
         "per_group": {
           "Main": {
-            "LOD0": 9849,
-            "LOD1": 4923,
-            "LOD2": 1477
+            "LOD0": 8032,
+            "LOD1": 4016,
+            "LOD2": 1204
           },
           "Detail_Small": {
-            "LOD0": 2246,
-            "LOD1": 1123,
-            "LOD2": 335
+            "LOD0": 2288,
+            "LOD1": 1143,
+            "LOD2": 343
           }
         }
       }
@@ -78,13 +78,13 @@
       "pass": true,
       "detail": {
         "fbx_lod0_dims_m": [
-          0.865,
-          0.6406,
+          0.8765,
+          0.6333,
           1.0719
         ],
         "blend_dims_m": [
-          0.865,
-          0.6406,
+          0.8765,
+          0.6333,
           1.0719
         ],
         "tolerance_m": 0.02,
@@ -126,7 +126,7 @@
       "check": "glb_written",
       "pass": true,
       "detail": {
-        "bytes": 1422532
+        "bytes": 1140056
       }
     },
     {
@@ -136,7 +136,7 @@
     }
   ],
   "all_pass": true,
-  "seconds": 157,
+  "seconds": 118,
   "not_checked": [
     "in-engine lighting and walking (see the Unity report)",
     "mobile frame rate (not measured)"
