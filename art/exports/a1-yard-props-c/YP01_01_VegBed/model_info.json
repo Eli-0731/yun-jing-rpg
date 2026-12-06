@@ -1,0 +1,231 @@
+{
+  "asset": "YP01_01_VegBed",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "YP01_01_VegBed_Detail_Small"
+  ],
+  "name_zh": "菜圃的土",
+  "slot": "A1_QingxiVillage_VegPlot",
+  "note": "菜圃的土（三條空壟）：2 × 3 m，沿長邊三條圓頂的壟（中線 x = −0.62、0、+0.62 m，壟頂 0.26 m），壟溝有土塊，四周不規則地斜到地面；邊上小石、雜草。作物是另外的件，可以放到任一條壟上（壟上有 Socket_Ridge_L／C／R）。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 10764,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 5381,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1613,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "texture_resolution_px": {
+    "YP01_01_VegBed_Albedo.png": [
+      1024,
+      1024
+    ],
+    "YP01_01_VegBed_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "YP01_01_VegBed_Normal.png": [
+      1024,
+      1024
+    ],
+    "YP01_01_VegBed_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "footprint centre, z = 0 on the ground; crop rows: origin on the ground under the ridge centre line (place at x = -0.62, 0 or +0.62 m on YP01_01)",
+  "dimensions_m": [
+    2.1165,
+    3.1129,
+    0.2638
+  ],
+  "bounds_min_m": [
+    -1.069,
+    -1.5498,
+    0.0
+  ],
+  "bounds_max_m": [
+    1.0475,
+    1.5632,
+    0.2638
+  ],
+  "size_limit_m": [
+    2.4,
+    3.2,
+    0.4
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        2.0,
+        3.0,
+        0.2638
+      ],
+      "min": [
+        -1.0,
+        -1.5,
+        0.0
+      ],
+      "max": [
+        1.0,
+        1.5,
+        0.2638
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        2.1165,
+        3.1129,
+        0.1503
+      ],
+      "min": [
+        -1.069,
+        -1.5498,
+        0.0
+      ],
+      "max": [
+        1.0475,
+        1.5632,
+        0.1503
+      ]
+    }
+  },
+  "lods": {
+    "Main": {
+      "LOD0": 8120,
+      "LOD1": 4059,
+      "LOD2": 1217
+    },
+    "Detail_Small": {
+      "LOD0": 2644,
+      "LOD1": 1322,
+      "LOD2": 396
+    }
+  },
+  "lod_totals": {
+    "LOD0": 10764,
+    "LOD1": 5381,
+    "LOD2": 1613
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_YP01_01_VegBed_Main"
+  ],
+  "textures": [
+    "YP01_01_VegBed_Albedo.png",
+    "YP01_01_VegBed_MaskURP.png",
+    "YP01_01_VegBed_Normal.png",
+    "YP01_01_VegBed_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_YP01_01_VegBed_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "YP01_01_VegBed_Albedo.png",
+        "Normal": "YP01_01_VegBed_Normal.png",
+        "MetallicSmoothness": "YP01_01_VegBed_MaskURP.png",
+        "Occlusion": "YP01_01_VegBed_MaskURP.png (G)",
+        "ORM": "YP01_01_VegBed_ORM.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "YP01_01_VegBed_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": true,
+  "sockets_blender_xyz": {
+    "Socket_Ridge_L": [
+      -0.62,
+      0.0,
+      0.26
+    ],
+    "Socket_Ridge_C": [
+      0.0,
+      0.0,
+      0.26
+    ],
+    "Socket_Ridge_R": [
+      0.62,
+      0.0,
+      0.26
+    ]
+  },
+  "sockets_fbx_reimport_xyz": {
+    "Socket_Ridge_C.001": [
+      0.0,
+      0.0,
+      0.26
+    ],
+    "Socket_Ridge_L.001": [
+      -0.62,
+      0.0,
+      0.26
+    ],
+    "Socket_Ridge_R.001": [
+      0.62,
+      0.0,
+      0.26
+    ]
+  },
+  "fbx_objects": [
+    "Socket_Ridge_C.001",
+    "Socket_Ridge_L.001",
+    "Socket_Ridge_R.001",
+    "YP01_01_VegBed.001",
+    "YP01_01_VegBed_Collision.001",
+    "YP01_01_VegBed_Detail_Small_LOD0.001",
+    "YP01_01_VegBed_Detail_Small_LOD1.001",
+    "YP01_01_VegBed_Detail_Small_LOD2.001",
+    "YP01_01_VegBed_LOD0.001",
+    "YP01_01_VegBed_LOD1.001",
+    "YP01_01_VegBed_LOD2.001"
+  ],
+  "glb": "YP01_01_VegBed_v001.glb",
+  "interface": {
+    "ridge_x_m": [
+      -0.62,
+      0.0,
+      0.62
+    ],
+    "ridge_crown_z_m": 0.26
+  },
+  "modeling_method": "procedural mesh construction (art/source/a1-yard-props-c/yp01.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": {
+        "p10": 288.8,
+        "median": 304.4,
+        "p90": 307.4,
+        "area_m2": 7.9
+      },
+      "inside_or_covered": null,
+      "atlas_px": 1024,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": null,
+  "reference": "art/references/YP01/prompt.txt (three-view YP01-cand-1; sizes from the work pack)",
+  "unity_import_verified": "see art/previews/a1-yard-props-c/unity/report.txt",
+  "based_on": "three-view YP01 and concepts 2, 4 and 6 (vegetable beds behind the fences); materials and part builders from art/source/village-houses-b/ (Josh)",
+  "textures_note": "baked atlas: Albedo (sRGB), Normal (OpenGL +Y), ORM (R AO, G roughness, B metallic), MaskURP (R metallic, G AO, A smoothness)"
+}

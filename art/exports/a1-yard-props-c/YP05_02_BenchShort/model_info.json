@@ -1,0 +1,205 @@
+{
+  "asset": "YP05_02_BenchShort",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "YP05_02_BenchShort_Detail_Small"
+  ],
+  "name_zh": "木短凳",
+  "slot": "A1_QingxiVillage_Bench",
+  "note": "木長凳（短凳；三視圖 YP05-cand-2）：長 1.2 m、坐面高 0.45 m。坐板（約 10.5 cm 厚）略凹，上面有兩處磨亮，圓邊局部有 3–7 mm 缺口；兩對方腳往外八字斜，腳底 6–9 cm 有斑駁的橄欖色痕跡。四個榫頭穿過坐板，露出約 25–34 mm，各有一道楔線；每對腳之間一根短橫撐，中間的長橫撐穿過短橫撐，上緣磨亮並有短乾裂。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 16592,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 8295,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 2488,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "texture_resolution_px": {
+    "YP05_02_BenchShort_Albedo.png": [
+      1024,
+      1024
+    ],
+    "YP05_02_BenchShort_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "YP05_02_BenchShort_Normal.png": [
+      1024,
+      1024
+    ],
+    "YP05_02_BenchShort_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "footprint centre, z = 0 on the ground; long axis X, -Y is the front",
+  "dimensions_m": [
+    1.2024,
+    0.358,
+    0.488
+  ],
+  "bounds_min_m": [
+    -0.6005,
+    -0.1829,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.6019,
+    0.1752,
+    0.488
+  ],
+  "size_limit_m": [
+    1.44,
+    0.6,
+    0.8
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        1.2024,
+        0.3509,
+        0.4864
+      ],
+      "min": [
+        -0.6005,
+        -0.1757,
+        0.0
+      ],
+      "max": [
+        0.6019,
+        0.1752,
+        0.4864
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        1.1701,
+        0.3251,
+        0.488
+      ],
+      "min": [
+        -0.5966,
+        -0.1829,
+        0.0
+      ],
+      "max": [
+        0.5735,
+        0.1423,
+        0.488
+      ]
+    }
+  },
+  "lods": {
+    "Main": {
+      "LOD0": 16016,
+      "LOD1": 8008,
+      "LOD2": 2402
+    },
+    "Detail_Small": {
+      "LOD0": 576,
+      "LOD1": 287,
+      "LOD2": 86
+    }
+  },
+  "lod_totals": {
+    "LOD0": 16592,
+    "LOD1": 8295,
+    "LOD2": 2488
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_YP05_02_BenchShort_Main"
+  ],
+  "textures": [
+    "YP05_02_BenchShort_Albedo.png",
+    "YP05_02_BenchShort_MaskURP.png",
+    "YP05_02_BenchShort_Normal.png",
+    "YP05_02_BenchShort_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_YP05_02_BenchShort_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "YP05_02_BenchShort_Albedo.png",
+        "Normal": "YP05_02_BenchShort_Normal.png",
+        "MetallicSmoothness": "YP05_02_BenchShort_MaskURP.png",
+        "Occlusion": "YP05_02_BenchShort_MaskURP.png (G)",
+        "ORM": "YP05_02_BenchShort_ORM.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "YP05_02_BenchShort_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": true,
+  "sockets_blender_xyz": {
+    "Socket_Seat": [
+      0.0,
+      0.0,
+      0.45
+    ]
+  },
+  "sockets_fbx_reimport_xyz": {
+    "Socket_Seat.001": [
+      0.0,
+      0.0,
+      0.45
+    ]
+  },
+  "fbx_objects": [
+    "Socket_Seat.001",
+    "YP05_02_BenchShort.001",
+    "YP05_02_BenchShort_Collision.001",
+    "YP05_02_BenchShort_Detail_Small_LOD0.001",
+    "YP05_02_BenchShort_Detail_Small_LOD1.001",
+    "YP05_02_BenchShort_Detail_Small_LOD2.001",
+    "YP05_02_BenchShort_LOD0.001",
+    "YP05_02_BenchShort_LOD1.001",
+    "YP05_02_BenchShort_LOD2.001"
+  ],
+  "glb": "YP05_02_BenchShort_v001.glb",
+  "interface": {
+    "seat_top_m": 0.45,
+    "length_m": 1.2
+  },
+  "modeling_method": "procedural mesh construction (art/source/a1-yard-props-c/yp05.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": {
+        "p10": 626.5,
+        "median": 639.0,
+        "p90": 644.4,
+        "area_m2": 2.0
+      },
+      "inside_or_covered": null,
+      "atlas_px": 1024,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": null,
+  "reference": "art/references/YP05/prompt.txt (three-view YP05-cand-2; sizes from the work pack)",
+  "unity_import_verified": "see art/previews/a1-yard-props-c/unity/report.txt",
+  "based_on": "three-view YP05 (cand-2) and concept 3; materials (vh_wood) and the woven props from art/source/village-houses-b/ (Josh)",
+  "textures_note": "baked atlas: Albedo (sRGB), Normal (OpenGL +Y), ORM (R AO, G roughness, B metallic), MaskURP (R metallic, G AO, A smoothness)"
+}

@@ -1,0 +1,135 @@
+{
+  "asset": "YP06_05_MatRolled",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -1.0043,
+          -0.1288,
+          0.0
+        ],
+        "max": [
+          1.0043,
+          0.1885,
+          0.2574
+        ],
+        "box_m": [
+          [
+            -1.05,
+            -0.25,
+            0.0
+          ],
+          [
+            1.05,
+            0.25,
+            0.3
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 0
+      }
+    },
+    {
+      "check": "roll_2m",
+      "pass": true,
+      "detail": {
+        "roll_length_m": 2.009,
+        "design_m": 2.0
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 16098,
+          "LOD1": 8048,
+          "LOD2": 2412
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.15,
+        "per_group": {
+          "Main": {
+            "LOD0": 15638,
+            "LOD1": 7818,
+            "LOD2": 2344
+          },
+          "Detail_Small": {
+            "LOD0": 460,
+            "LOD1": 230,
+            "LOD2": 68
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          2.0086,
+          0.3173,
+          0.2574
+        ],
+        "blend_dims_m": [
+          2.0086,
+          0.3173,
+          0.2574
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 4e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "YP06_05_MatRolled.001",
+        "YP06_05_MatRolled_Collision.001",
+        "YP06_05_MatRolled_Detail_Small_LOD0.001",
+        "YP06_05_MatRolled_Detail_Small_LOD1.001",
+        "YP06_05_MatRolled_Detail_Small_LOD2.001",
+        "YP06_05_MatRolled_LOD0.001",
+        "YP06_05_MatRolled_LOD1.001",
+        "YP06_05_MatRolled_LOD2.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": "collision mesh present"
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 1284540
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 177,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}

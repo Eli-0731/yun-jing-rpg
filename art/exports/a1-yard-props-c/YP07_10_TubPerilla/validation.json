@@ -1,0 +1,143 @@
+{
+  "asset": "YP07_10_TubPerilla",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -0.2313,
+          -0.22,
+          0.0
+        ],
+        "max": [
+          0.2304,
+          0.2203,
+          0.5853
+        ],
+        "box_m": [
+          [
+            -0.36,
+            -0.28,
+            0.0
+          ],
+          [
+            0.36,
+            0.28,
+            0.66
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 0.00096
+      }
+    },
+    {
+      "check": "prop_overall_size",
+      "pass": true,
+      "detail": {
+        "size_m": [
+          0.462,
+          0.44,
+          0.585
+        ],
+        "largest_m": 0.585,
+        "design_m": [
+          0.28,
+          0.7
+        ],
+        "note": "尺寸含葉冠與花枝。"
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 18994,
+          "LOD1": 9496,
+          "LOD2": 2848
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.15,
+        "per_group": {
+          "Main": {
+            "LOD0": 14884,
+            "LOD1": 7442,
+            "LOD2": 2232
+          },
+          "Detail_Small": {
+            "LOD0": 4110,
+            "LOD1": 2054,
+            "LOD2": 616
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          0.4617,
+          0.4403,
+          0.5853
+        ],
+        "blend_dims_m": [
+          0.4617,
+          0.4403,
+          0.5853
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 5e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "YP07_10_TubPerilla.001",
+        "YP07_10_TubPerilla_Detail_Small_LOD0.001",
+        "YP07_10_TubPerilla_Detail_Small_LOD1.001",
+        "YP07_10_TubPerilla_Detail_Small_LOD2.001",
+        "YP07_10_TubPerilla_LOD0.001",
+        "YP07_10_TubPerilla_LOD1.001",
+        "YP07_10_TubPerilla_LOD2.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 1742844
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 146,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}
