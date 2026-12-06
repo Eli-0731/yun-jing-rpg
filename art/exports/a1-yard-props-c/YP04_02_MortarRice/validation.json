@@ -7,7 +7,7 @@
       "detail": {
         "min": [
           -0.315,
-          -0.3196,
+          -0.3171,
           0.0
         ],
         "max": [
@@ -35,14 +35,14 @@
       "detail": {
         "min_z": 0.0,
         "design_min_z": 0.0,
-        "largest_clamp_m": 0.02018
+        "largest_clamp_m": 0.02017
       }
     },
     {
       "check": "mortar_height_and_bowl",
       "pass": true,
       "detail": {
-        "rim_z_m": 0.501,
+        "rim_z_m": 0.502,
         "design_m": 0.5,
         "first_hit_in_the_bowl_z_m": 0.248,
         "note": "the bowl probe may land on rice / rain water / the pestle"
@@ -53,22 +53,22 @@
       "pass": true,
       "detail": {
         "triangles": {
-          "LOD0": 12402,
-          "LOD1": 6199,
-          "LOD2": 1858
+          "LOD0": 10631,
+          "LOD1": 5315,
+          "LOD2": 1594
         },
         "LOD1": 0.5,
         "LOD2": 0.15,
         "per_group": {
           "Main": {
-            "LOD0": 9838,
-            "LOD1": 4918,
-            "LOD2": 1474
+            "LOD0": 8091,
+            "LOD1": 4045,
+            "LOD2": 1213
           },
           "Detail_Small": {
-            "LOD0": 2564,
-            "LOD1": 1281,
-            "LOD2": 384
+            "LOD0": 2540,
+            "LOD1": 1270,
+            "LOD2": 381
           }
         }
       }
@@ -79,12 +79,12 @@
       "detail": {
         "fbx_lod0_dims_m": [
           0.6328,
-          0.6358,
+          0.6333,
           1.1619
         ],
         "blend_dims_m": [
           0.6328,
-          0.6358,
+          0.6333,
           1.1619
         ],
         "tolerance_m": 0.02,
@@ -126,7 +126,7 @@
       "check": "glb_written",
       "pass": true,
       "detail": {
-        "bytes": 1413896
+        "bytes": 1134544
       }
     },
     {
@@ -136,7 +136,7 @@
     }
   ],
   "all_pass": true,
-  "seconds": 157,
+  "seconds": 75,
   "not_checked": [
     "in-engine lighting and walking (see the Unity report)",
     "mobile frame rate (not measured)"

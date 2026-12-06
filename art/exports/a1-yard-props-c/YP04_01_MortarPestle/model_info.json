@@ -1,6 +1,6 @@
 {
   "asset": "YP04_01_MortarPestle",
-  "version": "v001",
+  "version": "v002",
   "minTier": "standard",
   "detailObjects": [
     "YP04_01_MortarPestle_Detail_Small"
@@ -10,19 +10,19 @@
   "note": "石臼與木杵（照三視圖 YP04-cand-3）：灰色花崗岩鑿成的矮圓柱，高 0.5 m、寬約 0.57 m，外壁是一片片約 4–7 cm 的小平鑿面、鑿面之間有清楚的稜，口沿外緣有 6 處敲掉的缺角，臼口和臼內磨得平滑，臼深約 0.27 m；底緣有 8–12 cm 的橄欖色斑、貼邊泥土、碎礫和闊葉嫩芽。木杵約 1.1 m，杵身粗約 9–10 cm，圓頭直徑約 21 cm、著地，中央約 18 cm 的握段磨亮，斜靠在臼的右邊。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 12095,
+      "triangles": 10320,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 6046,
+      "triangles": 5159,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 1812,
+      "triangles": 1547,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
@@ -51,18 +51,18 @@
   "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
   "origin": "the mortar's footprint centre, z = 0 on the ground",
   "dimensions_m": [
-    0.865,
-    0.6406,
+    0.8765,
+    0.6333,
     1.0719
   ],
   "bounds_min_m": [
-    -0.315,
+    -0.3265,
     -0.3171,
     0.0
   ],
   "bounds_max_m": [
     0.55,
-    0.3235,
+    0.3162,
     1.0719
   ],
   "size_limit_m": [
@@ -73,55 +73,55 @@
   "pieces": {
     "Main": {
       "dims_m": [
-        0.8515,
-        0.6005,
+        0.8618,
+        0.6118,
         1.0719
       ],
       "min": [
-        -0.3015,
-        -0.2999,
+        -0.3118,
+        -0.3073,
         0.0
       ],
       "max": [
         0.55,
-        0.3006,
+        0.3045,
         1.0719
       ]
     },
     "Detail_Small": {
       "dims_m": [
-        0.6345,
-        0.6406,
-        0.1011
+        0.6483,
+        0.6333,
+        0.1006
       ],
       "min": [
-        -0.315,
+        -0.3265,
         -0.3171,
         0.0
       ],
       "max": [
-        0.3195,
-        0.3235,
-        0.1011
+        0.3218,
+        0.3162,
+        0.1006
       ]
     }
   },
   "lods": {
     "Main": {
-      "LOD0": 9849,
-      "LOD1": 4923,
-      "LOD2": 1477
+      "LOD0": 8032,
+      "LOD1": 4016,
+      "LOD2": 1204
     },
     "Detail_Small": {
-      "LOD0": 2246,
-      "LOD1": 1123,
-      "LOD2": 335
+      "LOD0": 2288,
+      "LOD1": 1143,
+      "LOD2": 343
     }
   },
   "lod_totals": {
-    "LOD0": 12095,
-    "LOD1": 6046,
-    "LOD2": 1812
+    "LOD0": 10320,
+    "LOD1": 5159,
+    "LOD2": 1547
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -181,7 +181,7 @@
     "YP04_01_MortarPestle_LOD1.001",
     "YP04_01_MortarPestle_LOD2.001"
   ],
-  "glb": "YP04_01_MortarPestle_v001.glb",
+  "glb": "YP04_01_MortarPestle_v002.glb",
   "interface": {
     "mortar_height_m": 0.5
   },
@@ -189,15 +189,15 @@
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 394.1,
-        "median": 547.8,
-        "p90": 649.0,
+        "p10": 399.0,
+        "median": 545.7,
+        "p90": 681.0,
         "area_m2": 2.0
       },
       "inside_or_covered": {
-        "p10": 89.8,
-        "median": 89.8,
-        "p90": 89.8,
+        "p10": 91.6,
+        "median": 91.6,
+        "p90": 91.7,
         "area_m2": 0.2
       },
       "atlas_px": 1024,

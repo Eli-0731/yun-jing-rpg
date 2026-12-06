@@ -66,7 +66,29 @@ def wash_stone_mat():
     g.link(color, color_in)
     stone_grain(m, (.04, .038, .034), (.46, .44, .4), amount=.4, size=1.1)        # close up: specks, fine pits, a grainy bump
     # photo-scanned flat grey river rock (ambientCG Rock020, CC0): the real light / dark, relief and roughness of a river stone
-    photo_stone(m, 'Rock020', .9, contrast=1.4, bump=.8, bump_dist=.006, edge_dim=.8, ground=.6)
+    photo_stone(m, 'Rock020', .9, contrast=1.05, bump=.8, bump_dist=.006, edge_dim=.8, ground=.6, sat=.6)
+    # v002 (core polish for #157): warmer brown-grey like the three-view, moss climbing the lower half of the sides in streaks,
+    # and the washing place in the middle of the top clearly wet (darker, glossy)
+    g = tm.G(m)
+    color_in = g.n['OUT_COLOR'].inputs[0]; rough_in = g.n['OUT_ROUGH'].inputs[0]
+    color = color_in.links[0].from_socket; rough = rough_in.links[0].from_socket
+    pos = g.geo('Position'); sp = g.node('ShaderNodeSeparateXYZ'); g.link(pos, sp.inputs[0]); z = sp.outputs['Z']
+    color = g.vmath('MULTIPLY', color, (1.1, 1.0, .84))
+    streak = g.noise(g.vmath('MULTIPLY', pos, (7., 7., 2.2)), 1., 3, .6)
+    reach = g.maprange(streak, .3, .7, .08, .30)
+    moss = g.math('MULTIPLY', g.maprange(g.math('SUBTRACT', reach, z), 0., .07), g.maprange(g.noise(pos, 14., 3, .6), .3, .6, .65, 1.))
+    green = g.ramp(g.noise(pos, 60., 2, .6), [(.25, (.07, .09, .02)), (.55, (.17, .21, .05)), (.85, (.32, .34, .09))])
+    color = g.mix(moss, color, green)
+    # the wet patch: on the top, an ellipse from in front of the basin to the middle (the 'wash' attribute stays in the base layer)
+    ex = g.math('DIVIDE', g.math('SUBTRACT', sp.outputs['X'], -.02), .42); ey = g.math('DIVIDE', g.math('SUBTRACT', sp.outputs['Y'], -.12), .26)
+    ell = g.math('ADD', g.math('MULTIPLY', ex, ex), g.math('MULTIPLY', ey, ey))
+    edge = g.math('ADD', ell, g.maprange(g.noise(pos, 3.5, 3, .6), .3, .7, -.35, .35))
+    wet = g.math('MULTIPLY', g.maprange(edge, 1., .55), g.maprange(z, SH - .05, SH - .015))
+    wet = g.math('MULTIPLY', wet, g.maprange(g.noise(g.vmath('MULTIPLY', pos, (1., 1.6, 1.)), 5., 3, .62), .38, .5, .45, 1.))   # thin sheets
+    color = g.mix(g.math('MULTIPLY', wet, .85), color, g.vmath('MULTIPLY', color, (.36, .34, .31)))
+    rough = g.math('ADD', g.math('MULTIPLY', rough, g.math('SUBTRACT', 1., wet)), g.math('MULTIPLY', wet, .14))
+    rough = g.math('ADD', g.math('MULTIPLY', rough, g.math('SUBTRACT', 1., moss)), g.math('MULTIPLY', moss, .9))
+    g.link(color, color_in); g.link(rough, rough_in)
     return m
 
 
@@ -309,7 +331,7 @@ NOTES = {
 
 
 def register(ASSETS):
-    common = dict(kind='wt01', palette=palette, tex=1024, ver='v001', ref='WT01/WT01-cand-1', slot='A1_QingxiVillage_WashingStone', minTier='standard', clamp_max=.075,
+    common = dict(kind='wt01', palette=palette, tex=1024, ver='v002', ref='WT01/WT01-cand-1', slot='A1_QingxiVillage_WashingStone', minTier='standard', clamp_max=.075,
                   atlases={'Main': ['Main', 'Wood', 'Stone', 'Detail_Small']}, origin='footprint centre, z = 0 on the bank; -Y faces the water',
                   based_on='three-view WT01 (cand-1); materials (cr_mats stone, vh_wood, mk_mats bamboo) from art/source/village-houses-b/ (Josh)',
                   method='procedural mesh construction (art/source/a1-yard-props-c/wt01.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas')
