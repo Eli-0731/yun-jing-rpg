@@ -1,0 +1,196 @@
+{
+  "asset": "H26_HerbFarmer",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -3.3857,
+          -2.34,
+          0.0
+        ],
+        "max": [
+          3.3857,
+          2.34,
+          4.8952
+        ],
+        "box_m": [
+          [
+            -3.5,
+            -2.5,
+            0.0
+          ],
+          [
+            3.5,
+            2.5,
+            6.0
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 0.01006
+      }
+    },
+    {
+      "check": "ridge_along_front",
+      "pass": true,
+      "detail": {
+        "ridge_top_m": [
+          4.77,
+          4.768,
+          4.77
+        ]
+      }
+    },
+    {
+      "check": "back_eave_overhang_about_1m",
+      "pass": true,
+      "detail": {
+        "back_eave_y_m": 2.28,
+        "back_wall_y_m": 1.3
+      }
+    },
+    {
+      "check": "front_door",
+      "pass": true,
+      "detail": {
+        "door_y_m": -1.227
+      }
+    },
+    {
+      "check": "porch_roof_over_door",
+      "pass": true,
+      "detail": {
+        "porch_top_m": 2.795
+      }
+    },
+    {
+      "check": "gable_trellis",
+      "pass": true,
+      "detail": {
+        "trellis_x_m": -3.079
+      }
+    },
+    {
+      "check": "no_holes_in_roof",
+      "pass": true,
+      "detail": {
+        "low_points": []
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 145862,
+          "LOD1": 72930,
+          "LOD2": 21422
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.147,
+        "per_group": {
+          "Main": {
+            "LOD0": 11552,
+            "LOD1": 5776,
+            "LOD2": 1732
+          },
+          "Wood": {
+            "LOD0": 18180,
+            "LOD1": 9090,
+            "LOD2": 2727
+          },
+          "Stone": {
+            "LOD0": 38076,
+            "LOD1": 19037,
+            "LOD2": 5711
+          },
+          "Detail_Small": {
+            "LOD0": 54598,
+            "LOD1": 27299,
+            "LOD2": 8188
+          },
+          "Roof": {
+            "LOD0": 23456,
+            "LOD1": 11728,
+            "LOD2": 3064
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          6.7714,
+          4.68,
+          4.8952
+        ],
+        "blend_dims_m": [
+          6.7714,
+          4.68,
+          4.8952
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 4e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "H26_HerbFarmer.001",
+        "H26_HerbFarmer_Collision.001",
+        "H26_HerbFarmer_Detail_Small_LOD0.001",
+        "H26_HerbFarmer_Detail_Small_LOD1.001",
+        "H26_HerbFarmer_Detail_Small_LOD2.001",
+        "H26_HerbFarmer_LOD0.001",
+        "H26_HerbFarmer_LOD1.001",
+        "H26_HerbFarmer_LOD2.001",
+        "Socket_Door.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {
+        "Socket_Door.001": [
+          0.55,
+          -1.45,
+          0.3
+        ]
+      }
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": "collision mesh present"
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 20390684
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 772,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}

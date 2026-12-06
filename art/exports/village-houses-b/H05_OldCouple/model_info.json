@@ -1,0 +1,362 @@
+{
+  "asset": "H05_OldCouple",
+  "version": "v002",
+  "minTier": "standard",
+  "detailObjects": [
+    "H05_OldCouple_Detail_Small"
+  ],
+  "name_zh": "青溪民居 H05 廣場東北老夫婦",
+  "slot": "A1_QingxiVillage_House",
+  "note": "青溪村 H05 廣場東北老夫婦（工作包 2026-12-01 B 批）：8 × 6 m 地塊，一層矮屋，屋脊順長邊（N1 無遮擋）。背面一扇格窗、窗右玉米與辣椒、木架圓木陶罐、花叢，西端低矮瓦披簷＋木架陶罐（N1）；正面雙扇木門、兩根圓木柱瓦木棚掛竹燈籠（工作包 P4 文字）、紫粉花叢盆栽、石凳。竹叢屬環境，不在這件裡；燈籠不發光。屋頂接合同 H08（qx_roof.py），瓦用 QX2_RoofTiles。碰撞：屋體、門階、棚柱、木架、盆罐、石凳、柴架。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 200023,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 4
+    },
+    "LOD1": {
+      "triangles": 100010,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 4
+    },
+    "LOD2": {
+      "triangles": 29543,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 4
+    }
+  },
+  "texture_resolution_px": {
+    "H05_OldCouple_BaseColor.png": [
+      4096,
+      4096
+    ],
+    "H05_OldCouple_Metallic.png": [
+      4096,
+      4096
+    ],
+    "H05_OldCouple_MetallicSmoothness.png": [
+      4096,
+      4096
+    ],
+    "H05_OldCouple_Normal.png": [
+      4096,
+      4096
+    ],
+    "H05_OldCouple_Roughness.png": [
+      4096,
+      4096
+    ],
+    "H05_OldCouple_Stone_BaseColor.png": [
+      2048,
+      2048
+    ],
+    "H05_OldCouple_Stone_Metallic.png": [
+      2048,
+      2048
+    ],
+    "H05_OldCouple_Stone_MetallicSmoothness.png": [
+      2048,
+      2048
+    ],
+    "H05_OldCouple_Stone_Normal.png": [
+      2048,
+      2048
+    ],
+    "H05_OldCouple_Stone_Roughness.png": [
+      2048,
+      2048
+    ],
+    "H05_OldCouple_Wood_BaseColor.png": [
+      4096,
+      4096
+    ],
+    "H05_OldCouple_Wood_Metallic.png": [
+      4096,
+      4096
+    ],
+    "H05_OldCouple_Wood_MetallicSmoothness.png": [
+      4096,
+      4096
+    ],
+    "H05_OldCouple_Wood_Normal.png": [
+      4096,
+      4096
+    ],
+    "H05_OldCouple_Wood_Roughness.png": [
+      4096,
+      4096
+    ],
+    "QX3_RoofTiles_BaseColor.png": [
+      1024,
+      1024
+    ],
+    "QX3_RoofTiles_MetallicSmoothness.png": [
+      1024,
+      1024
+    ],
+    "QX3_RoofTiles_Normal.png": [
+      1024,
+      1024
+    ],
+    "QX3_RoofTiles_Roughness.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "centre of the lot at ground level, front (the placement plan's red edge) -Y",
+  "dimensions_m": [
+    7.7752,
+    5.8311,
+    4.5552
+  ],
+  "bounds_min_m": [
+    -3.8756,
+    -2.8751,
+    0.0
+  ],
+  "bounds_max_m": [
+    3.8996,
+    2.956,
+    4.5552
+  ],
+  "size_limit_m": [
+    8.0,
+    6.0,
+    6.0
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        7.7752,
+        5.8151,
+        4.5552
+      ],
+      "min": [
+        -3.8756,
+        -2.8751,
+        0.0
+      ],
+      "max": [
+        3.8996,
+        2.94,
+        4.5552
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        7.3726,
+        5.6568,
+        2.3251
+      ],
+      "min": [
+        -3.7527,
+        -2.7009,
+        0.0
+      ],
+      "max": [
+        3.62,
+        2.956,
+        2.3251
+      ]
+    }
+  },
+  "lods": {
+    "Main": {
+      "LOD0": 20756,
+      "LOD1": 10378,
+      "LOD2": 3112
+    },
+    "Wood": {
+      "LOD0": 27312,
+      "LOD1": 13656,
+      "LOD2": 4096
+    },
+    "Stone": {
+      "LOD0": 40167,
+      "LOD1": 20083,
+      "LOD2": 6025
+    },
+    "Detail_Small": {
+      "LOD0": 85084,
+      "LOD1": 42541,
+      "LOD2": 12762
+    },
+    "Roof": {
+      "LOD0": 26704,
+      "LOD1": 13352,
+      "LOD2": 3548
+    }
+  },
+  "lod_totals": {
+    "LOD0": 200023,
+    "LOD1": 100010,
+    "LOD2": 29543
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_H05_OldCouple_Main",
+    "M_H05_OldCouple_RoofTiles",
+    "M_H05_OldCouple_Stone",
+    "M_H05_OldCouple_Wood"
+  ],
+  "textures": [
+    "H05_OldCouple_BaseColor.png",
+    "H05_OldCouple_Metallic.png",
+    "H05_OldCouple_MetallicSmoothness.png",
+    "H05_OldCouple_Normal.png",
+    "H05_OldCouple_Roughness.png",
+    "H05_OldCouple_Stone_BaseColor.png",
+    "H05_OldCouple_Stone_Metallic.png",
+    "H05_OldCouple_Stone_MetallicSmoothness.png",
+    "H05_OldCouple_Stone_Normal.png",
+    "H05_OldCouple_Stone_Roughness.png",
+    "H05_OldCouple_Wood_BaseColor.png",
+    "H05_OldCouple_Wood_Metallic.png",
+    "H05_OldCouple_Wood_MetallicSmoothness.png",
+    "H05_OldCouple_Wood_Normal.png",
+    "H05_OldCouple_Wood_Roughness.png",
+    "QX3_RoofTiles_BaseColor.png",
+    "QX3_RoofTiles_MetallicSmoothness.png",
+    "QX3_RoofTiles_Normal.png",
+    "QX3_RoofTiles_Roughness.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_size_px_per_atlas": {
+    "Main": 4096,
+    "Stone": 2048,
+    "Wood": 4096
+  },
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_H05_OldCouple_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "H05_OldCouple_BaseColor.png",
+        "Normal": "H05_OldCouple_Normal.png",
+        "MetallicSmoothness": "H05_OldCouple_MetallicSmoothness.png"
+      },
+      "M_H05_OldCouple_RoofTiles": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "QX3_RoofTiles_BaseColor.png",
+        "Normal": "QX3_RoofTiles_Normal.png",
+        "MetallicSmoothness": "QX3_RoofTiles_MetallicSmoothness.png",
+        "uv": "own (tile cells)"
+      },
+      "M_H05_OldCouple_Stone": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "H05_OldCouple_Stone_BaseColor.png",
+        "Normal": "H05_OldCouple_Stone_Normal.png",
+        "MetallicSmoothness": "H05_OldCouple_Stone_MetallicSmoothness.png"
+      },
+      "M_H05_OldCouple_Wood": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "H05_OldCouple_Wood_BaseColor.png",
+        "Normal": "H05_OldCouple_Wood_Normal.png",
+        "MetallicSmoothness": "H05_OldCouple_Wood_MetallicSmoothness.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "H05_OldCouple_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": true,
+  "sockets_blender_xyz": {
+    "Socket_Door": [
+      1.35,
+      -1.5,
+      0.3
+    ]
+  },
+  "sockets_fbx_reimport_xyz": {
+    "Socket_Door.001": [
+      1.35,
+      -1.5,
+      0.3
+    ]
+  },
+  "fbx_objects": [
+    "H05_OldCouple.001",
+    "H05_OldCouple_Collision.001",
+    "H05_OldCouple_Detail_Small_LOD0.001",
+    "H05_OldCouple_Detail_Small_LOD1.001",
+    "H05_OldCouple_Detail_Small_LOD2.001",
+    "H05_OldCouple_LOD0.001",
+    "H05_OldCouple_LOD1.001",
+    "H05_OldCouple_LOD2.001",
+    "Socket_Door.001"
+  ],
+  "glb": "H05_OldCouple_v002.glb",
+  "interface": {
+    "ridge_m": [
+      4.501,
+      4.502,
+      4.503
+    ]
+  },
+  "modeling_method": "procedural mesh construction (art/source/village-houses-b/qx_h05.py on qx_h02.py, qx_h04.py, qx_house.py, qx_roof.py, vh_roof.py); procedural shaders baked to three atlases (Main 4096, Stone 2048, Wood 4096); roof tiles on the shared 1024 QX tile texture, lighter set QX2_RoofTiles (QX_Shared)",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": {
+        "p10": 254.9,
+        "median": 327.5,
+        "p90": 502.2,
+        "area_m2": 49.4
+      },
+      "inside_or_covered": {
+        "p10": 14.8,
+        "median": 60.6,
+        "p90": 123.7,
+        "area_m2": 168.7
+      },
+      "atlas_px": 4096,
+      "style_spec_target": "256 px/m for buildings"
+    },
+    "Stone": {
+      "visible": {
+        "p10": 191.8,
+        "median": 264.9,
+        "p90": 271.4,
+        "area_m2": 29.3
+      },
+      "inside_or_covered": {
+        "p10": 19.2,
+        "median": 55.1,
+        "p90": 188.7,
+        "area_m2": 65.7
+      },
+      "atlas_px": 2048,
+      "style_spec_target": "256 px/m for buildings"
+    },
+    "Wood": {
+      "visible": {
+        "p10": 271.0,
+        "median": 321.2,
+        "p90": 326.4,
+        "area_m2": 69.0
+      },
+      "inside_or_covered": {
+        "p10": 10.0,
+        "median": 53.7,
+        "p90": 120.5,
+        "area_m2": 138.3
+      },
+      "atlas_px": 4096,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": [
+    19694,
+    57002
+  ],
+  "reference": "art/references/H05/ (AI three-view, Codex image_gen; proportions from the work pack)",
+  "unity_import_verified": "see artifacts/village-houses-unity/ (local Unity batch check, not committed)",
+  "based_on": "new house (work pack 2026-12-01 A1 16 houses); materials, walls and props shared with VL01-05 and VH01-05"
+}
