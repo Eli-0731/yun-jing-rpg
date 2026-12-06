@@ -23,7 +23,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      # 12/01：倉庫大檔已有好幾 GB，整包下載會超過 15 分鐘被取消，也很吃 LFS 額度。
+      # 改成不下載大檔，只檢查每個 LFS 指標檔格式正確、該走 LFS 的檔案沒有被直接提交。
       - uses: actions/checkout@v4
         with:
-          lfs: true
-      - run: git lfs fsck
+          lfs: false
+      - run: git lfs fsck --pointers

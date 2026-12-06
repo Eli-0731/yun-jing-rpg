@@ -1,0 +1,174 @@
+{
+  "asset": "ST01_Radish_B",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "白蘿蔔 B",
+  "slot": "A1_QingxiVillage_StallGoods",
+  "note": "白蘿蔔（4 個；概念圖 3 攤上的蔬菜）：形狀的起伏做在幾何上（南瓜的瓣、白菜一片片的葉、竹筍一層層的殼、蔥一根根），大小放得進 BK01 提籃或大圓籃，也可以直接放在 MS01 桌面。原點在底部中心。沒有碰撞。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 3284,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 1642,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 492,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "texture_resolution_px": {
+    "ST01_Radish_B_BaseColor.png": [
+      1024,
+      1024
+    ],
+    "ST01_Radish_B_Metallic.png": [
+      1024,
+      1024
+    ],
+    "ST01_Radish_B_MetallicSmoothness.png": [
+      1024,
+      1024
+    ],
+    "ST01_Radish_B_Normal.png": [
+      1024,
+      1024
+    ],
+    "ST01_Radish_B_Roughness.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom centre (z = 0 at the lowest point), front -Y",
+  "dimensions_m": [
+    0.4492,
+    0.2939,
+    0.1256
+  ],
+  "bounds_min_m": [
+    -0.2963,
+    -0.1468,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.1529,
+    0.1471,
+    0.1256
+  ],
+  "size_limit_m": [
+    0.62,
+    0.62,
+    0.5
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        0.4492,
+        0.2939,
+        0.1256
+      ],
+      "min": [
+        -0.2963,
+        -0.1468,
+        0.0
+      ],
+      "max": [
+        0.1529,
+        0.1471,
+        0.1256
+      ]
+    }
+  },
+  "lods": {
+    "Main": {
+      "LOD0": 3284,
+      "LOD1": 1642,
+      "LOD2": 492
+    }
+  },
+  "lod_totals": {
+    "LOD0": 3284,
+    "LOD1": 1642,
+    "LOD2": 492
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_ST01_Radish_B_Main"
+  ],
+  "textures": [
+    "ST01_Radish_B_BaseColor.png",
+    "ST01_Radish_B_Metallic.png",
+    "ST01_Radish_B_MetallicSmoothness.png",
+    "ST01_Radish_B_Normal.png",
+    "ST01_Radish_B_Roughness.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_size_px_per_atlas": {
+    "Main": 1024
+  },
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_ST01_Radish_B_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "ST01_Radish_B_BaseColor.png",
+        "Normal": "ST01_Radish_B_Normal.png",
+        "MetallicSmoothness": "ST01_Radish_B_MetallicSmoothness.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "ST01_Radish_B_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": false,
+  "sockets_blender_xyz": {},
+  "sockets_fbx_reimport_xyz": {},
+  "fbx_objects": [
+    "ST01_Radish_B.001",
+    "ST01_Radish_B_LOD0.001",
+    "ST01_Radish_B_LOD1.001",
+    "ST01_Radish_B_LOD2.001"
+  ],
+  "glb": "ST01_Radish_B_v001.glb",
+  "interface": {
+    "dims_m": [
+      0.449,
+      0.294,
+      0.126
+    ],
+    "kind": "radish",
+    "items": 4
+  },
+  "modeling_method": "procedural mesh construction (art/source/village-houses-b/st_goods.py, veg); procedural shaders baked to one 1024 atlas (Main), one material",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": null,
+      "inside_or_covered": {
+        "p10": 989.2,
+        "median": 1282.3,
+        "p90": 1403.3,
+        "area_m2": 0.3
+      },
+      "atlas_px": 1024,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": null,
+  "reference": "art/references/ST01-stall-goods/ (crops of A1_concept_3_landmark stall goods; the older art/references/ST01/ is the mountain-city street furniture set)",
+  "unity_import_verified": "see artifacts/village-houses-unity/ (local Unity batch check, not committed)",
+  "based_on": "new piece (work pack 2026-11-28 ST01)"
+}
