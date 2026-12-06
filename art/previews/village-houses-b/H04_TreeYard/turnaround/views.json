@@ -1,6 +1,6 @@
 {
   "asset": "H04_TreeYard",
-  "source": "art/source/village-houses-b/blend/H04_TreeYard_v002.blend",
+  "source": "art/source/village-houses-b/blend/H04_TreeYard_v003.blend",
   "same_geometry": true,
   "render_of": "exported LOD0 with baked textures",
   "views": [
@@ -13,7 +13,7 @@
       ],
       "camera_location": [
         -0.0723,
-        -31.9315,
+        -31.9321,
         2.5673
       ],
       "projection": "orthographic",
@@ -27,8 +27,8 @@
         0
       ],
       "camera_location": [
-        31.9502,
-        0.091,
+        31.9506,
+        0.0908,
         2.5673
       ],
       "projection": "orthographic",
@@ -43,7 +43,7 @@
       ],
       "camera_location": [
         -0.0723,
-        32.1135,
+        32.1137,
         2.5673
       ],
       "projection": "orthographic",
@@ -57,8 +57,8 @@
         0
       ],
       "camera_location": [
-        -32.0948,
-        0.091,
+        -32.0952,
+        0.0908,
         2.5673
       ],
       "projection": "orthographic",
@@ -72,9 +72,9 @@
         0.45
       ],
       "camera_location": [
-        21.505,
-        -21.4863,
-        12.2771
+        21.5053,
+        -21.4868,
+        12.2772
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -87,9 +87,9 @@
         0.45
       ],
       "camera_location": [
-        21.505,
-        21.6683,
-        12.2771
+        21.5053,
+        21.6684,
+        12.2772
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -102,9 +102,9 @@
         0.45
       ],
       "camera_location": [
-        -21.6496,
-        21.6683,
-        12.2771
+        -21.6499,
+        21.6684,
+        12.2772
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -117,9 +117,9 @@
         0.45
       ],
       "camera_location": [
-        -21.6496,
-        -21.4863,
-        12.2771
+        -21.6499,
+        -21.4868,
+        12.2772
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -133,8 +133,8 @@
       ],
       "camera_location": [
         -0.0723,
-        0.091,
-        34.5898
+        0.0908,
+        34.5902
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -148,8 +148,8 @@
       ],
       "camera_location": [
         -0.0723,
-        -22.5523,
-        25.2106
+        -22.5528,
+        25.2109
       ],
       "projection": "orthographic",
       "framing_checked": true

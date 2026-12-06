@@ -65,6 +65,20 @@ import qx_h19
 qx_h19.register(ASSETS)      # H19 (batch B, after qx_h17)
 import qx_h20
 qx_h20.register(ASSETS)      # H20 (batch B, after qx_h19)
+import qx_h09
+qx_h09.register(ASSETS)      # H09 (batch A, after the B batch)
+import qx_h11
+qx_h11.register(ASSETS)      # H11 (batch A, after qx_h09)
+import qx_h12
+qx_h12.register(ASSETS)      # H12 (batch A, after qx_h11)
+import qx_h13
+qx_h13.register(ASSETS)      # H13 (batch A, after qx_h12)
+import qx_h21
+qx_h21.register(ASSETS)      # H21 (batch A, after qx_h13)
+import qx_h24
+qx_h24.register(ASSETS)      # H24 (batch A, after qx_h21)
+import qx_h26
+qx_h26.register(ASSETS)      # H26 (batch A, after qx_h24)
 yp_more.register(ASSETS)     # YP08 corn, garlic, hats, sieves # YP08 (work pack 2026-11-28 B-150h batch C, hanging strings)
 
 
@@ -533,6 +547,13 @@ from qx_h16 import qx_checks as qxh16_checks   # noqa: F401
 from qx_h17 import qx_checks as qxh17_checks   # noqa: F401
 from qx_h19 import qx_checks as qxh19_checks   # noqa: F401
 from qx_h20 import qx_checks as qxh20_checks   # noqa: F401
+from qx_h09 import qx_checks as qxh09_checks   # noqa: F401
+from qx_h11 import qx_checks as qxh11_checks   # noqa: F401
+from qx_h12 import qx_checks as qxh12_checks   # noqa: F401
+from qx_h13 import qx_checks as qxh13_checks   # noqa: F401
+from qx_h21 import qx_checks as qxh21_checks   # noqa: F401
+from qx_h24 import qx_checks as qxh24_checks   # noqa: F401
+from qx_h26 import qx_checks as qxh26_checks   # noqa: F401
 
 
 def spec_checks(aid, check):

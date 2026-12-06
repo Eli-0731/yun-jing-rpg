@@ -64,10 +64,10 @@ namespace YunJing.Editor
         static string Repo => Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", ".."));
         static readonly string[] RoadKit = { "PS", "BS", "FS", "RI", "FE", "BT" };
         static bool Road(string id) => RoadKit.Any(k => id.StartsWith(k));
-        static bool Qx(string id) => id.StartsWith("H08_") || id.StartsWith("H04_") || id.StartsWith("H02_") || id.StartsWith("H05_") || id.StartsWith("H25_") || id.StartsWith("H16_") || id.StartsWith("H17_") || id.StartsWith("H19_") || id.StartsWith("H20_");
+        static bool Qx(string id) => id.StartsWith("H08_") || id.StartsWith("H04_") || id.StartsWith("H02_") || id.StartsWith("H05_") || id.StartsWith("H25_") || id.StartsWith("H16_") || id.StartsWith("H17_") || id.StartsWith("H19_") || id.StartsWith("H20_") || id.StartsWith("H09_") || id.StartsWith("H11_") || id.StartsWith("H12_") || id.StartsWith("H13_") || id.StartsWith("H21_") || id.StartsWith("H24_") || id.StartsWith("H26_");
         static string Exports(string id) => Path.Combine(Repo, "art", "exports", Road(id) ? "roadside-landmarks-b" : id.StartsWith("RS") ? "village-reskin-b" : "village-houses-b");
         static string Out => Path.Combine(Repo, "artifacts", "village-houses-unity");
-        static readonly string[] Wanted = { "VL01_LongEmptyHouse", "VL02_MovedInHouse", "VL03_HalfCollapsedHouse", "VL04_DiligentFamilyHouse", "VL05_ElderlyCoupleHouse", "VH01_TwoStoreyHouse", "VH02_LCourtyardHouse", "VH03_NarrowCottage", "VH04_StreetShop", "VH04_StreetShop_B", "VH04_StreetShop_C", "VH05_YardHouse_A", "VH05_YardHouse_B", "H08_Lane1", "H04_TreeYard", "H02_SquareWest", "H05_OldCouple", "H25_NorthEastYard", "H16_NorthRoad1", "H17_NorthRoad2", "H19_CreekHunter", "H20_CreekFisher", "FG01_ForgeShed", "RS01_TownInn", "RS02_Blacksmith", "RS02_MaterialShop", "RS03_SectGate", "LT01_VillageStoneLantern", "MS01_ClothStall_A", "MS01_ClothStall_B", "MS01_ClothStall_C", "MS01_ClothStall_D", "MS01_ClothStall_E", "MS01_ClothStall_F", "MS01_ClothStall_G", "MS01_ClothStall_H", "MS02_TimberStall_A", "MS02_TimberStall_B", "MS02_TimberStall_C", "YP08_ChiliString_A", "YP08_ChiliString_B", "YP08_ChiliString_C", "YP08_ChiliString_D", "YP08_ChiliString_E", "YP08_ChiliString_F", "YP08_ChiliString_G", "YP08_ChiliString_H", "YP08_CornBunch_A", "YP08_CornBunch_B", "YP08_CornBunch_C", "YP08_CornBunch_D", "YP08_CornBunch_E", "YP08_CornBunch_F", "YP08_GarlicString_A", "YP08_GarlicString_B", "YP08_GarlicString_C", "YP08_GarlicString_D", "YP08_GarlicString_E", "YP08_BambooHat_A", "YP08_BambooHat_B", "YP08_BambooHat_C", "YP08_BambooHat_D", "YP08_BambooHat_E", "YP08_Sieve_A", "YP08_Sieve_B", "YP08_Sieve_C", "YP08_Sieve_D", "YP08_Sieve_E", "YP08_Sieve_F", "YP08_HerbBundle_A", "YP08_HerbBundle_B", "YP08_HerbBundle_C", "YP08_HerbBundle_D", "YP08_HerbBundle_E", "BK01_CarryBasket_A", "BK01_CarryBasket_B", "BK01_CarryBasket_C", "BK01_CarryBasket_D", "BK01_CarryBasket_E", "BK01_CarryBasket_F", "BK01_CarryBasket_G", "BK01_CarryBasket_H", "BK01_CarryBasket_I", "BK01_CarryBasket_J", "BK01_RoundBasket_A", "BK01_RoundBasket_B", "BK01_RoundBasket_C", "BK01_RoundBasket_D", "BK01_RoundBasket_E", "BK01_RoundBasket_F", "BK01_RoundBasket_G", "BK01_RoundBasket_H", "BK01_RoundBasket_I", "BK01_RoundBasket_J", "BK01_ShallowTray_A", "BK01_ShallowTray_B", "BK01_ShallowTray_C", "BK01_ShallowTray_D", "BK01_ShallowTray_E", "BK01_ShallowTray_F", "BK01_ShallowTray_G", "BK01_ShallowTray_H", "BK01_ShallowTray_I", "BK01_ShallowTray_J", "ST01_Beans_A", "ST01_Beans_B", "ST01_Beans_C", "ST01_Beans_D", "ST01_Beans_E", "ST01_Beans_F", "ST01_Beans_G", "ST01_Beans_H", "ST01_Rice_A", "ST01_Rice_B", "ST01_Rice_C", "ST01_Rice_D", "ST01_ChiliTray_A", "ST01_ChiliTray_B", "ST01_ChiliTray_C", "ST01_ChiliTray_D", "ST01_Herb_A", "ST01_Herb_B", "ST01_Herb_C", "ST01_Herb_D", "ST01_Herb_E", "ST01_Herb_F", "ST01_Herb_G", "ST01_Herb_H", "ST01_Herb_I", "ST01_Herb_J", "ST01_Cabbage_A", "ST01_Cabbage_B", "ST01_Radish_A", "ST01_Radish_B", "ST01_Eggplant_A", "ST01_Eggplant_B", "ST01_Pumpkin_A", "ST01_Pumpkin_B", "ST01_Gourd_A", "ST01_Scallion_A", "ST01_Scallion_B", "ST01_BambooShoot_A", "ST01_BambooShoot_B", "ST01_SweetPotato_A", "YP02_DryingRack_A", "YP02_DryingRack_B", "YP02_DryingRack_C", "YP02_DryingRack_D", "YP02_DryingRack_E", "YP02_DryingRack_F", "YP02_DryingRack_G", "YP02_DryingRack_H",
+        static readonly string[] Wanted = { "VL01_LongEmptyHouse", "VL02_MovedInHouse", "VL03_HalfCollapsedHouse", "VL04_DiligentFamilyHouse", "VL05_ElderlyCoupleHouse", "VH01_TwoStoreyHouse", "VH02_LCourtyardHouse", "VH03_NarrowCottage", "VH04_StreetShop", "VH04_StreetShop_B", "VH04_StreetShop_C", "VH05_YardHouse_A", "VH05_YardHouse_B", "H08_Lane1", "H04_TreeYard", "H02_SquareWest", "H05_OldCouple", "H25_NorthEastYard", "H16_NorthRoad1", "H17_NorthRoad2", "H19_CreekHunter", "H20_CreekFisher", "H09_Lane2", "H11_Lane4", "H12_Lane5", "H13_Lane6", "H21_RoadWest1", "H24_RoadEast2", "H26_HerbFarmer", "FG01_ForgeShed", "RS01_TownInn", "RS02_Blacksmith", "RS02_MaterialShop", "RS03_SectGate", "LT01_VillageStoneLantern", "MS01_ClothStall_A", "MS01_ClothStall_B", "MS01_ClothStall_C", "MS01_ClothStall_D", "MS01_ClothStall_E", "MS01_ClothStall_F", "MS01_ClothStall_G", "MS01_ClothStall_H", "MS02_TimberStall_A", "MS02_TimberStall_B", "MS02_TimberStall_C", "YP08_ChiliString_A", "YP08_ChiliString_B", "YP08_ChiliString_C", "YP08_ChiliString_D", "YP08_ChiliString_E", "YP08_ChiliString_F", "YP08_ChiliString_G", "YP08_ChiliString_H", "YP08_CornBunch_A", "YP08_CornBunch_B", "YP08_CornBunch_C", "YP08_CornBunch_D", "YP08_CornBunch_E", "YP08_CornBunch_F", "YP08_GarlicString_A", "YP08_GarlicString_B", "YP08_GarlicString_C", "YP08_GarlicString_D", "YP08_GarlicString_E", "YP08_BambooHat_A", "YP08_BambooHat_B", "YP08_BambooHat_C", "YP08_BambooHat_D", "YP08_BambooHat_E", "YP08_Sieve_A", "YP08_Sieve_B", "YP08_Sieve_C", "YP08_Sieve_D", "YP08_Sieve_E", "YP08_Sieve_F", "YP08_HerbBundle_A", "YP08_HerbBundle_B", "YP08_HerbBundle_C", "YP08_HerbBundle_D", "YP08_HerbBundle_E", "BK01_CarryBasket_A", "BK01_CarryBasket_B", "BK01_CarryBasket_C", "BK01_CarryBasket_D", "BK01_CarryBasket_E", "BK01_CarryBasket_F", "BK01_CarryBasket_G", "BK01_CarryBasket_H", "BK01_CarryBasket_I", "BK01_CarryBasket_J", "BK01_RoundBasket_A", "BK01_RoundBasket_B", "BK01_RoundBasket_C", "BK01_RoundBasket_D", "BK01_RoundBasket_E", "BK01_RoundBasket_F", "BK01_RoundBasket_G", "BK01_RoundBasket_H", "BK01_RoundBasket_I", "BK01_RoundBasket_J", "BK01_ShallowTray_A", "BK01_ShallowTray_B", "BK01_ShallowTray_C", "BK01_ShallowTray_D", "BK01_ShallowTray_E", "BK01_ShallowTray_F", "BK01_ShallowTray_G", "BK01_ShallowTray_H", "BK01_ShallowTray_I", "BK01_ShallowTray_J", "ST01_Beans_A", "ST01_Beans_B", "ST01_Beans_C", "ST01_Beans_D", "ST01_Beans_E", "ST01_Beans_F", "ST01_Beans_G", "ST01_Beans_H", "ST01_Rice_A", "ST01_Rice_B", "ST01_Rice_C", "ST01_Rice_D", "ST01_ChiliTray_A", "ST01_ChiliTray_B", "ST01_ChiliTray_C", "ST01_ChiliTray_D", "ST01_Herb_A", "ST01_Herb_B", "ST01_Herb_C", "ST01_Herb_D", "ST01_Herb_E", "ST01_Herb_F", "ST01_Herb_G", "ST01_Herb_H", "ST01_Herb_I", "ST01_Herb_J", "ST01_Cabbage_A", "ST01_Cabbage_B", "ST01_Radish_A", "ST01_Radish_B", "ST01_Eggplant_A", "ST01_Eggplant_B", "ST01_Pumpkin_A", "ST01_Pumpkin_B", "ST01_Gourd_A", "ST01_Scallion_A", "ST01_Scallion_B", "ST01_BambooShoot_A", "ST01_BambooShoot_B", "ST01_SweetPotato_A", "YP02_DryingRack_A", "YP02_DryingRack_B", "YP02_DryingRack_C", "YP02_DryingRack_D", "YP02_DryingRack_E", "YP02_DryingRack_F", "YP02_DryingRack_G", "YP02_DryingRack_H",
                                             "PS01_OldPostStation", "BS01_BoundaryStone", "FS01_FieldShrine", "RI04_Scarecrow_A", "RI04_Scarecrow_B", "FE04_NetRackMooring", "PS02_BrokenBridge", "BT01_OldBeaconTower" };
         static string[] Slots(string id) => id.StartsWith("LT") || id.StartsWith("MS") ? new[] { "Main" } : id.StartsWith("RS") ? new[] { "Main", "Stone", "Wood", "Tile" } : new[] { "Main", "Stone", "Wood", "RoofTiles" };
         static readonly List<string> Report = new List<string>();
@@ -157,6 +157,13 @@ namespace YunJing.Editor
                 else if (id.StartsWith("H17_")) QxH17Walks(id, foot);
                 else if (id.StartsWith("H19_")) QxH19Walks(id, foot);
                 else if (id.StartsWith("H20_")) QxH20Walks(id, foot);
+                else if (id.StartsWith("H09_")) QxH09Walks(id, foot);
+                else if (id.StartsWith("H11_")) QxH11Walks(id, foot);
+                else if (id.StartsWith("H12_")) QxH12Walks(id, foot);
+                else if (id.StartsWith("H13_")) QxH13Walks(id, foot);
+                else if (id.StartsWith("H21_")) QxH21Walks(id, foot);
+                else if (id.StartsWith("H24_")) QxH24Walks(id, foot);
+                else if (id.StartsWith("H26_")) QxH26Walks(id, foot);
                 else if (id.StartsWith("FG01")) { ForgeShedWalks(id, foot); ForgeShedGlow(id); }
                 else if (vh) { VhDoor(id, foot); VhAlong(id, foot); VhWalls(id, foot); }
                 else if (!rs) { UpTheSteps(id, foot); Walls(id, foot); }
@@ -334,7 +341,7 @@ namespace YunJing.Editor
 
         static Texture2D Tex(string id, string file) => AssetDatabase.LoadAssetAtPath<Texture2D>($"{Root}/{id}/Textures/{file}");
 
-        static string Prefix(string id, string slot) => slot == "Main" ? id : slot == "RoofTiles" ? (id.StartsWith("H04") || id.StartsWith("H02") || id.StartsWith("H05") || id.StartsWith("H25") || id.StartsWith("H16") || id.StartsWith("H17") || id.StartsWith("H19") || id.StartsWith("H20") ? "QX2_RoofTiles" : Qx(id) ? "QX_RoofTiles" : "VL_RoofTiles") : $"{id}_{slot}";
+        static string Prefix(string id, string slot) => slot == "Main" ? id : slot == "RoofTiles" ? (id.StartsWith("H04") || id.StartsWith("H02") || id.StartsWith("H05") || id.StartsWith("H25") || id.StartsWith("H16") || id.StartsWith("H17") || id.StartsWith("H19") || id.StartsWith("H20") || id.StartsWith("H09") || id.StartsWith("H11") || id.StartsWith("H12") || id.StartsWith("H13") || id.StartsWith("H21") || id.StartsWith("H24") || id.StartsWith("H26") ? "QX2_RoofTiles" : Qx(id) ? "QX_RoofTiles" : "VL_RoofTiles") : $"{id}_{slot}";
 
         static Material Mat(string id, string slot)
         {
@@ -929,6 +936,165 @@ namespace YunJing.Editor
                 ("pushed at the firewood rack", new Vector3(-1.75f, .02f, 5f), Vector3.back, 220, (p, f) => p.z > 2.09f + .2f && p.z < 2.09f + .38f && f.y < .05f),
                 ("pushed at the back wall", new Vector3(0f, .02f, 5f), Vector3.back, 220, (p, f) => p.z > 1.58f + .2f && p.z < 1.58f + .38f && f.y < .05f),
                 ("pushed at the west gable", new Vector3(-6f, .02f, 0f), Vector3.right, 220, (p, f) => p.x < -2.88f - .2f && p.x > -2.88f - .38f && f.y < .05f),
+            };
+            foreach (var t in tests)
+            {
+                cc.transform.position = o + t.start; Physics.SyncTransforms();
+                var feet = Stroll(cc, o, t.dir, t.n); var end = cc.transform.position - o;
+                Check(t.ok(end, feet), $"{id}: a walker {t.what} (end x {end.x:F2}, z {end.z:F2} m, feet {feet.x:F3}-{feet.y:F3} m)");
+            }
+            UnityEngine.Object.DestroyImmediate(cc.gameObject);
+        }
+
+        // H09 (Unity x, up, z = Blender x, z, y): closed house box x -2.88..2.88, z -1.58..1.58; door step x 0.73..1.97, z -2.03..-1.58, top 0.15;
+        // planter x -2.64..0.32, z -2.09..-1.58, 0.44 high; jar x 2.05..2.65, z -2.17..-1.58; back basket x -2.0..-1.2, z 1.58..2.15.
+        static void QxH09Walks(string id, Vector3 o)
+        {
+            Physics.SyncTransforms(); var cc = Walker();
+            var tests = new List<(string what, Vector3 start, Vector3 dir, int n, Func<Vector3, Vector2, bool> ok)>
+            {
+                ("up the door step against the closed door (feet on the 0.15 m step)", new Vector3(1.35f, .02f, -4.5f), Vector3.forward, 240, (p, f) => p.z < -1.58f - .2f && p.z > -1.58f - .38f && Mathf.Abs(p.y - .15f) < .03f),
+                ("pushed at the planter under the front window", new Vector3(-1.2f, .02f, -4.5f), Vector3.forward, 220, (p, f) => p.z < -2.09f - .2f && p.z > -2.09f - .38f && f.y < .05f),
+                ("pushed at the back basket", new Vector3(-1.6f, .02f, 5f), Vector3.back, 220, (p, f) => p.z > 2.15f + .2f && p.z < 2.15f + .38f && f.y < .05f),
+                ("pushed at the back wall", new Vector3(2f, .02f, 5f), Vector3.back, 220, (p, f) => p.z > 1.58f + .2f && p.z < 1.58f + .38f && f.y < .05f),
+                ("pushed at the east gable", new Vector3(6f, .02f, 0f), Vector3.left, 220, (p, f) => p.x > 2.88f + .2f && p.x < 2.88f + .38f && f.y < .05f),
+            };
+            foreach (var t in tests)
+            {
+                cc.transform.position = o + t.start; Physics.SyncTransforms();
+                var feet = Stroll(cc, o, t.dir, t.n); var end = cc.transform.position - o;
+                Check(t.ok(end, feet), $"{id}: a walker {t.what} (end x {end.x:F2}, z {end.z:F2} m, feet {feet.x:F3}-{feet.y:F3} m)");
+            }
+            UnityEngine.Object.DestroyImmediate(cc.gameObject);
+        }
+
+        // H11 (Unity x, up, z = Blender x, z, y): closed house box x -3.13..3.13, z -1.63..1.63; two steps x -0.75..0.75 from z -2.37, tops 0.13 / 0.28;
+        // planter boxes, pots and jars x -3.1..-1.0 and 0.6..3.08, z -2.08..-1.63; hydrangea x -3.8..-3.13, z -1.6..-0.95; back basket x -2.3..-1.5, z 1.63..2.2.
+        static void QxH11Walks(string id, Vector3 o)
+        {
+            Physics.SyncTransforms(); var cc = Walker();
+            var tests = new List<(string what, Vector3 start, Vector3 dir, int n, Func<Vector3, Vector2, bool> ok)>
+            {
+                ("up the two front steps against the closed door (feet on the 0.28 m step)", new Vector3(0f, .02f, -4.5f), Vector3.forward, 240, (p, f) => p.z < -1.63f - .2f && p.z > -1.63f - .38f && Mathf.Abs(p.y - .28f) < .03f),
+                ("pushed at the planter box under the west window", new Vector3(-1.85f, .02f, -4.5f), Vector3.forward, 220, (p, f) => p.z < -2.08f - .2f && p.z > -2.08f - .38f && f.y < .05f),
+                ("pushed at the west gable under the propped window board", new Vector3(-6f, .02f, .5f), Vector3.right, 220, (p, f) => p.x < -3.13f - .2f && p.x > -3.13f - .38f && f.y < .05f),
+                ("pushed at the back basket", new Vector3(-1.9f, .02f, 5f), Vector3.back, 220, (p, f) => p.z > 2.2f + .2f && p.z < 2.2f + .38f && f.y < .05f),
+                ("pushed at the back wall", new Vector3(.5f, .02f, 5f), Vector3.back, 220, (p, f) => p.z > 1.63f + .2f && p.z < 1.63f + .38f && f.y < .05f),
+                ("pushed at the east gable", new Vector3(6f, .02f, 0f), Vector3.left, 220, (p, f) => p.x > 3.13f + .2f && p.x < 3.13f + .38f && f.y < .05f),
+            };
+            foreach (var t in tests)
+            {
+                cc.transform.position = o + t.start; Physics.SyncTransforms();
+                var feet = Stroll(cc, o, t.dir, t.n); var end = cc.transform.position - o;
+                Check(t.ok(end, feet), $"{id}: a walker {t.what} (end x {end.x:F2}, z {end.z:F2} m, feet {feet.x:F3}-{feet.y:F3} m)");
+            }
+            UnityEngine.Object.DestroyImmediate(cc.gameObject);
+        }
+
+        // H13 (Unity x, up, z = Blender x, z, y): two-storey half-fallen house, closed box x -2.73..2.73, z -1.58..1.58 (the gap is closed too);
+        // door step x -0.37..0.87 from z -2.03, top 0.15; jar x 0.9..1.55 out to z -2.2; heap of fallen stones x 1.65..3.05, z -2.35..-1.58, 0.6 high.
+        static void QxH13Walks(string id, Vector3 o)
+        {
+            Physics.SyncTransforms(); var cc = Walker();
+            var tests = new List<(string what, Vector3 start, Vector3 dir, int n, Func<Vector3, Vector2, bool> ok)>
+            {
+                ("under the lean-to and up the door step against the closed door (feet on the 0.15 m step)", new Vector3(.25f, .02f, -4.5f), Vector3.forward, 240, (p, f) => p.z < -1.58f - .2f && p.z > -1.58f - .38f && Mathf.Abs(p.y - .15f) < .03f),
+                ("pushed at the jar by the door", new Vector3(1.22f, .02f, -4.5f), Vector3.forward, 220, (p, f) => p.z < -2.2f - .2f && p.z > -2.2f - .38f && f.y < .05f),
+                ("pushed at the heap of fallen stones (not climbing it)", new Vector3(2.4f, .02f, -4.5f), Vector3.forward, 220, (p, f) => p.z < -2.35f - .2f && p.z > -2.35f - .38f && f.y < .05f),
+                ("pushed at the west gable", new Vector3(-6f, .02f, 0f), Vector3.right, 220, (p, f) => p.x < -2.73f - .2f && p.x > -2.73f - .38f && f.y < .05f),
+                ("pushed at the east gable under the broken corner", new Vector3(6f, .02f, .5f), Vector3.left, 220, (p, f) => p.x > 2.73f + .2f && p.x < 2.73f + .38f && f.y < .05f),
+                ("pushed at the back wall", new Vector3(0f, .02f, 5f), Vector3.back, 220, (p, f) => p.z > 1.58f + .2f && p.z < 1.58f + .38f && f.y < .05f),
+            };
+            foreach (var t in tests)
+            {
+                cc.transform.position = o + t.start; Physics.SyncTransforms();
+                var feet = Stroll(cc, o, t.dir, t.n); var end = cc.transform.position - o;
+                Check(t.ok(end, feet), $"{id}: a walker {t.what} (end x {end.x:F2}, z {end.z:F2} m, feet {feet.x:F3}-{feet.y:F3} m)");
+            }
+            UnityEngine.Object.DestroyImmediate(cc.gameObject);
+        }
+
+        // H21 (Unity x, up, z = Blender x, z, y): closed house box x -3.13..3.13, z -1.63..1.63; door step x -2.67..-1.43 from z -2.08, top 0.15;
+        // woodshed x 0.8..2.75 out to z -2.3; hydrangea pots on the back x -1.85..-0.3 out to z 2.15.
+        static void QxH21Walks(string id, Vector3 o)
+        {
+            Physics.SyncTransforms(); var cc = Walker();
+            var tests = new List<(string what, Vector3 start, Vector3 dir, int n, Func<Vector3, Vector2, bool> ok)>
+            {
+                ("up the door step against the closed door (feet on the 0.15 m step)", new Vector3(-2.05f, .02f, -4.5f), Vector3.forward, 240, (p, f) => p.z < -1.63f - .2f && p.z > -1.63f - .38f && Mathf.Abs(p.y - .15f) < .03f),
+                ("pushed at the woodshed", new Vector3(1.6f, .02f, -4.5f), Vector3.forward, 220, (p, f) => p.z < -2.3f - .2f && p.z > -2.3f - .38f && f.y < .05f),
+                ("pushed at the hydrangea pots on the back", new Vector3(-1.0f, .02f, 5f), Vector3.back, 220, (p, f) => p.z > 2.15f + .2f && p.z < 2.15f + .38f && f.y < .05f),
+                ("pushed at the back wall", new Vector3(1.5f, .02f, 5f), Vector3.back, 220, (p, f) => p.z > 1.63f + .2f && p.z < 1.63f + .38f && f.y < .05f),
+                ("pushed at the west gable", new Vector3(-6f, .02f, 0f), Vector3.right, 220, (p, f) => p.x < -3.13f - .2f && p.x > -3.13f - .38f && f.y < .05f),
+                ("pushed at the east gable", new Vector3(6f, .02f, 0f), Vector3.left, 220, (p, f) => p.x > 3.13f + .2f && p.x < 3.13f + .38f && f.y < .05f),
+            };
+            foreach (var t in tests)
+            {
+                cc.transform.position = o + t.start; Physics.SyncTransforms();
+                var feet = Stroll(cc, o, t.dir, t.n); var end = cc.transform.position - o;
+                Check(t.ok(end, feet), $"{id}: a walker {t.what} (end x {end.x:F2}, z {end.z:F2} m, feet {feet.x:F3}-{feet.y:F3} m)");
+            }
+            UnityEngine.Object.DestroyImmediate(cc.gameObject);
+        }
+
+        // H24 (Unity x, up, z = Blender x, z, y): closed house box x -2.88..2.88, z -1.58..1.58; two steps x -0.8..0.7 from z -2.32, tops 0.13 / 0.28;
+        // two jars x -2.75..-1.35 out to z -2.3; a pot x -1.3..-0.8 out to z -2.07.
+        static void QxH24Walks(string id, Vector3 o)
+        {
+            Physics.SyncTransforms(); var cc = Walker();
+            var tests = new List<(string what, Vector3 start, Vector3 dir, int n, Func<Vector3, Vector2, bool> ok)>
+            {
+                ("up the two stone steps against the closed door (feet on the 0.28 m step)", new Vector3(-.05f, .02f, -4.5f), Vector3.forward, 240, (p, f) => p.z < -1.58f - .2f && p.z > -1.58f - .38f && Mathf.Abs(p.y - .28f) < .03f),
+                ("pushed at the two jars", new Vector3(-2.05f, .02f, -4.5f), Vector3.forward, 220, (p, f) => p.z < -2.3f - .2f && p.z > -2.3f - .38f && f.y < .05f),
+                ("pushed at the back wall under the window hood", new Vector3(0f, .02f, 5f), Vector3.back, 220, (p, f) => p.z > 1.58f + .2f && p.z < 1.58f + .38f && f.y < .05f),
+                ("pushed at the west gable", new Vector3(-6f, .02f, 0f), Vector3.right, 220, (p, f) => p.x < -2.88f - .2f && p.x > -2.88f - .38f && f.y < .05f),
+                ("pushed at the east gable", new Vector3(6f, .02f, 0f), Vector3.left, 220, (p, f) => p.x > 2.88f + .2f && p.x < 2.88f + .38f && f.y < .05f),
+            };
+            foreach (var t in tests)
+            {
+                cc.transform.position = o + t.start; Physics.SyncTransforms();
+                var feet = Stroll(cc, o, t.dir, t.n); var end = cc.transform.position - o;
+                Check(t.ok(end, feet), $"{id}: a walker {t.what} (end x {end.x:F2}, z {end.z:F2} m, feet {feet.x:F3}-{feet.y:F3} m)");
+            }
+            UnityEngine.Object.DestroyImmediate(cc.gameObject);
+        }
+
+        // H26 (Unity x, up, z = Blender x, z, y): closed house box x -2.88..2.88, z -1.43..1.43; door step x -0.25..1.35 from z -1.88, top 0.15;
+        // porch posts x -0.78 / 2.28 at z -2.26..-1.98; sieve x -1.95..-0.95 out to z -1.8; front trellis x -2.72..-1.98; gable trellis out to x -3.11 (z -1..1).
+        static void QxH26Walks(string id, Vector3 o)
+        {
+            Physics.SyncTransforms(); var cc = Walker();
+            var tests = new List<(string what, Vector3 start, Vector3 dir, int n, Func<Vector3, Vector2, bool> ok)>
+            {
+                ("under the porch and up the door step against the closed door (feet on the 0.15 m step)", new Vector3(.55f, .02f, -4.5f), Vector3.forward, 240, (p, f) => p.z < -1.43f - .2f && p.z > -1.43f - .38f && Mathf.Abs(p.y - .15f) < .03f),
+                ("pushed at the east porch post", new Vector3(2.28f, .02f, -4.5f), Vector3.forward, 220, (p, f) => p.z < -2.26f - .2f && p.z > -2.26f - .38f && f.y < .05f),
+                ("pushed at the sieve under the window", new Vector3(-1.45f, .02f, -4.5f), Vector3.forward, 220, (p, f) => p.z < -1.8f - .2f && p.z > -1.8f - .38f && f.y < .05f),
+                ("pushed at the back wall under the window", new Vector3(-.45f, .02f, 5f), Vector3.back, 220, (p, f) => p.z > 1.43f + .2f && p.z < 1.43f + .38f && f.y < .05f),
+                ("pushed at the trellis on the west gable", new Vector3(-6f, .02f, 0f), Vector3.right, 220, (p, f) => p.x < -3.11f - .2f && p.x > -3.11f - .38f && f.y < .05f),
+                ("pushed at the east gable", new Vector3(6f, .02f, 0f), Vector3.left, 220, (p, f) => p.x > 2.88f + .2f && p.x < 2.88f + .38f && f.y < .05f),
+            };
+            foreach (var t in tests)
+            {
+                cc.transform.position = o + t.start; Physics.SyncTransforms();
+                var feet = Stroll(cc, o, t.dir, t.n); var end = cc.transform.position - o;
+                Check(t.ok(end, feet), $"{id}: a walker {t.what} (end x {end.x:F2}, z {end.z:F2} m, feet {feet.x:F3}-{feet.y:F3} m)");
+            }
+            UnityEngine.Object.DestroyImmediate(cc.gameObject);
+        }
+
+        // H12 (Unity x, up, z = Blender x, z, y): two-storey closed house box x -3.13..3.13, z -1.58..1.58; door step x 0.01..1.29 from z -2.03, top 0.15;
+        // two jars x 1.3..2.7 out to z -2.35; pot x -3.0..-2.2 out to z -2.07; back trellis x -1.95..1.05, z 1.58..1.95. The front lean-to has no posts.
+        static void QxH12Walks(string id, Vector3 o)
+        {
+            Physics.SyncTransforms(); var cc = Walker();
+            var tests = new List<(string what, Vector3 start, Vector3 dir, int n, Func<Vector3, Vector2, bool> ok)>
+            {
+                ("under the lean-to and up the door step against the closed door (feet on the 0.15 m step)", new Vector3(.65f, .02f, -4.5f), Vector3.forward, 240, (p, f) => p.z < -1.58f - .2f && p.z > -1.58f - .38f && Mathf.Abs(p.y - .15f) < .03f),
+                ("pushed at the two jars by the door", new Vector3(2.0f, .02f, -4.5f), Vector3.forward, 220, (p, f) => p.z < -2.35f - .2f && p.z > -2.35f - .38f && f.y < .05f),
+                ("pushed at the gourd trellis on the back wall", new Vector3(-.5f, .02f, 5f), Vector3.back, 220, (p, f) => p.z > 1.95f + .2f && p.z < 1.95f + .38f && f.y < .05f),
+                ("pushed at the back wall beside the trellis", new Vector3(2.2f, .02f, 5f), Vector3.back, 220, (p, f) => p.z > 1.58f + .2f && p.z < 1.58f + .38f && f.y < .05f),
+                ("pushed at the west gable", new Vector3(-6f, .02f, 0f), Vector3.right, 220, (p, f) => p.x < -3.13f - .2f && p.x > -3.13f - .38f && f.y < .05f),
+                ("pushed at the east gable", new Vector3(6f, .02f, 0f), Vector3.left, 220, (p, f) => p.x > 3.13f + .2f && p.x < 3.13f + .38f && f.y < .05f),
             };
             foreach (var t in tests)
             {

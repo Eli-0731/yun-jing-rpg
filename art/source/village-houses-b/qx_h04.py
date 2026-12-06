@@ -475,7 +475,7 @@ def register(ASSETS):
     common = {k: v for k, v in ASSETS['H08_Lane1'].items() if k not in ('zh', 'palette', 'build', 'limit', 'box', 'ref', 'reference', 'slot_xy', 'rot_z_deg', 'note')}
     common.update(kind='qxh04', method='procedural mesh construction (art/source/village-houses-b/qx_h04.py on qx_house.py, qx_roof.py, vh_roof.py); procedural shaders baked to '
                   'three atlases (Main 4096, Stone 2048, Wood 4096); roof tiles on the shared 1024 QX tile texture, lighter set QX2_RoofTiles (QX_Shared)')
-    ASSETS['H04_TreeYard'] = dict(common, ver='v002', zh='青溪民居 H04 樹後 L 院', palette=palette, build=build, limit=(10., 7., 6.), box=((-5., -3.5, 0.), (5., 3.5, 6.)),
+    ASSETS['H04_TreeYard'] = dict(common, ver='v003', zh='青溪民居 H04 樹後 L 院', palette=palette, build=build, limit=(10., 7., 6.), box=((-5., -3.5, 0.), (5., 3.5, 6.)),
                                   ref='H04/H04-cand-2', reference='art/references/H04/ (AI three-view, Codex image_gen; proportions from the work pack)',
                                   slot_xy=(-9.68, 19.21), rot_z_deg=21.01, note=NOTE)
 

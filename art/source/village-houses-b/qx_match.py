@@ -171,7 +171,7 @@ def group_sheet(slots, V, tag, name):
     try: F = ImageFont.truetype('C:/Windows/Fonts/msjh.ttc', 24)
     except OSError: F = None
     ref = Image.open(os.path.join(PACK, 'views', f'view_{V}.jpg')).convert('RGB'); our = Image.open(os.path.join(OUT, f'_GROUP_{V}_{tag}.png')).convert('RGB')
-    for im, lab in ((ref, f'{V} 設計圖'), (our, f'B 批 {len(slots)} 棟 模型 {tag}')):
+    for im, lab in ((ref, f'{V} 設計圖'), (our, f'{name.split("_")[0]} 批 {len(slots)} 棟 模型 {tag}')):
         d = ImageDraw.Draw(im)
         for slot in slots:
             for v in DATA['houses'][slot]['views']:

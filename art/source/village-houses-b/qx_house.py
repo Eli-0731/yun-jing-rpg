@@ -506,7 +506,7 @@ def register(ASSETS):
                   method='procedural mesh construction (art/source/village-houses-b/qx_house.py, qx_roof.py on vh_roof.py; walls and props from vh_court.py); '
                          'procedural shaders baked to three atlases (Main 4096, Stone 2048, Wood 4096); roof tiles on the shared 1024 QX tile texture (QX_Shared)',
                   based_on='new house (work pack 2026-12-01 A1 16 houses); materials, walls and props shared with VL01-05 and VH01-05')
-    ASSETS['H08_Lane1'] = dict(common, zh='青溪民居 H08 巷1', palette=palette, build=build_h08, limit=(8., 6., 6.), box=((-4., -3., 0.), (4., 3., 6.)),
+    ASSETS['H08_Lane1'] = dict(common, ver='v002', zh='青溪民居 H08 巷1', palette=palette, build=build_h08, limit=(8., 6., 6.), box=((-4., -3., 0.), (4., 3., 6.)),
                                ref='H08/H08-cand-1', reference='art/references/H08/ (AI three-view H08-cand-1, Codex image_gen, chosen of three; proportions from the work pack\'s written sizes, not measured from the image)',
                                slot_xy=(18.17, -37.25), rot_z_deg=122.7, note=NOTE_H08)
 

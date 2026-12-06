@@ -1,6 +1,6 @@
 {
   "asset": "H04_TreeYard",
-  "version": "v002",
+  "version": "v003",
   "minTier": "standard",
   "detailObjects": [
     "H04_TreeYard_Detail_Small"
@@ -10,19 +10,19 @@
   "note": "青溪村 H04 樹後 L 院（工作包 2026-12-01 B 批樣品）：10 × 7 m 地塊，一層，正面（落點圖紅邊）。正房在後、屋脊順長邊；左側廂房較矮、山牆朝前，屋頂鑽進正房簷下，屋脊插進正房前坡，交線鋪天溝瓦。正面照 P3：0.5 m 亂石台、四級登台、台邊一排陶罐；深褐木板壁、雙扇木門、三串辣椒，台右小瓦棚掛玉米、棚下木板台（P1、P3）。東端開敞小棚和柴架、背面窗旁掛玉米辣椒（工作包 N1 文字）。屋頂接合同 H08（qx_roof.py），黛黑瓦用 QX_Shared 較亮的第二套貼圖 QX2_RoofTiles。碰撞：正房、廂房、石台石階、廂房踏石、陶罐、小瓦棚柱與木板台、柴架、棚柱、砍柴墩、後牆柴堆。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 222144,
+      "triangles": 232147,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 4
     },
     "LOD1": {
-      "triangles": 111070,
+      "triangles": 116073,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 4
     },
     "LOD2": {
-      "triangles": 32578,
+      "triangles": 34080,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 4
@@ -112,12 +112,12 @@
   "origin": "centre of the lot at ground level, front (the placement plan's red edge) -Y",
   "dimensions_m": [
     9.6754,
-    6.7981,
+    6.7984,
     5.1346
   ],
   "bounds_min_m": [
     -4.91,
-    -3.3081,
+    -3.3084,
     0.0
   ],
   "bounds_max_m": [
@@ -150,18 +150,18 @@
     },
     "Detail_Small": {
       "dims_m": [
-        8.8909,
-        6.1255,
+        8.897,
+        6.1454,
         2.77
       ],
       "min": [
-        -4.5577,
-        -3.3081,
+        -4.5638,
+        -3.3084,
         0.0
       ],
       "max": [
         4.3332,
-        2.8175,
+        2.837,
         2.77
       ]
     }
@@ -169,23 +169,23 @@
   "lods": {
     "Main": {
       "LOD0": 25280,
-      "LOD1": 12639,
+      "LOD1": 12640,
       "LOD2": 3791
     },
     "Stone": {
-      "LOD0": 65260,
-      "LOD1": 32630,
-      "LOD2": 9788
+      "LOD0": 75405,
+      "LOD1": 37702,
+      "LOD2": 11309
     },
     "Wood": {
-      "LOD0": 41036,
-      "LOD1": 20518,
-      "LOD2": 6154
+      "LOD0": 41296,
+      "LOD1": 20648,
+      "LOD2": 6194
     },
     "Detail_Small": {
-      "LOD0": 52152,
-      "LOD1": 26075,
-      "LOD2": 7821
+      "LOD0": 51750,
+      "LOD1": 25875,
+      "LOD2": 7762
     },
     "Roof": {
       "LOD0": 38416,
@@ -194,9 +194,9 @@
     }
   },
   "lod_totals": {
-    "LOD0": 222144,
-    "LOD1": 111070,
-    "LOD2": 32578
+    "LOD0": 232147,
+    "LOD1": 116073,
+    "LOD2": 34080
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -315,7 +315,7 @@
     "Socket_Shed.001",
     "Socket_Wing_Door.001"
   ],
-  "glb": "H04_TreeYard_v002.glb",
+  "glb": "H04_TreeYard_v003.glb",
   "interface": {
     "ridge_m": [
       5.022,
@@ -331,56 +331,56 @@
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 236.1,
-        "median": 305.5,
-        "p90": 475.6,
-        "area_m2": 68.0
+        "p10": 238.9,
+        "median": 309.5,
+        "p90": 486.7,
+        "area_m2": 66.7
       },
       "inside_or_covered": {
-        "p10": 13.7,
-        "median": 56.1,
-        "p90": 114.5,
-        "area_m2": 243.1
+        "p10": 13.9,
+        "median": 56.8,
+        "p90": 115.9,
+        "area_m2": 244.1
       },
       "atlas_px": 4096,
       "style_spec_target": "256 px/m for buildings"
     },
     "Stone": {
       "visible": {
-        "p10": 128.3,
-        "median": 192.2,
-        "p90": 198.8,
-        "area_m2": 53.0
+        "p10": 130.3,
+        "median": 189.7,
+        "p90": 195.8,
+        "area_m2": 52.4
       },
       "inside_or_covered": {
-        "p10": 14.0,
-        "median": 34.7,
-        "p90": 139.6,
-        "area_m2": 126.8
+        "p10": 13.8,
+        "median": 34.8,
+        "p90": 138.1,
+        "area_m2": 126.3
       },
       "atlas_px": 2048,
       "style_spec_target": "256 px/m for buildings"
     },
     "Wood": {
       "visible": {
-        "p10": 245.1,
-        "median": 322.5,
-        "p90": 327.2,
+        "p10": 238.4,
+        "median": 324.6,
+        "p90": 329.2,
         "area_m2": 101.4
       },
       "inside_or_covered": {
-        "p10": 10.0,
-        "median": 43.5,
-        "p90": 119.5,
-        "area_m2": 250.7
+        "p10": 10.1,
+        "median": 43.8,
+        "p90": 119.9,
+        "area_m2": 252.5
       },
       "atlas_px": 4096,
       "style_spec_target": "256 px/m for buildings"
     }
   },
   "hidden_faces_downweighted": [
-    29791,
-    64725
+    30528,
+    69910
   ],
   "reference": "art/references/H04/ (AI three-view, Codex image_gen; proportions from the work pack)",
   "unity_import_verified": "see artifacts/village-houses-unity/ (local Unity batch check, not committed)",

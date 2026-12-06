@@ -73,7 +73,7 @@
       "check": "west_door_with_hood",
       "pass": true,
       "detail": {
-        "door_hit_x_m": -2.925,
+        "door_hit_x_m": -2.926,
         "wall_hit_x_m": -3.004,
         "hood_top_m": 2.668
       }
@@ -93,22 +93,22 @@
       "pass": true,
       "detail": {
         "triangles": {
-          "LOD0": 196156,
-          "LOD1": 98077,
-          "LOD2": 29175
+          "LOD0": 203643,
+          "LOD1": 101821,
+          "LOD2": 30298
         },
         "LOD1": 0.5,
         "LOD2": 0.149,
         "per_group": {
           "Main": {
-            "LOD0": 16278,
-            "LOD1": 8138,
-            "LOD2": 2440
+            "LOD0": 16264,
+            "LOD1": 8132,
+            "LOD2": 2438
           },
           "Stone": {
-            "LOD0": 53696,
-            "LOD1": 26848,
-            "LOD2": 8053
+            "LOD0": 60603,
+            "LOD1": 30301,
+            "LOD2": 9090
           },
           "Wood": {
             "LOD0": 20192,
@@ -116,9 +116,9 @@
             "LOD2": 3028
           },
           "Detail_Small": {
-            "LOD0": 79510,
-            "LOD1": 39755,
-            "LOD2": 11926
+            "LOD0": 80104,
+            "LOD1": 40052,
+            "LOD2": 12014
           },
           "Roof": {
             "LOD0": 26480,
@@ -193,7 +193,7 @@
       "check": "glb_written",
       "pass": true,
       "detail": {
-        "bytes": 24757112
+        "bytes": 25674424
       }
     },
     {
@@ -203,7 +203,7 @@
     }
   ],
   "all_pass": true,
-  "seconds": 771,
+  "seconds": 1041,
   "not_checked": [
     "in-engine lighting and walking (see the Unity report)",
     "mobile frame rate (not measured)"

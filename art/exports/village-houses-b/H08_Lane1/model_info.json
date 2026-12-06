@@ -1,6 +1,6 @@
 {
   "asset": "H08_Lane1",
-  "version": "v001",
+  "version": "v002",
   "minTier": "standard",
   "detailObjects": [
     "H08_Lane1_Detail_Small"
@@ -10,19 +10,19 @@
   "note": "青溪村 H08 巷1（工作包 2026-12-01 A 批樣品）：8 × 6 m 地塊，一層，正面（落點圖紅邊）朝巷子。主屋 5.2 × 3.04 m，牆腳是疊砌圓角石（高約 0.9 m）、四角疊轉角石，屋脊順長邊。各面依設計圖相機實際看到的那一面配置：西山牆（H1）＝單扇木板門、門上小瓦披簷由兩根斜撐托著、門右一株開粉白花的爬藤；背面（E1、E2、E3）＝整排單坡開敞木棚（五根柱、斜撐、瓦頂），兩根竹竿吊滿綠草藥（幾束紫花），西端小桌上鐵茶壺、陶碗，地上罈罐、竹簍，牆上格窗；東山牆（P4）＝米色舊布篷搭在竹竿上，下面竹曬架吊綠色和紫色草藥束，地上竹簍、竹匾、陶罐，篷上一扇小窗；正面（T2）＝兩扇格窗。屋頂接合（qx_roof.py）：椽子收在封簷板後、板瓦口下有滴水、筒瓦口有瓦當、山牆邊鋪封邊瓦、屋脊為灰漿座＋三層疊瓦＋筒瓦蓋、兩端疊瓦微起；黛黑瓦（QX_Shared 共用貼圖），門披簷與後棚用同一套瓦。碰撞：主屋連石基（門關著）、門前踏石、棚柱、小桌、罈罐、曬架、布篷竹竿；後棚和東側篷下可以走進去。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 196156,
+      "triangles": 203643,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 4
     },
     "LOD1": {
-      "triangles": 98077,
+      "triangles": 101821,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 4
     },
     "LOD2": {
-      "triangles": 29175,
+      "triangles": 30298,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 4
@@ -150,32 +150,32 @@
     },
     "Detail_Small": {
       "dims_m": [
-        7.1185,
-        5.336,
-        3.1215
+        7.1319,
+        5.2601,
+        3.0967
       ],
       "min": [
-        -3.328,
-        -2.3713,
+        -3.3414,
+        -2.3138,
         0.0
       ],
       "max": [
         3.7905,
-        2.9647,
-        3.1215
+        2.9463,
+        3.0967
       ]
     }
   },
   "lods": {
     "Main": {
-      "LOD0": 16278,
-      "LOD1": 8138,
-      "LOD2": 2440
+      "LOD0": 16264,
+      "LOD1": 8132,
+      "LOD2": 2438
     },
     "Stone": {
-      "LOD0": 53696,
-      "LOD1": 26848,
-      "LOD2": 8053
+      "LOD0": 60603,
+      "LOD1": 30301,
+      "LOD2": 9090
     },
     "Wood": {
       "LOD0": 20192,
@@ -183,9 +183,9 @@
       "LOD2": 3028
     },
     "Detail_Small": {
-      "LOD0": 79510,
-      "LOD1": 39755,
-      "LOD2": 11926
+      "LOD0": 80104,
+      "LOD1": 40052,
+      "LOD2": 12014
     },
     "Roof": {
       "LOD0": 26480,
@@ -194,9 +194,9 @@
     }
   },
   "lod_totals": {
-    "LOD0": 196156,
-    "LOD1": 98077,
-    "LOD2": 29175
+    "LOD0": 203643,
+    "LOD1": 101821,
+    "LOD2": 30298
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -315,7 +315,7 @@
     "Socket_Shed.001",
     "Socket_Stall.001"
   ],
-  "glb": "H08_Lane1_v001.glb",
+  "glb": "H08_Lane1_v002.glb",
   "interface": {
     "ridge_m": [
       4.819,
@@ -335,32 +335,32 @@
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 256.5,
-        "median": 292.6,
-        "p90": 525.8,
-        "area_m2": 57.0
+        "p10": 265.8,
+        "median": 337.2,
+        "p90": 523.2,
+        "area_m2": 57.8
       },
       "inside_or_covered": {
         "p10": 14.3,
         "median": 58.4,
-        "p90": 119.1,
-        "area_m2": 169.8
+        "p90": 119.2,
+        "area_m2": 169.0
       },
       "atlas_px": 4096,
       "style_spec_target": "256 px/m for buildings"
     },
     "Stone": {
       "visible": {
-        "p10": 176.3,
-        "median": 259.3,
-        "p90": 268.2,
-        "area_m2": 30.5
+        "p10": 178.9,
+        "median": 255.9,
+        "p90": 263.8,
+        "area_m2": 29.8
       },
       "inside_or_covered": {
-        "p10": 18.8,
-        "median": 50.2,
-        "p90": 187.8,
-        "area_m2": 77.3
+        "p10": 18.5,
+        "median": 55.6,
+        "p90": 186.1,
+        "area_m2": 77.6
       },
       "atlas_px": 2048,
       "style_spec_target": "256 px/m for buildings"
@@ -370,21 +370,21 @@
         "p10": 305.0,
         "median": 387.3,
         "p90": 389.8,
-        "area_m2": 70.8
+        "area_m2": 71.1
       },
       "inside_or_covered": {
         "p10": 12.2,
-        "median": 48.9,
+        "median": 49.6,
         "p90": 171.1,
-        "area_m2": 125.7
+        "area_m2": 125.3
       },
       "atlas_px": 4096,
       "style_spec_target": "256 px/m for buildings"
     }
   },
   "hidden_faces_downweighted": [
-    20345,
-    46120
+    20555,
+    49827
   ],
   "reference": "art/references/H08/ (AI three-view H08-cand-1, Codex image_gen, chosen of three; proportions from the work pack's written sizes, not measured from the image)",
   "unity_import_verified": "see artifacts/village-houses-unity/ (local Unity batch check, not committed)",

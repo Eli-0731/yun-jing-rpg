@@ -61,7 +61,7 @@ def eave_cap_mat():
 
 
 # ------------------------------------------------------------------ eave: rafters, fascia, drip tiles, eave caps
-def eave(P, side, spacing=.36, rafter=(.075, .09), fascia=(.035, .15)):
+def eave(P, side, spacing=.36, rafter=(.075, .09), fascia=(.035, .15), keep=lambda x: True):
     D = VR.CFG['depth'][side]; z = VR.z
     X = abs(VR.CFG['x0']) + .12                               # the eave runs out to the barge boards
     yf = side * (D - .02)                                     # fascia board's centre line, just inside the eave line
@@ -69,18 +69,25 @@ def eave(P, side, spacing=.36, rafter=(.075, .09), fascia=(.035, .15)):
     n = int(2 * (X - .1) / spacing) + 1
     for i in range(n):
         x = -(X - .1) + i * 2 * (X - .1) / (n - 1)
+        if not keep(x): continue
         t0, t1 = (D - 1.1) / D, (D - .04 - fascia[0] / 2) / D
         pts = [(x, side * t * D, z(x, t) + RF.UNDER_TOP - RF.UNDER_T + .005) for t in np.linspace(t0, t1, 5)]
         RF.sweep_box(f'Eave_Rafter_{side}', pts, rafter[0], rafter[1], P['timber'], group='Wood', grain='y', uvw=.6)
     # fascia board: along the eave, its top tucked under the first course, its face square to the slope's foot
-    pts = [(x, yf, z(x, 1. - .02 / D) + RF.UNDER_TOP - .012) for x in np.linspace(-X, X, 33)]
-    RF.sweep_box(f'Fascia_{side}', pts, fascia[0], fascia[1], P['timber'], up=(0, 0, 1), group='Wood', grain='x')
+    runs, run = [], []                                        # keep(x) False (a caved-in stretch, H13): the board stops either side of it
+    for x in np.linspace(-X, X, 33):
+        if keep(x): run.append((x, yf, z(x, 1. - .02 / D) + RF.UNDER_TOP - .012))
+        elif run: runs.append(run); run = []
+    if run: runs.append(run)
+    for pts in runs:
+        if len(pts) > 1: RF.sweep_box(f'Fascia_{side}', pts, fascia[0], fascia[1], P['timber'], up=(0, 0, 1), group='Wood', grain='x')
     # drip tiles under every pan's eave end, tipped out and down; eave caps on the rolls
     t = 1.
     prof = [(-.105, 0.), (.105, 0.), (.098, -.035), (.06, -.07), (.022, -.092), (0., -.098), (-.022, -.092), (-.06, -.07), (-.098, -.035)]
     V, F = [], []
     for j in range(RF.N_PAN):
         x = RF.pan_x(j)
+        if not keep(x): continue
         o = Vector((x, side * (D + .006), z(x, t) + RF.LIFT - RF.PAN_SAG * .7 - .012))
         a = math.radians(28)
         base = len(V)
@@ -100,6 +107,7 @@ def eave(P, side, spacing=.36, rafter=(.075, .09), fascia=(.035, .15)):
     bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(o.data); bm.free()
     for i in range(RF.N_ROLL):
         x = RF.roll_x(i)
+        if not keep(x): continue
         cyl('Eave_Cap', (x, side * (D + .006), z(x, 1.) + RF.ROLL_BASE + RF.LIFT + .03), .074, .024, P['eave_cap'], axis='y', verts=14, bevel=.005, group='Stone')
         cyl('Eave_Cap_Boss', (x, side * (D + .02), z(x, 1.) + RF.ROLL_BASE + RF.LIFT + .03), .03, .014, P['ridge_tile'], axis='y', verts=8, bevel=.004, group='Stone', detail=1)
 
