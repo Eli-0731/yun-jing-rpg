@@ -130,6 +130,40 @@ def leaf(acc, at, d, side, L, W, colour, wind, phase, cup=.16, sa=.42, lift=0.0)
             [(.5, 0), (1, sa), (.5, 1), (0, sa), (.5, sa + .04)], [(wind, phase)] * 5, [colour] * 5)
 
 
+# palmate maple leaf (review #120, 12/01): five pointed lobes, 9 vertices, 8 triangles. Lobe directions (deg from the leaf axis)
+# and lengths (fraction of L), outline order petiole -> +side -> tip -> -side; the two deep sinuses split the three main lobes,
+# the basal lobes point back beside the petiole notch.
+MAPLE_LOBES = ((112, .50), (55, .88), (30, .52), (0, 1.0), (-30, .52), (-55, .88), (-112, .50))   # tip, sinus, tip, ... (sinus r < tip r)
+MAPLE_NV = 9
+
+
+def leaf_maple(acc, at, d, side, L, W, colour, wind, phase, cup=.14, sa=None, lift=0.0):
+    """Nine-vertex palmate leaf. Vertex order [petiole, raised hub, tip, +112, +55, +sinus, -sinus, -55, -112], so index 0 -> 2
+    is the petiole -> tip line (resolve_coplanar turns leaves about it). W is the full width; the lobes are scaled sideways to it.
+    The hub sits on the midrib at 0.3 L, raised by cup x W; the lobe tips bend down a little, so the blade is a shallow tent."""
+    d = d.normalized(); s = (side - d * side.dot(d)).normalized(); nrm = d.cross(s); at = at + nrm * lift
+    k = W / (2 * .88 * math.sin(math.radians(55)) * L)   # lateral scale: the side lobes reach W / 2
+    def pt(deg, r):
+        a = math.radians(deg); return at + d * (L * r * math.cos(a)) + s * (L * r * math.sin(a) * k) - nrm * (L * .05 * r * r)
+    o = {deg: pt(deg, r) for deg, r in MAPLE_LOBES}
+    hub = at + d * L * .30 + nrm * W * cup
+    verts = [at, hub, o[0], o[112], o[55], o[30], o[-30], o[-55], o[-112]]
+    ring = [0, 3, 4, 5, 2, 6, 7, 8]   # outline: petiole, +112, +55, +sinus, tip, -sinus, -55, -112
+    faces = [(1, ring[i], ring[(i + 1) % 8]) for i in range(8)]
+    def uvp(p): q = p - at; return (.5 + q.dot(s) / max(W, 1e-4), q.dot(d) / max(L, 1e-4))
+    acc.add(verts, faces, [uvp(p) for p in verts], [(wind, phase)] * MAPLE_NV, [colour] * MAPLE_NV)
+
+
+def leaf_fn(sp):
+    return leaf_maple if sp.get('leaf_shape') == 'maple' else leaf
+
+
+def srgb(hexes):
+    """'#RRGGBB' list -> linear RGB tuples (the palettes are written in sRGB hex so they match the review notes)."""
+    def lin(c): return c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4
+    return [tuple(round(lin(int(h[i:i + 2], 16) / 255), 4) for i in (1, 3, 5)) for h in hexes]
+
+
 # ------------------------------------------------------------------ materials and bark
 def bark_texture():
     """1024 tileable bark: furrows stretched along v (the trunk), low contrast, normal from height."""
@@ -176,6 +210,11 @@ def materials(sp=None):
     lf = bpy.data.materials.new('M_TreeV2_Leaf'); lf.use_nodes = True; nt = lf.node_tree; bs = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED')
     bs.inputs['Roughness'].default_value = .86; bs.inputs['Metallic'].default_value = 0; lf.use_backface_culling = False
     vc = nt.nodes.new('ShaderNodeVertexColor'); vc.layer_name = 'Col'; nt.links.new(vc.outputs['Color'], bs.inputs['Base Color'])
+    if sp.get('leaf_translucent'):   # TR04 (#120, 12/01): thin leaves let the light through, so the crown is not black against the sky (Cycles .blend only;
+        tl = nt.nodes.new('ShaderNodeBsdfTranslucent'); nt.links.new(vc.outputs['Color'], tl.inputs['Color'])   # prepare_fbx_materials restores the plain Principled for the FBX)
+        mx = nt.nodes.new('ShaderNodeMixShader'); mx.inputs['Fac'].default_value = sp['leaf_translucent']
+        out = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL')
+        nt.links.new(bs.outputs['BSDF'], mx.inputs[1]); nt.links.new(tl.outputs['BSDF'], mx.inputs[2]); nt.links.new(mx.outputs['Shader'], out.inputs['Surface'])
     return bark, lf
 
 
@@ -190,8 +229,11 @@ SPECIES = {
     # TR04 v002 review (#120): the near-square 0.19-0.28 m leaves read as flat cards in clumps and the red was too orange ->
     # narrower leaves (width 0.5-0.62 of the length) with a raised midrib (cup), spread over more of each branch (reach), and
     # a dark sienna / rust palette (sRGB about #5A2414-#7C3E26 in the upper steps; linear values here)
-    'TR04': dict(name='楓', h=(8, 12), block='D3、A3', bark_mat='M_TreeV2_Bark_Maple', palette=[(.042, .010, .008), (.072, .015, .010), (.105, .021, .011), (.140, .028, .013), (.200, .050, .019)],   # top step #7C3E26: Unity's sun lifted #8A4A2A to orange
-                 stream='spray', ns=(12, 16), reach=.95, leaf=((.15, .22), (.5, .62), (35, 75), .42, .1, False), leaf_cup=.32, leaves=12500, twig_r=(.012, .004), bark_tint=(.92, .92, .95), bark_scan='bark_brown_02'),
+    # TR04 v003 review (#120, 12/01): looking up, the leaves read as dark red diamonds and nearly black against the light ->
+    # palmate five-lobed leaves (leaf_maple, 9 vertices; width 0.95-1.15 of the length), so half as many larger leaves keep LOD0
+    # under 60k triangles; the palette lifted (was #3A1A17-#7C3E26, now #572C24-#935139), still dark sienna / rust, not orange
+    'TR04': dict(name='楓', h=(8, 12), block='D3、A3', bark_mat='M_TreeV2_Bark_Maple', palette=srgb(['#572C24', '#64332A', '#723A2E', '#824532', '#935139']),
+                 stream='spray', ns=(12, 16), reach=.95, leaf=((.17, .25), (.95, 1.15), (35, 75), .42, .1, False), leaf_shape='maple', leaf_translucent=.35, leaf_cup=.14, leaves=6000, twig_r=(.012, .004), bark_tint=(.92, .92, .95), bark_scan='bark_brown_02'),
     'TR07': dict(name='梅', h=(4, 6), block='A1 院子', bark_mat='M_TreeV2_Bark_Plum', palette=[(.050, .085, .030), (.085, .130, .045), (.130, .185, .060), (.185, .240, .080), (.240, .300, .110)],
                  stream='shoot', ns=(7, 11), leaf=((.05, .08), (.45, .6), (30, 60), .45, .0, False), leaves=4200, twig_r=(.010, .004),
                  flowers=.55, zig=.75, flower_col=[(.80, .55, .58), (.90, .74, .76), (.95, .92, .90)], bark_tint=(.58, .50, .46), bark_scan='bark_brown_02'),   # baked scan: .42 hid the furrows, lifted so the bark reads
@@ -448,7 +490,7 @@ def build_tree(vid, cfg):
                 continue
             side_v = ld.cross(UP).normalized() if flat and abs(ld.z) < .95 else around.cross(ld)
             if mode != 'hang': side_v = Quaternion(ld, rg.uniform(-.35, .35)) @ side_v   # no two leaves share a plane (the petiole stays on the twig)
-            leaf(leaves, at, ld, side_v, Ll, Wl, leaf_colour(expo, occl, pal), .9 + .1 * t, ai / 20, cup=sp.get('leaf_cup', .16), sa=sa, lift=0.0 if mode == 'hang' else ((q % 3) - 1) * .0025)
+            leaf_fn(sp)(leaves, at, ld, side_v, Ll, Wl, leaf_colour(expo, occl, pal), .9 + .1 * t, ai / 20, cup=sp.get('leaf_cup', .16), sa=sa, lift=0.0 if mode == 'hang' else ((q % 3) - 1) * .0025)
             nleaf += 1
     return wood, twigs, leaves, collide, anchors, streams, (nleaf, nflower)
 
@@ -541,6 +583,7 @@ def lod_leaves(vid, streams, anchors, frac, scale, budget):
             around = Quaternion(tg, q * 2.39996 + ai) @ tg.cross(UP if abs(tg.z) < .9 else Vector((1, 0, 0))).normalized()
             ld = ((tg * .8 + around * .5).normalized() + Vector((0, 0, -droop))).normalized()
             Ll = rg.uniform(*Lr) * scale ** .75; Wl = Ll * rg.uniform(Wr[0] - .01, Wr[1] + .01) * scale ** .25
+            if sp.get('leaf_shape') == 'maple': Wl = Ll * rg.uniform(.55, .65) * scale ** .25   # LOD1/2 keep the 5-vertex leaf (budget), maple-leaf proportions
             h = (at.z - zmin_c) / (zmax_c - zmin_c); o = min(1, Vector((at.x - cx, at.y - cy, 0)).length / rmax)
             expo = max(0, min(1, .5 * h + .38 * o + .12 * t)); occl = .45 + .55 * max(expo, o * .9)
             if sp.get('flowers') and rg.random() < sp['flowers']:
@@ -550,9 +593,10 @@ def lod_leaves(vid, streams, anchors, frac, scale, budget):
     return acc
 
 
-def resolve_coplanar(acc, leaf_start, eps=.003, passes=10):
-    """Find overlapping parallel triangles (the QA z-fighting test) and break them. Leaves (5 vertices each, the leaf Acc holds
-    only leaves) turn 0.15 rad about their own petiole-tip line, so they stay on the twig; bark faces move 1.5 mm along their normal."""
+def resolve_coplanar(acc, leaf_start, eps=.003, passes=10, nv=5):
+    """Find overlapping parallel triangles (the QA z-fighting test) and break them. Leaves (nv vertices each, vertex 0 the petiole,
+    vertex 2 the tip; the leaf Acc holds only leaves) turn 0.15 rad about their own petiole-tip line, so they stay on the twig;
+    bark faces move 1.5 mm along their normal."""
     from mathutils.bvhtree import BVHTree
     fixed = 0
     for _ in range(passes):
@@ -570,9 +614,9 @@ def resolve_coplanar(acc, leaf_start, eps=.003, passes=10):
                     if tj is None or tj <= ti or set(T[ti]) & set(T[tj]): continue
                     if N[tj].length > 1e-12 and abs(n.dot(N[tj].normalized())) > .995: hit.add(own[tj])   # wider than the QA test (.999, 1 mm): FBX round-trip margin
         if not hit: break
-        for L0 in {leaf_start + (min(acc.f[fi]) - leaf_start) // 5 * 5 for fi in hit if min(acc.f[fi]) >= leaf_start}:   # leaves: turn
+        for L0 in {leaf_start + (min(acc.f[fi]) - leaf_start) // nv * nv for fi in hit if min(acc.f[fi]) >= leaf_start}:   # leaves: turn
             p0 = Vector(acc.v[L0]); ax = (Vector(acc.v[L0 + 2]) - p0).normalized(); R = Matrix.Rotation(.15, 3, ax)
-            for i in range(L0, L0 + 5): acc.v[i] = p0 + R @ (Vector(acc.v[i]) - p0)
+            for i in range(L0, L0 + nv): acc.v[i] = p0 + R @ (Vector(acc.v[i]) - p0)
             fixed += 1
         for fi in hit:   # bark faces: push out
             f = acc.f[fi]
@@ -627,6 +671,41 @@ def far_card(vid, bounds):
     return acc.obj(f'{vid}_LOD3', m, smooth=False)
 
 
+def image_mean_linear(img):
+    """Alpha-weighted mean colour of an image, linear RGB (sRGB images converted)."""
+    px = np.array(img.pixels[:], dtype=np.float32).reshape(-1, 4); a = px[:, 3:4] if img.alpha_mode != 'NONE' else np.ones_like(px[:, 3:4])
+    rgb = px[:, :3]
+    if img.colorspace_settings.name == 'sRGB': rgb = np.where(rgb <= .04045, rgb / 12.92, ((rgb + .055) / 1.055) ** 2.4)
+    return tuple(float(x) for x in (rgb * a).sum(0) / max(float(a.sum()), 1e-6))
+
+
+def prepare_fbx_materials(objs, sp):
+    """Review #120 (12/01): the FBX only carries Principled Base Color and an image linked straight into it; vertex-colour and
+    multiply chains are dropped, so the leaves and twigs came in white. Run after the .blend is saved, before the export:
+      - leaves, bamboo culms: Base Color = the species' representative colour (vertex-colour link removed for the export only);
+      - twig bark M_TreeV2_Bark*: the shared bark albedo linked straight into Base Color, colour = its mean x the species tint;
+      - baked bark M_<id>_Bark, far card M_<id>_Far: texture already linked; Base Color = the texture mean (shown if the
+        texture is not found). Returns {material: linear RGB} for model_info."""
+    out = {}
+    for m in {s.material for o in objs for s in o.material_slots if s.material}:
+        nt = m.node_tree; bs = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'); bc = bs.inputs['Base Color']
+        if m.name.startswith('M_TreeV2_Leaf') or m.name.startswith('M_TreeV2_Bamboo'):
+            pal = sp['palette'] if m.name.startswith('M_TreeV2_Leaf') else [(.205, .330, .100)]   # culm green: mid of build_bamboo's g0
+            col = tuple(sum(c[k] for c in pal[2:] or pal) / len(pal[2:] or pal) for k in range(3))   # the lit half of the palette
+            for l in list(bc.links): nt.links.remove(l)
+            out_n = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'); nt.links.new(bs.outputs['BSDF'], out_n.inputs['Surface'])   # drop the translucency mix
+        elif m.name.startswith('M_TreeV2_Bark'):
+            tex = next(n for n in nt.nodes if n.type == 'TEX_IMAGE' and n.image and n.image.name.startswith('T_TreeV2_Bark_Albedo'))
+            for l in list(bc.links): nt.links.remove(l)
+            nt.links.new(tex.outputs['Color'], bc); tint = sp.get('bark_tint', (1, 1, 1))
+            col = tuple(c * t for c, t in zip(image_mean_linear(tex.image), tint))
+        else:
+            tex = bc.links[0].from_node if bc.is_linked else None
+            col = image_mean_linear(tex.image) if tex is not None and tex.type == 'TEX_IMAGE' and tex.image else (.5, .5, .5)
+        bc.default_value = (*col, 1); m.diffuse_color = (*col, 1); out[m.name] = [round(c, 4) for c in col]
+    return out
+
+
 def join(objs, name):
     bpy.ops.object.select_all(action='DESELECT')
     for o in objs: o.select_set(True)
@@ -657,7 +736,7 @@ def build(vid):
     if not vid.startswith('TR06'):   # (TR06 is the reviewed sample and already passes: left untouched)
         al = Acc(); al.add(wood.v, wood.f, wood.uv, wood.uv2, wood.col); nw = len(wood.v); al.add(twigs.v, twigs.f, twigs.uv, twigs.uv2, twigs.col); nt = len(al.v)
         al.add(leaves.v, leaves.f, leaves.uv, leaves.uv2, leaves.col)
-        fx = resolve_coplanar(al, nt); wood.v = al.v[:nw]; twigs.v = al.v[nw:nt]; leaves.v = al.v[nt:]
+        fx = resolve_coplanar(al, nt, nv=MAPLE_NV if sp.get('leaf_shape') == 'maple' else 5); wood.v = al.v[:nw]; twigs.v = al.v[nw:nt]; leaves.v = al.v[nt:]
         print('COPLANAR fixed', fx, flush=True)
     for a in (wood, twigs, leaves, l1, l2, col): place(a)
     src = wood
@@ -692,12 +771,15 @@ def build(vid):
     assert T[0] <= 60000 and T[1] <= 15000 and T[2] <= 4000 and T[3] <= 200, f'{vid} over budget {T}'
     h0, h1 = sp['h']; assert h0 <= mx.z <= h1, f'{vid} height {mx.z:.2f} m outside {h0}-{h1} m'
     assert abs(mn.z + .3) < .06, f'{vid} roots should end 0.3 m below ground, lowest {mn.z:.3f}'
-    bpy.ops.wm.save_as_mainfile(filepath=str(HERE / f'{vid}.blend'))
+    bpy.ops.wm.save_as_mainfile(filepath=str(HERE / f'{vid}.blend'))   # the .blend keeps the vertex-colour shading (Cycles previews)
+    fbx_cols = prepare_fbx_materials((lod0, lod1, lod2, lod3), sp)
     bpy.ops.object.select_all(action='DESELECT')
     for o in (lod0, lod1, lod2, lod3, co): o.select_set(True)
+    # RELATIVE: the FBX points at ../../textures/trees-v2-a/<name>.png, so a plain import finds the textures (STRIP kept only the
+    # file name, which is not next to the FBX: every material came in white)
     bpy.ops.export_scene.fbx(filepath=str(OUT / f'{vid}.fbx'), use_selection=True, object_types={'MESH'}, global_scale=1.0, apply_unit_scale=True,
                              apply_scale_options='FBX_SCALE_ALL', bake_space_transform=True, axis_forward='-Z', axis_up='Y', use_mesh_modifiers=True,
-                             mesh_smooth_type='FACE', use_tspace=False, colors_type='SRGB', add_leaf_bones=False, bake_anim=False, path_mode='STRIP', embed_textures=False)
+                             mesh_smooth_type='FACE', use_tspace=False, colors_type='SRGB', add_leaf_bones=False, bake_anim=False, path_mode='RELATIVE', embed_textures=False)
     cyy = sum(b[0].y for b in anchors) / len(anchors); front = sum(1 for a in anchors if a[0].y < cyy)
     info = {'id': vid, 'package': PACKAGE, 'author': 'A (Johnnnny0823)', 'version': 'v002',
             'status': 'Exported; Imported: see README (Unity 6000.3.28f1 check); In-game Verified: 未驗',
@@ -706,7 +788,9 @@ def build(vid):
             'origin': '樹幹底部中心，z = 0 是地面；根往下埋 0.3 m',
             'lods': [{'lod': i, 'triangles': T[i], 'materials': sorted({m.name for m in o.data.materials})} for i, o in enumerate((lod0, lod1, lod2, lod3))],
             'structure': {'culms': cfg.get('culms', 0), 'mainLimbs': len(cfg.get('limbs', [])), 'canopyAnchors': len(anchors), 'anchorsFrontWaterSide': front, 'anchorsBack': len(anchors) - front,
-                          'twigStreams': len(streams), 'leavesLOD0': nleaf, 'blossomsLOD0': nflower, 'leafVertices': 5},
+                          'twigStreams': len(streams), 'leavesLOD0': nleaf, 'blossomsLOD0': nflower,
+                          'leafVertices': MAPLE_NV if sp.get('leaf_shape') == 'maple' else 5, **({'leafShape': '掌狀五裂（LOD0）；LOD1/2 用 5 頂點葉'} if sp.get('leaf_shape') == 'maple' else {})},
+            'fbxBaseColor_linear': fbx_cols,
             'vertexData': {'colour': 'RGB = 葉色（依樹冠內高度與內外連續混色），A = 樹冠遮蔽；樹皮 RGB 白、A = 根部遮蔽',
                            'uv2': 'x = 風權重（主幹 0、主枝 0.05–0.3、次枝 0.3–0.55、垂枝 0.55–0.9、葉 0.9–1.0），y = 葉冠錨點相位'},
             'materials': sorted({m.name for o in (lod0, lod1, lod2, lod3) for m in o.data.materials}), 'barkTint': list(sp.get('bark_tint', (1, 1, 1))),
