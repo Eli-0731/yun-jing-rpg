@@ -1,0 +1,141 @@
+{
+  "asset": "ST01_Pumpkin_B",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -0.1337,
+          -0.1307,
+          0.0
+        ],
+        "max": [
+          0.1337,
+          0.1307,
+          0.1571
+        ],
+        "box_m": [
+          [
+            -0.31,
+            -0.31,
+            0.0
+          ],
+          [
+            0.31,
+            0.31,
+            0.5
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 1e-05
+      }
+    },
+    {
+      "check": "size_0.2_to_0.6_m",
+      "pass": true,
+      "detail": {
+        "largest_dimension_m": 0.267
+      }
+    },
+    {
+      "check": "fits_on_ms01_table",
+      "pass": true,
+      "detail": {
+        "footprint_m": [
+          0.267,
+          0.261
+        ],
+        "height_m": 0.157,
+        "table_m": [
+          2.16,
+          0.68
+        ],
+        "note": "MS01 A-D table 2.16 x 0.68 m"
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 4740,
+          "LOD1": 2370,
+          "LOD2": 710
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.15,
+        "per_group": {
+          "Main": {
+            "LOD0": 4740,
+            "LOD1": 2370,
+            "LOD2": 710
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          0.2674,
+          0.2614,
+          0.1571
+        ],
+        "blend_dims_m": [
+          0.2674,
+          0.2614,
+          0.1571
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 5e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "ST01_Pumpkin_B.001",
+        "ST01_Pumpkin_B_LOD0.001",
+        "ST01_Pumpkin_B_LOD1.001",
+        "ST01_Pumpkin_B_LOD2.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 305160
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 167,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}

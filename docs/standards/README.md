@@ -21,6 +21,7 @@
 | 遊戲整體架構 | [`docs/game-structure-v1.md`](../game-structure-v1.md) | 空間、玩法循環、系統怎麼接 |
 | 大世界與區塊 | [`docs/execution/novice-world-block-plan.md`](../execution/novice-world-block-plan.md) | 區塊、比例、格位、格位合約 |
 | 建模 | [`docs/art/modeling-style-spec-v1.md`](../art/modeling-style-spec-v1.md) | 風格、色彩、尺度、面數、命名、區域風格 |
+| 材質（木、石、牆、瓦、樹皮、草、葉、苔） | [`docs/standards/material-kit/README.md`](material-kit/README.md) | 做法、可呼叫的程式、對照樣板；驗收先看這個 |
 | 介面 | [`docs/art/ui-ux-direction-v1.md`](../art/ui-ux-direction-v1.md) | 玉紙墨銅、手機操作、HUD、圖示 |
 | 入境與載入 | [`docs/art/loading-experience-v1.md`](../art/loading-experience-v1.md) | 網頁外殼、下載體驗 |
 | 審查協作者 PR | [`docs/standards/pr-review.md`](pr-review.md) | 審查清單 A–E、回饋寫法、PR #45 實例 |
@@ -41,7 +42,7 @@
 5. **不能花錢變強**：付費只賣外觀。任何設計不能讓付費影響資質、修為、機緣。
 6. **機緣永不標在地圖上**，也不能用 UI 箭頭指路。
 7. **沒有真正的壞人**：任何角色、宗門的文字都不能寫成單純的邪惡（世界觀總綱 §四）。
-8. **交件不提交**：協作者與 Codex 交到自己的工作樹；整合者審過後，以 z1nnz 名義提交。
+8. **提交用誰的名字**：協作者用自己的 GitHub 帳號提交並開 PR，不用 z1nnz，也不掛 Claude Code 或其他 AI 的名字。Claude Code 與 Codex 的工作以 z1nnz 名義提交，不加 AI 署名。
 9. **用語一致**：照第 3 節的用語表；玩家看得到的文字不出現「洞府」（入宗後叫「住處」）。
 
 ## 2. 世界與關卡設計規範（新增）
@@ -137,7 +138,8 @@
 | 格位 id | `區塊-類別序號` | `A1-B03` |
 | 見聞 id | `區塊-F序號` | `A1-F02` |
 | 內容 id | 小寫英文，連字號 | `qingxi-orchid` |
-| 工作樹 | `D:\yun-jing-rpg-workspace\yun-jing-rpg-<工作>-v<N>`，並在該資料夾的 README 加一行 | `yun-jing-rpg-web-shell-v1` |
+| 工作樹（核心組電腦） | `D:\chengtian\<分類>\<主題>`，分類是 `1-進行中`、`2-舊工作保留`、`3-PR審查用`、`4-素材與快取`，並在 `D:\chengtian\README.md` 加一行 | `D:\chengtian\1-進行中\labeling-rules` |
+| 分支、PR、提交、素材資料夾 README | 見 [標註規則 v1](labeling-v1.md) | `art/b-1107-sg-mountain-stairs`、【B】11/07 SG01–SG04：山城大石階 |
 | 截圖 | `docs/execution/<日期或工作>/NN-說明.png` | `16-block-seam-a1-a2.png` |
 
 ## 5. 程式規範（新增，給寫程式的協作者）
