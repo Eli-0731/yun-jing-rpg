@@ -1,0 +1,246 @@
+{
+  "asset": "MS01_ClothStall_D",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -1.5,
+          -1.0165,
+          0.0
+        ],
+        "max": [
+          1.5,
+          0.9811,
+          2.6625
+        ],
+        "box_m": [
+          [
+            -1.5,
+            -1.06,
+            0.0
+          ],
+          [
+            1.5,
+            1.0,
+            2.8
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 0.01014
+      }
+    },
+    {
+      "check": "canopy_over_table",
+      "pass": true,
+      "detail": {
+        "canopy_m": [
+          2.218,
+          2.309,
+          2.229
+        ]
+      }
+    },
+    {
+      "check": "canvas_sags_between_bars",
+      "pass": true,
+      "detail": {
+        "bay_middle_m": 2.258,
+        "over_side_bar_m": 2.383
+      }
+    },
+    {
+      "check": "head_room_1_8m_under_front",
+      "pass": true,
+      "detail": {
+        "first_hit_y_m_at_1.8m": {
+          "-0.8999999999999999": null,
+          "-0.1": null,
+          "0.804": null
+        }
+      }
+    },
+    {
+      "check": "table_height",
+      "pass": true,
+      "detail": {
+        "table_top_m": 0.782,
+        "design_m": 0.78
+      }
+    },
+    {
+      "check": "four_poles",
+      "pass": true,
+      "detail": {
+        "pole_face_y_m": [
+          -0.85,
+          -0.846,
+          0.855,
+          0.848
+        ]
+      }
+    },
+    {
+      "check": "collision_table_blocks_aisle_free",
+      "pass": true,
+      "detail": {
+        "table_front_collision_y_m": -0.75,
+        "behind_table_free": true
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 48622,
+          "LOD1": 24310,
+          "LOD2": 7854
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.162,
+        "per_group": {
+          "Main": {
+            "LOD0": 15952,
+            "LOD1": 7976,
+            "LOD2": 2392
+          },
+          "Detail_Small": {
+            "LOD0": 32670,
+            "LOD1": 16334,
+            "LOD2": 5462
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          3.0,
+          1.9976,
+          2.6625
+        ],
+        "blend_dims_m": [
+          3.0,
+          1.9976,
+          2.6625
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 5e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "MS01_ClothStall_D.001",
+        "MS01_ClothStall_D_Collision.001",
+        "MS01_ClothStall_D_Detail_Small_LOD0.001",
+        "MS01_ClothStall_D_Detail_Small_LOD1.001",
+        "MS01_ClothStall_D_Detail_Small_LOD2.001",
+        "MS01_ClothStall_D_LOD0.001",
+        "MS01_ClothStall_D_LOD1.001",
+        "MS01_ClothStall_D_LOD2.001",
+        "Socket_Customer.001",
+        "Socket_Hang_0.001",
+        "Socket_Hang_1.001",
+        "Socket_Hang_2.001",
+        "Socket_Scale.001",
+        "Socket_Shelf.001",
+        "Socket_Table_0.001",
+        "Socket_Table_1.001",
+        "Socket_Table_2.001",
+        "Socket_Vendor.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {
+        "Socket_Customer.001": [
+          0.0,
+          -1.6,
+          0.0
+        ],
+        "Socket_Hang_0.001": [
+          -0.546,
+          -0.892,
+          1.8121
+        ],
+        "Socket_Hang_1.001": [
+          0.104,
+          -0.892,
+          1.7756
+        ],
+        "Socket_Hang_2.001": [
+          0.754,
+          -0.892,
+          1.7618
+        ],
+        "Socket_Scale.001": [
+          -0.9,
+          -0.914,
+          2.11
+        ],
+        "Socket_Shelf.001": [
+          0.0,
+          -0.4,
+          0.369
+        ],
+        "Socket_Table_0.001": [
+          -0.63,
+          -0.4,
+          0.78
+        ],
+        "Socket_Table_1.001": [
+          0.0,
+          -0.4,
+          0.78
+        ],
+        "Socket_Table_2.001": [
+          0.63,
+          -0.4,
+          0.78
+        ],
+        "Socket_Vendor.001": [
+          0.0,
+          0.34,
+          -0.0
+        ]
+      }
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": "collision mesh present"
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 4536120
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 192,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}

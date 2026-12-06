@@ -1,0 +1,2674 @@
+{
+ "LV01": {
+  "id": "LV01",
+  "name": "ChickenCoop",
+  "version": "v001",
+  "files": {
+   "fbx": "art/exports/village-life-c/LV01_v001.fbx",
+   "glb": "art/exports/village-life-c/LV01_v001.glb",
+   "blend": "art/source/village-life-c/LV01_v001.blend"
+  },
+  "bake_device": "OPTIX",
+  "dimensions_xyz_m": [
+   0.8,
+   0.798,
+   0.575
+  ],
+  "body_dimensions_xyz_m": [
+   0.8,
+   0.798,
+   0.575
+  ],
+  "size_limit_xyz_m": [
+   0.8,
+   0.8,
+   0.6
+  ],
+  "within_limit": true,
+  "minTier": "high",
+  "detailObjects": [
+   "Detail_Feathers",
+   "Detail_Straw"
+  ],
+  "detailMeshes": [
+   "LV01_Detail_Feathers_LOD0",
+   "LV01_Detail_Feathers_LOD1",
+   "LV01_Detail_Feathers_LOD2",
+   "LV01_Detail_Straw_LOD0",
+   "LV01_Detail_Straw_LOD1",
+   "LV01_Detail_Straw_LOD2"
+  ],
+  "lods": {
+   "LOD0": {
+    "triangles": 18268,
+    "triangles_without_detail": 17928,
+    "objects": 3,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV01_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV01_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV01_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV01_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD1": {
+    "triangles": 9134,
+    "triangles_without_detail": 8964,
+    "objects": 3,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV01_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV01_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV01_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV01_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD2": {
+    "triangles": 2738,
+    "triangles_without_detail": 2688,
+    "objects": 3,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV01_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV01_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV01_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV01_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   }
+  },
+  "objects": {
+   "Body": [
+    "LV01_Body_LOD0",
+    "LV01_Body_LOD1",
+    "LV01_Body_LOD2"
+   ],
+   "Detail_Feathers": [
+    "LV01_Detail_Feathers_LOD0",
+    "LV01_Detail_Feathers_LOD1",
+    "LV01_Detail_Feathers_LOD2"
+   ],
+   "Detail_Straw": [
+    "LV01_Detail_Straw_LOD0",
+    "LV01_Detail_Straw_LOD1",
+    "LV01_Detail_Straw_LOD2"
+   ]
+  },
+  "material": "M_LV01_ChickenCoop",
+  "textures": "one set: Albedo (sRGB) / Normal (OpenGL, +Y) / ORM (R AO, G roughness, B metal) / MaskURP (R metal, G AO, A smoothness)",
+  "source_parts": 76,
+  "coplanar_lifted": 1,
+  "reference": "art/references/LV01/prompt.txt",
+  "origin": "footprint centre, bottom z = 0, front = -Y (Blender) / -Z (FBX, Unity)",
+  "collision": "none: a small prop on the ground the player walks round; add a box from body_dimensions if the scene needs one",
+  "notes": [
+   "an upturned dome (0.8 × 0.6 m): 16 strips from the top knot to the rim, 6 rings over and under them",
+   "thick bottom rim bound with rope at 8 places; one fresher repair strip tied over a broken one",
+   "Detail_Straw: straw caught in the weave; Detail_Feathers: two feathers by the rim"
+  ]
+ },
+ "LV02": {
+  "id": "LV02",
+  "name": "BroomDustpan",
+  "version": "v001",
+  "files": {
+   "fbx": "art/exports/village-life-c/LV02_v001.fbx",
+   "glb": "art/exports/village-life-c/LV02_v001.glb",
+   "blend": "art/source/village-life-c/LV02_v001.blend"
+  },
+  "bake_device": "OPTIX",
+  "dimensions_xyz_m": [
+   1.32,
+   0.386,
+   0.234
+  ],
+  "body_dimensions_xyz_m": [
+   1.32,
+   0.386,
+   0.234
+  ],
+  "size_limit_xyz_m": [
+   1.4,
+   0.4,
+   0.3
+  ],
+  "within_limit": true,
+  "minTier": "high",
+  "detailObjects": [
+   "Detail_Nails",
+   "Detail_Tail"
+  ],
+  "detailMeshes": [
+   "LV02_Detail_Nails_LOD0",
+   "LV02_Detail_Nails_LOD1",
+   "LV02_Detail_Nails_LOD2",
+   "LV02_Detail_Tail_LOD0",
+   "LV02_Detail_Tail_LOD1",
+   "LV02_Detail_Tail_LOD2"
+  ],
+  "lods": {
+   "LOD0": {
+    "triangles": 7984,
+    "triangles_without_detail": 7876,
+    "objects": 3,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV02_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV02_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV02_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV02_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD1": {
+    "triangles": 3992,
+    "triangles_without_detail": 3938,
+    "objects": 3,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV02_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV02_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV02_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV02_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD2": {
+    "triangles": 1196,
+    "triangles_without_detail": 1180,
+    "objects": 3,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV02_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV02_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV02_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV02_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   }
+  },
+  "objects": {
+   "Body": [
+    "LV02_Body_LOD0",
+    "LV02_Body_LOD1",
+    "LV02_Body_LOD2"
+   ],
+   "Detail_Nails": [
+    "LV02_Detail_Nails_LOD0",
+    "LV02_Detail_Nails_LOD1",
+    "LV02_Detail_Nails_LOD2"
+   ],
+   "Detail_Tail": [
+    "LV02_Detail_Tail_LOD0",
+    "LV02_Detail_Tail_LOD1",
+    "LV02_Detail_Tail_LOD2"
+   ]
+  },
+  "material": "M_LV02_BroomDustpan",
+  "textures": "one set: Albedo (sRGB) / Normal (OpenGL, +Y) / ORM (R AO, G roughness, B metal) / MaskURP (R metal, G AO, A smoothness)",
+  "source_parts": 110,
+  "coplanar_lifted": 1,
+  "reference": "art/references/LV02/prompt.txt",
+  "origin": "footprint centre, bottom z = 0, front = -Y (Blender) / -Z (FBX, Unity)",
+  "collision": "none: a small prop on the ground the player walks round; add a box from body_dimensions if the scene needs one",
+  "notes": [
+   "lying down beside the dustpan (cand-3 draws it standing; the prompt and the 0.3 m height have it lying)",
+   "64 twigs (some forked) bound in three places into a flat worn fan; bamboo handle with a rope wrap at the top and a cloth band tied mid-way",
+   "dustpan: three floor boards, wedge sides, back board and a horseshoe grip lashed with crossed rope; a patch board nailed into the floor",
+   "Detail_Tail: the frayed rope tail at the handle top; Detail_Nails: the patch nail heads"
+  ]
+ },
+ "LV03": {
+  "id": "LV03",
+  "name": "BambooLadder",
+  "version": "v001",
+  "files": {
+   "fbx": "art/exports/village-life-c/LV03_v001.fbx",
+   "glb": "art/exports/village-life-c/LV03_v001.glb",
+   "blend": "art/source/village-life-c/LV03_v001.blend"
+  },
+  "bake_device": "OPTIX",
+  "dimensions_xyz_m": [
+   0.495,
+   0.081,
+   2.381
+  ],
+  "body_dimensions_xyz_m": [
+   0.495,
+   0.081,
+   2.381
+  ],
+  "size_limit_xyz_m": [
+   0.5,
+   0.1,
+   2.4
+  ],
+  "within_limit": true,
+  "minTier": "high",
+  "detailObjects": [],
+  "detailMeshes": [],
+  "lods": {
+   "LOD0": {
+    "triangles": 11788,
+    "triangles_without_detail": 11788,
+    "objects": 1,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV03_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV03_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV03_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV03_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD1": {
+    "triangles": 5894,
+    "triangles_without_detail": 5894,
+    "objects": 1,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV03_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV03_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV03_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV03_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD2": {
+    "triangles": 1768,
+    "triangles_without_detail": 1768,
+    "objects": 1,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV03_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV03_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV03_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV03_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   }
+  },
+  "objects": {
+   "Body": [
+    "LV03_Body_LOD0",
+    "LV03_Body_LOD1",
+    "LV03_Body_LOD2"
+   ]
+  },
+  "material": "M_LV03_BambooLadder",
+  "textures": "one set: Albedo (sRGB) / Normal (OpenGL, +Y) / ORM (R AO, G roughness, B metal) / MaskURP (R metal, G AO, A smoothness)",
+  "source_parts": 67,
+  "coplanar_lifted": 0,
+  "reference": "art/references/LV03/prompt.txt",
+  "origin": "footprint centre, bottom z = 0, front = -Y (Blender) / -Z (FBX, Unity)",
+  "collision": "none: a small prop on the ground the player walks round; add a box from body_dimensions if the scene needs one",
+  "notes": [
+   "built upright, 0.5 wide × 2.4 high (the pack's 0.1 m depth): lean it against a wall when placed",
+   "two poles with nodes at uneven spacing, wider at the foot; seven rungs lashed the same way at every joint (turns above and below, an X over the rung)",
+   "the fourth rung is a fresher bamboo replacement; rung tops darker in the middle where they are stepped on"
+  ]
+ },
+ "LV04": {
+  "id": "LV04",
+  "name": "HangingBasket",
+  "version": "v001",
+  "files": {
+   "fbx": "art/exports/village-life-c/LV04_v001.fbx",
+   "glb": "art/exports/village-life-c/LV04_v001.glb",
+   "blend": "art/source/village-life-c/LV04_v001.blend"
+  },
+  "bake_device": "OPTIX",
+  "dimensions_xyz_m": [
+   0.476,
+   0.48,
+   0.765
+  ],
+  "body_dimensions_xyz_m": [
+   0.476,
+   0.48,
+   0.765
+  ],
+  "size_limit_xyz_m": [
+   0.5,
+   0.5,
+   0.8
+  ],
+  "within_limit": true,
+  "minTier": "high",
+  "detailObjects": [
+   "Detail_Frays"
+  ],
+  "detailMeshes": [
+   "LV04_Detail_Frays_LOD0",
+   "LV04_Detail_Frays_LOD1",
+   "LV04_Detail_Frays_LOD2"
+  ],
+  "lods": {
+   "LOD0": {
+    "triangles": 5306,
+    "triangles_without_detail": 5110,
+    "objects": 2,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV04_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV04_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV04_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV04_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD1": {
+    "triangles": 2652,
+    "triangles_without_detail": 2554,
+    "objects": 2,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV04_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV04_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV04_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV04_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD2": {
+    "triangles": 794,
+    "triangles_without_detail": 766,
+    "objects": 2,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV04_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV04_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV04_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV04_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   }
+  },
+  "objects": {
+   "Body": [
+    "LV04_Body_LOD0",
+    "LV04_Body_LOD1",
+    "LV04_Body_LOD2"
+   ],
+   "Detail_Frays": [
+    "LV04_Detail_Frays_LOD0",
+    "LV04_Detail_Frays_LOD1",
+    "LV04_Detail_Frays_LOD2"
+   ]
+  },
+  "material": "M_LV04_HangingBasket",
+  "textures": "one set: Albedo (sRGB) / Normal (OpenGL, +Y) / ORM (R AO, G roughness, B metal) / MaskURP (R metal, G AO, A smoothness)",
+  "source_parts": 51,
+  "coplanar_lifted": 0,
+  "reference": "art/references/LV04/prompt.txt",
+  "origin": "footprint centre, bottom z = 0, front = -Y (Blender) / -Z (FBX, Unity)",
+  "collision": "none: a small prop on the ground the player walks round; add a box from body_dimensions if the scene needs one",
+  "notes": [
+   "a shallow basket (0.46 m across) with its rim drooping a little on one side; the weave is in the texture, the rim band lashed every 30°",
+   "three cords tied to the rim go up to a knot and a hanging loop (0.8 m high in all); the origin is at the basket bottom: it stands on the ground until hung",
+   "four dried leaves and five chillies lying in it; a grey cloth patch on the side",
+   "Detail_Frays: fibres sticking out of the cords"
+  ]
+ },
+ "LV05": {
+  "id": "LV05",
+  "name": "PickleJars",
+  "version": "v001",
+  "files": {
+   "fbx": "art/exports/village-life-c/LV05_v001.fbx",
+   "glb": "art/exports/village-life-c/LV05_v001.glb",
+   "blend": "art/source/village-life-c/LV05_v001.blend"
+  },
+  "bake_device": "OPTIX",
+  "dimensions_xyz_m": [
+   0.847,
+   0.443,
+   0.54
+  ],
+  "body_dimensions_xyz_m": [
+   0.847,
+   0.443,
+   0.54
+  ],
+  "size_limit_xyz_m": [
+   0.9,
+   0.5,
+   0.6
+  ],
+  "within_limit": true,
+  "minTier": "high",
+  "detailObjects": [],
+  "detailMeshes": [],
+  "lods": {
+   "LOD0": {
+    "triangles": 3990,
+    "triangles_without_detail": 3990,
+    "objects": 1,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV05_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV05_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV05_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV05_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD1": {
+    "triangles": 1994,
+    "triangles_without_detail": 1994,
+    "objects": 1,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV05_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV05_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV05_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV05_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD2": {
+    "triangles": 598,
+    "triangles_without_detail": 598,
+    "objects": 1,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV05_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV05_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV05_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV05_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   }
+  },
+  "objects": {
+   "Body": [
+    "LV05_Body_LOD0",
+    "LV05_Body_LOD1",
+    "LV05_Body_LOD2"
+   ]
+  },
+  "material": "M_LV05_PickleJars",
+  "textures": "one set: Albedo (sRGB) / Normal (OpenGL, +Y) / ORM (R AO, G roughness, B metal) / MaskURP (R metal, G AO, A smoothness)",
+  "source_parts": 12,
+  "coplanar_lifted": 0,
+  "reference": "art/references/LV05/prompt.txt",
+  "origin": "footprint centre, bottom z = 0, front = -Y (Blender) / -Z (FBX, Unity)",
+  "collision": "none: a small prop on the ground the player walks round; add a box from body_dimensions if the scene needs one",
+  "notes": [
+   "three jars standing apart (not joined): big 0.35 × 0.47 m with broad shoulders, middle straight-sided, small squat",
+   "wide mouths with an unglazed band, a thick clay lid on each and a river stone pressing it; the big lid chipped",
+   "unlike BM03 (narrow neck, no lid): wide mouth, heavy lid, press stone; glaze drips and damp earth round the feet are painted"
+  ]
+ },
+ "LV06": {
+  "id": "LV06",
+  "name": "ChoppingBlock",
+  "version": "v001",
+  "files": {
+   "fbx": "art/exports/village-life-c/LV06_v001.fbx",
+   "glb": "art/exports/village-life-c/LV06_v001.glb",
+   "blend": "art/source/village-life-c/LV06_v001.blend"
+  },
+  "bake_device": "OPTIX",
+  "dimensions_xyz_m": [
+   0.479,
+   0.544,
+   0.514
+  ],
+  "body_dimensions_xyz_m": [
+   0.479,
+   0.544,
+   0.514
+  ],
+  "size_limit_xyz_m": [
+   0.6,
+   0.6,
+   0.6
+  ],
+  "within_limit": true,
+  "minTier": "high",
+  "detailObjects": [
+   "Detail_Chips",
+   "Detail_ClothEnds"
+  ],
+  "detailMeshes": [
+   "LV06_Detail_Chips_LOD0",
+   "LV06_Detail_Chips_LOD1",
+   "LV06_Detail_Chips_LOD2",
+   "LV06_Detail_ClothEnds_LOD0",
+   "LV06_Detail_ClothEnds_LOD1",
+   "LV06_Detail_ClothEnds_LOD2"
+  ],
+  "lods": {
+   "LOD0": {
+    "triangles": 3552,
+    "triangles_without_detail": 3392,
+    "objects": 3,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV06_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV06_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV06_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV06_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD1": {
+    "triangles": 1776,
+    "triangles_without_detail": 1696,
+    "objects": 3,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV06_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV06_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV06_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV06_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD2": {
+    "triangles": 534,
+    "triangles_without_detail": 508,
+    "objects": 3,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV06_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV06_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV06_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV06_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   }
+  },
+  "objects": {
+   "Body": [
+    "LV06_Body_LOD0",
+    "LV06_Body_LOD1",
+    "LV06_Body_LOD2"
+   ],
+   "Detail_Chips": [
+    "LV06_Detail_Chips_LOD0",
+    "LV06_Detail_Chips_LOD1",
+    "LV06_Detail_Chips_LOD2"
+   ],
+   "Detail_ClothEnds": [
+    "LV06_Detail_ClothEnds_LOD0",
+    "LV06_Detail_ClothEnds_LOD1",
+    "LV06_Detail_ClothEnds_LOD2"
+   ]
+  },
+  "material": "M_LV06_ChoppingBlock",
+  "textures": "one set: Albedo (sRGB) / Normal (OpenGL, +Y) / ORM (R AO, G roughness, B metal) / MaskURP (R metal, G AO, A smoothness)",
+  "source_parts": 34,
+  "coplanar_lifted": 0,
+  "reference": "art/references/LV06/prompt.txt",
+  "origin": "footprint centre, bottom z = 0, front = -Y (Blender) / -Z (FBX, Unity)",
+  "collision": "none: a small prop on the ground the player walks round; add a box from body_dimensions if the scene needs one",
+  "notes": [
+   "a stump 0.4 m high, its foot flaring into root lobes; pale weathered wood with seven strips of bark, the top ones peeling",
+   "the cut top: end grain with growth rings and checks, crossing cut marks painted on it; a broad chopping knife driven in at a slant, handle bound with cloth",
+   "three split logs at the foot; Detail_ClothEnds: the hanging cloth ends; Detail_Chips: wood chips"
+  ]
+ },
+ "LV07": {
+  "id": "LV07",
+  "name": "GourdLadle",
+  "version": "v001",
+  "files": {
+   "fbx": "art/exports/village-life-c/LV07_v001.fbx",
+   "glb": "art/exports/village-life-c/LV07_v001.glb",
+   "blend": "art/source/village-life-c/LV07_v001.blend"
+  },
+  "bake_device": "OPTIX",
+  "dimensions_xyz_m": [
+   0.301,
+   0.154,
+   0.499
+  ],
+  "body_dimensions_xyz_m": [
+   0.301,
+   0.151,
+   0.499
+  ],
+  "size_limit_xyz_m": [
+   0.4,
+   0.2,
+   0.5
+  ],
+  "within_limit": true,
+  "minTier": "high",
+  "detailObjects": [
+   "Detail_Stitches",
+   "Detail_Tail"
+  ],
+  "detailMeshes": [
+   "LV07_Detail_Stitches_LOD0",
+   "LV07_Detail_Stitches_LOD1",
+   "LV07_Detail_Stitches_LOD2",
+   "LV07_Detail_Tail_LOD0",
+   "LV07_Detail_Tail_LOD1",
+   "LV07_Detail_Tail_LOD2"
+  ],
+  "lods": {
+   "LOD0": {
+    "triangles": 9186,
+    "triangles_without_detail": 9076,
+    "objects": 3,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV07_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV07_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV07_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV07_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD1": {
+    "triangles": 4592,
+    "triangles_without_detail": 4538,
+    "objects": 3,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV07_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV07_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV07_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV07_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD2": {
+    "triangles": 1374,
+    "triangles_without_detail": 1360,
+    "objects": 3,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV07_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV07_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV07_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV07_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   }
+  },
+  "objects": {
+   "Body": [
+    "LV07_Body_LOD0",
+    "LV07_Body_LOD1",
+    "LV07_Body_LOD2"
+   ],
+   "Detail_Stitches": [
+    "LV07_Detail_Stitches_LOD0",
+    "LV07_Detail_Stitches_LOD1",
+    "LV07_Detail_Stitches_LOD2"
+   ],
+   "Detail_Tail": [
+    "LV07_Detail_Tail_LOD0",
+    "LV07_Detail_Tail_LOD1",
+    "LV07_Detail_Tail_LOD2"
+   ]
+  },
+  "material": "M_LV07_GourdLadle",
+  "textures": "one set: Albedo (sRGB) / Normal (OpenGL, +Y) / ORM (R AO, G roughness, B metal) / MaskURP (R metal, G AO, A smoothness)",
+  "source_parts": 12,
+  "coplanar_lifted": 0,
+  "reference": "art/references/LV07/prompt.txt",
+  "origin": "footprint centre, bottom z = 0, front = -Y (Blender) / -Z (FBX, Unity)",
+  "collision": "none: a small prop on the ground the player walks round; add a box from body_dimensions if the scene needs one",
+  "notes": [
+   "a board of four planks with two nails and a slanting peg; hung on a wall: the ladle bottom is z = 0, the board back (y = 0.022) is flat to the wall",
+   "the ladle is half a pear-shaped gourd (shell 4 mm), the cut facing front; the inside is painted darker; a hemp loop goes through a hole in the neck, is knotted and hangs over the peg",
+   "water stains under the peg are painted; Detail_Tail: the knot tail; Detail_Stitches: three stitches over a crack in the rim"
+  ]
+ },
+ "LV08": {
+  "id": "LV08",
+  "name": "RainHatCapeRack",
+  "version": "v001",
+  "files": {
+   "fbx": "art/exports/village-life-c/LV08_v001.fbx",
+   "glb": "art/exports/village-life-c/LV08_v001.glb",
+   "blend": "art/source/village-life-c/LV08_v001.blend"
+  },
+  "bake_device": "OPTIX",
+  "dimensions_xyz_m": [
+   0.711,
+   0.391,
+   1.6
+  ],
+  "body_dimensions_xyz_m": [
+   0.711,
+   0.379,
+   1.6
+  ],
+  "size_limit_xyz_m": [
+   0.8,
+   0.4,
+   1.6
+  ],
+  "within_limit": true,
+  "minTier": "high",
+  "detailObjects": [
+   "Detail_Fringe"
+  ],
+  "detailMeshes": [
+   "LV08_Detail_Fringe_LOD0",
+   "LV08_Detail_Fringe_LOD1",
+   "LV08_Detail_Fringe_LOD2"
+  ],
+  "lods": {
+   "LOD0": {
+    "triangles": 18084,
+    "triangles_without_detail": 17440,
+    "objects": 2,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV08_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV08_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV08_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV08_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD1": {
+    "triangles": 9042,
+    "triangles_without_detail": 8720,
+    "objects": 2,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV08_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV08_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV08_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV08_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD2": {
+    "triangles": 2712,
+    "triangles_without_detail": 2616,
+    "objects": 2,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV08_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV08_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV08_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV08_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   }
+  },
+  "objects": {
+   "Body": [
+    "LV08_Body_LOD0",
+    "LV08_Body_LOD1",
+    "LV08_Body_LOD2"
+   ],
+   "Detail_Fringe": [
+    "LV08_Detail_Fringe_LOD0",
+    "LV08_Detail_Fringe_LOD1",
+    "LV08_Detail_Fringe_LOD2"
+   ]
+  },
+  "material": "M_LV08_RainHatCapeRack",
+  "textures": "one set: Albedo (sRGB) / Normal (OpenGL, +Y) / ORM (R AO, G roughness, B metal) / MaskURP (R metal, G AO, A smoothness)",
+  "source_parts": 74,
+  "coplanar_lifted": 0,
+  "reference": "art/references/LV08/prompt.txt",
+  "origin": "footprint centre, bottom z = 0, front = -Y (Blender) / -Z (FBX, Unity)",
+  "collision": "none: a small prop on the ground the player walks round; add a box from body_dimensions if the scene needs one",
+  "notes": [
+   "a square post on a base of two feet and a cross beam; two pegs near the top, the right one worn pale; a hemp binding low on the post",
+   "the hat (0.40 m across: the depth limit is 0.4 m) is a cone shell resting on the post top; the weave is in the texture; Detail_Fringe: frayed strips at the rim",
+   "the cape: five straw layers round an elliptic cone, each over the top of the next, ragged lower edges, open at the front; collar rope, bow, cords and tassels; cloth patches painted"
+  ]
+ },
+ "LV09": {
+  "id": "LV09",
+  "name": "BirdcagePole",
+  "version": "v001",
+  "files": {
+   "fbx": "art/exports/village-life-c/LV09_v001.fbx",
+   "glb": "art/exports/village-life-c/LV09_v001.glb",
+   "blend": "art/source/village-life-c/LV09_v001.blend"
+  },
+  "bake_device": "OPTIX",
+  "dimensions_xyz_m": [
+   0.387,
+   0.298,
+   1.172
+  ],
+  "body_dimensions_xyz_m": [
+   0.387,
+   0.298,
+   1.172
+  ],
+  "size_limit_xyz_m": [
+   0.4,
+   0.4,
+   1.2
+  ],
+  "within_limit": true,
+  "minTier": "high",
+  "detailObjects": [
+   "Detail_Cloth"
+  ],
+  "detailMeshes": [
+   "LV09_Detail_Cloth_LOD0",
+   "LV09_Detail_Cloth_LOD1",
+   "LV09_Detail_Cloth_LOD2"
+  ],
+  "lods": {
+   "LOD0": {
+    "triangles": 11492,
+    "triangles_without_detail": 11448,
+    "objects": 2,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV09_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV09_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV09_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV09_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD1": {
+    "triangles": 6892,
+    "triangles_without_detail": 6870,
+    "objects": 2,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV09_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV09_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV09_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV09_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD2": {
+    "triangles": 1576,
+    "triangles_without_detail": 1570,
+    "objects": 2,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV09_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV09_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV09_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV09_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   }
+  },
+  "objects": {
+   "Body": [
+    "LV09_Body_LOD0",
+    "LV09_Body_LOD1",
+    "LV09_Body_LOD2"
+   ],
+   "Detail_Cloth": [
+    "LV09_Detail_Cloth_LOD0",
+    "LV09_Detail_Cloth_LOD1",
+    "LV09_Detail_Cloth_LOD2"
+   ]
+  },
+  "material": "M_LV09_BirdcagePole",
+  "textures": "one set: Albedo (sRGB) / Normal (OpenGL, +Y) / ORM (R AO, G roughness, B metal) / MaskURP (R metal, G AO, A smoothness)",
+  "source_parts": 63,
+  "coplanar_lifted": 0,
+  "reference": "art/references/LV09/prompt.txt",
+  "origin": "footprint centre, bottom z = 0, front = -Y (Blender) / -Z (FBX, Unity)",
+  "collision": "none: a small prop on the ground the player walks round; add a box from body_dimensions if the scene needs one",
+  "notes": [
+   "a rough stone block, a bamboo pole set in it, an arm lashed across its top with a brace; an old cloth round the pole (Detail_Cloth: its hanging end)",
+   "a hemp loop on the arm holds a bamboo ring; the ring runs through an iron eye on the cage knob (loop, ring and eye interlock, not touching: about 1 mm)",
+   "the cage: dark base ring and floor, 36 bars curving into a dome, three hoops, the door open on its hinge; LOD2 shows the bars painted on a cylinder and dome (alpha clip)"
+  ]
+ },
+ "LV10": {
+  "id": "LV10",
+  "name": "StrawSandalsClothShoes",
+  "version": "v001",
+  "files": {
+   "fbx": "art/exports/village-life-c/LV10_v001.fbx",
+   "glb": "art/exports/village-life-c/LV10_v001.glb",
+   "blend": "art/source/village-life-c/LV10_v001.blend"
+  },
+  "bake_device": "OPTIX",
+  "dimensions_xyz_m": [
+   0.393,
+   0.284,
+   0.067
+  ],
+  "body_dimensions_xyz_m": [
+   0.386,
+   0.268,
+   0.067
+  ],
+  "size_limit_xyz_m": [
+   0.4,
+   0.3,
+   0.1
+  ],
+  "within_limit": true,
+  "minTier": "high",
+  "detailObjects": [
+   "Detail_Frays"
+  ],
+  "detailMeshes": [
+   "LV10_Detail_Frays_LOD0",
+   "LV10_Detail_Frays_LOD1",
+   "LV10_Detail_Frays_LOD2"
+  ],
+  "lods": {
+   "LOD0": {
+    "triangles": 8936,
+    "triangles_without_detail": 8796,
+    "objects": 2,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV10_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV10_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV10_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV10_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD1": {
+    "triangles": 4468,
+    "triangles_without_detail": 4398,
+    "objects": 2,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV10_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV10_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV10_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV10_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD2": {
+    "triangles": 1338,
+    "triangles_without_detail": 1318,
+    "objects": 2,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV10_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV10_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV10_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV10_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   }
+  },
+  "objects": {
+   "Body": [
+    "LV10_Body_LOD0",
+    "LV10_Body_LOD1",
+    "LV10_Body_LOD2"
+   ],
+   "Detail_Frays": [
+    "LV10_Detail_Frays_LOD0",
+    "LV10_Detail_Frays_LOD1",
+    "LV10_Detail_Frays_LOD2"
+   ]
+  },
+  "material": "M_LV10_StrawSandalsClothShoes",
+  "textures": "one set: Albedo (sRGB) / Normal (OpenGL, +Y) / ORM (R AO, G roughness, B metal) / MaskURP (R metal, G AO, A smoothness)",
+  "source_parts": 40,
+  "coplanar_lifted": 1,
+  "reference": "art/references/LV10/prompt.txt",
+  "origin": "footprint centre, bottom z = 0, front = -Y (Blender) / -Z (FBX, Unity)",
+  "collision": "none: a small prop on the ground the player walks round; add a box from body_dimensions if the scene needs one",
+  "notes": [
+   "#117 review: remade as Chinese footwear — two straw sandals (0.24 m) and two black cloth shoes (0.245 m), each its own piece, set down a little askew",
+   "straw sandal: a flat sole with a braided rope rim; two front ears, two side ears and a heel loop of straw cord; two laces cross over the instep (no toe thong), tied at the heel loop with slack ends; weave, pressed heel and ball, mud painted",
+   "cloth shoe: a round-toed upper with thickness and a bound opening on a thick white sole; the cloth layers and stitches of the sole, the dust and the near-black colour are painted",
+   "the laces lie slack (no foot inside), so they do not stand as tall as in the three-view; Detail_Frays: loose straw ends on the sandal rims"
+  ]
+ },
+ "LV11": {
+  "id": "LV11",
+  "name": "WhetstoneBench",
+  "version": "v001",
+  "files": {
+   "fbx": "art/exports/village-life-c/LV11_v001.fbx",
+   "glb": "art/exports/village-life-c/LV11_v001.glb",
+   "blend": "art/source/village-life-c/LV11_v001.blend"
+  },
+  "bake_device": "OPTIX",
+  "dimensions_xyz_m": [
+   0.782,
+   0.262,
+   0.457
+  ],
+  "body_dimensions_xyz_m": [
+   0.782,
+   0.262,
+   0.457
+  ],
+  "size_limit_xyz_m": [
+   0.8,
+   0.3,
+   0.5
+  ],
+  "within_limit": true,
+  "minTier": "high",
+  "detailObjects": [],
+  "detailMeshes": [],
+  "lods": {
+   "LOD0": {
+    "triangles": 9006,
+    "triangles_without_detail": 9006,
+    "objects": 1,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV11_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV11_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV11_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV11_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD1": {
+    "triangles": 4502,
+    "triangles_without_detail": 4502,
+    "objects": 1,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV11_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV11_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV11_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV11_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD2": {
+    "triangles": 1350,
+    "triangles_without_detail": 1350,
+    "objects": 1,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV11_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV11_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV11_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV11_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   }
+  },
+  "objects": {
+   "Body": [
+    "LV11_Body_LOD0",
+    "LV11_Body_LOD1",
+    "LV11_Body_LOD2"
+   ]
+  },
+  "material": "M_LV11_WhetstoneBench",
+  "textures": "one set: Albedo (sRGB) / Normal (OpenGL, +Y) / ORM (R AO, G roughness, B metal) / MaskURP (R metal, G AO, A smoothness)",
+  "source_parts": 20,
+  "coplanar_lifted": 1,
+  "reference": "art/references/LV11/prompt.txt",
+  "origin": "footprint centre, bottom z = 0, front = -Y (Blender) / -Z (FBX, Unity)",
+  "collision": "none: a small prop on the ground the player walks round; add a box from body_dimensions if the scene needs one",
+  "notes": [
+   "a low bench: top board, four legs with through-tenons showing on top, aprons front and back, side stretchers; a cloth on the front apron, a board nailed on the back",
+   "the whetstone (0.58 m) is a heightfield: its top worn into a hollow along X (4 cm deep) and a shallow U across, the sides rough split stone",
+   "a clay bowl of water at the left end; the hollow is paler and smooth; wet stains under the stone painted"
+  ]
+ },
+ "LV12": {
+  "id": "LV12",
+  "name": "StrawEggBasket",
+  "version": "v001",
+  "files": {
+   "fbx": "art/exports/village-life-c/LV12_v001.fbx",
+   "glb": "art/exports/village-life-c/LV12_v001.glb",
+   "blend": "art/source/village-life-c/LV12_v001.blend"
+  },
+  "bake_device": "OPTIX",
+  "dimensions_xyz_m": [
+   0.334,
+   0.328,
+   0.221
+  ],
+  "body_dimensions_xyz_m": [
+   0.334,
+   0.328,
+   0.221
+  ],
+  "size_limit_xyz_m": [
+   0.35,
+   0.35,
+   0.25
+  ],
+  "within_limit": true,
+  "minTier": "high",
+  "detailObjects": [],
+  "detailMeshes": [],
+  "lods": {
+   "LOD0": {
+    "triangles": 10748,
+    "triangles_without_detail": 10748,
+    "objects": 1,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV12_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV12_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV12_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV12_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD1": {
+    "triangles": 5374,
+    "triangles_without_detail": 5374,
+    "objects": 1,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV12_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV12_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV12_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV12_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD2": {
+    "triangles": 1612,
+    "triangles_without_detail": 1612,
+    "objects": 1,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV12_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV12_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV12_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV12_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   }
+  },
+  "objects": {
+   "Body": [
+    "LV12_Body_LOD0",
+    "LV12_Body_LOD1",
+    "LV12_Body_LOD2"
+   ]
+  },
+  "material": "M_LV12_StrawEggBasket",
+  "textures": "one set: Albedo (sRGB) / Normal (OpenGL, +Y) / ORM (R AO, G roughness, B metal) / MaskURP (R metal, G AO, A smoothness)",
+  "source_parts": 100,
+  "coplanar_lifted": 0,
+  "reference": "art/references/LV12/prompt.txt",
+  "origin": "footprint centre, bottom z = 0, front = -Y (Blender) / -Z (FBX, Unity)",
+  "collision": "none: a small prop on the ground the player walks round; add a box from body_dimensions if the scene needs one",
+  "notes": [
+   "a round basket 0.31 m across (the weave in the texture), thick rim and foot ring, crushed in a little on the front right",
+   "a straw nest inside, 64 straw ends sticking up and out over the rim, 26 loose bits on the nest",
+   "six smooth cream eggs (5.4–6.0 cm) lying on the straw, none touching another; a cloth patch painted on the side"
+  ]
+ },
+ "LV13": {
+  "id": "LV13",
+  "name": "BambooSteamerStack",
+  "version": "v001",
+  "files": {
+   "fbx": "art/exports/village-life-c/LV13_v001.fbx",
+   "glb": "art/exports/village-life-c/LV13_v001.glb",
+   "blend": "art/source/village-life-c/LV13_v001.blend"
+  },
+  "bake_device": "OPTIX",
+  "dimensions_xyz_m": [
+   0.448,
+   0.44,
+   0.454
+  ],
+  "body_dimensions_xyz_m": [
+   0.417,
+   0.416,
+   0.454
+  ],
+  "size_limit_xyz_m": [
+   0.45,
+   0.45,
+   0.5
+  ],
+  "within_limit": true,
+  "minTier": "high",
+  "detailObjects": [
+   "Detail_Fray"
+  ],
+  "detailMeshes": [
+   "LV13_Detail_Fray_LOD0",
+   "LV13_Detail_Fray_LOD1",
+   "LV13_Detail_Fray_LOD2"
+  ],
+  "lods": {
+   "LOD0": {
+    "triangles": 6386,
+    "triangles_without_detail": 5826,
+    "objects": 2,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV13_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV13_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV13_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV13_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD1": {
+    "triangles": 3192,
+    "triangles_without_detail": 2912,
+    "objects": 2,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV13_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV13_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV13_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV13_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD2": {
+    "triangles": 956,
+    "triangles_without_detail": 872,
+    "objects": 2,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV13_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV13_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV13_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV13_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   }
+  },
+  "objects": {
+   "Body": [
+    "LV13_Body_LOD0",
+    "LV13_Body_LOD1",
+    "LV13_Body_LOD2"
+   ],
+   "Detail_Fray": [
+    "LV13_Detail_Fray_LOD0",
+    "LV13_Detail_Fray_LOD1",
+    "LV13_Detail_Fray_LOD2"
+   ]
+  },
+  "material": "M_LV13_BambooSteamerStack",
+  "textures": "one set: Albedo (sRGB) / Normal (OpenGL, +Y) / ORM (R AO, G roughness, B metal) / MaskURP (R metal, G AO, A smoothness)",
+  "source_parts": 68,
+  "coplanar_lifted": 0,
+  "reference": "art/references/LV13/prompt.txt",
+  "origin": "footprint centre, bottom z = 0, front = -Y (Blender) / -Z (FBX, Unity)",
+  "collision": "none: a small prop on the ground the player walks round; add a box from body_dimensions if the scene needs one",
+  "notes": [
+   "three tiers of the same make: band, foot ring over the tier below, woven floor (weave in the texture), four binding strips and a lapped joint; each turned and set a few mm off",
+   "a shallow woven dome lid with a rim band, knob and loop handle; Detail_Fray: frayed strips at the lid edge; the lowest tier darkened by steam"
+  ]
+ },
+ "LV14": {
+  "id": "LV14",
+  "name": "TieredFoodBox",
+  "version": "v001",
+  "files": {
+   "fbx": "art/exports/village-life-c/LV14_v001.fbx",
+   "glb": "art/exports/village-life-c/LV14_v001.glb",
+   "blend": "art/source/village-life-c/LV14_v001.blend"
+  },
+  "bake_device": "OPTIX",
+  "dimensions_xyz_m": [
+   0.383,
+   0.245,
+   0.5
+  ],
+  "body_dimensions_xyz_m": [
+   0.383,
+   0.245,
+   0.5
+  ],
+  "size_limit_xyz_m": [
+   0.4,
+   0.3,
+   0.5
+  ],
+  "within_limit": true,
+  "minTier": "high",
+  "detailObjects": [],
+  "detailMeshes": [],
+  "lods": {
+   "LOD0": {
+    "triangles": 5056,
+    "triangles_without_detail": 5056,
+    "objects": 1,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV14_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV14_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV14_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV14_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD1": {
+    "triangles": 2528,
+    "triangles_without_detail": 2528,
+    "objects": 1,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV14_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV14_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV14_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV14_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD2": {
+    "triangles": 758,
+    "triangles_without_detail": 758,
+    "objects": 1,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV14_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV14_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV14_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV14_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   }
+  },
+  "objects": {
+   "Body": [
+    "LV14_Body_LOD0",
+    "LV14_Body_LOD1",
+    "LV14_Body_LOD2"
+   ]
+  },
+  "material": "M_LV14_TieredFoodBox",
+  "textures": "one set: Albedo (sRGB) / Normal (OpenGL, +Y) / ORM (R AO, G roughness, B metal) / MaskURP (R metal, G AO, A smoothness)",
+  "source_parts": 58,
+  "coplanar_lifted": 3,
+  "reference": "art/references/LV14/prompt.txt",
+  "origin": "footprint centre, bottom z = 0, front = -Y (Blender) / -Z (FBX, Unity)",
+  "collision": "none: a small prop on the ground the player walks round; add a box from body_dimensions if the scene needs one",
+  "notes": [
+   "a footed base, three tiers and a lid; each sits on a lip set into the one below (a dark groove between layers); the middle tier 5 mm off",
+   "an arched handle on two side posts, brass pins into every tier, hemp at the top; brass corner plates; lacquer worn to the wood at edges (painted), a patch board"
+  ]
+ },
+ "LV15": {
+  "id": "LV15",
+  "name": "ClayOilLampStand",
+  "version": "v001",
+  "files": {
+   "fbx": "art/exports/village-life-c/LV15_v001.fbx",
+   "glb": "art/exports/village-life-c/LV15_v001.glb",
+   "blend": "art/source/village-life-c/LV15_v001.blend"
+  },
+  "bake_device": "OPTIX",
+  "dimensions_xyz_m": [
+   0.172,
+   0.172,
+   0.39
+  ],
+  "body_dimensions_xyz_m": [
+   0.172,
+   0.172,
+   0.39
+  ],
+  "size_limit_xyz_m": [
+   0.2,
+   0.2,
+   0.4
+  ],
+  "within_limit": true,
+  "minTier": "high",
+  "detailObjects": [],
+  "detailMeshes": [],
+  "lods": {
+   "LOD0": {
+    "triangles": 2760,
+    "triangles_without_detail": 2760,
+    "objects": 1,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV15_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV15_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV15_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV15_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD1": {
+    "triangles": 1380,
+    "triangles_without_detail": 1380,
+    "objects": 1,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV15_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV15_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV15_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV15_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD2": {
+    "triangles": 414,
+    "triangles_without_detail": 414,
+    "objects": 1,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV15_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV15_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV15_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV15_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   }
+  },
+  "objects": {
+   "Body": [
+    "LV15_Body_LOD0",
+    "LV15_Body_LOD1",
+    "LV15_Body_LOD2"
+   ]
+  },
+  "material": "M_LV15_ClayOilLampStand",
+  "textures": "one set: Albedo (sRGB) / Normal (OpenGL, +Y) / ORM (R AO, G roughness, B metal) / MaskURP (R metal, G AO, A smoothness)",
+  "source_parts": 6,
+  "coplanar_lifted": 0,
+  "reference": "art/references/LV15/prompt.txt",
+  "origin": "footprint centre, bottom z = 0, front = -Y (Blender) / -Z (FBX, Unity)",
+  "collision": "none: a small prop on the ground the player walks round; add a box from body_dimensions if the scene needs one",
+  "notes": [
+   "the stand is one turned profile (foot, stem, collar, cup) with a chip cut out of the foot; the dish a glazed shell with oil in it",
+   "a twisted cotton wick from the middle of the dish to the rim; soot and oil runs painted"
+  ]
+ },
+ "LV16": {
+  "id": "LV16",
+  "name": "WashbasinStand",
+  "version": "v001",
+  "files": {
+   "fbx": "art/exports/village-life-c/LV16_v001.fbx",
+   "glb": "art/exports/village-life-c/LV16_v001.glb",
+   "blend": "art/source/village-life-c/LV16_v001.blend"
+  },
+  "bake_device": "OPTIX",
+  "dimensions_xyz_m": [
+   0.475,
+   0.4,
+   0.795
+  ],
+  "body_dimensions_xyz_m": [
+   0.475,
+   0.4,
+   0.795
+  ],
+  "size_limit_xyz_m": [
+   0.5,
+   0.4,
+   0.9
+  ],
+  "within_limit": true,
+  "minTier": "high",
+  "detailObjects": [],
+  "detailMeshes": [],
+  "lods": {
+   "LOD0": {
+    "triangles": 4734,
+    "triangles_without_detail": 4734,
+    "objects": 1,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV16_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV16_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV16_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV16_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD1": {
+    "triangles": 2366,
+    "triangles_without_detail": 2366,
+    "objects": 1,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV16_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV16_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV16_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV16_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD2": {
+    "triangles": 710,
+    "triangles_without_detail": 710,
+    "objects": 1,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV16_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV16_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV16_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV16_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   }
+  },
+  "objects": {
+   "Body": [
+    "LV16_Body_LOD0",
+    "LV16_Body_LOD1",
+    "LV16_Body_LOD2"
+   ]
+  },
+  "material": "M_LV16_WashbasinStand",
+  "textures": "one set: Albedo (sRGB) / Normal (OpenGL, +Y) / ORM (R AO, G roughness, B metal) / MaskURP (R metal, G AO, A smoothness)",
+  "source_parts": 32,
+  "coplanar_lifted": 0,
+  "reference": "art/references/LV16/prompt.txt",
+  "origin": "footprint centre, bottom z = 0, front = -Y (Blender) / -Z (FBX, Unity)",
+  "collision": "none: a small prop on the ground the player walks round; add a box from body_dimensions if the scene needs one",
+  "notes": [
+   "three splayed legs; top rails and lower stretchers pass through the legs (tenon ends show); the basin rests on the top rails",
+   "the basin: sixteen staves with gaps, a round bottom, two bamboo hoops tied where they lap; a peg on the front leg with a cloth over it; water stains painted"
+  ]
+ },
+ "LV17": {
+  "id": "LV17",
+  "name": "DeskSet",
+  "version": "v001",
+  "files": {
+   "fbx": "art/exports/village-life-c/LV17_v001.fbx",
+   "glb": "art/exports/village-life-c/LV17_v001.glb",
+   "blend": "art/source/village-life-c/LV17_v001.blend"
+  },
+  "bake_device": "OPTIX",
+  "dimensions_xyz_m": [
+   0.46,
+   0.26,
+   0.2
+  ],
+  "body_dimensions_xyz_m": [
+   0.46,
+   0.26,
+   0.2
+  ],
+  "size_limit_xyz_m": [
+   0.5,
+   0.3,
+   0.2
+  ],
+  "within_limit": true,
+  "minTier": "high",
+  "detailObjects": [],
+  "detailMeshes": [],
+  "lods": {
+   "LOD0": {
+    "triangles": 1894,
+    "triangles_without_detail": 1894,
+    "objects": 1,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV17_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV17_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV17_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV17_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD1": {
+    "triangles": 946,
+    "triangles_without_detail": 946,
+    "objects": 1,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV17_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV17_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV17_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV17_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD2": {
+    "triangles": 284,
+    "triangles_without_detail": 284,
+    "objects": 1,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV17_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV17_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV17_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV17_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   }
+  },
+  "objects": {
+   "Body": [
+    "LV17_Body_LOD0",
+    "LV17_Body_LOD1",
+    "LV17_Body_LOD2"
+   ]
+  },
+  "material": "M_LV17_DeskSet",
+  "textures": "one set: Albedo (sRGB) / Normal (OpenGL, +Y) / ORM (R AO, G roughness, B metal) / MaskURP (R metal, G AO, A smoothness)",
+  "source_parts": 20,
+  "coplanar_lifted": 0,
+  "reference": "art/references/LV17/prompt.txt",
+  "origin": "footprint centre, bottom z = 0, front = -Y (Blender) / -Z (FBX, Unity)",
+  "collision": "none: a small prop on the ground the player walks round; add a box from body_dimensions if the scene needs one",
+  "notes": [
+   "a low tray with a brush rack (posts on feet, top bar, three brushes on brass hooks), an inkstone with a well and a pool cut in, and a bronze paperweight bar",
+   "no writing or carving anywhere; dried ink painted in the well"
+  ]
+ },
+ "LV18": {
+  "id": "LV18",
+  "name": "Abacus",
+  "version": "v001",
+  "files": {
+   "fbx": "art/exports/village-life-c/LV18_v001.fbx",
+   "glb": "art/exports/village-life-c/LV18_v001.glb",
+   "blend": "art/source/village-life-c/LV18_v001.blend"
+  },
+  "bake_device": "OPTIX",
+  "dimensions_xyz_m": [
+   0.35,
+   0.12,
+   0.03
+  ],
+  "body_dimensions_xyz_m": [
+   0.35,
+   0.12,
+   0.03
+  ],
+  "size_limit_xyz_m": [
+   0.35,
+   0.12,
+   0.05
+  ],
+  "within_limit": true,
+  "minTier": "high",
+  "detailObjects": [],
+  "detailMeshes": [],
+  "lods": {
+   "LOD0": {
+    "triangles": 15004,
+    "triangles_without_detail": 15004,
+    "objects": 1,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV18_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV18_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV18_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV18_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD1": {
+    "triangles": 7502,
+    "triangles_without_detail": 7502,
+    "objects": 1,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV18_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV18_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV18_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV18_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD2": {
+    "triangles": 2250,
+    "triangles_without_detail": 2250,
+    "objects": 1,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV18_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV18_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV18_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV18_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   }
+  },
+  "objects": {
+   "Body": [
+    "LV18_Body_LOD0",
+    "LV18_Body_LOD1",
+    "LV18_Body_LOD2"
+   ]
+  },
+  "material": "M_LV18_Abacus",
+  "textures": "one set: Albedo (sRGB) / Normal (OpenGL, +Y) / ORM (R AO, G roughness, B metal) / MaskURP (R metal, G AO, A smoothness)",
+  "source_parts": 20,
+  "coplanar_lifted": 0,
+  "reference": "art/references/LV18/prompt.txt",
+  "origin": "footprint centre, bottom z = 0, front = -Y (Blender) / -Z (FBX, Unity)",
+  "collision": "none: a small prop on the ground the player walks round; add a box from body_dimensions if the scene needs one",
+  "notes": [
+   "frame, beam and 13 rods; 91 beads from one bead with two Array modifiers (5 × 13 below the beam, 2 × 13 above), applied; one chipped bead",
+   "lying flat (the work pack gives 0.35 × 0.12 × 0.05 m as w × d × h)"
+  ]
+ },
+ "LV19": {
+  "id": "LV19",
+  "name": "WinnowingBasket",
+  "version": "v001",
+  "files": {
+   "fbx": "art/exports/village-life-c/LV19_v001.fbx",
+   "glb": "art/exports/village-life-c/LV19_v001.glb",
+   "blend": "art/source/village-life-c/LV19_v001.blend"
+  },
+  "bake_device": "OPTIX",
+  "dimensions_xyz_m": [
+   0.738,
+   0.558,
+   0.15
+  ],
+  "body_dimensions_xyz_m": [
+   0.738,
+   0.558,
+   0.15
+  ],
+  "size_limit_xyz_m": [
+   0.8,
+   0.6,
+   0.15
+  ],
+  "within_limit": true,
+  "minTier": "high",
+  "detailObjects": [
+   "Detail_Rice"
+  ],
+  "detailMeshes": [
+   "LV19_Detail_Rice_LOD0",
+   "LV19_Detail_Rice_LOD1",
+   "LV19_Detail_Rice_LOD2"
+  ],
+  "lods": {
+   "LOD0": {
+    "triangles": 6176,
+    "triangles_without_detail": 5280,
+    "objects": 2,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV19_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV19_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV19_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV19_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD1": {
+    "triangles": 3088,
+    "triangles_without_detail": 2640,
+    "objects": 2,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV19_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV19_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV19_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV19_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD2": {
+    "triangles": 926,
+    "triangles_without_detail": 792,
+    "objects": 2,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV19_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV19_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV19_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV19_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   }
+  },
+  "objects": {
+   "Body": [
+    "LV19_Body_LOD0",
+    "LV19_Body_LOD1",
+    "LV19_Body_LOD2"
+   ],
+   "Detail_Rice": [
+    "LV19_Detail_Rice_LOD0",
+    "LV19_Detail_Rice_LOD1",
+    "LV19_Detail_Rice_LOD2"
+   ]
+  },
+  "material": "M_LV19_WinnowingBasket",
+  "textures": "one set: Albedo (sRGB) / Normal (OpenGL, +Y) / ORM (R AO, G roughness, B metal) / MaskURP (R metal, G AO, A smoothness)",
+  "source_parts": 27,
+  "coplanar_lifted": 0,
+  "reference": "art/references/LV19/prompt.txt",
+  "origin": "footprint centre, bottom z = 0, front = -Y (Blender) / -Z (FBX, Unity)",
+  "collision": "none: a small prop on the ground the player walks round; add a box from body_dimensions if the scene needs one",
+  "notes": [
+   "one shell: floor rising to a back wall and side walls, down to nothing at the open front; the weave in the texture",
+   "a thick bamboo rim tied on at nine places, a flat strip along the pouring edge (worn darker, painted), a woven patch; Detail_Rice: a few grains"
+  ]
+ },
+ "LV20": {
+  "id": "LV20",
+  "name": "PalmAndFoldingFans",
+  "version": "v001",
+  "files": {
+   "fbx": "art/exports/village-life-c/LV20_v001.fbx",
+   "glb": "art/exports/village-life-c/LV20_v001.glb",
+   "blend": "art/source/village-life-c/LV20_v001.blend"
+  },
+  "bake_device": "OPTIX",
+  "dimensions_xyz_m": [
+   0.374,
+   0.3,
+   0.021
+  ],
+  "body_dimensions_xyz_m": [
+   0.374,
+   0.291,
+   0.021
+  ],
+  "size_limit_xyz_m": [
+   0.4,
+   0.3,
+   0.05
+  ],
+  "within_limit": true,
+  "minTier": "high",
+  "detailObjects": [
+   "Detail_Fray"
+  ],
+  "detailMeshes": [
+   "LV20_Detail_Fray_LOD0",
+   "LV20_Detail_Fray_LOD1",
+   "LV20_Detail_Fray_LOD2"
+  ],
+  "lods": {
+   "LOD0": {
+    "triangles": 3644,
+    "triangles_without_detail": 3500,
+    "objects": 2,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV20_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV20_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV20_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV20_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD1": {
+    "triangles": 1822,
+    "triangles_without_detail": 1750,
+    "objects": 2,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV20_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV20_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV20_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV20_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   },
+   "LOD2": {
+    "triangles": 560,
+    "triangles_without_detail": 524,
+    "objects": 2,
+    "objects_without_detail": 1,
+    "materials": 1,
+    "textures_px": {
+     "LV20_Albedo.png": [
+      1024,
+      1024
+     ],
+     "LV20_Normal.png": [
+      1024,
+      1024
+     ],
+     "LV20_ORM.png": [
+      1024,
+      1024
+     ],
+     "LV20_MaskURP.png": [
+      1024,
+      1024
+     ]
+    }
+   }
+  },
+  "objects": {
+   "Body": [
+    "LV20_Body_LOD0",
+    "LV20_Body_LOD1",
+    "LV20_Body_LOD2"
+   ],
+   "Detail_Fray": [
+    "LV20_Detail_Fray_LOD0",
+    "LV20_Detail_Fray_LOD1",
+    "LV20_Detail_Fray_LOD2"
+   ]
+  },
+  "material": "M_LV20_PalmAndFoldingFans",
+  "textures": "one set: Albedo (sRGB) / Normal (OpenGL, +Y) / ORM (R AO, G roughness, B metal) / MaskURP (R metal, G AO, A smoothness)",
+  "source_parts": 38,
+  "coplanar_lifted": 0,
+  "reference": "art/references/LV20/prompt.txt",
+  "origin": "footprint centre, bottom z = 0, front = -Y (Blender) / -Z (FBX, Unity)",
+  "collision": "none: a small prop on the ground the player walks round; add a box from body_dimensions if the scene needs one",
+  "notes": [
+   "a palm-leaf fan: 3 mm leaf disc, bamboo rim, cloth-bound handle (Detail_Fray: frayed leaf edge); veins painted",
+   "a folding fan opened 100°: 10 ribs stacked on a brass rivet (alternately tilted 12°), thicker guards, a pleated plain paper leaf with nothing on it"
+  ]
+ }
+}
