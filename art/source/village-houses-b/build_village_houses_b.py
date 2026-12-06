@@ -25,7 +25,7 @@ sys.path.insert(0, str(HERE))
 import numpy as np
 from mathutils import Vector, Matrix
 import ti_core, ti_mats, ti_pipeline as pl
-import vl_house, vl_roof, vh_house, vh_court, vh_lane, vh_shop, vh_yard, fg_forge, lt_lantern, ms_stall, ms_shed, yp_strings, bk_baskets, yp_more, st_goods, yp_rack
+import vl_house, vl_roof, qx_house, qx_h04, vh_house, vh_court, vh_lane, vh_shop, vh_yard, fg_forge, lt_lantern, ms_stall, ms_shed, yp_strings, bk_baskets, yp_more, st_goods, yp_rack
 from ti_core import S
 
 KIT = 'village-houses-b'
@@ -49,6 +49,36 @@ bk_baskets.register(ASSETS)  # BK01 (work pack 2026-11-28 B-150h batch C, bamboo
 yp_strings.register(ASSETS)
 yp_rack.register(ASSETS)     # YP02 (work pack 2026-11-28 B-150h batch C, bamboo drying racks)
 st_goods.register(ASSETS)    # ST01 (work pack 2026-11-28 B-150h batch C, stall goods)
+qx_house.register(ASSETS)    # H08.. (work pack 2026-12-01 B-150h, Qingxi village 16 houses)
+qx_h04.register(ASSETS)      # H04 (the same work pack, batch B sample; after qx_house)
+import qx_h02
+qx_h02.register(ASSETS)      # H02 (batch B, after qx_h04)
+import qx_h05
+qx_h05.register(ASSETS)      # H05 (batch B, after qx_h02)
+import qx_h25
+qx_h25.register(ASSETS)      # H25 (batch B, after qx_h05)
+import qx_h16
+qx_h16.register(ASSETS)      # H16 (batch B, after qx_h25)
+import qx_h17
+qx_h17.register(ASSETS)      # H17 (batch B, after qx_h16)
+import qx_h19
+qx_h19.register(ASSETS)      # H19 (batch B, after qx_h17)
+import qx_h20
+qx_h20.register(ASSETS)      # H20 (batch B, after qx_h19)
+import qx_h09
+qx_h09.register(ASSETS)      # H09 (batch A, after the B batch)
+import qx_h11
+qx_h11.register(ASSETS)      # H11 (batch A, after qx_h09)
+import qx_h12
+qx_h12.register(ASSETS)      # H12 (batch A, after qx_h11)
+import qx_h13
+qx_h13.register(ASSETS)      # H13 (batch A, after qx_h12)
+import qx_h21
+qx_h21.register(ASSETS)      # H21 (batch A, after qx_h13)
+import qx_h24
+qx_h24.register(ASSETS)      # H24 (batch A, after qx_h21)
+import qx_h26
+qx_h26.register(ASSETS)      # H26 (batch A, after qx_h24)
 yp_more.register(ASSETS)     # YP08 corn, garlic, hats, sieves # YP08 (work pack 2026-11-28 B-150h batch C, hanging strings)
 
 
@@ -138,7 +168,7 @@ def roof_lods(src, tex_dir):
     """Roof tiles: built per LOD (lod_mask bit 0/1/2), not decimated; the shared tile texture is copied into this piece's Textures."""
     import shutil
     tex_dir.mkdir(parents=True, exist_ok=True)
-    for f in vl_roof.TILE_DIR.glob('VL_RoofTiles_*.png'): shutil.copy2(f, tex_dir / f.name)
+    for f in vl_roof.TILE_DIR.glob(f'{vl_roof.TILE_PREFIX}_*.png'): shutil.copy2(f, tex_dir / f.name)
     rep = {}; orig = src.data
     for lv in (0, 1, 2):
         me = orig.copy(); bm = bmesh.new(); bm.from_mesh(me); lay = bm.faces.layers.int.get('lod_mask')
@@ -180,8 +210,8 @@ def export_materials_multi(cfg):
                 m = me.materials[0]
                 if not m.name.startswith('M_'):
                     m.name = f'M_{a}_RoofTiles'
-                    m['unity'] = {'shader': 'Universal Render Pipeline/Lit', 'BaseColor': 'VL_RoofTiles_BaseColor.png', 'Normal': 'VL_RoofTiles_Normal.png',
-                                  'MetallicSmoothness': 'VL_RoofTiles_MetallicSmoothness.png', 'uv': 'own (tile cells)'}
+                    m['unity'] = {'shader': 'Universal Render Pipeline/Lit', 'BaseColor': f'{vl_roof.TILE_PREFIX}_BaseColor.png', 'Normal': f'{vl_roof.TILE_PREFIX}_Normal.png',
+                                  'MetallicSmoothness': f'{vl_roof.TILE_PREFIX}_MetallicSmoothness.png', 'uv': 'own (tile cells)'}
                 roofm = m; continue
             me.materials.clear(); me.materials.append(baked(atlas_of[g]))
             me.polygons.foreach_set('material_index', [0] * len(me.polygons)); me.update()
@@ -508,6 +538,22 @@ from yp_strings import hang_checks   # noqa: F401
 from bk_baskets import basket_checks   # noqa: F401
 from st_goods import goods_checks   # noqa: F401
 from yp_rack import rack_checks   # noqa: F401
+from qx_house import qx_checks as qxhouse_checks   # noqa: F401
+from qx_h04 import qx_checks as qxh04_checks   # noqa: F401
+from qx_h02 import qx_checks as qxh02_checks   # noqa: F401
+from qx_h05 import qx_checks as qxh05_checks   # noqa: F401
+from qx_h25 import qx_checks as qxh25_checks   # noqa: F401
+from qx_h16 import qx_checks as qxh16_checks   # noqa: F401
+from qx_h17 import qx_checks as qxh17_checks   # noqa: F401
+from qx_h19 import qx_checks as qxh19_checks   # noqa: F401
+from qx_h20 import qx_checks as qxh20_checks   # noqa: F401
+from qx_h09 import qx_checks as qxh09_checks   # noqa: F401
+from qx_h11 import qx_checks as qxh11_checks   # noqa: F401
+from qx_h12 import qx_checks as qxh12_checks   # noqa: F401
+from qx_h13 import qx_checks as qxh13_checks   # noqa: F401
+from qx_h21 import qx_checks as qxh21_checks   # noqa: F401
+from qx_h24 import qx_checks as qxh24_checks   # noqa: F401
+from qx_h26 import qx_checks as qxh26_checks   # noqa: F401
 
 
 def spec_checks(aid, check):

@@ -1,0 +1,362 @@
+{
+  "asset": "H19_CreekHunter",
+  "version": "v002",
+  "minTier": "standard",
+  "detailObjects": [
+    "H19_CreekHunter_Detail_Small"
+  ],
+  "name_zh": "青溪民居 H19 溪西獵戶",
+  "slot": "A1_QingxiVillage_House",
+  "note": "青溪村 H19 溪西獵戶（工作包 2026-12-01 B 批）：7 × 5 m 地塊，一層，山牆朝溪做正面（落點圖紅邊），屋脊前後走向。K3、K5 都只看到遠處小屋；照工作包文字與三視圖 cand-1：瓦上黃綠苔多、雙扇舊木板門與厚木楣、門左格窗、門右牆上木架掛獸皮弓與乾肉、架下竹簍與劈柴；東側長邊一扇窗、窗下柴堆。屋頂接合同 H08（qx_roof.py），瓦用 QX2_RoofTiles。碰撞：屋體、踏石、柴堆、竹簍。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 86529,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 4
+    },
+    "LOD1": {
+      "triangles": 43262,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 4
+    },
+    "LOD2": {
+      "triangles": 12617,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 4
+    }
+  },
+  "texture_resolution_px": {
+    "H19_CreekHunter_BaseColor.png": [
+      4096,
+      4096
+    ],
+    "H19_CreekHunter_Metallic.png": [
+      4096,
+      4096
+    ],
+    "H19_CreekHunter_MetallicSmoothness.png": [
+      4096,
+      4096
+    ],
+    "H19_CreekHunter_Normal.png": [
+      4096,
+      4096
+    ],
+    "H19_CreekHunter_Roughness.png": [
+      4096,
+      4096
+    ],
+    "H19_CreekHunter_Stone_BaseColor.png": [
+      2048,
+      2048
+    ],
+    "H19_CreekHunter_Stone_Metallic.png": [
+      2048,
+      2048
+    ],
+    "H19_CreekHunter_Stone_MetallicSmoothness.png": [
+      2048,
+      2048
+    ],
+    "H19_CreekHunter_Stone_Normal.png": [
+      2048,
+      2048
+    ],
+    "H19_CreekHunter_Stone_Roughness.png": [
+      2048,
+      2048
+    ],
+    "H19_CreekHunter_Wood_BaseColor.png": [
+      4096,
+      4096
+    ],
+    "H19_CreekHunter_Wood_Metallic.png": [
+      4096,
+      4096
+    ],
+    "H19_CreekHunter_Wood_MetallicSmoothness.png": [
+      4096,
+      4096
+    ],
+    "H19_CreekHunter_Wood_Normal.png": [
+      4096,
+      4096
+    ],
+    "H19_CreekHunter_Wood_Roughness.png": [
+      4096,
+      4096
+    ],
+    "QX3_RoofTiles_BaseColor.png": [
+      1024,
+      1024
+    ],
+    "QX3_RoofTiles_MetallicSmoothness.png": [
+      1024,
+      1024
+    ],
+    "QX3_RoofTiles_Normal.png": [
+      1024,
+      1024
+    ],
+    "QX3_RoofTiles_Roughness.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "centre of the lot at ground level, front (the placement plan's red edge) -Y",
+  "dimensions_m": [
+    6.02,
+    4.8613,
+    4.3062
+  ],
+  "bounds_min_m": [
+    -3.01,
+    -2.4312,
+    0.0
+  ],
+  "bounds_max_m": [
+    3.01,
+    2.4301,
+    4.3062
+  ],
+  "size_limit_m": [
+    7.0,
+    5.0,
+    6.0
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        6.02,
+        4.8613,
+        4.3062
+      ],
+      "min": [
+        -3.01,
+        -2.4312,
+        0.0
+      ],
+      "max": [
+        3.01,
+        2.4301,
+        4.3062
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        4.9141,
+        4.6253,
+        2.02
+      ],
+      "min": [
+        -2.277,
+        -2.4032,
+        0.0
+      ],
+      "max": [
+        2.6371,
+        2.2221,
+        2.02
+      ]
+    }
+  },
+  "lods": {
+    "Main": {
+      "LOD0": 3440,
+      "LOD1": 1720,
+      "LOD2": 516
+    },
+    "Wood": {
+      "LOD0": 27852,
+      "LOD1": 13925,
+      "LOD2": 4176
+    },
+    "Stone": {
+      "LOD0": 28851,
+      "LOD1": 14424,
+      "LOD2": 4326
+    },
+    "Detail_Small": {
+      "LOD0": 11410,
+      "LOD1": 5705,
+      "LOD2": 1711
+    },
+    "Roof": {
+      "LOD0": 14976,
+      "LOD1": 7488,
+      "LOD2": 1888
+    }
+  },
+  "lod_totals": {
+    "LOD0": 86529,
+    "LOD1": 43262,
+    "LOD2": 12617
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_H19_CreekHunter_Main",
+    "M_H19_CreekHunter_RoofTiles",
+    "M_H19_CreekHunter_Stone",
+    "M_H19_CreekHunter_Wood"
+  ],
+  "textures": [
+    "H19_CreekHunter_BaseColor.png",
+    "H19_CreekHunter_Metallic.png",
+    "H19_CreekHunter_MetallicSmoothness.png",
+    "H19_CreekHunter_Normal.png",
+    "H19_CreekHunter_Roughness.png",
+    "H19_CreekHunter_Stone_BaseColor.png",
+    "H19_CreekHunter_Stone_Metallic.png",
+    "H19_CreekHunter_Stone_MetallicSmoothness.png",
+    "H19_CreekHunter_Stone_Normal.png",
+    "H19_CreekHunter_Stone_Roughness.png",
+    "H19_CreekHunter_Wood_BaseColor.png",
+    "H19_CreekHunter_Wood_Metallic.png",
+    "H19_CreekHunter_Wood_MetallicSmoothness.png",
+    "H19_CreekHunter_Wood_Normal.png",
+    "H19_CreekHunter_Wood_Roughness.png",
+    "QX3_RoofTiles_BaseColor.png",
+    "QX3_RoofTiles_MetallicSmoothness.png",
+    "QX3_RoofTiles_Normal.png",
+    "QX3_RoofTiles_Roughness.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_size_px_per_atlas": {
+    "Main": 4096,
+    "Stone": 2048,
+    "Wood": 4096
+  },
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_H19_CreekHunter_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "H19_CreekHunter_BaseColor.png",
+        "Normal": "H19_CreekHunter_Normal.png",
+        "MetallicSmoothness": "H19_CreekHunter_MetallicSmoothness.png"
+      },
+      "M_H19_CreekHunter_RoofTiles": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "QX3_RoofTiles_BaseColor.png",
+        "Normal": "QX3_RoofTiles_Normal.png",
+        "MetallicSmoothness": "QX3_RoofTiles_MetallicSmoothness.png",
+        "uv": "own (tile cells)"
+      },
+      "M_H19_CreekHunter_Stone": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "H19_CreekHunter_Stone_BaseColor.png",
+        "Normal": "H19_CreekHunter_Stone_Normal.png",
+        "MetallicSmoothness": "H19_CreekHunter_Stone_MetallicSmoothness.png"
+      },
+      "M_H19_CreekHunter_Wood": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "H19_CreekHunter_Wood_BaseColor.png",
+        "Normal": "H19_CreekHunter_Wood_Normal.png",
+        "MetallicSmoothness": "H19_CreekHunter_Wood_MetallicSmoothness.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "H19_CreekHunter_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": true,
+  "sockets_blender_xyz": {
+    "Socket_Door": [
+      0.3,
+      -2.07,
+      0.3
+    ]
+  },
+  "sockets_fbx_reimport_xyz": {
+    "Socket_Door.001": [
+      0.3,
+      -2.07,
+      0.3
+    ]
+  },
+  "fbx_objects": [
+    "H19_CreekHunter.001",
+    "H19_CreekHunter_Collision.001",
+    "H19_CreekHunter_Detail_Small_LOD0.001",
+    "H19_CreekHunter_Detail_Small_LOD1.001",
+    "H19_CreekHunter_Detail_Small_LOD2.001",
+    "H19_CreekHunter_LOD0.001",
+    "H19_CreekHunter_LOD1.001",
+    "H19_CreekHunter_LOD2.001",
+    "Socket_Door.001"
+  ],
+  "glb": "H19_CreekHunter_v002.glb",
+  "interface": {
+    "ridge_m": [
+      4.247,
+      4.243,
+      4.247
+    ]
+  },
+  "modeling_method": "procedural mesh construction (art/source/village-houses-b/qx_h19.py on qx_h16.py, qx_h05.py, qx_h04.py, qx_house.py, qx_roof.py, vh_roof.py); procedural shaders baked to three atlases (Main 4096, Stone 2048, Wood 4096); roof tiles on the shared 1024 QX tile texture, lighter set QX2_RoofTiles (QX_Shared)",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": {
+        "p10": 401.8,
+        "median": 508.3,
+        "p90": 508.3,
+        "area_m2": 38.1
+      },
+      "inside_or_covered": {
+        "p10": 21.6,
+        "median": 88.0,
+        "p90": 179.7,
+        "area_m2": 106.7
+      },
+      "atlas_px": 4096,
+      "style_spec_target": "256 px/m for buildings"
+    },
+    "Stone": {
+      "visible": {
+        "p10": 226.3,
+        "median": 331.7,
+        "p90": 339.9,
+        "area_m2": 18.2
+      },
+      "inside_or_covered": {
+        "p10": 24.1,
+        "median": 47.9,
+        "p90": 222.3,
+        "area_m2": 51.5
+      },
+      "atlas_px": 2048,
+      "style_spec_target": "256 px/m for buildings"
+    },
+    "Wood": {
+      "visible": {
+        "p10": 354.7,
+        "median": 500.2,
+        "p90": 504.4,
+        "area_m2": 37.4
+      },
+      "inside_or_covered": {
+        "p10": 15.5,
+        "median": 109.7,
+        "p90": 181.4,
+        "area_m2": 101.0
+      },
+      "atlas_px": 4096,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": [
+    8702,
+    20853
+  ],
+  "reference": "art/references/H19/ (AI three-view, Codex image_gen; proportions from the work pack)",
+  "unity_import_verified": "see artifacts/village-houses-unity/ (local Unity batch check, not committed)",
+  "based_on": "new house (work pack 2026-12-01 A1 16 houses); materials, walls and props shared with VL01-05 and VH01-05"
+}
