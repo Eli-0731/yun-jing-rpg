@@ -13,7 +13,7 @@
         "max": [
           0.3178,
           0.3162,
-          1.1619
+          1.1654
         ],
         "box_m": [
           [
@@ -80,15 +80,15 @@
         "fbx_lod0_dims_m": [
           0.6328,
           0.6333,
-          1.1619
+          1.1654
         ],
         "blend_dims_m": [
           0.6328,
           0.6333,
-          1.1619
+          1.1654
         ],
         "tolerance_m": 0.02,
-        "max_error_m": 4e-05
+        "max_error_m": 5e-05
       }
     },
     {
@@ -126,7 +126,7 @@
       "check": "glb_written",
       "pass": true,
       "detail": {
-        "bytes": 1134544
+        "bytes": 1151452
       }
     },
     {
@@ -136,7 +136,7 @@
     }
   ],
   "all_pass": true,
-  "seconds": 75,
+  "seconds": 81,
   "not_checked": [
     "in-engine lighting and walking (see the Unity report)",
     "mobile frame rate (not measured)"

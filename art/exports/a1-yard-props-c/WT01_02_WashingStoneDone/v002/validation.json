@@ -1,0 +1,147 @@
+{
+  "asset": "WT01_02_WashingStoneDone",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -0.865,
+          -0.6488,
+          0.0
+        ],
+        "max": [
+          0.8607,
+          0.5905,
+          0.5715
+        ],
+        "box_m": [
+          [
+            -0.9,
+            -0.75,
+            0.0
+          ],
+          [
+            0.9,
+            0.65,
+            0.7
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 0.03487
+      }
+    },
+    {
+      "check": "stone_top_0p35",
+      "pass": true,
+      "detail": {
+        "top_z_m": [
+          0.346,
+          0.348,
+          0.349
+        ],
+        "design_m": 0.35,
+        "probes": "three points on the top inside the rounded edge (clear of the board, basin and paddle)"
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 24820,
+          "LOD1": 12408,
+          "LOD2": 3721
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.15,
+        "per_group": {
+          "Main": {
+            "LOD0": 22050,
+            "LOD1": 11024,
+            "LOD2": 3306
+          },
+          "Detail_Small": {
+            "LOD0": 2770,
+            "LOD1": 1384,
+            "LOD2": 415
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          1.7257,
+          1.2393,
+          0.5715
+        ],
+        "blend_dims_m": [
+          1.7257,
+          1.2393,
+          0.5715
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 5e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "Socket_WaterSide.001",
+        "WT01_02_WashingStoneDone.001",
+        "WT01_02_WashingStoneDone_Collision.001",
+        "WT01_02_WashingStoneDone_Detail_Small_LOD0.001",
+        "WT01_02_WashingStoneDone_Detail_Small_LOD1.001",
+        "WT01_02_WashingStoneDone_Detail_Small_LOD2.001",
+        "WT01_02_WashingStoneDone_LOD0.001",
+        "WT01_02_WashingStoneDone_LOD1.001",
+        "WT01_02_WashingStoneDone_LOD2.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {
+        "Socket_WaterSide.001": [
+          0.0,
+          -0.5,
+          0.0
+        ]
+      }
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": "collision mesh present"
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 1797212
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 78,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}

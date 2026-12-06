@@ -17,7 +17,7 @@ import mk_mats as mm
 from yc_common import Acc, smooth, nz, stone_grain, photo_stone, flakes, facet_shell
 
 V = {}
-PESTLE_CHECKS = ((.70, .985, .49, .034), (.14, .47, .65, .049), (.55, .90, .82, .043))
+PESTLE_CHECKS = ((.70, .985, .49, .05), (.14, .47, .65, .06), (.55, .90, .82, .055), (.30, .68, .15, .045), (.05, .35, .33, .04))      # v003: more, wider splits
 
 
 def _granite(old=False):
@@ -46,7 +46,7 @@ def _granite(old=False):
     color = g.mix(g.math('MULTIPLY', shoulder, pale_grain), color, (.33, .29, .23) if old else (.42, .36, .29))
     damp = g.noise(g.vmath('MULTIPLY', pos, (26., 26., 16.)), 1., 3, .63)
     texture = g.noise(pos, 91., 2, .6)
-    reach = g.maprange(damp, .26, .72, .10, .26 if old else .22)
+    reach = g.maprange(damp, .26, .72, .12, .38 if old else .34)      # v003: moss higher up the wall
     band = g.maprange(g.math('SUBTRACT', reach, z), 0., .049)
     color = g.vmath('MULTIPLY', color, (1.12, 1.02, .86))        # v002: warm beige-grey like the three-view, not cool salt-and-pepper
     band = g.maprange(g.math('SUBTRACT', reach, z), 0., .09)       # v002: a softer, taller moss edge climbing in streaks
@@ -64,8 +64,8 @@ def _granite(old=False):
 
 
 def _pestle_wood():
-    m = vw.old_wood('Pestle_Wood', (.142, .066, .024), (.51, .282, .10),
-                    weather=(.30, .20, .123), grey=.14, ground_h=0., period=.043, checks=.8, wear=.61)
+    m = vw.old_wood('Pestle_Wood', (.142, .066, .024), (.51, .282, .10),      # v003: colour kept from v002 (design is warm brown)
+                    weather=(.30, .20, .123), grey=.14, ground_h=0., period=.043, checks=.8, wear=.25)      # v003: the hewn facets would all read as worn pale edges
     g = tm.G(m)
     color_in = g.n['OUT_COLOR'].inputs[0]
     rough_in = g.n['OUT_ROUGH'].inputs[0]
@@ -101,7 +101,7 @@ def _pestle_wood():
     g.link(g.math('ADD', .686, g.math('MULTIPLY', grip, -.278)), rough_in)
     normal = next(n for n in g.n if n.type == 'BSDF_PRINCIPLED').inputs['Normal']
     h = g.math('SUBTRACT', g.math('MULTIPLY', streaks, .37), g.math('MULTIPLY', check, .85))
-    g.link(g.bump(h, .69, .0028, normal=normal.links[0].from_socket), normal)
+    g.link(g.bump(h, .9, .005, normal=normal.links[0].from_socket), normal)
     return m
 
 
@@ -207,7 +207,7 @@ def mortar(P, R, s=1., old=False):
     return o
 
 
-def pestle(P, R, foot, top, L_bulb=.33, r=.046, rb=.1067):
+def pestle(P, R, foot, top, L_bulb=.33, r=.058, rb=.11):
     """A turned wooden pestle from foot (the heavy end) to top: a bulb, a long shaft swelling slightly, a rounded top."""
     A, B = Vector(foot), Vector(top); ax = (B - A); L = ax.length; ax.normalize()
     pts, rad = [], []
@@ -228,11 +228,12 @@ def pestle(P, R, foot, top, L_bulb=.33, r=.046, rb=.1067):
     for i, (u, t, _) in enumerate(a.C):
         angle = u * math.tau
         center = pts[i // sides]
-        relief = .0016 * math.sin(5. * angle + t * 8.) + .00065 * math.sin(11. * angle - t * 12.)
+        cp = Vector((math.cos(angle), math.sin(angle), t * 6.))      # v003: hand-hewn, not lathe-smooth: low lumps + flat adze facets
+        relief = .007 * noise.noise(cp * 1.3) + .003 * noise.noise(cp * 4.) - .004 * abs(math.sin(3.5 * angle + t * 3.))
         for start, stop, turn, _ in PESTLE_CHECKS:
             dist = abs((u - turn + .5) % 1. - .5)
             length = smooth(start, start + .065, t) * smooth(stop, stop - .055, t)
-            relief -= .0018 * length * (1. - smooth(.002, .023, dist))
+            relief -= .006 * length * (1. - smooth(.002, .028, dist))      # v003: deep splits
         outward = (Vector(a.V[i]) - center).normalized()
         a.V[i] = tuple(Vector(a.V[i]) + outward * relief)
         section.append((math.cos(angle), math.sin(angle), t))
@@ -309,7 +310,7 @@ def build_for(var):
         mortar(P, R, s, old=var == 3)
         m = V['mortar']
         if var == 1:      # leaning on the mortar's right side, bulb on the ground
-            pestle(P, R, (m['Ro'] + .21, -.1, .0), (m['Ro'] - .12, -.03, 1.06), r=.052, rb=.118)
+            pestle(P, R, (m['Ro'] + .22, -.1, .0), (m['Ro'] - .12, -.03, 1.06), r=.064, rb=.12)
         elif var == 2:    # standing in the bowl, leaning on the rim
             rice(P, R)
             pestle(P, R, (0., 0., m['Ht'] - m['D'] * .45 + .02), (.27, .08, 1.15))
@@ -347,7 +348,7 @@ NOTES = {
 
 
 def register(ASSETS):
-    common = dict(kind='yp04', palette=palette, tex=1024, ver='v002', ref='YP04/YP04-cand-3', slot='A1_QingxiVillage_Mortar', minTier='standard', clamp_max=.03,
+    common = dict(kind='yp04', palette=palette, tex=1024, ver='v003', ref='YP04/YP04-cand-3', slot='A1_QingxiVillage_Mortar', minTier='standard', clamp_max=.03,
                   atlases={'Main': ['Main', 'Wood', 'Stone', 'Detail_Small']}, origin="the mortar's footprint centre, z = 0 on the ground",
                   based_on='three-view YP04 (cand-3); materials (cr_mats stone, vh_wood) from art/source/village-houses-b/ (Josh)',
                   method='procedural mesh construction (art/source/a1-yard-props-c/yp04.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas')

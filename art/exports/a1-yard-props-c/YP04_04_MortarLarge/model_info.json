@@ -1,6 +1,6 @@
 {
   "asset": "YP04_04_MortarLarge",
-  "version": "v002",
+  "version": "v003",
   "minTier": "standard",
   "detailObjects": [
     "YP04_04_MortarLarge_Detail_Small"
@@ -51,9 +51,9 @@
   "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
   "origin": "the mortar's footprint centre, z = 0 on the ground",
   "dimensions_m": [
-    0.9899,
+    0.9849,
     0.7575,
-    1.3664
+    1.3663
   ],
   "bounds_min_m": [
     -0.373,
@@ -61,9 +61,9 @@
     0.0
   ],
   "bounds_max_m": [
-    0.6169,
+    0.6119,
     0.3826,
-    1.3664
+    1.3663
   ],
   "size_limit_m": [
     1.2,
@@ -73,9 +73,9 @@
   "pieces": {
     "Main": {
       "dims_m": [
-        0.987,
+        0.982,
         0.7439,
-        1.3664
+        1.3663
       ],
       "min": [
         -0.3701,
@@ -83,9 +83,9 @@
         0.0
       ],
       "max": [
-        0.6169,
+        0.6119,
         0.3744,
-        1.3664
+        1.3663
       ]
     },
     "Detail_Small": {
@@ -181,7 +181,7 @@
     "YP04_04_MortarLarge_LOD1.001",
     "YP04_04_MortarLarge_LOD2.001"
   ],
-  "glb": "YP04_04_MortarLarge_v002.glb",
+  "glb": "YP04_04_MortarLarge_v003.glb",
   "interface": {
     "mortar_height_m": 0.6
   },
@@ -189,15 +189,15 @@
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 321.9,
-        "median": 466.5,
-        "p90": 540.3,
+        "p10": 326.9,
+        "median": 472.5,
+        "p90": 546.0,
         "area_m2": 2.7
       },
       "inside_or_covered": {
-        "p10": 72.7,
-        "median": 72.7,
-        "p90": 72.7,
+        "p10": 73.5,
+        "median": 73.5,
+        "p90": 73.5,
         "area_m2": 0.3
       },
       "atlas_px": 1024,

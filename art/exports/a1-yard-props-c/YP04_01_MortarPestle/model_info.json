@@ -1,6 +1,6 @@
 {
   "asset": "YP04_01_MortarPestle",
-  "version": "v002",
+  "version": "v003",
   "minTier": "standard",
   "detailObjects": [
     "YP04_01_MortarPestle_Detail_Small"
@@ -53,7 +53,7 @@
   "dimensions_m": [
     0.8765,
     0.6333,
-    1.0719
+    1.0751
   ],
   "bounds_min_m": [
     -0.3265,
@@ -63,7 +63,7 @@
   "bounds_max_m": [
     0.55,
     0.3162,
-    1.0719
+    1.0751
   ],
   "size_limit_m": [
     1.0,
@@ -75,7 +75,7 @@
       "dims_m": [
         0.8618,
         0.6118,
-        1.0719
+        1.0751
       ],
       "min": [
         -0.3118,
@@ -85,7 +85,7 @@
       "max": [
         0.55,
         0.3045,
-        1.0719
+        1.0751
       ]
     },
     "Detail_Small": {
@@ -181,7 +181,7 @@
     "YP04_01_MortarPestle_LOD1.001",
     "YP04_01_MortarPestle_LOD2.001"
   ],
-  "glb": "YP04_01_MortarPestle_v002.glb",
+  "glb": "YP04_01_MortarPestle_v003.glb",
   "interface": {
     "mortar_height_m": 0.5
   },
@@ -189,15 +189,15 @@
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 399.0,
-        "median": 545.7,
-        "p90": 681.0,
-        "area_m2": 2.0
+        "p10": 405.7,
+        "median": 548.2,
+        "p90": 691.6,
+        "area_m2": 2.1
       },
       "inside_or_covered": {
-        "p10": 91.6,
-        "median": 91.6,
-        "p90": 91.7,
+        "p10": 93.2,
+        "median": 93.3,
+        "p90": 93.3,
         "area_m2": 0.2
       },
       "atlas_px": 1024,
