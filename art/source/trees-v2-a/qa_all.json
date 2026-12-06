@@ -1,0 +1,378 @@
+{
+ "TR04_A": {
+  "objects": {
+   "TR04_A_LOD0": {
+    "tris": 56977,
+    "errors": [],
+    "warnings": [
+     "TR04_A_LOD0: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+     "TR04_A_LOD0: duplicate verts=1942 loose verts=0",
+     "asset lowest point z=-0.32 (not resting on ground plane z=0)"
+    ],
+    "sec": 18.9
+   }
+  },
+  "reimport_dims": [
+   10.491,
+   10.083,
+   9.74
+  ],
+  "built_dims": [
+   10.491,
+   10.083,
+   9.74
+  ],
+  "reimport_error_m": 0.0
+ },
+ "TR04_B": {
+  "objects": {
+   "TR04_B_LOD0": {
+    "tris": 54497,
+    "errors": [],
+    "warnings": [
+     "TR04_B_LOD0: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+     "TR04_B_LOD0: duplicate verts=1547 loose verts=0",
+     "asset lowest point z=-0.3221 (not resting on ground plane z=0)"
+    ],
+    "sec": 15.3
+   }
+  },
+  "reimport_dims": [
+   8.6,
+   9.278,
+   10.558
+  ],
+  "built_dims": [
+   8.6,
+   9.278,
+   10.558
+  ],
+  "reimport_error_m": 0.0
+ },
+ "TR04_C": {
+  "objects": {
+   "TR04_C_LOD0": {
+    "tris": 57283,
+    "errors": [],
+    "warnings": [
+     "TR04_C_LOD0: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+     "TR04_C_LOD0: duplicate verts=1959 loose verts=0",
+     "asset lowest point z=-0.3171 (not resting on ground plane z=0)"
+    ],
+    "sec": 18.7
+   }
+  },
+  "reimport_dims": [
+   11.173,
+   10.262,
+   9.281
+  ],
+  "built_dims": [
+   11.173,
+   10.262,
+   9.281
+  ],
+  "reimport_error_m": 0.0
+ },
+ "TR06_A": {
+  "objects": {
+   "TR06_A_LOD0": {
+    "tris": 59075,
+    "errors": [],
+    "warnings": [
+     "TR06_A_LOD0: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+     "TR06_A_LOD0: duplicate verts=1414 loose verts=0",
+     "asset lowest point z=-0.3234 (not resting on ground plane z=0)"
+    ],
+    "sec": 18.9
+   }
+  },
+  "reimport_dims": [
+   9.63,
+   9.077,
+   9.483
+  ],
+  "built_dims": [
+   9.63,
+   9.077,
+   9.483
+  ],
+  "reimport_error_m": 0.0
+ },
+ "TR06_B": {
+  "objects": {
+   "TR06_B_LOD0": {
+    "tris": 58391,
+    "errors": [],
+    "warnings": [
+     "TR06_B_LOD0: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+     "TR06_B_LOD0: duplicate verts=1288 loose verts=0",
+     "hidden back-to-back faces: TR06_B_LOD0 (1 pairs) - delete to save tris",
+     "asset lowest point z=-0.3295 (not resting on ground plane z=0)"
+    ],
+    "sec": 17.7
+   }
+  },
+  "reimport_dims": [
+   8.78,
+   8.253,
+   11.041
+  ],
+  "built_dims": [
+   8.78,
+   8.253,
+   11.041
+  ],
+  "reimport_error_m": 0.0
+ },
+ "TR06_C": {
+  "objects": {
+   "TR06_C_LOD0": {
+    "tris": 57366,
+    "errors": [],
+    "warnings": [
+     "TR06_C_LOD0: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+     "TR06_C_LOD0: duplicate verts=1134 loose verts=0",
+     "asset lowest point z=-0.3431 (not resting on ground plane z=0)"
+    ],
+    "sec": 16.6
+   }
+  },
+  "reimport_dims": [
+   9.942,
+   9.256,
+   9.183
+  ],
+  "built_dims": [
+   9.942,
+   9.256,
+   9.183
+  ],
+  "reimport_error_m": 0.0
+ },
+ "TR07_A": {
+  "objects": {
+   "TR07_A_LOD0": {
+    "tris": 22580,
+    "errors": [],
+    "warnings": [
+     "TR07_A_LOD0: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+     "TR07_A_LOD0: duplicate verts=810 loose verts=0",
+     "asset lowest point z=-0.3221 (not resting on ground plane z=0)"
+    ],
+    "sec": 8.3
+   }
+  },
+  "reimport_dims": [
+   4.571,
+   3.679,
+   5.653
+  ],
+  "built_dims": [
+   4.571,
+   3.679,
+   5.653
+  ],
+  "reimport_error_m": 0.0
+ },
+ "TR07_B": {
+  "objects": {
+   "TR07_B_LOD0": {
+    "tris": 22150,
+    "errors": [],
+    "warnings": [
+     "TR07_B_LOD0: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+     "TR07_B_LOD0: duplicate verts=715 loose verts=0",
+     "asset lowest point z=-0.3221 (not resting on ground plane z=0)"
+    ],
+    "sec": 7.5
+   }
+  },
+  "reimport_dims": [
+   4.482,
+   3.688,
+   5.376
+  ],
+  "built_dims": [
+   4.482,
+   3.688,
+   5.376
+  ],
+  "reimport_error_m": 0.0
+ },
+ "TR07_C": {
+  "objects": {
+   "TR07_C_LOD0": {
+    "tris": 22071,
+    "errors": [],
+    "warnings": [
+     "TR07_C_LOD0: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+     "TR07_C_LOD0: duplicate verts=709 loose verts=0",
+     "asset lowest point z=-0.3257 (not resting on ground plane z=0)"
+    ],
+    "sec": 7.8
+   }
+  },
+  "reimport_dims": [
+   3.849,
+   3.691,
+   6.062
+  ],
+  "built_dims": [
+   3.849,
+   3.691,
+   6.062
+  ],
+  "reimport_error_m": 0.0
+ },
+ "TR08_A": {
+  "objects": {
+   "TR08_A_LOD0": {
+    "tris": 48324,
+    "errors": [],
+    "warnings": [
+     "TR08_A_LOD0: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+     "TR08_A_LOD0: duplicate verts=7903 loose verts=0",
+     "asset lowest point z=-0.3204 (not resting on ground plane z=0)"
+    ],
+    "sec": 130.1
+   }
+  },
+  "reimport_dims": [
+   9.173,
+   8.553,
+   9.225
+  ],
+  "built_dims": [
+   9.173,
+   8.553,
+   9.225
+  ],
+  "reimport_error_m": 0.0
+ },
+ "TR08_B": {
+  "objects": {
+   "TR08_B_LOD0": {
+    "tris": 35828,
+    "errors": [],
+    "warnings": [
+     "TR08_B_LOD0: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+     "TR08_B_LOD0: duplicate verts=5731 loose verts=0",
+     "asset lowest point z=-0.3355 (not resting on ground plane z=0)"
+    ],
+    "sec": 98.1
+   }
+  },
+  "reimport_dims": [
+   8.648,
+   7.76,
+   9.165
+  ],
+  "built_dims": [
+   8.648,
+   7.76,
+   9.165
+  ],
+  "reimport_error_m": 0.0
+ },
+ "TR08_C": {
+  "objects": {
+   "TR08_C_LOD0": {
+    "tris": 43000,
+    "errors": [],
+    "warnings": [
+     "TR08_C_LOD0: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+     "TR08_C_LOD0: duplicate verts=6983 loose verts=0",
+     "asset lowest point z=-0.3292 (not resting on ground plane z=0)"
+    ],
+    "sec": 115.8
+   }
+  },
+  "reimport_dims": [
+   9.52,
+   8.784,
+   8.679
+  ],
+  "built_dims": [
+   9.52,
+   8.784,
+   8.679
+  ],
+  "reimport_error_m": 0.0
+ },
+ "TR09_A": {
+  "objects": {
+   "TR09_A_LOD0": {
+    "tris": 47085,
+    "errors": [],
+    "warnings": [
+     "TR09_A_LOD0: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+     "TR09_A_LOD0: duplicate verts=1268 loose verts=0",
+     "asset lowest point z=-0.3 (not resting on ground plane z=0)"
+    ],
+    "sec": 11.3
+   }
+  },
+  "reimport_dims": [
+   4.217,
+   4.283,
+   7.184
+  ],
+  "built_dims": [
+   4.217,
+   4.283,
+   7.184
+  ],
+  "reimport_error_m": 0.0
+ },
+ "TR09_B": {
+  "objects": {
+   "TR09_B_LOD0": {
+    "tris": 43535,
+    "errors": [],
+    "warnings": [
+     "TR09_B_LOD0: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+     "TR09_B_LOD0: duplicate verts=1084 loose verts=0",
+     "asset lowest point z=-0.3 (not resting on ground plane z=0)"
+    ],
+    "sec": 10.2
+   }
+  },
+  "reimport_dims": [
+   5.037,
+   3.967,
+   7.107
+  ],
+  "built_dims": [
+   5.037,
+   3.967,
+   7.107
+  ],
+  "reimport_error_m": 0.0
+ },
+ "TR09_C": {
+  "objects": {
+   "TR09_C_LOD0": {
+    "tris": 50795,
+    "errors": [],
+    "warnings": [
+     "TR09_C_LOD0: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+     "TR09_C_LOD0: duplicate verts=1760 loose verts=0",
+     "asset lowest point z=-0.3 (not resting on ground plane z=0)"
+    ],
+    "sec": 15.1
+   }
+  },
+  "reimport_dims": [
+   4.36,
+   4.395,
+   7.836
+  ],
+  "built_dims": [
+   4.36,
+   4.395,
+   7.836
+  ],
+  "reimport_error_m": 0.0
+ }
+}
