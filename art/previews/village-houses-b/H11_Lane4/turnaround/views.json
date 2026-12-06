@@ -1,6 +1,6 @@
 {
   "asset": "H11_Lane4",
-  "source": "art/source/village-houses-b/blend/H11_Lane4_v001.blend",
+  "source": "art/source/village-houses-b/blend/H11_Lane4_v002.blend",
   "same_geometry": true,
   "render_of": "exported LOD0 with baked textures",
   "views": [
@@ -13,8 +13,8 @@
       ],
       "camera_location": [
         -0.1619,
-        -25.649,
-        2.3463
+        -25.3353,
+        2.2039
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -27,9 +27,9 @@
         0
       ],
       "camera_location": [
-        25.487,
+        25.1734,
         0.0,
-        2.3463
+        2.2039
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -43,8 +43,8 @@
       ],
       "camera_location": [
         -0.1619,
-        25.649,
-        2.3463
+        25.3353,
+        2.2039
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -57,9 +57,9 @@
         0
       ],
       "camera_location": [
-        -25.8109,
+        -25.4972,
         0.0,
-        2.3463
+        2.2039
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -72,9 +72,9 @@
         0.45
       ],
       "camera_location": [
-        17.1208,
-        -17.2827,
-        10.1235
+        16.9094,
+        -17.0714,
+        9.886
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -87,9 +87,9 @@
         0.45
       ],
       "camera_location": [
-        17.1208,
-        17.2827,
-        10.1235
+        16.9094,
+        17.0714,
+        9.886
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -102,9 +102,9 @@
         0.45
       ],
       "camera_location": [
-        -17.4446,
-        17.2827,
-        10.1235
+        -17.2333,
+        17.0714,
+        9.886
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -117,9 +117,9 @@
         0.45
       ],
       "camera_location": [
-        -17.4446,
-        -17.2827,
-        10.1235
+        -17.2333,
+        -17.0714,
+        9.886
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -134,7 +134,7 @@
       "camera_location": [
         -0.1619,
         0.0,
-        27.9952
+        27.5392
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -148,8 +148,8 @@
       ],
       "camera_location": [
         -0.1619,
-        -18.1366,
-        20.4828
+        -17.9148,
+        20.1186
       ],
       "projection": "orthographic",
       "framing_checked": true

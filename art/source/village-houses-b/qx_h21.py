@@ -162,7 +162,7 @@ NOTE = ('青溪村 H21 路西1（工作包 2026-12-01 A 批）：8 × 6 m 地塊
 def register(ASSETS):
     common = {k: v for k, v in ASSETS['H04_TreeYard'].items() if k not in ('zh', 'ver', 'palette', 'build', 'limit', 'box', 'ref', 'reference', 'slot_xy', 'rot_z_deg', 'note')}
     common.update(kind='qxh21', method=common['method'].replace('qx_h04.py on', 'qx_h21.py on qx_h09.py, qx_h02.py, qx_h05.py, qx_h04.py,'))
-    ASSETS['H21_RoadWest1'] = dict(common, ver='v001', zh='青溪民居 H21 路西1', palette=H5.palette, build=build, limit=(8., 6., 6.), box=((-4., -3., 0.), (4., 3., 6.)),
+    ASSETS['H21_RoadWest1'] = dict(common, ver='v002', zh='青溪民居 H21 路西1', palette=H5.palette, build=build, limit=(8., 6., 6.), box=((-4., -3., 0.), (4., 3., 6.)),
                                    ref='H21/H21-cand-1', reference='art/references/H21/ (AI three-view, Codex image_gen; proportions from the work pack)',
                                    slot_xy=(-7.26, -45.83), rot_z_deg=81.48, note=NOTE)
 

@@ -13,7 +13,7 @@
         "max": [
           3.6246,
           2.61,
-          5.0425
+          4.7577
         ],
         "box_m": [
           [
@@ -43,9 +43,9 @@
       "pass": true,
       "detail": {
         "ridge_top_m": [
-          4.921,
-          4.918,
-          4.921
+          4.673,
+          4.683,
+          4.697
         ]
       }
     },
@@ -69,9 +69,9 @@
       "pass": true,
       "detail": {
         "shed_roof_m": [
-          1.353,
-          1.361,
-          1.355
+          1.358,
+          1.355,
+          1.361
         ]
       }
     },
@@ -87,32 +87,32 @@
       "pass": true,
       "detail": {
         "triangles": {
-          "LOD0": 156464,
-          "LOD1": 78232,
-          "LOD2": 22870
+          "LOD0": 155364,
+          "LOD1": 77681,
+          "LOD2": 22706
         },
         "LOD1": 0.5,
         "LOD2": 0.146,
         "per_group": {
           "Main": {
-            "LOD0": 7784,
-            "LOD1": 3892,
-            "LOD2": 1166
+            "LOD0": 7148,
+            "LOD1": 3574,
+            "LOD2": 1072
           },
           "Wood": {
-            "LOD0": 23116,
-            "LOD1": 11558,
-            "LOD2": 3466
+            "LOD0": 23144,
+            "LOD1": 11572,
+            "LOD2": 3470
           },
           "Stone": {
-            "LOD0": 41914,
-            "LOD1": 20957,
-            "LOD2": 6286
+            "LOD0": 41026,
+            "LOD1": 20513,
+            "LOD2": 6152
           },
           "Detail_Small": {
-            "LOD0": 59746,
-            "LOD1": 29873,
-            "LOD2": 8960
+            "LOD0": 60142,
+            "LOD1": 30070,
+            "LOD2": 9020
           },
           "Roof": {
             "LOD0": 23904,
@@ -129,15 +129,15 @@
         "fbx_lod0_dims_m": [
           7.2492,
           5.25,
-          5.0425
+          4.7577
         ],
         "blend_dims_m": [
           7.2492,
           5.25,
-          5.0425
+          4.7577
         ],
         "tolerance_m": 0.02,
-        "max_error_m": 1e-05
+        "max_error_m": 2e-05
       }
     },
     {
@@ -175,7 +175,7 @@
       "check": "glb_written",
       "pass": true,
       "detail": {
-        "bytes": 23192956
+        "bytes": 23081996
       }
     },
     {
@@ -185,7 +185,7 @@
     }
   ],
   "all_pass": true,
-  "seconds": 1155,
+  "seconds": 807,
   "not_checked": [
     "in-engine lighting and walking (see the Unity report)",
     "mobile frame rate (not measured)"

@@ -243,7 +243,7 @@ NOTE = ('青溪村 H20 溪西漁戶（工作包 2026-12-01 B 批）：8 × 6 m �
 def register(ASSETS):
     common = {k: v for k, v in ASSETS['H04_TreeYard'].items() if k not in ('zh', 'ver', 'palette', 'build', 'limit', 'box', 'ref', 'reference', 'slot_xy', 'rot_z_deg', 'note')}
     common.update(kind='qxh20', method=common['method'].replace('qx_h04.py on', 'qx_h20.py on qx_h16.py, qx_h05.py, qx_h04.py,'))
-    ASSETS['H20_CreekFisher'] = dict(common, ver='v001', zh='青溪民居 H20 溪西漁戶', palette=palette, build=build, limit=(8., 6., 6.), box=((-4., -3., 0.), (4., 3., 6.)),
+    ASSETS['H20_CreekFisher'] = dict(common, ver='v002', zh='青溪民居 H20 溪西漁戶', palette=palette, build=build, limit=(8., 6., 6.), box=((-4., -3., 0.), (4., 3., 6.)),
                                      ref='H20/H20-cand-1', reference='art/references/H20/ (AI three-view, Codex image_gen; proportions from the work pack)',
                                      slot_xy=(-63., 4.), rot_z_deg=81.25, note=NOTE)
 

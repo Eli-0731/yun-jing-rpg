@@ -13,7 +13,7 @@
         "max": [
           3.3857,
           2.49,
-          4.8452
+          4.5604
         ],
         "box_m": [
           [
@@ -43,9 +43,9 @@
       "pass": true,
       "detail": {
         "ridge_top_m": [
-          4.72,
-          4.718,
-          4.72
+          4.458,
+          4.448,
+          4.498
         ]
       }
     },
@@ -96,17 +96,17 @@
       "pass": true,
       "detail": {
         "triangles": {
-          "LOD0": 96581,
-          "LOD1": 48289,
-          "LOD2": 13938
+          "LOD0": 94969,
+          "LOD1": 47482,
+          "LOD2": 13696
         },
         "LOD1": 0.5,
         "LOD2": 0.144,
         "per_group": {
           "Main": {
-            "LOD0": 6780,
-            "LOD1": 3390,
-            "LOD2": 1016
+            "LOD0": 6144,
+            "LOD1": 3072,
+            "LOD2": 920
           },
           "Wood": {
             "LOD0": 16372,
@@ -114,14 +114,14 @@
             "LOD2": 2454
           },
           "Stone": {
-            "LOD0": 38593,
-            "LOD1": 19295,
-            "LOD2": 5788
+            "LOD0": 37693,
+            "LOD1": 18845,
+            "LOD2": 5653
           },
           "Detail_Small": {
-            "LOD0": 12324,
-            "LOD1": 6162,
-            "LOD2": 1848
+            "LOD0": 12248,
+            "LOD1": 6123,
+            "LOD2": 1837
           },
           "Roof": {
             "LOD0": 22512,
@@ -138,12 +138,12 @@
         "fbx_lod0_dims_m": [
           6.7714,
           4.98,
-          4.8452
+          4.5604
         ],
         "blend_dims_m": [
           6.7714,
           4.98,
-          4.8452
+          4.5604
         ],
         "tolerance_m": 0.02,
         "max_error_m": 4e-05
@@ -184,7 +184,7 @@
       "check": "glb_written",
       "pass": true,
       "detail": {
-        "bytes": 14655200
+        "bytes": 14522440
       }
     },
     {
@@ -194,7 +194,7 @@
     }
   ],
   "all_pass": true,
-  "seconds": 887,
+  "seconds": 877,
   "not_checked": [
     "in-engine lighting and walking (see the Unity report)",
     "mobile frame rate (not measured)"

@@ -270,7 +270,7 @@ NOTE = ('青溪村 H05 廣場東北老夫婦（工作包 2026-12-01 B 批）：8
 def register(ASSETS):
     common = {k: v for k, v in ASSETS['H04_TreeYard'].items() if k not in ('zh', 'ver', 'palette', 'build', 'limit', 'box', 'ref', 'reference', 'slot_xy', 'rot_z_deg', 'note')}
     common.update(kind='qxh05', method=common['method'].replace('qx_h04.py on', 'qx_h05.py on qx_h02.py, qx_h04.py,'))
-    ASSETS['H05_OldCouple'] = dict(common, ver='v001', zh='青溪民居 H05 廣場東北老夫婦', palette=palette, build=build, limit=(8., 6., 6.), box=((-4., -3., 0.), (4., 3., 6.)),
+    ASSETS['H05_OldCouple'] = dict(common, ver='v002', zh='青溪民居 H05 廣場東北老夫婦', palette=palette, build=build, limit=(8., 6., 6.), box=((-4., -3., 0.), (4., 3., 6.)),
                                    ref='H05/H05-cand-2', reference='art/references/H05/ (AI three-view, Codex image_gen; proportions from the work pack)',
                                    slot_xy=(13.65, 16.71), rot_z_deg=-31.01, note=NOTE)
 

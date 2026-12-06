@@ -11,9 +11,9 @@
           0.0
         ],
         "max": [
-          4.4568,
+          4.4432,
           2.91,
-          7.6343
+          7.3495
         ],
         "box_m": [
           [
@@ -43,9 +43,9 @@
       "pass": true,
       "detail": {
         "ridge_top_m": [
-          7.522,
-          7.518,
-          7.531
+          7.307,
+          7.297,
+          7.302
         ]
       }
     },
@@ -90,17 +90,17 @@
       "pass": true,
       "detail": {
         "triangles": {
-          "LOD0": 175507,
-          "LOD1": 87752,
-          "LOD2": 25589
+          "LOD0": 174029,
+          "LOD1": 87013,
+          "LOD2": 25369
         },
         "LOD1": 0.5,
         "LOD2": 0.146,
         "per_group": {
           "Main": {
-            "LOD0": 9584,
-            "LOD1": 4792,
-            "LOD2": 1436
+            "LOD0": 8948,
+            "LOD1": 4473,
+            "LOD2": 1342
           },
           "Wood": {
             "LOD0": 40608,
@@ -108,14 +108,14 @@
             "LOD2": 6090
           },
           "Stone": {
-            "LOD0": 54577,
-            "LOD1": 27288,
-            "LOD2": 8186
+            "LOD0": 53657,
+            "LOD1": 26828,
+            "LOD2": 8048
           },
           "Detail_Small": {
-            "LOD0": 41346,
-            "LOD1": 20672,
-            "LOD2": 6201
+            "LOD0": 41424,
+            "LOD1": 20712,
+            "LOD2": 6213
           },
           "Roof": {
             "LOD0": 29392,
@@ -130,17 +130,17 @@
       "pass": true,
       "detail": {
         "fbx_lod0_dims_m": [
-          8.7981,
+          8.7845,
           5.82,
-          7.6343
+          7.3495
         ],
         "blend_dims_m": [
-          8.7981,
+          8.7845,
           5.82,
-          7.6343
+          7.3495
         ],
         "tolerance_m": 0.02,
-        "max_error_m": 2e-05
+        "max_error_m": 5e-05
       }
     },
     {
@@ -178,7 +178,7 @@
       "check": "glb_written",
       "pass": true,
       "detail": {
-        "bytes": 22517060
+        "bytes": 22360148
       }
     },
     {
@@ -188,7 +188,7 @@
     }
   ],
   "all_pass": true,
-  "seconds": 774,
+  "seconds": 809,
   "not_checked": [
     "in-engine lighting and walking (see the Unity report)",
     "mobile frame rate (not measured)"

@@ -435,8 +435,10 @@ def collision():
 
 def palette():
     keep = QR.PREFIX, QR.QX_CELLS, QR.RIDGE_TILE
-    QR.lighter(); P = Q.palette()                         # the lighter tile set (QX2_RoofTiles): H04's big slopes face away from the village sun
+    QR.qx3(); P = Q.palette()                             # qx3 tiles (review 2026-12-06): per-tile shade, moss in the low places, low ridge
+    # (was QR.lighter(): the QX2_RoofTiles set, kept on disk for the pushed H04 v002 and the batch's v001 exports)
     QR.PREFIX, QR.QX_CELLS, QR.RIDGE_TILE = keep
+    P['ridge_mortar'] = Q.cm.stone('QX3_Ridge_Mortar', light=(.085, .074, .06), dark=(.046, .04, .033), ochre=(.08, .066, .046), moss=1.0, crack=.2, lichen=.4)   # a dark lime bed, not a pale band
     P['chili'] = [YS.chili_mat('QX_Chili_Red', (.22, .024, .011), .42, 'YP08a'), YS.chili_mat('QX_Chili_Deep', (.15, .017, .008), .42, 'YP08b'), YS.chili_mat('QX_Chili_Brown', (.19, .042, .016), .48, 'YP08c')]
     P['firewood'] = vw.firewood('QX_Firewood', bark=((.055, .042, .03), (.13, .1, .07)), split=((.17, .11, .06), (.36, .25, .145)), heart=(.24, .135, .06))
     P['pot_leaf'] = Q.cm.weed_leaf('QX_Pot_Leaf', (.05, .085, .025), (.12, .19, .05), (.2, .24, .07))
@@ -475,7 +477,7 @@ def register(ASSETS):
     common = {k: v for k, v in ASSETS['H08_Lane1'].items() if k not in ('zh', 'palette', 'build', 'limit', 'box', 'ref', 'reference', 'slot_xy', 'rot_z_deg', 'note')}
     common.update(kind='qxh04', method='procedural mesh construction (art/source/village-houses-b/qx_h04.py on qx_house.py, qx_roof.py, vh_roof.py); procedural shaders baked to '
                   'three atlases (Main 4096, Stone 2048, Wood 4096); roof tiles on the shared 1024 QX tile texture, lighter set QX2_RoofTiles (QX_Shared)')
-    ASSETS['H04_TreeYard'] = dict(common, ver='v003', zh='青溪民居 H04 樹後 L 院', palette=palette, build=build, limit=(10., 7., 6.), box=((-5., -3.5, 0.), (5., 3.5, 6.)),
+    ASSETS['H04_TreeYard'] = dict(common, ver='v004', zh='青溪民居 H04 樹後 L 院', palette=palette, build=build, limit=(10., 7., 6.), box=((-5., -3.5, 0.), (5., 3.5, 6.)),
                                   ref='H04/H04-cand-2', reference='art/references/H04/ (AI three-view, Codex image_gen; proportions from the work pack)',
                                   slot_xy=(-9.68, 19.21), rot_z_deg=21.01, note=NOTE)
 

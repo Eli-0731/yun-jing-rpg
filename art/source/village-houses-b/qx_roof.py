@@ -43,20 +43,113 @@ def lighter(k=1.5):
 
 
 PREFIX = 'QX_RoofTiles'
+STYLE = 'qx'
+
+
+# ------------------------------------------------------------------ qx3 tiles (review of 2026-12-06 on the B batch)
+# The reviewer: moss read as square patches across several tiles (whole cells painted green), the tiles too pale and clean (grey with a pink
+# cast, like new tiles), the ridge a tall box of three flat courses. The concept (E2, H3, K5, N1): dark brown-black old clay, every tile a
+# little different, grey-white lichen, moss in the pan channels and the seams where one course laps the next, following the water down.
+#   - each tile its own shade: Object Info > Random into a colour ramp, here a per-tile 'tile_rand' (the cells: one per tile slot, so every
+#     tile on a slope picks one of 4 cells x 3 slots = 12 shades of its kind; a ridge or eave piece: its part_rand, or its own tile_rand)
+#   - moss: a low-place mask (the pan channel, the roll flanks where they meet the pans, the lapped seam under the course above, the lip)
+#     times stretched noise along the fall line, edges broken by fine noise. No cell is painted all over.
+#   - the ridge: a thin mortar bed, two courses of flat tiles, a row of tiles set on edge: about 0.2 m over the slope (was 0.43).
+QX3_TONES = ((.014, .012, .011), (.021, .018, .015), (.03, .024, .02), (.041, .032, .025), (.052, .036, .024))   # 黛黑 to old brown
+QX3_LICHEN = ((.1, .098, .087), (.17, .166, .147))
+QX3_MOSS = ((.016, .022, .007), (.04, .05, .013), (.08, .085, .024))
+
+
+def qx3():
+    """The qx3 tile set (QX3_RoofTiles cells, qx3 ridge and eave pieces) for every house that calls it before its palette."""
+    global PREFIX, STYLE
+    PREFIX = 'QX3_RoofTiles'; STYLE = 'qx3'
+
+
+def _sep(g, v):
+    n = g.node('ShaderNodeSeparateXYZ'); g.link(v, n.inputs[0]); return n.outputs['X'], n.outputs['Y'], n.outputs['Z']
+
+
+def _frac(g, v): return g.math('FRACT', v)
+
+
+def qx3_tile(name, kind=None, moss=.4, lichen=.12, slot='Main'):
+    """Old fired clay tile. kind 'pan' / 'roll': a cell material read in the cell's own UVs (u across, v from the eave end up to the lapped
+    end); kind None: a ridge or eave piece in object space, its moss in the crevices."""
+    import ti_mats as tm
+    m, g = tm._new(name, slot)
+    P = g.geo('Position'); px, py, pz = _sep(g, P)
+    tr = _frac(g, g.math('ADD', g.attr('tile_rand', 'Fac'), g.attr('part_rand', 'Fac')))
+    # every tile its own shade, from black-brown to an old warm brown; a few tiles a step paler (sun-bleached)
+    col = g.ramp(tr, [(i / (len(QX3_TONES) - 1), c) for i, c in enumerate(QX3_TONES)])
+    mot = g.noise(P, 7.0, 4, .6); grit = g.noise(P, 260.0, 2, .5)
+    col = g.mul(1.0, col, g.ramp(g.math('ADD', g.math('MULTIPLY', mot, .7), g.math('MULTIPLY', grit, .3)), [(.25, (.86, .86, .86)), (.5, (1, 1, 1)), (.75, (1.14, 1.12, 1.1))]))
+    if kind:
+        uv = g.node('ShaderNodeUVMap'); uv.uv_map = 'UVMap'; ux, uy, _ = _sep(g, uv.outputs['UV'])
+        cu = _frac(g, g.math('MULTIPLY', ux, 8.)); vv = _frac(g, g.math('MULTIPLY', uy, 3.))
+        across = g.math('ABSOLUTE', g.math('SUBTRACT', g.math('MULTIPLY', cu, 2.), 1.))           # 0 mid-tile, 1 at its sides
+        low = g.maprange(across, .6, .08) if kind == 'pan' else g.maprange(across, .55, .95)      # pan channel / roll flanks
+        crown = g.maprange(across, .55, 0.) if kind == 'roll' else g.maprange(across, .7, 1.)     # what the rain and sun reach most
+        seam = g.math('MAXIMUM', g.maprange(vv, .74, .98), g.math('MULTIPLY', g.maprange(vv, .08, .0), .8))  # lapped end, lip foot
+        ao_ = g.math('SUBTRACT', 1., g.math('MAXIMUM', g.math('MULTIPLY', seam, .7), g.math('MULTIPLY', low, .3)))
+    else:
+        ao_ = g.ao(.05); low = g.math('SUBTRACT', 1., ao_)
+        _, _, nz_ = _sep(g, g.geo('Normal')); crown = g.maprange(nz_, .4, .95); seam = low
+    # sun-greyed crowns and worn edges
+    col = g.mix(g.math('MULTIPLY', crown, .14), col, (.058, .055, .048))
+    # rain streaks down the fall line (cells: along y)
+    streak = g.maprange(g.noise(g.vmath('MULTIPLY', P, (14., 2.2, 14.) if kind else (6., 6., 6.)), 3.0, 3, .5), .55, .75)
+    col = g.mix(g.math('MULTIPLY', streak, .16), col, (.016, .014, .012))
+    # dirt in the seams
+    col = g.mul(1.0, col, g.ramp(ao_, [(0, (.45, .42, .4)), (1, (1, 1, 1))]))
+    # grey-white lichen: crusty rosettes, in clusters, most on the crowns
+    lv = g.voronoi(g.vmath('ADD', P, g.vmath('MULTIPLY', g.noise(P, 30., 2, .5, out='Color'), (.02, .02, .02))), 24.0, 'F1')    # rosettes, ragged
+    lclus = g.maprange(g.noise(P, 4.5, 3, .55), .52, .68)
+    lv2 = g.voronoi(P, 75.0, 'F1')
+    lm = g.math('MULTIPLY', g.math('MULTIPLY', g.math('MAXIMUM', g.maprange(lv, .42, .12), g.math('MULTIPLY', g.maprange(lv2, .4, .1), .8)), lclus), g.math('ADD', .35, g.math('MULTIPLY', crown, .9)))
+    lm = g.math('MULTIPLY', g.maprange(g.math('ADD', lm, g.math('MULTIPLY', g.math('SUBTRACT', g.noise(P, 150., 2, .5), .5), .5)), .25, .45), lichen * 4.)
+    col = g.mix(g.math('MULTIPLY', g.math('MINIMUM', lm, 1.), .8), col, g.ramp(g.noise(P, 40., 2, .5), [(.3, QX3_LICHEN[0]), (.7, QX3_LICHEN[1])]))
+    # moss in the low places, along the fall line, edges broken
+    flow = g.noise(g.vmath('MULTIPLY', P, (1., .3, 1.) if kind else (1., 1., 1.)), 30., 6, .7)
+    fine = g.noise(P, 140., 3, .6)
+    if kind:
+        down = g.math('MULTIPLY', low, g.maprange(vv, .25, .9))                                   # creeping down the channel from the seam
+        mm_ = g.math('ADD', g.math('ADD', g.math('MULTIPLY', seam, .7), g.math('MULTIPLY', low, .42)), g.math('MULTIPLY', down, .5))
+        mm_ = g.math('ADD', mm_, g.math('MULTIPLY', g.math('MULTIPLY', seam, low), .5))
+    else:
+        mm_ = g.math('ADD', g.math('MULTIPLY', low, 1.4), g.math('MULTIPLY', g.maprange(nz_, .5, .95), .25))
+    mm_ = g.math('MULTIPLY', mm_, g.math('MULTIPLY', moss, g.math('ADD', .45, g.math('MULTIPLY', tr, 1.1))))
+    mm_ = g.math('ADD', g.math('ADD', mm_, g.math('MULTIPLY', g.math('SUBTRACT', flow, .5), 1.1)), g.math('MULTIPLY', g.math('SUBTRACT', fine, .5), .45))
+    mk = g.math('MULTIPLY', g.maprange(mm_, .46, .72), g.maprange(fine, .3, .62, .35, 1.))     # thin and fluffy at its edges
+    mcol = g.ramp(g.math('ADD', g.math('MULTIPLY', fine, .6), g.math('MULTIPLY', flow, .4)), [(.3, QX3_MOSS[0]), (.55, QX3_MOSS[1]), (.8, QX3_MOSS[2])])
+    col = g.mix(mk, col, mcol)
+    h = g.math('ADD', g.math('ADD', g.math('MULTIPLY', mot, .4), g.math('MULTIPLY', grit, .25)), g.math('ADD', g.math('MULTIPLY', mk, g.math('MULTIPLY', fine, 1.2)), g.math('MULTIPLY', g.math('MINIMUM', lm, 1.), .3)))
+    rough = g.math('ADD', .84, g.math('MULTIPLY', mk, .12))
+    tm._finish(g, col, rough, 0.0, g.bump(h, .35, .002), spec=.22)
+    return m
+
+
+def qx3_cells():
+    """The eight cells: old, dark, mossy, lichened (pans 0-3, rolls 4-7). Moss differs by cell, but every cell has a little in its seams."""
+    amts = ((.42, .12), (.3, .08), (1.0, .1), (.36, .3))
+    return [qx3_tile(f'QX3_Cell_{kind}_{n}', kind, moss=a, lichen=l) for kind in ('pan', 'roll') for n, (a, l) in zip(('Old', 'Dark', 'Moss', 'Lichen'), amts)]
 
 
 def use_qx_tiles():
     """Point vl_roof at the QX tile texture (baked on first use) and return the roof material."""
     RF.TILE_DIR = QX_DIR; RF.TILE_PREFIX = PREFIX; RF.CELL_TILES = QX_CELLS
+    RF.CELL_MAKER = qx3_cells if STYLE == 'qx3' else None
     RF.ROLL_H, RF.ROLL_HW = .075, .076                   # fuller rolls: the concept's heavy half-round tiles
     return RF.roof_material()
 
 
 def ridge_tile_mat(moss=.7):
+    if STYLE == 'qx3': return qx3_tile('QX3_Ridge_Tile', None, moss=.55, lichen=.14, slot='Main')
     return cm.tile('QX_Ridge_Tile', moss=moss, **RIDGE_TILE)
 
 
 def eave_cap_mat():
+    if STYLE == 'qx3': return qx3_tile('QX3_Eave_Cap', None, moss=.3, lichen=.18, slot='Main')
     return cm.tile('QX_Eave_Cap', moss=.35, **EAVE_CAP)
 
 
@@ -147,7 +240,62 @@ def verge(P):
 
 
 # ------------------------------------------------------------------ ridge
+def ridge3(P, R):
+    """The qx3 ridge (2026-12-06): low and built of tiles. A thin mortar bed over the top courses (only its edge shows), two courses of flat
+    tiles each a little narrower, every tile by itself (joints broken, a little shift and sag), then a row of flat tiles set on edge across
+    the ridge, leaning a little this way and that, about 0.2 m over the slope. The ends: two short tiles stepping up, an end disc."""
+    import bmesh
+    x1 = abs(VR.CFG['x0']) + .2; xs = np.linspace(-x1, x1, 41)
+    zr = lambda x: VR.z(x, 0.)
+    RF.sweep_box('Ridge_Bed', [(x, 0., zr(x) + .045) for x in xs], .27, .07, P['ridge_mortar'], up=(0, 0, 1), grain='x', group='Main', uvw=.6)
+    h = .032; z0 = .08
+    for k, w in enumerate((.31, .26)):
+        L = .24; x = -x1 + .04 - (L / 2 if k % 2 else 0.)
+        V, F, TR = [], [], []
+        while x < x1 - .04:
+            xa, xb = max(x, -x1 + .04), min(x + L, x1 - .04)
+            if xb - xa > .06:
+                c = (xa + xb) / 2; tr = R.random()
+                for sy in (-1, 1):          # a tile each side, its rounded nose out over the course below
+                    nose = w / 2 + R.uniform(-.006, .006); zc = zr(c) + z0 + k * h + R.uniform(-.003, .003)
+                    prof = [(sy * .05, 0.), (sy * (nose - .012), 0.), (sy * nose, .008), (sy * nose, .018), (sy * (nose - .012), .026), (sy * .05, .028)]
+                    b = len(V); n_ = len(prof)
+                    V += [(q, y, zc + z_) for q in (xa + .004, xb - .004) for y, z_ in prof]
+                    ff = [tuple(range(b, b + n_)), tuple(range(b + 2 * n_ - 1, b + n_ - 1, -1))] + [(b + q, b + n_ + q, b + n_ + (q + 1) % n_, b + (q + 1) % n_) for q in range(n_)]
+                    if sy > 0: ff = [tuple(reversed(f)) for f in ff]
+                    F += ff; TR += [tr] * len(ff)
+            x += L
+        o = mesh(f'Ridge_Course_{k}', V, F, P['ridge_tile'], grain='x', group='Stone')
+        bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(o.data); bm.free()
+        at = o.data.attributes.new('tile_rand', 'FLOAT', 'FACE'); at.data.foreach_set('value', TR)
+    ztop = lambda x: zr(x) + z0 + 2 * h
+    # tiles on edge: 16 mm plates, 0.2 across, 0.06 high, one every 22 mm (a low textured band, as the core team's, example), leaning in toward the middle of the ridge
+    V, F, TR = [], [], []
+    x = -x1 + .16
+    while x < x1 - .16:
+        lean = math.radians((-8 if x > 0 else 8) + R.uniform(-3, 3)); hh = R.uniform(.058, .066); hw = R.uniform(.094, .102); t = .008
+        zb = ztop(x) - .006; tr = R.random(); b = len(V)
+        for dz in (0., hh):
+            for dy in (-hw, hw):
+                for dx in (-t, t):
+                    xx = x + dx + math.sin(lean) * dz; V.append((xx, dy + R.uniform(-.003, .003) * (dz > 0), zb + dz * math.cos(lean)))
+        F += [(b, b + 2, b + 3, b + 1), (b + 4, b + 5, b + 7, b + 6), (b, b + 1, b + 5, b + 4), (b + 2, b + 6, b + 7, b + 3), (b, b + 4, b + 6, b + 2), (b + 1, b + 3, b + 7, b + 5)]
+        TR += [tr] * 6
+        x += R.uniform(.021, .024)
+    o = mesh('Ridge_Edge_Tiles', V, F, P['ridge_tile'], grain='z', group='Stone')
+    bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(o.data); bm.free()
+    at = o.data.attributes.new('tile_rand', 'FLOAT', 'FACE'); at.data.foreach_set('value', TR)
+    for sx in (-1, 1):
+        x = sx * x1
+        for k in range(2):
+            box('Ridge_End_Stack', (x - sx * (.09 - k * .03), 0., ztop(x) + .012 + k * .034), (.2, .2 - k * .03, .03), P['ridge_tile'], bevel=.008, seg=1,
+                rot=(0., math.radians(-sx * (5 + k * 6)), 0.), group='Stone', grain='x')
+        cyl('Ridge_End_Disc', (x + sx * .012, 0., ztop(x) - .03), .1, .03, P['eave_cap'], axis='x', verts=16, bevel=.006, group='Stone')
+        cyl('Ridge_End_Boss', (x + sx * .03, 0., ztop(x) - .03), .042, .016, P['ridge_tile'], axis='x', verts=10, bevel=.004, group='Stone', detail=1)
+
+
 def ridge(P, R, end_rise=.16):
+    if STYLE == 'qx3': return ridge3(P, R)
     x1 = abs(VR.CFG['x0']) + .2; xs = np.linspace(-x1, x1, 41)
     zr = lambda x: VR.z(x, 0.)
     # the mortar bed over both slopes' top courses, then three courses of stacked tiles, each a little narrower, every tile laid by

@@ -341,7 +341,7 @@ namespace YunJing.Editor
 
         static Texture2D Tex(string id, string file) => AssetDatabase.LoadAssetAtPath<Texture2D>($"{Root}/{id}/Textures/{file}");
 
-        static string Prefix(string id, string slot) => slot == "Main" ? id : slot == "RoofTiles" ? (id.StartsWith("H04") || id.StartsWith("H02") || id.StartsWith("H05") || id.StartsWith("H25") || id.StartsWith("H16") || id.StartsWith("H17") || id.StartsWith("H19") || id.StartsWith("H20") || id.StartsWith("H09") || id.StartsWith("H11") || id.StartsWith("H12") || id.StartsWith("H13") || id.StartsWith("H21") || id.StartsWith("H24") || id.StartsWith("H26") ? "QX2_RoofTiles" : Qx(id) ? "QX_RoofTiles" : "VL_RoofTiles") : $"{id}_{slot}";
+        static string Prefix(string id, string slot) => slot == "Main" ? id : slot == "RoofTiles" ? (id.StartsWith("H04") || id.StartsWith("H02") || id.StartsWith("H05") || id.StartsWith("H25") || id.StartsWith("H16") || id.StartsWith("H17") || id.StartsWith("H19") || id.StartsWith("H20") || id.StartsWith("H09") || id.StartsWith("H11") || id.StartsWith("H12") || id.StartsWith("H13") || id.StartsWith("H21") || id.StartsWith("H24") || id.StartsWith("H26") ? "QX3_RoofTiles" : Qx(id) ? "QX_RoofTiles" : "VL_RoofTiles") : $"{id}_{slot}";
 
         static Material Mat(string id, string slot)
         {

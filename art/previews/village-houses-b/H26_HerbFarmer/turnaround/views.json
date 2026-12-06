@@ -1,6 +1,6 @@
 {
   "asset": "H26_HerbFarmer",
-  "source": "art/source/village-houses-b/blend/H26_HerbFarmer_v001.blend",
+  "source": "art/source/village-houses-b/blend/H26_HerbFarmer_v002.blend",
   "same_geometry": true,
   "render_of": "exported LOD0 with baked textures",
   "views": [
@@ -13,8 +13,8 @@
       ],
       "camera_location": [
         0.0,
-        -23.789,
-        2.4476
+        -23.4353,
+        2.3052
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -27,9 +27,9 @@
         0
       ],
       "camera_location": [
-        23.789,
+        23.4353,
         0.0,
-        2.4476
+        2.3052
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -43,8 +43,8 @@
       ],
       "camera_location": [
         0.0,
-        23.789,
-        2.4476
+        23.4353,
+        2.3052
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -57,9 +57,9 @@
         0
       ],
       "camera_location": [
-        -23.789,
+        -23.4353,
         0.0,
-        2.4476
+        2.3052
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -72,9 +72,9 @@
         0.45
       ],
       "camera_location": [
-        16.0294,
-        -16.0294,
-        9.6608
+        15.7911,
+        -15.7911,
+        9.4112
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -87,9 +87,9 @@
         0.45
       ],
       "camera_location": [
-        16.0294,
-        16.0294,
-        9.6608
+        15.7911,
+        15.7911,
+        9.4112
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -102,9 +102,9 @@
         0.45
       ],
       "camera_location": [
-        -16.0294,
-        16.0294,
-        9.6608
+        -15.7911,
+        15.7911,
+        9.4112
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -117,9 +117,9 @@
         0.45
       ],
       "camera_location": [
-        -16.0294,
-        -16.0294,
-        9.6608
+        -15.7911,
+        -15.7911,
+        9.4112
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -134,7 +134,7 @@
       "camera_location": [
         0.0,
         0.0,
-        26.2366
+        25.7405
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -148,8 +148,8 @@
       ],
       "camera_location": [
         0.0,
-        -16.8214,
-        19.269
+        -16.5713,
+        18.8764
       ],
       "projection": "orthographic",
       "framing_checked": true

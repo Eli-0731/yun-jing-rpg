@@ -1,6 +1,6 @@
 {
   "asset": "H09_Lane2",
-  "version": "v001",
+  "version": "v002",
   "minTier": "standard",
   "detailObjects": [
     "H09_Lane2_Detail_Small"
@@ -10,19 +10,19 @@
   "note": "青溪村 H09 巷2（工作包 2026-12-01 A 批）：7 × 5 m 地塊，一層，屋脊順長邊，正面朝巷（西南）。H1 近景（29 m，無遮擋）：白牆、木格窗、窗左橫桿掛玉米、窗右長串辣椒、右邊單扇木門、窗下矮石砌花台放陶罐小竹籃、靠一面竹篩、草藥與小花（照做；H1 依落點看的是東山牆，但畫面是帶門的長邊，照工作包文字做成正面）。T2 背面：苔多。其餘照三視圖 cand-2：兩端山牆小格窗、背面兩扇小格窗。屋頂接合同 H08（qx_roof.py），瓦用 QX2_RoofTiles。碰撞：屋體、門階、花台、陶罐、竹器。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 124344,
+      "triangles": 122563,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 4
     },
     "LOD1": {
-      "triangles": 62170,
+      "triangles": 61281,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 4
     },
     "LOD2": {
-      "triangles": 18135,
+      "triangles": 17868,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 4
@@ -89,19 +89,19 @@
       4096,
       4096
     ],
-    "QX2_RoofTiles_BaseColor.png": [
+    "QX3_RoofTiles_BaseColor.png": [
       1024,
       1024
     ],
-    "QX2_RoofTiles_MetallicSmoothness.png": [
+    "QX3_RoofTiles_MetallicSmoothness.png": [
       1024,
       1024
     ],
-    "QX2_RoofTiles_Normal.png": [
+    "QX3_RoofTiles_Normal.png": [
       1024,
       1024
     ],
-    "QX2_RoofTiles_Roughness.png": [
+    "QX3_RoofTiles_Roughness.png": [
       1024,
       1024
     ]
@@ -113,7 +113,7 @@
   "dimensions_m": [
     6.7714,
     4.98,
-    4.6452
+    4.3604
   ],
   "bounds_min_m": [
     -3.3857,
@@ -123,7 +123,7 @@
   "bounds_max_m": [
     3.3857,
     2.49,
-    4.6452
+    4.3604
   ],
   "size_limit_m": [
     7.0,
@@ -135,7 +135,7 @@
       "dims_m": [
         6.7714,
         4.98,
-        4.6452
+        4.3604
       ],
       "min": [
         -3.3857,
@@ -145,32 +145,32 @@
       "max": [
         3.3857,
         2.49,
-        4.6452
+        4.3604
       ]
     },
     "Detail_Small": {
       "dims_m": [
-        6.1248,
+        6.134,
         4.3878,
-        2.2446
+        2.2343
       ],
       "min": [
-        -3.0631,
+        -3.0559,
         -2.3023,
         0.0
       ],
       "max": [
-        3.0617,
+        3.0781,
         2.0855,
-        2.2446
+        2.2343
       ]
     }
   },
   "lods": {
     "Main": {
-      "LOD0": 7744,
-      "LOD1": 3872,
-      "LOD2": 1160
+      "LOD0": 7108,
+      "LOD1": 3554,
+      "LOD2": 1066
     },
     "Wood": {
       "LOD0": 16716,
@@ -178,14 +178,14 @@
       "LOD2": 2506
     },
     "Stone": {
-      "LOD0": 39066,
-      "LOD1": 19532,
-      "LOD2": 5859
+      "LOD0": 37969,
+      "LOD1": 18984,
+      "LOD2": 5694
     },
     "Detail_Small": {
-      "LOD0": 39698,
-      "LOD1": 19848,
-      "LOD2": 5954
+      "LOD0": 39650,
+      "LOD1": 19825,
+      "LOD2": 5946
     },
     "Roof": {
       "LOD0": 21120,
@@ -194,9 +194,9 @@
     }
   },
   "lod_totals": {
-    "LOD0": 124344,
-    "LOD1": 62170,
-    "LOD2": 18135
+    "LOD0": 122563,
+    "LOD1": 61281,
+    "LOD2": 17868
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -221,10 +221,10 @@
     "H09_Lane2_Wood_MetallicSmoothness.png",
     "H09_Lane2_Wood_Normal.png",
     "H09_Lane2_Wood_Roughness.png",
-    "QX2_RoofTiles_BaseColor.png",
-    "QX2_RoofTiles_MetallicSmoothness.png",
-    "QX2_RoofTiles_Normal.png",
-    "QX2_RoofTiles_Roughness.png"
+    "QX3_RoofTiles_BaseColor.png",
+    "QX3_RoofTiles_MetallicSmoothness.png",
+    "QX3_RoofTiles_Normal.png",
+    "QX3_RoofTiles_Roughness.png"
   ],
   "texture_size_px": 2048,
   "texture_size_px_per_atlas": {
@@ -244,9 +244,9 @@
       },
       "M_H09_Lane2_RoofTiles": {
         "shader": "Universal Render Pipeline/Lit",
-        "BaseColor": "QX2_RoofTiles_BaseColor.png",
-        "Normal": "QX2_RoofTiles_Normal.png",
-        "MetallicSmoothness": "QX2_RoofTiles_MetallicSmoothness.png",
+        "BaseColor": "QX3_RoofTiles_BaseColor.png",
+        "Normal": "QX3_RoofTiles_Normal.png",
+        "MetallicSmoothness": "QX3_RoofTiles_MetallicSmoothness.png",
         "uv": "own (tile cells)"
       },
       "M_H09_Lane2_Stone": {
@@ -293,44 +293,44 @@
     "H09_Lane2_LOD2.001",
     "Socket_Door.001"
   ],
-  "glb": "H09_Lane2_v001.glb",
+  "glb": "H09_Lane2_v002.glb",
   "interface": {
     "ridge_m": [
-      4.52,
-      4.518,
-      4.52
+      4.305,
+      4.301,
+      4.293
     ]
   },
   "modeling_method": "procedural mesh construction (art/source/village-houses-b/qx_h09.py on qx_h05.py, qx_h04.py, qx_house.py, qx_roof.py, vh_roof.py); procedural shaders baked to three atlases (Main 4096, Stone 2048, Wood 4096); roof tiles on the shared 1024 QX tile texture, lighter set QX2_RoofTiles (QX_Shared)",
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 326.2,
-        "median": 384.8,
-        "p90": 384.8,
+        "p10": 330.2,
+        "median": 389.5,
+        "p90": 389.5,
         "area_m2": 45.8
       },
       "inside_or_covered": {
-        "p10": 16.3,
-        "median": 66.6,
-        "p90": 136.0,
-        "area_m2": 125.2
+        "p10": 16.5,
+        "median": 67.5,
+        "p90": 137.7,
+        "area_m2": 118.5
       },
       "atlas_px": 4096,
       "style_spec_target": "256 px/m for buildings"
     },
     "Stone": {
       "visible": {
-        "p10": 196.6,
-        "median": 283.7,
-        "p90": 293.6,
-        "area_m2": 25.7
+        "p10": 204.4,
+        "median": 287.8,
+        "p90": 295.0,
+        "area_m2": 24.0
       },
       "inside_or_covered": {
-        "p10": 20.6,
-        "median": 44.5,
-        "p90": 206.6,
-        "area_m2": 65.0
+        "p10": 20.9,
+        "median": 42.3,
+        "p90": 205.0,
+        "area_m2": 65.3
       },
       "atlas_px": 2048,
       "style_spec_target": "256 px/m for buildings"
@@ -353,8 +353,8 @@
     }
   },
   "hidden_faces_downweighted": [
-    15991,
-    37537
+    15985,
+    37938
   ],
   "reference": "art/references/H09/ (AI three-view, Codex image_gen; proportions from the work pack)",
   "unity_import_verified": "see artifacts/village-houses-unity/ (local Unity batch check, not committed)",

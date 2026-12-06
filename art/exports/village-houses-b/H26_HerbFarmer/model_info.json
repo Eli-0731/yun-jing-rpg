@@ -1,6 +1,6 @@
 {
   "asset": "H26_HerbFarmer",
-  "version": "v001",
+  "version": "v002",
   "minTier": "standard",
   "detailObjects": [
     "H26_HerbFarmer_Detail_Small"
@@ -10,19 +10,19 @@
   "note": "青溪村 H26 藥田北藥農（工作包 2026-12-01 A 批）：7 × 5 m 地塊，一層，屋脊順長邊，正面朝藥田（東南）。E1（56 m）：淺前廊兩柱瓦簷、雙扇雕花格門與格窗、門口大竹篩與竹籃、兩長串辣椒與玉米、竹架爬藤、陶甕與竹梯（照做）。K2 背面（32 m）：爬藤沿牆、一扇暖光格窗（照做）。E2、P2 被擋住。其餘照三視圖 cand-2：正面西角與西山牆各一座竹架爬藤。房子進深縮到 2.6 m，前廊才收得進 5 m 地塊。屋頂接合同 H08（qx_roof.py），瓦用 QX2_RoofTiles。碰撞：屋體、門階、廊柱、兩座竹架、竹篩、竹籃花盆、竹梯與陶甕。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 145862,
+      "triangles": 144592,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 4
     },
     "LOD1": {
-      "triangles": 72930,
+      "triangles": 72294,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 4
     },
     "LOD2": {
-      "triangles": 21422,
+      "triangles": 21231,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 4
@@ -89,19 +89,19 @@
       4096,
       4096
     ],
-    "QX2_RoofTiles_BaseColor.png": [
+    "QX3_RoofTiles_BaseColor.png": [
       1024,
       1024
     ],
-    "QX2_RoofTiles_MetallicSmoothness.png": [
+    "QX3_RoofTiles_MetallicSmoothness.png": [
       1024,
       1024
     ],
-    "QX2_RoofTiles_Normal.png": [
+    "QX3_RoofTiles_Normal.png": [
       1024,
       1024
     ],
-    "QX2_RoofTiles_Roughness.png": [
+    "QX3_RoofTiles_Roughness.png": [
       1024,
       1024
     ]
@@ -113,7 +113,7 @@
   "dimensions_m": [
     6.7714,
     4.68,
-    4.8952
+    4.6104
   ],
   "bounds_min_m": [
     -3.3857,
@@ -123,7 +123,7 @@
   "bounds_max_m": [
     3.3857,
     2.34,
-    4.8952
+    4.6104
   ],
   "size_limit_m": [
     7.0,
@@ -135,7 +135,7 @@
       "dims_m": [
         6.7714,
         4.68,
-        4.8952
+        4.6104
       ],
       "min": [
         -3.3857,
@@ -145,32 +145,32 @@
       "max": [
         3.3857,
         2.34,
-        4.8952
+        4.6104
       ]
     },
     "Detail_Small": {
       "dims_m": [
-        6.33,
-        3.6695,
-        2.8525
+        6.3425,
+        3.6768,
+        2.8518
       ],
       "min": [
-        -3.2621,
-        -2.0659,
+        -3.2701,
+        -2.0717,
         0.0
       ],
       "max": [
-        3.0678,
-        1.6036,
-        2.8525
+        3.0724,
+        1.6051,
+        2.8518
       ]
     }
   },
   "lods": {
     "Main": {
-      "LOD0": 11552,
-      "LOD1": 5776,
-      "LOD2": 1732
+      "LOD0": 10916,
+      "LOD1": 5457,
+      "LOD2": 1636
     },
     "Wood": {
       "LOD0": 18180,
@@ -178,14 +178,14 @@
       "LOD2": 2727
     },
     "Stone": {
-      "LOD0": 38076,
-      "LOD1": 19037,
-      "LOD2": 5711
+      "LOD0": 37284,
+      "LOD1": 18641,
+      "LOD2": 5591
     },
     "Detail_Small": {
-      "LOD0": 54598,
-      "LOD1": 27299,
-      "LOD2": 8188
+      "LOD0": 54756,
+      "LOD1": 27378,
+      "LOD2": 8213
     },
     "Roof": {
       "LOD0": 23456,
@@ -194,9 +194,9 @@
     }
   },
   "lod_totals": {
-    "LOD0": 145862,
-    "LOD1": 72930,
-    "LOD2": 21422
+    "LOD0": 144592,
+    "LOD1": 72294,
+    "LOD2": 21231
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -221,10 +221,10 @@
     "H26_HerbFarmer_Wood_MetallicSmoothness.png",
     "H26_HerbFarmer_Wood_Normal.png",
     "H26_HerbFarmer_Wood_Roughness.png",
-    "QX2_RoofTiles_BaseColor.png",
-    "QX2_RoofTiles_MetallicSmoothness.png",
-    "QX2_RoofTiles_Normal.png",
-    "QX2_RoofTiles_Roughness.png"
+    "QX3_RoofTiles_BaseColor.png",
+    "QX3_RoofTiles_MetallicSmoothness.png",
+    "QX3_RoofTiles_Normal.png",
+    "QX3_RoofTiles_Roughness.png"
   ],
   "texture_size_px": 2048,
   "texture_size_px_per_atlas": {
@@ -244,9 +244,9 @@
       },
       "M_H26_HerbFarmer_RoofTiles": {
         "shader": "Universal Render Pipeline/Lit",
-        "BaseColor": "QX2_RoofTiles_BaseColor.png",
-        "Normal": "QX2_RoofTiles_Normal.png",
-        "MetallicSmoothness": "QX2_RoofTiles_MetallicSmoothness.png",
+        "BaseColor": "QX3_RoofTiles_BaseColor.png",
+        "Normal": "QX3_RoofTiles_Normal.png",
+        "MetallicSmoothness": "QX3_RoofTiles_MetallicSmoothness.png",
         "uv": "own (tile cells)"
       },
       "M_H26_HerbFarmer_Stone": {
@@ -293,58 +293,58 @@
     "H26_HerbFarmer_LOD2.001",
     "Socket_Door.001"
   ],
-  "glb": "H26_HerbFarmer_v001.glb",
+  "glb": "H26_HerbFarmer_v002.glb",
   "interface": {
     "ridge_m": [
-      4.77,
-      4.768,
-      4.77
+      4.552,
+      4.552,
+      4.556
     ]
   },
   "modeling_method": "procedural mesh construction (art/source/village-houses-b/qx_h26.py on qx_h24.py, qx_h02.py, qx_h05.py, qx_h04.py, qx_house.py, qx_roof.py, vh_roof.py); procedural shaders baked to three atlases (Main 4096, Stone 2048, Wood 4096); roof tiles on the shared 1024 QX tile texture, lighter set QX2_RoofTiles (QX_Shared)",
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 295.2,
-        "median": 373.4,
-        "p90": 378.4,
-        "area_m2": 48.7
+        "p10": 295.3,
+        "median": 373.6,
+        "p90": 378.6,
+        "area_m2": 48.6
       },
       "inside_or_covered": {
-        "p10": 15.8,
+        "p10": 15.9,
         "median": 64.7,
-        "p90": 132.0,
-        "area_m2": 135.0
+        "p90": 132.1,
+        "area_m2": 128.0
       },
       "atlas_px": 4096,
       "style_spec_target": "256 px/m for buildings"
     },
     "Stone": {
       "visible": {
-        "p10": 207.1,
-        "median": 294.5,
-        "p90": 303.6,
-        "area_m2": 25.0
+        "p10": 212.6,
+        "median": 294.3,
+        "p90": 301.3,
+        "area_m2": 23.3
       },
       "inside_or_covered": {
-        "p10": 21.4,
-        "median": 44.9,
-        "p90": 214.2,
-        "area_m2": 56.9
+        "p10": 21.3,
+        "median": 52.2,
+        "p90": 211.1,
+        "area_m2": 57.3
       },
       "atlas_px": 2048,
       "style_spec_target": "256 px/m for buildings"
     },
     "Wood": {
       "visible": {
-        "p10": 366.1,
-        "median": 444.8,
-        "p90": 448.9,
+        "p10": 366.0,
+        "median": 444.7,
+        "p90": 448.8,
         "area_m2": 50.3
       },
       "inside_or_covered": {
         "p10": 14.0,
-        "median": 108.9,
+        "median": 108.8,
         "p90": 191.7,
         "area_m2": 113.0
       },
@@ -353,8 +353,8 @@
     }
   },
   "hidden_faces_downweighted": [
-    17595,
-    39319
+    17688,
+    39954
   ],
   "reference": "art/references/H26/ (AI three-view, Codex image_gen; proportions from the work pack)",
   "unity_import_verified": "see artifacts/village-houses-unity/ (local Unity batch check, not committed)",

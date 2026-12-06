@@ -186,7 +186,7 @@ NOTE = ('青溪村 H26 藥田北藥農（工作包 2026-12-01 A 批）：7 × 5 
 def register(ASSETS):
     common = {k: v for k, v in ASSETS['H04_TreeYard'].items() if k not in ('zh', 'ver', 'palette', 'build', 'limit', 'box', 'ref', 'reference', 'slot_xy', 'rot_z_deg', 'note')}
     common.update(kind='qxh26', method=common['method'].replace('qx_h04.py on', 'qx_h26.py on qx_h24.py, qx_h02.py, qx_h05.py, qx_h04.py,'))
-    ASSETS['H26_HerbFarmer'] = dict(common, ver='v001', zh='青溪民居 H26 藥田北藥農', palette=H5.palette, build=build, limit=(7., 5., 6.), box=((-3.5, -2.5, 0.), (3.5, 2.5, 6.)),
+    ASSETS['H26_HerbFarmer'] = dict(common, ver='v002', zh='青溪民居 H26 藥田北藥農', palette=H5.palette, build=build, limit=(7., 5., 6.), box=((-3.5, -2.5, 0.), (3.5, 2.5, 6.)),
                                     ref='H26/H26-cand-2', reference='art/references/H26/ (AI three-view, Codex image_gen; proportions from the work pack)',
                                     slot_xy=(-27., -44.), rot_z_deg=22.62, note=NOTE)
 

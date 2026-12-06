@@ -25,6 +25,7 @@ TILE_DIR = ART / 'exports' / 'village-houses-b' / 'VL_Shared' / 'Textures'
 TILE_PX = 1024
 TILE_PREFIX = 'VL_RoofTiles'       # qx_roof (A1 16 houses, 2026-12-01) rebinds TILE_DIR, TILE_PREFIX and CELL_TILES for its darker tiles
 CELL_TILES = None                  # None: the VL colours below; else four dicts of cm.tile keyword arguments (old, dark, moss, new)
+CELL_MAKER = None                  # qx_roof.qx3 (2026-12-06): a function giving the eight cell materials itself (pans 0-3, rolls 4-7)
 DEPTH = {-1: 3.95, 1: 3.45}
 N_COURSE = 12
 PITCH = .2389
@@ -121,7 +122,7 @@ def _bake_cells():
     TILE_DIR.mkdir(parents=True, exist_ok=True)
     scene = bpy.context.scene; scene.render.engine = 'CYCLES'; scene.cycles.device = 'CPU'
     col = bpy.data.collections.new('TileCellBake'); scene.collection.children.link(col)
-    mats = [cm.tile('Cell_Old', base=(.061, .084, .078), light=(.111, .147, .144), moss=0., edge_amt=.55),
+    mats = CELL_MAKER() if CELL_MAKER else [cm.tile('Cell_Old', base=(.061, .084, .078), light=(.111, .147, .144), moss=0., edge_amt=.55),
             cm.tile('Cell_Dark', base=(.045, .058, .062), light=(.085, .105, .11), moss=0., edge_amt=.45),
             cm.tile('Cell_Moss', base=(.061, .084, .078), light=(.111, .147, .144), moss=1.6, edge_amt=.4),
             cm.tile('Cell_New', base=(.105, .13, .13), light=(.2, .235, .225), moss=0., edge_amt=.6)] if CELL_TILES is None else            [cm.tile(f'Cell_{n}', **kw) for n, kw in zip(('Old', 'Dark', 'Moss', 'New'), CELL_TILES)]
@@ -137,12 +138,15 @@ def _bake_cells():
         for poly in me.polygons:
             for c, li in enumerate(poly.loop_indices): uvl.data[li].uv = UV[poly.index][c]
         for p in me.polygons: p.use_smooth = True
+        tr = me.attributes.new('tile_rand', 'FLOAT', 'FACE')      # each tile slot its own firing shade (the qx3 cells read it; others ignore it)
+        tr.data.foreach_set('value', [random.Random(cell * 7 + min(2, int(sum(uvl.data[li].uv[1] for li in p.loop_indices) / len(p.loop_indices) * 3)) * 131 + 11).random()
+                                      for p in me.polygons])
         o = bpy.data.objects.new(f'cell{cell}', me); col.objects.link(o)
         n = len(me.vertices); rnd = random.Random(cell)
         for nm, vec in (('gA', (0, 1, 0)), ('gB', (1, 0, 0)), ('gC', (0, 0, 1))):
             a = me.attributes.new(nm, 'FLOAT_VECTOR', 'POINT'); a.data.foreach_set('vector', list(vec) * n)
         a = me.attributes.new('part_rand', 'FLOAT', 'POINT'); a.data.foreach_set('value', [rnd.random()] * n)
-        me.materials.append(mats[cell % 4]); objs.append(o)
+        me.materials.append(mats[cell] if len(mats) == 8 else mats[cell % 4]); objs.append(o)
     imgs = {}
     for label, node_name, color in (('BaseColor', 'OUT_COLOR', True), ('Roughness', 'OUT_ROUGH', False), ('Normal', None, False)):
         img = bpy.data.images.new(f'{TILE_PREFIX}_{label}', TILE_PX, TILE_PX, alpha=False, float_buffer=not color)
