@@ -6,8 +6,8 @@
 | 分支／PR | art/c-1128-dk-ms-gt-creek-stall-gate ／ 未開 |
 | 版本 | v001 |
 | 狀態 | Exported ／ Imported（Unity 6000.3.28f1 獨立匯入檢查，見下）／ Visually Verified（Blender 與 Unity 審圖、和概念圖同方向並排）／ In-game Verified：未驗（沒放進正式場景） |
-| 素材來源 | 原創；三視圖參考在 `art/references/DK01/`、`art/references/MS04/`、`art/references/GT01/`；材質、瓦片貼圖與零件函式沿用 Josh 的 `art/source/village-houses-b/`，烘焙與貼圖輸出沿用 A 批的 `art/source/a1-pavilion-cottage-c/build_a1.py`（同一個專案內，都未複製、未修改）；沒有用外部掃描素材 |
-| 實際工時 | 約 1.6 小時（2026-12-01 22:15–23:55，三件三視圖、建模、烘焙與三輪修正、Unity 檢查與對圖）；工作包估 36 小時 |
+| 素材來源 | 原創；三視圖參考在 `art/references/DK01/`、`art/references/MS04/`、`art/references/GT01/`；材質、瓦片貼圖與零件函式沿用 Josh 的 `art/source/village-houses-b/`，烘焙與貼圖輸出沿用 A 批的 `art/source/a1-pavilion-cottage-c/build_a1.py`（同一個專案內，都未複製、未修改）；木頭和石頭疊了 ambientCG 的照片掃描材質（CC0：Wood062、Wood060、Wood059、Rock020、Rock001），圖檔不放進 repo |
+| 實際工時 | 約 1.6 小時（2026-12-01 22:15–23:55，三件三視圖、建模、烘焙與三輪修正、Unity 檢查與對圖）；12-07 木頭、竹子、石頭改疊照片掃描材質，再重建 10 件；工作包估 36 小時 |
 
 # A1 青溪村 溪邊木平台、竹架貨台、院門（DK01、MS04、GT01）
 
@@ -17,6 +17,7 @@
 - 先生成三視圖（每件 4 張）、自評選一張（分數和取捨在 `art/references/<ID>/prompt.txt`），再建模。
 - 木頭、石頭、瓦、竹、麻繩的顏色和舊化以 Josh 的 VL／VH 民居為準：直接用 `village-houses-b` 的材質（vh_wood、cr_mats、mk_mats、vl_mats）、VL 筒瓦板瓦（vl_roof）、竹盤竹簍（vh_court）和乾玉米（vl_lived）。
 - 建置走 Josh 的流程（`build_village_houses_b.run`：合併、UV 圖集、烘焙、LOD、碰撞、FBX／GLB、十視圖、驗收），貼圖輸出用 A 批換好的 **Albedo／Normal／ORM（R AO、G 粗糙、B 金屬）／MaskURP（R 金屬、G AO、A 光滑）**。
+- **照片掃描材質（12-07）**：木頭、竹子和石頭在 Josh 的程序材質上再疊一層 ambientCG 照片（CC0）。只取照片的明暗、粗糙度和高度變化，原本的顏色、苔、濕痕、磨損都保留（`photo_tex.py`）。木頭照片沿每根料的紋理方向貼（每塊板、每根梁柱各自錯開），所以木紋跟著板子走；石頭用世界座標六面投影。DK01 板面、梁和繫船柱用 Wood062，水中木樁用 Wood060，岸石用 Rock020；MS04 竹竿和竹片用 Wood059 拉長的細纖維（竹子的照片都是整面竹牆，貼不到單根竹竿上），不帶照片的色相；GT01 門框和門板用 Wood062，石牆和柱礎用 Rock001。照片不放進 repo：重建前先從 ambientCG 下載這五組 2K-JPG，解壓到 `workspaces/tooling/textures/<編號>/`（或用環境變數 `YC_PHOTO_TEX` 指到別的資料夾）。
 - 貼圖：DK01、MS04 是一般件，一張 1024 圖集；GT01 比人高，一張 2048 圖集＋共用瓦片 `VL_RoofTiles_*`（1024，自帶 UV）。
 - LOD0 不減細節；LOD1 約 50%、LOD2 約 15%（先拿掉小零件再塌縮）；瓦片每個 LOD 各自生成。草、苔、釘頭等小東西在 `Detail_Small`（標準畫質可關）。
 - 碰撞：`<ID>_Collision`（Unity 用 MeshCollider）。
@@ -129,7 +130,7 @@
 | 擺放 | A1 廣場攤位 |
 | 三視圖 | `art/references/MS04/`，選用 cand-2（92） |
 | 尺寸（x × y × 高） | 2.57 × 1.16 × 1.98 m |
-| 三角面 LOD0／1／2 | 80,112／40,055／12,015（50%／15%） |
+| 三角面 LOD0／1／2 | 80,148／40,073／12,019（50%／15%） |
 | 物件／材質（每個 LOD） | 2 個物件（本體 1、Detail_Small 1）／1 個材質 |
 | 圖集 | Albedo 1024 |
 | 貼圖密度（看得到的面，中位數 px/m） | Main 89 |

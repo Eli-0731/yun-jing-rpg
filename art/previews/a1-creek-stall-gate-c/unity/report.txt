@@ -85,7 +85,7 @@ PASS MS04_03_HerbRackChilli: MS04_03_HerbRackChilli_Collision imported as a Mesh
 PASS MS04_03_HerbRackChilli: a ray from behind (+Z) at x = 0.0, y = 0.2 m stops on the collider at z = 0.52
 PASS MS04_04_HerbRackClosed: imported size 2.573 x 1.159 x 1.978 m matches model_info 2.5729 x 1.1585 x 1.978 within 2 cm
 PASS MS04_04_HerbRackClosed: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
-PASS MS04_04_HerbRackClosed: triangles LOD0/1/2 = 80112 / 40055 / 12015 (50% / 15%), model_info 80112 / 40055 / 12015
+PASS MS04_04_HerbRackClosed: triangles LOD0/1/2 = 80148 / 40073 / 12019 (50% / 15%), model_info 80148 / 40073 / 12019
 PASS MS04_04_HerbRackClosed: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
 PASS MS04_04_HerbRackClosed: 1 URP Lit materials (MS04_04_HerbRackClosed_Main), every one with base, normal and mask maps
 PASS MS04_04_HerbRackClosed: baked atlases MS04_04_HerbRackClosed_Albedo 1024 (imported 1024) (model_info 1024: 1024 for a prop, 2048 for the gate, larger than a person)

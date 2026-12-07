@@ -20,6 +20,7 @@ from ti_core import S, cyl, lathe, sphere, socket, tube, xf, T, RZ, mesh
 from cr_parts import pole, xlash, lash, sheet, rbox
 import fr_parts as FP
 import ti_mats as tm
+from photo_tex import photo_wood, photo_stone   # v002: photo-scanned wood / stone over the kit materials
 import cr_mats as cm
 import mk_mats as mm
 import vh_court as vc
@@ -43,6 +44,9 @@ def palette():
     P['culm'] = cm.culm('Rack_Culm', green=(.11, .095, .035), straw=(.34, .24, .095), mud_h=.12)
     P['split'] = mm.bamboo('Split_Bamboo_Hoop', green=(.09, .085, .05), straw=(.3, .24, .14))
     P['hoop'] = P['split']
+    # v002: photo fibre along the culms and split bamboo (a stretched wood fibre: the bamboo photo sets are whole culm walls)
+    photo_wood(P['culm'], 'Wood059', along=1.2, across=.12, contrast=.8, sat=0., rough=.35, bump=.3, bump_dist=.0015, end=.1)
+    photo_wood(P['split'], 'Wood059', along=1.0, across=.1, contrast=.7, sat=0., rough=.3, bump=.25, bump_dist=.0012, end=.1)
     P['weave_tray'] = mm.weave('Tray_Weave', (.41, .3, .145), (.105, .072, .036), reed=.012, block=.036, green_cast=.18, wobble=.006, strip_var=.42)
     P['weave_basket'] = mm.weave('Basket_Weave', (.34, .24, .115), (.13, .088, .042), reed=.016, block=.03, plain=True, green_cast=.04, wobble=.004)
     P['twine'] = mm.hemp('Hemp_Twine', (.2, .14, .065), twist=220.0)

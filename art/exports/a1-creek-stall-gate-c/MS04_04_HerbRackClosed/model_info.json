@@ -10,19 +10,19 @@
   "note": "竹架貨台（收攤後）：掛竿上只剩幾束，一個竹盤立起來靠在後面，一個竹盤放根片，下層一個空竹簍。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 80112,
+      "triangles": 80148,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 40055,
+      "triangles": 40073,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 12015,
+      "triangles": 12019,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
@@ -108,9 +108,9 @@
   },
   "lods": {
     "Wood": {
-      "LOD0": 47390,
-      "LOD1": 23695,
-      "LOD2": 7108
+      "LOD0": 47426,
+      "LOD1": 23713,
+      "LOD2": 7112
     },
     "Detail_Small": {
       "LOD0": 32722,
@@ -119,9 +119,9 @@
     }
   },
   "lod_totals": {
-    "LOD0": 80112,
-    "LOD1": 40055,
-    "LOD2": 12015
+    "LOD0": 80148,
+    "LOD1": 40073,
+    "LOD2": 12019
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -199,7 +199,7 @@
     "Main": {
       "visible": {
         "p10": 66.7,
-        "median": 88.8,
+        "median": 88.9,
         "p90": 150.6,
         "area_m2": 15.8
       },

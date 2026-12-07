@@ -23,6 +23,7 @@ from ti_core import S, box, cyl, torus, socket, extrude_profile, xf, T, RZ, mesh
 from cr_parts import rbox, between
 import fr_parts as FP
 import ti_mats as tm
+from photo_tex import photo_wood, photo_stone   # v002: photo-scanned wood / stone over the kit materials
 import cr_mats as cm
 import vl_mats
 import vl_roof as RF
@@ -56,6 +57,11 @@ def palette():
     P['stone'] = [cm.stone(f'Wall_Stone_{i}', light=l, dark=d, ochre=(.2, .19, .15), moss=m, lichen=.6, crack=.5)
                   for i, (l, d, m) in enumerate((((.2, .19, .17), (.085, .08, .07), 1.), ((.17, .16, .145), (.07, .066, .058), 1.2)))]
     P['base'] = cm.stone('Post_Base_Stone', light=(.25, .24, .22), dark=(.11, .105, .095), ochre=(.2, .18, .14), moss=.7, lichen=.4, crack=.5)
+    # v002: photo-scanned wood on the frame and door boards, photo stone on the walls and post bases
+    photo_wood(P['timber'], 'Wood062', along=1.8, across=.45, contrast=1.15, sat=.5, bump=.55)
+    photo_wood(P['door'], 'Wood062', along=1.6, across=.4, contrast=1.2, sat=.5, bump=.6)
+    for i, m in enumerate(P['stone']): photo_stone(m, 'Rock001', .55, contrast=1.25, bump=.5, bump_dist=.004, seed=(i * 3.7, 0., 0.))
+    photo_stone(P['base'], 'Rock001', .5, contrast=1.2, bump=.45, bump_dist=.003)
     P['core'] = tm.plain('Wall_Core', (.05, .045, .038), rough=.95, noise=.3)
     P['roof'] = RF.roof_material()
     P['tile'] = cm.tile('Ridge_Tile', base=(.06, .058, .054), light=(.13, .125, .115), moss=1.)

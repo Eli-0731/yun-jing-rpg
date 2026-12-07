@@ -18,6 +18,7 @@ from ti_core import S, cyl, socket
 from cr_parts import rbox, between, rope
 import fr_parts as FP
 import ti_mats as tm
+from photo_tex import photo_wood, photo_stone   # v002: photo-scanned wood / stone over the kit materials
 import cr_mats as cm
 import vh_wood as vw
 
@@ -63,6 +64,10 @@ def palette():
                         .6, -.6, amount=.45)
     P['pile'] = cm.wood('Pile_Timber', (.036, .027, .019), (.115, .088, .062), wet_z=.04, ground_h=0., moss=True, moss_amt=.8, grey=.4, grey_grain=True)
     P['stone'] = cm.stone('Bank_Stone', light=(.16, .15, .135), dark=(.07, .066, .058), ochre=(.2, .18, .14), moss=1., wet_z=.03, lichen=.6, crack=.5)
+    # v002: photo-scanned wood fibre and checks along each board / beam, photo stone on the bank stone
+    for k in ('deck', 'deck_new', 'frame'): photo_wood(P[k], 'Wood062', along=1.8, across=.45, contrast=1.15, sat=.5, bump=.55)
+    photo_wood(P['pile'], 'Wood060', along=1.4, across=.4, contrast=1.1, sat=.5, bump=.5)
+    photo_stone(P['stone'], 'Rock020', .9, contrast=1.3, bump=.7, bump_dist=.005)
     P['peg'] = vw.old_wood('Peg_Wood', (.04, .03, .021), (.11, .085, .06), grey=.3, ground_h=0.)
     P['rope'] = tm.straw('Rope_Fibre', (.2, .155, .09), (.08, .062, .036))
     P['grass'] = cm.weed_leaf('Bank_Grass', (.03, .06, .02), (.1, .17, .045), (.2, .24, .07))
