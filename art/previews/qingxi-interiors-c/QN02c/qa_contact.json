@@ -1,0 +1,69 @@
+{
+ "QN02c_Counter_Straight": {
+  "Detail_BrassScale_LOD0": {
+   "pieces": 27,
+   "within_1mm": 27,
+   "gap_1_3mm": 0,
+   "gap_3_10mm": 0,
+   "gap_over_10mm": 0,
+   "largest_mm": 0.0,
+   "worst_at": []
+  },
+  "Detail_MortarPestle_LOD0": {
+   "pieces": 2,
+   "within_1mm": 2,
+   "gap_1_3mm": 0,
+   "gap_3_10mm": 0,
+   "gap_over_10mm": 0,
+   "largest_mm": 0.0,
+   "worst_at": []
+  },
+  "Detail_WrappingPaper_LOD0": {
+   "pieces": 1,
+   "within_1mm": 1,
+   "gap_1_3mm": 0,
+   "gap_3_10mm": 0,
+   "gap_over_10mm": 0,
+   "largest_mm": 0.0,
+   "worst_at": []
+  },
+  "QN02c_Counter_Straight_Front_LOD0": {
+   "pieces": 30,
+   "within_1mm": 30,
+   "gap_1_3mm": 0,
+   "gap_3_10mm": 0,
+   "gap_over_10mm": 0,
+   "largest_mm": 0.0,
+   "worst_at": []
+  },
+  "QN02c_Counter_Straight_Interior_LOD0": {
+   "pieces": 9,
+   "within_1mm": 9,
+   "gap_1_3mm": 0,
+   "gap_3_10mm": 0,
+   "gap_over_10mm": 0,
+   "largest_mm": 0.0,
+   "worst_at": []
+  },
+  "QN02c_Counter_Straight_Top_LOD0": {
+   "pieces": 1,
+   "within_1mm": 1,
+   "gap_1_3mm": 0,
+   "gap_3_10mm": 0,
+   "gap_over_10mm": 0,
+   "largest_mm": 0.0,
+   "worst_at": []
+  }
+ },
+ "QN02c_Counter_Return": {
+  "QN02c_Counter_Return_LOD0": {
+   "pieces": 33,
+   "within_1mm": 33,
+   "gap_1_3mm": 0,
+   "gap_3_10mm": 0,
+   "gap_over_10mm": 0,
+   "largest_mm": 0.0,
+   "worst_at": []
+  }
+ }
+}

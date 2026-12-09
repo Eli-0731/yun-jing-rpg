@@ -1,0 +1,120 @@
+{
+  "asset": "QN02c_Counter_Straight",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "Detail_BrassScale",
+    "Detail_MortarPestle",
+    "Detail_WrappingPaper"
+  ],
+  "name_zh": "藥鋪櫃檯直段（2.4×0.6×1.0 m）含檯面小物（銅秤、石研缽與杵、包藥紙疊）",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center z=0 facing -Y",
+  "dimensions_m": [
+    2.4,
+    0.6,
+    1.3332
+  ],
+  "bounds_min_m": [
+    -1.2,
+    -0.3,
+    0.0
+  ],
+  "bounds_max_m": [
+    1.2,
+    0.3,
+    1.3332
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 21484,
+      "objects": 6,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 10742,
+      "objects": 6,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 3196,
+      "objects": 6,
+      "materials": 1
+    }
+  },
+  "lods": {
+    "QN02c_Counter_Straight_Top": {
+      "LOD0": 7184,
+      "LOD1": 3592,
+      "LOD2": 1076
+    },
+    "QN02c_Counter_Straight_Front": {
+      "LOD0": 4360,
+      "LOD1": 2180,
+      "LOD2": 652
+    },
+    "QN02c_Counter_Straight_Interior": {
+      "LOD0": 2532,
+      "LOD1": 1266,
+      "LOD2": 378
+    },
+    "Detail_BrassScale": {
+      "LOD0": 3164,
+      "LOD1": 1582,
+      "LOD2": 456
+    },
+    "Detail_MortarPestle": {
+      "LOD0": 2024,
+      "LOD1": 1012,
+      "LOD2": 302
+    },
+    "Detail_WrappingPaper": {
+      "LOD0": 2220,
+      "LOD1": 1110,
+      "LOD2": 332
+    }
+  },
+  "lod_totals": {
+    "LOD0": 21484,
+    "LOD1": 10742,
+    "LOD2": 3196
+  },
+  "materials": [
+    "M_QN02c_Straight"
+  ],
+  "textures": [
+    "Textures/QN02c_Straight_Albedo.png",
+    "Textures/QN02c_Straight_MaskURP.png",
+    "Textures/QN02c_Straight_Normal.png",
+    "Textures/QN02c_Straight_ORM.png"
+  ],
+  "texture_resolution_px": {
+    "Textures/QN02c_Straight_Albedo.png": [
+      2048,
+      2048
+    ],
+    "Textures/QN02c_Straight_Normal.png": [
+      2048,
+      2048
+    ],
+    "Textures/QN02c_Straight_ORM.png": [
+      2048,
+      2048
+    ],
+    "Textures/QN02c_Straight_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN02c_Counter_Straight_Collision",
+  "files": {
+    "blend": "QN02c_Counter_Straight.blend",
+    "fbx": "QN02c_Counter_Straight.fbx",
+    "glb": "QN02c_Counter_Straight.glb"
+  },
+  "reference": "art/references/QN02c/prompt.txt (three-view-04.png, pharmacy-01.png)",
+  "textures_note": "Baked PBR: Albedo (sRGB), Normal (OpenGL +Y), ORM (R=AO, G=Roughness, B=Metallic), MaskURP (R=Metallic, G=AO, A=1-Roughness)"
+}
