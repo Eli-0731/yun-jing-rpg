@@ -1,0 +1,100 @@
+[
+ {
+  "file": "E:\\yun-jing-rpg-main\\workspaces\\eli-0731-qn\\art\\exports\\qingxi-interiors-c\\QN02d\\QN02d_Jar_A\\QN02d_Jar_A.glb",
+  "objects": [
+   {
+    "object": "QN02d_Jar_A_Detail_PaperSeal_LOD0",
+    "res": "1024x1024",
+    "faces": 196,
+    "islands": 11,
+    "uv_outside": 0,
+    "overlap_px": 0,
+    "overlap_pairs": 0,
+    "min_gap_px": ">8",
+    "pairs_under_2px": 0,
+    "pairs_under_4px": 0,
+    "pairs_under_8px": 0
+   },
+   {
+    "object": "QN02d_Jar_A_LOD0",
+    "res": "1024x1024",
+    "faces": 11840,
+    "islands": 66,
+    "uv_outside": 0,
+    "overlap_px": 0,
+    "overlap_pairs": 0,
+    "min_gap_px": ">8",
+    "pairs_under_2px": 0,
+    "pairs_under_4px": 0,
+    "pairs_under_8px": 0
+   }
+  ]
+ },
+ {
+  "file": "E:\\yun-jing-rpg-main\\workspaces\\eli-0731-qn\\art\\exports\\qingxi-interiors-c\\QN02d\\QN02d_Jar_B\\QN02d_Jar_B.glb",
+  "objects": [
+   {
+    "object": "QN02d_Jar_B_LOD0",
+    "res": "1024x1024",
+    "faces": 9600,
+    "islands": 92,
+    "uv_outside": 0,
+    "overlap_px": 0,
+    "overlap_pairs": 0,
+    "min_gap_px": ">8",
+    "pairs_under_2px": 0,
+    "pairs_under_4px": 0,
+    "pairs_under_8px": 0
+   }
+  ]
+ },
+ {
+  "file": "E:\\yun-jing-rpg-main\\workspaces\\eli-0731-qn\\art\\exports\\qingxi-interiors-c\\QN02d\\QN02d_Jar_C\\QN02d_Jar_C.glb",
+  "objects": [
+   {
+    "object": "QN02d_Jar_C_LOD0",
+    "res": "1024x1024",
+    "faces": 12480,
+    "islands": 99,
+    "uv_outside": 0,
+    "overlap_px": 0,
+    "overlap_pairs": 0,
+    "min_gap_px": ">8",
+    "pairs_under_2px": 0,
+    "pairs_under_4px": 0,
+    "pairs_under_8px": 0
+   }
+  ]
+ },
+ {
+  "file": "E:\\yun-jing-rpg-main\\workspaces\\eli-0731-qn\\art\\exports\\qingxi-interiors-c\\QN02d\\QN02d_Jar_D\\QN02d_Jar_D.glb",
+  "objects": [
+   {
+    "object": "QN02d_Jar_D_Detail_HempCord_LOD0",
+    "res": "1024x1024",
+    "faces": 1448,
+    "islands": 74,
+    "uv_outside": 0,
+    "overlap_px": 0,
+    "overlap_pairs": 0,
+    "min_gap_px": ">8",
+    "pairs_under_2px": 0,
+    "pairs_under_4px": 0,
+    "pairs_under_8px": 0
+   },
+   {
+    "object": "QN02d_Jar_D_LOD0",
+    "res": "1024x1024",
+    "faces": 12416,
+    "islands": 103,
+    "uv_outside": 0,
+    "overlap_px": 0,
+    "overlap_pairs": 0,
+    "min_gap_px": ">8",
+    "pairs_under_2px": 0,
+    "pairs_under_4px": 0,
+    "pairs_under_8px": 0
+   }
+  ]
+ }
+]

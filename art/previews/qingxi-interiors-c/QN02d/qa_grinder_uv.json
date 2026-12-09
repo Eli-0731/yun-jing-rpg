@@ -1,0 +1,33 @@
+[
+ {
+  "file": "E:\\yun-jing-rpg-main\\workspaces\\eli-0731-qn\\art\\exports\\qingxi-interiors-c\\QN02d\\QN02d_Grinder\\QN02d_Grinder.glb",
+  "objects": [
+   {
+    "object": "QN02d_Grinder_Detail_HubHardware_LOD0",
+    "res": "1024x1024",
+    "faces": 792,
+    "islands": 32,
+    "uv_outside": 0,
+    "overlap_px": 0,
+    "overlap_pairs": 0,
+    "min_gap_px": ">8",
+    "pairs_under_2px": 0,
+    "pairs_under_4px": 0,
+    "pairs_under_8px": 0
+   },
+   {
+    "object": "QN02d_Grinder_LOD0",
+    "res": "1024x1024",
+    "faces": 12508,
+    "islands": 53,
+    "uv_outside": 0,
+    "overlap_px": 0,
+    "overlap_pairs": 0,
+    "min_gap_px": ">8",
+    "pairs_under_2px": 0,
+    "pairs_under_4px": 0,
+    "pairs_under_8px": 0
+   }
+  ]
+ }
+]

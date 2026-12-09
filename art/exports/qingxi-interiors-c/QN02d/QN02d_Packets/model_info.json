@@ -1,0 +1,103 @@
+{
+  "asset": "QN02d_Packets",
+  "version": "v001",
+  "minTier": "high",
+  "detailObjects": [
+    "QN02d_Packets_Detail_TwineTails_LOD0"
+  ],
+  "name_zh": "包好的藥包一串（粗草紙四疊＋麻繩十字捆綁提環）",
+  "note": "四疊手折鼓脹粗草紙藥包（每包厚薄折角各異、嚴禁文字印章），以粗麻繩十字勒緊並留頂端提掛環，附繩尾散結細節（Detail_TwineTails）。可直立擺櫃檯或掛於牆鉤。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 under bottom folded paper packet (Socket_HangLoop at top twine loop z=0.23m), front facing -Y",
+  "dimensions_m": [
+    0.1269,
+    0.0993,
+    0.1928
+  ],
+  "bounds_min_m": [
+    -0.0634,
+    -0.0509,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.0635,
+    0.0484,
+    0.1928
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 6072,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 3036,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 986,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 6072,
+    "LOD1": 3036,
+    "LOD2": 986
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN02d_Packets"
+  ],
+  "textures": [
+    "QN02d_Packets_Albedo.png",
+    "QN02d_Packets_MaskURP.png",
+    "QN02d_Packets_Normal.png",
+    "QN02d_Packets_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN02d_Packets_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN02d_Packets_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN02d_Packets_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN02d_Packets_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN02d_Packets_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN02d_Packets.glb",
+  "fbx": "QN02d_Packets.fbx",
+  "blend": "QN02d_Packets.blend",
+  "reference": "art/references/QN02d/props-prompt.txt (art/references/QN02c/pharmacy-01.png)",
+  "sockets_blender_xyz": {
+    "Socket_HangLoop": [
+      0.0,
+      0.0,
+      0.226
+    ]
+  }
+}

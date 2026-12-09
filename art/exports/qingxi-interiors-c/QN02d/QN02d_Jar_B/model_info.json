@@ -1,0 +1,94 @@
+{
+  "asset": "QN02d_Jar_B",
+  "version": "v001",
+  "minTier": "high",
+  "detailObjects": [],
+  "name_zh": "陶藥罐 B（青灰寬腹矮罐）",
+  "note": "高 160 mm 青灰釉開片矮圓腹寬口陶藥罐，含淺拱鈕蓋、圈足露胎、細開片積垢與口沿微磨露胎。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 under unglazed foot ring, front facing -Y",
+  "dimensions_m": [
+    0.1971,
+    0.1986,
+    0.16
+  ],
+  "bounds_min_m": [
+    -0.0982,
+    -0.0987,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.0989,
+    0.0999,
+    0.16
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 9600,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 4800,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1440,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 9600,
+    "LOD1": 4800,
+    "LOD2": 1440
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN02d_Jar_B"
+  ],
+  "textures": [
+    "QN02d_Jar_B_Albedo.png",
+    "QN02d_Jar_B_MaskURP.png",
+    "QN02d_Jar_B_Normal.png",
+    "QN02d_Jar_B_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN02d_Jar_B_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN02d_Jar_B_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN02d_Jar_B_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN02d_Jar_B_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN02d_Jar_B_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN02d_Jar_B.glb",
+  "fbx": "QN02d_Jar_B.fbx",
+  "blend": "QN02d_Jar_B.blend",
+  "reference": "art/references/QN02d/jars-prompt.txt (jars-three-view-01.png, jars-scene-01.png)"
+}

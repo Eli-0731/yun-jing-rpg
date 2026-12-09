@@ -1,0 +1,103 @@
+{
+  "asset": "QN02d_Herb_C",
+  "version": "v001",
+  "minTier": "high",
+  "detailObjects": [
+    "QN02d_Herb_C_Detail_CalyxLeaves_LOD0"
+  ],
+  "name_zh": "吊樑乾藥草 C（乾棗藥果枝串）",
+  "note": "倒吊乾棗／藥果枝串（高約 0.40 m，對應 pharmacy-02 右上最右束）：52 顆立體乾皺深褐棗紅藥果沿枯枝垂掛，頂端麻繩綁束夾帶少量乾捲萼葉（Detail_CalyxLeaves），頂端設 Socket_HangTie。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 for inspection; ceiling-beam hanging tie pivot Socket_HangTie at z=0.4331m, front facing -Y",
+  "dimensions_m": [
+    0.1523,
+    0.185,
+    0.4352
+  ],
+  "bounds_min_m": [
+    -0.0898,
+    -0.0932,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.0625,
+    0.0918,
+    0.4352
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 7576,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 3787,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1244,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 7576,
+    "LOD1": 3787,
+    "LOD2": 1244
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN02d_Herb_C"
+  ],
+  "textures": [
+    "QN02d_Herb_C_Albedo.png",
+    "QN02d_Herb_C_MaskURP.png",
+    "QN02d_Herb_C_Normal.png",
+    "QN02d_Herb_C_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN02d_Herb_C_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN02d_Herb_C_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN02d_Herb_C_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN02d_Herb_C_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN02d_Herb_C.glb",
+  "fbx": "QN02d_Herb_C.fbx",
+  "blend": "QN02d_Herb_C.blend",
+  "reference": "art/references/QN02d/props-prompt.txt (art/references/QN02b/pharmacy-02.png top-right)",
+  "sockets_blender_xyz": {
+    "Socket_HangTie": [
+      0.0,
+      0.0,
+      0.4331
+    ]
+  }
+}

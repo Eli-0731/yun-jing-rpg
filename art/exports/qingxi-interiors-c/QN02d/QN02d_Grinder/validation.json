@@ -1,0 +1,41 @@
+{
+  "asset": "QN02d_Grinder",
+  "pass": true,
+  "checks": [
+    {
+      "check": "origin",
+      "pass": true,
+      "detail": "LOD0 z from 0.0000 to 0.1839 m, x centre -0.0001 m (floor at z = 0, centred)"
+    },
+    {
+      "check": "lods",
+      "pass": true,
+      "detail": "triangles LOD0/1/2 = 13300 / 6650 / 2074 (50% / 16%); objects 2 / 2 / 2"
+    },
+    {
+      "check": "collision",
+      "pass": true,
+      "detail": "['QN02d_Grinder_Collision']"
+    },
+    {
+      "check": "scale",
+      "pass": true,
+      "detail": "all scales 1"
+    },
+    {
+      "check": "textures",
+      "pass": true,
+      "detail": "1 material(s) ['M_QN02d_Grinder'], 4 maps each at the model_info size"
+    },
+    {
+      "check": "mesh_qa",
+      "pass": true,
+      "detail": "qa_check game profile over LOD0: 0 error(s): []"
+    }
+  ],
+  "mesh_qa_warnings": [
+    "hidden back-to-back faces: QN02d_Grinder_LOD0 (594 pairs) - delete to save tris",
+    "hidden back-to-back faces: QN02d_Grinder_Detail_HubHardware_LOD0<->QN02d_Grinder_LOD0 (180 pairs) - delete to save tris",
+    "hidden back-to-back faces: QN02d_Grinder_Detail_HubHardware_LOD0 (16 pairs) - delete to save tris"
+  ]
+}
