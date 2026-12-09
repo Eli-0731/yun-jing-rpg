@@ -1,0 +1,47 @@
+{
+  "asset": "QN01_Door_A",
+  "pass": true,
+  "checks": [
+    {
+      "check": "origin",
+      "pass": true,
+      "detail": "LOD0 z from 0.0000 to 2.1003 m, x centre -0.0019 m (floor at z = 0, x centre 0.0 by model_info)"
+    },
+    {
+      "check": "lods",
+      "pass": true,
+      "detail": "triangles LOD0/1/2 = 6544 / 3272 / 978 (50% / 15%); objects 4 / 4 / 4"
+    },
+    {
+      "check": "collision",
+      "pass": true,
+      "detail": "['QN01_Door_A_Collision']"
+    },
+    {
+      "check": "scale",
+      "pass": true,
+      "detail": "all scales 1"
+    },
+    {
+      "check": "textures",
+      "pass": true,
+      "detail": "1 material(s) ['M_QN01_Door_A'], 4 maps each at the model_info size"
+    },
+    {
+      "check": "mesh_qa",
+      "pass": true,
+      "detail": "qa_check game profile over LOD0 (Detail_* z-fighting at 0.2 mm): 0 error(s): []"
+    }
+  ],
+  "mesh_qa_warnings": [
+    "QN01_Door_A_LeafL_LOD0: 14 n-gons",
+    "QN01_Door_A_LeafR_LOD0: 14 n-gons",
+    "QN01_Door_A_LOD0: 8 n-gons",
+    "hidden back-to-back faces: QN01_Door_A_LeafL_LOD0 (54 pairs) - delete to save tris",
+    "hidden back-to-back faces: QN01_Door_A_LeafR_LOD0 (27 pairs) - delete to save tris",
+    "hidden back-to-back faces: QN01_Door_A_LeafL_LOD0<->QN01_Door_A_LeafR_LOD0 (15 pairs) - delete to save tris",
+    "hidden back-to-back faces: QN01_Door_A_Detail_Hardware_LOD0<->QN01_Door_A_LeafL_LOD0 (10 pairs) - delete to save tris",
+    "hidden back-to-back faces: QN01_Door_A_Detail_Hardware_LOD0<->QN01_Door_A_LeafR_LOD0 (9 pairs) - delete to save tris",
+    "hidden back-to-back faces: QN01_Door_A_LOD0 (8 pairs) - delete to save tris"
+  ]
+}

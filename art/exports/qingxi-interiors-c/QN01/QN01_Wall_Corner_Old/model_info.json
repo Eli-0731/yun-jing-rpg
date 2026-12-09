@@ -1,0 +1,96 @@
+{
+  "asset": "QN01_Wall_Corner_Old",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "牆角（舊）",
+  "note": "Modular 90-degree L-corner wall (old wear), 1.0 x 1.0 x 3.2 m, 0.35 m thick",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom centre of the segment; front -Y; ends cut flat on the 1 m grid",
+  "dimensions_m": [
+    1.0442,
+    1.0501,
+    3.2002
+  ],
+  "bounds_min_m": [
+    -0.5431,
+    -0.5494,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.5011,
+    0.5007,
+    3.2002
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 23512,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 11756,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 3525,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 23512,
+    "LOD1": 11756,
+    "LOD2": 3525
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN01_Wall_Corner_Old"
+  ],
+  "textures": [
+    "QN01_Wall_Corner_Old_Albedo.png",
+    "QN01_Wall_Corner_Old_MaskURP.png",
+    "QN01_Wall_Corner_Old_Normal.png",
+    "QN01_Wall_Corner_Old_ORM.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_resolution_px": {
+    "QN01_Wall_Corner_Old_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN01_Wall_Corner_Old_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN01_Wall_Corner_Old_ORM.png": [
+      2048,
+      2048
+    ],
+    "QN01_Wall_Corner_Old_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN01_Wall_Corner_Old_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN01_Wall_Corner_Old.glb",
+  "fbx": "QN01_Wall_Corner_Old.fbx",
+  "blend": "QN01_Wall_Corner_Old.blend",
+  "reference": "art/references/QN01/prompt.txt (wall-three-view-cand-1.png)",
+  "origin_x_centre_m": -0.021,
+  "origin_note": "origin on the 1 x 1 m L grid (outer corner at -0.5, -0.5); the rubble plinth sticks out on the outer faces only"
+}

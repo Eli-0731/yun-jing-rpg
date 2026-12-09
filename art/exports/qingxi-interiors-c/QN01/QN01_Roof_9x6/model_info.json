@@ -1,0 +1,96 @@
+{
+  "asset": "QN01_Roof_9x6",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "屋架與瓦底（9 × 6 m）",
+  "note": "Exposed roof frame for a 9 x 6 m house: log tie beams, king and queen posts, purlins, rafters, tile underside, gable infills; mount on the wall top (z = 3.2 m), ridge underside at 4.6 m",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "room centre on the wall top; mount at z = 3.2 m; ridge purlin underside at 1.4 (4.6 m in the room)",
+  "dimensions_m": [
+    9.0,
+    6.5736,
+    1.683
+  ],
+  "bounds_min_m": [
+    -4.5,
+    -3.2868,
+    0.0
+  ],
+  "bounds_max_m": [
+    4.5,
+    3.2868,
+    1.683
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 95520,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 47760,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 14328,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 95520,
+    "LOD1": 47760,
+    "LOD2": 14328
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN01_Roof_9x6"
+  ],
+  "textures": [
+    "QN01_Roof_9x6_Albedo.png",
+    "QN01_Roof_9x6_MaskURP.png",
+    "QN01_Roof_9x6_Normal.png",
+    "QN01_Roof_9x6_ORM.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_resolution_px": {
+    "QN01_Roof_9x6_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN01_Roof_9x6_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN01_Roof_9x6_ORM.png": [
+      2048,
+      2048
+    ],
+    "QN01_Roof_9x6_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN01_Roof_9x6.glb",
+  "fbx": "QN01_Roof_9x6.fbx",
+  "blend": "QN01_Roof_9x6.blend",
+  "reference": "art/references/QN01/prompt.txt (truss-three-view-cand-2.png)",
+  "mountOffsetZ": 3.2,
+  "collision_note": "overhead, never in the way"
+}

@@ -1,0 +1,96 @@
+{
+  "asset": "QN01_Floor_PackedEarth",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "QN01_Floor_PackedEarth_Detail_Pebbles_LOD0"
+  ],
+  "name_zh": "壓實泥地（2 × 2 m）",
+  "note": "Tileable compacted packed-earth floor module, 2.0 x 2.0 x 0.15 m (+0.15 m elevated slab)",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom centre of the 2 x 2 m slab; its top is z = 0.15 (floor 0.15 m above the street)",
+  "dimensions_m": [
+    2.0,
+    2.0,
+    0.162
+  ],
+  "bounds_min_m": [
+    -1.0,
+    -1.0,
+    0.0
+  ],
+  "bounds_max_m": [
+    1.0,
+    1.0,
+    0.162
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 1598,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 798,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 218,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 1598,
+    "LOD1": 798,
+    "LOD2": 218
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN01_Floor_PackedEarth"
+  ],
+  "textures": [
+    "QN01_Floor_PackedEarth_Albedo.png",
+    "QN01_Floor_PackedEarth_MaskURP.png",
+    "QN01_Floor_PackedEarth_Normal.png",
+    "QN01_Floor_PackedEarth_ORM.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_resolution_px": {
+    "QN01_Floor_PackedEarth_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN01_Floor_PackedEarth_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN01_Floor_PackedEarth_ORM.png": [
+      2048,
+      2048
+    ],
+    "QN01_Floor_PackedEarth_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN01_Floor_PackedEarth_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN01_Floor_PackedEarth.glb",
+  "fbx": "QN01_Floor_PackedEarth.fbx",
+  "blend": "QN01_Floor_PackedEarth.blend",
+  "reference": "art/references/QN01/prompt.txt (QN02a/shell-scene-01.png)"
+}

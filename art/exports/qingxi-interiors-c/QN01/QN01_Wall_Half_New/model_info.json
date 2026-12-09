@@ -1,0 +1,94 @@
+{
+  "asset": "QN01_Wall_Half_New",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "半段實牆（較新，0.5 m）",
+  "note": "Modular half solid wall segment (newer wear), 0.5 x 0.35 x 3.2 m: the 0.5 m filler that centres a window or door on an even span",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom centre of the segment; front -Y; ends cut flat on the grid (1 m segments, 0.5 m half segments)",
+  "dimensions_m": [
+    0.5021,
+    0.4501,
+    3.2001
+  ],
+  "bounds_min_m": [
+    -0.2508,
+    -0.225,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.2513,
+    0.2251,
+    3.2001
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 6280,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 3140,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 942,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 6280,
+    "LOD1": 3140,
+    "LOD2": 942
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN01_Wall_Half_New"
+  ],
+  "textures": [
+    "QN01_Wall_Half_New_Albedo.png",
+    "QN01_Wall_Half_New_MaskURP.png",
+    "QN01_Wall_Half_New_Normal.png",
+    "QN01_Wall_Half_New_ORM.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_resolution_px": {
+    "QN01_Wall_Half_New_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN01_Wall_Half_New_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN01_Wall_Half_New_ORM.png": [
+      2048,
+      2048
+    ],
+    "QN01_Wall_Half_New_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN01_Wall_Half_New_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN01_Wall_Half_New.glb",
+  "fbx": "QN01_Wall_Half_New.fbx",
+  "blend": "QN01_Wall_Half_New.blend",
+  "reference": "art/references/QN01/prompt.txt (wall-three-view-cand-1.png)"
+}

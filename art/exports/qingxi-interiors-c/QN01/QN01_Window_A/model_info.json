@@ -1,0 +1,95 @@
+{
+  "asset": "QN01_Window_A",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "木格窗 A（步步錦）",
+  "note": "Step-lattice (bubujin) wooden window, 0.9 x 0.9 m, no glass; mount at sill z = 1.0 m",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom centre of the 0.9 x 0.9 m opening (the sill); mount at z = 1.0 m in a window wall; front -Y",
+  "dimensions_m": [
+    1.0,
+    0.2211,
+    0.9
+  ],
+  "bounds_min_m": [
+    -0.5,
+    -0.0607,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.5,
+    0.1604,
+    0.9
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 3276,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 1638,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 490,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 3276,
+    "LOD1": 1638,
+    "LOD2": 490
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN01_Window_A"
+  ],
+  "textures": [
+    "QN01_Window_A_Albedo.png",
+    "QN01_Window_A_MaskURP.png",
+    "QN01_Window_A_Normal.png",
+    "QN01_Window_A_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN01_Window_A_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN01_Window_A_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN01_Window_A_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN01_Window_A_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN01_Window_A_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN01_Window_A.glb",
+  "fbx": "QN01_Window_A.fbx",
+  "blend": "QN01_Window_A.blend",
+  "reference": "art/references/QN01/prompt.txt (window-three-view-cand-3.png)",
+  "mountOffsetZ": 1.0
+}
