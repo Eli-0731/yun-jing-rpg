@@ -1,0 +1,137 @@
+[
+ {
+  "file": "E:\\yun-jing-rpg-main\\workspaces\\eli-0731-qn\\art\\exports\\qingxi-interiors-c\\QN02b\\QN02b_Full\\QN02b_Full_v001.glb",
+  "objects": [
+   {
+    "object": "QN02b_Full_Detail_DrawerHerbs_LOD0",
+    "res": "1024x1024",
+    "faces": 3256,
+    "islands": 634,
+    "uv_outside": 0,
+    "overlap_px": 0,
+    "overlap_pairs": 0,
+    "min_gap_px": ">8",
+    "pairs_under_2px": 0,
+    "pairs_under_4px": 0,
+    "pairs_under_8px": 0
+   },
+   {
+    "object": "QN02b_Full_Detail_JoineryPins_LOD0",
+    "res": "2048x2048",
+    "faces": 1728,
+    "islands": 99,
+    "uv_outside": 0,
+    "overlap_px": 0,
+    "overlap_pairs": 0,
+    "min_gap_px": ">8",
+    "pairs_under_2px": 0,
+    "pairs_under_4px": 0,
+    "pairs_under_8px": 0
+   },
+   {
+    "object": "QN02b_Full_DrawerOpen_01_Hardware_LOD0",
+    "res": "1024x1024",
+    "faces": 596,
+    "islands": 36,
+    "uv_outside": 0,
+    "overlap_px": 0,
+    "overlap_pairs": 0,
+    "min_gap_px": ">8",
+    "pairs_under_2px": 0,
+    "pairs_under_4px": 0,
+    "pairs_under_8px": 0
+   },
+   {
+    "object": "QN02b_Full_DrawerOpen_01_LOD0",
+    "res": "2048x2048",
+    "faces": 1076,
+    "islands": 38,
+    "uv_outside": 0,
+    "overlap_px": 0,
+    "overlap_pairs": 0,
+    "min_gap_px": ">8",
+    "pairs_under_2px": 0,
+    "pairs_under_4px": 0,
+    "pairs_under_8px": 0
+   },
+   {
+    "object": "QN02b_Full_DrawerOpen_02_Hardware_LOD0",
+    "res": "1024x1024",
+    "faces": 596,
+    "islands": 36,
+    "uv_outside": 0,
+    "overlap_px": 0,
+    "overlap_pairs": 0,
+    "min_gap_px": ">8",
+    "pairs_under_2px": 0,
+    "pairs_under_4px": 0,
+    "pairs_under_8px": 0
+   },
+   {
+    "object": "QN02b_Full_DrawerOpen_02_LOD0",
+    "res": "2048x2048",
+    "faces": 1076,
+    "islands": 36,
+    "uv_outside": 0,
+    "overlap_px": 0,
+    "overlap_pairs": 0,
+    "min_gap_px": ">8",
+    "pairs_under_2px": 0,
+    "pairs_under_4px": 0,
+    "pairs_under_8px": 0
+   },
+   {
+    "object": "QN02b_Full_DrawerOpen_03_Hardware_LOD0",
+    "res": "1024x1024",
+    "faces": 596,
+    "islands": 36,
+    "uv_outside": 0,
+    "overlap_px": 0,
+    "overlap_pairs": 0,
+    "min_gap_px": ">8",
+    "pairs_under_2px": 0,
+    "pairs_under_4px": 0,
+    "pairs_under_8px": 0
+   },
+   {
+    "object": "QN02b_Full_DrawerOpen_03_LOD0",
+    "res": "2048x2048",
+    "faces": 1076,
+    "islands": 38,
+    "uv_outside": 0,
+    "overlap_px": 0,
+    "overlap_pairs": 0,
+    "min_gap_px": ">8",
+    "pairs_under_2px": 0,
+    "pairs_under_4px": 0,
+    "pairs_under_8px": 0
+   },
+   {
+    "object": "QN02b_Full_Hardware_LOD0",
+    "res": "1024x1024",
+    "faces": 31588,
+    "islands": 1908,
+    "uv_outside": 0,
+    "overlap_px": 0,
+    "overlap_pairs": 0,
+    "min_gap_px": ">8",
+    "pairs_under_2px": 0,
+    "pairs_under_4px": 0,
+    "pairs_under_8px": 0
+   },
+   {
+    "object": "QN02b_Full_LOD0",
+    "res": "2048x2048",
+    "faces": 29216,
+    "islands": 1027,
+    "uv_outside": 0,
+    "overlap_px": 0,
+    "overlap_pairs": 0,
+    "min_gap_px": ">8",
+    "pairs_under_2px": 0,
+    "pairs_under_4px": 0,
+    "pairs_under_8px": 0
+   }
+  ]
+ }
+]

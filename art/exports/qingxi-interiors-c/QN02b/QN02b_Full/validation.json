@@ -1,0 +1,49 @@
+{
+  "asset": "QN02b_Full",
+  "pass": true,
+  "checks": [
+    {
+      "check": "origin",
+      "pass": true,
+      "detail": "LOD0 z from 0.0000 to 2.2002 m, x centre 0.0000 m (floor at z = 0, centred)"
+    },
+    {
+      "check": "lods",
+      "pass": true,
+      "detail": "triangles LOD0/1/2 = 70804 / 34650 / 10375 (49% / 15%); objects 10 / 10 / 10"
+    },
+    {
+      "check": "collision",
+      "pass": true,
+      "detail": "['QN02b_Full_Collision']"
+    },
+    {
+      "check": "scale",
+      "pass": true,
+      "detail": "all scales 1"
+    },
+    {
+      "check": "textures",
+      "pass": true,
+      "detail": "2 material(s) ['M_QN02b_Full_Hardware', 'M_QN02b_Full_Wood'], 4 maps each at the model_info size"
+    },
+    {
+      "check": "mesh_qa",
+      "pass": true,
+      "detail": "qa_check game profile over LOD0: 0 error(s): []"
+    }
+  ],
+  "mesh_qa_warnings": [
+    "QN02b_Full_Detail_DrawerHerbs_LOD0: 84 n-gons",
+    "QN02b_Full_Detail_JoineryPins_LOD0: ~12.5% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+    "QN02b_Full_DrawerOpen_01_Hardware_LOD0: 2 n-gons",
+    "QN02b_Full_DrawerOpen_02_Hardware_LOD0: 2 n-gons",
+    "QN02b_Full_DrawerOpen_03_Hardware_LOD0: 2 n-gons",
+    "QN02b_Full_Hardware_LOD0: 106 n-gons",
+    "hidden back-to-back faces: QN02b_Full_LOD0 (66 pairs) - delete to save tris",
+    "hidden back-to-back faces: QN02b_Full_DrawerOpen_03_LOD0 (8 pairs) - delete to save tris",
+    "hidden back-to-back faces: QN02b_Full_DrawerOpen_02_LOD0 (6 pairs) - delete to save tris",
+    "hidden back-to-back faces: QN02b_Full_DrawerOpen_01_LOD0 (6 pairs) - delete to save tris",
+    "1 parts fully enclosed, not touching (eyes/internals?): ['QN02b_Full_Detail_DrawerHerbs_LOD0']"
+  ]
+}

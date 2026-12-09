@@ -1,0 +1,94 @@
+{
+ "QN02b_Full_v001": {
+  "QN02b_Full_Detail_DrawerHerbs_LOD0": {
+   "pieces": 141,
+   "within_1mm": 140,
+   "gap_1_3mm": 1,
+   "gap_3_10mm": 0,
+   "gap_over_10mm": 0,
+   "largest_mm": 2.7,
+   "worst_at": []
+  },
+  "QN02b_Full_Detail_JoineryPins_LOD0": {
+   "pieces": 16,
+   "within_1mm": 16,
+   "gap_1_3mm": 0,
+   "gap_3_10mm": 0,
+   "gap_over_10mm": 0,
+   "largest_mm": 0.0,
+   "worst_at": []
+  },
+  "QN02b_Full_DrawerOpen_01_Hardware_LOD0": {
+   "pieces": 4,
+   "within_1mm": 4,
+   "gap_1_3mm": 0,
+   "gap_3_10mm": 0,
+   "gap_over_10mm": 0,
+   "largest_mm": 0.0,
+   "worst_at": []
+  },
+  "QN02b_Full_DrawerOpen_01_LOD0": {
+   "pieces": 6,
+   "within_1mm": 6,
+   "gap_1_3mm": 0,
+   "gap_3_10mm": 0,
+   "gap_over_10mm": 0,
+   "largest_mm": 0.0,
+   "worst_at": []
+  },
+  "QN02b_Full_DrawerOpen_02_Hardware_LOD0": {
+   "pieces": 4,
+   "within_1mm": 4,
+   "gap_1_3mm": 0,
+   "gap_3_10mm": 0,
+   "gap_over_10mm": 0,
+   "largest_mm": 0.0,
+   "worst_at": []
+  },
+  "QN02b_Full_DrawerOpen_02_LOD0": {
+   "pieces": 6,
+   "within_1mm": 6,
+   "gap_1_3mm": 0,
+   "gap_3_10mm": 0,
+   "gap_over_10mm": 0,
+   "largest_mm": 0.0,
+   "worst_at": []
+  },
+  "QN02b_Full_DrawerOpen_03_Hardware_LOD0": {
+   "pieces": 4,
+   "within_1mm": 4,
+   "gap_1_3mm": 0,
+   "gap_3_10mm": 0,
+   "gap_over_10mm": 0,
+   "largest_mm": 0.0,
+   "worst_at": []
+  },
+  "QN02b_Full_DrawerOpen_03_LOD0": {
+   "pieces": 6,
+   "within_1mm": 6,
+   "gap_1_3mm": 0,
+   "gap_3_10mm": 0,
+   "gap_over_10mm": 0,
+   "largest_mm": 0.0,
+   "worst_at": []
+  },
+  "QN02b_Full_Hardware_LOD0": {
+   "pieces": 212,
+   "within_1mm": 212,
+   "gap_1_3mm": 0,
+   "gap_3_10mm": 0,
+   "gap_over_10mm": 0,
+   "largest_mm": 0.0,
+   "worst_at": []
+  },
+  "QN02b_Full_LOD0": {
+   "pieces": 167,
+   "within_1mm": 167,
+   "gap_1_3mm": 0,
+   "gap_3_10mm": 0,
+   "gap_over_10mm": 0,
+   "largest_mm": 0.0,
+   "worst_at": []
+  }
+ }
+}

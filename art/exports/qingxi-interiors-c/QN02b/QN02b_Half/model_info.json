@@ -1,0 +1,93 @@
+{
+  "asset": "QN02b_Half",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "QN02b_Half_Detail_JoineryPins_LOD0",
+    "QN02b_Half_Detail_DrawerHerbs_LOD0"
+  ],
+  "name_zh": "百子櫃（半面抽屜加開放層板）",
+  "workpack": "docs/execution/2026-12-07/C-150h-shop-interiors.md",
+  "reference": "art/references/QN02b/prompt.txt (half-three-view, pharmacy-02.png)",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center on ground (0, 0, 0), front facing -Y",
+  "carcass_dimensions_m": [
+    2.4,
+    0.45,
+    2.2
+  ],
+  "dimensions_m": [
+    2.4003,
+    0.5888,
+    2.2002
+  ],
+  "bounds_min_m": [
+    -1.2002,
+    -0.3637,
+    0.0
+  ],
+  "bounds_max_m": [
+    1.2001,
+    0.2251,
+    2.2002
+  ],
+  "open_drawer_objects": [
+    "QN02b_Half_DrawerOpen_01_LOD0",
+    "QN02b_Half_DrawerOpen_02_LOD0"
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 42332,
+      "triangles_without_detail": 38204,
+      "objects": 8,
+      "materials": 2
+    },
+    "LOD1": {
+      "triangles": 20545,
+      "ratio_pct": 48.5,
+      "objects": 8,
+      "materials": 2
+    },
+    "LOD2": {
+      "triangles": 6275,
+      "ratio_pct": 14.8,
+      "objects": 8,
+      "materials": 2
+    }
+  },
+  "collision": true,
+  "collision_object": "QN02b_Half_Collision",
+  "materials": [
+    "M_QN02b_Half_Wood",
+    "M_QN02b_Half_Hardware"
+  ],
+  "texture_size_px": {
+    "Wood": 2048,
+    "Hardware": 1024
+  },
+  "textures": [
+    "QN02b_Half_Wood_Albedo.png",
+    "QN02b_Half_Wood_Normal.png",
+    "QN02b_Half_Wood_ORM.png",
+    "QN02b_Half_Wood_MaskURP.png",
+    "QN02b_Half_Hardware_Albedo.png",
+    "QN02b_Half_Hardware_Normal.png",
+    "QN02b_Half_Hardware_ORM.png",
+    "QN02b_Half_Hardware_MaskURP.png"
+  ],
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "ORM": "R=AO, G=Roughness, B=Metallic",
+    "MaskURP": "R=Metallic, G=AO, A=Smoothness (1-Roughness)",
+    "lod_group": "objects end in _LOD0 / _LOD1 / _LOD2 under QN02b_Half",
+    "collision": "QN02b_Half_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "files": {
+    "blend": "QN02b_Half_v001.blend",
+    "glb": "QN02b_Half_v001.glb",
+    "fbx": "QN02b_Half_v001.fbx"
+  }
+}
