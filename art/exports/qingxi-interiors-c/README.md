@@ -3,7 +3,7 @@
 | 誰做的 | C（Eli-0731） |
 | 工作包 | docs/execution/2026-12-07/C-150h-shop-interiors.md（第一批：QN01–QN02） |
 | ID | QN01、QN02a、QN02b、QN02c、QN02d、QN02e |
-| 分支／PR | art/c-1207-qn-pharmacy ／ 尚未開 |
+| 分支／PR | art/c-1207-qn-pharmacy ／ z1nnz/chengtian#166 |
 | 版本 | v001（QN02b 檔名帶 `_v001`；其餘第一版不帶版號，之後改版另存 v002，不覆寫） |
 | 狀態 | Exported ／ Imported（Unity 6000.3.28f1 獨立匯入檢查，259 項全部通過） ／ Visually Verified（Blender 審圖）／ In-game Verified：未驗（沒放進正式場景） |
 | 素材來源 | 原創；三視圖與情境圖在 `art/references/QN01/`、`QN02a/`–`QN02e/`，選圖和取捨寫在各自的 `prompt.txt` |

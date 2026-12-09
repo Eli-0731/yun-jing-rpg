@@ -3,7 +3,7 @@
 | 誰做的 | C（Eli-0731） |
 | 工作包 | docs/execution/2026-12-07/C-150h-shop-interiors.md（第一批 QN01–QN02；這件是樣品） |
 | ID | QN02b（整面百子櫃 `QN02b_Full`；半面加開放層板 `QN02b_Half` 的說明和數字見上一層 `README.md`） |
-| 分支／PR | art/c-1207-qn-pharmacy ／ 和第一批同一張 PR |
+| 分支／PR | art/c-1207-qn-pharmacy ／ z1nnz/chengtian#166（和第一批同一張） |
 | 版本 | v001 |
 | 狀態 | Exported ／ Visually Verified（Blender Cycles 3 輪對照 + 烘焙前後特寫 + LOD0/1 並排 + GLB/FBX 清潔重匯驗證）／ In-game Verified：未驗 |
 | 素材來源 | 原創模型與程序舊化；三視圖與情境圖在 `art/references/QN02b/`（`three-view-04.png`、`pharmacy-02.png`）；木紋基底是 ambientCG Wood060（CC0）照片，照片不進 repo（放 `workspaces/tooling/textures/Wood060` 或環境變數 `YC_PHOTO_TEX`），經多尺度舊化磨邊烘焙成獨立 PBR 圖集 |
