@@ -1,0 +1,122 @@
+{
+  "asset": "QN03d_Stove",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "茶屋燒水的磚灶",
+  "note": "1.40 x 0.70 x 0.80 m (stove), firewood bundle 0.44 m long beside it。青灰磚一塊塊砌（順砌、錯半磚），灶面三塊厚木板、一大一小兩個灶口有鐵口圈；正面兩個拱形添柴口，拱圈是楔形立磚，灶膛裡灰燼和炭火；灰泥補塊、添柴口上方和灶面前緣的煙燻、牆腳潮痕做在材質裡。炭火是獨立的發光材質（Embers）。左邊一捆劈柴，草繩綁兩道。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    1.7651,
+    0.7416,
+    0.8115
+  ],
+  "bounds_min_m": [
+    -1.0451,
+    -0.3707,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.72,
+    0.3709,
+    0.8115
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 26240,
+      "objects": 2,
+      "objects_without_detail": 2,
+      "materials": 2
+    },
+    "LOD1": {
+      "triangles": 13120,
+      "objects": 2,
+      "objects_without_detail": 2,
+      "materials": 2
+    },
+    "LOD2": {
+      "triangles": 3909,
+      "objects": 2,
+      "objects_without_detail": 2,
+      "materials": 2
+    }
+  },
+  "lod_totals": {
+    "LOD0": 26240,
+    "LOD1": 13120,
+    "LOD2": 3909
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN03d_Stove",
+    "M_QN03d_Stove_Embers"
+  ],
+  "textures": [
+    "QN03d_Stove_Albedo.png",
+    "QN03d_Stove_Embers_Albedo.png",
+    "QN03d_Stove_Embers_MaskURP.png",
+    "QN03d_Stove_Embers_Normal.png",
+    "QN03d_Stove_Embers_ORM.png",
+    "QN03d_Stove_MaskURP.png",
+    "QN03d_Stove_Normal.png",
+    "QN03d_Stove_ORM.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_resolution_px": {
+    "QN03d_Stove_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN03d_Stove_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN03d_Stove_ORM.png": [
+      2048,
+      2048
+    ],
+    "QN03d_Stove_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "QN03d_Stove_Embers_Albedo.png": [
+      512,
+      512
+    ],
+    "QN03d_Stove_Embers_Normal.png": [
+      512,
+      512
+    ],
+    "QN03d_Stove_Embers_ORM.png": [
+      512,
+      512
+    ],
+    "QN03d_Stove_Embers_MaskURP.png": [
+      512,
+      512
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN03d_Stove_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN03d_Stove.glb",
+  "fbx": "QN03d_Stove.fbx",
+  "blend": "QN03d_Stove.blend",
+  "reference": "art/references/QN03d/prompt.txt (stove-three-view-cand-2.png)",
+  "origin_x_centre_m": -0.1625,
+  "origin_note": "origin at the bottom centre of the brick stove; the firewood bundle lies off to -X",
+  "emissive": {
+    "objects": "QN03d_Stove_Embers_LOD0/1/2",
+    "material": "M_QN03d_Stove_Embers",
+    "note": "separate material, its own 512 atlas; the albedo is also the emission map (URP: _EmissionMap = Albedo, emission colour white x 4.0); swap the material to put the fire out"
+  }
+}

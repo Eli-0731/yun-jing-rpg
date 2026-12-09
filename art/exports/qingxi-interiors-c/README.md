@@ -1,16 +1,16 @@
 | 項目 | 內容 |
 |---|---|
 | 誰做的 | C（Eli-0731） |
-| 工作包 | docs/execution/2026-12-07/C-150h-shop-interiors.md（第一批：QN01–QN02） |
-| ID | QN01、QN02a、QN02b、QN02c、QN02d、QN02e |
-| 分支／PR | art/c-1207-qn-pharmacy ／ z1nnz/chengtian#166 |
+| 工作包 | docs/execution/2026-12-07/C-150h-shop-interiors.md（第一批 QN01–QN02、第二批 QN03–QN04） |
+| ID | 第一批 QN01、QN02a–QN02e；第二批 QN03a–QN03d、QN04a–QN04c |
+| 分支／PR | 第一批 art/c-1207-qn-pharmacy ／ z1nnz/chengtian#166；第二批 art/c-1207-qn-tea-pottery（接在第一批後面）／ 尚未開 |
 | 版本 | v001（QN02b 檔名帶 `_v001`；其餘第一版不帶版號，之後改版另存 v002，不覆寫） |
-| 狀態 | Exported ／ Imported（Unity 6000.3.28f1 獨立匯入檢查，259 項全部通過） ／ Visually Verified（Blender 審圖）／ In-game Verified：未驗（沒放進正式場景） |
-| 素材來源 | 原創；三視圖與情境圖在 `art/references/QN01/`、`QN02a/`–`QN02e/`，選圖和取捨寫在各自的 `prompt.txt` |
+| 狀態 | Exported ／ Imported（Unity 6000.3.28f1 獨立匯入檢查，537 項全部通過） ／ Visually Verified（Blender 審圖）／ In-game Verified：未驗（沒放進正式場景） |
+| 素材來源 | 原創；三視圖與情境圖在 `art/references/QN01/`、`QN02a/`–`QN02e/`、`QN03a/`–`QN03d/`、`QN04a/`–`QN04c/`，選圖和取捨寫在各自的 `prompt.txt` |
 
-# 青溪藥鋪室內：房間殼套件 QN01、藥鋪 QN02a–QN02e
+# 青溪的店：房間殼套件 QN01、藥鋪 QN02、茶屋 QN03、陶器店 QN04
 
-12/07 C 包第一批：一套可以拼出店內空間的房間殼（牆、牆角、地面、門、窗、屋架），用它拼成的青溪藥鋪（H01），和藥鋪裡的家具小物。
+12/07 C 包：一套可以拼出店內空間的房間殼（牆、牆角、地面、門、窗、屋架）；第一批用它拼成的青溪藥鋪（H01）和藥鋪裡的家具小物，第二批的茶屋（H06）、陶器店一樓（H07）和裡面的東西寫在後半。
 
 **共同做法**
 - 每件先出三視圖（各 4 張）、自評挑一張，分數和「哪裡不要照做」寫在 `art/references/<ID>/prompt.txt`，再建模；至少三輪對照，每輪改差最多的一點。
@@ -20,9 +20,9 @@
 - 會擋路的件有 `<ID>_Collision`（Unity 用 MeshCollider、不顯示）；吊掛的乾藥草和屋架在頭頂上，不做碰撞，model_info 寫 `collision: false`。
 - 光不烘進貼圖。QN02a 用 `Light_Window_*`、`Light_Door_*`、`Light_Lamp_*` 空物件標位置。
 - 每件匯出 `.blend`、`.fbx`（LOD0–2＋碰撞）、`.glb`、`model_info.json`、`validation.json`。
-- 驗收：`blender -b <export.blend> -P art/source/qingxi-interiors-c/validate_qn.py -- --qa <blender-asset-qa scripts>`，檢查原點、LOD 比例、碰撞、貼圖尺寸與色彩空間、未套用縮放，以及網格檢查（共面重疊 1 mm、毫米級的 `Detail_*` 之間 0.2 mm；懸空、法線、退化面、UV）。全部 33 件通過。
-- Unity：`UNITY=<Unity.exe 6000.3.28f1> sh art/source/qingxi-interiors-c/unity/run_unity_check.sh`，結果在 `art/previews/qingxi-interiors-c/unity/report.txt`。33 件全部通過：尺寸、原點、各 LOD 三角面與物件數、材質與圖集尺寸、碰撞（含射線測試）；另拍正、側、背、斜、特寫與 LOD0–2 審圖。
-- 烘焙中間檔和木紋照片不進 repo：照片放 `workspaces/tooling/textures/Wood060`（或環境變數 `YC_PHOTO_TEX`），中間檔寫到 `workspaces/tooling/bake-cache/qingxi-interiors-c/`。
+- 驗收：`blender -b <export.blend> -P art/source/qingxi-interiors-c/validate_qn.py -- --qa <blender-asset-qa scripts>`，檢查原點、LOD 比例、碰撞、貼圖尺寸與色彩空間、未套用縮放，以及網格檢查（共面重疊 1 mm、毫米級的 `Detail_*` 之間 0.2 mm；懸空、法線、退化面、UV）。全部 70 件通過。
+- Unity：`UNITY=<Unity.exe 6000.3.28f1> sh art/source/qingxi-interiors-c/unity/run_unity_check.sh`，結果在 `art/previews/qingxi-interiors-c/unity/report.txt`。70 件全部通過：尺寸、原點、各 LOD 三角面與物件數、材質與圖集尺寸、碰撞（含射線測試）、爐灶炭火的發光材質；另拍正、側、背、斜、特寫與 LOD0–2 審圖。五件換成掃描材質重新匯出後重跑，一樣全部通過。
+- 烘焙中間檔和掃描材質照片不進 repo：照片放 `workspaces/tooling/textures/<名稱>/`（或環境變數 `YC_PHOTO_TEX`），中間檔寫到 `workspaces/tooling/bake-cache/qingxi-interiors-c/`。用到的都是 ambientCG 的 CC0 掃描（2K JPG）：木頭 Wood060；第二批另有磚 Bricks058、灰泥 Plaster007、樹皮 Bark012、原木切面 TreeEnd002、繩 Rope001、舊銅 Metal047B、竹 Bamboo002C。從 `https://ambientcg.com/get?file=<名稱>_2K-JPG.zip` 下載解壓到同名資料夾即可重建；匯出的圖集已經烘好，Unity 不需要這些照片。
 - 不寫幀率，也沒有在手機上驗證。
 
 ## 重建
@@ -35,6 +35,9 @@
 | QN02c 櫃檯 | `$B -b --factory-startup -P art/source/qingxi-interiors-c/build_qn02c_export.py` |
 | QN02d 各件 | `build_qn02d_grinder.py`、`build_qn02d_jars.py`、`build_qn02d_scale.py`、`build_qn02d_packets.py`、`build_qn02d_herbs.py`，各加 `-- --stage export` |
 | QN02e 病床角 | `$B -b --factory-startup -P art/source/qingxi-interiors-c/build_qn02e_export.py` |
+| QN03b–QN04c、QN03a 板門、QN04a 樓梯和樓板 | `$B -b --factory-startup -P art/source/qingxi-interiors-c/build_qn_items_export.py -- <build_qn03b／build_qn03c／build_qn03d／build_qn04b／build_qn04c／build_qn03a／build_qn04a> <件> [件 ...]`（例：`-- build_qn03b Table_A Bench_A`） |
+| QN03a、QN04a 擺放與照片 | `$B -b --factory-startup -P art/source/qingxi-interiors-c/build_qn03a_layout.py`（或 `build_qn04a_layout.py`），再 `$B -b <拼好的 .blend> -P art/source/qingxi-interiors-c/qn_room_photos.py -- QN03a_TeaHouse`（或 `QN04a_PotteryShop`） |
+| 對照圖 | `$B -b --factory-startup -P docs/execution/2026-12-04/tools/render_item.py -- <blend> <資料夾> <ID>`，再 `python art/source/qingxi-interiors-c/qn_compare.py <三視圖> <資料夾> <ID> <輪次>` |
 
 ## QN01 房間殼套件
 
@@ -114,6 +117,128 @@
 
 木床 1.9 × 0.9 m（床面高 0.44、只有床頭板、床尾平開）、平鋪包邊草蓆、床頭側邊一張矮几（0.45 m）、几上一盆半滿的清水、素布巾（`Detail_Washcloth`）。乾淨但舊：稜角磨淺、沒有血跡和亂被褥。受傷的新人在這裡醒來（重生點）。一組一個圖集 2048，碰撞是床和矮几兩個方塊。原點在整組底部中心，床沿 X、床頭在 +X，矮几在床頭的 −Y 側。
 - 已知限制：一組一張 2048，木紋照片烘進去以後近看比烘焙前糊、帶一點雜斑（對照 `art/previews/qingxi-interiors-c/QN02e/QN02e_pre_vs_post_bake.png`）。
+
+---
+
+# 第二批：茶屋 QN03a–QN03d、陶器店 QN04a–QN04c
+
+12/07 C 包第二批：用 QN01 拼出的茶屋（H06）和陶器店一樓（H07），加上裡面的桌凳、茶具、爐灶、層架和陶器貨。做法同上（三視圖先行、至少三輪對照、一件一張圖集、LOD、碰撞、驗收、Unity 檢查）。這一批另外兩條：
+
+- 小東西用「落下」擺：茶具、陶器在擺放腳本裡從上方往下落，用射線找到桌面、茶盤、灶面或層板（層板中段被壓彎也一樣），落在上面 0.4 mm；`*_Layout.json` 的每件記下 `rests_on`（落在哪一件上）。
+- 新的殼構件（茶屋正面板門、陶器店樓梯和樓板）一樣先出三視圖再建模，寫在 `art/references/QN03a/`、`QN04a/` 的 `prompt.txt`。
+- 材質以真實掃描為底（`art/source/qingxi-interiors-c/qn_scan.py`）：木頭件用 Wood060；爐灶的磚、灰泥補塊、柴的樹皮和年輪切口、草繩和麻繩、大銅水壺、竹篾和竹提樑各用一組掃描，再疊上茶漬、煙燻、潮痕等。磚是一塊塊建的，所以每塊磚只取掃描裡的一塊磚面（從掃描的高度圖找出灰縫），不會疊出兩層灰縫；柴的切口把年輪中心對到劈開那一面的中線。陶瓷釉、鐵件、炭火還是程序材質（找不到合適的掃描）。
+
+## QN03a 茶屋（H06）
+
+外 9 × 6 m、室內 8.3 × 5.3 m。牆中線前後 y = ±2.825、左右 x = ±4.325；正面「牆角、實牆、窗、可拆板門 3 m、窗、實牆、牆角」，背面「三段實牆、窗（正中）、三段實牆」，兩側各四段實牆；壓實泥地十五塊；QN01_Roof_9x6。窗：正面 A 款、背面 B 款。
+
+| 件 | 說明 |
+|---|---|
+| `QN03a_PlankBay` | 正面可拆板門，取代 3 m 牆：兩支方柱、帶槽門檻（兩道唇、中間 5 cm 槽，中段被踩凹）、帶槽門楣，門楣以上木板壁和頂梁到 3.2 m；左端三塊插板還在槽裡，五塊拆下的板斜靠在它們的室內側（不靠窗牆，免得擋窗）。原點跟 QN01 牆段一樣在開間底部中心、牆中線上 |
+
+擺設：爐灶在後右角、柴捆朝房間；三張方桌各配長凳（A 兩張、B 一張、C 一張）；圓竹盤和側把壺、兩只茶碗在桌 A，方木盤和黑釉小壺、一只茶碗在桌 B，缺口碗和提樑壺在桌 C，大銅水壺在灶面兩個灶口之間。光源空物件：`Light_Window_FrontL`／`FrontR`／`Back`、`Light_Door_Front`、`Light_Lamp_TableA`、`Light_Lamp_TableC`、`Light_Fire_Stove`（灶膛的火光）。
+
+走道檢查：
+
+| 走道 | 寬 | 擋到的家具 | 結果 |
+|---|---|---|---|
+| 板門口直走進屋 | 0.9 m | 無 | 通過 |
+| 前面走道到桌 A | 0.9 m | 無 | 通過 |
+| 前面走道到桌 C | 1.42 m | 無 | 通過 |
+| 桌 B 繞到爐灶前 | 1.126 m | 無 | 通過 |
+| 桌 A 左端到後面 | 0.95 m | 無 | 通過 |
+
+照片在 `art/previews/qingxi-interiors-c/QN03a/`：從板門口眼高 1.6 m、俯視（屋頂隱藏、1.75 m 人形、綠色是走道）、爐灶角特寫。
+
+## QN03b 茶桌和板凳（桌 3、凳 4）
+
+| 件 | 說明 |
+|---|---|
+| `QN03b_Table_A` | 樣品。方桌 0.9 × 0.9 m、高 0.78 m：四塊前後向桌面板（1.5 mm 縫）、牙板加八片角牙、腳間低橫棖前後 0.105／左右 0.128 m 錯開；桌面五圈茶漬、三道刀痕 |
+| `QN03b_Table_B` | 三塊寬厚桌面板（6.8 cm、四邊磨圓）、腿外張 2.2 cm、窄牙板沒有角牙、橫棖在腿中段 |
+| `QN03b_Table_C` | 五塊窄板、中間一塊裂縫上兩個蝴蝶榫（比桌面高 1.5 mm）、左邊低橫棖是後來換的淺色新木、顏色最舊 |
+| `QN03b_Bench_A` | 樣品。長 1.2 m 八字腳（X、Y 都外張）、長橫棖＋端橫棖；右前腳短 12 mm、腳下墊一片碎青瓦 |
+| `QN03b_Bench_B` | 窄厚座板、直腳、上下兩層橫棖 |
+| `QN03b_Bench_C` | 座面中段坐凹 12 mm、兩端出頭長、腳是削圓的（十面） |
+| `QN03b_Bench_D` | 修過的：左前腳換成淺色新木，一道鐵箍和兩根釘；座板一端裂了用麻繩綁三圈（掃描的扭股繩） |
+
+- 茶漬和刀痕做在材質裡（烘進 Albedo 和 Normal），桌面不加幾何。
+- 圖集 2048：比人小但近看（坐在桌邊），1024 烘出來的木紋、茶漬、刀痕糊掉（`QN03b_Table_A_pre_vs_post_bake.png` 可比 1024 和 2048 的差別），所以這七件都用 2048，跟上面「比人小用 1024」不同。
+
+## QN03c 茶具（10 件）
+
+| 件 | 說明 |
+|---|---|
+| `QN03c_Teapot_A` | 褐釉提樑壺：圓胖壺身、肩上淡青灰的流釉往下流成指狀、竹提樑纏五道藤、兩個陶耳；原點在壺身軸上，壺嘴伸向 −X（model_info 的 `origin_x_centre_m`） |
+| `QN03c_Teapot_B` | 青灰釉側把壺：矮扁、開片明顯、肩部流淡；壺嘴和側把成九十度 |
+| `QN03c_Teapot_C` | 黑釉小壺，耳形把 |
+| `QN03c_Bowl_A`–`D` | 小茶碗：米白開片、青釉、茶褐（口沿往下的深褐垂流）、米白缺角（真的 V 形缺口，缺口露胎） |
+| `QN03c_Tray_A` | 圓竹編盤 0.31 m：盤底是一上一下真的編起來的竹篾，口緣兩道竹圈、六十四根立篾、四處藤條纏繞；竹篾、竹圈、立篾都用掃描的舊竹，竹纖維順著每條篾走 |
+| `QN03c_Tray_B` | 長方木盤 0.36 × 0.22 m，兩塊底板、四邊框，盤底兩圈茶漬 |
+| `QN03c_Kettle` | 大銅水壺 0.33 m（含提樑）：掃描的舊銅（髒污、氧化斑）加鎚打紋，下半被灶火燻黑（邊緣不齊）；原點在壺身軸上，壺嘴伸向 +X |
+
+- 都放在桌上或灶上，不擋路，沒有碰撞（model_info `collision: false`）。圖集 1024。
+
+## QN03d 燒水的磚灶
+
+| 件 | 說明 |
+|---|---|
+| `QN03d_Stove` | 1.4 × 0.7 × 0.8 m：一塊塊青灰磚（凸出灰縫 6 mm，順砌、錯半磚，遇到拱口就切磚），灶面三塊厚木板、一大一小兩個灶口有鐵口圈；正面兩個拱形添柴口，拱圈是楔形立磚，灶膛裡灰燼和炭火；每塊磚取掃描磚的一塊磚面、灰泥補塊用掃描的舊灰泥，添柴口上方的煙燻往上散開、灶面前緣燻黑、牆腳潮痕。左邊一捆劈柴（整根和半根，樹皮和年輪切口都是掃描），草繩綁兩道 |
+
+- 炭火是獨立的發光材質 `M_QN03d_Stove_Embers`（物件 `QN03d_Stove_Embers_LOD0/1/2`），自己一張 512 圖集，Albedo 兼 Emission map；model_info 的 `emissive` 寫了 Unity 怎麼設。要熄火就換掉這個材質。
+- 原點在磚灶底部中心，柴捆在 −X 那邊（`origin_x_centre_m`）。碰撞盒包含柴捆。
+
+## QN04a 陶器店一樓（H07）
+
+外 8 × 6 m，殼跟藥鋪一樣（正面門 A 款和兩扇窗、背窗用兩段半段牆置中），地面改壓實泥地；屋架換成樓板。
+
+| 件 | 說明 |
+|---|---|
+| `QN04a_UpperFloor` | 一樓頂上的木樓板：擱柵 12 × 18 cm 沿 Y 每 0.6 m 一根、兩端擱在牆頂（伸到牆中線），上面沿 X 鋪 3 cm 木地板；後左角 1.0 × 2.25 m 樓梯口，兩根托梁和一根較深的橫梁圍著。原點 z = 0 是那根橫梁的底面，擺在 z = 3.17（model_info `mountOffsetZ`），擱柵底剛好在牆頂 3.2。頭頂上，不做碰撞 |
+| `QN04a_Stair` | 寬 0.8 m、水平 2.2 m、升到樓板面 3.411 m；兩根梯梁夾 14 階踏板（不封踢面，每階中間踩凹 7 mm），+X 側三支立柱和扶手。原點在樓梯中線、腳下 |
+
+擺設：樓梯在後左角往 +Y 爬進樓梯口；層架 A 靠後牆右、B 靠右牆（正面朝房間）、C 靠左牆前段；青釉大缸在後右、缺口褐缸和醬褐甕在後左，黑甕、灰青甕在前面兩角。層架照包裡「擺滿」：碗盤疊、小罐、油燈、甕一件件落到層板上（同樣十三件模型重複擺，共 72 件），破碗那一疊在層架 C 第二層。光源空物件：`Light_Window_*`、`Light_Door_Front`、`Light_Lamp_Shop`、`Light_Upstairs_Opening`。
+
+走道檢查：
+
+| 走道 | 寬 | 擋到的家具 | 結果 |
+|---|---|---|---|
+| 正門走到店中間 | 0.9 m | 無 | 通過 |
+| 樓梯腳前 | 0.95 m | 無 | 通過 |
+| 右牆層架前 | 0.95 m | 無 | 通過 |
+| 左牆層架前 | 0.95 m | 無 | 通過 |
+| 後牆層架前（過青釉缸） | 1.15 m | 無 | 通過 |
+
+照片在 `art/previews/qingxi-interiors-c/QN04a/`：門口眼高 1.6 m、俯視（樓板隱藏）、層架特寫。
+
+## QN04b 陶器層架（3 款）
+
+| 件 | 說明 |
+|---|---|
+| `QN04b_Shelf_A` | 2.0 × 0.45 × 2.0 m，五層厚板高低不一（0.10／0.48／0.80／1.36／1.93 m），層板擱在出頭的側檔上、中段被壓得下彎；背面交叉斜撐 |
+| `QN04b_Shelf_B` | 較粗、較深（0.52 m），四層，最底層離地 0.25 m 留空放大缸；背面一根長斜撐 |
+| `QN04b_Shelf_C` | 六層較密，右前柱下墊一塊磚，頂層是換過的淺色新板 |
+
+## QN04c 陶器貨（13 件）
+
+| 件 | 說明 |
+|---|---|
+| `QN04c_Vat_A`／`_B` | 大水缸約 0.9 m：青釉（口沿往下流）、深褐釉（口沿前右缺一角，缺口露胎） |
+| `QN04c_Jar_A`–`C` | 帶蓋甕約 0.41–0.44 m：醬褐、黑、灰青，肩上流釉 |
+| `QN04c_Stack_A`–`C` | 一疊五只青碗（旁邊一只破了口沿的青碗，三片碎片撿起來放在它裡面）、六只褐盤、六只黑盤；疊的高度照剖面算，上下兩只之間的最近距離 1.5 mm（擱住、不穿插） |
+| `QN04c_Lamp_A`／`_B` | 陶油燈：高座燈盞、矮燈盞帶小把，燈嘴捏出、一根燈芯 |
+| `QN04c_Pot_A`–`C` | 小罐：青釉捲口、醬褐帶蓋、黑釉 |
+
+- 大缸和甕站在地上，有碰撞；碗盤、油燈、小罐擺在架上，沒有碰撞。`QN04c_Stack_A` 原點在那一疊的中心，破碗在 +X（`origin_x_centre_m`）。圖集 1024。
+
+## 第二批的已知限制
+
+- 自評（對三視圖）：桌凳 80–82、茶具 82、爐灶 78、層架 80、陶器 80、板門 78、樓梯 80、樓板 82；沒有到 85。對照輪數：桌凳、茶具、爐灶、陶器、板門三輪以上；層架兩輪（第二輪改粗、改淡、加深下彎）；樓梯和樓板各一輪（結構對上三視圖，材質沿用層架的舊木，沒有再單獨調）。爐灶頂板比三視圖亮、柴捆的草繩是一圈圈硬的方框，不像真繩那樣陷進柴裡。
+- 換成掃描材質的五件（`QN03d_Stove`、`QN03c_Teapot_A`、`QN03c_Tray_A`、`QN03c_Kettle`、`QN03b_Bench_D`）重新匯出、Blender 驗收通過，各對照兩輪（`*_vs_threeview_scan.jpg` 是調色後那一輪）；柴的切口和劈開面在茶屋燈光下還是比三視圖淺。換材質後 Unity 重跑，全部通過。
+- 陶器店層架上的貨是同樣十三件重複擺；顏色、方向不同，但近看認得出是同一只。
+- 落下擺放只用每件中心一條射線：放在下彎層板靠端點的地方，底面一邊可能離板幾公釐。
+- 大銅水壺比灶口小，擺在灶面兩個灶口之間（不是坐在灶口上）。
+- 對照圖（第一輪和最後一輪）：各件在 `art/previews/qingxi-interiors-c/<ID>/` 的 `*_vs_threeview_v*.jpg`；茶具和陶器是整排並排 `QN03c_lineup_vs_threeview_v1／v3.jpg`、`QN04c_lineup_vs_threeview_v1／v3.jpg`。
 
 ## 各件數字（由 model_info.json 產生）
 
@@ -512,3 +637,447 @@
 | 碰撞 | `QN02e_Sickbed_Collision` |
 | 驗收 | validation.json 通過 |
 | 檔案 | `art/exports/qingxi-interiors-c/QN02e/QN02e_Sickbed/QN02e_Sickbed.fbx`、`art/exports/qingxi-interiors-c/QN02e/QN02e_Sickbed/QN02e_Sickbed.glb`、`art/exports/qingxi-interiors-c/QN02e/QN02e_Sickbed/QN02e_Sickbed.blend` |
+
+### QN03a_PlankBay
+| 項目 | 數字 |
+|---|---|
+| 尺寸（寬 × 深 × 高） | 2.9999 × 0.9417 × 3.2 m |
+| 三角面 LOD0 / LOD1 / LOD2 | 26,396 / 13,198 / 3,958 |
+| 物件數 LOD0 / LOD1 / LOD2 | 1 / 1 / 1 |
+| 材質 | 1（`M_QN03a_PlankBay`） |
+| 貼圖 | Albedo、Normal、ORM、MaskURP，2048×2048 |
+| 碰撞 | `QN03a_PlankBay_Collision` |
+| 驗收 | validation.json 通過 |
+| 檔案 | `art/exports/qingxi-interiors-c/QN03a/QN03a_PlankBay/QN03a_PlankBay.fbx`、`art/exports/qingxi-interiors-c/QN03a/QN03a_PlankBay/QN03a_PlankBay.glb`、`art/exports/qingxi-interiors-c/QN03a/QN03a_PlankBay/QN03a_PlankBay.blend` |
+
+### QN03b_Bench_A
+| 項目 | 數字 |
+|---|---|
+| 尺寸（寬 × 深 × 高） | 1.2 × 0.2824 × 0.4501 m |
+| 三角面 LOD0 / LOD1 / LOD2 | 5,672 / 2,836 / 850 |
+| 物件數 LOD0 / LOD1 / LOD2 | 1 / 1 / 1 |
+| 材質 | 1（`M_QN03b_Bench_A`） |
+| 貼圖 | Albedo、Normal、ORM、MaskURP，2048×2048 |
+| 碰撞 | `QN03b_Bench_A_Collision` |
+| 驗收 | validation.json 通過 |
+| 檔案 | `art/exports/qingxi-interiors-c/QN03b/QN03b_Bench_A/QN03b_Bench_A.fbx`、`art/exports/qingxi-interiors-c/QN03b/QN03b_Bench_A/QN03b_Bench_A.glb`、`art/exports/qingxi-interiors-c/QN03b/QN03b_Bench_A/QN03b_Bench_A.blend` |
+
+### QN03b_Bench_B
+| 項目 | 數字 |
+|---|---|
+| 尺寸（寬 × 深 × 高） | 1.2 × 0.2114 × 0.4504 m |
+| 三角面 LOD0 / LOD1 / LOD2 | 5,360 / 2,680 / 804 |
+| 物件數 LOD0 / LOD1 / LOD2 | 1 / 1 / 1 |
+| 材質 | 1（`M_QN03b_Bench_B`） |
+| 貼圖 | Albedo、Normal、ORM、MaskURP，2048×2048 |
+| 碰撞 | `QN03b_Bench_B_Collision` |
+| 驗收 | validation.json 通過 |
+| 檔案 | `art/exports/qingxi-interiors-c/QN03b/QN03b_Bench_B/QN03b_Bench_B.fbx`、`art/exports/qingxi-interiors-c/QN03b/QN03b_Bench_B/QN03b_Bench_B.glb`、`art/exports/qingxi-interiors-c/QN03b/QN03b_Bench_B/QN03b_Bench_B.blend` |
+
+### QN03b_Bench_C
+| 項目 | 數字 |
+|---|---|
+| 尺寸（寬 × 深 × 高） | 1.22 × 0.2404 × 0.4503 m |
+| 三角面 LOD0 / LOD1 / LOD2 | 5,656 / 2,828 / 848 |
+| 物件數 LOD0 / LOD1 / LOD2 | 1 / 1 / 1 |
+| 材質 | 1（`M_QN03b_Bench_C`） |
+| 貼圖 | Albedo、Normal、ORM、MaskURP，2048×2048 |
+| 碰撞 | `QN03b_Bench_C_Collision` |
+| 驗收 | validation.json 通過 |
+| 檔案 | `art/exports/qingxi-interiors-c/QN03b/QN03b_Bench_C/QN03b_Bench_C.fbx`、`art/exports/qingxi-interiors-c/QN03b/QN03b_Bench_C/QN03b_Bench_C.glb`、`art/exports/qingxi-interiors-c/QN03b/QN03b_Bench_C/QN03b_Bench_C.blend` |
+
+### QN03b_Bench_D
+| 項目 | 數字 |
+|---|---|
+| 尺寸（寬 × 深 × 高） | 1.2 × 0.2744 × 0.4603 m |
+| 三角面 LOD0 / LOD1 / LOD2 | 6,452 / 3,226 / 966 |
+| 物件數 LOD0 / LOD1 / LOD2 | 1 / 1 / 1 |
+| 材質 | 1（`M_QN03b_Bench_D`） |
+| 貼圖 | Albedo、Normal、ORM、MaskURP，2048×2048 |
+| 碰撞 | `QN03b_Bench_D_Collision` |
+| 驗收 | validation.json 通過 |
+| 檔案 | `art/exports/qingxi-interiors-c/QN03b/QN03b_Bench_D/QN03b_Bench_D.fbx`、`art/exports/qingxi-interiors-c/QN03b/QN03b_Bench_D/QN03b_Bench_D.glb`、`art/exports/qingxi-interiors-c/QN03b/QN03b_Bench_D/QN03b_Bench_D.blend` |
+
+### QN03b_Table_A
+| 項目 | 數字 |
+|---|---|
+| 尺寸（寬 × 深 × 高） | 0.9013 × 0.9 × 0.7809 m |
+| 三角面 LOD0 / LOD1 / LOD2 | 14,680 / 7,340 / 2,202 |
+| 物件數 LOD0 / LOD1 / LOD2 | 1 / 1 / 1 |
+| 材質 | 1（`M_QN03b_Table_A`） |
+| 貼圖 | Albedo、Normal、ORM、MaskURP，2048×2048 |
+| 碰撞 | `QN03b_Table_A_Collision` |
+| 驗收 | validation.json 通過 |
+| 檔案 | `art/exports/qingxi-interiors-c/QN03b/QN03b_Table_A/QN03b_Table_A.fbx`、`art/exports/qingxi-interiors-c/QN03b/QN03b_Table_A/QN03b_Table_A.glb`、`art/exports/qingxi-interiors-c/QN03b/QN03b_Table_A/QN03b_Table_A.blend` |
+
+### QN03b_Table_B
+| 項目 | 數字 |
+|---|---|
+| 尺寸（寬 × 深 × 高） | 0.9023 × 0.9 × 0.7809 m |
+| 三角面 LOD0 / LOD1 / LOD2 | 13,064 / 6,532 / 1,958 |
+| 物件數 LOD0 / LOD1 / LOD2 | 1 / 1 / 1 |
+| 材質 | 1（`M_QN03b_Table_B`） |
+| 貼圖 | Albedo、Normal、ORM、MaskURP，2048×2048 |
+| 碰撞 | `QN03b_Table_B_Collision` |
+| 驗收 | validation.json 通過 |
+| 檔案 | `art/exports/qingxi-interiors-c/QN03b/QN03b_Table_B/QN03b_Table_B.fbx`、`art/exports/qingxi-interiors-c/QN03b/QN03b_Table_B/QN03b_Table_B.glb`、`art/exports/qingxi-interiors-c/QN03b/QN03b_Table_B/QN03b_Table_B.blend` |
+
+### QN03b_Table_C
+| 項目 | 數字 |
+|---|---|
+| 尺寸（寬 × 深 × 高） | 0.9017 × 0.9 × 0.7815 m |
+| 三角面 LOD0 / LOD1 / LOD2 | 15,504 / 7,752 / 2,324 |
+| 物件數 LOD0 / LOD1 / LOD2 | 1 / 1 / 1 |
+| 材質 | 1（`M_QN03b_Table_C`） |
+| 貼圖 | Albedo、Normal、ORM、MaskURP，2048×2048 |
+| 碰撞 | `QN03b_Table_C_Collision` |
+| 驗收 | validation.json 通過 |
+| 檔案 | `art/exports/qingxi-interiors-c/QN03b/QN03b_Table_C/QN03b_Table_C.fbx`、`art/exports/qingxi-interiors-c/QN03b/QN03b_Table_C/QN03b_Table_C.glb`、`art/exports/qingxi-interiors-c/QN03b/QN03b_Table_C/QN03b_Table_C.blend` |
+
+### QN03c_Bowl_A
+| 項目 | 數字 |
+|---|---|
+| 尺寸（寬 × 深 × 高） | 0.0848 × 0.0848 × 0.052 m |
+| 三角面 LOD0 / LOD1 / LOD2 | 5,920 / 2,960 / 888 |
+| 物件數 LOD0 / LOD1 / LOD2 | 1 / 1 / 1 |
+| 材質 | 1（`M_QN03c_Bowl_A`） |
+| 貼圖 | Albedo、Normal、ORM、MaskURP，1024×1024 |
+| 碰撞 | 無（不擋路） |
+| 驗收 | validation.json 通過 |
+| 檔案 | `art/exports/qingxi-interiors-c/QN03c/QN03c_Bowl_A/QN03c_Bowl_A.fbx`、`art/exports/qingxi-interiors-c/QN03c/QN03c_Bowl_A/QN03c_Bowl_A.glb`、`art/exports/qingxi-interiors-c/QN03c/QN03c_Bowl_A/QN03c_Bowl_A.blend` |
+
+### QN03c_Bowl_B
+| 項目 | 數字 |
+|---|---|
+| 尺寸（寬 × 深 × 高） | 0.0808 × 0.0808 × 0.05 m |
+| 三角面 LOD0 / LOD1 / LOD2 | 5,760 / 2,880 / 864 |
+| 物件數 LOD0 / LOD1 / LOD2 | 1 / 1 / 1 |
+| 材質 | 1（`M_QN03c_Bowl_B`） |
+| 貼圖 | Albedo、Normal、ORM、MaskURP，1024×1024 |
+| 碰撞 | 無（不擋路） |
+| 驗收 | validation.json 通過 |
+| 檔案 | `art/exports/qingxi-interiors-c/QN03c/QN03c_Bowl_B/QN03c_Bowl_B.fbx`、`art/exports/qingxi-interiors-c/QN03c/QN03c_Bowl_B/QN03c_Bowl_B.glb`、`art/exports/qingxi-interiors-c/QN03c/QN03c_Bowl_B/QN03c_Bowl_B.blend` |
+
+### QN03c_Bowl_C
+| 項目 | 數字 |
+|---|---|
+| 尺寸（寬 × 深 × 高） | 0.0828 × 0.0828 × 0.054 m |
+| 三角面 LOD0 / LOD1 / LOD2 | 5,760 / 2,880 / 864 |
+| 物件數 LOD0 / LOD1 / LOD2 | 1 / 1 / 1 |
+| 材質 | 1（`M_QN03c_Bowl_C`） |
+| 貼圖 | Albedo、Normal、ORM、MaskURP，1024×1024 |
+| 碰撞 | 無（不擋路） |
+| 驗收 | validation.json 通過 |
+| 檔案 | `art/exports/qingxi-interiors-c/QN03c/QN03c_Bowl_C/QN03c_Bowl_C.fbx`、`art/exports/qingxi-interiors-c/QN03c/QN03c_Bowl_C/QN03c_Bowl_C.glb`、`art/exports/qingxi-interiors-c/QN03c/QN03c_Bowl_C/QN03c_Bowl_C.blend` |
+
+### QN03c_Bowl_D
+| 項目 | 數字 |
+|---|---|
+| 尺寸（寬 × 深 × 高） | 0.0868 × 0.0868 × 0.051 m |
+| 三角面 LOD0 / LOD1 / LOD2 | 5,920 / 2,960 / 888 |
+| 物件數 LOD0 / LOD1 / LOD2 | 1 / 1 / 1 |
+| 材質 | 1（`M_QN03c_Bowl_D`） |
+| 貼圖 | Albedo、Normal、ORM、MaskURP，1024×1024 |
+| 碰撞 | 無（不擋路） |
+| 驗收 | validation.json 通過 |
+| 檔案 | `art/exports/qingxi-interiors-c/QN03c/QN03c_Bowl_D/QN03c_Bowl_D.fbx`、`art/exports/qingxi-interiors-c/QN03c/QN03c_Bowl_D/QN03c_Bowl_D.glb`、`art/exports/qingxi-interiors-c/QN03c/QN03c_Bowl_D/QN03c_Bowl_D.blend` |
+
+### QN03c_Kettle
+| 項目 | 數字 |
+|---|---|
+| 尺寸（寬 × 深 × 高） | 0.3145 × 0.2052 × 0.3271 m |
+| 三角面 LOD0 / LOD1 / LOD2 | 19,748 / 9,874 / 2,962 |
+| 物件數 LOD0 / LOD1 / LOD2 | 1 / 1 / 1 |
+| 材質 | 1（`M_QN03c_Kettle`） |
+| 貼圖 | Albedo、Normal、ORM、MaskURP，1024×1024 |
+| 碰撞 | 無（不擋路） |
+| 驗收 | validation.json 通過 |
+| 檔案 | `art/exports/qingxi-interiors-c/QN03c/QN03c_Kettle/QN03c_Kettle.fbx`、`art/exports/qingxi-interiors-c/QN03c/QN03c_Kettle/QN03c_Kettle.glb`、`art/exports/qingxi-interiors-c/QN03c/QN03c_Kettle/QN03c_Kettle.blend` |
+
+### QN03c_Teapot_A
+| 項目 | 數字 |
+|---|---|
+| 尺寸（寬 × 深 × 高） | 0.214 × 0.1575 × 0.2446 m |
+| 三角面 LOD0 / LOD1 / LOD2 | 14,476 / 7,238 / 2,170 |
+| 物件數 LOD0 / LOD1 / LOD2 | 1 / 1 / 1 |
+| 材質 | 1（`M_QN03c_Teapot_A`） |
+| 貼圖 | Albedo、Normal、ORM、MaskURP，1024×1024 |
+| 碰撞 | 無（不擋路） |
+| 驗收 | validation.json 通過 |
+| 檔案 | `art/exports/qingxi-interiors-c/QN03c/QN03c_Teapot_A/QN03c_Teapot_A.fbx`、`art/exports/qingxi-interiors-c/QN03c/QN03c_Teapot_A/QN03c_Teapot_A.glb`、`art/exports/qingxi-interiors-c/QN03c/QN03c_Teapot_A/QN03c_Teapot_A.blend` |
+
+### QN03c_Teapot_B
+| 項目 | 數字 |
+|---|---|
+| 尺寸（寬 × 深 × 高） | 0.2035 × 0.1963 × 0.097 m |
+| 三角面 LOD0 / LOD1 / LOD2 | 11,668 / 5,834 / 1,750 |
+| 物件數 LOD0 / LOD1 / LOD2 | 1 / 1 / 1 |
+| 材質 | 1（`M_QN03c_Teapot_B`） |
+| 貼圖 | Albedo、Normal、ORM、MaskURP，1024×1024 |
+| 碰撞 | 無（不擋路） |
+| 驗收 | validation.json 通過 |
+| 檔案 | `art/exports/qingxi-interiors-c/QN03c/QN03c_Teapot_B/QN03c_Teapot_B.fbx`、`art/exports/qingxi-interiors-c/QN03c/QN03c_Teapot_B/QN03c_Teapot_B.glb`、`art/exports/qingxi-interiors-c/QN03c/QN03c_Teapot_B/QN03c_Teapot_B.blend` |
+
+### QN03c_Teapot_C
+| 項目 | 數字 |
+|---|---|
+| 尺寸（寬 × 深 × 高） | 0.1635 × 0.1064 × 0.1 m |
+| 三角面 LOD0 / LOD1 / LOD2 | 10,524 / 5,262 / 1,578 |
+| 物件數 LOD0 / LOD1 / LOD2 | 1 / 1 / 1 |
+| 材質 | 1（`M_QN03c_Teapot_C`） |
+| 貼圖 | Albedo、Normal、ORM、MaskURP，1024×1024 |
+| 碰撞 | 無（不擋路） |
+| 驗收 | validation.json 通過 |
+| 檔案 | `art/exports/qingxi-interiors-c/QN03c/QN03c_Teapot_C/QN03c_Teapot_C.fbx`、`art/exports/qingxi-interiors-c/QN03c/QN03c_Teapot_C/QN03c_Teapot_C.glb`、`art/exports/qingxi-interiors-c/QN03c/QN03c_Teapot_C/QN03c_Teapot_C.blend` |
+
+### QN03c_Tray_A
+| 項目 | 數字 |
+|---|---|
+| 尺寸（寬 × 深 × 高） | 0.3178 × 0.3177 × 0.0353 m |
+| 三角面 LOD0 / LOD1 / LOD2 | 44,896 / 22,448 / 6,734 |
+| 物件數 LOD0 / LOD1 / LOD2 | 1 / 1 / 1 |
+| 材質 | 1（`M_QN03c_Tray_A`） |
+| 貼圖 | Albedo、Normal、ORM、MaskURP，1024×1024 |
+| 碰撞 | 無（不擋路） |
+| 驗收 | validation.json 通過 |
+| 檔案 | `art/exports/qingxi-interiors-c/QN03c/QN03c_Tray_A/QN03c_Tray_A.fbx`、`art/exports/qingxi-interiors-c/QN03c/QN03c_Tray_A/QN03c_Tray_A.glb`、`art/exports/qingxi-interiors-c/QN03c/QN03c_Tray_A/QN03c_Tray_A.blend` |
+
+### QN03c_Tray_B
+| 項目 | 數字 |
+|---|---|
+| 尺寸（寬 × 深 × 高） | 0.3596 × 0.22 × 0.0399 m |
+| 三角面 LOD0 / LOD1 / LOD2 | 1,920 / 960 / 288 |
+| 物件數 LOD0 / LOD1 / LOD2 | 1 / 1 / 1 |
+| 材質 | 1（`M_QN03c_Tray_B`） |
+| 貼圖 | Albedo、Normal、ORM、MaskURP，1024×1024 |
+| 碰撞 | 無（不擋路） |
+| 驗收 | validation.json 通過 |
+| 檔案 | `art/exports/qingxi-interiors-c/QN03c/QN03c_Tray_B/QN03c_Tray_B.fbx`、`art/exports/qingxi-interiors-c/QN03c/QN03c_Tray_B/QN03c_Tray_B.glb`、`art/exports/qingxi-interiors-c/QN03c/QN03c_Tray_B/QN03c_Tray_B.blend` |
+
+### QN03d_Stove
+| 項目 | 數字 |
+|---|---|
+| 尺寸（寬 × 深 × 高） | 1.7651 × 0.7416 × 0.8115 m |
+| 三角面 LOD0 / LOD1 / LOD2 | 26,240 / 13,120 / 3,909 |
+| 物件數 LOD0 / LOD1 / LOD2 | 2 / 2 / 2 |
+| 材質 | 2（`M_QN03d_Stove`、`M_QN03d_Stove_Embers`） |
+| 貼圖 | Albedo、Normal、ORM、MaskURP，2048×2048 |
+| 碰撞 | `QN03d_Stove_Collision` |
+| 驗收 | validation.json 通過 |
+| 檔案 | `art/exports/qingxi-interiors-c/QN03d/QN03d_Stove/QN03d_Stove.fbx`、`art/exports/qingxi-interiors-c/QN03d/QN03d_Stove/QN03d_Stove.glb`、`art/exports/qingxi-interiors-c/QN03d/QN03d_Stove/QN03d_Stove.blend` |
+
+### QN04a_Stair
+| 項目 | 數字 |
+|---|---|
+| 尺寸（寬 × 深 × 高） | 0.847 × 2.4285 × 4.111 m |
+| 三角面 LOD0 / LOD1 / LOD2 | 12,688 / 6,344 / 1,902 |
+| 物件數 LOD0 / LOD1 / LOD2 | 1 / 1 / 1 |
+| 材質 | 1（`M_QN04a_Stair`） |
+| 貼圖 | Albedo、Normal、ORM、MaskURP，2048×2048 |
+| 碰撞 | `QN04a_Stair_Collision` |
+| 驗收 | validation.json 通過 |
+| 檔案 | `art/exports/qingxi-interiors-c/QN04a/QN04a_Stair/QN04a_Stair.fbx`、`art/exports/qingxi-interiors-c/QN04a/QN04a_Stair/QN04a_Stair.glb`、`art/exports/qingxi-interiors-c/QN04a/QN04a_Stair/QN04a_Stair.blend` |
+
+### QN04a_UpperFloor
+| 項目 | 數字 |
+|---|---|
+| 尺寸（寬 × 深 × 高） | 7.65 × 5.65 × 0.2419 m |
+| 三角面 LOD0 / LOD1 / LOD2 | 58,280 / 29,140 / 8,742 |
+| 物件數 LOD0 / LOD1 / LOD2 | 1 / 1 / 1 |
+| 材質 | 1（`M_QN04a_UpperFloor`） |
+| 貼圖 | Albedo、Normal、ORM、MaskURP，2048×2048 |
+| 碰撞 | 無（不擋路） |
+| 驗收 | validation.json 通過 |
+| 檔案 | `art/exports/qingxi-interiors-c/QN04a/QN04a_UpperFloor/QN04a_UpperFloor.fbx`、`art/exports/qingxi-interiors-c/QN04a/QN04a_UpperFloor/QN04a_UpperFloor.glb`、`art/exports/qingxi-interiors-c/QN04a/QN04a_UpperFloor/QN04a_UpperFloor.blend` |
+
+### QN04b_Shelf_A
+| 項目 | 數字 |
+|---|---|
+| 尺寸（寬 × 深 × 高） | 2.0 × 0.511 × 2.0 m |
+| 三角面 LOD0 / LOD1 / LOD2 | 17,424 / 8,712 / 2,612 |
+| 物件數 LOD0 / LOD1 / LOD2 | 1 / 1 / 1 |
+| 材質 | 1（`M_QN04b_Shelf_A`） |
+| 貼圖 | Albedo、Normal、ORM、MaskURP，2048×2048 |
+| 碰撞 | `QN04b_Shelf_A_Collision` |
+| 驗收 | validation.json 通過 |
+| 檔案 | `art/exports/qingxi-interiors-c/QN04b/QN04b_Shelf_A/QN04b_Shelf_A.fbx`、`art/exports/qingxi-interiors-c/QN04b/QN04b_Shelf_A/QN04b_Shelf_A.glb`、`art/exports/qingxi-interiors-c/QN04b/QN04b_Shelf_A/QN04b_Shelf_A.blend` |
+
+### QN04b_Shelf_B
+| 項目 | 數字 |
+|---|---|
+| 尺寸（寬 × 深 × 高） | 2.0 × 0.5605 × 2.0 m |
+| 三角面 LOD0 / LOD1 / LOD2 | 14,516 / 7,258 / 2,176 |
+| 物件數 LOD0 / LOD1 / LOD2 | 1 / 1 / 1 |
+| 材質 | 1（`M_QN04b_Shelf_B`） |
+| 貼圖 | Albedo、Normal、ORM、MaskURP，2048×2048 |
+| 碰撞 | `QN04b_Shelf_B_Collision` |
+| 驗收 | validation.json 通過 |
+| 檔案 | `art/exports/qingxi-interiors-c/QN04b/QN04b_Shelf_B/QN04b_Shelf_B.fbx`、`art/exports/qingxi-interiors-c/QN04b/QN04b_Shelf_B/QN04b_Shelf_B.glb`、`art/exports/qingxi-interiors-c/QN04b/QN04b_Shelf_B/QN04b_Shelf_B.blend` |
+
+### QN04b_Shelf_C
+| 項目 | 數字 |
+|---|---|
+| 尺寸（寬 × 深 × 高） | 2.023 × 0.5115 × 2.0 m |
+| 三角面 LOD0 / LOD1 / LOD2 | 20,564 / 10,282 / 3,084 |
+| 物件數 LOD0 / LOD1 / LOD2 | 1 / 1 / 1 |
+| 材質 | 1（`M_QN04b_Shelf_C`） |
+| 貼圖 | Albedo、Normal、ORM、MaskURP，2048×2048 |
+| 碰撞 | `QN04b_Shelf_C_Collision` |
+| 驗收 | validation.json 通過 |
+| 檔案 | `art/exports/qingxi-interiors-c/QN04b/QN04b_Shelf_C/QN04b_Shelf_C.fbx`、`art/exports/qingxi-interiors-c/QN04b/QN04b_Shelf_C/QN04b_Shelf_C.glb`、`art/exports/qingxi-interiors-c/QN04b/QN04b_Shelf_C/QN04b_Shelf_C.blend` |
+
+### QN04c_Jar_A
+| 項目 | 數字 |
+|---|---|
+| 尺寸（寬 × 深 × 高） | 0.3816 × 0.3787 × 0.444 m |
+| 三角面 LOD0 / LOD1 / LOD2 | 33,280 / 16,640 / 4,992 |
+| 物件數 LOD0 / LOD1 / LOD2 | 1 / 1 / 1 |
+| 材質 | 1（`M_QN04c_Jar_A`） |
+| 貼圖 | Albedo、Normal、ORM、MaskURP，1024×1024 |
+| 碰撞 | `QN04c_Jar_A_Collision` |
+| 驗收 | validation.json 通過 |
+| 檔案 | `art/exports/qingxi-interiors-c/QN04c/QN04c_Jar_A/QN04c_Jar_A.fbx`、`art/exports/qingxi-interiors-c/QN04c/QN04c_Jar_A/QN04c_Jar_A.glb`、`art/exports/qingxi-interiors-c/QN04c/QN04c_Jar_A/QN04c_Jar_A.blend` |
+
+### QN04c_Jar_B
+| 項目 | 數字 |
+|---|---|
+| 尺寸（寬 × 深 × 高） | 0.3328 × 0.3346 × 0.41 m |
+| 三角面 LOD0 / LOD1 / LOD2 | 31,040 / 15,520 / 4,656 |
+| 物件數 LOD0 / LOD1 / LOD2 | 1 / 1 / 1 |
+| 材質 | 1（`M_QN04c_Jar_B`） |
+| 貼圖 | Albedo、Normal、ORM、MaskURP，1024×1024 |
+| 碰撞 | `QN04c_Jar_B_Collision` |
+| 驗收 | validation.json 通過 |
+| 檔案 | `art/exports/qingxi-interiors-c/QN04c/QN04c_Jar_B/QN04c_Jar_B.fbx`、`art/exports/qingxi-interiors-c/QN04c/QN04c_Jar_B/QN04c_Jar_B.glb`、`art/exports/qingxi-interiors-c/QN04c/QN04c_Jar_B/QN04c_Jar_B.blend` |
+
+### QN04c_Jar_C
+| 項目 | 數字 |
+|---|---|
+| 尺寸（寬 × 深 × 高） | 0.3292 × 0.3311 × 0.433 m |
+| 三角面 LOD0 / LOD1 / LOD2 | 31,840 / 15,920 / 4,776 |
+| 物件數 LOD0 / LOD1 / LOD2 | 1 / 1 / 1 |
+| 材質 | 1（`M_QN04c_Jar_C`） |
+| 貼圖 | Albedo、Normal、ORM、MaskURP，1024×1024 |
+| 碰撞 | `QN04c_Jar_C_Collision` |
+| 驗收 | validation.json 通過 |
+| 檔案 | `art/exports/qingxi-interiors-c/QN04c/QN04c_Jar_C/QN04c_Jar_C.fbx`、`art/exports/qingxi-interiors-c/QN04c/QN04c_Jar_C/QN04c_Jar_C.glb`、`art/exports/qingxi-interiors-c/QN04c/QN04c_Jar_C/QN04c_Jar_C.blend` |
+
+### QN04c_Lamp_A
+| 項目 | 數字 |
+|---|---|
+| 尺寸（寬 × 深 × 高） | 0.122 × 0.112 × 0.1071 m |
+| 三角面 LOD0 / LOD1 / LOD2 | 10,768 / 5,384 / 1,614 |
+| 物件數 LOD0 / LOD1 / LOD2 | 1 / 1 / 1 |
+| 材質 | 1（`M_QN04c_Lamp_A`） |
+| 貼圖 | Albedo、Normal、ORM、MaskURP，1024×1024 |
+| 碰撞 | 無（不擋路） |
+| 驗收 | validation.json 通過 |
+| 檔案 | `art/exports/qingxi-interiors-c/QN04c/QN04c_Lamp_A/QN04c_Lamp_A.fbx`、`art/exports/qingxi-interiors-c/QN04c/QN04c_Lamp_A/QN04c_Lamp_A.glb`、`art/exports/qingxi-interiors-c/QN04c/QN04c_Lamp_A/QN04c_Lamp_A.blend` |
+
+### QN04c_Lamp_B
+| 項目 | 數字 |
+|---|---|
+| 尺寸（寬 × 深 × 高） | 0.148 × 0.112 × 0.0301 m |
+| 三角面 LOD0 / LOD1 / LOD2 | 5,428 / 2,714 / 814 |
+| 物件數 LOD0 / LOD1 / LOD2 | 1 / 1 / 1 |
+| 材質 | 1（`M_QN04c_Lamp_B`） |
+| 貼圖 | Albedo、Normal、ORM、MaskURP，1024×1024 |
+| 碰撞 | 無（不擋路） |
+| 驗收 | validation.json 通過 |
+| 檔案 | `art/exports/qingxi-interiors-c/QN04c/QN04c_Lamp_B/QN04c_Lamp_B.fbx`、`art/exports/qingxi-interiors-c/QN04c/QN04c_Lamp_B/QN04c_Lamp_B.glb`、`art/exports/qingxi-interiors-c/QN04c/QN04c_Lamp_B/QN04c_Lamp_B.blend` |
+
+### QN04c_Pot_A
+| 項目 | 數字 |
+|---|---|
+| 尺寸（寬 × 深 × 高） | 0.1361 × 0.1362 × 0.1647 m |
+| 三角面 LOD0 / LOD1 / LOD2 | 11,040 / 5,520 / 1,656 |
+| 物件數 LOD0 / LOD1 / LOD2 | 1 / 1 / 1 |
+| 材質 | 1（`M_QN04c_Pot_A`） |
+| 貼圖 | Albedo、Normal、ORM、MaskURP，1024×1024 |
+| 碰撞 | 無（不擋路） |
+| 驗收 | validation.json 通過 |
+| 檔案 | `art/exports/qingxi-interiors-c/QN04c/QN04c_Pot_A/QN04c_Pot_A.fbx`、`art/exports/qingxi-interiors-c/QN04c/QN04c_Pot_A/QN04c_Pot_A.glb`、`art/exports/qingxi-interiors-c/QN04c/QN04c_Pot_A/QN04c_Pot_A.blend` |
+
+### QN04c_Pot_B
+| 項目 | 數字 |
+|---|---|
+| 尺寸（寬 × 深 × 高） | 0.1248 × 0.1239 × 0.163 m |
+| 三角面 LOD0 / LOD1 / LOD2 | 13,760 / 6,880 / 2,064 |
+| 物件數 LOD0 / LOD1 / LOD2 | 1 / 1 / 1 |
+| 材質 | 1（`M_QN04c_Pot_B`） |
+| 貼圖 | Albedo、Normal、ORM、MaskURP，1024×1024 |
+| 碰撞 | 無（不擋路） |
+| 驗收 | validation.json 通過 |
+| 檔案 | `art/exports/qingxi-interiors-c/QN04c/QN04c_Pot_B/QN04c_Pot_B.fbx`、`art/exports/qingxi-interiors-c/QN04c/QN04c_Pot_B/QN04c_Pot_B.glb`、`art/exports/qingxi-interiors-c/QN04c/QN04c_Pot_B/QN04c_Pot_B.blend` |
+
+### QN04c_Pot_C
+| 項目 | 數字 |
+|---|---|
+| 尺寸（寬 × 深 × 高） | 0.1158 × 0.1168 × 0.1308 m |
+| 三角面 LOD0 / LOD1 / LOD2 | 11,040 / 5,520 / 1,656 |
+| 物件數 LOD0 / LOD1 / LOD2 | 1 / 1 / 1 |
+| 材質 | 1（`M_QN04c_Pot_C`） |
+| 貼圖 | Albedo、Normal、ORM、MaskURP，1024×1024 |
+| 碰撞 | 無（不擋路） |
+| 驗收 | validation.json 通過 |
+| 檔案 | `art/exports/qingxi-interiors-c/QN04c/QN04c_Pot_C/QN04c_Pot_C.fbx`、`art/exports/qingxi-interiors-c/QN04c/QN04c_Pot_C/QN04c_Pot_C.glb`、`art/exports/qingxi-interiors-c/QN04c/QN04c_Pot_C/QN04c_Pot_C.blend` |
+
+### QN04c_Stack_A
+| 項目 | 數字 |
+|---|---|
+| 尺寸（寬 × 深 × 高） | 0.2957 × 0.1908 × 0.1429 m |
+| 三角面 LOD0 / LOD1 / LOD2 | 42,632 / 21,316 / 6,394 |
+| 物件數 LOD0 / LOD1 / LOD2 | 1 / 1 / 1 |
+| 材質 | 1（`M_QN04c_Stack_A`） |
+| 貼圖 | Albedo、Normal、ORM、MaskURP，1024×1024 |
+| 碰撞 | 無（不擋路） |
+| 驗收 | validation.json 通過 |
+| 檔案 | `art/exports/qingxi-interiors-c/QN04c/QN04c_Stack_A/QN04c_Stack_A.fbx`、`art/exports/qingxi-interiors-c/QN04c/QN04c_Stack_A/QN04c_Stack_A.glb`、`art/exports/qingxi-interiors-c/QN04c/QN04c_Stack_A/QN04c_Stack_A.blend` |
+
+### QN04c_Stack_B
+| 項目 | 數字 |
+|---|---|
+| 尺寸（寬 × 深 × 高） | 0.2071 × 0.2068 × 0.0792 m |
+| 三角面 LOD0 / LOD1 / LOD2 | 45,120 / 22,560 / 6,768 |
+| 物件數 LOD0 / LOD1 / LOD2 | 1 / 1 / 1 |
+| 材質 | 1（`M_QN04c_Stack_B`） |
+| 貼圖 | Albedo、Normal、ORM、MaskURP，1024×1024 |
+| 碰撞 | 無（不擋路） |
+| 驗收 | validation.json 通過 |
+| 檔案 | `art/exports/qingxi-interiors-c/QN04c/QN04c_Stack_B/QN04c_Stack_B.fbx`、`art/exports/qingxi-interiors-c/QN04c/QN04c_Stack_B/QN04c_Stack_B.glb`、`art/exports/qingxi-interiors-c/QN04c/QN04c_Stack_B/QN04c_Stack_B.blend` |
+
+### QN04c_Stack_C
+| 項目 | 數字 |
+|---|---|
+| 尺寸（寬 × 深 × 高） | 0.1817 × 0.182 × 0.0737 m |
+| 三角面 LOD0 / LOD1 / LOD2 | 40,320 / 20,160 / 6,048 |
+| 物件數 LOD0 / LOD1 / LOD2 | 1 / 1 / 1 |
+| 材質 | 1（`M_QN04c_Stack_C`） |
+| 貼圖 | Albedo、Normal、ORM、MaskURP，1024×1024 |
+| 碰撞 | 無（不擋路） |
+| 驗收 | validation.json 通過 |
+| 檔案 | `art/exports/qingxi-interiors-c/QN04c/QN04c_Stack_C/QN04c_Stack_C.fbx`、`art/exports/qingxi-interiors-c/QN04c/QN04c_Stack_C/QN04c_Stack_C.glb`、`art/exports/qingxi-interiors-c/QN04c/QN04c_Stack_C/QN04c_Stack_C.blend` |
+
+### QN04c_Vat_A
+| 項目 | 數字 |
+|---|---|
+| 尺寸（寬 × 深 × 高） | 0.7219 × 0.7193 × 0.883 m |
+| 三角面 LOD0 / LOD1 / LOD2 | 46,240 / 23,120 / 6,936 |
+| 物件數 LOD0 / LOD1 / LOD2 | 1 / 1 / 1 |
+| 材質 | 1（`M_QN04c_Vat_A`） |
+| 貼圖 | Albedo、Normal、ORM、MaskURP，1024×1024 |
+| 碰撞 | `QN04c_Vat_A_Collision` |
+| 驗收 | validation.json 通過 |
+| 檔案 | `art/exports/qingxi-interiors-c/QN04c/QN04c_Vat_A/QN04c_Vat_A.fbx`、`art/exports/qingxi-interiors-c/QN04c/QN04c_Vat_A/QN04c_Vat_A.glb`、`art/exports/qingxi-interiors-c/QN04c/QN04c_Vat_A/QN04c_Vat_A.blend` |
+
+### QN04c_Vat_B
+| 項目 | 數字 |
+|---|---|
+| 尺寸（寬 × 深 × 高） | 0.7127 × 0.7166 × 0.8725 m |
+| 三角面 LOD0 / LOD1 / LOD2 | 44,960 / 22,480 / 6,744 |
+| 物件數 LOD0 / LOD1 / LOD2 | 1 / 1 / 1 |
+| 材質 | 1（`M_QN04c_Vat_B`） |
+| 貼圖 | Albedo、Normal、ORM、MaskURP，1024×1024 |
+| 碰撞 | `QN04c_Vat_B_Collision` |
+| 驗收 | validation.json 通過 |
+| 檔案 | `art/exports/qingxi-interiors-c/QN04c/QN04c_Vat_B/QN04c_Vat_B.fbx`、`art/exports/qingxi-interiors-c/QN04c/QN04c_Vat_B/QN04c_Vat_B.glb`、`art/exports/qingxi-interiors-c/QN04c/QN04c_Vat_B/QN04c_Vat_B.blend` |

@@ -1,0 +1,96 @@
+{
+  "asset": "QN04a_Stair",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "陶器店木樓梯（上到樓板口）",
+  "note": "0.80 m wide, 2.20 m run, 3.435 m rise to the upper floor surface, 14 treads。兩根梯梁夾 14 階踏板、不封踢面，每階中間踩凹 7 mm；開放的 +X 側三支立柱和扶手；頂端搭在樓板口的托梁框上。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom centre of the stair foot; it climbs toward +Y to the upper floor surface (3.435 m)",
+  "dimensions_m": [
+    0.847,
+    2.4285,
+    4.111
+  ],
+  "bounds_min_m": [
+    -0.4,
+    -1.2143,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.447,
+    1.2142,
+    4.111
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 12688,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 6344,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1902,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 12688,
+    "LOD1": 6344,
+    "LOD2": 1902
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN04a_Stair"
+  ],
+  "textures": [
+    "QN04a_Stair_Albedo.png",
+    "QN04a_Stair_MaskURP.png",
+    "QN04a_Stair_Normal.png",
+    "QN04a_Stair_ORM.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_resolution_px": {
+    "QN04a_Stair_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN04a_Stair_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN04a_Stair_ORM.png": [
+      2048,
+      2048
+    ],
+    "QN04a_Stair_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN04a_Stair_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN04a_Stair.glb",
+  "fbx": "QN04a_Stair.fbx",
+  "blend": "QN04a_Stair.blend",
+  "reference": "art/references/QN04a/prompt.txt (stair-three-view-cand-1.png, upperfloor-three-view-cand-3.png)",
+  "origin_x_centre_m": 0.0235,
+  "origin_note": "origin on the stair centre line; the handrail and its posts stand out to +X"
+}

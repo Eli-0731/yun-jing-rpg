@@ -9,7 +9,7 @@ using UnityEngine.Rendering;
 
 namespace YunJing.Editor
 {
-    // Unity check of C's 12/07 QN pharmacy pieces (art/exports/qingxi-interiors-c/<QN01|QN02x>/<asset>/, Eli-0731), made from the A1 batch-B check
+    // Unity check of C's 12/07 QN pieces (batch one: the pharmacy; batch two: tea house and pottery shop) (art/exports/qingxi-interiors-c/<QN01|QN02x>/<asset>/, Eli-0731), made from the A1 batch-B check
     // (a1-creek-stall-gate-c/unity/A1CBVerify.cs). It does not change apps/game: run_unity_check.sh copies this file in for one batch run and
     // removes it with the temporary model copies.
     // Per asset: imports the FBX and its baked textures, builds one URP Lit per material slot (slot M_<prefix> -> <prefix>_Albedo / _Normal /
@@ -34,8 +34,13 @@ namespace YunJing.Editor
             { "QN02b_Full_Wood", 2048 }, { "QN02b_Full_Hardware", 1024 }, { "QN02b_Half_Wood", 2048 }, { "QN02b_Half_Hardware", 1024 },
             { "QN02c_Straight", 2048 }, { "QN02c_Return", 1024 }, { "QN02e_Sickbed", 2048 },
         };
+        // batch two: tables and benches 2048 (1024 blurred the tea rings and knife cuts at table distance), the stove,
+        // shelves, plank front, stair and upper floor 2048; tea things and pottery 1024; the stove's glowing embers have their
+        // own 512 atlas
         static int ExpectedSize(string prefix) =>
-            Expected.TryGetValue(prefix, out var e) ? e : prefix.StartsWith("QN01_Window") ? 1024 : prefix.StartsWith("QN01_") ? 2048 : prefix.StartsWith("QN02d_") ? 1024 : -1;
+            Expected.TryGetValue(prefix, out var e) ? e : prefix.EndsWith("_Embers") ? 512 : prefix.StartsWith("QN01_Window") ? 1024
+            : prefix.StartsWith("QN01_") ? 2048 : prefix.StartsWith("QN02d_") || prefix.StartsWith("QN03c_") || prefix.StartsWith("QN04c_") ? 1024
+            : prefix.StartsWith("QN03") || prefix.StartsWith("QN04") ? 2048 : -1;
 
         [Serializable] class Budget { public int triangles, objects, materials; }
         [Serializable] class Budgets { public Budget LOD0, LOD1, LOD2; public Budget[] All => new[] { LOD0, LOD1, LOD2 }; }
@@ -114,6 +119,11 @@ namespace YunJing.Editor
             mat.SetTexture("_BaseMap", Tex(id, p + "_Albedo.png")); mat.SetTexture("_BumpMap", Tex(id, p + "_Normal.png"));
             mat.SetTexture("_MetallicGlossMap", mask); mat.SetTexture("_OcclusionMap", mask); mat.EnableKeyword("_OCCLUSIONMAP");
             mat.SetColor("_BaseColor", Color.white); mat.EnableKeyword("_NORMALMAP"); mat.EnableKeyword("_METALLICSPECGLOSSMAP"); mat.SetFloat("_Smoothness", 1);
+            if (p.EndsWith("_Embers"))   // the stove's fire: its own material, the albedo doubles as the emission map (model_info "emissive")
+            {
+                mat.SetTexture("_EmissionMap", Tex(id, p + "_Albedo.png")); mat.SetColor("_EmissionColor", Color.white * 4f);
+                mat.EnableKeyword("_EMISSION"); mat.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
+            }
             mat.name = p; EditorUtility.SetDirty(mat); Mats[key] = mat; return mat;
         }
 
@@ -159,6 +169,10 @@ namespace YunJing.Editor
             Check(mats.All(m => Src(m.GetTexture("_BaseMap")) == ExpectedSize(m.name)),
                 $"{id}: baked atlases {string.Join(", ", mats.Select(m => $"{m.name} {Src(m.GetTexture("_BaseMap"))}"))} (2048 for pieces larger than a person, 1024 for the rest)");
             var col = go.GetComponentsInChildren<MeshCollider>(true).FirstOrDefault();
+            var glow = mats.Where(m => m.name.EndsWith("_Embers")).ToArray();
+            if (glow.Length > 0)
+                Check(glow.All(m => m.IsKeywordEnabled("_EMISSION") && m.GetTexture("_EmissionMap") != null),
+                    $"{id}: separate emissive material {string.Join(", ", glow.Select(m => m.name))} with its emission map");
             if (!info.collision)   // hung herbs and the roof frame: model_info says they never block the way
                 Check(col == null, $"{id}: no collision, as model_info says (never in the way)");
             else

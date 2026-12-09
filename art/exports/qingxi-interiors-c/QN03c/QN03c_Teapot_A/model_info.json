@@ -1,0 +1,97 @@
+{
+  "asset": "QN03c_Teapot_A",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "褐釉提樑茶壺（茶壺 A）",
+  "note": "圓胖壺身，褐釉肩部淡色垂流、細開片，底足露胎；肩上兩個陶耳，竹提樑纏五道藤。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    0.214,
+    0.1575,
+    0.2446
+  ],
+  "bounds_min_m": [
+    -0.1345,
+    -0.0793,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.0795,
+    0.0782,
+    0.2446
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 14476,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 7238,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 2170,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 14476,
+    "LOD1": 7238,
+    "LOD2": 2170
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN03c_Teapot_A"
+  ],
+  "textures": [
+    "QN03c_Teapot_A_Albedo.png",
+    "QN03c_Teapot_A_MaskURP.png",
+    "QN03c_Teapot_A_Normal.png",
+    "QN03c_Teapot_A_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN03c_Teapot_A_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN03c_Teapot_A_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN03c_Teapot_A_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN03c_Teapot_A_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN03c_Teapot_A.glb",
+  "fbx": "QN03c_Teapot_A.fbx",
+  "blend": "QN03c_Teapot_A.blend",
+  "reference": "art/references/QN03c/prompt.txt (teaset-three-view-cand-3.png)",
+  "collision_note": "a small piece on a table or shelf, never in the way",
+  "origin_x_centre_m": -0.0275,
+  "origin_note": "origin on the body axis (bottom centre of the pot); the spout reaches out to -X"
+}

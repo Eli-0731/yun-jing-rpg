@@ -1,0 +1,94 @@
+{
+  "asset": "QN03b_Table_A",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "茶屋方桌 A（牙板角牙、低橫棖）",
+  "note": "top 0.90 x 0.90 m, 0.78 m high。四塊沿前後方向的桌面板（1.5 mm 縫），桌面茶漬五圈（烘進 Albedo）和三道刀痕（桌面板上的 V 形淺溝）；牙板下四角各兩片角牙；腳間低橫棖前後 0.105 m、左右 0.128 m 錯開。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor), front facing -Y",
+  "dimensions_m": [
+    0.9013,
+    0.9,
+    0.7809
+  ],
+  "bounds_min_m": [
+    -0.4508,
+    -0.45,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.4505,
+    0.45,
+    0.7809
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 14680,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 7340,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 2202,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 14680,
+    "LOD1": 7340,
+    "LOD2": 2202
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN03b_Table_A"
+  ],
+  "textures": [
+    "QN03b_Table_A_Albedo.png",
+    "QN03b_Table_A_MaskURP.png",
+    "QN03b_Table_A_Normal.png",
+    "QN03b_Table_A_ORM.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_resolution_px": {
+    "QN03b_Table_A_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN03b_Table_A_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN03b_Table_A_ORM.png": [
+      2048,
+      2048
+    ],
+    "QN03b_Table_A_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN03b_Table_A_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN03b_Table_A.glb",
+  "fbx": "QN03b_Table_A.fbx",
+  "blend": "QN03b_Table_A.blend",
+  "reference": "art/references/QN03b/prompt.txt (table-bench-three-view-cand-1.png)"
+}

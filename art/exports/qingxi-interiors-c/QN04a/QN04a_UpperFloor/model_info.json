@@ -1,0 +1,96 @@
+{
+  "asset": "QN04a_UpperFloor",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "陶器店一樓頂上的木樓板（含樓梯口）",
+  "note": "7.65 x 5.65 m (to the wall centre lines), 0.24 m deep。取代一樓的屋架：擱柵 12 × 18 cm 沿 Y 每 0.6 m 一根、伸到牆中線；上面沿 X 鋪 3 cm 木地板；後左角 1.0 × 2.2 m 樓梯口，兩根托梁和一根橫梁圍著；被樓梯口截斷的擱柵頂在橫梁上。只做到樓板面，二樓不做。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "room centre; z = 0 is the underside of the deep header round the stair opening; mount at z = 3.17 m so the joists bear on the wall tops (3.2 m)",
+  "dimensions_m": [
+    7.65,
+    5.65,
+    0.2419
+  ],
+  "bounds_min_m": [
+    -3.825,
+    -2.825,
+    0.0001
+  ],
+  "bounds_max_m": [
+    3.825,
+    2.825,
+    0.242
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 58280,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 29140,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 8742,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 58280,
+    "LOD1": 29140,
+    "LOD2": 8742
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN04a_UpperFloor"
+  ],
+  "textures": [
+    "QN04a_UpperFloor_Albedo.png",
+    "QN04a_UpperFloor_MaskURP.png",
+    "QN04a_UpperFloor_Normal.png",
+    "QN04a_UpperFloor_ORM.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_resolution_px": {
+    "QN04a_UpperFloor_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN04a_UpperFloor_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN04a_UpperFloor_ORM.png": [
+      2048,
+      2048
+    ],
+    "QN04a_UpperFloor_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN04a_UpperFloor.glb",
+  "fbx": "QN04a_UpperFloor.fbx",
+  "blend": "QN04a_UpperFloor.blend",
+  "reference": "art/references/QN04a/prompt.txt (stair-three-view-cand-1.png, upperfloor-three-view-cand-3.png)",
+  "collision_note": "overhead, never in the way",
+  "mountOffsetZ": 3.17
+}

@@ -1,0 +1,39 @@
+{
+  "asset": "QN04a_UpperFloor",
+  "pass": true,
+  "checks": [
+    {
+      "check": "origin",
+      "pass": true,
+      "detail": "LOD0 z from 0.0001 to 0.2420 m, x centre 0.0000 m (floor at z = 0, x centre 0.0 by model_info)"
+    },
+    {
+      "check": "lods",
+      "pass": true,
+      "detail": "triangles LOD0/1/2 = 58280 / 29140 / 8742 (50% / 15%); objects 1 / 1 / 1"
+    },
+    {
+      "check": "collision",
+      "pass": true,
+      "detail": "none, as model_info says (does not block the way)"
+    },
+    {
+      "check": "scale",
+      "pass": true,
+      "detail": "all scales 1"
+    },
+    {
+      "check": "textures",
+      "pass": true,
+      "detail": "1 material(s) ['M_QN04a_UpperFloor'], 4 maps each at the model_info size"
+    },
+    {
+      "check": "mesh_qa",
+      "pass": true,
+      "detail": "qa_check game profile over LOD0 (Detail_* z-fighting at 0.2 mm): 0 error(s): []"
+    }
+  ],
+  "mesh_qa_warnings": [
+    "hidden back-to-back faces: QN04a_UpperFloor_LOD0 (173 pairs) - delete to save tris"
+  ]
+}

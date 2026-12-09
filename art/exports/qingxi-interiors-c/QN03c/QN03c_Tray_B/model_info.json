@@ -1,0 +1,95 @@
+{
+  "asset": "QN03c_Tray_B",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "長方木茶盤（茶盤 B）",
+  "note": "0.36 × 0.22 m，兩塊底板、四邊框，盤底兩圈茶漬。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    0.3596,
+    0.22,
+    0.0399
+  ],
+  "bounds_min_m": [
+    -0.1799,
+    -0.11,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.1797,
+    0.11,
+    0.0399
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 1920,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 960,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 288,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 1920,
+    "LOD1": 960,
+    "LOD2": 288
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN03c_Tray_B"
+  ],
+  "textures": [
+    "QN03c_Tray_B_Albedo.png",
+    "QN03c_Tray_B_MaskURP.png",
+    "QN03c_Tray_B_Normal.png",
+    "QN03c_Tray_B_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN03c_Tray_B_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN03c_Tray_B_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN03c_Tray_B_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN03c_Tray_B_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN03c_Tray_B.glb",
+  "fbx": "QN03c_Tray_B.fbx",
+  "blend": "QN03c_Tray_B.blend",
+  "reference": "art/references/QN03c/prompt.txt (teaset-three-view-cand-3.png)",
+  "collision_note": "a small piece on a table or shelf, never in the way"
+}

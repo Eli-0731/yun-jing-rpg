@@ -1,0 +1,94 @@
+{
+  "asset": "QN03b_Bench_A",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "茶屋長凳 A（八字腳，短腳墊瓦片）",
+  "note": "1.20 x 0.25 m seat, 0.45 m high。一塊厚座板（中段被坐得微凹 3 mm，一道淺刀痕），兩端八字腳（X、Y 都外張），前後長橫棖 0.205 m、端橫棖 0.15 m；右前腳短 12 mm，腳下墊一片碎青瓦。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor), front facing -Y",
+  "dimensions_m": [
+    1.2,
+    0.2824,
+    0.4501
+  ],
+  "bounds_min_m": [
+    -0.6,
+    -0.1451,
+    -0.0
+  ],
+  "bounds_max_m": [
+    0.6,
+    0.1373,
+    0.4501
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 5672,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 2836,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 850,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 5672,
+    "LOD1": 2836,
+    "LOD2": 850
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN03b_Bench_A"
+  ],
+  "textures": [
+    "QN03b_Bench_A_Albedo.png",
+    "QN03b_Bench_A_MaskURP.png",
+    "QN03b_Bench_A_Normal.png",
+    "QN03b_Bench_A_ORM.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_resolution_px": {
+    "QN03b_Bench_A_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN03b_Bench_A_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN03b_Bench_A_ORM.png": [
+      2048,
+      2048
+    ],
+    "QN03b_Bench_A_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN03b_Bench_A_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN03b_Bench_A.glb",
+  "fbx": "QN03b_Bench_A.fbx",
+  "blend": "QN03b_Bench_A.blend",
+  "reference": "art/references/QN03b/prompt.txt (table-bench-three-view-cand-1.png)"
+}

@@ -1,0 +1,95 @@
+{
+  "asset": "QN04c_Pot_A",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "小罐 A（青釉）",
+  "note": "高約 0.17 m，青釉小口罐，口沿捲邊。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    0.1361,
+    0.1362,
+    0.1647
+  ],
+  "bounds_min_m": [
+    -0.0685,
+    -0.068,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.0676,
+    0.0682,
+    0.1647
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 11040,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 5520,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1656,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 11040,
+    "LOD1": 5520,
+    "LOD2": 1656
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN04c_Pot_A"
+  ],
+  "textures": [
+    "QN04c_Pot_A_Albedo.png",
+    "QN04c_Pot_A_MaskURP.png",
+    "QN04c_Pot_A_Normal.png",
+    "QN04c_Pot_A_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN04c_Pot_A_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN04c_Pot_A_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN04c_Pot_A_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN04c_Pot_A_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN04c_Pot_A.glb",
+  "fbx": "QN04c_Pot_A.fbx",
+  "blend": "QN04c_Pot_A.blend",
+  "reference": "art/references/QN04c/prompt.txt (pottery-three-view-cand-4.png)",
+  "collision_note": "a small piece on a table or shelf, never in the way"
+}

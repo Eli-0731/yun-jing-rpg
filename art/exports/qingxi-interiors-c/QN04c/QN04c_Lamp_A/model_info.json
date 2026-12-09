@@ -1,0 +1,95 @@
+{
+  "asset": "QN04c_Lamp_A",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "陶油燈 A（高座）",
+  "note": "淺燈盞坐在高約 9 公分的燈座上，口沿捏出燈嘴，一根燈芯。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    0.122,
+    0.112,
+    0.1071
+  ],
+  "bounds_min_m": [
+    -0.066,
+    -0.056,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.056,
+    0.056,
+    0.1071
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 10768,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 5384,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1614,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 10768,
+    "LOD1": 5384,
+    "LOD2": 1614
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN04c_Lamp_A"
+  ],
+  "textures": [
+    "QN04c_Lamp_A_Albedo.png",
+    "QN04c_Lamp_A_MaskURP.png",
+    "QN04c_Lamp_A_Normal.png",
+    "QN04c_Lamp_A_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN04c_Lamp_A_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN04c_Lamp_A_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN04c_Lamp_A_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN04c_Lamp_A_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN04c_Lamp_A.glb",
+  "fbx": "QN04c_Lamp_A.fbx",
+  "blend": "QN04c_Lamp_A.blend",
+  "reference": "art/references/QN04c/prompt.txt (pottery-three-view-cand-4.png)",
+  "collision_note": "a small piece on a table or shelf, never in the way"
+}

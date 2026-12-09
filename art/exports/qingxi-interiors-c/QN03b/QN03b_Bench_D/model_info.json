@@ -1,0 +1,94 @@
+{
+  "asset": "QN03b_Bench_D",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "茶屋長凳 D（修過的：換新腳、鐵箍和釘、麻繩綁座板）",
+  "note": "1.20 x 0.25 m seat, 0.45 m high。同 A 的八字腳長凳，左前腳換成淺色新木，靠上用一道鐵箍和兩根釘補牢；座板右端裂了，用麻繩綁三圈。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    1.2,
+    0.2744,
+    0.4603
+  ],
+  "bounds_min_m": [
+    -0.6,
+    -0.1373,
+    -0.0
+  ],
+  "bounds_max_m": [
+    0.6,
+    0.1371,
+    0.4603
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 6452,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 3226,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 966,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 6452,
+    "LOD1": 3226,
+    "LOD2": 966
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN03b_Bench_D"
+  ],
+  "textures": [
+    "QN03b_Bench_D_Albedo.png",
+    "QN03b_Bench_D_MaskURP.png",
+    "QN03b_Bench_D_Normal.png",
+    "QN03b_Bench_D_ORM.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_resolution_px": {
+    "QN03b_Bench_D_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN03b_Bench_D_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN03b_Bench_D_ORM.png": [
+      2048,
+      2048
+    ],
+    "QN03b_Bench_D_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN03b_Bench_D_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN03b_Bench_D.glb",
+  "fbx": "QN03b_Bench_D.fbx",
+  "blend": "QN03b_Bench_D.blend",
+  "reference": "art/references/QN03b/prompt.txt (table-bench-three-view-cand-1.png)"
+}

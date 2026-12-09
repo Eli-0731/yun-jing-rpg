@@ -1,0 +1,41 @@
+{
+  "asset": "QN03d_Stove",
+  "pass": true,
+  "checks": [
+    {
+      "check": "origin",
+      "pass": true,
+      "detail": "LOD0 z from 0.0000 to 0.8115 m, x centre -0.1625 m (floor at z = 0, x centre -0.1625 by model_info)"
+    },
+    {
+      "check": "lods",
+      "pass": true,
+      "detail": "triangles LOD0/1/2 = 26240 / 13120 / 3909 (50% / 15%); objects 2 / 2 / 2"
+    },
+    {
+      "check": "collision",
+      "pass": true,
+      "detail": "['QN03d_Stove_Collision']"
+    },
+    {
+      "check": "scale",
+      "pass": true,
+      "detail": "all scales 1"
+    },
+    {
+      "check": "textures",
+      "pass": true,
+      "detail": "2 material(s) ['M_QN03d_Stove', 'M_QN03d_Stove_Embers'], 4 maps each at the model_info size"
+    },
+    {
+      "check": "mesh_qa",
+      "pass": true,
+      "detail": "qa_check game profile over LOD0 (Detail_* z-fighting at 0.2 mm): 0 error(s): []"
+    }
+  ],
+  "mesh_qa_warnings": [
+    "QN03d_Stove_LOD0: duplicate verts=2 loose verts=0",
+    "QN03d_Stove_LOD0: 224 n-gons",
+    "hidden back-to-back faces: QN03d_Stove_LOD0 (23 pairs) - delete to save tris"
+  ]
+}
