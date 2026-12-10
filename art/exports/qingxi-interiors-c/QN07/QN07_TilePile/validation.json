@@ -1,0 +1,40 @@
+{
+  "asset": "QN07_TilePile",
+  "pass": true,
+  "checks": [
+    {
+      "check": "origin",
+      "pass": true,
+      "detail": "LOD0 z from 0.0000 to 0.3516 m, x centre 0.0154 m (floor at z = 0, x centre 0.0154 by model_info)"
+    },
+    {
+      "check": "lods",
+      "pass": true,
+      "detail": "triangles LOD0/1/2 = 7558 / 3779 / 1132 (50% / 15%); objects 1 / 1 / 1"
+    },
+    {
+      "check": "collision",
+      "pass": true,
+      "detail": "none, as model_info says (does not block the way)"
+    },
+    {
+      "check": "scale",
+      "pass": true,
+      "detail": "all scales 1"
+    },
+    {
+      "check": "textures",
+      "pass": true,
+      "detail": "1 material(s) ['M_QN07_TilePile'], 4 maps each at the model_info size"
+    },
+    {
+      "check": "mesh_qa",
+      "pass": true,
+      "detail": "qa_check game profile over LOD0 (Detail_* z-fighting at 0.2 mm): 0 error(s): []"
+    }
+  ],
+  "mesh_qa_warnings": [
+    "hidden back-to-back faces: QN07_TilePile_LOD0 (6 pairs) - delete to save tris",
+    "1 parts fully enclosed, not touching (eyes/internals?): ['QN07_TilePile_LOD0']"
+  ]
+}

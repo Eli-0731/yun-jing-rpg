@@ -1,0 +1,99 @@
+{
+  "asset": "QN06_Weeds_A",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "牆腳一溜矮草",
+  "note": "about 0.9 x 0.3 m, 0.35 m tall。四叢高矮不一的禾草貼著牆腳，混兩成枯黃的葉；單面葉片，材質要雙面。只在荒廢版（QN06）。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    1.161,
+    0.3928,
+    0.3171
+  ],
+  "bounds_min_m": [
+    -0.4716,
+    -0.1256,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.6894,
+    0.2672,
+    0.3171
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 2986,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 1493,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 447,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 2986,
+    "LOD1": 1493,
+    "LOD2": 447
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN06_Weeds_A"
+  ],
+  "textures": [
+    "QN06_Weeds_A_Albedo.png",
+    "QN06_Weeds_A_MaskURP.png",
+    "QN06_Weeds_A_Normal.png",
+    "QN06_Weeds_A_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN06_Weeds_A_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN06_Weeds_A_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN06_Weeds_A_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN06_Weeds_A_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN06_Weeds_A.glb",
+  "fbx": "QN06_Weeds_A.fbx",
+  "blend": "QN06_Weeds_A.blend",
+  "reference": "art/references/QN06/prompt.txt (ruined-scene-cand-2.png, props-three-view-cand-1.png)",
+  "collision_note": "grass, no box",
+  "double_sided": true,
+  "double_sided_note": "single-sided leaf and blade cards: set the material to Render Face Both (URP _Cull = Off)",
+  "origin_x_centre_m": 0.1089,
+  "origin_note": "origin on the floor at the clump line; its +Y side goes against the wall"
+}

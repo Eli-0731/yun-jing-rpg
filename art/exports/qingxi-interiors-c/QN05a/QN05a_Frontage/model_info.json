@@ -1,0 +1,94 @@
+{
+  "asset": "QN05a_Frontage",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "雜貨鋪臨街的正面（4 m：板門＋櫃檯窗口）",
+  "note": "4.00 m bay, 3.20 m to the wall top。取代正面 4 公尺牆：三支方柱、門楣、門楣上木板壁和頂梁。左半是板門（帶槽門檻中段踩凹、帶槽門楣，三塊插板在槽裡、三塊拆下的斜靠在室內側）；右半是櫃檯窗口：1.0 m 高、0.48 m 深的厚檯板（面磨亮、兩道舊刀痕，街側下面兩個三角托），下面一排直立木板壁，上面一塊上緣掛在門楣外側的木板窗，用一根木棍從檯板撐開約 65 度。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom centre of the 4 m bay on the wall centre line (like a QN01 wall segment); -Y the street, +Y the room",
+  "dimensions_m": [
+    4.0,
+    2.0186,
+    3.2
+  ],
+  "bounds_min_m": [
+    -2.0,
+    -1.4182,
+    0.0
+  ],
+  "bounds_max_m": [
+    2.0,
+    0.6004,
+    3.2
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 33032,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 16516,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 4954,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 33032,
+    "LOD1": 16516,
+    "LOD2": 4954
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN05a_Frontage"
+  ],
+  "textures": [
+    "QN05a_Frontage_Albedo.png",
+    "QN05a_Frontage_MaskURP.png",
+    "QN05a_Frontage_Normal.png",
+    "QN05a_Frontage_ORM.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_resolution_px": {
+    "QN05a_Frontage_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN05a_Frontage_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN05a_Frontage_ORM.png": [
+      2048,
+      2048
+    ],
+    "QN05a_Frontage_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN05a_Frontage_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN05a_Frontage.glb",
+  "fbx": "QN05a_Frontage.fbx",
+  "blend": "QN05a_Frontage.blend",
+  "reference": "art/references/QN05a/prompt.txt (frontage-three-view-cand-3.png, grocery-scene-cand-1.png)"
+}

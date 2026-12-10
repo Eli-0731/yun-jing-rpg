@@ -1,0 +1,99 @@
+{
+  "asset": "QN07_TilePile",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "掃到牆角的一堆碎瓦",
+  "note": "about 1.0 x 0.9 m, 0.3 m high。荒廢版那堆碎瓦掃攏到左後牆角：一圈灰土堆高約 0.2 m，六十片整瓦和碎片疊在上面，夾著十片乾葉。只在打掃版（QN07）。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    0.9338,
+    0.8489,
+    0.3516
+  ],
+  "bounds_min_m": [
+    -0.4515,
+    -0.4158,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.4823,
+    0.4331,
+    0.3516
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 7558,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 3779,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1132,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 7558,
+    "LOD1": 3779,
+    "LOD2": 1132
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN07_TilePile"
+  ],
+  "textures": [
+    "QN07_TilePile_Albedo.png",
+    "QN07_TilePile_MaskURP.png",
+    "QN07_TilePile_Normal.png",
+    "QN07_TilePile_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN07_TilePile_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN07_TilePile_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN07_TilePile_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN07_TilePile_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN07_TilePile.glb",
+  "fbx": "QN07_TilePile.fbx",
+  "blend": "QN07_TilePile.blend",
+  "reference": "art/references/QN07/prompt.txt (cleaned-scene-cand-1.png; props in QN06/props-three-view-cand-1.png)",
+  "collision_note": "low pile in the corner, no box",
+  "double_sided": true,
+  "double_sided_note": "single-sided leaf and blade cards: set the material to Render Face Both (URP _Cull = Off)",
+  "origin_x_centre_m": 0.0154,
+  "origin_note": "origin at the pile centre (-2.72, 2.22) on the floor"
+}

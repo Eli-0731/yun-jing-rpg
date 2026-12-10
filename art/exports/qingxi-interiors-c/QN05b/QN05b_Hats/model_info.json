@@ -1,0 +1,97 @@
+{
+  "asset": "QN05b_Hats",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "一疊斗笠（四頂）",
+  "note": "0.48 m across, about 0.36 m tall with the cord。四頂竹葉斗笠（徑 0.48、高 0.175 m，殼厚 7 mm）一頂比一頂低 5.8 公分疊在一起，最外一頂有深色竹條包邊；頂尖一條繩往上打一個掛環。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    0.493,
+    0.4929,
+    0.4964
+  ],
+  "bounds_min_m": [
+    -0.2465,
+    -0.2465,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.2465,
+    0.2464,
+    0.4964
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 4382,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 2190,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 654,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 4382,
+    "LOD1": 2190,
+    "LOD2": 654
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN05b_Hats"
+  ],
+  "textures": [
+    "QN05b_Hats_Albedo.png",
+    "QN05b_Hats_MaskURP.png",
+    "QN05b_Hats_Normal.png",
+    "QN05b_Hats_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN05b_Hats_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN05b_Hats_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN05b_Hats_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN05b_Hats_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN05b_Hats.glb",
+  "fbx": "QN05b_Hats.fbx",
+  "blend": "QN05b_Hats.blend",
+  "reference": "art/references/QN05b/prompt.txt (shelves-vats-three-view-cand-1.png, hanging-three-view-cand-1.png, smallgoods-three-view-cand-3.png)",
+  "collision_note": "hung from the pole, above head height",
+  "origin_x_centre_m": 0.0,
+  "origin_note": "origin at the lowest point; the cord loop at the apex hooks on (top = dimensions z)"
+}

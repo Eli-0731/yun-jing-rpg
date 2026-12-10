@@ -1,0 +1,96 @@
+{
+  "asset": "QN06_RoofBroken",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "塌了一角的屋架和瓦底（7 × 6 m）",
+  "note": "7.0 x 6.0 m house, mount z = 3.2, ridge underside 4.6 m。照 QN01 的屋架（兩榀屋架、脊桁、前後桁、牆上桁、0.24 m 一根的椽、瓦底、山牆）做 7 × 6 m；背面右角塌了：破洞裡的椽子斷在洞邊、斷口劈裂，後坡桁條斷在 x = 2.12 m，瓦底挖出不規則的洞、洞邊掛著九片瓦。破洞的中心約在房間 (2.4, 2.1)，從洞看得到天；Light_Hole 放在洞口。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "room centre on the wall top (mount at z = 3.2); tie-beam bottoms at z = 0, ridge purlin underside at z = 1.4",
+  "dimensions_m": [
+    7.0,
+    6.5735,
+    1.6822
+  ],
+  "bounds_min_m": [
+    -3.5,
+    -3.2867,
+    0.0
+  ],
+  "bounds_max_m": [
+    3.5,
+    3.2868,
+    1.6822
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 67984,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 33992,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 10196,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 67984,
+    "LOD1": 33992,
+    "LOD2": 10196
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN06_RoofBroken"
+  ],
+  "textures": [
+    "QN06_RoofBroken_Albedo.png",
+    "QN06_RoofBroken_MaskURP.png",
+    "QN06_RoofBroken_Normal.png",
+    "QN06_RoofBroken_ORM.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_resolution_px": {
+    "QN06_RoofBroken_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN06_RoofBroken_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN06_RoofBroken_ORM.png": [
+      2048,
+      2048
+    ],
+    "QN06_RoofBroken_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN06_RoofBroken.glb",
+  "fbx": "QN06_RoofBroken.fbx",
+  "blend": "QN06_RoofBroken.blend",
+  "reference": "art/references/QN06/prompt.txt (ruined-scene-cand-2.png, props-three-view-cand-1.png)",
+  "collision_note": "a small piece on a table or shelf, never in the way",
+  "mountOffsetZ": 3.2
+}

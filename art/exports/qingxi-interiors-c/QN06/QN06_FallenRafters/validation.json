@@ -1,0 +1,39 @@
+{
+  "asset": "QN06_FallenRafters",
+  "pass": true,
+  "checks": [
+    {
+      "check": "origin",
+      "pass": true,
+      "detail": "LOD0 z from 0.0000 to 3.2671 m, x centre -0.2431 m (floor at z = 0, x centre -0.2431 by model_info)"
+    },
+    {
+      "check": "lods",
+      "pass": true,
+      "detail": "triangles LOD0/1/2 = 1620 / 810 / 227 (50% / 14%); objects 1 / 1 / 1"
+    },
+    {
+      "check": "collision",
+      "pass": true,
+      "detail": "['QN06_FallenRafters_Collision']"
+    },
+    {
+      "check": "scale",
+      "pass": true,
+      "detail": "all scales 1"
+    },
+    {
+      "check": "textures",
+      "pass": true,
+      "detail": "1 material(s) ['M_QN06_FallenRafters'], 4 maps each at the model_info size"
+    },
+    {
+      "check": "mesh_qa",
+      "pass": true,
+      "detail": "qa_check game profile over LOD0 (Detail_* z-fighting at 0.2 mm): 0 error(s): []"
+    }
+  ],
+  "mesh_qa_warnings": [
+    "QN06_FallenRafters_LOD0: 6 n-gons"
+  ]
+}

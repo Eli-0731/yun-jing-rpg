@@ -1,0 +1,97 @@
+{
+  "asset": "QN05b_SaltJar",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "褐釉鹽罐",
+  "note": "0.25 m across, 0.27 m tall with the lid。矮胖拉坯罐（徑 0.24、高 0.23 m），褐釉往下流、底足露胎；圓木蓋加一根提鈕，蓋縫下一圈白鹽霜；一支小木勺靠在罐身右邊。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    0.3015,
+    0.2468,
+    0.3064
+  ],
+  "bounds_min_m": [
+    -0.1227,
+    -0.1235,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.1788,
+    0.1233,
+    0.3064
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 16340,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 8170,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 2450,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 16340,
+    "LOD1": 8170,
+    "LOD2": 2450
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN05b_SaltJar"
+  ],
+  "textures": [
+    "QN05b_SaltJar_Albedo.png",
+    "QN05b_SaltJar_MaskURP.png",
+    "QN05b_SaltJar_Normal.png",
+    "QN05b_SaltJar_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN05b_SaltJar_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN05b_SaltJar_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN05b_SaltJar_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN05b_SaltJar_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN05b_SaltJar.glb",
+  "fbx": "QN05b_SaltJar.fbx",
+  "blend": "QN05b_SaltJar.blend",
+  "reference": "art/references/QN05b/prompt.txt (shelves-vats-three-view-cand-1.png, hanging-three-view-cand-1.png, smallgoods-three-view-cand-3.png)",
+  "collision_note": "a small piece on a table or shelf, never in the way",
+  "origin_x_centre_m": 0.028,
+  "origin_note": "origin at the jar axis (the spoon leans on its right side)"
+}

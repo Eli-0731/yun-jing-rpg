@@ -1,0 +1,96 @@
+{
+  "asset": "QN06_FallenRafters",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "掉下來的斷椽和斷桁條",
+  "note": "about 1.6 x 1.7 m, 3.1 m tall (the leaning rafter)。從破洞掉下來的：一根斷椽從瓦堆斜靠到後牆頂、上段還黏兩片瓦，一根短斷椽橫在瓦堆和地上，一段斷桁條躺在瓦堆旁；斷口都劈裂。只在荒廢版（QN06）。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    2.2326,
+    1.0805,
+    3.2671
+  ],
+  "bounds_min_m": [
+    -1.3594,
+    -0.9793,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.8732,
+    0.1012,
+    3.2671
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 1620,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 810,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 227,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 1620,
+    "LOD1": 810,
+    "LOD2": 227
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN06_FallenRafters"
+  ],
+  "textures": [
+    "QN06_FallenRafters_Albedo.png",
+    "QN06_FallenRafters_MaskURP.png",
+    "QN06_FallenRafters_Normal.png",
+    "QN06_FallenRafters_ORM.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_resolution_px": {
+    "QN06_FallenRafters_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN06_FallenRafters_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN06_FallenRafters_ORM.png": [
+      2048,
+      2048
+    ],
+    "QN06_FallenRafters_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN06_FallenRafters_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN06_FallenRafters.glb",
+  "fbx": "QN06_FallenRafters.fbx",
+  "blend": "QN06_FallenRafters.blend",
+  "reference": "art/references/QN06/prompt.txt (ruined-scene-cand-2.png, props-three-view-cand-1.png)",
+  "origin_x_centre_m": -0.2431,
+  "origin_note": "origin at the room point (2.3, 1.85) on the floor, not the box centre: put it there"
+}

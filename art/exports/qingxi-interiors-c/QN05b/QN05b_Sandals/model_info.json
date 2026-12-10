@@ -1,0 +1,97 @@
+{
+  "asset": "QN05b_Sandals",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "一串草鞋（五雙）",
+  "note": "about 0.12 x 0.06 m, 0.80 m long。五雙草鞋（每雙鞋底對鞋底），用一條麻繩從腳跟穿起來往下一雙接一雙，鞋面有前帶和兩側的繩耳；頂上一個繩套。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    0.1037,
+    0.0646,
+    0.8385
+  ],
+  "bounds_min_m": [
+    -0.0514,
+    -0.0322,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.0523,
+    0.0324,
+    0.8385
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 1562,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 780,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 231,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 1562,
+    "LOD1": 780,
+    "LOD2": 231
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN05b_Sandals"
+  ],
+  "textures": [
+    "QN05b_Sandals_Albedo.png",
+    "QN05b_Sandals_MaskURP.png",
+    "QN05b_Sandals_Normal.png",
+    "QN05b_Sandals_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN05b_Sandals_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN05b_Sandals_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN05b_Sandals_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN05b_Sandals_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN05b_Sandals.glb",
+  "fbx": "QN05b_Sandals.fbx",
+  "blend": "QN05b_Sandals.blend",
+  "reference": "art/references/QN05b/prompt.txt (shelves-vats-three-view-cand-1.png, hanging-three-view-cand-1.png, smallgoods-three-view-cand-3.png)",
+  "collision_note": "hung from the pole, above head height",
+  "origin_x_centre_m": 0.0004,
+  "origin_note": "origin at the lowest point; the loop at the top hooks on (top = dimensions z)"
+}

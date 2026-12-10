@@ -1,0 +1,94 @@
+{
+  "asset": "QN05b_Shelf_B",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "矮寬竹貨架",
+  "note": "1.80 x 0.50 m, 1.20 m high。三層、兩側的竹柱往下外張（像梯子），整架往右歪 3.5 公分；中層中間一根竹條斷成兩截、斷頭往下掉。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    1.8467,
+    0.595,
+    1.2096
+  ],
+  "bounds_min_m": [
+    -0.9039,
+    -0.2975,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.9428,
+    0.2975,
+    1.2096
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 16644,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 8322,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 2495,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 16644,
+    "LOD1": 8322,
+    "LOD2": 2495
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN05b_Shelf_B"
+  ],
+  "textures": [
+    "QN05b_Shelf_B_Albedo.png",
+    "QN05b_Shelf_B_MaskURP.png",
+    "QN05b_Shelf_B_Normal.png",
+    "QN05b_Shelf_B_ORM.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_resolution_px": {
+    "QN05b_Shelf_B_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN05b_Shelf_B_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN05b_Shelf_B_ORM.png": [
+      2048,
+      2048
+    ],
+    "QN05b_Shelf_B_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN05b_Shelf_B_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN05b_Shelf_B.glb",
+  "fbx": "QN05b_Shelf_B.fbx",
+  "blend": "QN05b_Shelf_B.blend",
+  "reference": "art/references/QN05b/prompt.txt (shelves-vats-three-view-cand-1.png, hanging-three-view-cand-1.png, smallgoods-three-view-cand-3.png)"
+}

@@ -1,0 +1,96 @@
+{
+  "asset": "QN07_MatCover",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "蓋破洞的草蓆和竹撐",
+  "note": "mat 2.1 x 1.9 m on the slope, props from the floor to 3.9 m。一大張草蓆順著屋頂斜面撐在破洞底下（離椽子底 0.2 m，避開後坡桁條），綁在三根橫竹竿上（每根三道麻繩），兩根竹竿從地上斜撐；蓆邊和後牆頂之間留一道縫漏光。只在打掃版（QN07）。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    2.2703,
+    1.776,
+    4.2362
+  ],
+  "bounds_min_m": [
+    -1.1702,
+    -0.9,
+    0.0
+  ],
+  "bounds_max_m": [
+    1.1001,
+    0.876,
+    4.2362
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 7028,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 3514,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1054,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 7028,
+    "LOD1": 3514,
+    "LOD2": 1054
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN07_MatCover"
+  ],
+  "textures": [
+    "QN07_MatCover_Albedo.png",
+    "QN07_MatCover_MaskURP.png",
+    "QN07_MatCover_Normal.png",
+    "QN07_MatCover_ORM.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_resolution_px": {
+    "QN07_MatCover_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN07_MatCover_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN07_MatCover_ORM.png": [
+      2048,
+      2048
+    ],
+    "QN07_MatCover_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN07_MatCover_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN07_MatCover.glb",
+  "fbx": "QN07_MatCover.fbx",
+  "blend": "QN07_MatCover.blend",
+  "reference": "art/references/QN07/prompt.txt (cleaned-scene-cand-1.png; props in QN06/props-three-view-cand-1.png)",
+  "origin_x_centre_m": -0.035,
+  "origin_note": "origin at the room point (2.1, 1.75) on the floor (the props stand on it)"
+}

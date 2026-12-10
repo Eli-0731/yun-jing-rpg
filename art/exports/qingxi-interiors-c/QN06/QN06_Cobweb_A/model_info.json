@@ -1,0 +1,99 @@
+{
+  "asset": "QN06_Cobweb_A",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "QN06_Cobweb_A_Detail_Silk_LOD0"
+  ],
+  "name_zh": "牆角的蜘蛛網",
+  "note": "about 0.65 x 0.65 m, 0.7 m tall。兩面牆之間的舊網：十二根放射絲從中心拉到兩面牆和牆角線，六圈下垂的橫絲，五條掛著灰的垂絲；絲做成 2 mm 的細三角管（不用透明貼圖）。只在荒廢版（QN06）。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    0.3154,
+    0.4799,
+    0.7935
+  ],
+  "bounds_min_m": [
+    -0.001,
+    -0.0009,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.3144,
+    0.479,
+    0.7935
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 1890,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 939,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 263,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 1890,
+    "LOD1": 939,
+    "LOD2": 263
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN06_Cobweb_A"
+  ],
+  "textures": [
+    "QN06_Cobweb_A_Albedo.png",
+    "QN06_Cobweb_A_MaskURP.png",
+    "QN06_Cobweb_A_Normal.png",
+    "QN06_Cobweb_A_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN06_Cobweb_A_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN06_Cobweb_A_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN06_Cobweb_A_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN06_Cobweb_A_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN06_Cobweb_A.glb",
+  "fbx": "QN06_Cobweb_A.fbx",
+  "blend": "QN06_Cobweb_A.blend",
+  "reference": "art/references/QN06/prompt.txt (ruined-scene-cand-2.png, props-three-view-cand-1.png)",
+  "collision_note": "cobweb, no box",
+  "origin_x_centre_m": 0.1567,
+  "origin_note": "origin at the foot of the corner line (the two walls meet along local z); turn -90 deg for the back-left corner"
+}

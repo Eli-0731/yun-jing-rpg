@@ -1,0 +1,97 @@
+{
+  "asset": "QN05b_OilPot",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "黑褐釉油壺",
+  "note": "0.21 m across, 0.40 m tall。高窄口拉坯壺（徑 0.21、高 0.39 m），醬黑釉，壺口一圈往下流的深色油漬（亮、比釉更黑）；一支竹勺長柄橫擱在壺口，竹筒勺頭掛在右邊。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    0.2811,
+    0.2105,
+    0.4237
+  ],
+  "bounds_min_m": [
+    -0.1401,
+    -0.1052,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.141,
+    0.1053,
+    0.4237
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 21280,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 10640,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 3192,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 21280,
+    "LOD1": 10640,
+    "LOD2": 3192
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN05b_OilPot"
+  ],
+  "textures": [
+    "QN05b_OilPot_Albedo.png",
+    "QN05b_OilPot_MaskURP.png",
+    "QN05b_OilPot_Normal.png",
+    "QN05b_OilPot_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN05b_OilPot_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN05b_OilPot_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN05b_OilPot_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN05b_OilPot_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN05b_OilPot.glb",
+  "fbx": "QN05b_OilPot.fbx",
+  "blend": "QN05b_OilPot.blend",
+  "reference": "art/references/QN05b/prompt.txt (shelves-vats-three-view-cand-1.png, hanging-three-view-cand-1.png, smallgoods-three-view-cand-3.png)",
+  "collision_note": "a small piece on a table or shelf, never in the way",
+  "origin_x_centre_m": 0.0004,
+  "origin_note": "origin at the pot axis (the ladle hangs off toward +X)"
+}

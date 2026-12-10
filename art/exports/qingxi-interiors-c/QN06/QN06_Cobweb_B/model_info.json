@@ -1,0 +1,99 @@
+{
+  "asset": "QN06_Cobweb_B",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "QN06_Cobweb_B_Detail_Silk_LOD0"
+  ],
+  "name_zh": "垂在樑下的舊網",
+  "note": "about 0.8 m long, 0.45 m deep。從樑底一串點垂下來的網：一圈圈下垂的絲兜、十條橫絲連成一片、七條掛灰的垂絲。只在荒廢版（QN06）。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    0.8,
+    0.0366,
+    0.4608
+  ],
+  "bounds_min_m": [
+    -0.4,
+    -0.0145,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.4,
+    0.0221,
+    0.4608
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 1432,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 704,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 185,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 1432,
+    "LOD1": 704,
+    "LOD2": 185
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN06_Cobweb_B"
+  ],
+  "textures": [
+    "QN06_Cobweb_B_Albedo.png",
+    "QN06_Cobweb_B_MaskURP.png",
+    "QN06_Cobweb_B_Normal.png",
+    "QN06_Cobweb_B_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN06_Cobweb_B_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN06_Cobweb_B_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN06_Cobweb_B_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN06_Cobweb_B_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN06_Cobweb_B.glb",
+  "fbx": "QN06_Cobweb_B.fbx",
+  "blend": "QN06_Cobweb_B.blend",
+  "reference": "art/references/QN06/prompt.txt (ruined-scene-cand-2.png, props-three-view-cand-1.png)",
+  "collision_note": "cobweb, no box",
+  "origin_x_centre_m": 0.0,
+  "origin_note": "origin under the middle of the web at its lowest point; its top (z = 0.45) goes against the beam underside"
+}

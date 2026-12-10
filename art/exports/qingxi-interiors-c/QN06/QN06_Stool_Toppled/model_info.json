@@ -1,0 +1,94 @@
+{
+  "asset": "QN06_Stool_Toppled",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "翻倒的舊木凳",
+  "note": "the stool on its side, about 0.6 x 0.5 x 0.3 m。同一張凳子（Stool）往側面翻倒：座板一邊和那一側的兩隻腳著地（轉 90 度）。只在荒廢版（QN06）。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    0.5,
+    0.455,
+    0.2219
+  ],
+  "bounds_min_m": [
+    -0.25,
+    -0.2275,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.25,
+    0.2275,
+    0.2219
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 2588,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 1294,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 388,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 2588,
+    "LOD1": 1294,
+    "LOD2": 388
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN06_Stool_Toppled"
+  ],
+  "textures": [
+    "QN06_Stool_Toppled_Albedo.png",
+    "QN06_Stool_Toppled_MaskURP.png",
+    "QN06_Stool_Toppled_Normal.png",
+    "QN06_Stool_Toppled_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN06_Stool_Toppled_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN06_Stool_Toppled_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN06_Stool_Toppled_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN06_Stool_Toppled_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN06_Stool_Toppled_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN06_Stool_Toppled.glb",
+  "fbx": "QN06_Stool_Toppled.fbx",
+  "blend": "QN06_Stool_Toppled.blend",
+  "reference": "art/references/QN06/prompt.txt (ruined-scene-cand-2.png, props-three-view-cand-1.png)"
+}

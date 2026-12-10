@@ -1,0 +1,96 @@
+{
+  "asset": "QN05b_RiceVat_A",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "大木桶米缸",
+  "note": "0.60 m across, 0.70 m high (lid 0.76)。二十塊桶板（腰鼓微凸、塊塊色差）、兩道剖竹箍；裡面白米八分滿；圓木蓋（兩根壓條）往右推開一半擱在桶口，蓋上一只木米升。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    0.8198,
+    0.6297,
+    0.7929
+  ],
+  "bounds_min_m": [
+    -0.2977,
+    -0.2977,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.5221,
+    0.332,
+    0.7929
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 5968,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 2984,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 892,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 5968,
+    "LOD1": 2984,
+    "LOD2": 892
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN05b_RiceVat_A"
+  ],
+  "textures": [
+    "QN05b_RiceVat_A_Albedo.png",
+    "QN05b_RiceVat_A_MaskURP.png",
+    "QN05b_RiceVat_A_Normal.png",
+    "QN05b_RiceVat_A_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN05b_RiceVat_A_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN05b_RiceVat_A_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN05b_RiceVat_A_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN05b_RiceVat_A_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN05b_RiceVat_A_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN05b_RiceVat_A.glb",
+  "fbx": "QN05b_RiceVat_A.fbx",
+  "blend": "QN05b_RiceVat_A.blend",
+  "reference": "art/references/QN05b/prompt.txt (shelves-vats-three-view-cand-1.png, hanging-three-view-cand-1.png, smallgoods-three-view-cand-3.png)",
+  "origin_x_centre_m": 0.1122,
+  "origin_note": "origin at the barrel axis (the lid is pushed off toward +X)"
+}

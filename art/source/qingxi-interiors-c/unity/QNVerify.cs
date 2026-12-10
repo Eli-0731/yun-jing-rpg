@@ -9,7 +9,7 @@ using UnityEngine.Rendering;
 
 namespace YunJing.Editor
 {
-    // Unity check of C's 12/07 QN pieces (batch one: the pharmacy; batch two: tea house and pottery shop) (art/exports/qingxi-interiors-c/<QN01|QN02x>/<asset>/, Eli-0731), made from the A1 batch-B check
+    // Unity check of C's 12/07 QN pieces (batch one: the pharmacy; batch two: tea house and pottery shop; batch three: grocery and the empty house) (art/exports/qingxi-interiors-c/<QN01|QN02x>/<asset>/, Eli-0731), made from the A1 batch-B check
     // (a1-creek-stall-gate-c/unity/A1CBVerify.cs). It does not change apps/game: run_unity_check.sh copies this file in for one batch run and
     // removes it with the temporary model copies.
     // Per asset: imports the FBX and its baked textures, builds one URP Lit per material slot (slot M_<prefix> -> <prefix>_Albedo / _Normal /
@@ -33,6 +33,10 @@ namespace YunJing.Editor
         {
             { "QN02b_Full_Wood", 2048 }, { "QN02b_Full_Hardware", 1024 }, { "QN02b_Half_Wood", 2048 }, { "QN02b_Half_Hardware", 1024 },
             { "QN02c_Straight", 2048 }, { "QN02c_Return", 1024 }, { "QN02e_Sickbed", 2048 },
+            // batch three: the big ones 2048 (bamboo shelves, the broken roof, the floor-wide litter, the fallen rafters, the mat
+            // over the hole); goods, weeds, webs, the stool and the swept pile 1024
+            { "QN05b_Shelf_A", 2048 }, { "QN05b_Shelf_B", 2048 }, { "QN06_RoofBroken", 2048 }, { "QN06_FloorLitter", 2048 },
+            { "QN06_FallenRafters", 2048 }, { "QN07_MatCover", 2048 },
         };
         // batch two: tables and benches 2048 (1024 blurred the tea rings and knife cuts at table distance), the stove,
         // shelves, plank front, stair and upper floor 2048; tea things and pottery 1024; the stove's glowing embers have their
@@ -40,11 +44,12 @@ namespace YunJing.Editor
         static int ExpectedSize(string prefix) =>
             Expected.TryGetValue(prefix, out var e) ? e : prefix.EndsWith("_Embers") ? 512 : prefix.StartsWith("QN01_Window") ? 1024
             : prefix.StartsWith("QN01_") ? 2048 : prefix.StartsWith("QN02d_") || prefix.StartsWith("QN03c_") || prefix.StartsWith("QN04c_") ? 1024
-            : prefix.StartsWith("QN03") || prefix.StartsWith("QN04") ? 2048 : -1;
+            : prefix.StartsWith("QN03") || prefix.StartsWith("QN04") || prefix.StartsWith("QN05a") ? 2048
+            : prefix.StartsWith("QN05b") || prefix.StartsWith("QN06") || prefix.StartsWith("QN07") ? 1024 : -1;
 
         [Serializable] class Budget { public int triangles, objects, materials; }
         [Serializable] class Budgets { public Budget LOD0, LOD1, LOD2; public Budget[] All => new[] { LOD0, LOD1, LOD2 }; }
-        [Serializable] class Info { public string asset, version; public float[] dimensions_m, bounds_min_m; public Budgets budget_per_lod; public bool collision; }
+        [Serializable] class Info { public string asset, version; public float[] dimensions_m, bounds_min_m; public Budgets budget_per_lod; public bool collision, double_sided; }
 
         static string[] Dirs => Directory.GetFiles(Exports, "model_info.json", SearchOption.AllDirectories).Select(Path.GetDirectoryName).OrderBy(d => d).ToArray();
         static string Id(string dir) => Path.GetFileName(dir);
@@ -138,6 +143,9 @@ namespace YunJing.Editor
                 if (r.name.EndsWith("_Collision")) { r.enabled = false; continue; }
                 r.sharedMaterials = r.sharedMaterials.Select(m => Mat(id, (m != null ? m.name : "").Split(' ')[0])).ToArray();
             }
+            if (InfoOf(dir).double_sided)   // single-sided leaves and blades (model_info "double_sided"): render both faces
+                foreach (var m in go.GetComponentsInChildren<Renderer>(true).SelectMany(r => r.sharedMaterials).Distinct())
+                { m.SetFloat("_Cull", (float)CullMode.Off); m.doubleSidedGI = true; EditorUtility.SetDirty(m); }
             var cut = new[] { .1f, .035f, .006f };
             var group = go.GetComponent<LODGroup>() ?? go.AddComponent<LODGroup>();
             group.SetLODs(Enumerable.Range(0, 3).Select(i => new LOD(cut[i], go.GetComponentsInChildren<Renderer>(true).Where(r => r.name.EndsWith("_LOD" + i)).ToArray())).ToArray());
@@ -168,6 +176,8 @@ namespace YunJing.Editor
             int Src(Texture t) { ((TextureImporter)AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(t))).GetSourceTextureWidthAndHeight(out var w, out var h); return Mathf.Min(w, h); }
             Check(mats.All(m => Src(m.GetTexture("_BaseMap")) == ExpectedSize(m.name)),
                 $"{id}: baked atlases {string.Join(", ", mats.Select(m => $"{m.name} {Src(m.GetTexture("_BaseMap"))}"))} (2048 for pieces larger than a person, 1024 for the rest)");
+            if (info.double_sided)
+                Check(mats.All(m => m.GetFloat("_Cull") == (float)CullMode.Off), $"{id}: material renders both faces (Cull Off), as model_info double_sided asks");
             var col = go.GetComponentsInChildren<MeshCollider>(true).FirstOrDefault();
             var glow = mats.Where(m => m.name.EndsWith("_Embers")).ToArray();
             if (glow.Length > 0)

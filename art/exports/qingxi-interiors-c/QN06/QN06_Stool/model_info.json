@@ -1,0 +1,94 @@
+{
+  "asset": "QN06_Stool",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "舊木凳（扶正）",
+  "note": "0.50 x 0.22 m seat, 0.45 m high。灰白風化的舊木：厚座板、四支外撇方腳、前後兩根長橫棖（0.21 m）和兩端兩根短橫棖（0.12 m）；右前腳下半截裂出一條木片。打掃過的版本（QN07）扶正靠牆擺；荒廢版用翻倒的 Stool_Toppled。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    0.5,
+    0.222,
+    0.455
+  ],
+  "bounds_min_m": [
+    -0.25,
+    -0.111,
+    -0.0
+  ],
+  "bounds_max_m": [
+    0.25,
+    0.111,
+    0.455
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 2588,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 1294,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 388,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 2588,
+    "LOD1": 1294,
+    "LOD2": 388
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN06_Stool"
+  ],
+  "textures": [
+    "QN06_Stool_Albedo.png",
+    "QN06_Stool_MaskURP.png",
+    "QN06_Stool_Normal.png",
+    "QN06_Stool_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN06_Stool_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN06_Stool_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN06_Stool_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN06_Stool_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN06_Stool_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN06_Stool.glb",
+  "fbx": "QN06_Stool.fbx",
+  "blend": "QN06_Stool.blend",
+  "reference": "art/references/QN06/prompt.txt (ruined-scene-cand-2.png, props-three-view-cand-1.png)"
+}

@@ -1,0 +1,94 @@
+{
+  "asset": "QN05b_RiceVat_B",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "小木桶米缸（竹編蓋）",
+  "note": "0.45 m across, 0.50 m high (cover 0.58)。十六塊桶板、三道剖竹箍，竹編圓蓋（低拱、一圈深色竹邊）蓋著。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    0.466,
+    0.4659,
+    0.573
+  ],
+  "bounds_min_m": [
+    -0.233,
+    -0.2329,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.233,
+    0.233,
+    0.573
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 6368,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 3183,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 954,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 6368,
+    "LOD1": 3183,
+    "LOD2": 954
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN05b_RiceVat_B"
+  ],
+  "textures": [
+    "QN05b_RiceVat_B_Albedo.png",
+    "QN05b_RiceVat_B_MaskURP.png",
+    "QN05b_RiceVat_B_Normal.png",
+    "QN05b_RiceVat_B_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN05b_RiceVat_B_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN05b_RiceVat_B_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN05b_RiceVat_B_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN05b_RiceVat_B_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN05b_RiceVat_B_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN05b_RiceVat_B.glb",
+  "fbx": "QN05b_RiceVat_B.fbx",
+  "blend": "QN05b_RiceVat_B.blend",
+  "reference": "art/references/QN05b/prompt.txt (shelves-vats-three-view-cand-1.png, hanging-three-view-cand-1.png, smallgoods-three-view-cand-3.png)"
+}

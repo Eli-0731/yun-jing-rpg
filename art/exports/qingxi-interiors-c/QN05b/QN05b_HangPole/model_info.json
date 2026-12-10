@@ -1,0 +1,95 @@
+{
+  "asset": "QN05b_HangPole",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "掛貨竹竿",
+  "note": "2.3 m pole, 0.85 m cords, 1.0 m tall。一根 2.3 公尺竹竿，兩頭各用麻繩繞三圈、往上 0.85 公尺綁在相鄰兩榀屋架的大樑底下（間距 2.075 m）；五支樹杈削的木鉤用繩套掛在竿上，鉤彎在原點上方 0.018 m。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    2.3,
+    0.0566,
+    0.9967
+  ],
+  "bounds_min_m": [
+    -1.15,
+    -0.0283,
+    0.0
+  ],
+  "bounds_max_m": [
+    1.15,
+    0.0283,
+    0.9967
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 1988,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 994,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 294,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 1988,
+    "LOD1": 994,
+    "LOD2": 294
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN05b_HangPole"
+  ],
+  "textures": [
+    "QN05b_HangPole_Albedo.png",
+    "QN05b_HangPole_MaskURP.png",
+    "QN05b_HangPole_Normal.png",
+    "QN05b_HangPole_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN05b_HangPole_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN05b_HangPole_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN05b_HangPole_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN05b_HangPole_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN05b_HangPole.glb",
+  "fbx": "QN05b_HangPole.fbx",
+  "blend": "QN05b_HangPole.blend",
+  "reference": "art/references/QN05b/prompt.txt (shelves-vats-three-view-cand-1.png, hanging-three-view-cand-1.png, smallgoods-three-view-cand-3.png)",
+  "collision_note": "hangs above head height"
+}

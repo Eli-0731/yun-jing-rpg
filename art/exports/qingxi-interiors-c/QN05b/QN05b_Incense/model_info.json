@@ -1,0 +1,95 @@
+{
+  "asset": "QN05b_Incense",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "一束香和兩捆",
+  "note": "about 0.40 x 0.10 m, 0.35 m tall。一束細香立著（長 0.35 m，外圈一根根的香紋、頂上散開二十幾根，香腳一段染紅，中間一道紅紙箍、不寫字），旁邊兩捆躺著、一捆壓在另一捆上。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    0.368,
+    0.2342,
+    0.3613
+  ],
+  "bounds_min_m": [
+    -0.184,
+    -0.1171,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.184,
+    0.1171,
+    0.3613
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 1696,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 792,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 198,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 1696,
+    "LOD1": 792,
+    "LOD2": 198
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN05b_Incense"
+  ],
+  "textures": [
+    "QN05b_Incense_Albedo.png",
+    "QN05b_Incense_MaskURP.png",
+    "QN05b_Incense_Normal.png",
+    "QN05b_Incense_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN05b_Incense_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN05b_Incense_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN05b_Incense_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN05b_Incense_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN05b_Incense.glb",
+  "fbx": "QN05b_Incense.fbx",
+  "blend": "QN05b_Incense.blend",
+  "reference": "art/references/QN05b/prompt.txt (shelves-vats-three-view-cand-1.png, hanging-three-view-cand-1.png, smallgoods-three-view-cand-3.png)",
+  "collision_note": "a small piece on a table or shelf, never in the way"
+}

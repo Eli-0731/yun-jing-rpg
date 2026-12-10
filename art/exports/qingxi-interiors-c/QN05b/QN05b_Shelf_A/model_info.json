@@ -1,0 +1,94 @@
+{
+  "asset": "QN05b_Shelf_A",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "高竹貨架",
+  "note": "1.60 x 0.45 m, 2.00 m high。四支竹竿柱、每層前後兩根橫竿和三根托竿（兩端、中間）都用麻繩綁兩圈；四層剖竹條層板（最上一層在頂框下，竹皮朝上，中段微垂），背面交叉兩根斜撐，頂上一圈橫竿。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    1.616,
+    0.4772,
+    2.0084
+  ],
+  "bounds_min_m": [
+    -0.808,
+    -0.2327,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.808,
+    0.2445,
+    2.0084
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 20400,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 10200,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 3044,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 20400,
+    "LOD1": 10200,
+    "LOD2": 3044
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN05b_Shelf_A"
+  ],
+  "textures": [
+    "QN05b_Shelf_A_Albedo.png",
+    "QN05b_Shelf_A_MaskURP.png",
+    "QN05b_Shelf_A_Normal.png",
+    "QN05b_Shelf_A_ORM.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_resolution_px": {
+    "QN05b_Shelf_A_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN05b_Shelf_A_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN05b_Shelf_A_ORM.png": [
+      2048,
+      2048
+    ],
+    "QN05b_Shelf_A_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN05b_Shelf_A_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN05b_Shelf_A.glb",
+  "fbx": "QN05b_Shelf_A.fbx",
+  "blend": "QN05b_Shelf_A.blend",
+  "reference": "art/references/QN05b/prompt.txt (shelves-vats-three-view-cand-1.png, hanging-three-view-cand-1.png, smallgoods-three-view-cand-3.png)"
+}

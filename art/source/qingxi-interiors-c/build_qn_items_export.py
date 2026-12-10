@@ -35,6 +35,10 @@ MODULES = {
     'build_qn04c': ('QN04c', 1024, None, 'art/references/QN04c/prompt.txt (pottery-three-view-cand-4.png)'),
     'build_qn03a': ('QN03a', 2048, None, 'art/references/QN03a/prompt.txt (plankbay-three-view-cand-1.png)'),
     'build_qn04a': ('QN04a', 2048, None, 'art/references/QN04a/prompt.txt (stair-three-view-cand-1.png, upperfloor-three-view-cand-3.png)'),
+    'build_qn05a': ('QN05a', 2048, None, 'art/references/QN05a/prompt.txt (frontage-three-view-cand-3.png, grocery-scene-cand-1.png)'),
+    'build_qn05b': ('QN05b', 1024, None, 'art/references/QN05b/prompt.txt (shelves-vats-three-view-cand-1.png, hanging-three-view-cand-1.png, smallgoods-three-view-cand-3.png)'),
+    'build_qn06': ('QN06', 1024, None, 'art/references/QN06/prompt.txt (ruined-scene-cand-2.png, props-three-view-cand-1.png)'),
+    'build_qn07': ('QN07', 1024, None, 'art/references/QN07/prompt.txt (cleaned-scene-cand-1.png; props in QN06/props-three-view-cand-1.png)'),
 }
 
 
@@ -71,6 +75,7 @@ def run(mod_name, item):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     asset = f'{prefix}_{item}'
     root0, parts, dets, meta = mod.build(item)
+    size = meta.get('atlas', size)   # batch three: a big piece (a roof, a whole floor of litter) asks for 2048 in its meta
     if want_col is None:   # per item: anything standing on the floor taller than 0.3 m gets a box
         want_col = meta.get('collision', False)
     scene = bpy.context.scene
@@ -211,6 +216,9 @@ def run(mod_name, item):
     if not want_col:
         mi['collision'] = False
         mi['collision_note'] = meta.get('collision_note', 'a small piece on a table or shelf, never in the way')
+    if meta.get('double_sided'):   # single-sided leaves / blades: the material must render both faces
+        mi['double_sided'] = True
+        mi['double_sided_note'] = 'single-sided leaf and blade cards: set the material to Render Face Both (URP _Cull = Off)'
     if 'mountOffsetZ' in meta:
         mi['mountOffsetZ'] = meta['mountOffsetZ']
     if meta.get('origin_axis'):   # a spout or handle on one side: the origin stays on the body axis, model_info says where the box centre is
