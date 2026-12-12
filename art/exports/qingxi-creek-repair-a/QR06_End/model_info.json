@@ -1,0 +1,95 @@
+{
+  "name_zh": "木樁護岸 端頭（2 m，往岸上收低）",
+  "package": "docs/execution/2026-12-07/A-150h-creek-repair-states.md",
+  "slot": "A1_QingxiCreek_PileRevetment",
+  "state": "worksite (new)",
+  "size_m": {
+    "length": 2.0,
+    "pile_height_above_ground": 1.2,
+    "pile_depth_below_ground": 0.4
+  },
+  "orientation": "-Y = water side, +Y = bank side (stones), ends flat at x = ±L/2",
+  "materials": [
+    "Piles (grain along Z)",
+    "Wattle (grain along X)",
+    "Stones"
+  ],
+  "texture_resolution_px": {
+    "QR06_End_Piles_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QR06_End_Piles_Normal.png": [
+      1024,
+      1024
+    ],
+    "QR06_End_Piles_ORM.png": [
+      1024,
+      1024
+    ],
+    "QR06_End_Piles_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "QR06_End_Wattle_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QR06_End_Wattle_Normal.png": [
+      1024,
+      1024
+    ],
+    "QR06_End_Wattle_ORM.png": [
+      1024,
+      1024
+    ],
+    "QR06_End_Wattle_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "QR06_End_Stones_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QR06_End_Stones_Normal.png": [
+      1024,
+      1024
+    ],
+    "QR06_End_Stones_ORM.png": [
+      1024,
+      1024
+    ],
+    "QR06_End_Stones_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "asset": "QR06_End",
+  "version": "v001",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 6540,
+      "materials": 3
+    },
+    "LOD1": {
+      "triangles": 3270,
+      "materials": 3
+    },
+    "LOD2": {
+      "triangles": 967,
+      "materials": 3
+    }
+  },
+  "collision": {
+    "objects": [
+      "QR06_End_Collision",
+      "QR06_End_Fill_Collision"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 140
+  },
+  "sockets": [],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}
