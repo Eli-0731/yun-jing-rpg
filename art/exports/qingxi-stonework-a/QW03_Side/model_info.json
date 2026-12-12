@@ -1,0 +1,65 @@
+{
+  "name_zh": "洗衣石埠 側下（石階順著岸邊往下、搗衣石板在末端）",
+  "slot": "A1_QingxiCreek_WashingSteps",
+  "size_m": {
+    "width": 1.6,
+    "steps": 4,
+    "rise": 0.18,
+    "run": 0.34
+  },
+  "orientation": "bank at +Y, creek at -Y; steps go down towards -Y (side variant: down along -X, parallel to the bank)",
+  "package": "docs/execution/2026-12-12/A-104h-creek-stonework.md",
+  "texture_resolution_px": {
+    "QW03_Side_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QW03_Side_Normal.png": [
+      2048,
+      2048
+    ],
+    "QW03_Side_ORM.png": [
+      2048,
+      2048
+    ],
+    "QW03_Side_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "frame": {
+    "bank_top_z": 0,
+    "creek_bed_z": -0.7,
+    "water_surface_z": -0.4
+  },
+  "asset": "QW03_Side",
+  "version": "v001",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 16000,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 8000,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 2400,
+      "materials": 1
+    }
+  },
+  "collision": {
+    "objects": [
+      "QW03_Side_Collision_Steps",
+      "QW03_Side_Collision_BeatSlab"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 24
+  },
+  "sockets": [
+    "Socket_WaterSurface"
+  ],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}

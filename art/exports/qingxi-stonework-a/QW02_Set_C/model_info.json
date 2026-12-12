@@ -1,0 +1,73 @@
+{
+  "name_zh": "溪中踏腳石 C（9 塊、彎得多）",
+  "slot": "A1_QingxiCreek_SteppingStones",
+  "stones": 9,
+  "step_m": "0.55-0.7 centre to centre",
+  "size_m": {
+    "length": 5.51
+  },
+  "orientation": "crosses along X",
+  "package": "docs/execution/2026-12-12/A-104h-creek-stonework.md",
+  "texture_resolution_px": {
+    "QW02_Set_C_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QW02_Set_C_Normal.png": [
+      2048,
+      2048
+    ],
+    "QW02_Set_C_ORM.png": [
+      2048,
+      2048
+    ],
+    "QW02_Set_C_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "frame": {
+    "bank_top_z": 0,
+    "creek_bed_z": -0.7,
+    "water_surface_z": -0.4
+  },
+  "asset": "QW02_Set_C",
+  "version": "v001",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 2880,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 1440,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 432,
+      "materials": 1
+    }
+  },
+  "collision": {
+    "objects": [
+      "QW02_Set_C_Collision_0",
+      "QW02_Set_C_Collision_1",
+      "QW02_Set_C_Collision_2",
+      "QW02_Set_C_Collision_3",
+      "QW02_Set_C_Collision_4",
+      "QW02_Set_C_Collision_5",
+      "QW02_Set_C_Collision_6",
+      "QW02_Set_C_Collision_7",
+      "QW02_Set_C_Collision_8"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 356
+  },
+  "sockets": [
+    "Socket_PathA",
+    "Socket_PathB",
+    "Socket_WaterSurface"
+  ],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}

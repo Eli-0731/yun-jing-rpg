@@ -1,0 +1,69 @@
+{
+  "name_zh": "石板小橋 雙跨（5 m、中間一個石墩）",
+  "slot": "A1_QingxiCreek_SlabBridge (replaces K5 block)",
+  "size_m": {
+    "span": 5.0,
+    "width": 1.0,
+    "slab_thickness": 0.25,
+    "deck_top_z": 0.25
+  },
+  "orientation": "crosses along X; creek runs along Y",
+  "package": "docs/execution/2026-12-12/A-104h-creek-stonework.md",
+  "texture_resolution_px": {
+    "QW01_Double_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QW01_Double_Normal.png": [
+      2048,
+      2048
+    ],
+    "QW01_Double_ORM.png": [
+      2048,
+      2048
+    ],
+    "QW01_Double_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "frame": {
+    "bank_top_z": 0,
+    "creek_bed_z": -0.7,
+    "water_surface_z": -0.4
+  },
+  "asset": "QW01_Double",
+  "version": "v001",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 28000,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 14000,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 4200,
+      "materials": 1
+    }
+  },
+  "collision": {
+    "objects": [
+      "QW01_Double_Collision_Abutment-1",
+      "QW01_Double_Collision_Abutment1",
+      "QW01_Double_Collision_Pier",
+      "QW01_Double_Collision_Deck"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 48
+  },
+  "sockets": [
+    "Socket_PathA",
+    "Socket_PathB",
+    "Socket_WaterSurface"
+  ],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}

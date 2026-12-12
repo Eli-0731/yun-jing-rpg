@@ -1,0 +1,40 @@
+{
+  "name_zh": "搗衣木槌 B（方頭、短）",
+  "package": "docs/execution/2026-12-12/A-104h-creek-stonework.md",
+  "size_m": {
+    "length": 0.42
+  },
+  "texture_resolution_px": {
+    "QW03_Mallet_B_*.png": [
+      512,
+      512
+    ]
+  },
+  "asset": "QW03_Mallet_B",
+  "version": "v001",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 256,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 128,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 38,
+      "materials": 1
+    }
+  },
+  "collision": {
+    "objects": [
+      "QW03_Mallet_B_Collision"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 40
+  },
+  "sockets": [],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}
