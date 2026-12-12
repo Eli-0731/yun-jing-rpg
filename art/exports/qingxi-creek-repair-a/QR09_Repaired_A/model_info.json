@@ -1,0 +1,77 @@
+{
+  "name_zh": "修好的水渠 A（左牆中間補了一片新石、白灰縫）",
+  "package": "docs/execution/2026-12-07/A-150h-creek-repair-states.md",
+  "slot": "A1_QingxiCreek_RepairedChannel",
+  "state": "repaired",
+  "interface": {
+    "same_as": "QS04_Straight",
+    "inner_width_m": 1.0,
+    "wall_thickness_m": 0.35,
+    "segment_length_m": 4.0,
+    "ground_z": 0,
+    "bed_top_z": -0.45,
+    "wall_top_z": 0.15,
+    "water_surface_z": -0.15000000000000002,
+    "flow": "+X"
+  },
+  "patches": {
+    "left (+Y)": [
+      -0.6,
+      0.7,
+      -0.4,
+      -0.03000000000000001
+    ]
+  },
+  "materials": [
+    "Old (QS04 stone)",
+    "New (fresh dressed stone)",
+    "Mortar (lime)"
+  ],
+  "texture_resolution_px": {
+    "QR09_Repaired_A_Old_*.png": [
+      2048,
+      2048
+    ],
+    "QR09_Repaired_A_New_*.png": [
+      1024,
+      1024
+    ],
+    "QR09_Repaired_A_Mortar_*.png": [
+      256,
+      256
+    ]
+  },
+  "asset": "QR09_Repaired_A",
+  "version": "v001",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 17012,
+      "materials": 3
+    },
+    "LOD1": {
+      "triangles": 8504,
+      "materials": 3
+    },
+    "LOD2": {
+      "triangles": 2524,
+      "materials": 3
+    }
+  },
+  "collision": {
+    "objects": [
+      "QR09_Repaired_A_Collision_WallL",
+      "QR09_Repaired_A_Collision_WallR",
+      "QR09_Repaired_A_Collision_Bed"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 36
+  },
+  "sockets": [
+    "Socket_WaterSurface",
+    "Socket_FlowIn",
+    "Socket_FlowOut"
+  ],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}

@@ -1,0 +1,53 @@
+{
+  "name_zh": "草袋圍堰 直段（3 m、三層、0.6 m 高）",
+  "package": "docs/execution/2026-12-07/A-150h-creek-repair-states.md",
+  "slot": "A1_QingxiCreek_Cofferdam",
+  "state": "worksite",
+  "size_m": {
+    "length": 3.0,
+    "height": 0.78,
+    "base_width": 1.3
+  },
+  "bend_deg": 0.0,
+  "orientation": "runs along X, water held back on -Y",
+  "materials": [
+    "Sacks"
+  ],
+  "texture_resolution_px": {
+    "QR10_Straight_Sacks_*.png": [
+      2048,
+      2048
+    ]
+  },
+  "asset": "QR10_Straight",
+  "version": "v001",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 13000,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 6500,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1950,
+      "materials": 1
+    }
+  },
+  "detailObjects": [
+    "QR10_Straight_Detail_Straw"
+  ],
+  "detail_triangles": 9756,
+  "collision": {
+    "objects": [
+      "QR10_Straight_Collision"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 120
+  },
+  "sockets": [],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}

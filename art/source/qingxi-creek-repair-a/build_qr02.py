@@ -1,0 +1,138 @@
+# QR02 deadwood stuck in the creek (A, Johnnnny0823) - docs/execution/2026-12-07/A-150h-creek-repair-states.md batch 1.
+#   4 pieces 1.5-5 m: washed-down trunk with root plate, broken trunk, branch tangle, forked branch. Bark mostly gone, wood bleached
+#   by water, bark scraps left in the hollows; dry grass and leaves caught in forks (<ID>_Detail_Straw, shared leaf atlas).
+#   Rocks are not part of it (place QS01 stones around it). Origin: bottom centre, lowest point at z=0, long axis along X.
+#   blender -b --factory-startup -P build_qr02.py -- <kit> <common> <out> [ID ...] [--force] [--cfg=json]
+import bpy, bmesh, sys, os, math, json, random
+from mathutils import Vector, noise
+AV = sys.argv[sys.argv.index('--') + 1:]
+KIT, COM, OUT = AV[:3]; ONLY = [a for a in AV[3:] if not a.startswith('--')]; FORCE = '--force' in AV
+CFG = json.loads(next((a[6:] for a in AV if a.startswith('--cfg=')), '{}'))
+sys.path.insert(0, KIT); sys.path.insert(0, COM)
+import ct_mats as K, qs_common as Q
+PKG = 'docs/execution/2026-12-07/A-150h-creek-repair-states.md'
+BLEACH = CFG.get('bleach', ((.06, .052, .042), (.17, .15, .12), (.30, .27, .22)))
+
+
+def deadwood_mat(name):
+    m = K.old_wood(name, axis='X', cols=BLEACH, crack=1.2)
+    N, L = m.node_tree.nodes, m.node_tree.links
+    B = next(n for n in N if n.type == 'BSDF_PRINCIPLED'); src = B.inputs['Base Color'].links[0].from_socket
+    ob = N.new('ShaderNodeTexCoord').outputs['Object']
+    bark = K.mask(N, L, K.nz(N, L, 2.2, 6, .65, None, ob), CFG.get('bark', .5), CFG.get('bark', .5) + .04)              # scraps of bark left
+    c = K.mix(N, L, bark, src, K.ramp(N, L, K.nz(N, L, 30, 6, .7, None, ob), [(.4, (.025, .018, .012)), (.6, (.07, .05, .033))]))
+    oz = K.obj_z(N, L)
+    mud = K.mth(N, L, 'SUBTRACT', 1, K.mask(N, L, K.mth(N, L, 'ADD', oz, K.mth(N, L, 'MULTIPLY', K.nz(N, L, 5, 4, .6, None, ob), .05)), .03, .14))
+    c = K.mix(N, L, K.mth(N, L, 'MULTIPLY', mud, .75), c, (.07, .055, .04))                                               # silt on the underside
+    L.new(c, B.inputs['Base Color'])
+    return m
+
+
+def frame(t):
+    up = Vector((0, 0, 1)) if abs(t.z) < .9 else Vector((1, 0, 0))
+    n = t.cross(up).normalized(); b = t.cross(n).normalized(); return n, b
+
+
+def tube(bm, pts, rad, rr, seg=10, broken=(False, True), wob=.12):
+    """bmesh tube along pts with radii rad; bark-ish wobble; broken ends get a jagged splintered cap"""
+    sd = Vector((rr.uniform(0, 99), rr.uniform(0, 99), 0)); rings = []
+    for i, p in enumerate(pts):
+        t = (pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]).normalized(); n, b = frame(t); ring = []
+        for k in range(seg):
+            a = k / seg * 6.283
+            w = 1 + wob * noise.noise(sd + Vector((i * .7, k * .9, 0))) + .05 * noise.noise(sd + Vector((i * 2.3, k * 2.9, 5)))
+            ring.append(bm.verts.new(p + (n * math.cos(a) + b * math.sin(a)) * rad[i] * w))
+        rings.append(ring)
+    for i in range(len(rings) - 1):
+        for k in range(seg): bm.faces.new((rings[i][k], rings[i][(k + 1) % seg], rings[i + 1][(k + 1) % seg], rings[i + 1][k]))
+    for end, ring, sgn in ((0, rings[0], -1), (1, rings[-1], 1)):
+        p = pts[0] if end == 0 else pts[-1]; t = (pts[1] - pts[0]).normalized() if end == 0 else (pts[-1] - pts[-2]).normalized()
+        r = rad[0] if end == 0 else rad[-1]
+        if broken[end]:
+            for k, v in enumerate(ring): v.co += t * sgn * r * rr.uniform(0, 1.6)                                  # splinters
+            c = bm.verts.new(p + t * sgn * r * .4)
+        else:
+            c = bm.verts.new(p + t * sgn * r * .15)
+        for k in range(seg):
+            f = (ring[k], ring[(k + 1) % seg], c) if end == 1 else (ring[(k + 1) % seg], ring[k], c)
+            bm.faces.new(f)
+
+
+def path(p0, d, ln, n, rr, bend=.15):
+    d = d.normalized(); pts = [Vector(p0)]; side = d.cross(Vector((0, 0, 1))).normalized() if abs(d.z) < .9 else Vector((1, 0, 0))
+    ph = rr.uniform(0, 6)
+    for i in range(1, n + 1):
+        t = i / n; off = side * bend * ln * math.sin(t * 2.5 + ph) * .3 + Vector((0, 0, 1)) * bend * ln * .15 * math.sin(t * 3.1 + ph)
+        pts.append(Vector(p0) + d * ln * t + off * t)
+    return pts
+
+
+def piece(pid, P):
+    rr = random.Random(P['seed']); bm = bmesh.new(); straw = []
+    L, r0, r1 = P['L'], P['r0'], P['r1']
+    trunk = path((-L / 2, 0, r0), Vector((1, 0, P.get('rise', .06))), L, max(10, int(L / .06)), rr, bend=P.get('bend', .1))
+    n = len(trunk); rad = [r0 + (r1 - r0) * i / (n - 1) for i in range(n)]
+    tube(bm, trunk, rad, rr, seg=P.get('seg', 16), broken=(not P.get('roots'), True))
+    if P.get('roots'):                                            # root plate: stubs radiating around the base
+        for k in range(P['roots']):
+            a = k / P['roots'] * 6.283 + rr.uniform(-.3, .3)
+            d = Vector((-.35, math.cos(a), max(math.sin(a), -.12)))
+            ln = rr.uniform(.4, .9); rp = path(trunk[0] + Vector((.05, 0, 0)), d, ln, 6, rr, .25)
+            tube(bm, rp, [r0 * .45 * (1 - .8 * i / 6) for i in range(7)], rr, seg=7, broken=(False, True), wob=.2)
+    for k in range(P.get('branches', 0)):                         # side branches, broken off
+        i = rr.randint(int(n * .25), n - 3); t = (trunk[i + 1] - trunk[i]).normalized()
+        a = rr.uniform(0, 6.283); d = (t * .8 + Vector((0, math.cos(a), .35 * abs(math.sin(a)) + .05))).normalized()
+        ln = rr.uniform(.5, 1.5) * P.get('blen', 1) * CFG.get('blenk', 1.6); bp = path(trunk[i], d, ln, 7, rr, .2)
+        rb = rad[i] * rr.uniform(.3, .5); tube(bm, bp, [rb * (1 - .75 * j / 7) for j in range(8)], rr, seg=7, broken=(False, True), wob=.15)
+        straw.append(trunk[i] + d * (rad[i] + .03) + Vector((0, 0, rad[i] * .6)))
+        if ln > .9:                                               # twig on the branch
+            q = bp[4]; d2 = (d + Vector((rr.uniform(-.6, .6), rr.uniform(-.6, .6), .3))).normalized()
+            tp = path(q, d2, ln * .45, 5, rr, .2); tube(bm, tp, [rb * .5 * (1 - .8 * j / 5) for j in range(6)], rr, seg=6, wob=.15)
+    me = bpy.data.meshes.new(pid); bm.to_mesh(me); o = bpy.data.objects.new(pid, me); bpy.context.scene.collection.objects.link(o)
+    o.rotation_euler.z = P.get('rz', 0); Q.apply_all(o)
+    zs = [v.co.z for v in o.data.vertices]; z0 = min(zs)
+    for v in o.data.vertices: v.co.z -= z0 + .03                     # sits 3 cm into the gravel
+    o.data.update()
+    cz = -z0 - .03; ca, sa = math.cos(P.get('rz', 0)), math.sin(P.get('rz', 0))
+    straw = [Vector((s.x * ca - s.y * sa, s.x * sa + s.y * ca, s.z + cz)) for s in straw]
+    under = [Vector((v.co.x, v.co.y, 0)) for v in o.data.vertices if v.co.z < .03][::7]          # grass/leaves piled against the underside
+    return o, straw, under
+
+
+def build(pid, P):
+    d = os.path.join(OUT, pid)
+    if os.path.exists(os.path.join(d, f'{pid}_{Q.VER}.fbx')) and not FORCE: print('SKIP', pid); return
+    bpy.ops.wm.read_factory_settings(use_empty=True); bpy.context.scene.world = bpy.data.worlds.new('W')
+    rr = random.Random(P['seed'] + 1)
+    o, straw, under = piece(pid, P)
+    o.data.materials.append(deadwood_mat(pid + '_Proc'))
+    col = Q.collision([o], pid, faces=120)
+    tex = 2048 if P['L'] > 3 else 1024
+    Q.decimate(o, min(1, P['tris'] / Q.tris(o))); Q.uv_unwrap(o, angle=60)
+    Q.bake(o, os.path.join(d, 'Textures', pid), tex, off=(P['seed'] % 31, P['seed'] % 17, 0))
+    Ls = Q.lods(o, pid)
+    atlas = os.path.join(OUT, '_shared', 'QS_LeafAtlas.png'); os.makedirs(os.path.dirname(atlas), exist_ok=True)
+    if not os.path.exists(atlas): Q.leaf_atlas(atlas)
+    if CFG.get('straw2', 1):
+        d1 = Q.ground_detail(f'{pid}_S1', [tuple(s) for s in straw] or [(0, 0, 0)], rr, atlas, leaves=4 * len(straw), tufts=3 * max(1, len(straw)), h=.3, tuft_dry=.95)
+        d2 = Q.ground_detail(f'{pid}_S2', [tuple(u) for u in under] or [(0, 0, 0)], rr, atlas, leaves=int(12 * P['L']), tufts=2, h=.14, tuft_dry=.9)
+        det = Q.join([d1, d2], f'{pid}_Detail_Straw')
+    else:
+        pts = [tuple(s) for s in straw] + [tuple(u) for u in under]
+        det = Q.ground_detail(f'{pid}_Detail_Straw', pts or [(0, 0, 0)], rr, atlas, leaves=int(12 * P['L']), tufts=max(3, len(straw) + 2), h=.16, tuft_dry=.9)
+    info = {'name_zh': P['zh'], 'package': PKG, 'slot': 'A1_QingxiCreek_Deadwood', 'state': 'broken (dry creek stage)',
+            'size_m': {k: round(v, 2) for k, v in zip('xyz', o.dimensions)},
+            'texture_resolution_px': {f'{pid}_{s}.png': [tex, tex] for s in ('Albedo', 'Normal', 'ORM', 'MaskURP')},
+            'detail_texture': '../_shared/QS_LeafAtlas.png (Detail_Straw: dry grass caught in forks + leaves under the log)'}
+    Q.export(d, pid, info, Ls, col, details=[det], blend_dir=os.path.join(OUT, '_blend'))
+
+
+PIECES = {
+    'QR02_Trunk_Roots': dict(zh='倒木 大（5 m，帶根盤，樹皮剝落發白）', seed=2011, L=5.0, r0=.24, r1=.11, roots=7, branches=4, tris=9000, rise=.07),
+    'QR02_Trunk_Broken': dict(zh='倒木 斷幹（3.5 m，兩頭斷裂）', seed=2027, L=3.5, r0=.17, r1=.12, branches=2, blen=.7, tris=6000, rz=.4),
+    'QR02_Branch_Tangle': dict(zh='斷枝 一團（2 m，幾根枝交纏）', seed=2039, L=2.0, r0=.06, r1=.03, branches=6, blen=.9, tris=4000, seg=8, bend=.25),
+    'QR02_Branch_Fork': dict(zh='斷枝 分叉（1.5 m，Y 字）', seed=2053, L=1.5, r0=.07, r1=.035, branches=1, blen=1.2, tris=2500, seg=8, bend=.2),
+}
+for pid, P in PIECES.items():
+    if not ONLY or pid in ONLY: build(pid, P)
+print('QR02 BUILD DONE')
