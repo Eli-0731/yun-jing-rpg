@@ -1,0 +1,55 @@
+{
+  "name_zh": "低亂石牆 彎 30°（往右）",
+  "slot": "A1_QingxiVillage_LowRubbleWall",
+  "height_m": 0.7,
+  "thickness_m": 0.4,
+  "kind": "bend",
+  "bend_deg": -30.0,
+  "joins": "straight/bend/collapsed: ends at x = -2 and the far end; corner legs end at x = 2.2 and y = 2.2",
+  "texture_resolution_px": {
+    "QS06_Bend30_R_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QS06_Bend30_R_Normal.png": [
+      2048,
+      2048
+    ],
+    "QS06_Bend30_R_ORM.png": [
+      2048,
+      2048
+    ],
+    "QS06_Bend30_R_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "package": "docs/execution/2026-12-04/A-150h-stone-and-water.md",
+  "asset": "QS06_Bend30_R",
+  "version": "v001",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 9000,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 4500,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1350,
+      "materials": 1
+    }
+  },
+  "collision": {
+    "objects": [
+      "QS06_Bend30_R_Collision"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 180
+  },
+  "sockets": [],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}

@@ -1,0 +1,55 @@
+{
+  "name_zh": "低亂石牆 收尾（往端部降低）",
+  "slot": "A1_QingxiVillage_LowRubbleWall",
+  "height_m": 0.7,
+  "thickness_m": 0.4,
+  "kind": "end",
+  "bend_deg": 0.0,
+  "joins": "straight/bend/collapsed: ends at x = -2 and the far end; corner legs end at x = 2.2 and y = 2.2",
+  "texture_resolution_px": {
+    "QS06_End_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QS06_End_Normal.png": [
+      1024,
+      1024
+    ],
+    "QS06_End_ORM.png": [
+      1024,
+      1024
+    ],
+    "QS06_End_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "package": "docs/execution/2026-12-04/A-150h-stone-and-water.md",
+  "asset": "QS06_End",
+  "version": "v001",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 5000,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 2500,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 750,
+      "materials": 1
+    }
+  },
+  "collision": {
+    "objects": [
+      "QS06_End_Collision"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 180
+  },
+  "sockets": [],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}

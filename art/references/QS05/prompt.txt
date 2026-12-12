@@ -1,0 +1,8 @@
+Tool: Codex CLI image generation (no negative-prompt field, so the negative prompt follows 'Avoid:').
+Aspect: landscape 3:2 (at least 1536 px wide)
+
+中國南方山村場景物件三視圖（正面、側面、背面，正交，白底，同比例並排），寫實遊戲美術風格，白天柔和日光。舊、有使用痕跡、材質紋理清楚：木頭看得到順向木紋和裂縫，石頭看得到顆粒和崩角，植物看得到葉脈。不要文字、不要人物、不要日式。古石橋橋頭的方石柱，厚重的方形柱頭、下面一圈凹槽、柱身往下微微變寬，稜角磨圓，有崩角，花崗岩顆粒明顯，凹槽長苔；旁邊接一段石欄。  Avoid: text, people, Japanese style, sunset, orange light, cartoon, plastic
+
+
+選定：option2
+自評：方柱往上微收、柱頭大一圈有頸、柱腳一層基石；欄杆是上下橫條中間兩根小柱，接在柱側。比例最接近 0.45×0.45×1.1。不照做：蕨類（不放進模型）。

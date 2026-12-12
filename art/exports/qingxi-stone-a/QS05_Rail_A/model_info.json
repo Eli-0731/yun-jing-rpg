@@ -1,0 +1,56 @@
+{
+  "name_zh": "橋頭石欄杆 1.5 m（兩根小柱）",
+  "slot": "A1_QingxiVillage_BridgeHeadRail",
+  "size_m": {
+    "x": 1.5,
+    "y": 0.2,
+    "z": 0.83
+  },
+  "fits": "between two QS05 posts: rail ends at x = ±0.75 touch the post side faces (posts 0.45 wide, centres 1.95 m apart)",
+  "texture_resolution_px": {
+    "QS05_Rail_A_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QS05_Rail_A_Normal.png": [
+      1024,
+      1024
+    ],
+    "QS05_Rail_A_ORM.png": [
+      1024,
+      1024
+    ],
+    "QS05_Rail_A_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "package": "docs/execution/2026-12-04/A-150h-stone-and-water.md",
+  "asset": "QS05_Rail_A",
+  "version": "v001",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 2400,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 1200,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 360,
+      "materials": 1
+    }
+  },
+  "collision": {
+    "objects": [
+      "QS05_Rail_A_Collision_Body"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 12
+  },
+  "sockets": [],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}
