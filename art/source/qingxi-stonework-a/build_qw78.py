@@ -1,0 +1,163 @@
+# QW07 stone roller, QW08 stone trough (A, Johnnnny0823) - docs/execution/2026-12-12/A-104h-creek-stonework.md batch 3.
+#   QW07: stone drum 0.7 m long, 0.4 m diameter, straight chiselled grooves along its length. Framed (two old timber uprights on sole
+#         plates, cross rail, wooden axle; ring round the axle hole worn black) and Alone (a single roller standing on end against a wall).
+#   QW08: one block hollowed out, 1.5 x 0.5 x 0.5 m; inner walls with a scale line and green below it; rim worn round.
+#         Full (sample), Cracked (a crack across one wall, the ground under it wet), Spout (a notch cut in one end to let water out).
+#   blender -b --factory-startup -P build_qw78.py -- <kit> <common> <out> [ID ...] [--force] [--cfg=json]
+import bpy, bmesh, sys, os, math, json, random
+from mathutils import Vector, noise
+AV = sys.argv[sys.argv.index('--') + 1:]
+KIT, COM, OUT = AV[:3]; ONLY = [a for a in AV[3:] if not a.startswith('--')]; FORCE = '--force' in AV
+CFG = json.loads(next((a[6:] for a in AV if a.startswith('--cfg=')), '{}'))
+sys.path.insert(0, KIT); sys.path.insert(0, COM)
+import ct_mats as K, qs_common as Q
+src = open(os.path.join(COM, 'build_qr0708.py'), encoding='utf-8').read()
+NEW_STONE = None
+exec(src[src.index('def mesh_of('):src.index('def rammer_stone(')])          # mesh_of, iron_mat, bake_group ...
+PKG = 'docs/execution/2026-12-12/A-104h-creek-stonework.md'
+
+
+def place(o, loc, rot=(0, 0, 0)):
+    o.location = loc; o.rotation_euler = rot; Q.apply_all(o); bpy.ops.object.transform_apply(location=True); return o
+
+
+def roller_mesh(name, mat, rr, L=.7, R=.2, grooves=18):
+    bpy.ops.mesh.primitive_cylinder_add(vertices=grooves * 4, radius=R, depth=L); o = bpy.context.object; o.name = name
+    md = o.modifiers.new('b', 'BEVEL'); md.width = .025; md.segments = 2; md.limit_method = 'ANGLE'; md.angle_limit = math.radians(50)
+    bpy.context.view_layer.objects.active = o; bpy.ops.object.modifier_apply(modifier='b')
+    bm = bmesh.new(); bm.from_mesh(o.data)
+    bmesh.ops.subdivide_edges(bm, edges=[e for e in bm.edges if abs((e.verts[0].co - e.verts[1].co).normalized().z) > .95], cuts=8, use_grid_fill=False)
+    sd = rr.uniform(0, 50)
+    for v in bm.verts:
+        r = math.hypot(v.co.x, v.co.y)
+        if r > R * .8:
+            a = math.atan2(v.co.y, v.co.x); g = (a / (2 * math.pi) * grooves) % 1
+            groove = .014 * max(0, 1 - abs(g - .5) / .18)                      # V groove between ribs
+            wob = .006 * noise.noise(Vector((a * 3, v.co.z * 6, sd))) + .004 * noise.noise(v.co * 25)
+            k = (r - groove + wob) / r; v.co.x *= k; v.co.y *= k
+        else:
+            v.co.z += .004 * noise.noise(v.co * 20)
+    bm.to_mesh(o.data); bm.free(); o.data.materials.append(mat); return o
+
+
+def roller_stone_mat(name):
+    m = Q.work_stone(name, moss=CFG.get('moss7', .5), reach=.06)
+    N, L = m.node_tree.nodes, m.node_tree.links; B = next(n for n in N if n.type == 'BSDF_PRINCIPLED')
+    ob = N.new('ShaderNodeTexCoord').outputs['Object']; sp = N.new('ShaderNodeSeparateXYZ'); L.new(ob, sp.inputs[0])
+    rad = K.mth(N, L, 'SQRT', K.mth(N, L, 'ADD', K.mth(N, L, 'MULTIPLY', sp.outputs['X'], sp.outputs['X']), K.mth(N, L, 'MULTIPLY', sp.outputs['Y'], sp.outputs['Y'])))
+    hole = K.mth(N, L, 'SUBTRACT', 1, K.mask(N, L, rad, .035, .07))                 # axle ring worn black on the end faces
+    c = B.inputs['Base Color'].links[0].from_socket
+    L.new(K.mix(N, L, K.mth(N, L, 'MULTIPLY', hole, .9), c, (.02, .018, .016)), B.inputs['Base Color']); return m
+
+
+def roller(pid, P, d):
+    rr = random.Random(P['seed']); sm = roller_stone_mat(pid + '_StoneProc'); parts = {}
+    st = roller_mesh(pid + '_Roller', sm, rr)
+    K.set_tv(st, [.5] * len(st.data.vertices))
+    if P.get('framed'):
+        wm = K.old_wood(pid + '_WoodProc', axis='Z', cols=CFG.get('wood7', ((.05, .042, .033), (.13, .11, .085), (.22, .19, .15))), crack=1.0)
+        hz = .62                                                              # axle height
+        place(st, (0, 0, hz), (0, math.pi / 2, 0))
+        wood = []
+        for sx in (-1, 1):
+            x = sx * (.35 + .07)
+            wood.append(place(K.hewn_box(f'{pid}_Post{sx}', (0, 0, 0), (.11, .16, .9), wm, wob=.7), (x, 0, .45)))
+            wood.append(place(K.hewn_box(f'{pid}_Sole{sx}', (0, 0, 0), (.13, .62, .1), wm, wob=.7), (x, 0, .05)))
+            for sy in (-1, 1):                                                # braces
+                wood.append(place(K.hewn_box(f'{pid}_Br{sx}{sy}', (0, 0, 0), (.06, .06, .36), wm, wob=.6), (x, sy * .15, .2), (sy * math.radians(35), 0, 0)))
+            wood.append(place(K.hewn_box(f'{pid}_Peg{sx}', (0, 0, 0), (.05, .05, .07), wm, wob=.3), (x, 0, .93)))
+        wood.append(place(K.hewn_box(pid + '_Rail', (0, 0, 0), (1.0, .1, .1), wm, wob=.7), (0, 0, .3)))
+        bm = bmesh.new()
+        bmesh.ops.create_cone(bm, cap_ends=True, segments=12, radius1=.03, radius2=.03, depth=1.0)
+        for v in bm.verts: v.co = Vector((v.co.z, v.co.y, v.co.x + hz))
+        wood.append(mesh_of(bm, pid + '_Axle', wm))
+        for w in wood: w.data.materials.clear(); w.data.materials.append(wm)
+        col = Q.collision(None, pid, hulls=[[st], wood], faces=60)
+        parts = [bake_group([st], pid, 'Stone', 1024, 4000, d, P['seed']), bake_group(wood, pid, 'Wood', 1024, 2500, d, P['seed'])]
+        size = {'roller_length': .7, 'roller_diameter': .4, 'frame_length': 1.0, 'frame_height': .98}
+    else:
+        place(st, (0, 0, .35), (rr.uniform(-.06, .06), math.radians(P.get('lean', 8)), 0))      # standing on end, leaning back against a wall at +X
+        col = Q.collision([st], pid, faces=60)
+        parts = [bake_group([st], pid, 'Stone', 1024, 4000, d, P['seed'])]
+        size = {'roller_length': .7, 'roller_diameter': .4, 'leans_towards': '+X (put a wall there)'}
+    o = Q.join(parts, pid); Ls = Q.lods(o, pid)
+    Q.export(d, pid, {'name_zh': P['zh'], 'package': PKG, 'slot': 'A1_QingxiVillage_ThreshingFloor', 'size_m': size,
+                      'materials': ['Stone', 'Wood'] if P.get('framed') else ['Stone'],
+                      'texture_resolution_px': {f'{pid}_Stone_*.png': [1024, 1024]} | ({f'{pid}_Wood_*.png': [1024, 1024]} if P.get('framed') else {})},
+             Ls, col, blend_dir=os.path.join(OUT, '_blend'))
+
+
+def trough_mat(name, scale_z):
+    m = Q.work_stone(name, moss=CFG.get('moss8', .6), reach=.2)
+    N, L = m.node_tree.nodes, m.node_tree.links; B = next(n for n in N if n.type == 'BSDF_PRINCIPLED')
+    at = N.new('ShaderNodeAttribute'); at.attribute_name = 'Inner'; at.attribute_type = 'GEOMETRY'
+    oz = K.obj_z(N, L); wob = K.mth(N, L, 'MULTIPLY', K.nz(N, L, 8, 3, .5), .015)
+    zz = K.mth(N, L, 'ADD', oz, wob)
+    line = K.mth(N, L, 'MULTIPLY', K.mth(N, L, 'SUBTRACT', K.mask(N, L, zz, scale_z - .03, scale_z - .015), K.mask(N, L, zz, scale_z + .005, scale_z + .02)), at.outputs['Fac'])
+    below = K.mth(N, L, 'MULTIPLY', K.mth(N, L, 'SUBTRACT', 1, K.mask(N, L, zz, scale_z - .04, scale_z - .02)), at.outputs['Fac'])
+    c = B.inputs['Base Color'].links[0].from_socket
+    c = K.mix(N, L, K.mth(N, L, 'MULTIPLY', below, .85), c, (.035, .055, .028))          # green slime under the water line
+    c = K.mix(N, L, K.mth(N, L, 'MULTIPLY', line, .9), c, (.36, .34, .3))                # pale scale line
+    L.new(c, B.inputs['Base Color'])
+    r = B.inputs['Roughness'].links[0].from_socket if B.inputs['Roughness'].links else B.inputs['Roughness'].default_value
+    L.new(K.mth(N, L, 'SUBTRACT', r, K.mth(N, L, 'MULTIPLY', below, .35)), B.inputs['Roughness']); return m
+
+
+def trough(pid, P, d):
+    rr = random.Random(P['seed']); Lx, Wy, Hz = P.get('L', 1.5), .5, .5; wall, floor = .08, .1; sz = Hz * .68
+    mat = trough_mat(pid + '_Proc', sz)
+    o = K.cut_stone(pid + '_Block', (Lx, Wy, Hz), mat, seed=rr.randint(1, 999), chip=CFG.get('chip8', .6), res=.025)
+    place(o, (0, 0, Hz / 2))
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, floor + Hz)); cav = bpy.context.object; cav.scale = (Lx - 2 * wall, Wy - 2 * wall, 2 * Hz)
+    bv = cav.modifiers.new('b', 'BEVEL'); bv.width = .05; bv.segments = 4; bpy.context.view_layer.objects.active = cav; bpy.ops.object.modifier_apply(modifier='b')
+    cuts = [cav]
+    if P.get('spout'):
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(Lx / 2, 0, Hz - .03)); n_ = bpy.context.object; n_.scale = (.3, .09, .1); cuts.append(n_)
+    if P.get('crack'):
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(.25, -Wy / 2 + wall / 2, Hz / 2 + .05)); c_ = bpy.context.object; c_.scale = (.006, wall * 3, Hz * 1.1)
+        c_.rotation_euler = (0, math.radians(12), math.radians(6)); cuts.append(c_)
+    for c in cuts:
+        md = o.modifiers.new('x', 'BOOLEAN'); md.operation = 'DIFFERENCE'; md.object = c; md.solver = 'EXACT'
+        bpy.context.view_layer.objects.active = o; bpy.ops.object.modifier_apply(modifier='x'); bpy.data.objects.remove(c)
+    for v in o.data.vertices:                                                 # rim worn round: pull top edge verts down a touch
+        if v.co.z > Hz - .02: v.co.z -= .01 * (1 + noise.noise(v.co * 10))
+    o.data.update()
+    a = o.data.attributes.new('Inner', 'FLOAT', 'POINT')
+    for i, v in enumerate(o.data.vertices):
+        a.data[i].value = 1.0 if (abs(v.co.x) < Lx / 2 - wall + .01 and abs(v.co.y) < Wy / 2 - wall + .01 and v.co.z > floor - .01) else 0.0
+    K.set_tv(o, [.5] * len(o.data.vertices)); parts = [o]
+    if P.get('crack'):                                                        # wet ground patch below the crack
+        bm = bmesh.new(); bmesh.ops.create_circle(bm, cap_ends=True, segments=24, radius=1)
+        for v in bm.verts:
+            ang = math.atan2(v.co.y, v.co.x); r = .3 + .1 * noise.noise(Vector((ang * 2, 0, 3)))
+            v.co = Vector((.25 + v.co.x * r * 1.2, -Wy / 2 - .22 + v.co.y * r * .8, .004))
+        wmud = bpy.data.materials.new(pid + '_WetProc'); N2, L2, B2 = K.nodes(wmud)
+        L2.new(K.ramp(N2, L2, K.nz(N2, L2, 9, 5, .6), [(.3, (.035, .028, .02)), (.7, (.07, .055, .04))]), B2.inputs['Base Color']); B2.inputs['Roughness'].default_value = .4
+        wet = mesh_of(bm, pid + '_Wet', wmud)
+    col = Q.collision([o], pid, faces=80)
+    o.data.materials.clear(); o.data.materials.append(mat)
+    Q.decimate(o, min(1, 6000 / Q.tris(o))); Q.uv_unwrap(o, margin=.004, angle=55)
+    Q.bake(o, os.path.join(d, 'Textures', pid), 1024, off=(P['seed'] % 37, 3, 0))
+    if P.get('crack'): o = Q.join([o, bake_group([wet], pid, 'Wet', 256, 200, d, P['seed'])], pid)
+    oo = o; Ls = Q.lods(oo, pid)
+    Q.export(d, pid, {'name_zh': P['zh'], 'package': PKG, 'slot': 'A1_QingxiVillage_StoneTrough', 'size_m': {'length': Lx, 'width': Wy, 'height': Hz, 'wall': wall},
+                      'water_line_z': round(sz, 2), 'note': 'no water mesh; add the shared water material at water_line_z if needed',
+                      'texture_resolution_px': {f'{pid}_{s}.png': [1024, 1024] for s in ('Albedo', 'Normal', 'ORM', 'MaskURP')}},
+             Ls, col, sockets=[Q.socket('Socket_WaterSurface', (0, 0, sz))], blend_dir=os.path.join(OUT, '_blend'))
+
+
+PIECES = {
+    'QW07_Framed': (roller, dict(zh='石滾（裝在兩根舊木頭的木框裡、木軸）', seed=7011, framed=True)),
+    'QW07_Alone': (roller, dict(zh='石滾 單獨一顆（立著靠牆）', seed=7027)),
+    'QW08_Full': (trough, dict(zh='石水槽 完整（1.5 m）', seed=8011)),
+    'QW08_Cracked': (trough, dict(zh='石水槽 裂一道縫（縫下地面濕）', seed=8027, crack=True, L=1.4)),
+    'QW08_Spout': (trough, dict(zh='石水槽 一端有出水口（1.7 m）', seed=8039, spout=True, L=1.7)),
+}
+
+for pid, (fn, P) in PIECES.items():
+    if ONLY and pid not in ONLY: continue
+    d = os.path.join(OUT, pid)
+    if os.path.exists(os.path.join(d, f'{pid}_{Q.VER}.fbx')) and not FORCE: print('SKIP', pid); continue
+    bpy.ops.wm.read_factory_settings(use_empty=True); bpy.context.scene.world = bpy.data.worlds.new('W')
+    fn(pid, P, d)
+print('QW78 BUILD DONE')

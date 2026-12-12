@@ -1,0 +1,53 @@
+{
+  "name_zh": "石滾（裝在兩根舊木頭的木框裡、木軸）",
+  "package": "docs/execution/2026-12-12/A-104h-creek-stonework.md",
+  "slot": "A1_QingxiVillage_ThreshingFloor",
+  "size_m": {
+    "roller_length": 0.7,
+    "roller_diameter": 0.4,
+    "frame_length": 1.0,
+    "frame_height": 0.98
+  },
+  "materials": [
+    "Stone",
+    "Wood"
+  ],
+  "texture_resolution_px": {
+    "QW07_Framed_Stone_*.png": [
+      1024,
+      1024
+    ],
+    "QW07_Framed_Wood_*.png": [
+      1024,
+      1024
+    ]
+  },
+  "asset": "QW07_Framed",
+  "version": "v001",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 3500,
+      "materials": 2
+    },
+    "LOD1": {
+      "triangles": 1750,
+      "materials": 2
+    },
+    "LOD2": {
+      "triangles": 524,
+      "materials": 2
+    }
+  },
+  "collision": {
+    "objects": [
+      "QW07_Framed_Collision_0",
+      "QW07_Framed_Collision_1"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 118
+  },
+  "sockets": [],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}

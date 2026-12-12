@@ -1,0 +1,60 @@
+{
+  "name_zh": "石水槽 一端有出水口（1.7 m）",
+  "package": "docs/execution/2026-12-12/A-104h-creek-stonework.md",
+  "slot": "A1_QingxiVillage_StoneTrough",
+  "size_m": {
+    "length": 1.7,
+    "width": 0.5,
+    "height": 0.5,
+    "wall": 0.08
+  },
+  "water_line_z": 0.34,
+  "note": "no water mesh; add the shared water material at water_line_z if needed",
+  "texture_resolution_px": {
+    "QW08_Spout_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QW08_Spout_Normal.png": [
+      1024,
+      1024
+    ],
+    "QW08_Spout_ORM.png": [
+      1024,
+      1024
+    ],
+    "QW08_Spout_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "asset": "QW08_Spout",
+  "version": "v001",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 5997,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 2998,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 898,
+      "materials": 1
+    }
+  },
+  "collision": {
+    "objects": [
+      "QW08_Spout_Collision"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 80
+  },
+  "sockets": [
+    "Socket_WaterSurface"
+  ],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}

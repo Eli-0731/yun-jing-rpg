@@ -1,0 +1,55 @@
+| 項目 | 內容 |
+|---|---|
+| 誰做的 | A（Johnnnny0823） |
+| 工作包 | docs/execution/2026-12-12/A-104h-creek-stonework.md 第三批（共同標準 00-共同標準.md；做法 docs/standards/material-kit/核心組的做法細節.md） |
+| ID | QW07 石滾（2）、QW08 石水槽（3，樣品：完整） |
+| 分支／PR | art/a-1212-qw-village-stone ／ draft PR（未開） |
+| 版本 | v001 |
+| 狀態 | Exported ／ Visually Verified（Blender 驗收渲染）／ Imported：未驗 ／ In-game Verified：未驗 |
+| 素材來源 | 原創；程序建模（Blender 5.2），材質用 material-kit `ct_mats.py`；三視圖在 `art/references/<ID>/`（Codex CLI 生成，選定的 option 寫在 prompt.txt） |
+
+# QW07 石滾、QW08 石水槽
+
+## QW07 石滾（三視圖 option4）
+
+- 石滾：長 0.7 m、直徑 0.4 m，表面一圈 18 道鑿出來的直槽。兩端軸孔周圍一圈磨黑。
+- **有木框**：
+  - 兩根舊木頭立柱站在底木上，斜撐，下面一根橫木相連。
+  - 木軸穿過石滾，軸心高 0.62 m。
+- **單獨一顆**：立著，往 +X 靠，擺的時候那邊要有牆。
+
+## QW08 石水槽（三視圖 option1）
+
+- 一整塊石頭鑿空，1.5 × 0.5 × 0.5 m，壁厚 8 cm。槽口邊緣被磨圓。
+- 內壁：
+  - 有一道淺色水垢線（`water_line_z` = 0.34 m）。
+  - 水垢線以下是青苔，顏色比較深、比較濕。
+- 不含水面網格。要水的話，在 `Socket_WaterSurface` 的高度放共用水材質。
+- 三款：
+  - **完整（樣品）**。
+  - **裂一道縫**：1.4 m，裂縫下面的地面是濕的。
+  - **出水口**：1.7 m，一端鑿了缺口。
+
+| 輪 | 改的東西 | 結果 |
+|---|---|---|
+| r1 | 基準 | 石滾的木框太新、太白；水槽口崩得太碎；裂縫下的濕地用了槽內的青苔色，綠綠的 |
+| r2 | 木框顏色壓暗；槽口的崩角強度 1.4→0.6；濕地改成深褐色濕泥，獨立貼圖 | 槽口變圓了，濕地像漏出來的水 |
+| r3 | 槽口的苔減少（1.0→0.6） | 定稿 |
+
+**跟參考圖還有的差距**：
+- 木框在驗收光下還是偏淺。
+- 水槽沒有水面。
+
+## 規格
+
+| ID | 名稱 | 三角形 LOD0/1/2 | 貼圖 px |
+|---|---|---|---|
+| QW07_Alone | 石滾 單獨一顆（立著靠牆） | 2012/1006/300 | 1024 |
+| QW07_Framed | 石滾（裝在兩根舊木頭的木框裡、木軸） | 3500/1750/524 | 1024 |
+| QW08_Cracked | 石水槽 裂一道縫（縫下地面濕） | 6018/3008/902 | 1024 |
+| QW08_Full | 石水槽 完整（1.5 m） | 6000/3000/900 | 1024 |
+| QW08_Spout | 石水槽 一端有出水口（1.7 m） | 5997/2998/898 | 1024 |
+
+- 每組貼圖都有 Albedo、Normal、ORM（R=AO、G=粗糙、B=金屬）、MaskURP（R=金屬、G=AO、A=光滑）。
+- 草、落葉放在 `<ID>_Detail_Grass`，用共用圖集 `_shared/QS_LeafAtlas.png`。
+- 重建：`blender -b --factory-startup -P art/source/qingxi-stonework-a/build_qw78.py -- <material-kit 目錄> art/source/qingxi-stonework-a <輸出目錄> [ID ...]`

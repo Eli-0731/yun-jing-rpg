@@ -1,0 +1,60 @@
+{
+  "name_zh": "石水槽 裂一道縫（縫下地面濕）",
+  "package": "docs/execution/2026-12-12/A-104h-creek-stonework.md",
+  "slot": "A1_QingxiVillage_StoneTrough",
+  "size_m": {
+    "length": 1.4,
+    "width": 0.5,
+    "height": 0.5,
+    "wall": 0.08
+  },
+  "water_line_z": 0.34,
+  "note": "no water mesh; add the shared water material at water_line_z if needed",
+  "texture_resolution_px": {
+    "QW08_Cracked_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QW08_Cracked_Normal.png": [
+      1024,
+      1024
+    ],
+    "QW08_Cracked_ORM.png": [
+      1024,
+      1024
+    ],
+    "QW08_Cracked_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "asset": "QW08_Cracked",
+  "version": "v001",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 6018,
+      "materials": 2
+    },
+    "LOD1": {
+      "triangles": 3008,
+      "materials": 2
+    },
+    "LOD2": {
+      "triangles": 902,
+      "materials": 2
+    }
+  },
+  "collision": {
+    "objects": [
+      "QW08_Cracked_Collision"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 80
+  },
+  "sockets": [
+    "Socket_WaterSurface"
+  ],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}
