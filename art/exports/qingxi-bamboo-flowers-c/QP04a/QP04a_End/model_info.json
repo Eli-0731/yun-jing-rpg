@@ -1,0 +1,96 @@
+{
+  "asset": "QP04a_End",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "低竹籬端頭",
+  "note": "長約 2.05 m、高約 0.71 m。低竹籬端頭：x = -1 是半根接頭樁，右端一根整樁收尾，橫竹伸出樁外幾公分、斜切中空。橫竹在 z = 0.2、0.5 m；接頭是半根樁，兩段相接剛好一整根。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (ground), front facing -Y",
+  "dimensions_m": [
+    2.0534,
+    0.1561,
+    0.7106
+  ],
+  "bounds_min_m": [
+    -1.0002,
+    -0.1097,
+    0.0
+  ],
+  "bounds_max_m": [
+    1.0532,
+    0.0464,
+    0.7106
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 40698,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 20349,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 6098,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 40698,
+    "LOD1": 20349,
+    "LOD2": 6098
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QP04a_End"
+  ],
+  "textures": [
+    "QP04a_End_Albedo.png",
+    "QP04a_End_MaskURP.png",
+    "QP04a_End_Normal.png",
+    "QP04a_End_ORM.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_resolution_px": {
+    "QP04a_End_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QP04a_End_Normal.png": [
+      2048,
+      2048
+    ],
+    "QP04a_End_ORM.png": [
+      2048,
+      2048
+    ],
+    "QP04a_End_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QP04a_End_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QP04a_End.glb",
+  "fbx": "QP04a_End.fbx",
+  "blend": "QP04a_End.blend",
+  "reference": "art/references/QP04a/prompt.txt (lowfence-three-view-cand-1.png); docs/execution/2026-12-04/refs/QP04 (E2, H2)",
+  "origin_x_centre_m": 0.0265,
+  "origin_note": "原點在段的中心線（x = 0），x = -1 是接頭；右邊的收尾樁和伸出的橫竹讓外框不置中。"
+}

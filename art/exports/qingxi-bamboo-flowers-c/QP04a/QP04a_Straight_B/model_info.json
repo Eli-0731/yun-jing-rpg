@@ -1,0 +1,94 @@
+{
+  "asset": "QP04a_Straight_B",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "低竹籬直段 B",
+  "note": "長 2 m、高約 0.62–0.70 m。低竹籬直段 B：中樁是較粗的青竹、比較高，一根直條往右歪。橫竹在 z = 0.2、0.5 m；接頭是半根樁，兩段相接剛好一整根。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (ground), front facing -Y",
+  "dimensions_m": [
+    2.0006,
+    0.1563,
+    0.7031
+  ],
+  "bounds_min_m": [
+    -1.0003,
+    -0.1113,
+    0.0
+  ],
+  "bounds_max_m": [
+    1.0003,
+    0.045,
+    0.7031
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 36452,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 18226,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 5463,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 36452,
+    "LOD1": 18226,
+    "LOD2": 5463
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QP04a_Straight_B"
+  ],
+  "textures": [
+    "QP04a_Straight_B_Albedo.png",
+    "QP04a_Straight_B_MaskURP.png",
+    "QP04a_Straight_B_Normal.png",
+    "QP04a_Straight_B_ORM.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_resolution_px": {
+    "QP04a_Straight_B_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QP04a_Straight_B_Normal.png": [
+      2048,
+      2048
+    ],
+    "QP04a_Straight_B_ORM.png": [
+      2048,
+      2048
+    ],
+    "QP04a_Straight_B_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QP04a_Straight_B_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QP04a_Straight_B.glb",
+  "fbx": "QP04a_Straight_B.fbx",
+  "blend": "QP04a_Straight_B.blend",
+  "reference": "art/references/QP04a/prompt.txt (lowfence-three-view-cand-1.png); docs/execution/2026-12-04/refs/QP04 (E2, H2)"
+}

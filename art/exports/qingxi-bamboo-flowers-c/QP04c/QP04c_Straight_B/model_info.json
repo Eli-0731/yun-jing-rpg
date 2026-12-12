@@ -1,0 +1,94 @@
+{
+  "asset": "QP04c_Straight_B",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "密直竹籬直段 B",
+  "note": "長 2 m、高約 1.15–1.40 m。密直竹籬直段 B：一根往旁邊歪，兩根頂端裂開，背面的橫竹一黃一灰。背面兩道橫竹在 z = 0.35、1.0 m，大約每四根綁一次；接頭是半根較粗的竹，兩段相接剛好一整根。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (ground), front facing -Y",
+  "dimensions_m": [
+    2.0004,
+    0.1232,
+    1.4013
+  ],
+  "bounds_min_m": [
+    -1.0002,
+    -0.0751,
+    0.0
+  ],
+  "bounds_max_m": [
+    1.0002,
+    0.0481,
+    1.4013
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 60118,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 30059,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 9010,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 60118,
+    "LOD1": 30059,
+    "LOD2": 9010
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QP04c_Straight_B"
+  ],
+  "textures": [
+    "QP04c_Straight_B_Albedo.png",
+    "QP04c_Straight_B_MaskURP.png",
+    "QP04c_Straight_B_Normal.png",
+    "QP04c_Straight_B_ORM.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_resolution_px": {
+    "QP04c_Straight_B_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QP04c_Straight_B_Normal.png": [
+      2048,
+      2048
+    ],
+    "QP04c_Straight_B_ORM.png": [
+      2048,
+      2048
+    ],
+    "QP04c_Straight_B_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QP04c_Straight_B_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QP04c_Straight_B.glb",
+  "fbx": "QP04c_Straight_B.fbx",
+  "blend": "QP04c_Straight_B.blend",
+  "reference": "art/references/QP04c/prompt.txt (densefence-three-view-cand-3.png); docs/execution/2026-12-04/refs/QP04 (P3, N1)"
+}

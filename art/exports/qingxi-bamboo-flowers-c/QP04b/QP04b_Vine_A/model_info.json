@@ -1,0 +1,98 @@
+{
+  "asset": "QP04b_Vine_A",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "交叉竹籬帶豆藤 A",
+  "note": "長 2 m、高約 1.2 m。交叉竹籬帶豆藤 A：三根豆藤從左半邊的地面沿菱格竹條往上爬，到上橫竹再沿著橫竹走一段、垂下兩段藤尖，左半邊有葉、白紫小花和豆莢。橫竹在 z = 0.35、1.0 m；菱格每 2 m 重複，接頭兩段的竹條線連得上；接頭是半根柱，兩段相接剛好一整根。豆藤的葉子是單面網格（材質要雙面），頂點色和第二組 UV「Wind」同 undergrowth-c。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (ground), front facing -Y",
+  "dimensions_m": [
+    2.0235,
+    0.3503,
+    1.2791
+  ],
+  "bounds_min_m": [
+    -1.0232,
+    -0.3019,
+    0.0
+  ],
+  "bounds_max_m": [
+    1.0003,
+    0.0484,
+    1.2791
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 75102,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 37550,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 11236,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 75102,
+    "LOD1": 37550,
+    "LOD2": 11236
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QP04b_Vine_A"
+  ],
+  "textures": [
+    "QP04b_Vine_A_Albedo.png",
+    "QP04b_Vine_A_MaskURP.png",
+    "QP04b_Vine_A_Normal.png",
+    "QP04b_Vine_A_ORM.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_resolution_px": {
+    "QP04b_Vine_A_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QP04b_Vine_A_Normal.png": [
+      2048,
+      2048
+    ],
+    "QP04b_Vine_A_ORM.png": [
+      2048,
+      2048
+    ],
+    "QP04b_Vine_A_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QP04b_Vine_A_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QP04b_Vine_A.glb",
+  "fbx": "QP04b_Vine_A.fbx",
+  "blend": "QP04b_Vine_A.blend",
+  "reference": "art/references/QP04b/prompt.txt (crossfence-three-view-cand-3.png); docs/execution/2026-12-04/refs/QP04 (H3, E1)",
+  "double_sided": true,
+  "double_sided_note": "single-sided leaf and blade cards: set the material to Render Face Both (URP _Cull = Off)",
+  "wind": true,
+  "wind_note": "vertex colour COLOR_0 (RGB grey shade 0.78-1, A 1; white on the bamboo and rope) and UV2 Wind (u: wind weight, 0 on the bamboo, rope and stem foot, up to 1 at the leaf tips; v: phase) on every LOD, as undergrowth-c"
+}

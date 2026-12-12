@@ -1,0 +1,40 @@
+{
+  "asset": "QP04a_Straight_B",
+  "pass": true,
+  "checks": [
+    {
+      "check": "origin",
+      "pass": true,
+      "detail": "LOD0 z from 0.0000 to 0.7031 m, x centre -0.0000 m (floor at z = 0, x centre 0.0 by model_info)"
+    },
+    {
+      "check": "lods",
+      "pass": true,
+      "detail": "triangles LOD0/1/2 = 36452 / 18226 / 5463 (50% / 15%); objects 1 / 1 / 1"
+    },
+    {
+      "check": "collision",
+      "pass": true,
+      "detail": "['QP04a_Straight_B_Collision']"
+    },
+    {
+      "check": "scale",
+      "pass": true,
+      "detail": "all scales 1"
+    },
+    {
+      "check": "textures",
+      "pass": true,
+      "detail": "1 material(s) ['M_QP04a_Straight_B'], 4 maps each at the model_info size"
+    },
+    {
+      "check": "mesh_qa",
+      "pass": true,
+      "detail": "qa_check game profile over LOD0 (Detail_* z-fighting at 0.2 mm): 0 error(s): []"
+    }
+  ],
+  "mesh_qa_warnings": [
+    "QP04a_Straight_B_LOD0: 84 n-gons",
+    "hidden back-to-back faces: QP04a_Straight_B_LOD0 (13 pairs) - delete to save tris"
+  ]
+}

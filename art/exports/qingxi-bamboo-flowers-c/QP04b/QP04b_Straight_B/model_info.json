@@ -1,0 +1,94 @@
+{
+  "asset": "QP04b_Straight_B",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "交叉竹籬直段 B",
+  "note": "長 2 m、高約 1.2 m。交叉竹籬直段 B：比較舊，橫竹偏灰，右邊一根斜竹條斷掉、只剩下半截。橫竹在 z = 0.35、1.0 m；菱格每 2 m 重複，接頭兩段的竹條線連得上；接頭是半根柱，兩段相接剛好一整根。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (ground), front facing -Y",
+  "dimensions_m": [
+    2.0005,
+    0.1816,
+    1.2399
+  ],
+  "bounds_min_m": [
+    -1.0003,
+    -0.1332,
+    0.0
+  ],
+  "bounds_max_m": [
+    1.0002,
+    0.0484,
+    1.2399
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 52426,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 26212,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 7860,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 52426,
+    "LOD1": 26212,
+    "LOD2": 7860
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QP04b_Straight_B"
+  ],
+  "textures": [
+    "QP04b_Straight_B_Albedo.png",
+    "QP04b_Straight_B_MaskURP.png",
+    "QP04b_Straight_B_Normal.png",
+    "QP04b_Straight_B_ORM.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_resolution_px": {
+    "QP04b_Straight_B_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QP04b_Straight_B_Normal.png": [
+      2048,
+      2048
+    ],
+    "QP04b_Straight_B_ORM.png": [
+      2048,
+      2048
+    ],
+    "QP04b_Straight_B_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QP04b_Straight_B_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QP04b_Straight_B.glb",
+  "fbx": "QP04b_Straight_B.fbx",
+  "blend": "QP04b_Straight_B.blend",
+  "reference": "art/references/QP04b/prompt.txt (crossfence-three-view-cand-3.png); docs/execution/2026-12-04/refs/QP04 (H3, E1)"
+}
