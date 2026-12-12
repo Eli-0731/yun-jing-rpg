@@ -1,0 +1,65 @@
+{
+  "name_zh": "下水石階 頂端接路（上面一片鋪石接 QW05 小徑）",
+  "slot": "A1_QingxiCreek_BankSteps",
+  "size_m": {
+    "width": 1.2,
+    "rise": 0.18,
+    "run": 0.32,
+    "steps": 3
+  },
+  "orientation": "top at y = 0 / z = 0, going down towards -Y",
+  "cheeks": "match QS06 low wall",
+  "package": "docs/execution/2026-12-12/A-104h-creek-stonework.md",
+  "texture_resolution_px": {
+    "QW04_Top_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QW04_Top_Normal.png": [
+      2048,
+      2048
+    ],
+    "QW04_Top_ORM.png": [
+      2048,
+      2048
+    ],
+    "QW04_Top_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "asset": "QW04_Top",
+  "version": "v001",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 12000,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 6000,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1800,
+      "materials": 1
+    }
+  },
+  "detailObjects": [
+    "QW04_Top_Detail_Grass"
+  ],
+  "detail_triangles": 1412,
+  "collision": {
+    "objects": [
+      "QW04_Top_Collision_Ramp"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 12
+  },
+  "sockets": [
+    "Socket_Top",
+    "Socket_Bottom"
+  ],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}
