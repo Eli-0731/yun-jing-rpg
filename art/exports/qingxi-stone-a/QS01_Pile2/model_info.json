@@ -1,0 +1,45 @@
+{
+  "asset": "QS01_Pile2",
+  "version": "v001",
+  "name_zh": "石堆二（兩中石夾著大石，小石在前排一線）",
+  "type": "layout of QS01 stones (one large, two medium, three small)",
+  "members": [
+    {
+      "stone": "QS01_L2",
+      "x": 0,
+      "y": 0,
+      "rotZ_deg": 30
+    },
+    {
+      "stone": "QS01_M3",
+      "x": -1.45,
+      "y": -0.2,
+      "rotZ_deg": -10
+    },
+    {
+      "stone": "QS01_M4",
+      "x": 1.5,
+      "y": -0.15,
+      "rotZ_deg": 60
+    },
+    {
+      "stone": "QS01_S4",
+      "x": -0.6,
+      "y": 1.15,
+      "rotZ_deg": 20
+    },
+    {
+      "stone": "QS01_S5",
+      "x": 0.55,
+      "y": 1.2,
+      "rotZ_deg": -35
+    },
+    {
+      "stone": "QS01_S1",
+      "x": 1.6,
+      "y": 1.0,
+      "rotZ_deg": 140
+    }
+  ],
+  "note": "Same meshes and textures as the single stones; in Unity prefer building the pile prefab from the single-stone prefabs with these offsets."
+}

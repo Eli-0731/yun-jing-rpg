@@ -1,0 +1,57 @@
+{
+  "asset": "QS01_M3",
+  "version": "v001",
+  "name_zh": "溪岸大石 中三（尖頂）",
+  "package": "docs/execution/2026-12-04/A-150h-stone-and-water.md",
+  "author": "A (Johnnnny0823)",
+  "slot": "A1_QingxiVillage_CreekStone",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "size_m": {
+    "x": 1.008,
+    "y": 0.924,
+    "above_ground": 0.949,
+    "below_ground": 0.3
+  },
+  "waterline_z_m": 0.3,
+  "sockets": [
+    "Socket_Waterline"
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 3500,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 1750,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 524,
+      "materials": 1
+    }
+  },
+  "collision": {
+    "object": "QS01_M3_Collision",
+    "type": "convex MeshCollider",
+    "triangles": 180
+  },
+  "texture_resolution_px": {
+    "QS01_M3_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QS01_M3_Normal.png": [
+      1024,
+      1024
+    ],
+    "QS01_M3_ORM.png": [
+      1024,
+      1024
+    ],
+    "QS01_M3_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: mark as Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}
