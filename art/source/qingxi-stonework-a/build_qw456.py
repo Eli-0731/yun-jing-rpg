@@ -189,19 +189,26 @@ def rwall(pid, P, d):
     def course_run(x0, x1, zb, H_, y_face, rz=0):
         z = zb
         while z < zb + H_ - .05:
-            h = min(rr.uniform(.28, .42), zb + H_ - z); x = x0 - rr.uniform(0, .2)
+            h = min(rr.uniform(*CFG.get('hcourse', (.22, .46))), zb + H_ - z); x = x0 - rr.uniform(0, .2)
             while x < x1 - .05:
-                ln = rr.uniform(.4, .75); a, b = max(x0, x), min(x1, x + ln); x += ln
+                ln = rr.uniform(*CFG.get('lstone', (.3, .85))); a, b = max(x0, x), min(x1, x + ln); x += ln
                 if b - a < .12: continue
                 st = K.cut_stone(f'{pid}_S{len(parts)}', (b - a - .02, .5, h - .02), mat, seed=rr.randint(1, 999), chip=rr.uniform(1.6, 2.4), res=.04)
                 for v in st.data.vertices: v.co += v.co.normalized() * .015 * noise.noise(v.co * 4 + Vector((len(parts), 0, 0)))
                 st.data.update()
-                yb = y_face + .25 + (z - zb + h / 2) * math.tan(bat) + rr.uniform(-.02, .02)
+                yb = y_face + .25 + (z - zb + h / 2) * math.tan(bat) + rr.uniform(-CFG.get('proud', .04), CFG.get('proud', .04))
                 c = Vector(((a + b) / 2, yb, z + h / 2))
                 if rz: c = Vector((-yb + y_face * 0, (a + b) / 2, z + h / 2))
-                st.location = c; st.rotation_euler = (bat * (1 if not rz else 0), (-bat if rz else 0), rz + rr.uniform(-.025, .025))
+                st.location = c; st.rotation_euler = (bat * (1 if not rz else 0), (-bat if rz else 0), rz + rr.uniform(-.05, .05))
+                st.rotation_euler.y += rr.uniform(-.04, .04)
                 Q.apply_all(st); bpy.ops.object.transform_apply(location=True); set_tv_obj(st, rr.random()); parts.append(st)
             z += h
+        # hidden core behind every run so the joints read dark instead of letting light through
+        cy = y_face + .6 + H_ * math.tan(bat) / 2
+        core = K.cut_stone(f'{pid}_Core{len(parts)}', (x1 - x0 + .03, .45, H_), mat, seed=3, chip=0, res=.5)
+        cc = ((x0 + x1) / 2, cy) if not rz else (-cy, (x0 + x1) / 2)
+        core.location = (cc[0], cc[1], zb + H_ / 2); core.rotation_euler = (bat if not rz else 0, -bat if rz else 0, rz)
+        Q.apply_all(core); bpy.ops.object.transform_apply(location=True); set_tv_obj(core, .05); parts.append(core)
     if P.get('corner'):
         course_run(-Lx / 2, 0, -.2, H + .2, 0); course_run(0, Lx / 2, -.2, H + .2, 0, rz=math.pi / 2)
         for i in range(30): tops.append((rr.uniform(-Lx / 2, 0), rr.uniform(.4, .7), H)); tops.append((rr.uniform(-.7, -.4), rr.uniform(0, Lx / 2), H))
@@ -218,9 +225,6 @@ def rwall(pid, P, d):
         else:
             course_run(-Lx / 2, Lx / 2, -.2, H + .2, 0)
             for i in range(40): tops.append((rr.uniform(-Lx / 2, Lx / 2), rr.uniform(.4, .75), H))
-    core = K.cut_stone(pid + '_Core', (Lx - .02, .5, H + .2), mat, seed=3, chip=0, res=.5)
-    if not (P.get('corner') or P.get('stepped') or P.get('end')): parts.append(place(core, (0, .55 + H * math.tan(bat) / 2, H / 2 - .1))); set_tv_obj(core, .05)
-    else: bpy.data.objects.remove(core)
     # earth cap on top (behind the face) so the grass has something to sit on
     soil = K.cut_stone(pid + '_Soil', (Lx, .7, .1), mat, seed=3, chip=.4, res=.08); parts.append(place(soil, (0, .4 + H * math.tan(bat), H - .02))); set_tv_obj(soil, 0)
     if P.get('corner') or P.get('stepped') or P.get('end'): bpy.data.objects.remove(parts.pop())

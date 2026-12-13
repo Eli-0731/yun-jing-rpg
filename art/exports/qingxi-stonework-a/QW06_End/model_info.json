@@ -36,18 +36,18 @@
       "materials": 1
     },
     "LOD1": {
-      "triangles": 8000,
+      "triangles": 7999,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 2400,
+      "triangles": 2399,
       "materials": 1
     }
   },
   "detailObjects": [
     "QW06_End_Detail_Grass"
   ],
-  "detail_triangles": 13800,
+  "detail_triangles": 14088,
   "collision": {
     "objects": [
       "QW06_End_Collision_Wall"
