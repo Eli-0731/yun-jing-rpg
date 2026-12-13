@@ -1,0 +1,94 @@
+{
+  "asset": "QP04b_Straight_A",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "交叉竹籬直段 A",
+  "note": "長 2 m、高約 1.2 m。交叉竹籬直段 A：中柱黃竹，菱格完整。橫竹在 z = 0.35、1.0 m；菱格每 2 m 重複，接頭兩段的竹條線連得上；接頭是半根柱，兩段相接剛好一整根。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (ground), front facing -Y",
+  "dimensions_m": [
+    2.0005,
+    0.182,
+    1.2399
+  ],
+  "bounds_min_m": [
+    -1.0003,
+    -0.1336,
+    0.0
+  ],
+  "bounds_max_m": [
+    1.0002,
+    0.0484,
+    1.2399
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 52982,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 26490,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 7942,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 52982,
+    "LOD1": 26490,
+    "LOD2": 7942
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QP04b_Straight_A"
+  ],
+  "textures": [
+    "QP04b_Straight_A_Albedo.png",
+    "QP04b_Straight_A_MaskURP.png",
+    "QP04b_Straight_A_Normal.png",
+    "QP04b_Straight_A_ORM.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_resolution_px": {
+    "QP04b_Straight_A_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QP04b_Straight_A_Normal.png": [
+      2048,
+      2048
+    ],
+    "QP04b_Straight_A_ORM.png": [
+      2048,
+      2048
+    ],
+    "QP04b_Straight_A_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QP04b_Straight_A_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QP04b_Straight_A.glb",
+  "fbx": "QP04b_Straight_A.fbx",
+  "blend": "QP04b_Straight_A.blend",
+  "reference": "art/references/QP04b/prompt.txt (crossfence-three-view-cand-3.png); docs/execution/2026-12-04/refs/QP04 (H3, E1)"
+}

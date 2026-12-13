@@ -1,0 +1,96 @@
+{
+  "asset": "QP07_Rope_A",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "樁間麻繩 A",
+  "note": "長 1.88 m（兩樁中心距 2 m）、繩徑 1.2 cm。樁間麻繩 A：繩子微微垂 7.5 cm。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "centre of the rope at its lowest point, z = 0; place at z = mountOffsetZ so both ends sit at 0.80 m on the stake wraps",
+  "dimensions_m": [
+    1.8817,
+    0.0154,
+    0.0858
+  ],
+  "bounds_min_m": [
+    -0.9408,
+    -0.0063,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.9409,
+    0.0091,
+    0.0858
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 684,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 342,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 102,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 684,
+    "LOD1": 342,
+    "LOD2": 102
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QP07_Rope_A"
+  ],
+  "textures": [
+    "QP07_Rope_A_Albedo.png",
+    "QP07_Rope_A_MaskURP.png",
+    "QP07_Rope_A_Normal.png",
+    "QP07_Rope_A_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QP07_Rope_A_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QP07_Rope_A_Normal.png": [
+      1024,
+      1024
+    ],
+    "QP07_Rope_A_ORM.png": [
+      1024,
+      1024
+    ],
+    "QP07_Rope_A_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QP07_Rope_A.glb",
+  "fbx": "QP07_Rope_A.fbx",
+  "blend": "QP07_Rope_A.blend",
+  "reference": "art/references/QP07/prompt.txt (stakes-three-view-cand-3.png); docs/execution/2026-12-04/refs/QP07 (A1, A2)",
+  "collision_note": "a rope between two stakes, never blocks the way",
+  "mountOffsetZ": 0.725
+}
