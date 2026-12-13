@@ -98,3 +98,11 @@
 - QW06：雨痕減半。
 
 - 重建 v002 需要 Poly Haven 掃描（CC0，2k）：`mossy_rock`、`brown_mud_02`、`bark_brown_02`，放同一個資料夾（檔名 `<名稱>_diff_2k.png`、`_nor_gl_2k.png`、`_rough_2k.png`），用環境變數 `YJ_POLYHAVEN` 指過去（預設 `D:/yj-assets/polyhaven/`）。共用外觀在 `look_v2.py`；驗收場景渲染用 `scene_v2.py`，各類總表在 `art/previews/<包>/<類>/<類>_v002_scene.jpg`。
+
+## v002b（2026-12-14）審查修正
+
+依 PR 審查意見修改（檔名仍是 `_v002`，直接覆蓋）：
+
+- QW04：邊角變硬、顆粒照 QS01 花崗岩；縫裡長苔和小蕨類；最靠水的兩級明顯較暗、較濕。
+- QW05：卵石改淡灰黃；縫裡是沙土；中間常走的地方磨亮。
+- QW06：石塊更大、大小差更多，中間塞小石；牆頂一圈垂草；雨痕加深。

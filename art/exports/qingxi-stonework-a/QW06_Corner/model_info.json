@@ -32,22 +32,22 @@
   "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 16000,
+      "triangles": 15998,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 8000,
+      "triangles": 7998,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 2400,
+      "triangles": 2398,
       "materials": 1
     }
   },
   "detailObjects": [
     "QW06_Corner_Detail_Grass"
   ],
-  "detail_triangles": 30264,
+  "detail_triangles": 81672,
   "collision": {
     "objects": [
       "QW06_Corner_Collision_WallA",

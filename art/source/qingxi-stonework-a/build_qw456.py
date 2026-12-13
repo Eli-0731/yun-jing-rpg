@@ -27,15 +27,15 @@ def place(o, loc, rz=0):
 
 def wet_stone(name, moss, reach, zwet):
     """stone that gets wetter / greener below zwet (object z) - used for the steps (bottom = creek)"""
-    m = Q.work_stone(name, moss=moss, reach=reach)
+    m = Q.qs01_granite(name, moss=moss, reach=reach)                 # v002b review: QS01 granite grain
     N, L = m.node_tree.nodes, m.node_tree.links; B = next(n for n in N if n.type == 'BSDF_PRINCIPLED')
     oz = K.obj_z(N, L); wet = K.mth(N, L, 'SUBTRACT', 1, K.mask(N, L, K.mth(N, L, 'ADD', oz, K.mth(N, L, 'MULTIPLY', K.nz(N, L, 4, 4, .6), .12)), zwet - .3, zwet + .2))
     c = B.inputs['Base Color'].links[0].from_socket
-    c = K.mix(N, L, K.mth(N, L, 'MULTIPLY', wet, .55), c, (.035, .05, .025), 'MULTIPLY')
+    c = K.mix(N, L, K.mth(N, L, 'MULTIPLY', wet, CFG.get('wetk', .8)), c, (.022, .03, .016), 'MULTIPLY')
     c = K.mix(N, L, K.mth(N, L, 'MULTIPLY', K.mth(N, L, 'MULTIPLY', wet, K.mask(N, L, K.nz(N, L, 7, 5, .6), .45, .6)), .8), c, Q.MOSS_COL[1])
     L.new(c, B.inputs['Base Color'])
     r = B.inputs['Roughness'].links[0].from_socket if B.inputs['Roughness'].links else B.inputs['Roughness'].default_value
-    L.new(K.mth(N, L, 'SUBTRACT', r, K.mth(N, L, 'MULTIPLY', wet, .3)), B.inputs['Roughness']); return m
+    L.new(K.mth(N, L, 'MAXIMUM', .18, K.mth(N, L, 'SUBTRACT', r, K.mth(N, L, 'MULTIPLY', wet, .45))), B.inputs['Roughness']); return m
 
 
 def finish(pid, P, d, parts, mat, tgt, tex, cols, info, socks=(), details=()):
@@ -74,7 +74,7 @@ def flight(pid, W, n, rr, mat, x0=0, y0=0, z0=0, turn=0):
             ln = min(rr.uniform(.35, .85), W / 2 - x)
             if W / 2 - x - ln < .2: ln = W / 2 - x
             hb = zt - (z0 - n * RISE) + .15
-            b = K.cut_stone(f'{pid}_T{i}_{len(parts)}', (ln - .012, RUN + .05, hb), mat, seed=rr.randint(1, 999), chip=1.5, res=.035)
+            b = K.cut_stone(f'{pid}_T{i}_{len(parts)}', (ln - .012, RUN + .05, hb), mat, seed=rr.randint(1, 999), chip=.6, res=.035)   # v002b: hard edges
             p = T(x + ln / 2, -i * RUN - RUN / 2)
             parts.append(place(b, (p.x, p.y, zt - hb / 2 + rr.uniform(-.008, .008)), turn + rr.uniform(-.02, .02)))
             set_tv_obj(parts[-1], rr.random())
@@ -83,7 +83,7 @@ def flight(pid, W, n, rr, mat, x0=0, y0=0, z0=0, turn=0):
     for sg in (-1, 1):                                                 # cheek blocks either side, stepping down with the treads (QS06 height above tread)
         for i in range(n):
             zt = z0 - i * RISE + CFG.get('cheek', .3); hb = zt - (z0 - n * RISE) + .15
-            c = K.cut_stone(f'{pid}_Ch{sg}{i}', (.34, RUN + .02, hb), mat, seed=rr.randint(1, 999), chip=2.0, res=.04)
+            c = K.cut_stone(f'{pid}_Ch{sg}{i}', (.34, RUN + .02, hb), mat, seed=rr.randint(1, 999), chip=.9, res=.04)
             p = T(sg * (W / 2 + .18), -i * RUN - RUN / 2)
             parts.append(place(c, (p.x, p.y, zt - hb / 2 + rr.uniform(-.02, .02)), turn + rr.uniform(-.03, .03))); set_tv_obj(parts[-1], rr.random())
     return parts, joints
@@ -91,7 +91,7 @@ def flight(pid, W, n, rr, mat, x0=0, y0=0, z0=0, turn=0):
 
 def steps(pid, P, d):
     rr = random.Random(P['seed']); n = P.get('n', 5); W = P['W']; zbot = -n * RISE
-    mat = wet_stone(pid + '_Proc', moss=CFG.get('moss4', .6), reach=.15, zwet=zbot + .35)
+    mat = wet_stone(pid + '_Proc', moss=CFG.get('moss4', .9), reach=.12, zwet=zbot + 2 * RISE + .05)   # bottom two treads wet
     parts, joints = [], []
     if P.get('corner'):                                                # 3 steps down, square landing, turn 90 deg, 3 more steps
         a, j = flight(pid + 'a', W, 3, rr, mat); parts += a; joints += j
@@ -106,35 +106,37 @@ def steps(pid, P, d):
             ap = K.cut_stone(f'{pid}_Ap{k}', (W + .3, .32, .12), mat, seed=rr.randint(1, 999), chip=1.2, res=.04)
             parts.append(place(ap, (0, .17 + k * .33, -.06))); set_tv_obj(ap, rr.random())
     det = Q.ground_detail(pid + '_Detail_Grass', joints, rr, atlas(), leaves=int(len(joints) * .6), tufts=int(len(joints) * .5), h=.14, tuft_dry=.3, blades=(6, 12))
+    fs = [((j[0], j[1], j[2] + .005), rr.uniform(.35, .55)) for j in rr.sample(joints, max(2, len(joints) // 5))]      # v002b: small ferns in the joints
+    fern = V.ferns(pid + '_Detail_Fern', fs, rr, tex_dir=os.path.join(d, 'Textures'))
     cols = [box_col(pid, 'Ramp', (0, -n * RUN / 2, zbot / 2), (W + .7, n * RUN, -zbot))] if not P.get('corner') else \
         [box_col(pid, 'RampA', (0, -1.5 * RUN, -1.5 * RISE), (W + .7, 3 * RUN, 3 * RISE)), box_col(pid, 'RampB', (-W / 2 - 1.5 * RUN, -3 * RUN - W / 2, -4.5 * RISE), (3 * RUN, W + .7, 6 * RISE))]
     info = {'name_zh': P['zh'], 'slot': 'A1_QingxiCreek_BankSteps', 'size_m': {'width': W, 'rise': RISE, 'run': RUN, 'steps': n if not P.get('corner') else 6},
             'orientation': 'top at y = 0 / z = 0, going down towards -Y', 'cheeks': 'match QS06 low wall'}
     finish(pid, P, d, parts, mat, CFG.get('tris4', 12000) * (1.4 if P.get('corner') else 1), 2048, cols, info,
-           [Q.socket('Socket_Top', (0, 0, 0)), Q.socket('Socket_Bottom', (0, -n * RUN, zbot) if not P.get('corner') else (-W / 2 - 3 * RUN, -3 * RUN - W / 2, zbot))], [det])
+           [Q.socket('Socket_Top', (0, 0, 0)), Q.socket('Socket_Bottom', (0, -n * RUN, zbot) if not P.get('corner') else (-W / 2 - 3 * RUN, -3 * RUN - W / 2, zbot))], [det, fern])
 
 
 # ---------------- QW05 cobble path ----------------
 def cobble_mat(name, worn=1.0):
-    m = Q.work_stone(name, moss=CFG.get('moss5', .4), reach=.05)
+    m = Q.qs01_granite(name, moss=CFG.get('moss5', .25), reach=.04, cols=CFG.get('ccols', ((.2, .17, .115), (.5, .445, .32))), grain=110, speck=.04)   # v002b: pale grey-yellow
     N, L = m.node_tree.nodes, m.node_tree.links; B = next(n for n in N if n.type == 'BSDF_PRINCIPLED')
     ob = N.new('ShaderNodeTexCoord').outputs['Object']; sp = N.new('ShaderNodeSeparateXYZ'); L.new(ob, sp.inputs[0])
     mid = K.mth(N, L, 'SUBTRACT', 1, K.mask(N, L, K.mth(N, L, 'ABSOLUTE', sp.outputs['Y']), .15, .42))   # walking line down the middle
     w = K.mth(N, L, 'MULTIPLY', mid, worn)
     c = B.inputs['Base Color'].links[0].from_socket
-    c = K.mix(N, L, K.mth(N, L, 'MULTIPLY', w, .6), c, (.22, .2, .17))
+    c = K.mix(N, L, K.mth(N, L, 'MULTIPLY', w, .55), c, CFG.get('polish5', (.52, .47, .37)))
     # v002: packed pale earth between the cobbles (three-view option2), darker and damp in places
-    earth = K.mth(N, L, 'SUBTRACT', 1, K.mask(N, L, K.mth(N, L, 'ADD', sp.outputs['Z'], K.mth(N, L, 'MULTIPLY', K.nz(N, L, 20, 3, .5, None, ob), .01)), -.012, .004))
-    ec = K.ramp(N, L, K.nz(N, L, 7, 5, .6, None, ob), [(.35, (.12, .1, .075)), (.65, (.26, .22, .17))])
+    earth = K.mth(N, L, 'SUBTRACT', 1, K.mask(N, L, K.mth(N, L, 'ADD', sp.outputs['Z'], K.mth(N, L, 'MULTIPLY', K.nz(N, L, 20, 3, .5, None, ob), .01)), .011, .02))
+    ec = K.ramp(N, L, K.nz(N, L, 7, 5, .6, None, ob), [(.35, (.2, .155, .095)), (.65, (.34, .27, .165))])     # sandy soil
     L.new(K.mix(N, L, earth, c, ec), B.inputs['Base Color'])
     r = B.inputs['Roughness'].links[0].from_socket if B.inputs['Roughness'].links else B.inputs['Roughness'].default_value
-    L.new(K.mth(N, L, 'ADD', K.mth(N, L, 'SUBTRACT', r, K.mth(N, L, 'MULTIPLY', w, .3)), K.mth(N, L, 'MULTIPLY', earth, .3)), B.inputs['Roughness']); return m
+    L.new(K.mth(N, L, 'ADD', K.mth(N, L, 'SUBTRACT', r, K.mth(N, L, 'MULTIPLY', w, .42)), K.mth(N, L, 'MULTIPLY', earth, .35)), B.inputs['Roughness']); return m
 
 
 def path(pid, P, d):
     rr = random.Random(P['seed']); Lx, Wy = 2.0, 1.0; mat = cobble_mat(pid + '_Proc', worn=P.get('worn', 1))
     parts, gaps = [], []
-    bed = K.cut_stone(pid + '_Bed', (Lx, Wy, .1), mat, seed=3, chip=0, res=.5); parts.append(place(bed, (0, 0, -.07))); set_tv_obj(bed, .0)
+    bed = K.cut_stone(pid + '_Bed', (Lx, Wy, .1), mat, seed=3, chip=0, res=.5); parts.append(place(bed, (0, 0, -.044)))   # v002b: bed raised so sand fills the joints; set_tv_obj(bed, .0)
     # herringbone: rows across Y, cobbles leaning alternately +-35 deg about X, chevron pointing +X
     # v002 herringbone: parallel diagonal lines (45 deg) meet at the centre line in chevrons pointing -X;
     # each line is 2-4 long thin cobbles laid end to end, set on edge (three-view option2)
@@ -166,7 +168,7 @@ def path(pid, P, d):
 
 
 def kerb(pid, P, d):
-    rr = random.Random(P['seed']); mat = Q.work_stone(pid + '_Proc', moss=1.0, reach=.15); parts = []
+    rr = random.Random(P['seed']); mat = Q.qs01_granite(pid + '_Proc', moss=.6, reach=.1, cols=CFG.get('ccols', ((.2, .17, .115), (.5, .445, .32))), speck=.04); parts = []
     def run(x0, x1, y, rz=0):
         x = x0
         while x < x1 - .05:
@@ -183,14 +185,14 @@ def kerb(pid, P, d):
 
 # ---------------- QW06 retaining wall ----------------
 def wall_mat(name):
-    m = Q.work_stone(name, moss=CFG.get('moss6', 1.2), reach=.3)
+    m = Q.qs01_granite(name, moss=CFG.get('moss6', 1.1), reach=.25, warm=(1.08, 1.0, .88))
     N, L = m.node_tree.nodes, m.node_tree.links; B = next(n for n in N if n.type == 'BSDF_PRINCIPLED')
     ob = N.new('ShaderNodeTexCoord').outputs['Object']; sp = N.new('ShaderNodeSeparateXYZ'); L.new(ob, sp.inputs[0])
-    m4 = N.new('ShaderNodeMapping'); m4.inputs['Scale'].default_value = (14, 14, .8); L.new(ob, m4.inputs['Vector'])
-    streak = K.mask(N, L, K.nz(N, L, 1, 3, .5, None, m4.outputs['Vector']), .52, .62)              # vertical rain streaks
-    streak = K.mth(N, L, 'MULTIPLY', streak, K.mask(N, L, sp.outputs['Z'], .2, 1.2))
+    m4 = N.new('ShaderNodeMapping'); m4.inputs['Scale'].default_value = (24, 24, .7); L.new(ob, m4.inputs['Vector'])
+    streak = K.mask(N, L, K.nz(N, L, 1, 3, .5, None, m4.outputs['Vector']), .5, .58)               # vertical rain streaks (v002b: darker, longer)
+    streak = K.mth(N, L, 'MULTIPLY', streak, K.mask(N, L, sp.outputs['Z'], -.2, .9))
     c = B.inputs['Base Color'].links[0].from_socket
-    L.new(K.mix(N, L, K.mth(N, L, 'MULTIPLY', streak, CFG.get('streak', .4)), c, (.03, .028, .024)), B.inputs['Base Color']); return m
+    L.new(K.mix(N, L, K.mth(N, L, 'MULTIPLY', streak, CFG.get('streak', .45)), c, (.03, .028, .024)), B.inputs['Base Color']); return m
 
 
 def rwall(pid, P, d):
@@ -199,17 +201,28 @@ def rwall(pid, P, d):
     def course_run(x0, x1, zb, H_, y_face, rz=0):
         z = zb
         while z < zb + H_ - .05:
-            h = min(rr.uniform(*CFG.get('hcourse', (.22, .46))), zb + H_ - z); x = x0 - rr.uniform(0, .2)
+            h = min(rr.uniform(*CFG.get('hcourse', (.26, .62))), zb + H_ - z); x = x0 - rr.uniform(0, .2)
             while x < x1 - .05:
-                ln = rr.uniform(*CFG.get('lstone', (.3, .85))); a, b = max(x0, x), min(x1, x + ln); x += ln
+                ln = rr.uniform(*CFG.get('lstone', (.3, 1.35))) if rr.random() > .22 else rr.uniform(.14, .24); a, b = max(x0, x), min(x1, x + ln); x += ln + rr.uniform(.0, .05)
                 if b - a < .12: continue
-                st = K.cut_stone(f'{pid}_S{len(parts)}', (b - a - .02, .5, h - .02), mat, seed=rr.randint(1, 999), chip=rr.uniform(1.6, 2.4), res=.04)
+                hh = h if b - a > .3 else h * rr.uniform(.45, .6)              # v002b: small stones sit in the course, chinked above
+                st = K.cut_stone(f'{pid}_S{len(parts)}', (b - a - .02, .5, hh - .02), mat, seed=rr.randint(1, 999), chip=rr.uniform(1.4, 2.2), res=.04)
+                if hh < h:
+                    for k_ in range(2):
+                        cs = min(h - hh - .02, (b - a) * .45)
+                        if cs < .06: break
+                        ch = K.cut_stone(f'{pid}_Ck{len(parts)}{k_}', (cs, .3, cs * .85), mat, seed=rr.randint(1, 999), chip=2.2, res=.03)
+                        ccy = y_face + .15 + (z - zb + hh + cs / 2) * math.tan(bat) + rr.uniform(-.01, .02)
+                        cc = Vector((a + (b - a) * (.27 + .46 * k_), ccy, z + hh + cs * .45))
+                        if rz: cc = Vector((-ccy, cc.x, cc.z))
+                        ch.location = cc; ch.rotation_euler = (bat * (1 if not rz else 0), (-bat if rz else 0), rz + rr.uniform(-.3, .3))
+                        Q.apply_all(ch); bpy.ops.object.transform_apply(location=True); set_tv_obj(ch, rr.random()); parts.append(ch)
                 for v in st.data.vertices: v.co += v.co.normalized() * .015 * noise.noise(v.co * 4 + Vector((len(parts), 0, 0)))
                 st.data.update()
                 yb = y_face + .25 + (z - zb + h / 2) * math.tan(bat) + rr.uniform(-CFG.get('proud', .04), CFG.get('proud', .04))
                 c = Vector(((a + b) / 2, yb, z + h / 2))
                 if rz: c = Vector((-yb + y_face * 0, (a + b) / 2, z + h / 2))
-                st.location = c; st.rotation_euler = (bat * (1 if not rz else 0), (-bat if rz else 0), rz + rr.uniform(-.05, .05))
+                c.z -= (h - hh) / 2; st.location = c; st.rotation_euler = (bat * (1 if not rz else 0), (-bat if rz else 0), rz + rr.uniform(-.05, .05))
                 st.rotation_euler.y += rr.uniform(-.04, .04)
                 Q.apply_all(st); bpy.ops.object.transform_apply(location=True); set_tv_obj(st, rr.random()); parts.append(st)
             z += h
@@ -238,7 +251,8 @@ def rwall(pid, P, d):
     # earth cap on top (behind the face) so the grass has something to sit on
     soil = K.cut_stone(pid + '_Soil', (Lx, .7, .1), mat, seed=3, chip=.4, res=.08); parts.append(place(soil, (0, .4 + H * math.tan(bat), H - .02))); set_tv_obj(soil, 0)
     if P.get('corner') or P.get('stepped') or P.get('end'): bpy.data.objects.remove(parts.pop())
-    det = Q.ground_detail(pid + '_Detail_Grass', tops, rr, atlas(), leaves=len(tops), tufts=int(len(tops) * 1.1), h=.3, tuft_dry=.25, blades=(8, 16))
+    edge = [(t[0], t[2] * math.tan(bat) + rr.uniform(.02, .12), t[2]) for t in tops if not P.get('corner')]   # v002b: ring of grass hanging over the face edge
+    det = Q.ground_detail(pid + '_Detail_Grass', tops + edge, rr, atlas(), leaves=len(tops), tufts=int(len(tops) * 2.2), h=CFG.get('gh6', .42), tuft_dry=.3, blades=(12, 22))
     cols = [box_col(pid, 'Wall', (0, .3 + H * math.tan(bat) / 2, H / 2 - .1), (Lx, .6 + H * math.tan(bat), H + .2))] if not P.get('corner') else \
         [box_col(pid, 'WallA', (-Lx / 4, .4, H / 2 - .1), (Lx / 2, .8, H + .2)), box_col(pid, 'WallB', (-.4, Lx / 4, H / 2 - .1), (.8, Lx / 2, H + .2))]
     info = {'name_zh': P['zh'], 'slot': 'A1_QingxiVillage_RetainingWall', 'size_m': {'length': Lx, 'height': H, 'batter_deg': 8},

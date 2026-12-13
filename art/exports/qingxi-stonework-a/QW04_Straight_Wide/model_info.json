@@ -47,9 +47,10 @@
     }
   },
   "detailObjects": [
-    "QW04_Straight_Wide_Detail_Grass"
+    "QW04_Straight_Wide_Detail_Grass",
+    "QW04_Straight_Wide_Detail_Fern"
   ],
-  "detail_triangles": 3752,
+  "detail_triangles": 13146,
   "collision": {
     "objects": [
       "QW04_Straight_Wide_Collision_Ramp"
