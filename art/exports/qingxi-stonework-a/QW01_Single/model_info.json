@@ -4,8 +4,9 @@
   "size_m": {
     "span": 2.5,
     "width": 1.0,
-    "slab_thickness": 0.25,
-    "deck_top_z": 0.25
+    "slab_thickness": 0.27,
+    "deck_top_z": 0.57,
+    "abutment_top_z": 0.3
   },
   "orientation": "crosses along X; creek runs along Y",
   "package": "docs/execution/2026-12-12/A-104h-creek-stonework.md",
@@ -38,22 +39,22 @@
   "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 13998,
+      "triangles": 14000,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 6998,
+      "triangles": 7000,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 2098,
+      "triangles": 2100,
       "materials": 1
     }
   },
   "detailObjects": [
     "QW01_Single_Detail_Fern"
   ],
-  "detail_triangles": 17402,
+  "detail_triangles": 20020,
   "collision": {
     "objects": [
       "QW01_Single_Collision_Abutment-1",

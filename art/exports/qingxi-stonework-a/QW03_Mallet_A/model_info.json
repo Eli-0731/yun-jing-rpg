@@ -1,8 +1,9 @@
 {
-  "name_zh": "搗衣木槌 A（扁頭）",
+  "name_zh": "洗衣棒槌 A（扁長板頭）",
   "package": "docs/execution/2026-12-12/A-104h-creek-stonework.md",
   "size_m": {
-    "length": 0.5
+    "length": 0.5,
+    "blade_width": 0.085
   },
   "texture_resolution_px": {
     "QW03_Mallet_A_*.png": [
@@ -16,15 +17,15 @@
   "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 256,
+      "triangles": 272,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 128,
+      "triangles": 136,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 38,
+      "triangles": 40,
       "materials": 1
     }
   },

@@ -4,8 +4,9 @@
   "size_m": {
     "span": 5.0,
     "width": 1.0,
-    "slab_thickness": 0.25,
-    "deck_top_z": 0.25
+    "slab_thickness": 0.27,
+    "deck_top_z": 0.57,
+    "abutment_top_z": 0.3
   },
   "orientation": "crosses along X; creek runs along Y",
   "package": "docs/execution/2026-12-12/A-104h-creek-stonework.md",
@@ -53,7 +54,7 @@
   "detailObjects": [
     "QW01_Double_Detail_Fern"
   ],
-  "detail_triangles": 19250,
+  "detail_triangles": 18326,
   "collision": {
     "objects": [
       "QW01_Double_Collision_Abutment-1",

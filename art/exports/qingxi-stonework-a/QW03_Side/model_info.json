@@ -5,7 +5,7 @@
     "width": 1.6,
     "steps": 4,
     "rise": 0.18,
-    "run": 0.34
+    "run": 0.4
   },
   "orientation": "bank at +Y, creek at -Y; steps go down towards -Y (side variant: down along -X, parallel to the bank)",
   "package": "docs/execution/2026-12-12/A-104h-creek-stonework.md",

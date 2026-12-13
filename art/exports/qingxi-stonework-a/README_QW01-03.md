@@ -89,3 +89,11 @@
 - QW01：橋墩改成兩層粗劈大石、逐層退台；橋墩角落與石縫加蕨類（`<ID>_Detail_Fern`，顏色用 `Textures/QW_FernRamp.png`）。
 
 - 重建 v002 需要 Poly Haven 掃描（CC0，2k）：`mossy_rock`、`brown_mud_02`、`bark_brown_02`，放同一個資料夾（檔名 `<名稱>_diff_2k.png`、`_nor_gl_2k.png`、`_rough_2k.png`），用環境變數 `YJ_POLYHAVEN` 指過去（預設 `D:/yj-assets/polyhaven/`）。共用外觀在 `look_v2.py`；驗收場景渲染用 `scene_v2.py`，各類總表在 `art/previews/<包>/<類>/<類>_v002_scene.jpg`。
+
+## v002b（2026-12-14）審查修正
+
+依 PR 審查意見修改（檔名仍是 `_v002`，直接覆蓋）：
+
+- QW01：兩端改成石砌橋台；橋面石板約 27 cm 厚、中間一道接縫；QS01 花崗岩。
+- QW02：踏腳石改成大塊平頂（0.7–0.95 m），間距照參考圖約 0.3 m，近水處長苔。
+- QW03：石階改成長條石板（不再細碎）、平台加大；木盆改淺褐木、藤箍；木槌改成扁平洗衣棒槌。

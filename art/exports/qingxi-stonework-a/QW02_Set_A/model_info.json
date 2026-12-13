@@ -2,9 +2,9 @@
   "name_zh": "溪中踏腳石 A（7 塊、直直過溪）",
   "slot": "A1_QingxiCreek_SteppingStones",
   "stones": 7,
-  "step_m": "0.55-0.7 centre to centre",
+  "step_m": "gaps 0.28-0.38 m between 0.68-0.95 m stones",
   "size_m": {
-    "length": 4.45
+    "length": 7.32
   },
   "orientation": "crosses along X",
   "package": "docs/execution/2026-12-12/A-104h-creek-stonework.md",

@@ -7,16 +7,16 @@
   },
   "materials": [
     "Wood",
-    "Iron"
+    "Rattan"
   ],
   "texture_resolution_px": {
     "QW03_Basin_B_Wood_*.png": [
       512,
       512
     ],
-    "QW03_Basin_B_Iron_*.png": [
-      128,
-      128
+    "QW03_Basin_B_Rattan_*.png": [
+      256,
+      256
     ]
   },
   "asset": "QW03_Basin_B",
@@ -25,15 +25,15 @@
   "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 816,
+      "triangles": 1016,
       "materials": 2
     },
     "LOD1": {
-      "triangles": 408,
+      "triangles": 508,
       "materials": 2
     },
     "LOD2": {
-      "triangles": 122,
+      "triangles": 152,
       "materials": 2
     }
   },

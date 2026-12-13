@@ -12,7 +12,7 @@ sys.path.insert(0, KIT); sys.path.insert(0, COM)
 import ct_mats as K, qs_common as Q
 import look_v2 as V
 PKG = 'docs/execution/2026-12-07/A-150h-creek-repair-states.md'
-BLEACH = CFG.get('bleach', ((.06, .052, .042), (.17, .15, .12), (.30, .27, .22)))   # darkened globally by qs_common v002 wood patch
+BLEACH = CFG.get('bleach', ((.115, .092, .064), (.31, .262, .195), (.5, .435, .335)))   # v002b review: grey-white, warm driftwood (x.62 by the qs_common wood patch)
 
 
 def deadwood_mat(name):
@@ -20,7 +20,7 @@ def deadwood_mat(name):
     N, L = m.node_tree.nodes, m.node_tree.links
     B = next(n for n in N if n.type == 'BSDF_PRINCIPLED'); src = B.inputs['Base Color'].links[0].from_socket
     ob = N.new('ShaderNodeTexCoord').outputs['Object']
-    bark = K.mask(N, L, K.nz(N, L, 2.2, 6, .65, None, ob), CFG.get('bark', .42), CFG.get('bark', .42) + .05)              # scraps of bark left
+    bark = K.mask(N, L, K.nz(N, L, 2.2, 6, .65, None, ob), CFG.get('bark', .56), CFG.get('bark', .56) + .04)              # scraps of bark left
     c = src                                                         # v002: bark scraps are scanned bark, added below
     oz = K.obj_z(N, L)
     mud = K.mth(N, L, 'SUBTRACT', 1, K.mask(N, L, K.mth(N, L, 'ADD', oz, K.mth(N, L, 'MULTIPLY', K.nz(N, L, 5, 4, .6, None, ob), .05)), .03, .14))
@@ -35,7 +35,7 @@ def frame(t):
     n = t.cross(up).normalized(); b = t.cross(n).normalized(); return n, b
 
 
-def tube(bm, pts, rad, rr, seg=10, broken=(False, True), wob=.12):
+def tube(bm, pts, rad, rr, seg=10, broken=(False, True), wob=.12, fib=0.):
     """bmesh tube along pts with radii rad; bark-ish wobble; broken ends get a jagged splintered cap"""
     sd = Vector((rr.uniform(0, 99), rr.uniform(0, 99), 0)); rings = []
     for i, p in enumerate(pts):
@@ -43,6 +43,7 @@ def tube(bm, pts, rad, rr, seg=10, broken=(False, True), wob=.12):
         for k in range(seg):
             a = k / seg * 6.283
             w = 1 + wob * noise.noise(sd + Vector((i * .7, k * .9, 0))) + .05 * noise.noise(sd + Vector((i * 2.3, k * 2.9, 5)))
+            w -= fib * (abs(noise.noise(sd + Vector((i * .06, k * 1.9, 9)))) ** .5 * .5 + (.5 if noise.noise(sd + Vector((i * .25, k * .45, 3))) > .25 else 0))   # fibre grooves + peeled steps
             ring.append(bm.verts.new(p + (n * math.cos(a) + b * math.sin(a)) * rad[i] * w))
         rings.append(ring)
     for i in range(len(rings) - 1):
@@ -50,9 +51,19 @@ def tube(bm, pts, rad, rr, seg=10, broken=(False, True), wob=.12):
     for end, ring, sgn in ((0, rings[0], -1), (1, rings[-1], 1)):
         p = pts[0] if end == 0 else pts[-1]; t = (pts[1] - pts[0]).normalized() if end == 0 else (pts[-1] - pts[-2]).normalized()
         r = rad[0] if end == 0 else rad[-1]
-        if broken[end]:
-            for k, v in enumerate(ring): v.co += t * sgn * r * rr.uniform(0, 1.6)                                  # splinters
-            c = bm.verts.new(p + t * sgn * r * .4)
+        if broken[end]:                                             # torn, not sawn: rings of splinters of very uneven length (review)
+            for k, v in enumerate(ring): v.co += t * sgn * r * rr.uniform(0, 1.0) ** 2 * 2.2
+            prev = ring
+            for sc_ in (.7, .4):
+                n_, b_ = frame(t); nr = []
+                for k in range(seg):
+                    a = k / seg * 6.283; ext = r * (.3 + rr.uniform(0, 1) ** 2.2 * 3.2)
+                    nr.append(bm.verts.new(p + (n_ * math.cos(a) + b_ * math.sin(a)) * r * sc_ + t * sgn * ext))
+                for k in range(seg):
+                    f = (prev[k], prev[(k + 1) % seg], nr[(k + 1) % seg], nr[k]) if end == 1 else (prev[(k + 1) % seg], prev[k], nr[k], nr[(k + 1) % seg])
+                    bm.faces.new(f)
+                prev = nr
+            ring = prev; c = bm.verts.new(p + t * sgn * r * rr.uniform(.6, 1.6))
         else:
             c = bm.verts.new(p + t * sgn * r * .15)
         for k in range(seg):
@@ -75,14 +86,14 @@ def piece(pid, P):
     trunk = path((-L / 2, 0, r0), Vector((1, 0, P.get('rise', .06))), L, max(10, int(L / .06)), rr, bend=P.get('bend', .1))
     n = len(trunk); rad = [r0 + (r1 - r0) * i / (n - 1) for i in range(n)]
     if P.get('roots'): rad = [r * (1 + .9 * max(0, 1 - i / (n * .12)) ** 2) for i, r in enumerate(rad)]   # v002: trunk flares into the root plate
-    tube(bm, trunk, rad, rr, seg=P.get('seg', 16), broken=(not P.get('roots'), True))
+    tube(bm, trunk, rad, rr, seg=P.get('seg', 16), broken=(not P.get('roots'), True), fib=P.get('fib', .06))
     if P.get('roots'):                                            # root plate: stubs radiating around the base
         for k in range(P['roots']):
-            a = k / P['roots'] * 6.283 + rr.uniform(-.3, .3)
-            d = Vector((-.35, math.cos(a), max(math.sin(a), -.12)))
-            ln = rr.uniform(.6, 1.25); rp = path(trunk[0] + Vector((.12, 0, 0)), d, ln, 7, rr, .35)
-            rr0 = r0 * rr.uniform(.4, .6); tube(bm, rp, [rr0 * (1 - .8 * i / 7) for i in range(8)], rr, seg=7, broken=(False, True), wob=.25)
-            for q_i in range(2):                                   # v002: rootlets fork off each root (three-view root tangle)
+            a = k / P['roots'] * 6.283 + rr.uniform(-.4, .4)
+            d = Vector((rr.uniform(-.9, .1), math.cos(a), max(math.sin(a), -.12) + rr.uniform(-.15, .25)))
+            ln = rr.uniform(.8, 1.9); rp = path(trunk[0] + Vector((rr.uniform(.0, .3), 0, rr.uniform(-.1, .15))), d, ln, 8, rr, .55)
+            rr0 = r0 * rr.uniform(.22, .48); tube(bm, rp, [rr0 * (1 - .9 * i / 8) for i in range(9)], rr, seg=9, broken=(False, False), wob=.3)   # roots taper, no splinter blades
+            for q_i in range(3):                                   # v002: rootlets fork off each root (three-view root tangle)
                 q = rp[rr.randint(2, 5)]; d2 = (d + Vector((rr.uniform(-.3, .2), rr.uniform(-.9, .9), rr.uniform(-.5, .7)))).normalized()
                 tp = path(q, d2, ln * rr.uniform(.35, .6), 5, rr, .35); tube(bm, tp, [max(.008, rr0 * .4) * (1 - .8 * j / 5) for j in range(6)], rr, seg=5, wob=.2)
     for k in range(P.get('branches', 0)):                         # side branches, broken off
@@ -139,10 +150,10 @@ def build(pid, P):
 
 
 PIECES = {
-    'QR02_Trunk_Roots': dict(zh='倒木 大（5 m，帶根盤，樹皮剝落發白）', seed=2011, L=5.0, r0=.24, r1=.11, roots=11, branches=5, tris=12000, rise=.07),
-    'QR02_Trunk_Broken': dict(zh='倒木 斷幹（3.5 m，兩頭斷裂）', seed=2027, L=3.5, r0=.17, r1=.12, branches=2, blen=.7, tris=6000, rz=.4, ttw=4),
-    'QR02_Branch_Tangle': dict(zh='斷枝 一團（2 m，幾根枝交纏）', seed=2039, L=2.0, r0=.06, r1=.03, branches=6, blen=.9, tris=4000, seg=8, bend=.25, ttw=10),
-    'QR02_Branch_Fork': dict(zh='斷枝 分叉（1.5 m，Y 字）', seed=2053, L=1.5, r0=.07, r1=.035, branches=1, blen=1.2, tris=2500, seg=8, bend=.2, ttw=7),
+    'QR02_Trunk_Roots': dict(zh='倒木 大（5 m，帶大根團，樹皮剝落、灰白漂流木）', seed=2011, L=5.0, r0=.42, r1=.2, roots=18, branches=6, tris=20000, rise=.07, seg=20),
+    'QR02_Trunk_Broken': dict(zh='倒木 斷幹（3.5 m，兩頭斷裂）', seed=2027, L=3.5, r0=.3, r1=.21, branches=3, blen=.8, tris=10000, rz=.4, ttw=5, seg=18),
+    'QR02_Branch_Tangle': dict(zh='斷枝 一團（2 m，幾根枝交纏）', seed=2039, L=2.0, r0=.1, r1=.05, branches=8, blen=1.0, tris=6000, seg=9, bend=.3, ttw=12),
+    'QR02_Branch_Fork': dict(zh='斷枝 分叉（1.5 m，Y 字）', seed=2053, L=1.5, r0=.12, r1=.06, branches=1, blen=1.2, tris=3500, seg=9, bend=.2, ttw=7),
 }
 for pid, P in PIECES.items():
     if not ONLY or pid in ONLY: build(pid, P)
