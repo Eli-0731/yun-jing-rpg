@@ -109,11 +109,16 @@ def frame_piece(pid, P, d):
     tube(bm, [pul + Vector((-.11, 0, 0)) + (f0 - pul - Vector((-.11, 0, 0))) * k / 14 + Vector((0, 0, -.12 * math.sin(math.pi * k / 14))) for k in range(15)], [.012] * 15, rr, seg=6, broken=(False, False), wob=.02)
     coil(bm, f0, (apex - feet[0]), .085, -.06, .06, 3, rr, .013)
     # rope cradle round the hanging rammer
-    for a in (0, math.pi / 2):
-        pts = []
+    nm = CFG.get('net_mer', 4)                                             # real net: meridian loops + horizontal rings, sagging a little
+    for j in range(nm):
+        a = j / nm * math.pi; pts = []
         for k in range(25):
             t = k / 24 * 6.283; pts.append(Vector((.265 * math.cos(t) * math.cos(a), .265 * math.cos(t) * math.sin(a), hook.z - .23 + .25 * math.sin(t))))
-        tube(bm, pts, [.013] * 25, rr, seg=6, broken=(False, False), wob=.03)
+        tube(bm, pts, [.011] * 25, rr, seg=6, broken=(False, False), wob=.03)
+    for t in CFG.get('net_rings', (-1.05, -.55, -.05, .45)):
+        rad_ = .268 * math.cos(t) + .004; zz = hook.z - .23 + .25 * math.sin(t)
+        pts = [Vector((rad_ * math.cos(u / 32 * 6.283), rad_ * math.sin(u / 32 * 6.283), zz - .008 * math.sin(u / 32 * 6.283 * nm) ** 2)) for u in range(33)]
+        tube(bm, pts, [.009] * 33, rr, seg=5, broken=(False, False), wob=.02)
     rope = mesh_of(bm, pid + '_Rope', rm)
     st = rammer_stone(pid + '_Rammer', sm, rr, .24, .46); st.location = (0, 0, hook.z - .42); Q.apply_all(st); bpy.ops.object.transform_apply(location=True)
     tv = [rr.random()] * len(st.data.vertices); K.set_tv(st, tv)

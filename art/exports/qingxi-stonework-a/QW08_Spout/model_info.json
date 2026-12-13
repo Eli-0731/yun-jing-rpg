@@ -9,7 +9,7 @@
     "wall": 0.08
   },
   "water_line_z": 0.34,
-  "note": "no water mesh; add the shared water material at water_line_z if needed",
+  "note": "water surface is <ID>_Detail_Water (alpha blended quad at water_line_z); swap in the shared water material in Unity",
   "texture_resolution_px": {
     "QW08_Spout_Albedo.png": [
       1024,
@@ -46,6 +46,10 @@
       "materials": 1
     }
   },
+  "detailObjects": [
+    "QW08_Spout_Detail_Water"
+  ],
+  "detail_triangles": 2,
   "collision": {
     "objects": [
       "QW08_Spout_Collision"

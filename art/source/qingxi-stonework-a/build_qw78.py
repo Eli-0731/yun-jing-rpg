@@ -55,7 +55,7 @@ def roller(pid, P, d):
     st = roller_mesh(pid + '_Roller', sm, rr)
     K.set_tv(st, [.5] * len(st.data.vertices))
     if P.get('framed'):
-        wm = K.old_wood(pid + '_WoodProc', axis='Z', cols=CFG.get('wood7', ((.05, .042, .033), (.13, .11, .085), (.22, .19, .15))), crack=1.0)
+        wm = K.old_wood(pid + '_WoodProc', axis='Z', cols=CFG.get('wood7', ((.026, .021, .016), (.075, .062, .047), (.14, .118, .09))), crack=1.0)
         hz = .62                                                              # axle height
         place(st, (0, 0, hz), (0, math.pi / 2, 0))
         wood = []
@@ -103,6 +103,16 @@ def trough_mat(name, scale_z):
     L.new(K.mth(N, L, 'SUBTRACT', r, K.mth(N, L, 'MULTIPLY', below, .35)), B.inputs['Roughness']); return m
 
 
+def water_plane(pid, lx, wy, z):
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, z)); o = bpy.context.object; o.name = pid + '_Detail_Water'
+    o.scale = (lx, wy, 1); Q.apply_all(o)
+    m = bpy.data.materials.new(pid + '_Water'); m.use_nodes = True; b = next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
+    b.inputs['Base Color'].default_value = (.03, .05, .04, 1); b.inputs['Roughness'].default_value = .04; b.inputs['Alpha'].default_value = .8
+    try: m.surface_render_method = 'BLENDED'
+    except Exception: m.blend_method = 'BLEND'
+    o.data.materials.append(m); return o
+
+
 def trough(pid, P, d):
     rr = random.Random(P['seed']); Lx, Wy, Hz = P.get('L', 1.5), .5, .5; wall, floor = .08, .1; sz = Hz * .68
     mat = trough_mat(pid + '_Proc', sz)
@@ -141,9 +151,10 @@ def trough(pid, P, d):
     if P.get('crack'): o = Q.join([o, bake_group([wet], pid, 'Wet', 256, 200, d, P['seed'])], pid)
     oo = o; Ls = Q.lods(oo, pid)
     Q.export(d, pid, {'name_zh': P['zh'], 'package': PKG, 'slot': 'A1_QingxiVillage_StoneTrough', 'size_m': {'length': Lx, 'width': Wy, 'height': Hz, 'wall': wall},
-                      'water_line_z': round(sz, 2), 'note': 'no water mesh; add the shared water material at water_line_z if needed',
+                      'water_line_z': round(sz, 2), 'note': 'water surface is <ID>_Detail_Water (alpha blended quad at water_line_z); swap in the shared water material in Unity',
                       'texture_resolution_px': {f'{pid}_{s}.png': [1024, 1024] for s in ('Albedo', 'Normal', 'ORM', 'MaskURP')}},
-             Ls, col, sockets=[Q.socket('Socket_WaterSurface', (0, 0, sz))], blend_dir=os.path.join(OUT, '_blend'))
+             Ls, col, details=[water_plane(pid, Lx - 2 * wall - .012, Wy - 2 * wall - .012, sz)] if CFG.get('water', 1) else [],
+             sockets=[Q.socket('Socket_WaterSurface', (0, 0, sz))], blend_dir=os.path.join(OUT, '_blend'))
 
 
 PIECES = {
