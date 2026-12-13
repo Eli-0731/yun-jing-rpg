@@ -8,6 +8,7 @@ KIT, COM, OUT = AV[:3]; ONLY = [a for a in AV[3:] if not a.startswith('--')]; FO
 CFG = json.loads(next((a[6:] for a in AV if a.startswith('--cfg=')), '{}'))
 sys.path.insert(0, KIT); sys.path.insert(0, COM)
 import ct_mats as K, qs_common as Q
+import look_v2 as V
 PKG = 'docs/execution/2026-12-04/A-150h-stone-and-water.md'
 
 
