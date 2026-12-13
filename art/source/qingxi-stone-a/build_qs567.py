@@ -1,7 +1,7 @@
 # QS05 bridge-head posts + rails, QS06 low rubble walls, QS07 flower-bed edges (A, Johnnnny0823)
 #   docs/execution/2026-12-04/A-150h-stone-and-water.md batch 3. Same stone family as QS01/QS04 (qs_common.work_stone).
 #   blender -b --factory-startup -P build_qs567.py -- <kit> <common> <out> [ID ...] [--force] [--cfg=json]
-import bpy, sys, os, math, json, random
+import bpy, sys, os, math, json, random, bmesh
 from mathutils import Vector
 AV = sys.argv[sys.argv.index('--') + 1:]
 KIT, COM, OUT = AV[:3]; ONLY = [a for a in AV[3:] if not a.startswith('--')]; FORCE = '--force' in AV
@@ -31,6 +31,7 @@ def block(name, size, loc, mat, rr, chip=1.0, taper=0.0, rot=0.0):
 
 def finish(pid, parts, mat, tex, target, info, cols=None, hulls=None, details=(), dsoil=None, socks=()):
     for o in parts:
+        if o.get('keepmat'): continue                            # joint soil/moss backing keeps its own material (baked into the same maps)
         o.data.materials.clear(); o.data.materials.append(mat)
     if hulls and cols is None: cols = Q.collision(None, pid, hulls=hulls)      # before the join removes the leg objects
     o = Q.join(parts, pid); bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
@@ -58,9 +59,24 @@ def box_col(pid, nm, c, s):
     bpy.ops.object.transform_apply(location=True); b.name = f'{pid}_Collision_{nm}'; return b
 
 
+# ---------------- v002b (PR #174 review 2026-12-14): one granite for QS05-07 = the QS01 creek-boulder stone ----------------
+def granite(name, moss=1.0, reach=.12, warm=(1, 1, 1)):
+    return Q.qs01_granite(name, moss=moss, reach=reach, warm=warm, lichen=CFG.get('lich', .35), scale=CFG.get('gscale', 1.0),
+                          flat=CFG.get('flat', .68), grain=CFG.get('grain', 150), speck=CFG.get('speck', .12))
+
+
+def joint_mat(name):
+    return Q.joint_mat(name, CFG.get('jmoss', .75))
+
+
+def backing(name, size, loc, rr):
+    o = K.cut_stone(name, size, joint_mat(name + 'M'), seed=rr.randint(1, 99), chip=0, res=.25); o.location = loc; fix(o); tv(o, .5); o['keepmat'] = 1
+    return o
+
+
 # ---------------- QS05 posts ----------------
 def post(pid, P):
-    rr = random.Random(P['seed']); mat = Q.work_stone(pid + '_Proc', moss=CFG.get('moss5', 1.1), reach=.12, lichen=.25)
+    rr = random.Random(P['seed']); mat = granite(pid + '_Proc', moss=CFG.get('moss5', .9))
     h = P.get('h', 1.1); parts = []
     parts.append(block(pid + '_Base', (.58, .58, .16), (0, 0, .08 - .03), mat, rr, chip=.8))
     sh = h - .16 - .06 - .18 + .03
@@ -82,7 +98,7 @@ def post(pid, P):
 
 
 def rail(pid, P):
-    rr = random.Random(P['seed']); mat = Q.work_stone(pid + '_Proc', moss=CFG.get('moss5', 1.1), reach=.12, lichen=.25)
+    rr = random.Random(P['seed']); mat = granite(pid + '_Proc', moss=CFG.get('moss5', .9))
     L = 1.5; parts = []
     parts.append(block(pid + '_Sill', (L, .2, .16), (0, 0, .05), mat, rr, chip=.9))
     parts.append(block(pid + '_Top', (L, .2, .14), (0, 0, .76), mat, rr, chip=1.1))
@@ -118,23 +134,58 @@ def facet(o, rr, n=4, cut=.22):
     bm.to_mesh(o.data); bm.free(); o.data.update()
 
 
+def stone_bm(bm, tvs, c, d, rr, ex=3.2, val=None):
+    """one rubble stone: superellipsoid (ex low = blunt-cornered block, not a pillow) with lumpy faces; c centre, d full size"""
+    r = bmesh.ops.create_icosphere(bm, subdivisions=3, radius=1); sd = Vector((rr.uniform(0, 99), rr.uniform(0, 99), rr.uniform(0, 99))); k = rr.random() if val is None else val
+    for v in r['verts']:
+        p = v.co; q = (abs(p.x) ** ex + abs(p.y) ** ex + abs(p.z) ** ex) ** (1 / ex); p = p / q
+        p = p * (1 + .06 * K.fb(p + sd, 1.3, 3))
+        v.co = Vector((c[0] + p.x * d[0] / 2, c[1] + p.y * d[1] / 2, c[2] + p.z * d[2] / 2)); tvs.append(k)
+
+
+def dry_rubble(name, L, h, mat, rr, t=.4):
+    """dry-laid field-stone wall face (front -Y, x from -L/2): courses of big stones of very different size, small
+    chinking stones wedged into the gaps between and above them (review H3: big and small stones mixed)"""
+    bm = bmesh.new(); tvs = []; z = 0
+    while z < h - .06:
+        rh = min(rr.uniform(.13, .3), h - z)
+        x = -L / 2 - rr.uniform(0, .2)
+        while x < L / 2:
+            ln = rr.uniform(.2, .66) if rr.random() < .8 else rr.uniform(.1, .17)
+            sh = rh * rr.uniform(.8, 1.02); gap = rr.uniform(.012, .05)
+            a, b = max(-L / 2, x), min(L / 2, x + ln)
+            if b - a > .06:
+                dep = t * rr.uniform(.75, 1.0)
+                stone_bm(bm, tvs, ((a + b) / 2, rr.uniform(-.02, .015), z + sh / 2), ((b - a) * 1.06, dep, sh * 1.06), rr, ex=4)
+                if rh - sh > .04 and b - a > .14:                  # chinks on top of a short stone
+                    cx = a + .03
+                    while cx < b - .06:
+                        cs = rr.uniform(.05, min(.13, rh - sh + .02)); stone_bm(bm, tvs, (cx + cs * .6, -.06 + rr.uniform(-.01, .02), z + sh + cs * .38), (cs * 1.25, cs * 1.1, cs * .8), rr, ex=2.6); cx += cs * 1.3 + rr.uniform(.01, .05)
+            if gap > .03 and x + ln < L / 2 - .05:                 # a chink stone in the vertical joint
+                cs = gap * rr.uniform(1.3, 1.8); stone_bm(bm, tvs, (x + ln + gap / 2, -.09, z + rh * rr.uniform(.3, .7)), (cs, cs * 1.2, cs * rr.uniform(.8, 1.3)), rr, ex=2.6)
+            x += ln + gap
+        z += rh
+    o = K.mesh_obj(bm, name, mat); K.set_tv(o, tvs)
+    o.location = (0, 0, -.05); fix(o); facet(o, rr, n=CFG.get('facets', 4), cut=CFG.get('cut6', .2)); return o
+
+
 def rubble_run(name, L, h, mat, rr, t=.4):
-    w = K.rubble_wall(name, L, h - .1, mat, seed=rr.randint(1, 999), t=t, lo=CFG.get('lo6', .22), hi=CFG.get('hi6', .5))
-    if CFG.get('facet6', 1): facet(w, rr, n=CFG.get('facets', 7), cut=CFG.get('cut6', .5))
-    w.location = (-L / 2, -t / 2, -.05); fix(w)
-    tops = []; x = -L / 2 + .1
-    while x < L / 2 - .1:
-        s = rr.uniform(.24, .4) * CFG.get('top6', 1.3)
-        r = K.rock(f'{name}_T{len(tops)}', (s * 1.2, t * rr.uniform(.8, 1.0), s * rr.uniform(.45, .7)), mat, seed=rr.randint(1, 999), round_=CFG.get('round6', .35), cuts=8, crack=.4, sub=3)
-        r.location = (x + s * .5, rr.uniform(-.03, .03), h - .1 - .05 + s * .2 + rr.uniform(-.03, .04)); r.rotation_euler.z = rr.uniform(-.2, .2)
-        fix(r); tv(r, rr.random()); tops.append(r); x += s * 1.05
-    core = K.cut_stone(name + '_Core', (L - .2, t * .45, h - .28), mat, seed=3, chip=0, res=.5)    # hidden hearting so faceted joints don't show daylight
-    core.location = (0, 0, (h - .28) / 2 - .04); fix(core); tv(core, .05)
+    w = dry_rubble(name, L, h - .1, mat, rr, t=t); ztop = max(v.co.z for v in w.data.vertices)
+    tops = []; x = -L / 2 + rr.uniform(0, .05)
+    while x < L / 2 - .08:                                       # coping: flat, angular slabs laid flat on the wall top (review H3)
+        s = min(rr.uniform(.3, .62), L / 2 - x)
+        if s < .12: break
+        th = rr.uniform(.085, .14)
+        r = K.cut_stone(f'{name}_T{len(tops)}', (s - .02, t * rr.uniform(.95, 1.1), th), mat, seed=rr.randint(1, 999), chip=CFG.get('chip6', 1.6), res=.03)
+        r.location = (x + s / 2, rr.uniform(-.03, .03), ztop - .03 + th / 2 + rr.uniform(0, .015))
+        r.rotation_euler = (rr.uniform(-.05, .05), rr.uniform(-.06, .06), rr.uniform(-.08, .08))
+        fix(r); tv(r, rr.random()); tops.append(r); x += s + rr.uniform(.005, .025)
+    core = backing(name + '_Core', (L - .04, t * .5, h - .2), (0, .05, (h - .2) / 2 - .05), rr)   # soil + moss hearting seen in the joints
     return [w, core] + tops
 
 
 def wall(pid, P):
-    rr = random.Random(P['seed']); mat = Q.work_stone(pid + '_Proc', moss=CFG.get('moss6', .85), reach=.2, lichen=.3)
+    rr = random.Random(P['seed']); mat = granite(pid + '_Proc', moss=CFG.get('moss6', 1.0), reach=.2)
     kind = P['kind']; h = P.get('h', .7); parts = []; hulls = None
     if kind in ('straight', 'bend', 'collapsed'):
         parts = rubble_run(pid, 4.0, h, mat, rr)
@@ -146,7 +197,7 @@ def wall(pid, P):
                 o.data.update()
             for i in range(9):
                 s = rr.uniform(.18, .34)
-                r = K.rock(f'{pid}_F{i}', (s * 1.2, s, s * .7), mat, seed=rr.randint(1, 999), round_=.7, cuts=6, crack=.4, sub=3)
+                r = K.rock(f'{pid}_F{i}', (s * 1.3, s, s * .6), mat, seed=rr.randint(1, 999), round_=.25, cuts=9, crack=.4, sub=3)
                 r.location = (rr.uniform(-1.4, .8), -rr.uniform(.35, 1.1), s * .25); r.rotation_euler = (rr.uniform(-.4, .4), rr.uniform(-.4, .4), rr.uniform(0, 6))
                 Q.apply_all(r); tv(r, rr.random()); parts.append(r)
         if kind == 'bend':
@@ -170,12 +221,24 @@ def wall(pid, P):
 
 # ---------------- QS07 flower-bed edges ----------------
 def edge_run(name, L, mat, rr, h=.35, t=.2):
-    w = K.rubble_wall(name, L, h + .04, mat, seed=rr.randint(1, 999), t=t, lo=CFG.get('lo7', .06), hi=CFG.get('hi7', .11))
-    w.location = (-L / 2, -t / 2, -.04); fix(w); return [w]
+    """dressed edging: two or three courses of flat-faced rectangular blocks, small chipped arrises, tight joints (review A1/A2)"""
+    parts = []; z = -.04; top = h + .0; nc = rr.choice((2, 3)) if CFG.get('courses', 0) == 0 else CFG['courses']
+    hs = [rr.uniform(.8, 1.2) for _ in range(nc)]; hs = [(top - z) * v / sum(hs) for v in hs]
+    for ci, ch in enumerate(hs):
+        x = -L / 2 - (rr.uniform(.05, .18) if ci % 2 else 0)
+        while x < L / 2 - .02:
+            ln = rr.uniform(.24, .44); a, b = max(-L / 2, x), min(L / 2, x + ln)
+            if b - a > .07:
+                o = K.cut_stone(f'{name}_B{len(parts)}', (b - a - .012, t * rr.uniform(.92, 1.0), ch - .01), mat, seed=rr.randint(1, 999), chip=CFG.get('chip7', .3), res=.025)
+                o.location = ((a + b) / 2, rr.uniform(-.006, .006), z + ch / 2); o.rotation_euler.z = rr.uniform(-.012, .012); fix(o); tv(o, rr.random()); parts.append(o)
+            x += ln
+        z += ch
+    parts.append(backing(name + '_Core', (L - .02, t * .5, h - .02), (0, .03, (h - .02) / 2 - .04), rr))
+    return parts
 
 
 def bed_edge(pid, P):
-    rr = random.Random(P['seed']); mat = Q.work_stone(pid + '_Proc', moss=CFG.get('moss7', .9), reach=.08, lichen=.2)
+    rr = random.Random(P['seed']); mat = granite(pid + '_Proc', moss=CFG.get('moss7', .8), reach=.1, warm=(1.1, 1.0, .84))
     kind = P['kind']; hulls = None
     if kind == 'straight':
         parts = edge_run(pid, 2.0, mat, rr); soil = Q.soil_block(pid + '_Soil', -1, 1, .1, .7, .29, rr)

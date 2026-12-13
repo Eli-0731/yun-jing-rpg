@@ -310,3 +310,23 @@ k_old_wood_v1 = K.old_wood
 def _k_old_wood(name, axis='Z', cols=K.WOOD_DARK, crack=1.0):
     return k_old_wood_v1(name, axis=axis, cols=tuple(tuple(c * (.45 if tuple(cols) == tuple(K.WOOD_GREY) else .62) for c in col) for col in cols), crack=crack)   # sun-bleached grey palette needs more
 K.old_wood = _k_old_wood
+
+
+# ---------- v002b (review 2026-12-14): the QS01 creek-boulder granite, shared by QS04-07 / QW / QR stone fixes ----------
+QS01_COLS = ((.046, .041, .034), (.135, .118, .097))            # build_qs01.COLS
+QS01_MOSS = ((.022, .028, .009), (.075, .08, .03))               # build_qs01.MOSS_COL
+
+
+def qs01_granite(name, moss=1.0, reach=.12, warm=(1, 1, 1), wl=None, lichen=.35, scale=1.0, flat=.68, grain=150, speck=.12, cols=None):
+    """QS01's stone (scan stone on QS01 colours + QS01 moss) plus fine mineral grain (reads as granite on small dressed
+    pieces instead of big scan blotches). wl = water level for wet band / damp; warm tints the colours (QS07 grey-brown)."""
+    cols = tuple(tuple(c[i] * warm[i] for i in range(3)) for c in (cols or QS01_COLS))
+    m = V.stone(name, cols, moss=0, lichen=lichen, scale=scale, flat=flat, grain=grain, speck=speck, wl=wl,
+                sat=.12 * (1.6 if tuple(warm) != (1, 1, 1) else 1))
+    if moss: K.mossify(m, moss, reach=reach, lichen=.08, col=QS01_MOSS)
+    return m
+
+
+def joint_mat(name, moss=.75):
+    """what shows in the joints between stones: dark soil with moss"""
+    m = V.mud(name, wet=.1, tint=(.55, .5, .45)); K.mossify(m, moss, reach=.5, col=QS01_MOSS); return m

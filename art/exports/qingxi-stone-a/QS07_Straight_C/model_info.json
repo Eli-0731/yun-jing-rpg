@@ -67,7 +67,7 @@
       "QS07_Straight_C_Collision"
     ],
     "type": "convex MeshCollider",
-    "triangles": 180
+    "triangles": 158
   },
   "sockets": [],
   "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"

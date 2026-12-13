@@ -39,7 +39,7 @@
       "materials": 1
     },
     "LOD2": {
-      "triangles": 1350,
+      "triangles": 1349,
       "materials": 1
     }
   },
@@ -48,7 +48,7 @@
       "QS06_Straight_A_Collision"
     ],
     "type": "convex MeshCollider",
-    "triangles": 180
+    "triangles": 178
   },
   "sockets": [],
   "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
