@@ -65,7 +65,7 @@
 | QR06_End | 木樁護岸 端頭（2 m，往岸上收低） | 6540/3270/967 | Piles、Stones、Wattle |
 | QR06_New | 木樁護岸 新（剛打好、木頭新、沒有苔） | 12560/6280/1870 | Piles、Stones、Wattle |
 | QR06_Old | 木樁護岸 舊（爛掉一半、三根樁斷、石頭從縫裡漏出來） | 12560/6280/1878 | Piles、Stones、Wattle |
-| QR07_Frame | 打樁架（三根木頭綁成、頂上滑輪、吊著石夯） | 7292/3646/1090 | Iron、Rope、Stone、Wood |
+| QR07_Frame | 打樁架（三根木頭綁成、頂上滑輪、吊著石夯） | 9212/4606/1378 | Iron、Rope、Stone、Wood |
 | QR07_Rammer_A | 手提石夯 A（兩根平行把手） | 2320/1160/348 | Handles、Stone |
 | QR07_Rammer_B | 手提石夯 B（兩根十字把手、石頭大一點） | 2320/1160/348 | Handles、Stone |
 | QR08_Pile_A | 新開的石塊堆 A（大塊墊在圓木上、撬棍靠著） | 7736/3868/1159 | Iron、Stone、Wood |
@@ -77,6 +77,6 @@
 - 碰撞用凸包。
 - 重建：`blender -b --factory-startup -P art/source/qingxi-creek-repair-a/build_qr06.py -- <material-kit 目錄> art/source/qingxi-creek-repair-a <輸出目錄>`；`build_qr0708.py` 用法相同。這兩支都會讀同一個資料夾裡的 `build_qr02.py`。
 
-**跟參考圖還有的差距**：
-- 打樁架的繩網只有兩圈交叉的繩子，參考圖是真的網。
-- 石料堆的鑿痕是貼圖凹凸，不是幾何。
+**打樁架繩網 r4**：原本只有兩圈交叉的繩子；改成 4 條經線繩圈加 4 圈橫繩，網眼約 15 cm，橫繩在經線之間微微下垂。
+
+**石料堆的鑿痕**放在法線貼圖裡，不做成幾何：鑿痕間距 2–3 cm，做成幾何會在 LOD1／LOD2 減面時全部消失，放法線貼圖在三個 LOD 都看得到。
