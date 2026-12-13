@@ -5,7 +5,7 @@ import numpy as np
 from mathutils import Vector
 import ct_mats as K
 
-VER = 'v001'
+VER = 'v002'
 
 
 def gpu():
@@ -284,3 +284,29 @@ def soil_block(name, x0, x1, y0, y1, ztop, rr, res=.05):
     me = bpy.data.meshes.new(name); bm.to_mesh(me); o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o)
     sd_ = o.modifiers.new('s', 'SOLIDIFY'); sd_.thickness = ztop + .05; sd_.offset = -1; apply_all(o)
     return o
+
+
+# ---------- v002 look (2026-12-13, approved QW01 direction): scanned stone / mud replace the procedural ones ----------
+import look_v2 as V
+work_stone_v1, soil_mat_v1, k_stone_v1 = work_stone, soil_mat, K.stone
+
+
+def work_stone(name, cols=STONE_COLS, moss=.8, reach=.1, wl=None, lichen=.1, tv=True, speck=.11, grain=110):
+    return V.stone(name, cols, moss=moss * .6, reach=reach, wl=wl, tv=tv)
+
+
+def _k_stone(name, cols=K.GRANITE, speck=.10, moss=.5, streak=.55, grain=110):
+    return V.stone(name, cols, moss=moss * .6, fresh=(moss == 0 and streak < .2))
+
+
+def soil_mat(name='QS_Soil'):
+    return V.mud(name, wet=.2, tint=(.8, .75, .7))
+
+
+K.stone = _k_stone
+
+# v002: kit wood palettes read bone-white under the warm v002 sun; darken every old_wood palette (scale .62)
+k_old_wood_v1 = K.old_wood
+def _k_old_wood(name, axis='Z', cols=K.WOOD_DARK, crack=1.0):
+    return k_old_wood_v1(name, axis=axis, cols=tuple(tuple(c * (.45 if tuple(cols) == tuple(K.WOOD_GREY) else .62) for c in col) for col in cols), crack=crack)   # sun-bleached grey palette needs more
+K.old_wood = _k_old_wood
