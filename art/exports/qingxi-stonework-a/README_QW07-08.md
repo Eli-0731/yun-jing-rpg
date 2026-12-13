@@ -61,3 +61,10 @@
 - 檔名從 `<ID>_v001` 改為 `<ID>_v002`，照核心組慣例直接取代 v001；貼圖檔名不變、內容更新。
 
 - 重建 v002 需要 Poly Haven 掃描（CC0，2k）：`mossy_rock`、`brown_mud_02`、`bark_brown_02`，放同一個資料夾（檔名 `<名稱>_diff_2k.png`、`_nor_gl_2k.png`、`_rough_2k.png`），用環境變數 `YJ_POLYHAVEN` 指過去（預設 `D:/yj-assets/polyhaven/`）。共用外觀在 `look_v2.py`；驗收場景渲染用 `scene_v2.py`，各類總表在 `art/previews/<包>/<類>/<類>_v002_scene.jpg`。
+
+## v002b（2026-12-14）審查修正
+
+依 PR 審查意見修改（檔名仍是 `_v002`，直接覆蓋）：
+
+- QW07_Framed：石滾平躺在木框上、木軸穿過；木框改成兩根粗方木柱加一根橫樑，有裂紋、柱腳長苔；木色改灰褐、不再又黑又滑。
+- QW08：槽壁約 10 cm 厚、口緣倒圓；外側長苔和地衣；水改偏綠、上面漂幾片落葉（`<ID>_Detail_Leaves`）。

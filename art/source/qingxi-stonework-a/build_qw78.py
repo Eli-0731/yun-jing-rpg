@@ -56,26 +56,38 @@ def roller(pid, P, d):
     st = roller_mesh(pid + '_Roller', sm, rr)
     K.set_tv(st, [.5] * len(st.data.vertices))
     if P.get('framed'):
-        wm = K.old_wood(pid + '_WoodProc', axis='Z', cols=CFG.get('wood7', ((.026, .021, .016), (.075, .062, .047), (.14, .118, .09))), crack=1.0)
-        hz = .62                                                              # axle height
+        # v002b review (three-view option4): two thick square posts + one crossbeam under the roller, axle through the post tops; weathered
+        # grey-brown wood with cracks and moss at the feet - not dark and smooth
+        bpy.data.objects.remove(st); RL, RR = .8, .29
+        st = roller_mesh(pid + '_Roller', sm, rr, L=RL, R=RR, grooves=20); K.set_tv(st, [.5] * len(st.data.vertices))
+        wm = K.old_wood(pid + '_WoodProc', axis='Z', cols=CFG.get('wood7', ((.07, .056, .042), (.19, .158, .118), (.33, .285, .215))), crack=1.4)
+        K.mossify(wm, CFG.get('wmoss', .55), reach=.25, lichen=.25, col=Q.QS01_MOSS)
+        N_, L_ = wm.node_tree.nodes, wm.node_tree.links; B_ = next(n for n in N_ if n.type == 'BSDF_PRINCIPLED')
+        foot = K.mth(N_, L_, 'MULTIPLY', K.mth(N_, L_, 'SUBTRACT', 1, K.mask(N_, L_, K.mth(N_, L_, 'ADD', K.obj_z(N_, L_), K.mth(N_, L_, 'MULTIPLY', K.nz(N_, L_, 6, 4, .6), .12)), .08, .3)), K.mask(N_, L_, K.nz(N_, L_, 30, 5, .6), .4, .55))
+        L_.new(K.mix(N_, L_, K.mth(N_, L_, 'MULTIPLY', foot, .9), B_.inputs['Base Color'].links[0].from_socket, Q.QS01_MOSS[1]), B_.inputs['Base Color'])   # moss creeping up the post feet
+        if B_.inputs['Roughness'].links: L_.new(K.mth(N_, L_, 'MAXIMUM', .78, B_.inputs['Roughness'].links[0].from_socket), B_.inputs['Roughness'])
+        else: B_.inputs['Roughness'].default_value = max(.78, B_.inputs['Roughness'].default_value)
+        hz = .72                                                              # axle height
         place(st, (0, 0, hz), (0, math.pi / 2, 0))
-        wood = []
+        wood = []; px = RL / 2 + .1
         for sx in (-1, 1):
-            x = sx * (.35 + .07)
-            wood.append(place(K.hewn_box(f'{pid}_Post{sx}', (0, 0, 0), (.11, .16, .9), wm, wob=.7), (x, 0, .45)))
-            wood.append(place(K.hewn_box(f'{pid}_Sole{sx}', (0, 0, 0), (.13, .62, .1), wm, wob=.7), (x, 0, .05)))
-            for sy in (-1, 1):                                                # braces
-                wood.append(place(K.hewn_box(f'{pid}_Br{sx}{sy}', (0, 0, 0), (.06, .06, .36), wm, wob=.6), (x, sy * .15, .2), (sy * math.radians(35), 0, 0)))
-            wood.append(place(K.hewn_box(f'{pid}_Peg{sx}', (0, 0, 0), (.05, .05, .07), wm, wob=.3), (x, 0, .93)))
-        wood.append(place(K.hewn_box(pid + '_Rail', (0, 0, 0), (1.0, .1, .1), wm, wob=.7), (0, 0, .3)))
+            po = K.hewn_box(f'{pid}_Post{sx}', (0, 0, 0), (.17, .19, .96), wm, wob=1.0)
+            for v in po.data.vertices:                                        # slight flare towards the foot
+                k = 1 + .1 * max(0, .2 - v.co.z / .96); v.co.y *= k
+            po.data.update(); wood.append(place(po, (sx * px, 0, .48), (0, rr.uniform(-.02, .02), rr.uniform(-.03, .03))))
+            wood.append(place(K.hewn_box(f'{pid}_Peg{sx}', (0, 0, 0), (.05, .05, .06), wm, wob=.3), (sx * (px + .1), .0, .4)))
+            bpc = bmesh.new(); bmesh.ops.create_cone(bpc, cap_ends=True, segments=10, radius1=.05, radius2=.05, depth=.04)
+            for v in bpc.verts: v.co = Vector((v.co.z + sx * (px + .1), v.co.y, v.co.x + hz))
+            wood.append(mesh_of(bpc, f'{pid}_AxleCap{sx}', wm))                # round wedge cap on the axle end
+        wood.append(place(K.hewn_box(pid + '_Beam', (0, 0, 0), (2 * px + .3, .15, .16), wm, wob=1.0), (0, .0, hz - RR - .1)))
         bm = bmesh.new()
-        bmesh.ops.create_cone(bm, cap_ends=True, segments=12, radius1=.03, radius2=.03, depth=1.0)
+        bmesh.ops.create_cone(bm, cap_ends=True, segments=12, radius1=.045, radius2=.045, depth=2 * px + .2)
         for v in bm.verts: v.co = Vector((v.co.z, v.co.y, v.co.x + hz))
         wood.append(mesh_of(bm, pid + '_Axle', wm))
         for w in wood: w.data.materials.clear(); w.data.materials.append(wm)
         col = Q.collision(None, pid, hulls=[[st], wood], faces=60)
         parts = [bake_group([st], pid, 'Stone', 1024, 4000, d, P['seed']), bake_group(wood, pid, 'Wood', 1024, 2500, d, P['seed'])]
-        size = {'roller_length': .7, 'roller_diameter': .4, 'frame_length': 1.0, 'frame_height': .98}
+        size = {'roller_length': RL, 'roller_diameter': 2 * RR, 'frame_length': round(2 * px + .3, 2), 'frame_height': .96, 'axle_z': hz}
     else:
         place(st, (0, 0, .35), (rr.uniform(-.06, .06), math.radians(P.get('lean', 8)), 0))      # standing on end, leaning back against a wall at +X
         col = Q.collision([st], pid, faces=60)
@@ -89,7 +101,7 @@ def roller(pid, P, d):
 
 
 def trough_mat(name, scale_z):
-    m = Q.work_stone(name, moss=CFG.get('moss8', .6), reach=.2)
+    m = Q.qs01_granite(name, moss=CFG.get('moss8', 1.1), reach=.35, lichen=.7)          # v002b: moss + lichen outside
     N, L = m.node_tree.nodes, m.node_tree.links; B = next(n for n in N if n.type == 'BSDF_PRINCIPLED')
     at = N.new('ShaderNodeAttribute'); at.attribute_name = 'Inner'; at.attribute_type = 'GEOMETRY'
     oz = K.obj_z(N, L); wob = K.mth(N, L, 'MULTIPLY', K.nz(N, L, 8, 3, .5), .015)
@@ -108,14 +120,24 @@ def water_plane(pid, lx, wy, z):
     bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, z)); o = bpy.context.object; o.name = pid + '_Detail_Water'
     o.scale = (lx, wy, 1); Q.apply_all(o)
     m = bpy.data.materials.new(pid + '_Water'); m.use_nodes = True; b = next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
-    b.inputs['Base Color'].default_value = (.03, .05, .04, 1); b.inputs['Roughness'].default_value = .04; b.inputs['Alpha'].default_value = .8
+    b.inputs['Base Color'].default_value = CFG.get('wcol', (.05, .085, .045, 1)); b.inputs['Roughness'].default_value = .05; b.inputs['Alpha'].default_value = .88   # greenish
     try: m.surface_render_method = 'BLENDED'
     except Exception: m.blend_method = 'BLEND'
     o.data.materials.append(m); return o
 
 
+def floating_leaves(pid, lx, wy, z, rr):
+    """a few fallen leaves on the water (review): leaf litter cards clamped inside the trough, flat on the surface"""
+    at = os.path.join(OUT, '_shared', 'QS_LeafAtlas.png'); os.makedirs(os.path.dirname(at), exist_ok=True); Q.leaf_atlas(at)
+    pts = [(rr.uniform(-lx / 2 + .1, lx / 2 - .1), 0, z) for _ in range(6)]
+    o = Q.ground_detail(pid + '_Detail_Leaves', pts, rr, at, leaves=CFG.get('nleaf', 7), tufts=0)
+    for v in o.data.vertices:
+        v.co.x = max(-lx / 2 + .02, min(lx / 2 - .02, v.co.x)); v.co.y = max(-wy / 2 + .02, min(wy / 2 - .02, v.co.y)); v.co.z = z + .003
+    o.data.update(); return o
+
+
 def trough(pid, P, d):
-    rr = random.Random(P['seed']); Lx, Wy, Hz = P.get('L', 1.5), .5, .5; wall, floor = .08, .1; sz = Hz * .68
+    rr = random.Random(P['seed']); Lx, Wy, Hz = P.get('L', 1.5), .56, .5; wall, floor = .1, .1; sz = Hz * .68
     mat = trough_mat(pid + '_Proc', sz)
     o = K.cut_stone(pid + '_Block', (Lx, Wy, Hz), mat, seed=rr.randint(1, 999), chip=CFG.get('chip8', .6), res=.025)
     place(o, (0, 0, Hz / 2))
@@ -130,8 +152,10 @@ def trough(pid, P, d):
     for c in cuts:
         md = o.modifiers.new('x', 'BOOLEAN'); md.operation = 'DIFFERENCE'; md.object = c; md.solver = 'EXACT'
         bpy.context.view_layer.objects.active = o; bpy.ops.object.modifier_apply(modifier='x'); bpy.data.objects.remove(c)
+    bv = o.modifiers.new('rim', 'BEVEL'); bv.width = CFG.get('rim', .03); bv.segments = 4; bv.limit_method = 'ANGLE'; bv.angle_limit = math.radians(55)
+    bv.harden_normals = False; bpy.context.view_layer.objects.active = o; bpy.ops.object.modifier_apply(modifier='rim')   # v002b: rounded rims
     for v in o.data.vertices:                                                 # rim worn round: pull top edge verts down a touch
-        if v.co.z > Hz - .02: v.co.z -= .01 * (1 + noise.noise(v.co * 10))
+        if v.co.z > Hz - .035: v.co.z -= .008 * (1 + noise.noise(v.co * 10))
     o.data.update()
     a = o.data.attributes.new('Inner', 'FLOAT', 'POINT')
     for i, v in enumerate(o.data.vertices):
@@ -154,7 +178,7 @@ def trough(pid, P, d):
     Q.export(d, pid, {'name_zh': P['zh'], 'package': PKG, 'slot': 'A1_QingxiVillage_StoneTrough', 'size_m': {'length': Lx, 'width': Wy, 'height': Hz, 'wall': wall},
                       'water_line_z': round(sz, 2), 'note': 'water surface is <ID>_Detail_Water (alpha blended quad at water_line_z); swap in the shared water material in Unity',
                       'texture_resolution_px': {f'{pid}_{s}.png': [1024, 1024] for s in ('Albedo', 'Normal', 'ORM', 'MaskURP')}},
-             Ls, col, details=[water_plane(pid, Lx - 2 * wall - .012, Wy - 2 * wall - .012, sz)] if CFG.get('water', 1) else [],
+             Ls, col, details=([water_plane(pid, Lx - 2 * wall - .012, Wy - 2 * wall - .012, sz), floating_leaves(pid, Lx - 2 * wall, Wy - 2 * wall, sz, rr)] if CFG.get('water', 1) else []),
              sockets=[Q.socket('Socket_WaterSurface', (0, 0, sz))], blend_dir=os.path.join(OUT, '_blend'))
 
 

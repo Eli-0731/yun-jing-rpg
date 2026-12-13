@@ -4,9 +4,9 @@
   "slot": "A1_QingxiVillage_StoneTrough",
   "size_m": {
     "length": 1.4,
-    "width": 0.5,
+    "width": 0.56,
     "height": 0.5,
-    "wall": 0.08
+    "wall": 0.1
   },
   "water_line_z": 0.34,
   "note": "water surface is <ID>_Detail_Water (alpha blended quad at water_line_z); swap in the shared water material in Unity",
@@ -34,11 +34,11 @@
   "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 6018,
+      "triangles": 6022,
       "materials": 2
     },
     "LOD1": {
-      "triangles": 3008,
+      "triangles": 3010,
       "materials": 2
     },
     "LOD2": {
@@ -47,9 +47,10 @@
     }
   },
   "detailObjects": [
-    "QW08_Cracked_Detail_Water"
+    "QW08_Cracked_Detail_Water",
+    "QW08_Cracked_Detail_Leaves"
   ],
-  "detail_triangles": 2,
+  "detail_triangles": 114,
   "collision": {
     "objects": [
       "QW08_Cracked_Collision"
