@@ -1,18 +1,32 @@
 # 分支總帳
 
-> 由 `tools/registry/build-registry.mjs` 產生，**不要手改**；人工判斷寫在 `tools/registry/notes.json`。產生時間：2026-12-12 00:32 UTC。
+> 由 `tools/registry/build-registry.mjs` 產生，**不要手改**；人工判斷寫在 `tools/registry/notes.json`。產生時間：2026-12-13 19:12 UTC。
 > 「main 沒有的檔案」= 這條分支改過、而現在內容和 main 不一樣的檔案數（用內容比，不是比提交編號）。0 代表分支裡的東西都已在 main，刪掉也不會遺失，但先保留不刪。
 
 - 主線：1 條
-- 內容都在 main，可封存：105 條
-- 待審：4 條
+- 內容都在 main，可封存：109 條
+- 待審：14 條
 - 核心組進行中：1 條
 - 舊版或試驗，保留參考：21 條
 - 內容都在 main（只差幾個小檔）：6 條
 
 | 分支 | 分類 | 最後更新 | 最後提交者 | main 沒有的檔案 | PR | 做了什麼 | 備註 |
 |---|---|---|---|---:|---|---|---|
-| `main` | 主線 | 2026-12-12 | z1nnz | 0 | 沒有 PR | Merge pull request #167 from z1nnz/art/b-1204-qb-watermill |  |
+| `main` | 主線 | 2026-12-14 | z1nnz | 0 | 沒有 PR | Merge pull request #171 from Eli-0731/art/c-1204-qp-bamboo |  |
+| `art/a-1204-qs-boulders` | 內容都在 main，可封存 | 2026-12-13 | Johnnnny0823 | 0 | [#172](https://github.com/z1nnz/chengtian/pull/172) 已合併 | ¡iA¡j12/04 QS01¡VQS02¡G«C·˧ø·˩¤¤j¥۩M­a¥Û |  |
+| `art/a-1204-qs-channel` | 待審 | 2026-12-13 | Johnnnny0823 | 69 | [#173](https://github.com/z1nnz/chengtian/pull/173) 開啟中 | ¡iA¡j12/04 QS04¡G¥۬ä¤ô´ë¡]12/12¡GQS03 ¥Ѯ֤߲հµ¡^ |  |
+| `art/a-1204-qs-walls-posts` | 待審 | 2026-12-13 | Johnnnny0823 | 237 | [#174](https://github.com/z1nnz/chengtian/pull/174) 開啟中 | ¡iA¡j12/04 QS05¡VQS07¡G¾ôÀY¥۬W¡B¸G¥ÛÀð¡Bªá§ɥÛÃä |  |
+| `art/a-1207-qr-dry-creek` | 待審 | 2026-12-13 | Johnnnny0823 | 136 | [#175](https://github.com/z1nnz/chengtian/pull/175) 開啟中 | ¡iA¡j12/07 QR02¡VQR03¡G­ˤì¡B²J´ë¡]QR01¡BQR04 ¥Ѯ֤߲հµ¡^ |  |
+| `art/a-1207-qr-repaired` | 待審 | 2026-12-13 | Johnnnny0823 | 112 | [#177](https://github.com/z1nnz/chengtian/pull/177) 開啟中 | ¡iA¡j12/07 QR09¡VQR10¡G­צnªº´ë¡B¯ó³U³ò³÷¡]QR09 ³÷Åé¡BQR11¡BQR12 ¥Ѯ֤߲հµ¡^ |  |
+| `art/a-1207-qr-worksite` | 待審 | 2026-12-13 | Johnnnny0823 | 203 | [#176](https://github.com/z1nnz/chengtian/pull/176) 開啟中 | ¡iA¡j12/07 QR06¡VQR08¡G¤ì¼ÎÅ@©¤¡B¥´¼ά[¡B·s¥۰ï¡]QR05 ¥Ѯ֤߲հµ¡^ |  |
+| `art/a-1212-qw-crossings` | 待審 | 2026-12-13 | Johnnnny0823 | 176 | [#178](https://github.com/z1nnz/chengtian/pull/178) 開啟中 | ¡iA¡j12/12 QW01¡VQW03¡G¥۪O¤p¾ô¡B½ñ¸}¥ۡB¬~¦ç¥۰ð |  |
+| `art/a-1212-qw-paths-walls` | 待審 | 2026-12-13 | Johnnnny0823 | 203 | [#179](https://github.com/z1nnz/chengtian/pull/179) 開啟中 | ¡iA¡j12/12 QW04¡VQW06¡G¤U¤ô¥۶¥¡B§Z¥ۤp®\|¡B¾פg¥ÛÀð |  |
+| `art/a-1212-qw-village-stone` | 待審 | 2026-12-13 | Johnnnny0823 | 92 | [#180](https://github.com/z1nnz/chengtian/pull/180) 開啟中 | ¡iA¡j12/12 QW07¡VQW08¡G¥ۺu¡B¥ۤô¼Ñ |  |
+| `art/b-1204-qb-vines` | 待審 | 2026-12-13 | joshsu54 | 317 | [#181](https://github.com/z1nnz/chengtian/pull/181) 開啟中 | B 12/04 青溪爬牆藤 QB02：十款 v001 |  |
+| `art/b-1204-qb-watermill` | 內容都在 main，可封存 | 2026-12-12 | z1nnz | 0 | [#167](https://github.com/z1nnz/chengtian/pull/167) 已合併 | 【B】12/04 QB01：青溪水磨坊（房子 v005、水輪 v001） |  |
+| `docs/core-1212-john-method` | 內容都在 main，可封存 | 2026-12-12 | z1nnz | 0 | [#169](https://github.com/z1nnz/chengtian/pull/169) 已合併 | 【核心組】12/12 教學＋A/B 分工調整：做法細節、較難件核心接手、樹木不再外包、補足包 |  |
+| `docs/core-1212-registry` | 內容都在 main，可封存 | 2026-12-12 | z1nnz | 0 | [#168](https://github.com/z1nnz/chengtian/pull/168) 已合併 | 【核心組】1212 帳本：#167 合併後更新 |  |
+| `docs/core-1212-registry-169` | 待審 | 2026-12-12 | z1nnz | 2 | [#170](https://github.com/z1nnz/chengtian/pull/170) 開啟中 | 【核心組】12/12 帳本更新（#169 合併後） |  |
 | `docs/core-1207-village-packs` | 內容都在 main，可封存 | 2026-12-07 | z1nnz | 0 | [#164](https://github.com/z1nnz/chengtian/pull/164) 已合併 | 【核心組】12/07 QN、QR、QY：青溪村室內、修溪、院子三份工作包 |  |
 | `art/a-1111-cb-covered-bridge` | 內容都在 main，可封存 | 2026-12-06 | z1nnz | 0 | [#113](https://github.com/z1nnz/chengtian/pull/113) 已合併 | 【A】11/11 CB01：西溪風雨橋 |  |
 | `art/a-1114-tr-trees-v2-shaped` | 內容都在 main，可封存 | 2026-12-06 | z1nnz | 0 | [#120](https://github.com/z1nnz/chengtian/pull/120) 已合併 | 【A】11/14 TR04／06／07／08／09 v002：照世界樹做法重做 |  |
