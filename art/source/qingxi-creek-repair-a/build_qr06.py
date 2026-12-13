@@ -11,6 +11,7 @@ KIT, COM, OUT = AV[:3]; ONLY = [a for a in AV[3:] if not a.startswith('--')]; FO
 CFG = json.loads(next((a[6:] for a in AV if a.startswith('--cfg=')), '{}'))
 sys.path.insert(0, KIT); sys.path.insert(0, COM)
 import ct_mats as K, qs_common as Q
+import look_v2 as V
 src = open(os.path.join(COM, 'build_qr02.py'), encoding='utf-8').read()
 exec(src[src.index('def frame(t):'):src.index('def piece(pid, P):')])          # frame(), tube(), path() from QR02
 PKG = 'docs/execution/2026-12-07/A-150h-creek-repair-states.md'
@@ -24,11 +25,12 @@ def wood_mat(name, axis, cols, moss=0):
     B = next(n for n in N if n.type == 'BSDF_PRINCIPLED'); src_ = B.inputs['Base Color'].links[0].from_socket
     ob = N.new('ShaderNodeTexCoord').outputs['Object']
     bark = K.mask(N, L, K.nz(N, L, 3, 6, .65, None, ob), CFG.get('bark', .52), CFG.get('bark', .52) + .05)
-    c = K.mix(N, L, bark, src_, K.ramp(N, L, K.nz(N, L, 28, 6, .7, None, ob), [(.4, (.03, .02, .012)), (.6, (.08, .055, .03))]))
+    c = src_                                                        # v002: bark is scanned bark, added below
     oz = K.obj_z(N, L)
     mud = K.mth(N, L, 'SUBTRACT', 1, K.mask(N, L, K.mth(N, L, 'ADD', oz, K.mth(N, L, 'MULTIPLY', K.nz(N, L, 5, 4, .6, None, ob), .06)), .02, .18))
     c = K.mix(N, L, K.mth(N, L, 'MULTIPLY', mud, .8), c, (.06, .045, .03))                                                   # wet mud at the foot
     L.new(c, B.inputs['Base Color'])
+    V.bark_over(m, K.mth(N, L, 'MULTIPLY', bark, K.mth(N, L, 'SUBTRACT', 1, mud)), scale=.5, dark=.75)
     if moss: K.mossify(m, moss, reach=.08, lichen=.2, col=Q.MOSS_COL)
     return m
 

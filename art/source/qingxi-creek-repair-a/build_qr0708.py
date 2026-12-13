@@ -12,6 +12,7 @@ KIT, COM, OUT = AV[:3]; ONLY = [a for a in AV[3:] if not a.startswith('--')]; FO
 CFG = json.loads(next((a[6:] for a in AV if a.startswith('--cfg=')), '{}'))
 sys.path.insert(0, KIT); sys.path.insert(0, COM)
 import ct_mats as K, qs_common as Q
+import look_v2 as V
 src = open(os.path.join(COM, 'build_qr02.py'), encoding='utf-8').read()
 exec(src[src.index('def frame(t):'):src.index('def piece(pid, P):')])          # frame(), tube(), path()
 PKG = 'docs/execution/2026-12-07/A-150h-creek-repair-states.md'
@@ -46,14 +47,14 @@ def new_stone_mat(name):
     m = K.stone(name, NEW_STONE, speck=.12, moss=0, streak=.1, grain=120)
     N, L = m.node_tree.nodes, m.node_tree.links; B = next(n for n in N if n.type == 'BSDF_PRINCIPLED')
     ob = N.new('ShaderNodeTexCoord').outputs['Object']
-    w = N.new('ShaderNodeTexWave'); w.wave_type = 'BANDS'; w.bands_direction = 'DIAGONAL'; w.inputs['Scale'].default_value = CFG.get('chisel', 7)
-    w.inputs['Distortion'].default_value = .9; w.inputs['Detail'].default_value = 1.5; L.new(ob, w.inputs['Vector'])
-    grooves = K.mask(N, L, w.outputs['Fac'], .15, .35)
+    w = N.new('ShaderNodeTexWave'); w.wave_type = 'BANDS'; w.bands_direction = 'DIAGONAL'; w.inputs['Scale'].default_value = CFG.get('chisel', 24)
+    w.inputs['Distortion'].default_value = 3.5; w.inputs['Detail'].default_value = 2.5; L.new(ob, w.inputs['Vector'])
+    grooves = K.mth(N, L, 'MULTIPLY', K.mask(N, L, w.outputs['Fac'], .2, .32), K.mask(N, L, K.nz(N, L, 6, 3, .6, None, ob), .45, .6))   # v002: short broken pick marks, not long stripes
     old_n = B.inputs['Normal'].links[0].from_node
-    bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = .9; bp.inputs['Distance'].default_value = .012
+    bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = .6; bp.inputs['Distance'].default_value = .006
     L.new(grooves, bp.inputs['Height']); L.new(old_n.outputs['Normal'], bp.inputs['Normal']); L.new(bp.outputs['Normal'], B.inputs['Normal'])
     srcc = B.inputs['Base Color'].links[0].from_socket
-    L.new(K.mix(N, L, K.mth(N, L, 'MULTIPLY', K.mth(N, L, 'SUBTRACT', 1, grooves), .25), srcc, (.5, .48, .44), 'MULTIPLY'), B.inputs['Base Color'])
+    L.new(K.mix(N, L, K.mth(N, L, 'MULTIPLY', grooves, .18), srcc, (.55, .53, .5), 'MULTIPLY'), B.inputs['Base Color'])
     return m
 
 
@@ -156,7 +157,7 @@ def hand_rammer(pid, P, d):
 
 
 def stone_pile(pid, P, d):
-    rr = random.Random(P['seed']); sm = new_stone_mat(pid + '_StoneProc'); wm = K.old_wood(pid + '_WoodProc', axis='X', cols=K.WOOD_GREY, crack=1.0)
+    rr = random.Random(P['seed']); sm = new_stone_mat(pid + '_StoneProc'); wm = K.old_wood(pid + '_WoodProc', axis='X', cols=K.WOOD_GREY, crack=1.0)   # v002: darker rollers
     blocks = []; logs = []
     for i, (sx, sy, sz, x, y, z, rz) in enumerate(P['blocks']):
         b = K.cut_stone(f'{pid}_B{i}', (sx, sy, sz), sm, seed=rr.randint(1, 999), chip=rr.uniform(1.0, 1.8), res=.03)
