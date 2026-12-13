@@ -13,6 +13,8 @@ sys.path.insert(0, KIT); sys.path.insert(0, COM)
 import ct_mats as K, qs_common as Q
 PKG = 'docs/execution/2026-12-07/A-150h-creek-repair-states.md'
 SL, SW, SH = .62, .42, .26                  # sack length / width / height (filled)
+_s2 = open(os.path.join(COM, 'build_qr02.py'), encoding='utf-8').read(); exec(_s2[_s2.index('def frame('):_s2.index('def piece(')])
+_s7 = open(os.path.join(COM, 'build_qr0708.py'), encoding='utf-8').read(); exec(_s7[_s7.index('def mesh_of('):_s7.index('def rammer_stone(')])
 
 
 def sack_mat(name):
@@ -20,11 +22,11 @@ def sack_mat(name):
     # woven hessian: two crossed wave bands -> weave; base straw colour, dark wet band near the waterline, mud smears
     wv = []
     for dr in ('X', 'Z'):
-        w = N.new('ShaderNodeTexWave'); w.wave_type = 'BANDS'; w.bands_direction = dr; w.inputs['Scale'].default_value = CFG.get('weave', 45)
-        w.inputs['Distortion'].default_value = .3; L.new(ob, w.inputs['Vector']); wv.append(w.outputs['Fac'])
-    weave = K.mth(N, L, 'MULTIPLY', wv[0], wv[1])
+        w = N.new('ShaderNodeTexWave'); w.wave_type = 'BANDS'; w.bands_direction = dr; w.inputs['Scale'].default_value = CFG.get('weave', 75)
+        w.inputs['Distortion'].default_value = CFG.get('wdist', 1.4); w.inputs['Detail'].default_value = 3; L.new(ob, w.inputs['Vector']); wv.append(w.outputs['Fac'])
+    weave = K.mth(N, L, 'MULTIPLY', K.mth(N, L, 'MULTIPLY', wv[0], wv[1]), K.mask(N, L, K.nz(N, L, 6, 3, .5, None, ob), .3, .7))   # patchy, worn in places
     c = K.ramp(N, L, K.nz(N, L, 4, 5, .6, None, ob), CFG.get('sackc', [(.25, (.17, .12, .065)), (.75, (.32, .24, .125))]))
-    c = K.mix(N, L, K.mth(N, L, 'MULTIPLY', weave, .5), c, (.07, .05, .03))
+    c = K.mix(N, L, K.mth(N, L, 'MULTIPLY', weave, CFG.get('wk', .28)), c, (.07, .05, .03))
     oz = K.obj_z(N, L)
     wet = K.mth(N, L, 'SUBTRACT', 1, K.mask(N, L, K.mth(N, L, 'ADD', oz, K.mth(N, L, 'MULTIPLY', K.nz(N, L, 3, 4, .6, None, ob), .1)), CFG.get('wl', .22), CFG.get('wl', .22) + .1))
     c = K.mix(N, L, K.mth(N, L, 'MULTIPLY', wet, .85), c, (.06, .045, .03))
@@ -68,7 +70,7 @@ def build(pid, P):
     bpy.ops.wm.read_factory_settings(use_empty=True); bpy.context.scene.world = bpy.data.worlds.new('W')
     rr = random.Random(P['seed']); L = P['L']; ang = P.get('ang', 0)
     sm, mm = sack_mat(pid + '_SackProc'), mud_mat(pid + '_MudProc')
-    bm = bmesh.new(); straw = []
+    bm = bmesh.new(); rbm = bmesh.new(); straw = []
     # courses: (z, row y offsets, length fraction)
     courses = [(0, (-.42, 0, .42)), (SH * .78, (-.21, .21)), (SH * 1.56, (0,))]
     if CFG.get('three', 1) == 0: courses = courses[:2]
@@ -89,6 +91,8 @@ def build(pid, P):
                 burst = P.get('end') and ci == 0 and abs(y0) < .01 and x > L / 2 - 1.0 and not any(s[3] for s in straw)
                 ln = sack(bm, c, yaw, rr, burst)
                 for sgn in (-1, 1):
+                    ax = Vector((math.cos(yaw), math.sin(yaw), 0)) * sgn
+                    coil(rbm, c + ax * ln * .455 + Vector((0, 0, SH * .3)), ax, .05, 0, .03, 2.3, rr, .008)      # tie at the neck
                     straw.append((c + Vector((math.cos(yaw), math.sin(yaw), 0)) * sgn * ln * .5 + Vector((0, 0, SH * .3)), c.z, yaw, False))
                 if burst: straw[-1] = (straw[-1][0], straw[-1][1], yaw, True)
                 x += ln * .96
@@ -101,11 +105,13 @@ def build(pid, P):
         bc = next((s[0] for s in straw if s[3]), Vector((L / 2 - .8, 0, 0)))
         sp = K.rock(pid + '_Spill', (.7, .55, .12), mm, seed=11, round_=.9, cuts=3, crack=0, sub=3)
         sp.location = (bc.x + .15, bc.y - .25, .02); Q.apply_all(sp); bpy.ops.object.transform_apply(location=True); parts.append(sp); mats.append('Mud')
+    ties = mesh_of(rbm, pid + '_Ties', rope_mat(pid + '_RopeProc'))
     col = Q.collision([sacks], pid, faces=120)
     baked = []
     for o, nm, tgt, tex in zip(parts, mats, (13000 * L / 3, 400), (2048, 512)):
         Q.decimate(o, min(1, tgt / Q.tris(o))); Q.uv_unwrap(o, margin=.004, angle=55)
         Q.bake(o, os.path.join(d, 'Textures', f'{pid}_{nm}'), tex, off=(P['seed'] % 31, len(nm) * 7, 0)); baked.append(o)
+    baked.append(bake_group([ties], pid, 'Rope', 256, CFG.get('tie_tris', 1500 * L / 3), d, P['seed'])); mats.append('Rope')
     o = Q.join(baked, pid); Ls = Q.lods(o, pid)
     atlas = os.path.join(OUT, '_shared', 'QS_LeafAtlas.png'); os.makedirs(os.path.dirname(atlas), exist_ok=True)
     if not os.path.exists(atlas): Q.leaf_atlas(atlas)
@@ -114,7 +120,7 @@ def build(pid, P):
     info = {'name_zh': P['zh'], 'package': PKG, 'slot': 'A1_QingxiCreek_Cofferdam', 'state': 'worksite',
             'size_m': {'length': L, 'height': round(SH * (len(courses) - .3) + SH * .3, 2), 'base_width': 1.3}, 'bend_deg': round(math.degrees(ang), 1),
             'orientation': 'runs along X, water held back on -Y', 'materials': mats,
-            'texture_resolution_px': {f'{pid}_Sacks_*.png': [2048, 2048]} | ({f'{pid}_Mud_*.png': [512, 512]} if P.get('end') else {})}
+            'texture_resolution_px': {f'{pid}_Sacks_*.png': [2048, 2048], f'{pid}_Rope_*.png': [256, 256]} | ({f'{pid}_Mud_*.png': [512, 512]} if P.get('end') else {})}
     Q.export(d, pid, info, Ls, col, details=[det], blend_dir=os.path.join(OUT, '_blend'))
 
 

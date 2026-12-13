@@ -85,9 +85,14 @@ def piece(pid, P):
         ln = rr.uniform(.5, 1.5) * P.get('blen', 1) * CFG.get('blenk', 1.6); bp = path(trunk[i], d, ln, 7, rr, .2)
         rb = rad[i] * rr.uniform(.3, .5); tube(bm, bp, [rb * (1 - .75 * j / 7) for j in range(8)], rr, seg=7, broken=(False, True), wob=.15)
         straw.append(trunk[i] + d * (rad[i] + .03) + Vector((0, 0, rad[i] * .6)))
-        if ln > .9:                                               # twig on the branch
-            q = bp[4]; d2 = (d + Vector((rr.uniform(-.6, .6), rr.uniform(-.6, .6), .3))).normalized()
-            tp = path(q, d2, ln * .45, 5, rr, .2); tube(bm, tp, [rb * .5 * (1 - .8 * j / 5) for j in range(6)], rr, seg=6, wob=.15)
+        for q_i in range(CFG.get('twigs', 3) if ln > .6 else 1):    # twigs along the branch (denser, like the reference)
+            q = bp[rr.randint(2, 6)]; d2 = (d + Vector((rr.uniform(-.8, .8), rr.uniform(-.8, .8), .35))).normalized()
+            tl = ln * rr.uniform(.25, .5); tp = path(q, d2, tl, 5, rr, .25); tube(bm, tp, [max(.006, rb * .45) * (1 - .8 * j / 5) for j in range(6)], rr, seg=5, wob=.15)
+    for k in range(P.get('ttw', 0)):                              # thin twigs straight off the trunk / stem
+        i = rr.randint(2, n - 2); t = (trunk[i + 1] - trunk[i]).normalized(); a = rr.uniform(0, 6.283)
+        d = (t * rr.uniform(.3, .9) + Vector((0, math.cos(a), .5 * abs(math.sin(a)) + .1))).normalized()
+        tl = rr.uniform(.2, .55); tp = path(trunk[i], d, tl, 5, rr, .3)
+        tube(bm, tp, [max(.005, rad[i] * .3) * (1 - .8 * j / 5) for j in range(6)], rr, seg=5, wob=.15)
     me = bpy.data.meshes.new(pid); bm.to_mesh(me); o = bpy.data.objects.new(pid, me); bpy.context.scene.collection.objects.link(o)
     o.rotation_euler.z = P.get('rz', 0); Q.apply_all(o)
     zs = [v.co.z for v in o.data.vertices]; z0 = min(zs)
@@ -114,7 +119,7 @@ def build(pid, P):
     atlas = os.path.join(OUT, '_shared', 'QS_LeafAtlas.png'); os.makedirs(os.path.dirname(atlas), exist_ok=True)
     if not os.path.exists(atlas): Q.leaf_atlas(atlas)
     if CFG.get('straw2', 1):
-        d1 = Q.ground_detail(f'{pid}_S1', [tuple(s) for s in straw] or [(0, 0, 0)], rr, atlas, leaves=4 * len(straw), tufts=3 * max(1, len(straw)), h=.3, tuft_dry=.95)
+        d1 = Q.ground_detail(f'{pid}_S1', [tuple(s) for s in straw] or [(0, 0, 0)], rr, atlas, leaves=4 * len(straw), tufts=CFG.get('tuftk', 3) * max(1, len(straw)), h=.3, tuft_dry=.95)
         d2 = Q.ground_detail(f'{pid}_S2', [tuple(u) for u in under] or [(0, 0, 0)], rr, atlas, leaves=int(12 * P['L']), tufts=2, h=.14, tuft_dry=.9)
         det = Q.join([d1, d2], f'{pid}_Detail_Straw')
     else:
@@ -129,9 +134,9 @@ def build(pid, P):
 
 PIECES = {
     'QR02_Trunk_Roots': dict(zh='倒木 大（5 m，帶根盤，樹皮剝落發白）', seed=2011, L=5.0, r0=.24, r1=.11, roots=7, branches=4, tris=9000, rise=.07),
-    'QR02_Trunk_Broken': dict(zh='倒木 斷幹（3.5 m，兩頭斷裂）', seed=2027, L=3.5, r0=.17, r1=.12, branches=2, blen=.7, tris=6000, rz=.4),
-    'QR02_Branch_Tangle': dict(zh='斷枝 一團（2 m，幾根枝交纏）', seed=2039, L=2.0, r0=.06, r1=.03, branches=6, blen=.9, tris=4000, seg=8, bend=.25),
-    'QR02_Branch_Fork': dict(zh='斷枝 分叉（1.5 m，Y 字）', seed=2053, L=1.5, r0=.07, r1=.035, branches=1, blen=1.2, tris=2500, seg=8, bend=.2),
+    'QR02_Trunk_Broken': dict(zh='倒木 斷幹（3.5 m，兩頭斷裂）', seed=2027, L=3.5, r0=.17, r1=.12, branches=2, blen=.7, tris=6000, rz=.4, ttw=4),
+    'QR02_Branch_Tangle': dict(zh='斷枝 一團（2 m，幾根枝交纏）', seed=2039, L=2.0, r0=.06, r1=.03, branches=6, blen=.9, tris=4000, seg=8, bend=.25, ttw=10),
+    'QR02_Branch_Fork': dict(zh='斷枝 分叉（1.5 m，Y 字）', seed=2053, L=1.5, r0=.07, r1=.035, branches=1, blen=1.2, tris=2500, seg=8, bend=.2, ttw=7),
 }
 for pid, P in PIECES.items():
     if not ONLY or pid in ONLY: build(pid, P)

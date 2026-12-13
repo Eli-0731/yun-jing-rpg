@@ -11,12 +11,17 @@
   "bend_deg": 0.0,
   "orientation": "runs along X, water held back on -Y",
   "materials": [
-    "Sacks"
+    "Sacks",
+    "Rope"
   ],
   "texture_resolution_px": {
     "QR10_Straight_Sacks_*.png": [
       2048,
       2048
+    ],
+    "QR10_Straight_Rope_*.png": [
+      256,
+      256
     ]
   },
   "asset": "QR10_Straight",
@@ -25,22 +30,22 @@
   "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 13000,
-      "materials": 1
+      "triangles": 14498,
+      "materials": 2
     },
     "LOD1": {
-      "triangles": 6500,
-      "materials": 1
+      "triangles": 7244,
+      "materials": 2
     },
     "LOD2": {
-      "triangles": 1950,
-      "materials": 1
+      "triangles": 2141,
+      "materials": 2
     }
   },
   "detailObjects": [
     "QR10_Straight_Detail_Straw"
   ],
-  "detail_triangles": 9756,
+  "detail_triangles": 10008,
   "collision": {
     "objects": [
       "QR10_Straight_Collision"
