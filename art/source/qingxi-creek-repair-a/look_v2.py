@@ -37,9 +37,10 @@ def _base_from(cols):
 
 
 def stone(name, cols=None, moss=.5, reach=.15, wl=None, lichen=.85, tv=True, scale=2.0, damp=.6, joint=.9, chisel=None,
-          sat=.12, val=.78, flat=.55, nstr=1.2, fresh=False):
+          sat=.12, val=.78, flat=.55, nstr=1.2, fresh=False, grain=0, speck=.11):
     """wl: water level (object z) -> wet band, algae and rising damp under it; None = dry piece (no damp/wet).
-    chisel: (z0, z1) object-z range where slanted chisel grooves show on near-vertical faces (dressed slabs/blocks)."""
+    chisel: (z0, z1) object-z range where slanted chisel grooves show on near-vertical faces (dressed slabs/blocks).
+    grain: >0 adds fine granite mineral grains (three sizes, kit _grains; 140 ~ 7 mm) over the scan; 0 = off (default)."""
     m = bpy.data.materials.new(name); N, L, B = K.nodes(m)
     vec, tvf = scan_vec(N, L, scale, tv)
     td = img(N, 'mossy_rock_diff_2k.png', vec); tn = img(N, 'mossy_rock_nor_gl_2k.png', vec, 'Non-Color'); trg = img(N, 'mossy_rock_rough_2k.png', vec, 'Non-Color')
@@ -53,7 +54,15 @@ def stone(name, cols=None, moss=.5, reach=.15, wl=None, lichen=.85, tv=True, sca
     cmb = N.new('ShaderNodeCombineXYZ')
     for k in 'XYZ': L.new(tvv, cmb.inputs[k])
     c = K.mix(N, L, 1, c, cmb.outputs[0], 'MULTIPLY')
-    gm = N.new('ShaderNodeNewGeometry'); sz = N.new('ShaderNodeSeparateXYZ'); L.new(gm.outputs['Normal'], sz.inputs[0])
+    g = None
+    if grain:
+        ob = N.new('ShaderNodeTexCoord').outputs['Object']; k = speck * 10
+        g = K.mth(N, L, 'ADD', K._grains(N, L, ob, grain * .55, -.22 * k, .22 * k),
+                  K.mth(N, L, 'ADD', K._grains(N, L, ob, grain * 1.2, -.36 * k, .36 * k), K._grains(N, L, ob, grain * 3, -.28 * k, .28 * k)))
+        gc = N.new('ShaderNodeCombineXYZ'); g1 = K.mth(N, L, 'ADD', g, 1)
+        for q in 'XYZ': L.new(g1, gc.inputs[q])
+        c = K.mix(N, L, 1, c, gc.outputs[0], 'MULTIPLY')
+    gm =N.new('ShaderNodeNewGeometry'); sz = N.new('ShaderNodeSeparateXYZ'); L.new(gm.outputs['Normal'], sz.inputs[0])
     oz = K.obj_z(N, L)
     up = K.mask(N, L, sz.outputs['Z'], -.35, .6)
     wz = wl + .12 if wl is not None else -99
@@ -83,6 +92,7 @@ def stone(name, cols=None, moss=.5, reach=.15, wl=None, lichen=.85, tv=True, sca
     L.new(r, B.inputs['Roughness'])
     nm = N.new('ShaderNodeNormalMap'); nm.inputs['Strength'].default_value = nstr; L.new(tn.outputs['Color'], nm.inputs['Color'])
     h = K.mth(N, L, 'ADD', K.nz(N, L, 60, 5, .6), K.nz(N, L, 9, 4, .6))
+    if g is not None: h = K.mth(N, L, 'ADD', h, K.mth(N, L, 'MULTIPLY', g, .15))
     if chisel:
         mp = N.new('ShaderNodeMapping'); mp.inputs['Rotation'].default_value = (0, math.radians(35), 0); L.new(N.new('ShaderNodeTexCoord').outputs['Object'], mp.inputs['Vector'])
         wv = N.new('ShaderNodeTexWave'); wv.wave_type = 'BANDS'; wv.bands_direction = 'X'; wv.wave_profile = 'SAW'

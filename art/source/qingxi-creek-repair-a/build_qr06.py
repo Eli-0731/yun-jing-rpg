@@ -15,7 +15,8 @@ import look_v2 as V
 src = open(os.path.join(COM, 'build_qr02.py'), encoding='utf-8').read()
 exec(src[src.index('def frame(t):'):src.index('def piece(pid, P):')])          # frame(), tube(), path() from QR02
 PKG = 'docs/execution/2026-12-07/A-150h-creek-repair-states.md'
-FRESH = CFG.get('fresh', ((.08, .055, .03), (.2, .145, .085), (.34, .27, .18)))
+FRESH = CFG.get('fresh', ((.1, .062, .03), (.26, .17, .09), (.42, .3, .18)))     # v002b review: warm brown, not grey
+AGED = CFG.get('aged', ((.075, .048, .026), (.2, .135, .075), (.33, .24, .15)))
 H, BURY = 1.2, .4
 
 
@@ -30,7 +31,7 @@ def wood_mat(name, axis, cols, moss=0):
     mud = K.mth(N, L, 'SUBTRACT', 1, K.mask(N, L, K.mth(N, L, 'ADD', oz, K.mth(N, L, 'MULTIPLY', K.nz(N, L, 5, 4, .6, None, ob), .06)), .02, .18))
     c = K.mix(N, L, K.mth(N, L, 'MULTIPLY', mud, .8), c, (.06, .045, .03))                                                   # wet mud at the foot
     L.new(c, B.inputs['Base Color'])
-    V.bark_over(m, K.mth(N, L, 'MULTIPLY', bark, K.mth(N, L, 'SUBTRACT', 1, mud)), scale=.5, dark=.75)
+    V.bark_over(m, K.mth(N, L, 'MULTIPLY', bark, K.mth(N, L, 'SUBTRACT', 1, mud)), scale=.5, dark=1.0)
     if moss: K.mossify(m, moss, reach=.08, lichen=.2, col=Q.MOSS_COL)
     return m
 
@@ -40,20 +41,20 @@ def build(pid, P):
     if os.path.exists(os.path.join(d, f'{pid}_{Q.VER}.fbx')) and not FORCE: print('SKIP', pid); return
     bpy.ops.wm.read_factory_settings(use_empty=True); bpy.context.scene.world = bpy.data.worlds.new('W')
     rr = random.Random(P['seed']); L = P['L']; old = P.get('old', False)
-    cols = K.WOOD_GREY if old else FRESH
+    cols = AGED if old else FRESH
     mp, mw = wood_mat(pid + '_PileProc', 'Z', cols, moss=.6 if old else 0), wood_mat(pid + '_WattleProc', 'X', cols, moss=.4 if old else 0)
-    ms = Q.work_stone(pid + '_StoneProc', moss=.9 if old else .5, reach=.12)
+    ms = Q.qs01_granite(pid + '_StoneProc', moss=.9 if old else .5, reach=.12)
     npile = int(round(L / .75)) + 1; xs = [-L / 2 + .06 + (L - .12) * i / (npile - 1) for i in range(npile)]
     snapped = set(rr.sample(range(1, npile - 1), min(3, npile - 2))) if old else set()
     # piles
     bm = bmesh.new(); tops = []
     for i, x in enumerate(xs):
-        r = rr.uniform(.06, .085); top = H + rr.uniform(-.06, .05)
+        r = rr.uniform(.09, .115); top = H + rr.uniform(-.06, .05)          # ~20 cm piles (review)
         if i in snapped: top = rr.uniform(.35, .7)
         if P.get('end') and i == npile - 1: top = H * .75
         lean = Vector((rr.uniform(-.03, .03), rr.uniform(-.05, .02), 1)).normalized()
         pts = [Vector((x, 0, -BURY)) + lean * (top + BURY) * k / 12 for k in range(13)]
-        tube(bm, pts, [r * (1 - .12 * k / 12) for k in range(13)], rr, seg=10, broken=(False, True), wob=.08)
+        tube(bm, pts, [r * (1 - .08 * k / 12) for k in range(13)], rr, seg=14, broken=(False, True), wob=.1, fib=.05)   # split, splintered heads
         tops.append(top)
     me = bpy.data.meshes.new(pid + '_Piles'); bm.to_mesh(me); piles = bpy.data.objects.new(pid + '_Piles', me); bpy.context.scene.collection.objects.link(piles)
     piles.data.materials.append(mp)
@@ -66,23 +67,23 @@ def build(pid, P):
             for k in range(int((x1 - x0) / .06) + 1):
                 x = x0 + (x1 - x0) * k / int((x1 - x0) / .06)
                 ph = (x - xs[0]) / (xs[1] - xs[0]) * math.pi + course * math.pi
-                pts.append(Vector((x, .085 * math.cos(ph), z + .012 * math.sin(x * 7 + course))))
+                pts.append(Vector((x, .125 * math.cos(ph), z + .02 * math.sin(x * 5 + course))))
             # old: gaps where piles snapped or wattle rotted away
-            gap = old and rr.random() < .3 and z > .3
+            gap = (rr.random() < .25) or (old and rr.random() < .3 and z > .3)          # sparse wattle: stones show through (review)
             if not gap and len(pts) > 2:
-                rb = rr.uniform(.016, .026); tube(bm, pts, [rb] * len(pts), rr, seg=6, broken=(True, True), wob=.12)
+                rb = rr.uniform(.014, .04); tube(bm, pts, [rb * (1 - .35 * k / len(pts)) for k in range(len(pts))], rr, seg=7, broken=(True, True), wob=.18)
             if x1 >= L / 2 + .049: break
             x0 = x1 - rr.uniform(.1, .3); nseg += 1
-        z += rr.uniform(.05, .065) * CFG.get('wgap', .72); course += 1
+        z += rr.uniform(.09, .17) * CFG.get('wgap', 1.0); course += 1
     me = bpy.data.meshes.new(pid + '_Wattle'); bm.to_mesh(me); wattle = bpy.data.objects.new(pid + '_Wattle', me); bpy.context.scene.collection.objects.link(wattle)
     wattle.data.materials.append(mw)
     # stones packed behind (+Y), top course peeking over; old: some spilled out on the water side
     stones = []; zt = H - .1 if not P.get('end') else None
     for i in range(int(L * CFG.get('stn', 40))):
         x = rr.uniform(-L / 2 + .08, L / 2 - .08); zmax = (H - .12) if not P.get('end') else (H - .12) * (1 - .5 * max(0, (x + L / 2) / L - .4))
-        zz = rr.uniform(0, zmax); s = rr.uniform(.14, .26) * CFG.get('stk', 1.2)
-        st = K.rock(f'{pid}_St{i}', (s * 1.2, s, s * .8), ms, seed=rr.randint(1, 999), round_=.45, cuts=7, crack=.5, sub=2)
-        st.location = (x, .14 + s * .5 + rr.uniform(0, .18), zz + s * .3); st.rotation_euler = (rr.uniform(0, 3), rr.uniform(0, 3), rr.uniform(0, 3))
+        zz = rr.uniform(0, zmax); s = rr.uniform(.18, .34) * CFG.get('stk', 1.0)
+        st = K.rock(f'{pid}_St{i}', (s * 1.2, s, s * .8), ms, seed=rr.randint(1, 999), round_=.55, cuts=7, crack=.5, sub=3)
+        st.location = (x, .17 + s * .45 + rr.uniform(0, .12), zz + s * .3); st.rotation_euler = (rr.uniform(0, 3), rr.uniform(0, 3), rr.uniform(0, 3))
         Q.apply_all(st); bpy.ops.object.transform_apply(location=True); K.set_tv(st, [rr.random()] * len(st.data.vertices)); stones.append(st)
     if old:
         for i in range(7):

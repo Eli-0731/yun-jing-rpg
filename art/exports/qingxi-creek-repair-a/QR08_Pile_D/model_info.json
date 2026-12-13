@@ -9,12 +9,12 @@
   "materials": [
     "Stone",
     "Logs",
-    "Bar"
+    "Pole"
   ],
   "texture_resolution_px": {
     "QR08_Pile_D_Stone_*.png": "see Textures/",
     "QR08_Pile_D_Logs_*.png": "see Textures/",
-    "QR08_Pile_D_Bar_*.png": "see Textures/"
+    "QR08_Pile_D_Pole_*.png": "see Textures/"
   },
   "asset": "QR08_Pile_D",
   "version": "v002",
@@ -22,15 +22,15 @@
   "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 8000,
+      "triangles": 8092,
       "materials": 3
     },
     "LOD1": {
-      "triangles": 4000,
+      "triangles": 4046,
       "materials": 3
     },
     "LOD2": {
-      "triangles": 1200,
+      "triangles": 1212,
       "materials": 3
     }
   },

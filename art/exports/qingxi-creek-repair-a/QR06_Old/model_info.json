@@ -70,15 +70,15 @@
   "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 12560,
+      "triangles": 13520,
       "materials": 3
     },
     "LOD1": {
-      "triangles": 6280,
+      "triangles": 6760,
       "materials": 3
     },
     "LOD2": {
-      "triangles": 1878,
+      "triangles": 2026,
       "materials": 3
     }
   },
@@ -88,7 +88,7 @@
       "QR06_Old_Fill_Collision"
     ],
     "type": "convex MeshCollider",
-    "triangles": 138
+    "triangles": 140
   },
   "sockets": [],
   "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"

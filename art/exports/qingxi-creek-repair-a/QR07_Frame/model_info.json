@@ -6,7 +6,7 @@
   "size": {
     "height_m": 3.5,
     "footprint_m": 2.6,
-    "hanging_rammer_bottom_z": 0.83
+    "hanging_rammer_bottom_z": 0.41
   },
   "materials": [
     "Wood",
@@ -26,15 +26,15 @@
   "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 9212,
+      "triangles": 10064,
       "materials": 4
     },
     "LOD1": {
-      "triangles": 4606,
+      "triangles": 5032,
       "materials": 4
     },
     "LOD2": {
-      "triangles": 1378,
+      "triangles": 1501,
       "materials": 4
     }
   },
@@ -43,7 +43,7 @@
       "QR07_Frame_Collision"
     ],
     "type": "convex MeshCollider",
-    "triangles": 90
+    "triangles": 100
   },
   "sockets": [],
   "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
