@@ -94,20 +94,46 @@ def rail(pid, P):
 
 
 # ---------------- QS06 low rubble walls ----------------
+def facet(o, rr, n=4, cut=.22):
+    """knock flat split faces onto every stone of a rubble mesh: per island, n random planes clip the bulge (angular, less pillow-like)"""
+    import bmesh
+    bm = bmesh.new(); bm.from_mesh(o.data); bm.verts.ensure_lookup_table(); seen = set()
+    for v0 in bm.verts:
+        if v0.index in seen: continue
+        isl, st = [], [v0]; seen.add(v0.index)
+        while st:
+            v = st.pop(); isl.append(v)
+            for e in v.link_edges:
+                w = e.other_vert(v)
+                if w.index not in seen: seen.add(w.index); st.append(w)
+        c = sum((v.co for v in isl), Vector()) / len(isl)
+        ext = max((v.co - c).length for v in isl)
+        for _ in range(n):
+            nv = Vector((rr.uniform(-1, 1), rr.uniform(-1, -.2), rr.uniform(-.6, 1))).normalized()     # facing out of the wall face / top
+            dd = max((v.co - c).dot(nv) for v in isl) * (1 - rr.uniform(.4, 1) * cut)
+            for v in isl:
+                k = (v.co - c).dot(nv)
+                if k > dd: v.co -= nv * (k - dd)
+    bm.to_mesh(o.data); bm.free(); o.data.update()
+
+
 def rubble_run(name, L, h, mat, rr, t=.4):
     w = K.rubble_wall(name, L, h - .1, mat, seed=rr.randint(1, 999), t=t, lo=CFG.get('lo6', .22), hi=CFG.get('hi6', .5))
+    if CFG.get('facet6', 1): facet(w, rr, n=CFG.get('facets', 7), cut=CFG.get('cut6', .5))
     w.location = (-L / 2, -t / 2, -.05); fix(w)
     tops = []; x = -L / 2 + .1
     while x < L / 2 - .1:
         s = rr.uniform(.24, .4) * CFG.get('top6', 1.3)
-        r = K.rock(f'{name}_T{len(tops)}', (s * 1.2, t * rr.uniform(.8, 1.0), s * rr.uniform(.45, .7)), mat, seed=rr.randint(1, 999), round_=.7, cuts=6, crack=.4, sub=3)
+        r = K.rock(f'{name}_T{len(tops)}', (s * 1.2, t * rr.uniform(.8, 1.0), s * rr.uniform(.45, .7)), mat, seed=rr.randint(1, 999), round_=CFG.get('round6', .35), cuts=8, crack=.4, sub=3)
         r.location = (x + s * .5, rr.uniform(-.03, .03), h - .1 - .05 + s * .2 + rr.uniform(-.03, .04)); r.rotation_euler.z = rr.uniform(-.2, .2)
         fix(r); tv(r, rr.random()); tops.append(r); x += s * 1.05
-    return [w] + tops
+    core = K.cut_stone(name + '_Core', (L - .2, t * .45, h - .28), mat, seed=3, chip=0, res=.5)    # hidden hearting so faceted joints don't show daylight
+    core.location = (0, 0, (h - .28) / 2 - .04); fix(core); tv(core, .05)
+    return [w, core] + tops
 
 
 def wall(pid, P):
-    rr = random.Random(P['seed']); mat = Q.work_stone(pid + '_Proc', moss=CFG.get('moss6', 1.5), reach=.25, lichen=.3)
+    rr = random.Random(P['seed']); mat = Q.work_stone(pid + '_Proc', moss=CFG.get('moss6', .85), reach=.2, lichen=.3)
     kind = P['kind']; h = P.get('h', .7); parts = []; hulls = None
     if kind in ('straight', 'bend', 'collapsed'):
         parts = rubble_run(pid, 4.0, h, mat, rr)
