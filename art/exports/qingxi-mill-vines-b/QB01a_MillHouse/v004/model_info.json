@@ -1,0 +1,409 @@
+{
+  "asset": "QB01a_MillHouse",
+  "version": "v004",
+  "minTier": "standard",
+  "detailObjects": [
+    "QB01a_MillHouse_Detail_Small"
+  ],
+  "name_zh": "青溪村水磨坊 QB01a 房子",
+  "slot": "A1_QingxiVillage_WaterMill",
+  "note": "青溪村水磨坊 QB01a（工作包 2026-12-04 B 第一批）：牆 6 × 8 m，一層。正面（落點圖紅邊、朝西南西）是 6 m 的山牆：右邊雙扇木門與兩級石階，左邊木板壁磨坊間、水輪軸從這裡進牆；8 m 長牆朝北對 K4：一扇亮燈的木格窗、窗旁木臂掛紙燈籠。重簷：上層黛瓦兩坡頂（屋脊順長邊，前後山牆有木架和灰泥，脊端圓形脊飾），下層一圈披簷繞過四個轉角（轉角做成戧脊）。牆是石砌牆心＋1.2 cm 灰泥殼（v003），剝落處真的缺一塊、露出後面的灰色小石塊：沿牆腳一條參差的剝落帶、牆角和簷下零星缺口、牆面多處手掌大小的碎缺，整面斑駁（v004 加重：粉白斑、污漬、流痕、深色斑點、細坑點）；0.5 m 亂石牆腳凸出牆面。水輪與水槽是 QB01b（Socket_Wheel_Axle），藤蔓是 QB02（留 Socket_Vine_*）。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 225778,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 4
+    },
+    "LOD1": {
+      "triangles": 112889,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 4
+    },
+    "LOD2": {
+      "triangles": 33716,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 4
+    }
+  },
+  "texture_resolution_px": {
+    "QB01_RoofTiles_BaseColor.png": [
+      1024,
+      1024
+    ],
+    "QB01_RoofTiles_MetallicSmoothness.png": [
+      1024,
+      1024
+    ],
+    "QB01_RoofTiles_Normal.png": [
+      1024,
+      1024
+    ],
+    "QB01_RoofTiles_Roughness.png": [
+      1024,
+      1024
+    ],
+    "QB01a_MillHouse_BaseColor.png": [
+      4096,
+      4096
+    ],
+    "QB01a_MillHouse_Emission.png": [
+      4096,
+      4096
+    ],
+    "QB01a_MillHouse_Metallic.png": [
+      4096,
+      4096
+    ],
+    "QB01a_MillHouse_MetallicSmoothness.png": [
+      4096,
+      4096
+    ],
+    "QB01a_MillHouse_Normal.png": [
+      4096,
+      4096
+    ],
+    "QB01a_MillHouse_Roughness.png": [
+      4096,
+      4096
+    ],
+    "QB01a_MillHouse_Stone_BaseColor.png": [
+      4096,
+      4096
+    ],
+    "QB01a_MillHouse_Stone_Metallic.png": [
+      4096,
+      4096
+    ],
+    "QB01a_MillHouse_Stone_MetallicSmoothness.png": [
+      4096,
+      4096
+    ],
+    "QB01a_MillHouse_Stone_Normal.png": [
+      4096,
+      4096
+    ],
+    "QB01a_MillHouse_Stone_Roughness.png": [
+      4096,
+      4096
+    ],
+    "QB01a_MillHouse_Wood_BaseColor.png": [
+      4096,
+      4096
+    ],
+    "QB01a_MillHouse_Wood_Metallic.png": [
+      4096,
+      4096
+    ],
+    "QB01a_MillHouse_Wood_MetallicSmoothness.png": [
+      4096,
+      4096
+    ],
+    "QB01a_MillHouse_Wood_Normal.png": [
+      4096,
+      4096
+    ],
+    "QB01a_MillHouse_Wood_Roughness.png": [
+      4096,
+      4096
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "centre of the lot at ground level, front (the placement plan's red edge) -Y",
+  "dimensions_m": [
+    8.1689,
+    10.1689,
+    7.44
+  ],
+  "bounds_min_m": [
+    -4.0845,
+    -5.0845,
+    0.0
+  ],
+  "bounds_max_m": [
+    4.0845,
+    5.0845,
+    7.44
+  ],
+  "size_limit_m": [
+    8.4,
+    10.3,
+    8.0
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        8.1689,
+        10.1689,
+        7.44
+      ],
+      "min": [
+        -4.0845,
+        -5.0845,
+        0.0
+      ],
+      "max": [
+        4.0845,
+        5.0845,
+        7.44
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        6.6873,
+        8.622,
+        1.9825
+      ],
+      "min": [
+        -3.3269,
+        -4.3069,
+        0.0
+      ],
+      "max": [
+        3.3603,
+        4.3151,
+        1.9825
+      ]
+    }
+  },
+  "lods": {
+    "Wood": {
+      "LOD0": 39916,
+      "LOD1": 19958,
+      "LOD2": 5986
+    },
+    "Stone": {
+      "LOD0": 119864,
+      "LOD1": 59932,
+      "LOD2": 17979
+    },
+    "Main": {
+      "LOD0": 15872,
+      "LOD1": 7936,
+      "LOD2": 2380
+    },
+    "Detail_Small": {
+      "LOD0": 3278,
+      "LOD1": 1639,
+      "LOD2": 491
+    },
+    "Roof": {
+      "LOD0": 46848,
+      "LOD1": 23424,
+      "LOD2": 6880
+    }
+  },
+  "lod_totals": {
+    "LOD0": 225778,
+    "LOD1": 112889,
+    "LOD2": 33716
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_QB01a_MillHouse_Main",
+    "M_QB01a_MillHouse_RoofTiles",
+    "M_QB01a_MillHouse_Stone",
+    "M_QB01a_MillHouse_Wood"
+  ],
+  "textures": [
+    "QB01_RoofTiles_BaseColor.png",
+    "QB01_RoofTiles_MetallicSmoothness.png",
+    "QB01_RoofTiles_Normal.png",
+    "QB01_RoofTiles_Roughness.png",
+    "QB01a_MillHouse_BaseColor.png",
+    "QB01a_MillHouse_Emission.png",
+    "QB01a_MillHouse_Metallic.png",
+    "QB01a_MillHouse_MetallicSmoothness.png",
+    "QB01a_MillHouse_Normal.png",
+    "QB01a_MillHouse_Roughness.png",
+    "QB01a_MillHouse_Stone_BaseColor.png",
+    "QB01a_MillHouse_Stone_Metallic.png",
+    "QB01a_MillHouse_Stone_MetallicSmoothness.png",
+    "QB01a_MillHouse_Stone_Normal.png",
+    "QB01a_MillHouse_Stone_Roughness.png",
+    "QB01a_MillHouse_Wood_BaseColor.png",
+    "QB01a_MillHouse_Wood_Metallic.png",
+    "QB01a_MillHouse_Wood_MetallicSmoothness.png",
+    "QB01a_MillHouse_Wood_Normal.png",
+    "QB01a_MillHouse_Wood_Roughness.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_size_px_per_atlas": {
+    "Main": 4096,
+    "Stone": 4096,
+    "Wood": 4096
+  },
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_QB01a_MillHouse_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "QB01a_MillHouse_BaseColor.png",
+        "Normal": "QB01a_MillHouse_Normal.png",
+        "MetallicSmoothness": "QB01a_MillHouse_MetallicSmoothness.png",
+        "Emission": "QB01a_MillHouse_Emission.png",
+        "emission_strength": 0.6,
+        "emissive_slot": true
+      },
+      "M_QB01a_MillHouse_RoofTiles": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "QB01_RoofTiles_BaseColor.png",
+        "Normal": "QB01_RoofTiles_Normal.png",
+        "MetallicSmoothness": "QB01_RoofTiles_MetallicSmoothness.png",
+        "uv": "own (tile cells)"
+      },
+      "M_QB01a_MillHouse_Stone": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "QB01a_MillHouse_Stone_BaseColor.png",
+        "Normal": "QB01a_MillHouse_Stone_Normal.png",
+        "MetallicSmoothness": "QB01a_MillHouse_Stone_MetallicSmoothness.png"
+      },
+      "M_QB01a_MillHouse_Wood": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "QB01a_MillHouse_Wood_BaseColor.png",
+        "Normal": "QB01a_MillHouse_Wood_Normal.png",
+        "MetallicSmoothness": "QB01a_MillHouse_Wood_MetallicSmoothness.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "QB01a_MillHouse_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": true,
+  "sockets_blender_xyz": {
+    "Socket_Door": [
+      1.5,
+      -4.15,
+      0.3
+    ],
+    "Socket_Wheel_Axle": [
+      -1.55,
+      -5.35,
+      1.75
+    ],
+    "Socket_Vine_North": [
+      -3.02,
+      2.8,
+      0.5
+    ],
+    "Socket_Vine_Front": [
+      2.7,
+      -4.02,
+      0.5
+    ]
+  },
+  "sockets_fbx_reimport_xyz": {
+    "Socket_Door.001": [
+      1.5,
+      -4.15,
+      0.3
+    ],
+    "Socket_Vine_Front.001": [
+      2.7,
+      -4.02,
+      0.5
+    ],
+    "Socket_Vine_North.001": [
+      -3.02,
+      2.8,
+      0.5
+    ],
+    "Socket_Wheel_Axle.001": [
+      -1.55,
+      -5.35,
+      1.75
+    ]
+  },
+  "fbx_objects": [
+    "QB01a_MillHouse.001",
+    "QB01a_MillHouse_Collision.001",
+    "QB01a_MillHouse_Detail_Small_LOD0.001",
+    "QB01a_MillHouse_Detail_Small_LOD1.001",
+    "QB01a_MillHouse_Detail_Small_LOD2.001",
+    "QB01a_MillHouse_LOD0.001",
+    "QB01a_MillHouse_LOD1.001",
+    "QB01a_MillHouse_LOD2.001",
+    "Socket_Door.001",
+    "Socket_Vine_Front.001",
+    "Socket_Vine_North.001",
+    "Socket_Wheel_Axle.001"
+  ],
+  "glb": "QB01a_MillHouse_v004.glb",
+  "interface": {
+    "ridge_m": [
+      6.801,
+      6.802,
+      6.8
+    ],
+    "skirt_m": {
+      "front": 3.244,
+      "back": 3.228,
+      "north": 3.231,
+      "south": 3.231
+    }
+  },
+  "modeling_method": "procedural mesh construction (art/source/qingxi-mill-vines-b/qb01_mill.py on village-houses-b qx_house.py, qx_roof.py, vh_roof.py); plaster shell after docs/standards/material-kit ct_mats (plaster_shell, plaster_mat); procedural shaders baked to three atlases (Main 4096, Stone 4096, Wood 4096; v002: plaster shader on the wall-frame attribute qb_wco, Emission map wired); roof tiles on the shared 1024 QX3 tile texture (village-houses-b/QX_Shared)",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": {
+        "p10": 181.2,
+        "median": 339.4,
+        "p90": 492.7,
+        "area_m2": 25.5
+      },
+      "inside_or_covered": {
+        "p10": 59.7,
+        "median": 84.4,
+        "p90": 331.6,
+        "area_m2": 390.3
+      },
+      "atlas_px": 4096,
+      "style_spec_target": "256 px/m for buildings"
+    },
+    "Stone": {
+      "visible": {
+        "p10": 289.0,
+        "median": 416.4,
+        "p90": 430.9,
+        "area_m2": 51.9
+      },
+      "inside_or_covered": {
+        "p10": 30.5,
+        "median": 61.4,
+        "p90": 301.3,
+        "area_m2": 99.3
+      },
+      "atlas_px": 4096,
+      "style_spec_target": "256 px/m for buildings"
+    },
+    "Wood": {
+      "visible": {
+        "p10": 212.5,
+        "median": 280.5,
+        "p90": 282.7,
+        "area_m2": 123.7
+      },
+      "inside_or_covered": {
+        "p10": 8.8,
+        "median": 34.4,
+        "p90": 122.4,
+        "area_m2": 329.2
+      },
+      "atlas_px": 4096,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": [
+    21655,
+    55919
+  ],
+  "reference": "art/references/QB01a/ (AI three-view, Codex image_gen; proportions from the work pack and the greybox g7)",
+  "unity_import_verified": "see artifacts/village-houses-unity/ (local Unity batch check, not committed)",
+  "based_on": "new building (work pack 2026-12-04 QB01); walls, roof and materials shared with the A1 village houses (village-houses-b)"
+}

@@ -1,10 +1,10 @@
 # 分支總帳
 
-> 由 `tools/registry/build-registry.mjs` 產生，**不要手改**；人工判斷寫在 `tools/registry/notes.json`。產生時間：2026-12-06 13:53 UTC。
+> 由 `tools/registry/build-registry.mjs` 產生，**不要手改**；人工判斷寫在 `tools/registry/notes.json`。產生時間：2026-12-12 00:32 UTC。
 > 「main 沒有的檔案」= 這條分支改過、而現在內容和 main 不一樣的檔案數（用內容比，不是比提交編號）。0 代表分支裡的東西都已在 main，刪掉也不會遺失，但先保留不刪。
 
 - 主線：1 條
-- 內容都在 main，可封存：102 條
+- 內容都在 main，可封存：105 條
 - 待審：4 條
 - 核心組進行中：1 條
 - 舊版或試驗，保留參考：21 條
@@ -12,10 +12,13 @@
 
 | 分支 | 分類 | 最後更新 | 最後提交者 | main 沒有的檔案 | PR | 做了什麼 | 備註 |
 |---|---|---|---|---:|---|---|---|
-| `main` | 主線 | 2026-12-06 | z1nnz | 0 | 沒有 PR | Merge pull request #161 from z1nnz/fix/c-1128-yp04-wt01-v002 |  |
+| `main` | 主線 | 2026-12-12 | z1nnz | 0 | 沒有 PR | Merge pull request #167 from z1nnz/art/b-1204-qb-watermill |  |
+| `docs/core-1207-village-packs` | 內容都在 main，可封存 | 2026-12-07 | z1nnz | 0 | [#164](https://github.com/z1nnz/chengtian/pull/164) 已合併 | 【核心組】12/07 QN、QR、QY：青溪村室內、修溪、院子三份工作包 |  |
 | `art/a-1111-cb-covered-bridge` | 內容都在 main，可封存 | 2026-12-06 | z1nnz | 0 | [#113](https://github.com/z1nnz/chengtian/pull/113) 已合併 | 【A】11/11 CB01：西溪風雨橋 |  |
 | `art/a-1114-tr-trees-v2-shaped` | 內容都在 main，可封存 | 2026-12-06 | z1nnz | 0 | [#120](https://github.com/z1nnz/chengtian/pull/120) 已合併 | 【A】11/14 TR04／06／07／08／09 v002：照世界樹做法重做 |  |
 | `art/b-1201-a1-outer-houses` | 內容都在 main，可封存 | 2026-12-06 | z1nnz | 0 | [#156](https://github.com/z1nnz/chengtian/pull/156) 已合併 | 【B】12/01 H02–H25（B 批 8 棟）：青溪村廣場邊、村北、溪西民居 |  |
+| `art/core-1206-polish-collab` | 內容都在 main，可封存 | 2026-12-06 | z1nnz | 0 | [#163](https://github.com/z1nnz/chengtian/pull/163) 已合併 | C 院子小物：石臼、洗衣石台 v003（核心組代改） |  |
+| `docs/core-1206-registry` | 內容都在 main，可封存 | 2026-12-06 | z1nnz | 0 | [#162](https://github.com/z1nnz/chengtian/pull/162) 已合併 | 【核心組】12/06 記錄表重產（6 張合併、#155 關閉） |  |
 | `fix/c-1128-yp04-wt01-v002` | 內容都在 main，可封存 | 2026-12-06 | z1nnz | 0 | [#161](https://github.com/z1nnz/chengtian/pull/161) 已合併 | 【核心組】12/06 YP04、WT01 v002：石臼和洗衣石台代改（接 #157） |  |
 | `art/core-1204-a1-core-houses` | 待審 | 2026-12-04 | z1nnz | 53 | [#160](https://github.com/z1nnz/chengtian/pull/160) 開啟中 | 【核心組】12/04 H01–H23（核心 10 棟）：A1 青溪村房屋 Blender 來源檔 |  |
 | `docs/core-1204-a1-material-packs` | 內容都在 main，可封存 | 2026-12-04 | z1nnz | 0 | [#158](https://github.com/z1nnz/chengtian/pull/158) 已合併 | 【核心組】12/04 QS、QB、QP：青溪村三份工作包和材質教學 |  |

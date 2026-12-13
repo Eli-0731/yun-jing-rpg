@@ -1,0 +1,353 @@
+{
+  "asset": "QB01b_WaterWheel",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "QB01b_WaterWheel_Detail_Small"
+  ],
+  "name_zh": "青溪村水磨坊 QB01b 水輪和水槽",
+  "slot": "A1_QingxiVillage_WaterMill",
+  "note": "青溪村水磨坊 QB01b 水輪和木水槽（工作包 2026-12-04 B 第一批）：上擊式舊木水輪，直徑 2.9 m、寬 0.6 m；兩圈輪圈、每側十二根輻條、一圈 24 個水斗，木軸一端進磨坊牆、一端架在亂石墩的木軸承上。水輪是單獨物件（_Wheel），原點在軸心、繞自己的 X 軸轉；石墩、軸承和木水槽是不轉的部分。水槽從上游（-Y）由兩支從磨坊牆伸出的木臂撐著（不用落地木架，免得在 K4 擋住水輪），越過輪頂、在輪頂稍後出水；上游端停在房子轉角。水由核心組做：Socket_WaterFall 在出水口、Socket_WaterUp 在水槽上游端。地面 z = -1.75。參考 creek-repair-b WM02 的做法，改成上擊式水斗。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 47406,
+      "objects": 3,
+      "objects_without_detail": 2,
+      "materials": 3
+    },
+    "LOD1": {
+      "triangles": 23703,
+      "objects": 3,
+      "objects_without_detail": 2,
+      "materials": 3
+    },
+    "LOD2": {
+      "triangles": 7106,
+      "objects": 3,
+      "objects_without_detail": 2,
+      "materials": 3
+    }
+  },
+  "texture_resolution_px": {
+    "QB01b_WaterWheel_BaseColor.png": [
+      2048,
+      2048
+    ],
+    "QB01b_WaterWheel_Metallic.png": [
+      2048,
+      2048
+    ],
+    "QB01b_WaterWheel_MetallicSmoothness.png": [
+      2048,
+      2048
+    ],
+    "QB01b_WaterWheel_Normal.png": [
+      2048,
+      2048
+    ],
+    "QB01b_WaterWheel_Roughness.png": [
+      2048,
+      2048
+    ],
+    "QB01b_WaterWheel_Stone_BaseColor.png": [
+      2048,
+      2048
+    ],
+    "QB01b_WaterWheel_Stone_Metallic.png": [
+      2048,
+      2048
+    ],
+    "QB01b_WaterWheel_Stone_MetallicSmoothness.png": [
+      2048,
+      2048
+    ],
+    "QB01b_WaterWheel_Stone_Normal.png": [
+      2048,
+      2048
+    ],
+    "QB01b_WaterWheel_Stone_Roughness.png": [
+      2048,
+      2048
+    ],
+    "QB01b_WaterWheel_Wood_BaseColor.png": [
+      2048,
+      2048
+    ],
+    "QB01b_WaterWheel_Wood_Metallic.png": [
+      2048,
+      2048
+    ],
+    "QB01b_WaterWheel_Wood_MetallicSmoothness.png": [
+      2048,
+      2048
+    ],
+    "QB01b_WaterWheel_Wood_Normal.png": [
+      2048,
+      2048
+    ],
+    "QB01b_WaterWheel_Wood_Roughness.png": [
+      2048,
+      2048
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "axle centre (the wheel pivot, it turns about X); ground at z = -1.75; -X into the mill wall (QB01a Socket_Wheel_Axle)",
+  "dimensions_m": [
+    2.5561,
+    3.6873,
+    3.67
+  ],
+  "bounds_min_m": [
+    -1.425,
+    -2.201,
+    -1.76
+  ],
+  "bounds_max_m": [
+    1.1311,
+    1.4863,
+    1.91
+  ],
+  "size_limit_m": [
+    2.7,
+    3.9,
+    3.8
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        2.4218,
+        2.6469,
+        3.656
+      ],
+      "min": [
+        -1.425,
+        -2.201,
+        -1.746
+      ],
+      "max": [
+        0.9968,
+        0.4459,
+        1.91
+      ]
+    },
+    "Wheel": {
+      "dims_m": [
+        2.4,
+        2.9611,
+        2.9336
+      ],
+      "min": [
+        -1.42,
+        -1.4748,
+        -1.4668
+      ],
+      "max": [
+        0.98,
+        1.4863,
+        1.4668
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        1.3493,
+        2.3946,
+        3.4314
+      ],
+      "min": [
+        -0.2182,
+        -1.7398,
+        -1.76
+      ],
+      "max": [
+        1.1311,
+        0.6548,
+        1.6714
+      ]
+    }
+  },
+  "lods": {
+    "Wheel": {
+      "LOD0": 39116,
+      "LOD1": 19558,
+      "LOD2": 5866
+    },
+    "Stone": {
+      "LOD0": 3264,
+      "LOD1": 1632,
+      "LOD2": 488
+    },
+    "Wood": {
+      "LOD0": 3664,
+      "LOD1": 1832,
+      "LOD2": 548
+    },
+    "Detail_Small": {
+      "LOD0": 1362,
+      "LOD1": 681,
+      "LOD2": 204
+    }
+  },
+  "lod_totals": {
+    "LOD0": 47406,
+    "LOD1": 23703,
+    "LOD2": 7106
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_QB01b_WaterWheel_Main",
+    "M_QB01b_WaterWheel_Stone",
+    "M_QB01b_WaterWheel_Wood"
+  ],
+  "textures": [
+    "QB01b_WaterWheel_BaseColor.png",
+    "QB01b_WaterWheel_Metallic.png",
+    "QB01b_WaterWheel_MetallicSmoothness.png",
+    "QB01b_WaterWheel_Normal.png",
+    "QB01b_WaterWheel_Roughness.png",
+    "QB01b_WaterWheel_Stone_BaseColor.png",
+    "QB01b_WaterWheel_Stone_Metallic.png",
+    "QB01b_WaterWheel_Stone_MetallicSmoothness.png",
+    "QB01b_WaterWheel_Stone_Normal.png",
+    "QB01b_WaterWheel_Stone_Roughness.png",
+    "QB01b_WaterWheel_Wood_BaseColor.png",
+    "QB01b_WaterWheel_Wood_Metallic.png",
+    "QB01b_WaterWheel_Wood_MetallicSmoothness.png",
+    "QB01b_WaterWheel_Wood_Normal.png",
+    "QB01b_WaterWheel_Wood_Roughness.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_size_px_per_atlas": {
+    "Main": 2048,
+    "Stone": 2048,
+    "Wood": 2048
+  },
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_QB01b_WaterWheel_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "QB01b_WaterWheel_BaseColor.png",
+        "Normal": "QB01b_WaterWheel_Normal.png",
+        "MetallicSmoothness": "QB01b_WaterWheel_MetallicSmoothness.png"
+      },
+      "M_QB01b_WaterWheel_Stone": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "QB01b_WaterWheel_Stone_BaseColor.png",
+        "Normal": "QB01b_WaterWheel_Stone_Normal.png",
+        "MetallicSmoothness": "QB01b_WaterWheel_Stone_MetallicSmoothness.png"
+      },
+      "M_QB01b_WaterWheel_Wood": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "QB01b_WaterWheel_Wood_BaseColor.png",
+        "Normal": "QB01b_WaterWheel_Wood_Normal.png",
+        "MetallicSmoothness": "QB01b_WaterWheel_Wood_MetallicSmoothness.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "QB01b_WaterWheel_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": true,
+  "sockets_blender_xyz": {
+    "Socket_WaterFall": [
+      0.0,
+      0.42,
+      1.57
+    ],
+    "Socket_WaterUp": [
+      0.0,
+      -2.15,
+      1.79
+    ],
+    "Socket_Wall": [
+      -1.42,
+      0.0,
+      0.0
+    ]
+  },
+  "sockets_fbx_reimport_xyz": {
+    "Socket_Wall.001": [
+      -1.42,
+      0.0,
+      0.0
+    ],
+    "Socket_WaterFall.001": [
+      0.0,
+      0.42,
+      1.57
+    ],
+    "Socket_WaterUp.001": [
+      0.0,
+      -2.15,
+      1.79
+    ]
+  },
+  "fbx_objects": [
+    "QB01b_WaterWheel.001",
+    "QB01b_WaterWheel_Collision.001",
+    "QB01b_WaterWheel_Detail_Small_LOD0.001",
+    "QB01b_WaterWheel_Detail_Small_LOD1.001",
+    "QB01b_WaterWheel_Detail_Small_LOD2.001",
+    "QB01b_WaterWheel_LOD0.001",
+    "QB01b_WaterWheel_LOD1.001",
+    "QB01b_WaterWheel_LOD2.001",
+    "QB01b_WaterWheel_Wheel_LOD0.001",
+    "QB01b_WaterWheel_Wheel_LOD1.001",
+    "QB01b_WaterWheel_Wheel_LOD2.001",
+    "Socket_Wall.001",
+    "Socket_WaterFall.001",
+    "Socket_WaterUp.001"
+  ],
+  "glb": "QB01b_WaterWheel_v001.glb",
+  "interface": {
+    "wheel_dims_m": [
+      2.4,
+      2.961,
+      2.934
+    ]
+  },
+  "modeling_method": "procedural mesh construction (art/source/qingxi-mill-vines-b/qb01_wheel.py, after creek-repair-b cr_wm.wm02); procedural shaders baked to three 2048 atlases (Main = the turning wheel, Stone = the pier, Wood = flume and bearing)",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": {
+        "p10": 234.4,
+        "median": 235.1,
+        "p90": 236.0,
+        "area_m2": 52.4
+      },
+      "inside_or_covered": null,
+      "atlas_px": 2048,
+      "style_spec_target": "256 px/m for buildings"
+    },
+    "Stone": {
+      "visible": {
+        "p10": 569.3,
+        "median": 627.5,
+        "p90": 636.5,
+        "area_m2": 7.7
+      },
+      "inside_or_covered": null,
+      "atlas_px": 2048,
+      "style_spec_target": "256 px/m for buildings"
+    },
+    "Wood": {
+      "visible": {
+        "p10": 521.3,
+        "median": 527.1,
+        "p90": 530.1,
+        "area_m2": 10.4
+      },
+      "inside_or_covered": null,
+      "atlas_px": 2048,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": null,
+  "reference": "art/references/QB01a/ (AI three-view, Codex image_gen; the wheel at the left of the front view)",
+  "unity_import_verified": "see artifacts/village-houses-unity/ (local Unity batch check, not committed)",
+  "based_on": "new piece (work pack 2026-12-04 QB01b)"
+}

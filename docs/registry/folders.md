@@ -5,7 +5,7 @@
 | 資料夾 | 誰做的 | 第一次放進來 | 之後改過的 PR |
 |---|---|---|---|
 | `art/exports/a1-pavilion-cottage-c` | C | [#147](https://github.com/z1nnz/chengtian/pull/147) 【C】11/28 PV01、VH06：A1 涼亭和小屋 | — |
-| `art/exports/a1-yard-props-c` | C、核心組 | [#157](https://github.com/z1nnz/chengtian/pull/157) YP01、YP04–YP07、YP17、WT01：A1 院子小物 57 件（11 | #161 |
+| `art/exports/a1-yard-props-c` | C、核心組 | [#157](https://github.com/z1nnz/chengtian/pull/157) YP01、YP04–YP07、YP17、WT01：A1 院子小物 57 件（11 | #161、#163 |
 | `art/exports/aptitude-plaza-v1` | 核心組 | [#5](https://github.com/z1nnz/chengtian/pull/5) art: add world direction and aptitude pl | — |
 | `art/exports/c2-home-interior-v1` | 核心組 | [#110](https://github.com/z1nnz/chengtian/pull/110) 【核心組】11/08 C2：借住處後門與室內配置對位（Codex） | — |
 | `art/exports/core-d2-v1` | 核心組 | [#118](https://github.com/z1nnz/chengtian/pull/118) 【核心組】11/14 AL01：D2 樹根下祭壇台石 | — |
@@ -44,6 +44,7 @@
 | `art/exports/qingxi-encounter-a` | A | [#39](https://github.com/z1nnz/chengtian/pull/39) 青溪林地山兔遭遇與試招（A01–A12＋遭遇循環＋操作錄影）— 10/29 工作 | — |
 | `art/exports/qingxi-entry-assets-v13` | 核心組 | [#22](https://github.com/z1nnz/chengtian/pull/22) 青溪村口 v13：組裝原樹與入口資產，提供審圖及三人工作包 | #49 |
 | `art/exports/qingxi-gathering-visual-kit-v1` | B、核心組 | [#31](https://github.com/z1nnz/chengtian/pull/31) art: Qingxi creek gathering kit v001 (as | #76 |
+| `art/exports/qingxi-mill-vines-b` | B | [#167](https://github.com/z1nnz/chengtian/pull/167) 【B】12/04 QB01：青溪水磨坊（房子 v005、水輪 v001） | — |
 | `art/exports/qingxi-mountain-rabbit-v003` | A | [#21](https://github.com/z1nnz/chengtian/pull/21) 山兔 v003：Dondon v002 綁骨、五段動畫與 LOD／匯出（待 Un | — |
 | `art/exports/qingxi-prop-kit-v1` | 核心組 | [#17](https://github.com/z1nnz/chengtian/pull/17) 整合青溪世界分支並還原樹伴原樹葉冠 | — |
 | `art/exports/qingxi-return-c` | 核心組、C | [#37](https://github.com/z1nnz/chengtian/pull/37) 整合協作者青溪告示、回村道具與煉製工坊 | #35 |
@@ -312,6 +313,7 @@
 | `art/references/PS01` | B | [#102](https://github.com/z1nnz/chengtian/pull/102) 【B】11/09 PS01–02、BT01、FS01、RI04、FE04、BS0 | — |
 | `art/references/PS02` | B | [#102](https://github.com/z1nnz/chengtian/pull/102) 【B】11/09 PS01–02、BT01、FS01、RI04、FE04、BS0 | — |
 | `art/references/PV01` | C | [#147](https://github.com/z1nnz/chengtian/pull/147) 【C】11/28 PV01、VH06：A1 涼亭和小屋 | — |
+| `art/references/QB01a` | B | [#167](https://github.com/z1nnz/chengtian/pull/167) 【B】12/04 QB01：青溪水磨坊（房子 v005、水輪 v001） | — |
 | `art/references/RI03` | B | [#79](https://github.com/z1nnz/chengtian/pull/79) 【B】11/07 TE04、TE05、RI03：採茶竹簍與晾茶竹匾、東坡觀景亭、 | — |
 | `art/references/RI04` | B | [#102](https://github.com/z1nnz/chengtian/pull/102) 【B】11/09 PS01–02、BT01、FS01、RI04、FE04、BS0 | — |
 | `art/references/RK01` | A | [#68](https://github.com/z1nnz/chengtian/pull/68) A 包：把世界補起來 — 16 種世界模型（SC/RK/WM/TY） | — |
@@ -476,7 +478,7 @@
 | `art/references/world-master-v1` | 核心組 | [#5](https://github.com/z1nnz/chengtian/pull/5) art: add world direction and aptitude pl | — |
 | `art/references/world-vision-v2` | 核心組 | [#17](https://github.com/z1nnz/chengtian/pull/17) 整合青溪世界分支並還原樹伴原樹葉冠 | — |
 | `art/source/a1-pavilion-cottage-c` | C | [#147](https://github.com/z1nnz/chengtian/pull/147) 【C】11/28 PV01、VH06：A1 涼亭和小屋 | — |
-| `art/source/a1-yard-props-c` | C、核心組 | [#157](https://github.com/z1nnz/chengtian/pull/157) YP01、YP04–YP07、YP17、WT01：A1 院子小物 57 件（11 | #161 |
+| `art/source/a1-yard-props-c` | C、核心組 | [#157](https://github.com/z1nnz/chengtian/pull/157) YP01、YP04–YP07、YP17、WT01：A1 院子小物 57 件（11 | #161、#163 |
 | `art/source/c2-home-interior-v1` | 核心組 | [#110](https://github.com/z1nnz/chengtian/pull/110) 【核心組】11/08 C2：借住處後門與室內配置對位（Codex） | — |
 | `art/source/core-d2-v1` | 核心組 | [#118](https://github.com/z1nnz/chengtian/pull/118) 【核心組】11/14 AL01：D2 樹根下祭壇台石 | — |
 | `art/source/creek-repair-b` | B | [#70](https://github.com/z1nnz/chengtian/pull/70) B：工地和三種修法模型 CR03–CR09（外加 CR14、CR15、F01_F | #72、#73 |
@@ -506,6 +508,7 @@
 | `art/source/qingxi-day34-c` | C | [#62](https://github.com/z1nnz/chengtian/pull/62) art(C): 第 3、4 天的模型 — 斷流石壩、溫石、水位刻痕石樁、畫了水路 | #64 |
 | `art/source/qingxi-encounter-a` | A | [#39](https://github.com/z1nnz/chengtian/pull/39) 青溪林地山兔遭遇與試招（A01–A12＋遭遇循環＋操作錄影）— 10/29 工作 | — |
 | `art/source/qingxi-gathering-visual-kit-v1` | B、核心組 | [#31](https://github.com/z1nnz/chengtian/pull/31) art: Qingxi creek gathering kit v001 (as | #76 |
+| `art/source/qingxi-mill-vines-b` | B | [#167](https://github.com/z1nnz/chengtian/pull/167) 【B】12/04 QB01：青溪水磨坊（房子 v005、水輪 v001） | — |
 | `art/source/qingxi-mountain-rabbit-v003` | A | [#21](https://github.com/z1nnz/chengtian/pull/21) 山兔 v003：Dondon v002 綁骨、五段動畫與 LOD／匯出（待 Un | — |
 | `art/source/qingxi-return-c` | 核心組、C | [#37](https://github.com/z1nnz/chengtian/pull/37) 整合協作者青溪告示、回村道具與煉製工坊 | #35 |
 | `art/source/qingxi-sightings-c` | C | [#142](https://github.com/z1nnz/chengtian/pull/142) 【C】10/31 青溪見聞 A2-F01–HOME-F02：十二件見聞道具與示範 | — |

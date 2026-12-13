@@ -1,0 +1,243 @@
+{
+  "asset": "QB01a_MillHouse",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -4.0845,
+          -5.0845,
+          0.0
+        ],
+        "max": [
+          4.0845,
+          5.0845,
+          7.44
+        ],
+        "box_m": [
+          [
+            -4.2,
+            -5.15,
+            0.0
+          ],
+          [
+            4.2,
+            5.15,
+            8.0
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 0.01006
+      }
+    },
+    {
+      "check": "ridge_along_long_walls",
+      "pass": true,
+      "detail": {
+        "ridge_top_m": [
+          6.801,
+          6.802,
+          6.8
+        ]
+      }
+    },
+    {
+      "check": "skirt_round_four_walls",
+      "pass": true,
+      "detail": {
+        "skirt_near_eave_m": {
+          "front": 3.244,
+          "back": 3.228,
+          "north": 3.231,
+          "south": 3.231
+        }
+      }
+    },
+    {
+      "check": "upper_eave_over_skirt",
+      "pass": true,
+      "detail": {
+        "upper_roof_0_8m_out_m": [
+          3.902,
+          3.901
+        ]
+      }
+    },
+    {
+      "check": "skirt_corners_covered",
+      "pass": true,
+      "detail": {
+        "corner_m": [
+          3.565,
+          3.565,
+          3.565,
+          3.565
+        ]
+      }
+    },
+    {
+      "check": "front_door",
+      "pass": true,
+      "detail": {
+        "door_y_m": -3.953
+      }
+    },
+    {
+      "check": "two_steps_to_door",
+      "pass": true,
+      "detail": {
+        "step_tops_m": [
+          0.28,
+          0.148
+        ]
+      }
+    },
+    {
+      "check": "north_window_k4",
+      "pass": true,
+      "detail": {
+        "window_x_m": -3.063
+      }
+    },
+    {
+      "check": "no_holes_in_roof",
+      "pass": true,
+      "detail": {
+        "low_points": []
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 227192,
+          "LOD1": 113596,
+          "LOD2": 33929
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.149,
+        "per_group": {
+          "Wood": {
+            "LOD0": 40172,
+            "LOD1": 20086,
+            "LOD2": 6024
+          },
+          "Stone": {
+            "LOD0": 115068,
+            "LOD1": 57534,
+            "LOD2": 17260
+          },
+          "Main": {
+            "LOD0": 21748,
+            "LOD1": 10874,
+            "LOD2": 3262
+          },
+          "Detail_Small": {
+            "LOD0": 3356,
+            "LOD1": 1678,
+            "LOD2": 503
+          },
+          "Roof": {
+            "LOD0": 46848,
+            "LOD1": 23424,
+            "LOD2": 6880
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          8.1689,
+          10.1689,
+          7.44
+        ],
+        "blend_dims_m": [
+          8.1689,
+          10.1689,
+          7.44
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 3e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "QB01a_MillHouse.001",
+        "QB01a_MillHouse_Collision.001",
+        "QB01a_MillHouse_Detail_Small_LOD0.001",
+        "QB01a_MillHouse_Detail_Small_LOD1.001",
+        "QB01a_MillHouse_Detail_Small_LOD2.001",
+        "QB01a_MillHouse_LOD0.001",
+        "QB01a_MillHouse_LOD1.001",
+        "QB01a_MillHouse_LOD2.001",
+        "Socket_Door.001",
+        "Socket_Vine_Front.001",
+        "Socket_Vine_North.001",
+        "Socket_Wheel_Axle.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {
+        "Socket_Door.001": [
+          1.5,
+          -4.15,
+          0.3
+        ],
+        "Socket_Vine_Front.001": [
+          2.7,
+          -4.02,
+          0.5
+        ],
+        "Socket_Vine_North.001": [
+          -3.02,
+          2.8,
+          0.5
+        ],
+        "Socket_Wheel_Axle.001": [
+          -1.55,
+          -5.35,
+          1.75
+        ]
+      }
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": "collision mesh present"
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 32225080
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 1388,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}
