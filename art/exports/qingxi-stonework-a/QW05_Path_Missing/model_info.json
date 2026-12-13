@@ -27,27 +27,27 @@
     ]
   },
   "asset": "QW05_Path_Missing",
-  "version": "v001",
+  "version": "v002",
   "author": "A (Johnnnny0823)",
   "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 14000,
+      "triangles": 11200,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 7000,
+      "triangles": 5600,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 2100,
+      "triangles": 1680,
       "materials": 1
     }
   },
   "detailObjects": [
     "QW05_Path_Missing_Detail_Grass"
   ],
-  "detail_triangles": 8440,
+  "detail_triangles": 4088,
   "collision": {
     "objects": [
       "QW05_Path_Missing_Collision_Path"

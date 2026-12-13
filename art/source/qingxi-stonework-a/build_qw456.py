@@ -14,6 +14,7 @@ KIT, COM, OUT = AV[:3]; ONLY = [a for a in AV[3:] if not a.startswith('--')]; FO
 CFG = json.loads(next((a[6:] for a in AV if a.startswith('--cfg=')), '{}'))
 sys.path.insert(0, KIT); sys.path.insert(0, COM)
 import ct_mats as K, qs_common as Q
+import look_v2 as V
 PKG = 'docs/execution/2026-12-12/A-104h-creek-stonework.md'
 
 
@@ -121,9 +122,13 @@ def cobble_mat(name, worn=1.0):
     mid = K.mth(N, L, 'SUBTRACT', 1, K.mask(N, L, K.mth(N, L, 'ABSOLUTE', sp.outputs['Y']), .15, .42))   # walking line down the middle
     w = K.mth(N, L, 'MULTIPLY', mid, worn)
     c = B.inputs['Base Color'].links[0].from_socket
-    L.new(K.mix(N, L, K.mth(N, L, 'MULTIPLY', w, .6), c, (.22, .2, .17)), B.inputs['Base Color'])
+    c = K.mix(N, L, K.mth(N, L, 'MULTIPLY', w, .6), c, (.22, .2, .17))
+    # v002: packed pale earth between the cobbles (three-view option2), darker and damp in places
+    earth = K.mth(N, L, 'SUBTRACT', 1, K.mask(N, L, K.mth(N, L, 'ADD', sp.outputs['Z'], K.mth(N, L, 'MULTIPLY', K.nz(N, L, 20, 3, .5, None, ob), .01)), -.012, .004))
+    ec = K.ramp(N, L, K.nz(N, L, 7, 5, .6, None, ob), [(.35, (.12, .1, .075)), (.65, (.26, .22, .17))])
+    L.new(K.mix(N, L, earth, c, ec), B.inputs['Base Color'])
     r = B.inputs['Roughness'].links[0].from_socket if B.inputs['Roughness'].links else B.inputs['Roughness'].default_value
-    L.new(K.mth(N, L, 'SUBTRACT', r, K.mth(N, L, 'MULTIPLY', w, .3)), B.inputs['Roughness']); return m
+    L.new(K.mth(N, L, 'ADD', K.mth(N, L, 'SUBTRACT', r, K.mth(N, L, 'MULTIPLY', w, .3)), K.mth(N, L, 'MULTIPLY', earth, .3)), B.inputs['Roughness']); return m
 
 
 def path(pid, P, d):
@@ -131,21 +136,26 @@ def path(pid, P, d):
     parts, gaps = [], []
     bed = K.cut_stone(pid + '_Bed', (Lx, Wy, .1), mat, seed=3, chip=0, res=.5); parts.append(place(bed, (0, 0, -.07))); set_tv_obj(bed, .0)
     # herringbone: rows across Y, cobbles leaning alternately +-35 deg about X, chevron pointing +X
-    row = CFG.get('row', .06); x = -Lx / 2 + .04
-    while x < Lx / 2 - .03:
-        y = -Wy / 2 + .04
-        while y < Wy / 2 - .03:
-            s = rr.uniform(.11, .14); h = rr.uniform(.08, .11)
-            if P.get('missing') and noise.noise(Vector((x * 1.3, y * 1.3, 7))) > .28: gaps.append((x, y, -.02)); y += .085; continue
-            loose = abs(y) > Wy / 2 - .12 and rr.random() < P.get('loose', .15)
-            c = K.rock(f'{pid}_C', (s, s * .42, h), mat, seed=rr.randint(1, 999), round_=.9, cuts=3, crack=0, sub=2)   # long axis X, on edge
-            sink = -.018 * max(0, 1 - abs(y) / .38) * P.get('worn', 1)       # worn lower in the middle
-            c.location = (x + rr.uniform(-.006, .006), y, CFG.get('stick', .03) - h * .5 + sink + (rr.uniform(.0, .03) if loose else 0))
-            c.rotation_euler = (rr.uniform(-.06, .06), rr.uniform(-.06, .06), (math.radians(45) if y > 0 else -math.radians(45)) + rr.uniform(-.12, .12) + (rr.uniform(-.6, .6) if loose else 0))
-            Q.apply_all(c); bpy.ops.object.transform_apply(location=True); set_tv_obj(c, rr.random()); parts.append(c)
-            if loose or rr.random() < .06: gaps.append((x, y, .0))
-            y += .085
-        x += row
+    # v002 herringbone: parallel diagonal lines (45 deg) meet at the centre line in chevrons pointing -X;
+    # each line is 2-4 long thin cobbles laid end to end, set on edge (three-view option2)
+    pitch = CFG.get('pitch', .082); c45 = math.sqrt(.5); xi = -Lx / 2 - Wy / 2
+    while xi < Lx / 2 + Wy / 2:
+        for side in (-1, 1):
+            t = .015 + rr.uniform(0, .03)
+            while t < (Wy / 2 - .035) / c45:
+                s = rr.uniform(.13, .21); h = rr.uniform(.06, .08); th = rr.uniform(.05, .062)
+                tc = t + s / 2; px, py = xi + tc * c45, side * tc * c45
+                t += s + rr.uniform(.006, .016)
+                if abs(px) > Lx / 2 - .035 - s * .36 or abs(py) > Wy / 2 - .03: continue
+                if P.get('missing') and noise.noise(Vector((px * 1.3, py * 1.3, 7))) > .28: gaps.append((px, py, -.02)); continue
+                loose = abs(py) > Wy / 2 - .12 and rr.random() < P.get('loose', .15)
+                c = K.rock(f'{pid}_C', (s, th, h), mat, seed=rr.randint(1, 999), round_=.8, cuts=3, crack=0, sub=2)
+                sink = -.018 * max(0, 1 - abs(py) / .38) * P.get('worn', 1)       # worn lower in the middle
+                c.location = (px, py, CFG.get('stick', .03) - h * .5 + sink + (rr.uniform(.0, .03) if loose else 0))
+                c.rotation_euler = (rr.uniform(-.05, .05), rr.uniform(-.05, .05), side * math.radians(45) + rr.uniform(-.06, .06) + (rr.uniform(-.5, .5) if loose else 0))
+                Q.apply_all(c); bpy.ops.object.transform_apply(location=True); set_tv_obj(c, rr.random()); parts.append(c)
+                if loose or rr.random() < .06: gaps.append((px, py, .0))
+        xi += pitch
     if P.get('grass'): gaps += [(rr.uniform(-Lx / 2, Lx / 2), rr.choice((-1, 1)) * rr.uniform(.25, .48), 0) for _ in range(40)]
     det = Q.ground_detail(pid + '_Detail_Grass', gaps or [(Lx / 2 - .1, Wy / 2 - .1, 0)], rr, atlas(), leaves=int(len(gaps) * .5),
                           tufts=max(2, int(len(gaps) * (.8 if P.get('grass') else .4))), h=.1, tuft_dry=.25, blades=(5, 10))
@@ -180,7 +190,7 @@ def wall_mat(name):
     streak = K.mask(N, L, K.nz(N, L, 1, 3, .5, None, m4.outputs['Vector']), .52, .62)              # vertical rain streaks
     streak = K.mth(N, L, 'MULTIPLY', streak, K.mask(N, L, sp.outputs['Z'], .2, 1.2))
     c = B.inputs['Base Color'].links[0].from_socket
-    L.new(K.mix(N, L, K.mth(N, L, 'MULTIPLY', streak, CFG.get('streak', .85)), c, (.03, .028, .024)), B.inputs['Base Color']); return m
+    L.new(K.mix(N, L, K.mth(N, L, 'MULTIPLY', streak, CFG.get('streak', .4)), c, (.03, .028, .024)), B.inputs['Base Color']); return m
 
 
 def rwall(pid, P, d):
