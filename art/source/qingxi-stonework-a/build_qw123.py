@@ -217,9 +217,37 @@ def washing(pid, P, d):
     finish(pid, P, d, parts, mat, 16000, 2048, cols, info)
 
 
+def polish_band(m, axis, lo, hi, col, rough, inner=False):
+    """Hand-worn / scale band: blend col and rough into the material where object coord `axis` is in [lo, hi] (inner walls only if inner)."""
+    N, L = m.node_tree.nodes, m.node_tree.links; B = next(n for n in N if n.type == 'BSDF_PRINCIPLED')
+    tc = N.new('ShaderNodeTexCoord'); sp = N.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['Object'], sp.inputs[0])
+    mr = N.new('ShaderNodeMapRange'); L.new(sp.outputs['XYZ'.index(axis)], mr.inputs['Value'])
+    mr.inputs['From Min'].default_value, mr.inputs['From Max'].default_value = lo, hi
+    sm = N.new('ShaderNodeMath'); sm.operation = 'SINE'; mm = N.new('ShaderNodeMath'); mm.operation = 'MULTIPLY'; mm.inputs[1].default_value = math.pi
+    L.new(mr.outputs[0], mm.inputs[0]); L.new(mm.outputs[0], sm.inputs[0]); fac = sm.outputs[0]           # 0 at the band edges, 1 in the middle
+    nzt = N.new('ShaderNodeTexNoise'); nzt.inputs['Scale'].default_value = 40; L.new(tc.outputs['Object'], nzt.inputs['Vector'])
+    f2 = N.new('ShaderNodeMath'); f2.operation = 'MULTIPLY'; L.new(fac, f2.inputs[0]); L.new(nzt.outputs['Fac'], f2.inputs[1])
+    f3 = N.new('ShaderNodeMath'); f3.operation = 'MULTIPLY'; f3.inputs[1].default_value = 1.8; f3.use_clamp = True; L.new(f2.outputs[0], f3.inputs[0]); fac = f3.outputs[0]
+    if inner:
+        gm = N.new('ShaderNodeNewGeometry'); dp = N.new('ShaderNodeVectorMath'); dp.operation = 'DOT_PRODUCT'
+        mk = N.new('ShaderNodeCombineXYZ'); L.new(sp.outputs['X'], mk.inputs['X']); L.new(sp.outputs['Y'], mk.inputs['Y'])
+        L.new(gm.outputs['Normal'], dp.inputs[0]); L.new(mk.outputs[0], dp.inputs[1])
+        lt = N.new('ShaderNodeMath'); lt.operation = 'LESS_THAN'; lt.inputs[1].default_value = 0; L.new(dp.outputs['Value'], lt.inputs[0])
+        f4 = N.new('ShaderNodeMath'); f4.operation = 'MULTIPLY'; L.new(fac, f4.inputs[0]); L.new(lt.outputs[0], f4.inputs[1]); fac = f4.outputs[0]
+    for sock, val in (('Base Color', col), ('Roughness', rough)):
+        mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA' if sock == 'Base Color' else 'FLOAT'
+        a_in, b_in, o_out = (mx.inputs[6], mx.inputs[7], mx.outputs[2]) if sock == 'Base Color' else (mx.inputs[2], mx.inputs[3], mx.outputs[0])
+        if B.inputs[sock].links: L.new(B.inputs[sock].links[0].from_socket, a_in)
+        else: a_in.default_value = B.inputs[sock].default_value
+        b_in.default_value = (*val, 1) if sock == 'Base Color' else val
+        L.new(fac, mx.inputs[0]); L.new(o_out, B.inputs[sock])
+
+
 def mallet(pid, P, d):
     rr = random.Random(P['seed']); wm = K.old_wood(pid + '_Proc', axis='X', cols=CFG.get('wcols', K.WOOD_GREY), crack=.6)
     bm = bmesh.new(); L_ = P.get('L', .5); hl = L_ * .45
+    ox = P['seed'] % 13                                                   # Q.bake shifts object x by this
+    polish_band(wm, 'X', ox - L_ / 2 - .02, ox - L_ / 2 + hl * .85, CFG.get('grip', (.05, .038, .027)), .32)      # hand-worn dark shiny grip
     tube(bm, [Vector((-L_ / 2 + hl * k / 8, 0, 0)) for k in range(9)], [.017] * 8 + [.02], rr, seg=10, broken=(False, False), wob=.03)
     o = mesh_of(bm, pid + '_H', wm)
     pad = K.hewn_box(pid + '_Pad', (-L_ / 2 + hl + (L_ - hl) / 2, 0, 0), (L_ - hl, .065, .035 if P.get('flat') else .05), wm, wob=.4)
@@ -236,7 +264,10 @@ def mallet(pid, P, d):
 def basin(pid, P, d):
     rr = random.Random(P['seed']); wm = K.old_wood(pid + '_Proc', axis='Z', cols=CFG.get('wcols', K.WOOD_GREY), crack=.8)
     R, H = P.get('R', .3), P.get('H', .2)
+    polish_band(wm, 'Z', H * .5, H * .66, CFG.get('scale', (.3, .29, .26)), .8, inner=True)              # pale scale line inside
+    polish_band(wm, 'Z', .01, H * .5, (.07, .06, .045), .35, inner=True)                                  # dark wet inner bottom
     bpy.ops.mesh.primitive_cylinder_add(radius=R, depth=H, vertices=40, location=(0, 0, H / 2)); o = bpy.context.object
+    bpy.ops.object.transform_apply(location=True)                     # object z = 0..H so the inner bands line up
     sv = o.modifiers.new('sol', 'SOLIDIFY'); sv.thickness = .022
     bm = bmesh.new(); bm.from_mesh(o.data)
     top = [f for f in bm.faces if f.normal.z > .9 and f.calc_center_median().z > H / 2 - .001]; bmesh.ops.delete(bm, geom=top, context='FACES')
