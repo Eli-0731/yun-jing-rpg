@@ -8,13 +8,14 @@ import numpy as np
 from mathutils import Vector
 AV = sys.argv[sys.argv.index('--') + 1:]
 KIT, OUT = AV[0], AV[1]; ONLY = [a for a in AV[2:] if not a.startswith('--')]; FORCE = '--force' in AV
-sys.path.insert(0, KIT)
+sys.path.insert(0, KIT); sys.path.insert(0, 'D:/AI-Workspace/qs01')
 import ct_mats as K
+import qs_common as _Q                                            # v002: patches K.stone with the scanned stone
 
 WL = .30
 COLS = ((.046, .041, .034), (.135, .118, .097))
 MOSS_COL = ((.022, .028, .009), (.075, .08, .03))
-VER = 'v001'
+VER = 'v002'
 
 # id, name_zh, L, W, H(visible), bury, seed, round_, cuts, moss, tint, tex
 STONES = [

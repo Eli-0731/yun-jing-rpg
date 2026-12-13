@@ -4,7 +4,7 @@
 | 工作包 | docs/execution/2026-12-04/A-150h-stone-and-water.md 第一批（共同標準：00-共同標準.md；做法：docs/standards/material-kit/核心組的做法細節.md） |
 | ID | QS02（路邊苔石 6 顆，每顆附 `_Detail_Ground` 落葉草叢） |
 | 分支／PR | art/a-1204-qs-boulders ／ draft PR（未開） |
-| 版本 | v001 |
+| 版本 | v002 |
 | 狀態 | Exported ／ Visually Verified（Blender 驗收渲染、和設計圖並排）／ Imported：未驗 ／ In-game Verified：未驗 |
 | 素材來源 | 原創；程序建模（Blender 5.2），材質用 material-kit `ct_mats.py`（stone、rock、mossify、leaf_mat、grass）；三視圖 `art/references/QS02/`（Codex CLI 生成，option4 選定） |
 
@@ -36,7 +36,7 @@
 | r2 | 苔強度 ×0.75；葉片貼圖改 2×2、UV 重排 | 石面露出約一半，落葉有顏色；但腳下太稀 |
 | r3 | 落葉與草叢數量 ×2.2 | 定稿 |
 
-對照圖：`art/previews/qingxi-stone-a/QS02/QS02_rounds_r1-r3.jpg`、`QS02_vs_design_v001.jpg`。
+對照圖：`art/previews/qingxi-stone-a/QS02/QS02_rounds_r1-r3.jpg`、`QS02_vs_design_v002.jpg`。
 
 ## 規格
 
@@ -53,3 +53,14 @@
 - 貼圖：Albedo、Normal、ORM（R=AO、G=粗糙、B=金屬）、MaskURP（R=金屬、G=AO、A=光滑）。
 - 原點在接地面中心 z=0，正面 −Y；碰撞 `_Collision` 為凸包。
 - 重建：`blender -b --factory-startup -P art/source/qingxi-stone-a/build_qs02.py -- <material-kit 目錄> art/source/qingxi-stone-a <輸出目錄>`
+
+## v002（2026-12-13）質感重做
+
+依審查意見「不夠細緻、跟三視圖和現有青溪村風格不同」整包重做材質，幾何與尺寸、插槽、碰撞、Socket 不變（另有註明者除外）。
+
+- 石料：改用 Poly Haven `mossy_rock` 掃描（CC0）當底色與法線，去飽和後往原本的色調拉；每塊石頭各自明暗；朝上乾面長橄欖色地衣，底部返潮、石縫長苔，近水處有濕帶；凹處用曲率壓暗。
+- 泥土與爛泥：改用 `brown_mud_02` 掃描（CC0）；樹皮殘片用 `bark_brown_02` 掃描（CC0）。原始掃描檔不進版控，只有烘焙後的貼圖。
+- 木料：整體壓暗（在 v002 的暖色日光下原本會發白）。
+- 檔名從 `<ID>_v001` 改為 `<ID>_v002`，照核心組慣例直接取代 v001；貼圖檔名不變、內容更新。
+
+- 重建 v002 需要 Poly Haven 掃描（CC0，2k）：`mossy_rock`、`brown_mud_02`、`bark_brown_02`，放同一個資料夾（檔名 `<名稱>_diff_2k.png`、`_nor_gl_2k.png`、`_rough_2k.png`），用環境變數 `YJ_POLYHAVEN` 指過去（預設 `D:/yj-assets/polyhaven/`）。共用外觀在 `look_v2.py`；驗收場景渲染用 `scene_v2.py`，各類總表在 `art/previews/<包>/<類>/<類>_v002_scene.jpg`。

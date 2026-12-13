@@ -5,7 +5,7 @@ import numpy as np
 from mathutils import Vector
 import ct_mats as K
 
-VER = 'v001'
+VER = 'v002'
 
 
 def gpu():
@@ -179,7 +179,7 @@ def detail_mat(name, atlas):
     return m
 
 
-def ground_detail(name, pts, rr, atlas, leaves=40, tufts=6, radius_fn=None, h=.22):
+def ground_detail(name, pts, rr, atlas, leaves=40, tufts=6, radius_fn=None, h=.22, tuft_dry=.18, blades=(14, 26)):
     """leaf litter + grass tufts around a footprint. pts: list of (x, y, z) ring points on the ground; returns one object.
     vertex colour Tint rgb = tint, alpha = wind weight (0 at root -> 1 at tip)"""
     buf = K.LeafBuf(); kinds = []
@@ -192,7 +192,7 @@ def ground_detail(name, pts, rr, atlas, leaves=40, tufts=6, radius_fn=None, h=.2
         kinds.append((n0, len(buf.V), 1, 1 if dry else 0))
     for _ in range(tufts):
         p = rr.choice(pts); n0 = len(buf.V)
-        K.grass(buf, (p[0], p[1], p[2]), rr, h=h * rr.uniform(.6, 1.2), n=rr.randint(14, 26), spread=.05, dry=.18, w=.005)
+        K.grass(buf, (p[0], p[1], p[2]), rr, h=h * rr.uniform(.6, 1.2), n=rr.randint(*blades), spread=.05, dry=tuft_dry, w=.005)
         kinds.append((n0, len(buf.V), 0, None))
     # remap UV into atlas halves and write wind weight
     UV = list(buf.UV)
@@ -249,3 +249,64 @@ def cap_row(name, x0, x1, y, z, mat, rr, w=.42, h=.16, lo=.45, hi=.95, gap=.012)
         o.location = (x + ln / 2, y + rr.uniform(-.015, .015), z + rr.uniform(-.008, .012)); o.rotation_euler.z = rr.uniform(-.02, .02)
         apply_all(o); K.set_tv(o, [rr.random()] * len(o.data.vertices)); objs.append(o); x += ln; i += 1
     return objs
+
+
+def bend_obj(o, ang, L):
+    """bend a straight piece lying along x in [-L/2, L/2] onto an arc of angle ang (rad, + = towards +Y); start face stays at x=-L/2"""
+    mw = o.matrix_world.copy(); inv = mw.inverted()
+    for v in o.data.vertices:
+        w = mw @ v.co; a = abs(ang); R = L / a; t = (w.x + L / 2) / L * a
+        s = 1 if ang > 0 else -1; r = R - s * w.y
+        v.co = inv @ Vector((-L / 2 + r * math.sin(t), s * (R - r * math.cos(t)), w.z))
+    o.data.update()
+
+
+def soil_mat(name='QS_Soil'):
+    m = bpy.data.materials.new(name); N, L, B = K.nodes(m)
+    ob = N.new('ShaderNodeTexCoord').outputs['Object']
+    c = K.ramp(N, L, K.nz(N, L, 6, 6, .65, None, ob), [(.35, (.028, .020, .013)), (.65, (.075, .055, .036))])
+    c = K.mix(N, L, K.mth(N, L, 'MULTIPLY', K.mask(N, L, K.nz(N, L, 40, 3, .5, None, ob), .66, .70), .8), c, (.16, .14, .11))   # small grit
+    L.new(c, B.inputs['Base Color']); B.inputs['Roughness'].default_value = .96
+    L.new(K.bump(N, L, K.nz(N, L, 22, 8, .7, None, ob), .8, .01), B.inputs['Normal'])
+    return m
+
+
+def soil_block(name, x0, x1, y0, y1, ztop, rr, res=.05):
+    """lumpy soil slab: grid top with noise, flat bottom at z=-.05"""
+    import bmesh
+    from mathutils import noise
+    nx, ny = max(2, int((x1 - x0) / res)), max(2, int((y1 - y0) / res))
+    bm = bmesh.new(); sd = Vector((rr.uniform(0, 50), rr.uniform(0, 50), 0))
+    top = [[bm.verts.new((x0 + (x1 - x0) * i / nx, y0 + (y1 - y0) * j / ny, ztop + .025 * noise.noise(sd + Vector((i * res * 3, j * res * 3, 0))) + .01 * noise.noise(sd + Vector((i * res * 12, j * res * 12, 5)))))
+            for j in range(ny + 1)] for i in range(nx + 1)]
+    for i in range(nx):
+        for j in range(ny): bm.faces.new((top[i][j], top[i + 1][j], top[i + 1][j + 1], top[i][j + 1]))
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o)
+    sd_ = o.modifiers.new('s', 'SOLIDIFY'); sd_.thickness = ztop + .05; sd_.offset = -1; apply_all(o)
+    return o
+
+
+# ---------- v002 look (2026-12-13, approved QW01 direction): scanned stone / mud replace the procedural ones ----------
+import look_v2 as V
+work_stone_v1, soil_mat_v1, k_stone_v1 = work_stone, soil_mat, K.stone
+
+
+def work_stone(name, cols=STONE_COLS, moss=.8, reach=.1, wl=None, lichen=.1, tv=True, speck=.11, grain=110):
+    return V.stone(name, cols, moss=moss * .6, reach=reach, wl=wl, tv=tv)
+
+
+def _k_stone(name, cols=K.GRANITE, speck=.10, moss=.5, streak=.55, grain=110):
+    return V.stone(name, cols, moss=moss * .6, fresh=(moss == 0 and streak < .2))
+
+
+def soil_mat(name='QS_Soil'):
+    return V.mud(name, wet=.2, tint=(.8, .75, .7))
+
+
+K.stone = _k_stone
+
+# v002: kit wood palettes read bone-white under the warm v002 sun; darken every old_wood palette (scale .62)
+k_old_wood_v1 = K.old_wood
+def _k_old_wood(name, axis='Z', cols=K.WOOD_DARK, crack=1.0):
+    return k_old_wood_v1(name, axis=axis, cols=tuple(tuple(c * (.45 if tuple(cols) == tuple(K.WOOD_GREY) else .62) for c in col) for col in cols), crack=crack)   # sun-bleached grey palette needs more
+K.old_wood = _k_old_wood

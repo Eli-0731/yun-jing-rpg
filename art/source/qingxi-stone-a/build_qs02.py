@@ -9,6 +9,7 @@ KIT, COM, OUT = AV[:3]; ONLY = [a for a in AV[3:] if not a.startswith('--')]; FO
 CFG = json.loads(next((a[6:] for a in AV if a.startswith('--cfg=')), '{}'))
 sys.path.insert(0, KIT); sys.path.insert(0, COM)
 import ct_mats as K, qs_common as Q
+import look_v2 as V
 
 COLS = CFG.get('cols', ((.052, .052, .048), (.16, .155, .145)))
 MOSS_COL = ((.020, .028, .008), (.080, .092, .030))

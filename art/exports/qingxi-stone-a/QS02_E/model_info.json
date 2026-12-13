@@ -29,7 +29,7 @@
   },
   "detail_texture": "../_shared/QS_LeafAtlas.png (512, sRGB, alpha unused; vertex colour Tint rgb = leaf tint, a = wind weight)",
   "asset": "QS02_E",
-  "version": "v001",
+  "version": "v002",
   "author": "A (Johnnnny0823)",
   "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
   "budget_per_lod": {
