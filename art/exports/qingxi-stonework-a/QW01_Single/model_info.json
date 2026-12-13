@@ -33,23 +33,27 @@
     "water_surface_z": -0.4
   },
   "asset": "QW01_Single",
-  "version": "v001",
+  "version": "v002",
   "author": "A (Johnnnny0823)",
   "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 14000,
+      "triangles": 13998,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 7000,
+      "triangles": 6998,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 2100,
+      "triangles": 2098,
       "materials": 1
     }
   },
+  "detailObjects": [
+    "QW01_Single_Detail_Fern"
+  ],
+  "detail_triangles": 17402,
   "collision": {
     "objects": [
       "QW01_Single_Collision_Abutment-1",

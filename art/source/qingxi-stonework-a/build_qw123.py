@@ -12,6 +12,7 @@ KIT, COM, OUT = AV[:3]; ONLY = [a for a in AV[3:] if not a.startswith('--')]; FO
 CFG = json.loads(next((a[6:] for a in AV if a.startswith('--cfg=')), '{}'))
 sys.path.insert(0, KIT); sys.path.insert(0, COM)
 import ct_mats as K, qs_common as Q
+import look_v2 as V
 src = open(os.path.join(COM, 'build_qr02.py'), encoding='utf-8').read()
 exec(src[src.index('def frame(t):'):src.index('def piece(pid, P):')])          # frame(), tube(), path()
 src = open(os.path.join(COM, 'build_qr0708.py'), encoding='utf-8').read()
@@ -59,19 +60,32 @@ def slab(name, L_, W, T, mat, rr, dip=.025):
     o.data.update(); return o
 
 
+def split_face(o, rr, k=1.0):
+    """v002: dressed-but-rough blocks - the faces bulge and dip like split granite, not sawn"""
+    sd = Vector((rr.uniform(0, 50), rr.uniform(0, 50), 0))
+    for v in o.data.vertices: v.co += v.normal * k * (.022 * noise.noise(v.co * 2.6 + sd) + .008 * noise.noise(v.co * 9 + sd))
+    o.data.update()
+
+
 def abutment(name, x0, x1, ytop, W, mat, rr, ztop=0):
-    """dry-laid blocks from the bed up to ztop, between x0..x1 (x1 = channel side) and |y| <= W/2 + .15"""
-    parts = []; z = BED - .05; k = 0
-    while z < ztop - .05:
-        h = min(rr.uniform(.2, .3), ztop - z); y = -W / 2 - .15
-        while y < W / 2 + .12:
-            wy = min(rr.uniform(.35, .6), W / 2 + .15 - y)
-            if wy < .12: break
-            b = K.cut_stone(f'{name}_{k}', (x1 - x0 - rr.uniform(0, .06), wy - .015, h - .012), mat, seed=rr.randint(1, 999), chip=1.3, res=.04)
-            b.location = ((x0 + x1) / 2 + rr.uniform(-.02, .02), y + wy / 2, z + h / 2); b.rotation_euler.z = rr.uniform(-.03, .03)
-            Q.apply_all(b); bpy.ops.object.transform_apply(location=True); K.set_tv(b, [rr.random()] * len(b.data.vertices)); parts.append(b)
-            y += wy; k += 1
-        z += h
+    """v002 (three-view option1): big rough-split blocks, 3-4 courses from the bed up to ztop, two blocks deep, wider than
+    the deck (|y| <= W/2 + .35..45), each course stepped back a little from the channel; x1 = channel side if x1 > 0"""
+    parts = []; z = BED - .12; k = 0; ch = 1 if x1 > 0 else -1; depth = x1 - x0
+    while z < ztop - .03:
+        h = min(rr.uniform(.22, .44), ztop - z); y = -(W / 2 + .35) - rr.uniform(0, .2)
+        while y < W / 2 + .35:
+            ln = rr.uniform(.35, .95); b = min(y + ln, W / 2 + .45); ln = b - y
+            if ln < .2: break
+            dp = rr.uniform(.45, .7) if depth > .9 else depth
+            for d0, d1 in ((0, dp),) + (((dp, depth),) if depth - dp > .2 else ()):
+                sx = d1 - d0 - .015
+                st = K.cut_stone(f'{name}_{len(parts)}', (sx, ln - .02, h - .02), mat, seed=rr.randint(1, 999), chip=rr.uniform(2.4, 3.4), res=.035)
+                split_face(st, rr)
+                cx = (x0 + .06 * k + d0 + sx / 2 if ch > 0 else x1 - .06 * k - d0 - sx / 2) + rr.uniform(-.04, .04)   # channel face steps back per course
+                st.location = (cx, y + ln / 2, z + h / 2); st.rotation_euler = (rr.uniform(-.02, .02), 0, rr.uniform(-.03, .03))
+                Q.apply_all(st); bpy.ops.object.transform_apply(location=True); K.set_tv(st, [rr.random()] * len(st.data.vertices)); parts.append(st)
+            y = b
+        z += h; k += 1
     return parts
 
 
@@ -84,7 +98,7 @@ def bank_rocks(name, xc, W, mat, rr, n=6):
     return out
 
 
-def finish(pid, P, d, parts, mat, tgt, tex, cols, info, socks=()):
+def finish(pid, P, d, parts, mat, tgt, tex, cols, info, socks=(), details=()):
     for o in parts: o.data.materials.clear(); o.data.materials.append(mat)
     o = Q.join(parts, pid); bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     Q.decimate(o, min(1, tgt / Q.tris(o))); Q.uv_unwrap(o, margin=.004, angle=50)
@@ -92,7 +106,7 @@ def finish(pid, P, d, parts, mat, tgt, tex, cols, info, socks=()):
     Ls = Q.lods(o, pid)
     info.update({'package': PKG, 'texture_resolution_px': {f'{pid}_{s}.png': [tex, tex] for s in ('Albedo', 'Normal', 'ORM', 'MaskURP')},
                  'frame': {'bank_top_z': 0, 'creek_bed_z': BED, 'water_surface_z': WATER}})
-    Q.export(d, pid, info, Ls, cols, sockets=list(socks) + [Q.socket('Socket_WaterSurface', (0, 0, WATER))], blend_dir=os.path.join(OUT, '_blend'))
+    Q.export(d, pid, info, Ls, cols, details=details, sockets=list(socks) + [Q.socket('Socket_WaterSurface', (0, 0, WATER))], blend_dir=os.path.join(OUT, '_blend'))
 
 
 def box_col(pid, nm, c, s, rot=0):
@@ -105,10 +119,11 @@ def bridge(pid, P, d):
     mat = worn_stone(pid + '_Proc', moss=CFG.get('moss', 1.0))
     parts = []; cols = []
     xa = span / 2                                                  # inner faces of the abutments at ±xa
+    AD = 1.1                                                       # v002: abutments 1.1 m deep (three-view: big stacked blocks)
     for s in (-1, 1):
-        ab = abutment(f'{pid}_Ab{s}', s * xa if s > 0 else -xa - .7, xa + .7 if s > 0 else -xa, 0, W, mat, rr)
-        parts += ab; parts += bank_rocks(f'{pid}_Bk{s}', s * (xa + .2), W, mat, rr, 4)
-        cols.append(box_col(pid, f'Abutment{s}', (s * (xa + .35), 0, (BED + 0) / 2), (.7, W + .3, -BED)))
+        ab = abutment(f'{pid}_Ab{s}', xa if s > 0 else -xa - AD, xa + AD if s > 0 else -xa, 0, W, mat, rr)
+        parts += ab; parts += bank_rocks(f'{pid}_Bk{s}', s * (xa + .1), W, mat, rr, 4)
+        cols.append(box_col(pid, f'Abutment{s}', (s * (xa + AD / 2 + .1), 0, (BED + 0) / 2), (AD + .2, W + .8, -BED)))
     if P.get('pier'):
         parts += abutment(f'{pid}_Pier', -.35, .35, 0, W * .9, mat, rr); cols.append(box_col(pid, 'Pier', (0, 0, BED / 2), (.7, W, -BED)))
     slabs = []
@@ -142,7 +157,12 @@ def bridge(pid, P, d):
     socks = [Q.socket('Socket_PathA', (-(xa + .7), 0, T)), Q.socket('Socket_PathB', (xa + .7, 0, T))]
     info = {'name_zh': P['zh'], 'slot': 'A1_QingxiCreek_SlabBridge (replaces K5 block)', 'size_m': {'span': span, 'width': W, 'slab_thickness': T, 'deck_top_z': T},
             'orientation': 'crosses along X; creek runs along Y'}
-    finish(pid, P, d, parts, mat, CFG.get('tris', 14000) * (2 if P.get('pier') else 1), 2048, cols, info, socks)
+    spots = []
+    for s in (-1, 1):                                              # ferns at the abutment corners and in the joints (three-view)
+        for (xx, yy, zz, k) in ((AD - .1, -(W / 2 + .45), 0, 1.2), (AD, W / 2 + .4, 0, 1.1), (.8, -(W / 2 + .5), -.3, .85), (.05, rr.choice((-1, 1)) * (W / 2 + .2), WATER + .1, .65)):
+            spots.append(((s * (xa + xx), yy, zz), k * rr.uniform(.9, 1.1)))
+    fern = V.ferns(f'{pid}_Detail_Fern', spots, rr, tex_dir=os.path.join(d, 'Textures'))
+    finish(pid, P, d, parts, mat, CFG.get('tris', 14000) * (2 if P.get('pier') else 1), 2048, cols, info, socks, details=[fern])
 
 
 def flat_rock(name, sx, sy, h, top, mat, rr):

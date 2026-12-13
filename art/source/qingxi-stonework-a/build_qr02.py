@@ -10,8 +10,9 @@ KIT, COM, OUT = AV[:3]; ONLY = [a for a in AV[3:] if not a.startswith('--')]; FO
 CFG = json.loads(next((a[6:] for a in AV if a.startswith('--cfg=')), '{}'))
 sys.path.insert(0, KIT); sys.path.insert(0, COM)
 import ct_mats as K, qs_common as Q
+import look_v2 as V
 PKG = 'docs/execution/2026-12-07/A-150h-creek-repair-states.md'
-BLEACH = CFG.get('bleach', ((.06, .052, .042), (.17, .15, .12), (.30, .27, .22)))
+BLEACH = CFG.get('bleach', ((.06, .052, .042), (.17, .15, .12), (.30, .27, .22)))   # darkened globally by qs_common v002 wood patch
 
 
 def deadwood_mat(name):
@@ -19,12 +20,13 @@ def deadwood_mat(name):
     N, L = m.node_tree.nodes, m.node_tree.links
     B = next(n for n in N if n.type == 'BSDF_PRINCIPLED'); src = B.inputs['Base Color'].links[0].from_socket
     ob = N.new('ShaderNodeTexCoord').outputs['Object']
-    bark = K.mask(N, L, K.nz(N, L, 2.2, 6, .65, None, ob), CFG.get('bark', .5), CFG.get('bark', .5) + .04)              # scraps of bark left
-    c = K.mix(N, L, bark, src, K.ramp(N, L, K.nz(N, L, 30, 6, .7, None, ob), [(.4, (.025, .018, .012)), (.6, (.07, .05, .033))]))
+    bark = K.mask(N, L, K.nz(N, L, 2.2, 6, .65, None, ob), CFG.get('bark', .42), CFG.get('bark', .42) + .05)              # scraps of bark left
+    c = src                                                         # v002: bark scraps are scanned bark, added below
     oz = K.obj_z(N, L)
     mud = K.mth(N, L, 'SUBTRACT', 1, K.mask(N, L, K.mth(N, L, 'ADD', oz, K.mth(N, L, 'MULTIPLY', K.nz(N, L, 5, 4, .6, None, ob), .05)), .03, .14))
     c = K.mix(N, L, K.mth(N, L, 'MULTIPLY', mud, .75), c, (.07, .055, .04))                                               # silt on the underside
     L.new(c, B.inputs['Base Color'])
+    V.bark_over(m, K.mth(N, L, 'MULTIPLY', bark, K.mth(N, L, 'SUBTRACT', 1, mud)), scale=.5, dark=1.0)
     return m
 
 
@@ -72,13 +74,17 @@ def piece(pid, P):
     L, r0, r1 = P['L'], P['r0'], P['r1']
     trunk = path((-L / 2, 0, r0), Vector((1, 0, P.get('rise', .06))), L, max(10, int(L / .06)), rr, bend=P.get('bend', .1))
     n = len(trunk); rad = [r0 + (r1 - r0) * i / (n - 1) for i in range(n)]
+    if P.get('roots'): rad = [r * (1 + .9 * max(0, 1 - i / (n * .12)) ** 2) for i, r in enumerate(rad)]   # v002: trunk flares into the root plate
     tube(bm, trunk, rad, rr, seg=P.get('seg', 16), broken=(not P.get('roots'), True))
     if P.get('roots'):                                            # root plate: stubs radiating around the base
         for k in range(P['roots']):
             a = k / P['roots'] * 6.283 + rr.uniform(-.3, .3)
             d = Vector((-.35, math.cos(a), max(math.sin(a), -.12)))
-            ln = rr.uniform(.4, .9); rp = path(trunk[0] + Vector((.05, 0, 0)), d, ln, 6, rr, .25)
-            tube(bm, rp, [r0 * .45 * (1 - .8 * i / 6) for i in range(7)], rr, seg=7, broken=(False, True), wob=.2)
+            ln = rr.uniform(.6, 1.25); rp = path(trunk[0] + Vector((.12, 0, 0)), d, ln, 7, rr, .35)
+            rr0 = r0 * rr.uniform(.4, .6); tube(bm, rp, [rr0 * (1 - .8 * i / 7) for i in range(8)], rr, seg=7, broken=(False, True), wob=.25)
+            for q_i in range(2):                                   # v002: rootlets fork off each root (three-view root tangle)
+                q = rp[rr.randint(2, 5)]; d2 = (d + Vector((rr.uniform(-.3, .2), rr.uniform(-.9, .9), rr.uniform(-.5, .7)))).normalized()
+                tp = path(q, d2, ln * rr.uniform(.35, .6), 5, rr, .35); tube(bm, tp, [max(.008, rr0 * .4) * (1 - .8 * j / 5) for j in range(6)], rr, seg=5, wob=.2)
     for k in range(P.get('branches', 0)):                         # side branches, broken off
         i = rr.randint(int(n * .25), n - 3); t = (trunk[i + 1] - trunk[i]).normalized()
         a = rr.uniform(0, 6.283); d = (t * .8 + Vector((0, math.cos(a), .35 * abs(math.sin(a)) + .05))).normalized()
@@ -133,7 +139,7 @@ def build(pid, P):
 
 
 PIECES = {
-    'QR02_Trunk_Roots': dict(zh='倒木 大（5 m，帶根盤，樹皮剝落發白）', seed=2011, L=5.0, r0=.24, r1=.11, roots=7, branches=4, tris=9000, rise=.07),
+    'QR02_Trunk_Roots': dict(zh='倒木 大（5 m，帶根盤，樹皮剝落發白）', seed=2011, L=5.0, r0=.24, r1=.11, roots=11, branches=5, tris=12000, rise=.07),
     'QR02_Trunk_Broken': dict(zh='倒木 斷幹（3.5 m，兩頭斷裂）', seed=2027, L=3.5, r0=.17, r1=.12, branches=2, blen=.7, tris=6000, rz=.4, ttw=4),
     'QR02_Branch_Tangle': dict(zh='斷枝 一團（2 m，幾根枝交纏）', seed=2039, L=2.0, r0=.06, r1=.03, branches=6, blen=.9, tris=4000, seg=8, bend=.25, ttw=10),
     'QR02_Branch_Fork': dict(zh='斷枝 分叉（1.5 m，Y 字）', seed=2053, L=1.5, r0=.07, r1=.035, branches=1, blen=1.2, tris=2500, seg=8, bend=.2, ttw=7),

@@ -33,7 +33,7 @@
     "water_surface_z": -0.4
   },
   "asset": "QW01_Broken",
-  "version": "v001",
+  "version": "v002",
   "author": "A (Johnnnny0823)",
   "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
   "budget_per_lod": {
@@ -50,6 +50,10 @@
       "materials": 1
     }
   },
+  "detailObjects": [
+    "QW01_Broken_Detail_Fern"
+  ],
+  "detail_triangles": 18634,
   "collision": {
     "objects": [
       "QW01_Broken_Collision_Abutment-1",
