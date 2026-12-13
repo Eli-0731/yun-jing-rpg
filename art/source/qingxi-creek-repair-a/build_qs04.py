@@ -1,8 +1,8 @@
 # QS04 stone irrigation channel (A, Johnnnny0823) - docs/execution/2026-12-04/A-150h-stone-and-water.md batch 2.
-#   Interface (QR03 / QR09 reuse it): inner width 1.0 m, inner depth 0.6 m, wall 0.35 m, segment 4 m.
-#   Section: outer ground z = 0, bed top z = -0.45, wall top (capstones) z = +0.15. Flow along +X. Ends are flat at x = -2 / +2.
+#   Interface (QR03 / QR09 reuse it): inner width 0.8 m, inner depth 0.38 m, wall 0.3 m, segment 4 m (v002b, review #173).
+#   Section: outer ground z = 0, bed top z = -0.14, wall top (capstones) z = +0.24 (walls stand above ground). Flow along +X. Ends are flat at x = -2 / +2.
 #   Pieces: Straight_A, Straight_B, Bend30_L, Bend30_R, Outlet (2 m, wing walls + lip stone), Cover (straight with crossing slabs).
-#   Socket_WaterSurface at bed + .30 (water itself is core team's). Waterline moss band inside the walls at the same height.
+#   Socket_WaterSurface at bed + .20 (water itself is core team's). Waterline moss band inside the walls at the same height.
 #   blender -b --factory-startup -P build_qs04.py -- <kit> <common> <out> [ID ...] [--force] [--cfg=json]
 import bpy, sys, os, math, json, random
 from mathutils import Vector
@@ -13,9 +13,10 @@ sys.path.insert(0, KIT); sys.path.insert(0, COM)
 import ct_mats as K, qs_common as Q
 import look_v2 as V
 
-IW, WT, BED, TOP, CAPH = 1.0, .35, -.45, .15, .16
-WL = BED + .30
-WALL_TOP = TOP - CAPH                    # rubble body ends under the caps
+IW, WT, BED, TOP, CAPH = .8, .3, -.14, .24, .13           # v002b (review #173): walls stand .24 above ground, inner depth .38
+WL = BED + .2
+WALL_TOP = TOP - CAPH                    # dressed-block body ends under the caps
+FOUND = BED - .12                        # wall foundation course starts under the bed
 
 
 def bend_obj(o, ang, L):
@@ -33,29 +34,43 @@ def bend_obj(o, ang, L):
 
 
 def wall(name, x0, x1, side, mat, rr):
-    """one channel wall from x0 to x1 on side (+1 = +Y). rubble body + hidden mortar core + capstone row"""
-    parts = []
-    w = x1 - x0; h = WALL_TOP - BED + .02
-    rw = K.rubble_wall(name + '_Rubble', w, h, mat, seed=rr.randint(1, 999), t=WT, lo=.14, hi=.32)
-    yin = side * IW / 2                                        # inner face
-    rw.location = (x0, yin if side > 0 else yin - WT, BED - .02)
-    if side < 0:                                               # rubble_wall faces -Y: flip so its face looks into the channel
-        rw.rotation_euler.z = math.pi; rw.location = (x1, yin, BED - .02)
-    Q.apply_all(rw); parts.append(rw)
-    core = K.cut_stone(name + '_Core', (w - .002, WT - .08, h - .04), mat, seed=3, chip=0, res=.5)
-    core.location = (x0 + w / 2, side * (IW / 2 + WT / 2), BED + h / 2); Q.apply_all(core); K.set_tv(core, [.2] * len(core.data.vertices)); parts.append(core)
-    parts += Q.cap_row(name + '_Cap', x0, x1, side * (IW / 2 + WT / 2), WALL_TOP + CAPH / 2, mat, rr, w=WT + .07, h=CAPH)
+    """one channel wall from x0 to x1 on side (+1 = +Y): two courses of dressed granite blocks through the wall
+    (1-2 cm arrises, chisel faces, a chipped corner now and then; review K5) + a capstone row"""
+    parts = []; z = FOUND; hs = [rr.uniform(.9, 1.1) for _ in range(2)]; hs = [(WALL_TOP - FOUND) * v / sum(hs) for v in hs]
+    yc = side * (IW / 2 + WT / 2)
+    for ci, ch in enumerate(hs):
+        x = x0 - (rr.uniform(.12, .25) if ci % 2 else 0)
+        while x < x1 - .02:
+            ln = rr.uniform(.32, .6)
+            if x1 - (x + ln) < .14: ln = x1 - x
+            a, b = max(x0, x), min(x1, x + ln)
+            if b - a > .08:
+                ch_ = rr.uniform(.25, .45) if rr.random() > .15 else rr.uniform(1.2, 1.8)          # now and then a chipped block
+                o = K.cut_stone(f'{name}_B{ci}_{len(parts)}', (b - a - .012, WT * rr.uniform(.94, 1.0), ch - .008), mat, seed=rr.randint(1, 999), chip=ch_, res=.025)
+                o.location = ((a + b) / 2, yc - side * rr.uniform(-.008, .012), z + ch / 2); o.rotation_euler.z = rr.uniform(-.01, .01)
+                Q.apply_all(o); K.set_tv(o, [rr.random()] * len(o.data.vertices)); parts.append(o)
+            x += ln
+        z += ch
+    core = K.cut_stone(name + '_Core', (x1 - x0 - .01, WT * .5, WALL_TOP - FOUND - .03), Q.joint_mat(name + '_JointM', .6), seed=3, chip=0, res=.5)
+    core.location = ((x0 + x1) / 2, yc, (FOUND + WALL_TOP) / 2); Q.apply_all(core); K.set_tv(core, [.5] * len(core.data.vertices)); core['keepmat'] = 1; parts.append(core)
+    parts += Q.cap_row(name + '_Cap', x0, x1, yc, WALL_TOP + CAPH / 2, mat, rr, w=WT + .05, h=CAPH, lo=.4, hi=.8)
+    for p in parts: Q.sel(p); bpy.ops.object.transform_apply(location=True)          # mesh space = world (QR03 / QR09 edit vertices)
     return parts
 
 
 def bed(name, x0, x1, mat, rr):
-    o = K.cut_stone(name, (x1 - x0, IW + .02, .12), mat, seed=rr.randint(1, 99), chip=.3, res=.06)
-    o.location = ((x0 + x1) / 2, 0, BED - .06); Q.apply_all(o); K.set_tv(o, [.1] * len(o.data.vertices))
-    parts = [o]
-    for i in range(int((x1 - x0) * CFG.get('cob', 22))):                       # cobbles on the bed
-        s = rr.uniform(.06, .14)
+    """channel floor: rows of thin dressed slabs across the width, a few loose cobbles on top"""
+    parts = []; x = x0
+    while x < x1 - .02:
+        ln = min(rr.uniform(.35, .7), x1 - x)
+        if x1 - (x + ln) < .15: ln = x1 - x
+        o = K.cut_stone(f'{name}_S{len(parts)}', (ln - .012, IW + .04, .1), mat, seed=rr.randint(1, 99), chip=.5, res=.04)
+        o.location = (x + ln / 2, 0, BED - .05 + rr.uniform(-.006, .006)); o.rotation_euler = (rr.uniform(-.01, .01), rr.uniform(-.01, .01), rr.uniform(-.015, .015))
+        Q.apply_all(o); K.set_tv(o, [rr.random() * .6] * len(o.data.vertices)); parts.append(o); x += ln
+    for i in range(int((x1 - x0) * CFG.get('cob', 4))):
+        s = rr.uniform(.05, .12)
         c = K.rock(f'{name}_Cob{i}', (s * 1.3, s, s * .55), mat, seed=rr.randint(1, 999), round_=.85, cuts=5, crack=0, sub=2)
-        c.location = (rr.uniform(x0 + .1, x1 - .1), rr.uniform(-.4, .4), BED + s * .12); c.rotation_euler.z = rr.uniform(0, 6.28)
+        c.location = (rr.uniform(x0 + .1, x1 - .1), rr.uniform(-IW / 2 + .08, IW / 2 - .08), BED + s * .12); c.rotation_euler.z = rr.uniform(0, 6.28)
         Q.apply_all(c); K.set_tv(c, [rr.random() * .5] * len(c.data.vertices)); parts.append(c)
     return parts
 
@@ -75,7 +90,7 @@ def build(pid, P):
     if os.path.exists(os.path.join(d, f'{pid}_{Q.VER}.fbx')) and not FORCE: print('SKIP', pid); return
     bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; sc.world = bpy.data.worlds.new('W')
     rr = random.Random(P['seed']); L = P['L']; x0, x1 = -L / 2, L / 2
-    mat = Q.work_stone(pid + '_Proc', moss=CFG.get('moss', 1.0) * P.get('moss', 1), wl=WL, reach=CFG.get('reach', .22))
+    mat = Q.qs01_granite(pid + '_Proc', moss=CFG.get('moss', .45) * P.get('moss', 1), wl=WL, reach=CFG.get('reach', .05))   # moss only in joints / shade (review)
     parts = []
     walls = {1: wall(pid + '_WallL', x0, x1, 1, mat, rr), -1: wall(pid + '_WallR', x0, x1, -1, mat, rr)}
     for s in walls.values(): parts += s
@@ -92,7 +107,7 @@ def build(pid, P):
                 o.data.update()
             parts += ww
         lip = K.cut_stone(pid + '_Lip', (.45, IW + 2 * WT, .14), mat, seed=5, chip=1.2, res=.03)
-        lip.location = (x1 + .22, 0, BED - .16); Q.apply_all(lip); K.set_tv(lip, [.6] * len(lip.data.vertices)); parts.append(lip)
+        lip.location = (x1 + .22, 0, BED - .12); Q.apply_all(lip); K.set_tv(lip, [.6] * len(lip.data.vertices)); parts.append(lip)
     if P.get('cover'):
         xs = -.85
         for i, ln in enumerate((.55, .62, .5)):
@@ -100,6 +115,7 @@ def build(pid, P):
             sl.location = (xs + ln / 2, 0, TOP + .09 - .02); sl.rotation_euler.z = rr.uniform(-.03, .03); Q.apply_all(sl)
             K.set_tv(sl, [rr.random()] * len(sl.data.vertices)); parts.append(sl); xs += ln
     for o in parts:
+        if o.get('keepmat'): continue
         o.data.materials.clear(); o.data.materials.append(mat)
     if P['ang']:
         for o in parts: bend_obj(o, P['ang'], L)

@@ -15,14 +15,14 @@ import look_v2 as V
 src = open(os.path.join(COM, 'build_qs04.py'), encoding='utf-8').read()
 exec(src[src.index('IW, WT, BED'):src.index('PIECES = {')])                 # wall(), bed(), constants from QS04
 src = open(os.path.join(COM, 'build_qr0708.py'), encoding='utf-8').read()
-NEW_STONE = CFG.get('newst', ((.13, .125, .11), (.36, .345, .31)))
+NEW_STONE = CFG.get('newst', ((.32, .31, .29), (.66, .64, .6)))      # v002b review: clearly paler and cleaner than the old wall
 exec(src[src.index('def new_stone_mat('):src.index('def bake_group(')])      # new_stone_mat() from QR08
 PKG = 'docs/execution/2026-12-07/A-150h-creek-repair-states.md'
 
 
 def mortar_mat(name):
     m = bpy.data.materials.new(name); N, L, B = K.nodes(m); ob = N.new('ShaderNodeTexCoord').outputs['Object']
-    c = K.ramp(N, L, K.nz(N, L, 30, 5, .6, None, ob), [(.3, (.40, .39, .35)), (.7, (.58, .56, .51))])
+    c = K.ramp(N, L, K.nz(N, L, 30, 5, .6, None, ob), [(.3, (.62, .61, .57)), (.7, (.8, .79, .75))])   # white lime
     c = K.mix(N, L, K.mth(N, L, 'MULTIPLY', K.mask(N, L, K.nz(N, L, 6, 4, .6, None, ob), .5, .65), .4), c, (.2, .18, .15))   # splashes of dirt
     L.new(c, B.inputs['Base Color']); B.inputs['Roughness'].default_value = .95
     L.new(K.bump(N, L, K.nz(N, L, 60, 4, .6, None, ob), .5, .002), B.inputs['Normal']); return m
@@ -43,7 +43,7 @@ def build(pid, P):
     if os.path.exists(os.path.join(d, f'{pid}_{Q.VER}.fbx')) and not FORCE: print('SKIP', pid); return
     bpy.ops.wm.read_factory_settings(use_empty=True); bpy.context.scene.world = bpy.data.worlds.new('W')
     rr = random.Random(P['seed']); L = 4.0; x0, x1 = -L / 2, L / 2
-    mat = Q.work_stone(pid + '_Proc', moss=CFG.get('moss', 1.0), wl=WL, reach=CFG.get('reach', .22))
+    mat = Q.qs01_granite(pid + '_Proc', moss=CFG.get('moss', 1.4), wl=WL, reach=CFG.get('reach', .3))   # old wall: grey-green, mossy
     nm, mm = new_stone_mat(pid + '_NewProc'), mortar_mat(pid + '_MortarProc')
     old, new, mortar = [], [], []
     for side in (1, -1):
@@ -52,28 +52,26 @@ def build(pid, P):
         if not patch:
             old += parts; continue
         px0, px1, pz0, pz1 = patch
-        rub = next(p for p in parts if p.name.endswith('_Rubble')); rest = [p for p in parts if p is not rub]
-        for s in split_loose(rub):
-            c = centre(s); edge = min(c.x - px0, px1 - c.x, c.z - pz0, pz1 - c.z)
-            if edge > 0 and (edge > .12 or rr.random() < .6):                             # ragged outline
-                for v in s.data.vertices: v.co.y -= side * .006                         # new stones sit a touch proud
-                s.data.update(); new.append(s)
-            else: old.append(s)
-        for p in rest:                                                                 # capstones inside the patch: replaced too (B)
-            c = centre(p)
-            if P.get('cap') and p.name.find('_Cap') >= 0 and px0 < c.x < px1: new.append(p)
+        for p in parts:                                                                # v002b: QS04 walls are separate dressed blocks
+            c = centre(p); inside = px0 < c.x < px1 and pz0 < c.z < pz1
+            if '_Cap' in p.name: inside = P.get('cap') and px0 < c.x < px1
+            if inside and not p.get('keepmat'):
+                for v in p.data.vertices: v.co = c + (v.co - c) * .965; v.co.y -= side * .006   # narrower joints filled with lime; sit a touch proud
+                p.data.update(); new.append(p)
             else: old.append(p)
         yin = side * IW / 2
-        mz1 = min(pz1, WALL_TOP - .015); mz0 = max(pz0 - .04, BED)
-        bpy.ops.mesh.primitive_cube_add(size=1, location=((px0 + px1) / 2, yin + side * .035, (mz0 + mz1) / 2)); mo = bpy.context.object
-        mo.scale = (px1 - px0 + .1, .02, mz1 - mz0); Q.apply_all(mo); bpy.ops.object.transform_apply(location=True); mortar.append(mo)
+        mz1 = min(pz1, WALL_TOP); mz0 = max(pz0 - .02, FOUND)
+        bpy.ops.mesh.primitive_cube_add(size=1, location=((px0 + px1) / 2, yin + side * .014, (mz0 + mz1) / 2)); mo = bpy.context.object
+        mo.scale = (px1 - px0 + .04, .02, mz1 - mz0); Q.apply_all(mo); bpy.ops.object.transform_apply(location=True); mortar.append(mo)
     old += bed(pid + '_Bed', x0, x1, mat, rr)
     for i in range(P.get('smears', 0)):                                                # lime droppings on the bed under the patch
         s = rr.uniform(.04, .09); c = K.rock(f'{pid}_Smear{i}', (s * 1.6, s, s * .18), mm, seed=rr.randint(1, 999), round_=.9, cuts=3, crack=0, sub=2)
         side = rr.choice([k for k in P['patches']]); px0, px1 = P['patches'][side][:2]
         c.location = (rr.uniform(px0, px1), side * rr.uniform(.25, .45), BED + .01); c.rotation_euler.z = rr.uniform(0, 6.28)
         Q.apply_all(c); bpy.ops.object.transform_apply(location=True); mortar.append(c)
-    for o in old: o.data.materials.clear(); o.data.materials.append(mat)
+    for o in old:
+        if o.get('keepmat'): continue
+        o.data.materials.clear(); o.data.materials.append(mat)
     for o in new: o.data.materials.clear(); o.data.materials.append(nm); K.set_tv(o, [rr.random()] * len(o.data.vertices))
     for o in mortar: o.data.materials.clear(); o.data.materials.append(mm)
     baked = []
@@ -97,9 +95,9 @@ def build(pid, P):
 
 
 PIECES = {
-    'QR09_Repaired_A': dict(zh='修好的水渠 A（左牆中間補了一片新石、白灰縫）', seed=9011, patches={1: (-.6, .7, BED + .05, WALL_TOP - .02)}),
+    'QR09_Repaired_A': dict(zh='修好的水渠 A（左牆中間補了一片新石、白灰縫）', seed=9011, patches={1: (-.6, .7, FOUND, WALL_TOP)}),
     'QR09_Repaired_B': dict(zh='修好的水渠 B（兩邊牆都補過、換了一塊蓋石、渠底掉了灰漿）', seed=9029, cap=True, smears=9,
-                            patches={1: (-1.6, -.5, BED + .2, TOP), -1: (.3, 1.5, BED + .02, WALL_TOP - .1)}),
+                            patches={1: (-1.6, -.5, FOUND + .12, TOP), -1: (.3, 1.5, FOUND, WALL_TOP)}),
 }
 for pid, P in PIECES.items():
     if not ONLY or pid in ONLY: build(pid, P)

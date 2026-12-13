@@ -74,3 +74,10 @@
 - QR10：沙包加深、加爛泥掃描。
 
 - 重建 v002 需要 Poly Haven 掃描（CC0，2k）：`mossy_rock`、`brown_mud_02`、`bark_brown_02`，放同一個資料夾（檔名 `<名稱>_diff_2k.png`、`_nor_gl_2k.png`、`_rough_2k.png`），用環境變數 `YJ_POLYHAVEN` 指過去（預設 `D:/yj-assets/polyhaven/`）。共用外觀在 `look_v2.py`；驗收場景渲染用 `scene_v2.py`，各類總表在 `art/previews/<包>/<類>/<類>_v002_scene.jpg`。
+
+## v002b（2026-12-14）審查修正
+
+依 PR 審查意見修改（檔名仍是 `_v002`，直接覆蓋）：
+
+- QR09：改用新的 QS04 當底；新補的石塊明顯比舊石淡、乾淨，看得到白色石灰縫。
+- QR10：麻袋改土黃色；袋口綁得明顯、露出稻草；排成整齊兩層（不是一堆）；只有底部被水浸暗。

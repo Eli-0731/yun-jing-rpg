@@ -16,7 +16,8 @@ import look_v2 as V
 src = open(os.path.join(COM, 'build_qr02.py'), encoding='utf-8').read()
 exec(src[src.index('def frame(t):'):src.index('def piece(pid, P):')])          # frame(), tube(), path()
 PKG = 'docs/execution/2026-12-07/A-150h-creek-repair-states.md'
-NEW_STONE = CFG.get('newst', ((.14, .135, .12), (.40, .385, .35)))
+NEW_STONE = CFG.get('newst', ((.3, .29, .27), (.62, .6, .56)))          # v002b review: fresh pale granite
+WARM = CFG.get('warm', ((.075, .048, .026), (.2, .135, .075), (.33, .24, .15)))   # warm brown wood (review: not grey / black)
 
 
 def mesh_of(bm, name, mat):
@@ -44,17 +45,18 @@ def iron_mat(name):
 
 def new_stone_mat(name):
     """fresh quarried granite: pale, no moss; parallel chisel grooves in object space"""
-    m = K.stone(name, NEW_STONE, speck=.12, moss=0, streak=.1, grain=120)
+    m = V.stone(name, NEW_STONE, moss=0, lichen=0, joint=0, flat=.8, grain=160, speck=.1, val=.95, sat=.06)
     N, L = m.node_tree.nodes, m.node_tree.links; B = next(n for n in N if n.type == 'BSDF_PRINCIPLED')
     ob = N.new('ShaderNodeTexCoord').outputs['Object']
-    w = N.new('ShaderNodeTexWave'); w.wave_type = 'BANDS'; w.bands_direction = 'DIAGONAL'; w.inputs['Scale'].default_value = CFG.get('chisel', 24)
-    w.inputs['Distortion'].default_value = 3.5; w.inputs['Detail'].default_value = 2.5; L.new(ob, w.inputs['Vector'])
-    grooves = K.mth(N, L, 'MULTIPLY', K.mask(N, L, w.outputs['Fac'], .2, .32), K.mask(N, L, K.nz(N, L, 6, 3, .6, None, ob), .45, .6))   # v002: short broken pick marks, not long stripes
+    mp = N.new('ShaderNodeMapping'); mp.inputs['Rotation'].default_value = (0, 0, math.radians(45)); L.new(ob, mp.inputs['Vector'])
+    w = N.new('ShaderNodeTexWave'); w.wave_type = 'BANDS'; w.bands_direction = 'X'; w.wave_profile = 'SAW'; w.inputs['Scale'].default_value = CFG.get('chisel', 30)
+    w.inputs['Distortion'].default_value = .6; w.inputs['Detail'].default_value = 1.0; L.new(mp.outputs['Vector'], w.inputs['Vector'])
+    grooves = K.mth(N, L, 'MULTIPLY', K.mask(N, L, w.outputs['Fac'], .78, .92), K.mask(N, L, K.nz(N, L, 3, 3, .6, None, ob), .3, .42))   # v002b: parallel chisel lines (review)
     old_n = B.inputs['Normal'].links[0].from_node
-    bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = .6; bp.inputs['Distance'].default_value = .006
+    bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = .9; bp.inputs['Distance'].default_value = .008
     L.new(grooves, bp.inputs['Height']); L.new(old_n.outputs['Normal'], bp.inputs['Normal']); L.new(bp.outputs['Normal'], B.inputs['Normal'])
     srcc = B.inputs['Base Color'].links[0].from_socket
-    L.new(K.mix(N, L, K.mth(N, L, 'MULTIPLY', grooves, .18), srcc, (.55, .53, .5), 'MULTIPLY'), B.inputs['Base Color'])
+    L.new(K.mix(N, L, K.mth(N, L, 'MULTIPLY', grooves, .45), srcc, (.5, .48, .45), 'MULTIPLY'), B.inputs['Base Color'])
     return m
 
 
@@ -90,40 +92,46 @@ def rammer_stone(name, mat, rr, r=.2, h=.36):
 
 def frame_piece(pid, P, d):
     rr = random.Random(P['seed'])
-    wm = K.old_wood(pid + '_WoodProc', axis='Z', cols=K.WOOD_GREY, crack=1.0); rm = rope_mat(pid + '_RopeProc'); sm = Q.work_stone(pid + '_StoneProc', moss=.3, reach=.08)
+    wm = K.old_wood(pid + '_WoodProc', axis='Z', cols=WARM, crack=1.0); rm = rope_mat(pid + '_RopeProc'); sm = Q.qs01_granite(pid + '_StoneProc', moss=.4, reach=.08)
     im = iron_mat(pid + '_IronProc')
     apex = Vector((0, 0, 3.5)); feet = [Vector((1.3 * math.cos(a), 1.3 * math.sin(a), -.05)) for a in (math.radians(-90 + 60), math.radians(-90 - 60), math.radians(90))]
     bm = bmesh.new()
     for f in feet:
         top = apex + (apex - f).normalized() * .28                     # legs cross and stick out past the lashing
         pts = [f + (top - f) * k / 16 for k in range(17)]
-        tube(bm, pts, [.075 - .015 * k / 16 for k in range(17)], rr, seg=10, broken=(False, True), wob=.07)
+        tube(bm, pts, [.13 - .025 * k / 16 for k in range(17)], rr, seg=14, broken=(False, False), wob=.06, fib=.03)   # thick poles (review)
     legs = mesh_of(bm, pid + '_Legs', wm)
     bm = bmesh.new()
-    coil(bm, apex, Vector((0, 0, 1)), .13, -.18, .05, 7, rr, .016)          # lashing round the crossing
+    coil(bm, apex, Vector((0, 0, 1)), .2, -.24, .06, 9, rr, .022)           # thick lashing round the crossing, several turns
+    for f in feet: coil(bm, apex, (apex - f), .15, -.1, .1, 3, rr, .02)      # frapping turns over each leg (X-wrap look)
     for f in feet:                                                         # rope wraps at the feet (stakes)
-        dvec = (apex - f).normalized(); coil(bm, f, dvec, .085, .15, .32, 4, rr, .013)
+        dvec = (apex - f).normalized(); coil(bm, f, dvec, .145, .15, .34, 5, rr, .018)
     pul = apex + Vector((0, 0, -.42))
     hook = Vector((0, 0, 1.25))
     tube(bm, [pul + Vector((.11, 0, 0)) + (hook + Vector((.03, 0, .42)) - pul - Vector((.11, 0, 0))) * k / 10 for k in range(11)], [.012] * 11, rr, seg=6, broken=(False, False), wob=.02)
     f0 = feet[0] + (apex - feet[0]) * .3                                   # haul line from the pulley down to a leg, tied off
     tube(bm, [pul + Vector((-.11, 0, 0)) + (f0 - pul - Vector((-.11, 0, 0))) * k / 14 + Vector((0, 0, -.12 * math.sin(math.pi * k / 14))) for k in range(15)], [.012] * 15, rr, seg=6, broken=(False, False), wob=.02)
-    coil(bm, f0, (apex - feet[0]), .085, -.06, .06, 3, rr, .013)
+    coil(bm, f0, (apex - feet[0]), .145, -.06, .06, 3, rr, .016)
     # rope cradle round the hanging rammer
-    nm = CFG.get('net_mer', 4)                                             # real net: meridian loops + horizontal rings, sagging a little
-    for j in range(nm):
-        a = j / nm * math.pi; pts = []
-        for k in range(25):
-            t = k / 24 * 6.283; pts.append(Vector((.265 * math.cos(t) * math.cos(a), .265 * math.cos(t) * math.sin(a), hook.z - .23 + .25 * math.sin(t))))
-        tube(bm, pts, [.011] * 25, rr, seg=6, broken=(False, False), wob=.03)
-    for t in CFG.get('net_rings', (-1.05, -.55, -.05, .45)):
-        rad_ = .268 * math.cos(t) + .004; zz = hook.z - .23 + .25 * math.sin(t)
-        pts = [Vector((rad_ * math.cos(u / 32 * 6.283), rad_ * math.sin(u / 32 * 6.283), zz - .008 * math.sin(u / 32 * 6.283 * nm) ** 2)) for u in range(33)]
-        tube(bm, pts, [.009] * 33, rr, seg=5, broken=(False, False), wob=.02)
+    hs, hh = .22, .42; zb = hook.z - .42 - hh                               # square rammer: half size, height, bottom z (review: square stone, rope tied in a cross)
+    for ax in (0, 1):                                                      # two bands round under the bottom, crossing
+        e = .012; pts = []
+        for (u, z_) in ((-hs - e, zb + hh + e), (-hs - e, zb - e), (hs + e, zb - e), (hs + e, zb + hh + e)):
+            pts.append(Vector((u, 0, z_)) if ax == 0 else Vector((0, u, z_)))
+        seg_pts = []
+        for i in range(3):
+            for k in range(8): seg_pts.append(pts[i] + (pts[i + 1] - pts[i]) * k / 8)
+        seg_pts.append(pts[3]); tube(bm, seg_pts, [.014] * len(seg_pts), rr, seg=6, broken=(False, False), wob=.02)
+    ring = [Vector(((hs + .013) * (1 if k in (0, 3, 4) else -1), (hs + .013) * (1 if k in (0, 1, 4) else -1), zb + hh * .55)) for k in range(5)]
+    tube(bm, [ring[i // 6] + (ring[i // 6 + 1] - ring[i // 6]) * (i % 6) / 6 for i in range(24)] + [ring[4]], [.013] * 25, rr, seg=6, broken=(False, False), wob=.02)
+    knot = Vector((0, 0, hook.z - .1))
+    for cx, cy in ((1, 1), (1, -1), (-1, 1), (-1, -1)):                    # four slings from the top corners to the knot under the hook
+        c0 = Vector((cx * hs, cy * hs, zb + hh + .01)); tube(bm, [c0 + (knot - c0) * k / 8 for k in range(9)], [.013] * 9, rr, seg=6, broken=(False, False), wob=.02)
+    coil(bm, knot, Vector((0, 0, 1)), .03, -.04, .06, 4, rr, .016)
     rope = mesh_of(bm, pid + '_Rope', rm)
-    st = rammer_stone(pid + '_Rammer', sm, rr, .24, .46); st.location = (0, 0, hook.z - .42); Q.apply_all(st); bpy.ops.object.transform_apply(location=True)
+    st = K.cut_stone(pid + '_Rammer', (2 * hs, 2 * hs, hh), sm, seed=rr.randint(1, 99), chip=.8, res=.025); st.location = (0, 0, zb + hh / 2); Q.apply_all(st); bpy.ops.object.transform_apply(location=True)
     tv = [rr.random()] * len(st.data.vertices); K.set_tv(st, tv)
-    bpy.ops.mesh.primitive_cylinder_add(radius=.12, depth=.06, vertices=24, location=pul, rotation=(math.pi / 2, 0, 0)); wheel = bpy.context.object
+    bpy.ops.mesh.primitive_cylinder_add(radius=.17, depth=.09, vertices=32, location=pul, rotation=(math.pi / 2, 0, 0)); wheel = bpy.context.object   # wooden pulley
     bpy.ops.mesh.primitive_cube_add(size=1, location=pul + Vector((0, 0, .12))); strap = bpy.context.object; strap.scale = (.05, .1, .34)
     for o in (wheel, strap): Q.apply_all(o); bpy.ops.object.transform_apply(location=True)
     wheel.data.materials.append(wm); strap.data.materials.append(im)
@@ -131,25 +139,25 @@ def frame_piece(pid, P, d):
     col = Q.collision(None, pid, hulls=[[legs]], faces=100)
     parts = [bake_group([legs, wheel], pid, 'Wood', 2048, 7000, d, P['seed']), bake_group([rope], pid, 'Rope', 1024, 7000, d, P['seed']),
              bake_group([st], pid, 'Stone', 1024, 1500, d, P['seed']), bake_group([strap], pid, 'Iron', 256, 200, d, P['seed'])]
-    return parts, col, {'height_m': 3.5, 'footprint_m': 2.6, 'hanging_rammer_bottom_z': round(hook.z - .42, 2)}, ('Wood', 2048), ['Wood', 'Rope', 'Stone', 'Iron']
+    return parts, col, {'height_m': 3.5, 'footprint_m': 2.6, 'hanging_rammer_bottom_z': round(zb, 2)}, ('Wood', 2048), ['Wood', 'Rope', 'Stone', 'Iron']
 
 
 def hand_rammer(pid, P, d):
     rr = random.Random(P['seed'])
-    sm = Q.work_stone(pid + '_StoneProc', moss=0, reach=.05)
-    hm = K.old_wood(pid + '_HandleProc', axis='X', cols=CFG.get('hcols', K.WOOD_GREY), crack=.6)
+    sm = Q.qs01_granite(pid + '_StoneProc', moss=0)
+    hm = K.old_wood(pid + '_HandleProc', axis='X', cols=CFG.get('hcols', WARM), crack=.6)
     Bh = next(n for n in hm.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'); N, L = hm.node_tree.nodes, hm.node_tree.links
     ob = N.new('ShaderNodeTexCoord').outputs['Object']; sep = N.new('ShaderNodeSeparateXYZ'); L.new(ob, sep.inputs[0])
     grip = K.mask(N, L, K.mth(N, L, 'ABSOLUTE', sep.outputs['X']), .2, .3)                                                 # polished where held (|x| > .25)
     L.new(K.mth(N, L, 'SUBTRACT', .85, K.mth(N, L, 'MULTIPLY', grip, .55)), Bh.inputs['Roughness'])
     srcc = Bh.inputs['Base Color'].links[0].from_socket
-    L.new(K.mix(N, L, K.mth(N, L, 'MULTIPLY', grip, .5), srcc, (.075, .055, .038)), Bh.inputs['Base Color'])
+    L.new(K.mix(N, L, K.mth(N, L, 'MULTIPLY', grip, .35), srcc, (.2, .14, .085)), Bh.inputs['Base Color'])   # hand-polished, lighter (review: looked like black iron)
     st = rammer_stone(pid + '_Stone', sm, rr, P.get('r', .2), .38); K.set_tv(st, [.5] * len(st.data.vertices)); st.data.materials.clear(); st.data.materials.append(sm)
     hs = []; bm = bmesh.new(); hz = .38 * .55
     for k in range(2):
         a = (math.pi / 2 * k) if P.get('cross') else 0; y = 0 if P.get('cross') else (-.06 if k == 0 else .06)
         z = hz + (.07 * k if P.get('cross') else 0); dv = Vector((math.cos(a), math.sin(a), 0)); c = Vector((-math.sin(a) * y, math.cos(a) * y, z))
-        tube(bm, [c + dv * (-.42 + .84 * i / 12) for i in range(13)], [.026] * 13, rr, seg=10, broken=(False, False), wob=.04)
+        tube(bm, [c + dv * (-.42 + .84 * i / 12) for i in range(13)], [.03] * 13, rr, seg=10, broken=(False, False), wob=.05, fib=.03)
     hs.append(mesh_of(bm, pid + '_Handles', hm))
     col = Q.collision([st], pid, faces=80)
     parts = [bake_group([st], pid, 'Stone', 1024, 1800, d, P['seed']), bake_group(hs, pid, 'Handles', 512, 900, d, P['seed'])]
@@ -157,10 +165,10 @@ def hand_rammer(pid, P, d):
 
 
 def stone_pile(pid, P, d):
-    rr = random.Random(P['seed']); sm = new_stone_mat(pid + '_StoneProc'); wm = K.old_wood(pid + '_WoodProc', axis='X', cols=K.WOOD_GREY, crack=1.0)   # v002: darker rollers
+    rr = random.Random(P['seed']); sm = new_stone_mat(pid + '_StoneProc'); wm = K.old_wood(pid + '_WoodProc', axis='X', cols=WARM, crack=1.0)
     blocks = []; logs = []
     for i, (sx, sy, sz, x, y, z, rz) in enumerate(P['blocks']):
-        b = K.cut_stone(f'{pid}_B{i}', (sx, sy, sz), sm, seed=rr.randint(1, 999), chip=rr.uniform(1.0, 1.8), res=.03)
+        b = K.cut_stone(f'{pid}_B{i}', (sx, sy, sz), sm, seed=rr.randint(1, 999), chip=rr.uniform(.3, .6), res=.03)   # hard arrises (review)
         b.location = (x, y, z + sz / 2); b.rotation_euler = (rr.uniform(-.06, .06), rr.uniform(-.06, .06), rz)
         Q.apply_all(b); bpy.ops.object.transform_apply(location=True); K.set_tv(b, [rr.random()] * len(b.data.vertices)); blocks.append(b)
     for i in range(int(P['blocks'][0][0] * 10)):                      # chips and spalls around the foot
@@ -176,8 +184,9 @@ def stone_pile(pid, P, d):
     if logs: parts_bake.append(bake_group(logs, pid, 'Wood', 512, 1500, d, P['seed']))
     if P.get('bar'):
         bm = bmesh.new(); p0 = Vector(P['bar'][0]); p1 = Vector(P['bar'][1])
-        tube(bm, [p0 + (p1 - p0) * k / 12 for k in range(13)], [.018] * 12 + [.012], rr, seg=8, broken=(False, False), wob=.01)
-        bar = mesh_of(bm, pid + '_Bar', iron_mat(pid + '_IronProc')); parts_bake.append(bake_group([bar], pid, 'Iron', 256, 300, d, P['seed']))
+        p1 = p0 + (p1 - p0) * 1.25                                   # v002b review: wooden lever pole, not an iron bar
+        tube(bm, [p0 + (p1 - p0) * k / 14 for k in range(15)], [.034 - .008 * k / 14 for k in range(15)], rr, seg=10, broken=(False, False), wob=.05)
+        bar = mesh_of(bm, pid + '_Pole', K.old_wood(pid + '_PoleProc', axis='Z', cols=WARM, crack=.7)); parts_bake.append(bake_group([bar], pid, 'Pole', 512, 600, d, P['seed']))
     col = Q.collision([parts_bake[0]], pid, faces=150)
     return parts_bake, col, {'blocks': len(P['blocks'])}, ('Stone', 2048 if P['blocks'][0][0] > .8 else 1024), [p.name.split('_')[-1] for p in parts_bake]
 

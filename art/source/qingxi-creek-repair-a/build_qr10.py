@@ -13,7 +13,7 @@ sys.path.insert(0, KIT); sys.path.insert(0, COM)
 import ct_mats as K, qs_common as Q
 import look_v2 as V
 PKG = 'docs/execution/2026-12-07/A-150h-creek-repair-states.md'
-SL, SW, SH = .62, .42, .26                  # sack length / width / height (filled)
+SL, SW, SH = .64, .42, .3                  # sack length / width / height (filled)
 _s2 = open(os.path.join(COM, 'build_qr02.py'), encoding='utf-8').read(); exec(_s2[_s2.index('def frame('):_s2.index('def piece(')])
 _s7 = open(os.path.join(COM, 'build_qr0708.py'), encoding='utf-8').read(); exec(_s7[_s7.index('def mesh_of('):_s7.index('def rammer_stone(')])
 
@@ -26,12 +26,12 @@ def sack_mat(name):
         w = N.new('ShaderNodeTexWave'); w.wave_type = 'BANDS'; w.bands_direction = dr; w.inputs['Scale'].default_value = CFG.get('weave', 75)
         w.inputs['Distortion'].default_value = CFG.get('wdist', 1.4); w.inputs['Detail'].default_value = 3; L.new(ob, w.inputs['Vector']); wv.append(w.outputs['Fac'])
     weave = K.mth(N, L, 'MULTIPLY', K.mth(N, L, 'MULTIPLY', wv[0], wv[1]), K.mask(N, L, K.nz(N, L, 6, 3, .5, None, ob), .3, .7))   # patchy, worn in places
-    c = K.ramp(N, L, K.nz(N, L, 4, 5, .6, None, ob), CFG.get('sackc', [(.25, (.1, .07, .038)), (.75, (.2, .145, .078))]))
-    c = K.mix(N, L, K.mth(N, L, 'MULTIPLY', weave, CFG.get('wk', .28)), c, (.07, .05, .03))
+    c = K.ramp(N, L, K.nz(N, L, 4, 5, .6, None, ob), CFG.get('sackc', [(.25, (.27, .18, .065)), (.75, (.46, .33, .13))]))   # v002b review: earthy yellow hessian
+    c = K.mix(N, L, K.mth(N, L, 'MULTIPLY', weave, CFG.get('wk', .45)), c, (.12, .08, .03))
     oz = K.obj_z(N, L)
-    wet = K.mth(N, L, 'SUBTRACT', 1, K.mask(N, L, K.mth(N, L, 'ADD', oz, K.mth(N, L, 'MULTIPLY', K.nz(N, L, 3, 4, .6, None, ob), .1)), CFG.get('wl', .22), CFG.get('wl', .22) + .1))
+    wet = K.mth(N, L, 'SUBTRACT', 1, K.mask(N, L, K.mth(N, L, 'ADD', oz, K.mth(N, L, 'MULTIPLY', K.nz(N, L, 3, 4, .6, None, ob), .1)), CFG.get('wl', .09), CFG.get('wl', .09) + .08))   # only the bottom is soaked
     c = K.mix(N, L, K.mth(N, L, 'MULTIPLY', wet, .85), c, (.06, .045, .03))
-    mud = K.mask(N, L, K.nz(N, L, 5, 6, .7, None, ob), .5, .6)
+    mud = K.mask(N, L, K.nz(N, L, 5, 6, .7, None, ob), .64, .72)
     c = K.mix(N, L, mud, c, K.mix(N, L, 1, V.img(N, 'brown_mud_02_diff_2k.png', V.scan_vec(N, L, 1.2, False)[0]).outputs['Color'], (.7, .65, .6), 'MULTIPLY'))   # scanned mud smears
     L.new(c, B.inputs['Base Color'])
     L.new(K.mth(N, L, 'SUBTRACT', .95, K.mth(N, L, 'MULTIPLY', wet, .4)), B.inputs['Roughness'])
@@ -51,8 +51,8 @@ def sack(bm, c, yaw, rr, burst=False):
     for v in r['verts']:
         p = v.co.copy()
         q = (abs(p.x) ** 2.6 + abs(p.y) ** 4 + abs(p.z) ** 4) ** (1 / 4); p = p / max(q, 1e-4)
-        ear = max(0, abs(p.x) - .72) / .28                                 # 0..1 towards the tied ends
-        p.y *= 1 - .82 * ear ** .7; p.z *= 1 - .8 * ear ** .7
+        ear = max(0, abs(p.x) - .64) / .36                                 # 0..1 towards the tied ends
+        p.y *= 1 - .88 * ear ** .6; p.z *= 1 - .86 * ear ** .6        # gathered neck at both tied ends
         if p.z < 0: p.z *= .7                                             # flat bottom
         p.z -= .1 * (1 - p.x * p.x) * max(0, p.z)
         p += p * .06 * math.sin(p.x * 9 + sd.x) * (1 - ear)                    # lumpy fill / creases                         # top sags in the middle
@@ -71,8 +71,7 @@ def build(pid, P):
     sm, mm = sack_mat(pid + '_SackProc'), mud_mat(pid + '_MudProc')
     bm = bmesh.new(); rbm = bmesh.new(); straw = []
     # courses: (z, row y offsets, length fraction)
-    courses = [(0, (-.42, 0, .42)), (SH * .78, (-.21, .21)), (SH * 1.56, (0,))]
-    if CFG.get('three', 1) == 0: courses = courses[:2]
+    courses = [(0, (-.22, .22)), (SH * .84, (-.22, .22))]               # v002b review: neat rows, not a heap
     for ci, (z, ys) in enumerate(courses):
         for y0 in ys:
             x = -L / 2 + (SL / 2 if ci % 2 == 0 else SL * .05) + rr.uniform(-.04, .04)
@@ -86,12 +85,12 @@ def build(pid, P):
                     c = Vector(((R - y0) * math.sin(th), R - (R - y0) * math.cos(th), z)); yaw = th
                 else:
                     c = Vector((x, y0, z)); yaw = 0
-                c += Vector((0, rr.uniform(-.02, .02), 0)); yaw += rr.uniform(-.07, .07)
+                c += Vector((0, rr.uniform(-.01, .01), 0)); yaw += rr.uniform(-.03, .03)
                 burst = P.get('end') and ci == 0 and abs(y0) < .01 and x > L / 2 - 1.0 and not any(s[3] for s in straw)
                 ln = sack(bm, c, yaw, rr, burst)
                 for sgn in (-1, 1):
                     ax = Vector((math.cos(yaw), math.sin(yaw), 0)) * sgn
-                    coil(rbm, c + ax * ln * .455 + Vector((0, 0, SH * .3)), ax, .05, 0, .03, 2.3, rr, .008)      # tie at the neck
+                    coil(rbm, c + ax * ln * .43 + Vector((0, 0, SH * .3)), ax, .045, 0, .045, 3.2, rr, .013)      # tie at the neck
                     straw.append((c + Vector((math.cos(yaw), math.sin(yaw), 0)) * sgn * ln * .5 + Vector((0, 0, SH * .3)), c.z, yaw, False))
                 if burst: straw[-1] = (straw[-1][0], straw[-1][1], yaw, True)
                 x += ln * .96
@@ -114,8 +113,8 @@ def build(pid, P):
     o = Q.join(baked, pid); Ls = Q.lods(o, pid)
     atlas = os.path.join(OUT, '_shared', 'QS_LeafAtlas.png'); os.makedirs(os.path.dirname(atlas), exist_ok=True)
     if not os.path.exists(atlas): Q.leaf_atlas(atlas)
-    det = Q.ground_detail(pid + '_Detail_Straw', [tuple(p) for p, *_ in straw], rr, atlas, leaves=0, tufts=int(len(straw) * CFG.get('tpe', .7)),
-                          h=CFG.get('strawh', .16), tuft_dry=.98, blades=(5, 8))
+    det = Q.ground_detail(pid + '_Detail_Straw', [tuple(p) for p, *_ in straw], rr, atlas, leaves=0, tufts=int(len(straw) * CFG.get('tpe', 1.0)),
+                          h=CFG.get('strawh', .2), tuft_dry=.98, blades=(8, 14))
     info = {'name_zh': P['zh'], 'package': PKG, 'slot': 'A1_QingxiCreek_Cofferdam', 'state': 'worksite',
             'size_m': {'length': L, 'height': round(SH * (len(courses) - .3) + SH * .3, 2), 'base_width': 1.3}, 'bend_deg': round(math.degrees(ang), 1),
             'orientation': 'runs along X, water held back on -Y', 'materials': mats,
