@@ -11,6 +11,7 @@ KIT, COM, OUT = AV[:3]; ONLY = [a for a in AV[3:] if not a.startswith('--')]; FO
 CFG = json.loads(next((a[6:] for a in AV if a.startswith('--cfg=')), '{}'))
 sys.path.insert(0, KIT); sys.path.insert(0, COM)
 import ct_mats as K, qs_common as Q
+import look_v2 as V
 src = open(os.path.join(COM, 'build_qs04.py'), encoding='utf-8').read()
 exec(src[src.index('IW, WT, BED'):src.index('PIECES = {')])                 # wall(), bed(), constants from QS04
 src = open(os.path.join(COM, 'build_qr0708.py'), encoding='utf-8').read()

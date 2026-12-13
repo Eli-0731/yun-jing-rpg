@@ -11,6 +11,7 @@ KIT, COM, OUT = AV[:3]; ONLY = [a for a in AV[3:] if not a.startswith('--')]; FO
 CFG = json.loads(next((a[6:] for a in AV if a.startswith('--cfg=')), '{}'))
 sys.path.insert(0, KIT); sys.path.insert(0, COM)
 import ct_mats as K, qs_common as Q
+import look_v2 as V
 PKG = 'docs/execution/2026-12-07/A-150h-creek-repair-states.md'
 SL, SW, SH = .62, .42, .26                  # sack length / width / height (filled)
 _s2 = open(os.path.join(COM, 'build_qr02.py'), encoding='utf-8').read(); exec(_s2[_s2.index('def frame('):_s2.index('def piece(')])
@@ -25,13 +26,13 @@ def sack_mat(name):
         w = N.new('ShaderNodeTexWave'); w.wave_type = 'BANDS'; w.bands_direction = dr; w.inputs['Scale'].default_value = CFG.get('weave', 75)
         w.inputs['Distortion'].default_value = CFG.get('wdist', 1.4); w.inputs['Detail'].default_value = 3; L.new(ob, w.inputs['Vector']); wv.append(w.outputs['Fac'])
     weave = K.mth(N, L, 'MULTIPLY', K.mth(N, L, 'MULTIPLY', wv[0], wv[1]), K.mask(N, L, K.nz(N, L, 6, 3, .5, None, ob), .3, .7))   # patchy, worn in places
-    c = K.ramp(N, L, K.nz(N, L, 4, 5, .6, None, ob), CFG.get('sackc', [(.25, (.17, .12, .065)), (.75, (.32, .24, .125))]))
+    c = K.ramp(N, L, K.nz(N, L, 4, 5, .6, None, ob), CFG.get('sackc', [(.25, (.1, .07, .038)), (.75, (.2, .145, .078))]))
     c = K.mix(N, L, K.mth(N, L, 'MULTIPLY', weave, CFG.get('wk', .28)), c, (.07, .05, .03))
     oz = K.obj_z(N, L)
     wet = K.mth(N, L, 'SUBTRACT', 1, K.mask(N, L, K.mth(N, L, 'ADD', oz, K.mth(N, L, 'MULTIPLY', K.nz(N, L, 3, 4, .6, None, ob), .1)), CFG.get('wl', .22), CFG.get('wl', .22) + .1))
     c = K.mix(N, L, K.mth(N, L, 'MULTIPLY', wet, .85), c, (.06, .045, .03))
-    mud = K.mask(N, L, K.nz(N, L, 5, 6, .7, None, ob), .56, .64)
-    c = K.mix(N, L, mud, c, (.13, .085, .05))
+    mud = K.mask(N, L, K.nz(N, L, 5, 6, .7, None, ob), .5, .6)
+    c = K.mix(N, L, mud, c, K.mix(N, L, 1, V.img(N, 'brown_mud_02_diff_2k.png', V.scan_vec(N, L, 1.2, False)[0]).outputs['Color'], (.7, .65, .6), 'MULTIPLY'))   # scanned mud smears
     L.new(c, B.inputs['Base Color'])
     L.new(K.mth(N, L, 'SUBTRACT', .95, K.mth(N, L, 'MULTIPLY', wet, .4)), B.inputs['Roughness'])
     L.new(K.bump(N, L, K.mth(N, L, 'ADD', weave, K.mth(N, L, 'MULTIPLY', K.nz(N, L, 18, 4, .6, None, ob), .5)), .7, .004), B.inputs['Normal'])
@@ -39,9 +40,7 @@ def sack_mat(name):
 
 
 def mud_mat(name):
-    m = bpy.data.materials.new(name); N, L, B = K.nodes(m); ob = N.new('ShaderNodeTexCoord').outputs['Object']
-    L.new(K.ramp(N, L, K.nz(N, L, 9, 5, .6, None, ob), [(.3, (.05, .035, .022)), (.7, (.12, .08, .048))]), B.inputs['Base Color'])
-    B.inputs['Roughness'].default_value = .55; L.new(K.bump(N, L, K.nz(N, L, 25, 4, .6, None, ob), .6, .006), B.inputs['Normal']); return m
+    return V.mud(name, wet=.7)                                     # v002: scanned mud
 
 
 def sack(bm, c, yaw, rr, burst=False):

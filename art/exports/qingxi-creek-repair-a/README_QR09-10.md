@@ -4,7 +4,7 @@
 | 工作包 | docs/execution/2026-12-07/A-150h-creek-repair-states.md 第三批（修好）（12/12 分工；共同標準 00-共同標準.md；做法 docs/standards/material-kit/核心組的做法細節.md） |
 | ID | QR09 修好的水渠（2；核心組做堰那件）、QR10 草袋圍堰（3） |
 | 分支／PR | art/a-1207-qr-repaired ／ draft PR（未開） |
-| 版本 | v001 |
+| 版本 | v002 |
 | 狀態 | Exported ／ Visually Verified（Blender 驗收渲染）／ Imported：未驗 ／ In-game Verified：未驗 |
 | 素材來源 | 原創；程序建模（Blender 5.2），材質用 material-kit `ct_mats.py`；情境圖和三視圖在 `art/references/<ID>/`（Codex CLI 生成，選定的 option 寫在 prompt.txt） |
 
@@ -62,3 +62,15 @@
 |---|---|---|
 | r4 | 每個草袋兩頭的袋口綁草繩（繞 2.3 圈），草繩另一組 256 貼圖 | 袋口看得出是綁起來的 |
 | r5 | 麻布紋加扭曲、細一點（45→75），深淺用低頻雜訊打散 | 不再像整齊的網格，定稿 |
+
+## v002（2026-12-13）質感重做
+
+依審查意見「不夠細緻、跟三視圖和現有青溪村風格不同」整包重做材質，幾何與尺寸、插槽、碰撞、Socket 不變（另有註明者除外）。
+
+- 石料：改用 Poly Haven `mossy_rock` 掃描（CC0）當底色與法線，去飽和後往原本的色調拉；每塊石頭各自明暗；朝上乾面長橄欖色地衣，底部返潮、石縫長苔，近水處有濕帶；凹處用曲率壓暗。
+- 泥土與爛泥：改用 `brown_mud_02` 掃描（CC0）；樹皮殘片用 `bark_brown_02` 掃描（CC0）。原始掃描檔不進版控，只有烘焙後的貼圖。
+- 木料：整體壓暗（在 v002 的暖色日光下原本會發白）。
+- 檔名從 `<ID>_v001` 改為 `<ID>_v002`，照核心組慣例直接取代 v001；貼圖檔名不變、內容更新。
+- QR10：沙包加深、加爛泥掃描。
+
+- 重建 v002 需要 Poly Haven 掃描（CC0，2k）：`mossy_rock`、`brown_mud_02`、`bark_brown_02`，放同一個資料夾（檔名 `<名稱>_diff_2k.png`、`_nor_gl_2k.png`、`_rough_2k.png`），用環境變數 `YJ_POLYHAVEN` 指過去（預設 `D:/yj-assets/polyhaven/`）。共用外觀在 `look_v2.py`；驗收場景渲染用 `scene_v2.py`，各類總表在 `art/previews/<包>/<類>/<類>_v002_scene.jpg`。
