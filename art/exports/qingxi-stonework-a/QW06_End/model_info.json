@@ -1,9 +1,9 @@
 {
-  "name_zh": "擋土石牆 端頭（往 +X 一階一階收低）",
+  "name_zh": "擋土石牆 端頭（1.2 m、往 +X 一階一階收低）",
   "slot": "A1_QingxiVillage_RetainingWall",
   "size_m": {
     "length": 4.0,
-    "height": 1.6,
+    "height": 1.2,
     "batter_deg": 8
   },
   "orientation": "face looks -Y, bank behind at +Y, ground z = 0, ends flat at x = +-L/2",
@@ -47,7 +47,7 @@
   "detailObjects": [
     "QW06_End_Detail_Grass"
   ],
-  "detail_triangles": 42132,
+  "detail_triangles": 42456,
   "collision": {
     "objects": [
       "QW06_End_Collision_Wall"

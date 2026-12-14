@@ -1,9 +1,9 @@
 {
-  "name_zh": "擋土石牆 直段 A（4 m、1.6 m 高）",
+  "name_zh": "擋土石牆 直段 A（4 m、1.2 m 高：岸高出水面約 1 m）",
   "slot": "A1_QingxiVillage_RetainingWall",
   "size_m": {
     "length": 4.0,
-    "height": 1.6,
+    "height": 1.2,
     "batter_deg": 8
   },
   "orientation": "face looks -Y, bank behind at +Y, ground z = 0, ends flat at x = +-L/2",
@@ -47,7 +47,7 @@
   "detailObjects": [
     "QW06_Straight_A_Detail_Grass"
   ],
-  "detail_triangles": 55864,
+  "detail_triangles": 55108,
   "collision": {
     "objects": [
       "QW06_Straight_A_Collision_Wall"

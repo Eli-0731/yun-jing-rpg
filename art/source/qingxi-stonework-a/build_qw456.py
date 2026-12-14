@@ -201,12 +201,12 @@ def rwall(pid, P, d):
     def course_run(x0, x1, zb, H_, y_face, rz=0):
         z = zb
         while z < zb + H_ - .05:
-            h = min(rr.uniform(*CFG.get('hcourse', (.26, .62))), zb + H_ - z); x = x0 - rr.uniform(0, .2)
+            h = min(rr.uniform(*CFG.get('hcourse', (.34, .58))), zb + H_ - z); x = x0 - rr.uniform(0, .2)
             while x < x1 - .05:
-                ln = rr.uniform(*CFG.get('lstone', (.3, 1.35))) if rr.random() > .22 else rr.uniform(.14, .24); a, b = max(x0, x), min(x1, x + ln); x += ln + rr.uniform(.0, .05)
+                ln = rr.uniform(*CFG.get('lstone', (.6, 1.45))) if rr.random() > .1 else rr.uniform(.14, .24); a, b = max(x0, x), min(x1, x + ln); x += ln + rr.uniform(.0, .05)
                 if b - a < .12: continue
                 hh = h if b - a > .3 else h * rr.uniform(.45, .6)              # v002b: small stones sit in the course, chinked above
-                st = K.cut_stone(f'{pid}_S{len(parts)}', (b - a - .02, .5, hh - .02), mat, seed=rr.randint(1, 999), chip=rr.uniform(1.4, 2.2), res=.04)
+                st = K.cut_stone(f'{pid}_S{len(parts)}', (b - a - .02, .5, hh - .02), mat, seed=rr.randint(1, 999), chip=rr.uniform(.8, 1.25), res=.04)       # v002c: big, squared (方整)
                 if hh < h:
                     for k_ in range(2):
                         cs = min(h - hh - .02, (b - a) * .45)
@@ -219,7 +219,7 @@ def rwall(pid, P, d):
                         Q.apply_all(ch); bpy.ops.object.transform_apply(location=True); set_tv_obj(ch, rr.random()); parts.append(ch)
                 for v in st.data.vertices: v.co += v.co.normalized() * .015 * noise.noise(v.co * 4 + Vector((len(parts), 0, 0)))
                 st.data.update()
-                yb = y_face + .25 + (z - zb + h / 2) * math.tan(bat) + rr.uniform(-CFG.get('proud', .04), CFG.get('proud', .04))
+                yb = y_face + .25 + (z - zb + h / 2) * math.tan(bat) + rr.uniform(-CFG.get('proud', .025), CFG.get('proud', .025))
                 c = Vector(((a + b) / 2, yb, z + h / 2))
                 if rz: c = Vector((-yb + y_face * 0, (a + b) / 2, z + h / 2))
                 c.z -= (h - hh) / 2; st.location = c; st.rotation_euler = (bat * (1 if not rz else 0), (-bat if rz else 0), rz + rr.uniform(-.05, .05))
@@ -236,7 +236,7 @@ def rwall(pid, P, d):
         course_run(-Lx / 2, 0, -.2, H + .2, 0); course_run(0, Lx / 2, -.2, H + .2, 0, rz=math.pi / 2)
         for i in range(30): tops.append((rr.uniform(-Lx / 2, 0), rr.uniform(.4, .7), H)); tops.append((rr.uniform(-.7, -.4), rr.uniform(0, Lx / 2), H))
     elif P.get('stepped'):
-        for k, (a, b, h) in enumerate(((-Lx / 2, -Lx / 6, H), (-Lx / 6, Lx / 6, H + .4), (Lx / 6, Lx / 2, H + .8))):
+        for k, (a, b, h) in enumerate(((-Lx / 2, -Lx / 6, H), (-Lx / 6, Lx / 6, H + .3), (Lx / 6, Lx / 2, H + .6))):
             course_run(a, b, -.2, h + .2, 0)
             for i in range(10): tops.append((rr.uniform(a, b), rr.uniform(.4, .7), h))
     else:
@@ -272,11 +272,11 @@ PIECES = {
     'QW05_Kerb_A': (kerb, dict(zh='路緣石 直段 A（2 m）', seed=5063)),
     'QW05_Kerb_B': (kerb, dict(zh='路緣石 直段 B（2 m、石塊長短不同）', seed=5077)),
     'QW05_Kerb_Corner': (kerb, dict(zh='路緣石 轉角', seed=5089, corner=True)),
-    'QW06_Straight_A': (rwall, dict(zh='擋土石牆 直段 A（4 m、1.6 m 高）', seed=6011)),
-    'QW06_Straight_B': (rwall, dict(zh='擋土石牆 直段 B（4 m、1.4 m 高、石塊排法不同）', seed=6029, H=1.4)),
-    'QW06_Corner': (rwall, dict(zh='擋土石牆 轉角（往後轉 90°）', seed=6043, corner=True)),
-    'QW06_Stepped': (rwall, dict(zh='擋土石牆 往上一階一階（每階高 0.4 m）', seed=6059, stepped=True)),
-    'QW06_End': (rwall, dict(zh='擋土石牆 端頭（往 +X 一階一階收低）', seed=6071, end=True)),
+    'QW06_Straight_A': (rwall, dict(zh='擋土石牆 直段 A（4 m、1.2 m 高：岸高出水面約 1 m）', seed=6011, H=1.2)),
+    'QW06_Straight_B': (rwall, dict(zh='擋土石牆 直段 B（4 m、1.2 m 高、石塊排法不同）', seed=6029, H=1.2)),
+    'QW06_Corner': (rwall, dict(zh='擋土石牆 轉角（往後轉 90°、1.2 m 高）', seed=6043, corner=True, H=1.2)),
+    'QW06_Stepped': (rwall, dict(zh='擋土石牆 往上一階一階（1.0 m 起、每階高 0.3 m）', seed=6059, stepped=True, H=1.0)),
+    'QW06_End': (rwall, dict(zh='擋土石牆 端頭（1.2 m、往 +X 一階一階收低）', seed=6071, end=True, H=1.2)),
 }
 
 for pid, (fn, P) in PIECES.items():
