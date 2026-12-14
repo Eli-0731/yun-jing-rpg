@@ -188,7 +188,8 @@ def stepping(pid, P, d):
         o, ht = flat_rock(f'{pid}_St{i}', sx, sy, h, rr.uniform(.6, .7), mat, rr)
         zs = [v.co.z for v in o.data.vertices]; z0 = min(zs)
         topz = WATER + rr.uniform(.14, .22)
-        o.location = (cx, rr.uniform(-.12, .12) + P.get('curve', 0) * math.sin(i / P['n'] * math.pi), topz - (ht + z0) - .0)
+        end = i in (0, P['n'] - 1)                                        # v002c: ends sit on the axis so two sets chain into one crossing
+        o.location = (cx, (0 if end else rr.uniform(-.12, .12)) + P.get('curve', 0) * math.sin(i / (P['n'] - 1) * math.pi), topz - (ht + z0) - .0)
         o.rotation_euler.z = rr.uniform(-.4, .4); Q.apply_all(o); bpy.ops.object.transform_apply(location=True)
         K.set_tv(o, [rr.random()] * len(o.data.vertices)); parts.append(o); pts.append((cx, 0, topz))
         cx += sx * .5 + rr.uniform(.28, .38) + .4             # ~0.3 m gaps between stones
@@ -198,10 +199,12 @@ def stepping(pid, P, d):
         for v in o.data.vertices: v.co.x += off
         o.data.update()
     cols = Q.collision(None, pid, hulls=[[o] for o in parts], faces=40)
+    hs = .57                                                            # half a stone-to-stone step: PathB of one set on PathA of the next keeps the rhythm
     info = {'name_zh': P['zh'], 'slot': 'A1_QingxiCreek_SteppingStones', 'stones': P['n'], 'step_m': 'gaps 0.28-0.38 m between 0.68-0.95 m stones',
-            'size_m': {'length': round(pts[-1][0] - pts[0][0] + .6, 2)}, 'orientation': 'crosses along X'}
+            'size_m': {'length': round(pts[-1][0] - pts[0][0] + 2 * hs, 2)}, 'orientation': 'crosses along X',
+            'chain': 'v002c: put the next set\'s Socket_PathA on this set\'s Socket_PathB; any two sets span ~9-10 m (vegetable-garden crossing, creek ~9 m)'}
     finish(pid, P, d, parts, mat, 1600 * P['n'], 2048, cols, info,
-           [Q.socket('Socket_PathA', (pts[0][0] + off - .5, 0, 0)), Q.socket('Socket_PathB', (pts[-1][0] + off + .5, 0, 0))])
+           [Q.socket('Socket_PathA', (pts[0][0] + off - hs, 0, 0)), Q.socket('Socket_PathB', (pts[-1][0] + off + hs, 0, 0))])
 
 
 def washing(pid, P, d):
@@ -329,9 +332,9 @@ PIECES = {
     'QW01_Single': (bridge, dict(zh='石板小橋 單跨（2.5 m、兩塊長石板並排）', seed=1101, span=2.5)),
     'QW01_Double': (bridge, dict(zh='石板小橋 雙跨（5 m、中間一個石墩）', seed=1117, span=5.0, pier=True)),
     'QW01_Broken': (bridge, dict(zh='石板小橋 斷了一塊（一塊石板從中間斷開往下歪）', seed=1129, span=2.5, broken=True)),
-    'QW02_Set_A': (stepping, dict(zh='溪中踏腳石 A（7 塊、直直過溪）', seed=1201, n=7)),
-    'QW02_Set_B': (stepping, dict(zh='溪中踏腳石 B（8 塊、微微彎）', seed=1217, n=8, curve=.35)),
-    'QW02_Set_C': (stepping, dict(zh='溪中踏腳石 C（9 塊、彎得多）', seed=1229, n=9, curve=-.6)),
+    'QW02_Set_A': (stepping, dict(zh='溪中踏腳石 A（4 塊、直、約 4.6 m，可與 B/C 接成一條）', seed=1201, n=4)),
+    'QW02_Set_B': (stepping, dict(zh='溪中踏腳石 B（4 塊、微微彎、約 4.6 m）', seed=1217, n=4, curve=.3)),
+    'QW02_Set_C': (stepping, dict(zh='溪中踏腳石 C（5 塊、彎得多、約 5.7 m）', seed=1229, n=5, curve=-.45)),
     'QW03_Straight': (washing, dict(zh='洗衣石埠 直下（四級石階正對溪、旁邊搗衣石板）', seed=1301, W=1.8)),
     'QW03_Side': (washing, dict(zh='洗衣石埠 側下（石階順著岸邊往下、搗衣石板在末端）', seed=1319, W=1.6, side=True)),
     'QW03_Mallet_A': (mallet, dict(zh='洗衣棒槌 A（扁長板頭）', seed=1331, L=.5, bw=.085)),

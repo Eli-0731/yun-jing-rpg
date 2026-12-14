@@ -1,12 +1,13 @@
 {
-  "name_zh": "溪中踏腳石 C（9 塊、彎得多）",
+  "name_zh": "溪中踏腳石 C（5 塊、彎得多、約 5.7 m）",
   "slot": "A1_QingxiCreek_SteppingStones",
-  "stones": 9,
+  "stones": 5,
   "step_m": "gaps 0.28-0.38 m between 0.68-0.95 m stones",
   "size_m": {
-    "length": 9.41
+    "length": 5.64
   },
   "orientation": "crosses along X",
+  "chain": "v002c: put the next set's Socket_PathA on this set's Socket_PathB; any two sets span ~9-10 m (vegetable-garden crossing, creek ~9 m)",
   "package": "docs/execution/2026-12-12/A-104h-creek-stonework.md",
   "texture_resolution_px": {
     "QW02_Set_C_Albedo.png": [
@@ -37,15 +38,15 @@
   "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 2880,
+      "triangles": 1600,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 1440,
+      "triangles": 800,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 432,
+      "triangles": 240,
       "materials": 1
     }
   },
@@ -55,14 +56,10 @@
       "QW02_Set_C_Collision_1",
       "QW02_Set_C_Collision_2",
       "QW02_Set_C_Collision_3",
-      "QW02_Set_C_Collision_4",
-      "QW02_Set_C_Collision_5",
-      "QW02_Set_C_Collision_6",
-      "QW02_Set_C_Collision_7",
-      "QW02_Set_C_Collision_8"
+      "QW02_Set_C_Collision_4"
     ],
     "type": "convex MeshCollider",
-    "triangles": 360
+    "triangles": 200
   },
   "sockets": [
     "Socket_PathA",
