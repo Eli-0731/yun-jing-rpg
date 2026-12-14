@@ -1,6 +1,6 @@
 # QW07 stone roller, QW08 stone trough (A, Johnnnny0823) - docs/execution/2026-12-12/A-104h-creek-stonework.md batch 3.
 #   QW07: stone drum 0.7 m long, 0.4 m diameter, straight chiselled grooves along its length. Framed (two old timber uprights on sole
-#         plates, cross rail, wooden axle; ring round the axle hole worn black) and Alone (a single roller standing on end against a wall).
+#         plates, cross rail, wooden axle; ring round the axle hole worn black) and Alone (a single roller lying on its side on the ground - v002c review, never upright).
 #   QW08: one block hollowed out, 1.5 x 0.5 x 0.5 m; inner walls with a scale line and green below it; rim worn round.
 #         Full (sample), Cracked (a crack across one wall, the ground under it wet), Spout (a notch cut in one end to let water out).
 #   blender -b --factory-startup -P build_qw78.py -- <kit> <common> <out> [ID ...] [--force] [--cfg=json]
@@ -89,10 +89,10 @@ def roller(pid, P, d):
         parts = [bake_group([st], pid, 'Stone', 1024, 4000, d, P['seed']), bake_group(wood, pid, 'Wood', 1024, 2500, d, P['seed'])]
         size = {'roller_length': RL, 'roller_diameter': 2 * RR, 'frame_length': round(2 * px + .3, 2), 'frame_height': .96, 'axle_z': hz}
     else:
-        place(st, (0, 0, .35), (rr.uniform(-.06, .06), math.radians(P.get('lean', 8)), 0))      # standing on end, leaning back against a wall at +X
+        place(st, (0, 0, .2 - .012), (rr.uniform(-.3, .3), math.pi / 2, rr.uniform(-.08, .08)))  # v002c review: lying on its side, axis along X, sunk a little into the ground
         col = Q.collision([st], pid, faces=60)
         parts = [bake_group([st], pid, 'Stone', 1024, 4000, d, P['seed'])]
-        size = {'roller_length': .7, 'roller_diameter': .4, 'leans_towards': '+X (put a wall there)'}
+        size = {'roller_length': .7, 'roller_diameter': .4, 'axis': 'X, lying on the ground'}
     o = Q.join(parts, pid); Ls = Q.lods(o, pid)
     Q.export(d, pid, {'name_zh': P['zh'], 'package': PKG, 'slot': 'A1_QingxiVillage_ThreshingFloor', 'size_m': size,
                       'materials': ['Stone', 'Wood'] if P.get('framed') else ['Stone'],
@@ -184,7 +184,7 @@ def trough(pid, P, d):
 
 PIECES = {
     'QW07_Framed': (roller, dict(zh='石滾（裝在兩根舊木頭的木框裡、木軸）', seed=7011, framed=True)),
-    'QW07_Alone': (roller, dict(zh='石滾 單獨一顆（立著靠牆）', seed=7027)),
+    'QW07_Alone': (roller, dict(zh='石滾 單獨一顆（橫躺在曬穀場地上，不是直立）', seed=7027)),
     'QW08_Full': (trough, dict(zh='石水槽 完整（1.5 m）', seed=8011)),
     'QW08_Cracked': (trough, dict(zh='石水槽 裂一道縫（縫下地面濕）', seed=8027, crack=True, L=1.4)),
     'QW08_Spout': (trough, dict(zh='石水槽 一端有出水口（1.7 m）', seed=8039, spout=True, L=1.7)),

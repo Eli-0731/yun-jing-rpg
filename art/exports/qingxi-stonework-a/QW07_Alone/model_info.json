@@ -1,11 +1,11 @@
 {
-  "name_zh": "石滾 單獨一顆（立著靠牆）",
+  "name_zh": "石滾 單獨一顆（橫躺在曬穀場地上，不是直立）",
   "package": "docs/execution/2026-12-12/A-104h-creek-stonework.md",
   "slot": "A1_QingxiVillage_ThreshingFloor",
   "size_m": {
     "roller_length": 0.7,
     "roller_diameter": 0.4,
-    "leans_towards": "+X (put a wall there)"
+    "axis": "X, lying on the ground"
   },
   "materials": [
     "Stone"
