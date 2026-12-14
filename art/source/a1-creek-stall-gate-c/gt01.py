@@ -17,7 +17,8 @@ GT01_01 follows the three-view (left leaf shut, right leaf half open); GT01_02 b
 leaf, grass on the ridge, both ajar); GT01_04 like concept 6: strings of chillies and corn hung from the head beam, left leaf open.
 Materials: vh_wood timber (the VH family), cr_mats stone, the VL tiles and ridge tile, vl_mats iron; one 2048 atlas plus the tiles.
 """
-import math, random
+import math, random, zlib
+import bpy
 from mathutils import Vector, Matrix
 from ti_core import S, box, cyl, torus, socket, extrude_profile, xf, T, RZ, mesh, tube, lathe
 from cr_parts import rbox, between
@@ -46,7 +47,8 @@ LEAF_T = .045
 WALL_X = 1.45                      # wall stubs end here (R01 joins on)
 WALL_T, WALL_H = .62, .95
 V = {}
-VAR = {1: dict(ang=(0., -62.), old=False, hang=False), 2: dict(ang=(0., 0.), old=False, hang=False),
+WALL_X_R2 = 2.0                    # r2 (12-13, #165): the stubs run 1 m out from the posts like concept 6
+VAR = {1: dict(ang=(0., -62.), old=False, hang=False, r2=True), 2: dict(ang=(0., 0.), old=False, hang=False),
        3: dict(ang=(12., -24.), old=True, hang=False), 4: dict(ang=(80., -78.), old=False, hang=True)}
 
 
@@ -63,6 +65,30 @@ def palette():
     for i, m in enumerate(P['stone']): photo_stone(m, 'Rock001', .55, contrast=1.25, bump=.5, bump_dist=.004, seed=(i * 3.7, 0., 0.))
     photo_stone(P['base'], 'Rock001', .5, contrast=1.2, bump=.45, bump_dist=.003)
     P['core'] = tm.plain('Wall_Core', (.05, .045, .038), rough=.95, noise=.3)
+    if V.get('r2'):
+        P['stone'] = [cm.stone(f'Wall_Stone_R2_{i}', light=l, dark=d, ochre=(.2, .19, .15), moss=m, lichen=.7, crack=.5)
+                      for i, (l, d, m) in enumerate((((.2, .19, .17), (.085, .08, .07), 1.7), ((.17, .16, .145), (.07, .066, .058), 2.0)))]
+        for i, m in enumerate(P['stone']): photo_stone(m, 'Rock001', .55, contrast=1.25, bump=.5, bump_dist=.004, seed=(i * 3.7, 0., 0.))
+        P['core'] = tm.plain('Wall_Earth_Joint', (.078,.066,.048), rough=.98, noise=.55)
+        photo_stone(P['core'], 'Ground103', .42, contrast=1.25, sat=.12, rough=.5, bump=.65, bump_dist=.004)
+        P['plaster'] = vl_mats.plaster('Wall_Lime', peel=0., grime=1.3, moss=.9, damp=2.0, tone=.6, cracks=1.3, blacken=.35)
+        photo_stone(P['plaster'], 'Plaster007', 1.6, contrast=.8, sat=0., rough=.4, bump=.4, bump_dist=.003)
+        lime_runs(P['plaster'])
+        # Lime remnants caught in the pores around the surviving coat.
+        for mat in P['stone']:
+            g = tm.G(mat)
+            ci = g.n['OUT_COLOR'].inputs[0]
+            pos = g.geo('Position')
+            sep = g.node('ShaderNodeSeparateXYZ')
+            g.link(pos,sep.inputs[0])
+            x,y,z = sep.outputs[:3]
+            zone = g.math('MULTIPLY',g.maprange(x,-1.98,-1.63),g.maprange(x,-.99,-1.05))
+            zone = g.math('MULTIPLY',zone,g.maprange(g.math('ABSOLUTE',y),.24,.29))
+            zone = g.math('MULTIPLY',zone,g.maprange(z,.15,.43))
+            zone = g.math('MULTIPLY',zone,g.maprange(z,.87,.77))
+            fleck = g.math('ADD',g.noise(pos,13.,4,.6),g.math('MULTIPLY',g.noise(pos,80.,3,.6),.6))
+            patina = g.math('MULTIPLY',zone,g.maprange(fleck,.68,.98))
+            g.link(g.mix(patina,ci.links[0].from_socket,(.29,.263,.214)),ci)
     P['roof'] = RF.roof_material()
     P['tile'] = cm.tile('Ridge_Tile', base=(.06, .058, .054), light=(.13, .125, .115), moss=1.)
     P['iron'] = vl_mats.iron('Nail_Iron')
@@ -243,13 +269,19 @@ def leaf(P, R, sx, gone=()):
     V.setdefault('hinge', {})[grp] = (hx - sx * .03, HINGE_Y, 0.)
 
 
+def wall_x():
+    return WALL_X_R2 if V.get('r2') else WALL_X
+
+
 def walls(P, R):
-    """Dry-laid stub walls from the posts out to x = +-WALL_X: a hidden core and coursed rough stones on both faces and the top."""
+    """Dry-laid stub walls from the posts out to x = +-WALL_X: a hidden core and coursed rough stones on both faces and the top.
+    r2: 1 m long; a lime skin with real thickness on both faces, fallen away as ct_mats / #167 _loss do it (left wall: a ragged band over
+    the foot, the ends, under the cap, a few spalls; right wall: mostly gone, the dry stone shows, like concept 6); more moss on the cap."""
     for sx in (-1, 1):
-        x0, x1 = sx * (PX + POST / 2 + .005), sx * WALL_X
+        x0, x1 = sx * (PX + POST / 2 + .005), sx * wall_x()
         xa, xb = min(x0, x1), max(x0, x1)
         ca, cb = (xa + .15, xb) if sx < 0 else (xa, xb - .15)          # the core stops short of the outer end (end stones cover it)
-        box(f'Wall_Core_{sx}', ((ca + cb) / 2, 0., WALL_H / 2 - .04), (cb - ca, WALL_T - .14, WALL_H - .1), P['core'], bevel=0., group='Stone', uvw=.2)
+        box(f'Wall_Core_{sx}', ((ca + cb) / 2, 0., WALL_H / 2 - .04), (cb - ca, WALL_T - (.088 if V.get("r2") else .14), WALL_H - .1), P['core'], bevel=0., group='Stone', uvw=.2)
         z = 0.; course = 0
         while z < WALL_H - .12:
             h = R.uniform(.15, .27) if z + .3 < WALL_H - .12 else WALL_H - .12 - z
@@ -276,12 +308,190 @@ def walls(P, R):
             rbox('Wall_Cap', (x + L / 2, R.uniform(-.02, .02), WALL_H - .06), (L - .01, WALL_T - .02, .12), R.choice(P['stone']), r=.03, amp=.012, chips=3,
                  hew=4, seed=R.randrange(9999), group='Stone', div=.05, flat=('x' if abs(x - xa) < 1e-6 and sx < 0 else '') + ('X' if abs(x + L - xb) < 1e-6 and sx > 0 else ''))
             x += L
-        for k in range(3):
-            FP.moss_patch('Wall_Moss', ((xa + xb) / 2 + R.uniform(-.15, .15), R.uniform(-.2, .2), WALL_H + .005), (0, 0, 1), .07, P['moss'],
-                          seed=R.randrange(99), detail=1)
+        for k in range(9 if V.get('r2') else 3):
+            FP.moss_patch('Wall_Moss', (R.uniform(xa + .08, xb - .08) if V.get('r2') else (xa + xb) / 2 + R.uniform(-.15, .15), R.uniform(-.22, .22), WALL_H + .005),
+                          (0, 0, 1), .09 if V.get('r2') else .07, P['moss'], seed=R.randrange(99), detail=1)
+        if V.get('r2') and sx < 0:      # concept 6: the left stub is limed, the right one bare dry stone
+            for face in (-1, 1):
+                plaster_skin(P, R, sx, face, xa, xb)
         for k in range(4):
             FP.grass_tuft('Wall_Grass', (R.uniform(xa + .1, xb - .1), R.choice((-1, 1)) * (WALL_T / 2 + .03), 0.), R.randint(4, 7), R.uniform(.12, .25), P['grass'], R,
                           lean=.35, detail=1, spread=.03)
+
+
+def lime_runs(m):
+    """r3 (#165): rain runs down the lime from under the cap stones, and splash/green algae up from the ground (vl_mats.plaster puts its
+    runs at 2-3.3 m, house-eave height; this stub is under 1 m). Spliced in front of the Base Color input."""
+    nt = m.node_tree; N, L = nt.nodes, nt.links
+    ci = N['OUT_COLOR'].inputs[0]                     # the kit's colour output (bake and shading both read it)
+    src = ci.links[0].from_socket
+    tc = N.new('ShaderNodeTexCoord'); sp = N.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['Object'], sp.inputs[0])
+    def nz(scale, stretch, det=3):
+        mp = N.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = stretch; L.new(tc.outputs['Object'], mp.inputs['Vector'])
+        t = N.new('ShaderNodeTexNoise'); t.inputs['Scale'].default_value = scale; t.inputs['Detail'].default_value = det
+        L.new(mp.outputs[0], t.inputs['Vector']); return t.outputs['Fac']
+    def mr(v, a, b):
+        r = N.new('ShaderNodeMapRange'); r.interpolation_type = 'SMOOTHSTEP'
+        r.inputs['From Min'].default_value, r.inputs['From Max'].default_value = a, b
+        L.new(v, r.inputs['Value']); return r.outputs[0]
+    def mul(a, b):
+        q = N.new('ShaderNodeMath'); q.operation = 'MULTIPLY'
+        for i, v in enumerate((a, b)):
+            if isinstance(v, float): q.inputs[i].default_value = v
+            else: L.new(v, q.inputs[i])
+        return q.outputs[0]
+    def mix(f, a, col):
+        x = N.new('ShaderNodeMixRGB'); L.new(f, x.inputs[0]); L.new(a, x.inputs[1]); x.inputs[2].default_value = (*col, 1)
+        return x.outputs[0]
+    old = N.new('ShaderNodeMixRGB'); old.blend_type = 'MULTIPLY'; old.inputs[0].default_value = 1.
+    L.new(src, old.inputs[1]); old.inputs[2].default_value = (.6, .58, .53, 1)                    # an outdoor lime coat years old: grey-ochre, not cream (r3b: paler than the stone, as concept 6; r3's .36 read as a dark slab)
+    tint = mix(mr(nz(1.8, (1., 1., 1.), 4), .4, .7), old.outputs[0], (.40, .375, .31))
+    runs = mul(mr(nz(3.0, (9., 9., .55)), .5, .66), mr(sp.outputs['Z'], .35, .82))           # longer and darker near the cap
+    c = mix(mul(runs, .5), tint, (.24, .215, .16))
+    splash = mul(mr(sp.outputs['Z'], .55, .18), mr(nz(5., (1., 1., 1.), 5), .35, .62))          # mud splash and algae over the foot band
+    c = mix(mul(splash, .5), c, (.12, .13, .07))
+    # r3b: the coat read as a smooth sheet. Coarse sand in the lime (fine grain), trowel blotches, a lighter fresh break on the broken
+    # rim (convex: Pointiness) and dirt caught in the hollows next to it
+    def mulc(f, a, col):
+        x = N.new('ShaderNodeMixRGB'); x.blend_type = 'MULTIPLY'; L.new(f, x.inputs[0]); L.new(a, x.inputs[1]); x.inputs[2].default_value = (*col, 1)
+        return x.outputs[0]
+    grain = nz(55., (1., 1., 1.), 2)
+    c = mulc(mul(mr(grain, .35, .65), .35), c, (.72, .70, .66))
+    c = mulc(mul(mr(nz(7., (1., 1., 1.), 4), .45, .7), .45), c, (.78, .75, .68))
+    geo = N.new('ShaderNodeNewGeometry')
+    c = mix(mul(mr(geo.outputs['Pointiness'], .565, .63), .4), c, (.58, .56, .51))
+    c = mulc(mul(mr(geo.outputs['Pointiness'], .48, .43), .6), c, (.45, .42, .37))
+    # Salt blooms and worn sand in the splash zone. Keep the cap runoff vertical.
+    bed = mul(mr(sp.outputs['Z'], .64,.22),mr(nz(8.,(1.,1.,1.)),.28,.6))
+    c = mulc(bed,c,(.54,.49,.37))
+    c = mulc(mr(nz(178., (1.,1.,1.), 3), .43,.68),c,(.81,.78,.74))
+    c = mulc(mul(runs, .65),c,(.49,.45,.36))
+    L.new(c, ci)
+
+
+def plaster_skin(P, R, sx, face, xa, xb, heavy=False, cell=.013, thick=.008):
+    """A lime skin on one face of a stub wall (face -1 lane, +1 yard): a grid of cells over the face, minus where it has fallen (the band
+    over the foot, high in some stretches and nearly nothing in others; strips at both ends; a little under the cap; hand-sized spalls,
+    fewer higher up). Only the biggest connected piece is kept (no floating flakes); the broken edge is smoothed along itself and chipped,
+    then the skin gets its thickness. heavy: the right wall, most of it gone."""
+    from mathutils import noise
+    sd = R.uniform(0, 50)
+    def n(a, b, f): return noise.noise(Vector((a * f + sd, sd * .7 + face * 3.1, b * f + sd * .3)))
+    zb, zt = .16, WALL_H - .118
+    nx = max(4, round((xb - xa) / cell)); nz = max(4, round((zt - zb) / cell)); dx = (xb - xa) / nx; dz = (zt - zb) / nz
+
+    dg0 = bpy.context.evaluated_depsgraph_get(); scn0 = bpy.context.scene
+    yo0 = face * (WALL_T / 2 + .25)
+    hits = {}
+    def stone_at(u, z):
+        """The stone under (u, z) on this face, or None in a joint (the ray reaches the hidden core)."""
+        key = (round(u, 4), round(z, 4))
+        if key not in hits:
+            hit, loc, nrm, fi, ob, mx = scn0.ray_cast(dg0, Vector((u, yo0, z)), Vector((0., -face, 0.)), distance=.5)
+            hits[key] = ob.name if hit and ob is not None and 'Stone' in ob.name else None
+        return hits[key]
+    gone = {}
+    def stone_gone(name, u, z):
+        """r3b: on rubble the coat comes off a stone at a time (it lets go where the stone face is smooth and the joint behind it crumbles),
+        so most of the edge of the coat runs along joints, stepping round whole stones. More stones lost low down (splash, damp) and
+        towards the weathered outer end."""
+        if name not in gone:
+            rr = random.Random(zlib.crc32(f'{name}|{face}|{sd:.3f}'.encode()))
+            de = (u - xa) if sx < 0 else (xb - u)
+            zr = z - zb
+            p = (.85 if heavy else .07) + .45 * max(0., 1. - zr / .3) + .24 * max(0., 1. - de / .4) - .08 * min(1., zr / .6)
+            gone[name] = rr.random() < p
+        return gone[name]
+
+    def lost(u, z):
+        zr = z - zb
+        de = (u - xa) if sx < 0 else (xb - u)
+        dp = (xb - u) if sx < 0 else (u - xa)
+        # Protected under the cap and against the gatepost. Let this edge meet the masonry.
+        if dp < .095 + .045*n(u,z,8.) and .35 < z < zt-.017: return False
+        if zt-z < .014 + .033*max(0.,n(u,z,8.)+.12): return True
+        st = stone_at(u, z)
+        if st is not None:
+            if stone_gone(st, u, z): return True
+        else:                       # a joint: the coat bridging it goes when the stones on both sides of it went
+            nb_ = [stone_at(u + ox, z + oz) for ox, oz in ((.035, 0), (-.035, 0), (0, .035), (0, -.035))]
+            nb_ = [q for q in nb_ if q is not None]
+            if nb_ and sum(stone_gone(q, u, z) for q in nb_) * 2 > len(nb_): return True
+        # the break does not always stop at a joint: a few ragged bites across stones, and the old foot band in places
+        bite = n(u, z, 3.1) + .4 * n(u, z, 7.5) + .18 * n(u, z, 17.) + .08 * n(u, z, 37.)
+        # Break through near wet masonry joints, preserving the dry centre.
+        rim = min(de,dp,zt-z,zr)
+        # Damp advances higher from the exposed end and follows crumbling bedding.
+        rag = .037*n(u,z,12.) + .019*n(u,z,25.) + .011*n(u,z,49.)
+        if zr < .075 + .37*max(0.,1.-de/.81) + .18*n(u,z,3.) + rag: return True
+        if zt-z < .012 + .041*n(u,z,4.) + rag: return True
+        if de < .053 + .13*n(u,z,5.) + rag: return True
+        if bite > .49 - .18 * max(0,1-rim/.16): return True
+        if st is None and bite > .19: return True
+        if zr < max(0., .071 + .21 * n(u, 0., 2.2)) + .02 * n(u, z, 13.): return True
+        if de < .062 + .19 * max(0., n(0., z, 2.5) + .05) + .02 * n(u, z, 14.) + .01 * n(u, z, 31.): return True
+        if dp < .007 + .024 * max(0., n(.3, z, 2.1)) + .008 * n(u, z, 22.): return True
+        if zt - z < .013 + .078 * max(0., n(u, .7, 2.)) + .012 * n(u, z, 18.): return True
+        sp = n(u, z, 8.) + .45 * n(u, z, 19.) + .2 * n(u, z, 41.)
+        return sp > (.3 if heavy else .44) + .22 * min(1., zr / .8)
+    K = {(i, k) for i in range(nx) for k in range(nz) if not lost(xa + (i + .5) * dx, zb + (k + .5) * dz)}
+    n4 = lambda i, k: sum(q in K for q in ((i - 1, k), (i + 1, k), (i, k - 1), (i, k + 1)))
+    for _ in range(3):
+        K = (K - {c for c in K if n4(*c) <= 1}) | {(i, k) for i in range(nx) for k in range(nz) if (i, k) not in K and n4(i, k) >= 3}
+    for _ in range(4):      # no bow-tie corners
+        add = {(i + di, k) for (i, k) in K for di in (-1, 1) if (i + di, k + 1) in K and (i + di, k) not in K and (i, k + 1) not in K}
+        if not add: break
+        K |= add
+    left, comps = set(K), []
+    while left:
+        c0 = left.pop(); comp, st = {c0}, [c0]
+        while st:
+            i, k = st.pop()
+            for q in ((i - 1, k), (i + 1, k), (i, k - 1), (i, k + 1)):
+                if q in left: left.discard(q); comp.add(q); st.append(q)
+        comps.append(comp)
+    if not comps: return
+    K = max(comps, key=len)
+    if len(K) < 12: return
+    y0 = face * (WALL_T / 2 - .004)             # r3: the back sits a little inside the stone heads, so the lumps show through a thin coat
+    idx, Vv = {}, []
+    def vid(i, k):
+        if (i, k) not in idx: idx[(i, k)] = len(Vv); Vv.append([xa + i * dx, y0, zb + k * dz])
+        return idx[(i, k)]
+    F = [(vid(i, k), vid(i + 1, k), vid(i + 1, k + 1), vid(i, k + 1)) if face < 0 else (vid(i, k), vid(i, k + 1), vid(i + 1, k + 1), vid(i + 1, k)) for i, k in K]
+    from collections import defaultdict
+    cnt = defaultdict(int)
+    for f in F:
+        for a, b in zip(f, f[1:] + f[:1]): cnt[tuple(sorted((a, b)))] += 1
+    nb = defaultdict(list)
+    for (a, b), c in cnt.items():
+        if c == 1: nb[a].append(b); nb[b].append(a)
+    free = [v for v, L in nb.items() if len(L) == 2 and xa + 1e-4 < Vv[v][0] < xb - 1e-4 and zb + 1e-4 < Vv[v][2] < zt - 1e-4]
+    for _ in range(1):          # r3b: one pass (two rounded the stepped joint edges into a melted outline)
+        new = {v: ((Vv[v][0] * 2 + Vv[nb[v][0]][0] + Vv[nb[v][1]][0]) / 4, (Vv[v][2] * 2 + Vv[nb[v][0]][2] + Vv[nb[v][1]][2]) / 4) for v in free}
+        for v, (x, z) in new.items(): Vv[v][0], Vv[v][2] = x, z
+    for v in free:
+        x, z = Vv[v][0], Vv[v][2]
+        Vv[v][0] += max(-dx * .4, min(dx * .4, .016 * noise.noise(Vector((x * 14, sd, z * 14)))))
+        Vv[v][2] += max(-dz * .4, min(dz * .4, .016 * noise.noise(Vector((z * 14, sd + 3, x * 14)))))
+    # r3: lime over rubble follows the stones. Each vertex is laid on the stone face found by a ray from outside (a few samples round
+    # it: the coat bridges narrow joints but sinks a little into them), mostly a trowelled plane (30 % stone): r3 test at 100 % read as rows of cushions. r2 laid it on a
+    # flat plane in front of the stones: it read as a board stuck on the wall.
+    dg = bpy.context.evaluated_depsgraph_get(); scn = bpy.context.scene
+    yo = face * (WALL_T / 2 + .25)
+    def surf(x, z):
+        hit, loc, *_ = scn.ray_cast(dg, Vector((x, yo, z)), Vector((0., -face, 0.)), distance=.5)
+        return loc.y if hit else face * (WALL_T / 2 - .03)
+    for v in Vv:
+        ss = [surf(v[0] + ox, v[2] + oz) for ox, oz in ((0, 0), (.045, 0), (-.045, 0), (0, .045), (0, -.045), (.03, .03), (-.03, .03), (.03, -.03), (-.03, -.03))]
+        top = max(ss) if face > 0 else min(ss)             # the outermost stone face nearby
+        mean = sum(ss) / len(ss)
+        # r3b: 76 % stone, averaged over 4.5 cm (the courses show through the coat without the cushion look of r3's 100 %)
+        v[1] = .24 * face * (WALL_T / 2 + .008) + .76 * (.30 * top + .70 * mean) + face * .003 \
+            + face * (.007 * noise.noise(Vector((v[0] * 3.2, sd + 5, v[2] * 3.2))) + .002 + .006 * noise.noise(Vector((v[0] * 11, sd, v[2] * 11)))
+                                                + .0012 * noise.noise(Vector((v[0] * 30, sd, v[2] * 30))))
+    o = mesh('Wall_Plaster', [tuple(v) for v in Vv], F, P['plaster'], smooth=True, solid=thick, group='Stone')
+    es = o.modifiers.new('BrokenEdge', 'EDGE_SPLIT'); es.split_angle = math.radians(42); es.use_edge_sharp = False   # r3b: square broken rim
 
 
 def hangings(P, R):
@@ -325,9 +535,17 @@ def collision():
     for sx in (-1, 1):
         prism(sx * PX - .17, sx * PX + .17, -.17, .17, 0., ARM_Z0)
         a, b = sorted((sx * (PX + POST / 2), sx * WALL_X))
+        a, b = sorted((sx * (PX + POST / 2), sx * wall_x()))
         prism(a, b, -WALL_T / 2, WALL_T / 2, 0., WALL_H)
     prism(-PX - .2, PX + .2, -Y_E, Y_E, HEAD_Z0, V.get('top', 2.6))
     return Vv, F
+
+
+def palette_for(var):
+    def pal():
+        V.clear(); V['var'] = var; V.update(VAR[var])
+        return palette()
+    return pal
 
 
 def build_for(var):
@@ -338,8 +556,8 @@ def build_for(var):
         leaf(P, R, -1, gone=(2,) if V['old'] else ()); leaf(P, R, 1)
         walls(P, R)
         if V['hang']: hangings(P, R)
-        socket('Socket_Wall_L', (-WALL_X, 0., 0.), rot=(0, 0, math.pi))
-        socket('Socket_Wall_R', (WALL_X, 0., 0.))
+        socket('Socket_Wall_L', (-wall_x(), 0., 0.), rot=(0, 0, math.pi))
+        socket('Socket_Wall_R', (wall_x(), 0., 0.))
         socket('Socket_Lane', (0., -.6, 0.), rot=(0, 0, math.pi))
         socket('Socket_Yard', (0., .9, 0.))
         S['collision_mesh'] = collision()
@@ -371,8 +589,8 @@ def checks(aid, check, cfg):
     leaves = [g for g in ('DoorL', 'DoorR') if g in S['lods'][0]]
     check('leaves_separate_objects_on_hinges', len(leaves) == 2 and all(abs(S['lods'][0][g].location.z) < 1e-6 and abs(abs(S['lods'][0][g].location.x) - (OPEN / 2 - .036)) < .01
                                                                     for g in leaves), {g: [round(v, 4) for v in S['lods'][0][g].location] for g in leaves})
-    check('wall_ends_at_r01_interface', abs(lo.x + WALL_X) < .03 and abs(hi.x - WALL_X) < .03, {'min_x': round(lo.x, 3), 'max_x': round(hi.x, 3), 'wall_x': WALL_X})
-    return {'opening_m': OPEN, 'wall_end_x_m': WALL_X, 'wall_section_m': [WALL_T, WALL_H]}
+    check('wall_ends_at_r01_interface', abs(lo.x + wall_x()) < .03 and abs(hi.x - wall_x()) < .03, {'min_x': round(lo.x, 3), 'max_x': round(hi.x, 3), 'wall_x': wall_x()})
+    return {'opening_m': OPEN, 'wall_end_x_m': wall_x(), 'wall_section_m': [WALL_T, WALL_H]}
 
 
 NOTES = {
@@ -395,4 +613,8 @@ def register(ASSETS):
     names = {1: 'GT01_01_YardGate', 2: 'GT01_02_YardGateShut', 3: 'GT01_03_YardGateOld', 4: 'GT01_04_YardGateHung'}
     zh = {1: '院門', 2: '院門（兩扇關）', 3: '院門（舊）', 4: '院門（掛辣椒玉米）'}
     for k, aid in names.items():
-        ASSETS[aid] = dict(common, zh=zh[k], build=build_for(k), note=NOTES[k])
+        ASSETS[aid] = dict(common, zh=zh[k], build=build_for(k), palette=palette_for(k), note=NOTES[k])
+    # r2 (12-13, #165): GT01_01 first, a new version; the stub walls run 1 m out (to x = +-2.0)
+    ASSETS['GT01_01_YardGate'].update(ver='v002', limit=(4.1, 1.6, 2.7), box=((-2.03, -.9, 0.), (2.03, .95, 2.68)),
+                                      note=NOTES[1].replace('兩側各一段 0.45 m 乾砌石牆', '兩側各一段 1 m 石牆（v002，#165 審查）') +
+                                      ' v002：灰泥厚 8 mm，石縫填土，殘灰沿裂面留在左牆；兩側石牆延長到 1 m（0.62 m 厚，和 R01 一樣）；照概念圖 6，左牆兩面抹一層有厚度的石灰，掉在牆腳一條參差的帶子、外端一條和幾個手掌大的小崩點，右牆是乾砌石；牆頭苔加多。')

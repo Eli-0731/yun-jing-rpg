@@ -6,21 +6,27 @@
       "pass": true,
       "detail": {
         "min": [
-          -1.31,
-          -0.6,
+          -2.0187,
+          -1.3248,
           0.0
         ],
         "max": [
-          1.2949,
-          0.5202,
+          1.9444,
+          0.5358,
           1.995
         ],
-        "limit_m": [
-          2.62,
-          1.2,
-          2.05
-        ],
-        "note": "footprint centred on the origin; height includes grass on the tread"
+        "box_m": [
+          [
+            -2.05,
+            -1.42,
+            0.0
+          ],
+          [
+            2.05,
+            0.62,
+            2.05
+          ]
+        ]
       }
     },
     {
@@ -29,7 +35,7 @@
       "detail": {
         "min_z": 0.0,
         "design_min_z": 0.0,
-        "largest_clamp_m": 0.02428
+        "largest_clamp_m": 0.01006
       }
     },
     {
@@ -37,22 +43,23 @@
       "pass": true,
       "detail": {
         "dims_m": [
-          2.605,
-          1.12,
+          3.963,
+          1.861,
           1.995
         ],
         "design_m": [
           2.5,
           1.0,
           2.0
-        ]
+        ],
+        "note": "rack 2.5 x 1 x 2 m; ground baskets and a sack round it"
       }
     },
     {
       "check": "hanging_goods_clear_of_shelf",
       "pass": true,
       "detail": {
-        "lowest_hanging_m": 1.165,
+        "lowest_hanging_m": 1.138,
         "shelf_top_m": 0.8
       }
     },
@@ -61,22 +68,22 @@
       "pass": true,
       "detail": {
         "triangles": {
-          "LOD0": 110452,
-          "LOD1": 55226,
-          "LOD2": 16566
+          "LOD0": 189036,
+          "LOD1": 94517,
+          "LOD2": 28354
         },
         "LOD1": 0.5,
         "LOD2": 0.15,
         "per_group": {
           "Wood": {
-            "LOD0": 68004,
-            "LOD1": 34002,
-            "LOD2": 10200
+            "LOD0": 135116,
+            "LOD1": 67557,
+            "LOD2": 20266
           },
           "Detail_Small": {
-            "LOD0": 42448,
-            "LOD1": 21224,
-            "LOD2": 6366
+            "LOD0": 53920,
+            "LOD1": 26960,
+            "LOD2": 8088
           }
         }
       }
@@ -86,13 +93,13 @@
       "pass": true,
       "detail": {
         "fbx_lod0_dims_m": [
-          2.6049,
-          1.1202,
+          3.963,
+          1.8606,
           1.995
         ],
         "blend_dims_m": [
-          2.6049,
-          1.1202,
+          3.963,
+          1.8606,
           1.995
         ],
         "tolerance_m": 0.02,
@@ -140,7 +147,7 @@
       "check": "glb_written",
       "pass": true,
       "detail": {
-        "bytes": 9001940
+        "bytes": 18174340
       }
     },
     {
@@ -150,7 +157,7 @@
     }
   ],
   "all_pass": true,
-  "seconds": 668,
+  "seconds": 2523,
   "not_checked": [
     "in-engine lighting and walking (see the Unity report)",
     "mobile frame rate (not measured)"

@@ -1,28 +1,28 @@
 {
   "asset": "GT01_01_YardGate",
-  "version": "v001",
+  "version": "v002",
   "minTier": "standard",
   "detailObjects": [
     "GT01_01_YardGate_Detail_Small"
   ],
   "name_zh": "院門",
   "slot": "A1_QingxiVillage_YardGate",
-  "note": "院門（照三視圖 GT01-cand-2）：淨寬 1.6 m、總高約 2.6 m。兩根 0.2 m 方木柱立在石礎上，門楣下兩個雀替，柱頂挑頭托前後簷檁，短瓜柱托脊檁；上面一道小雙坡瓦簷（VL 筒瓦板瓦、望板、椽頭、博風板、瓦當、低正脊加圓脊瓦、兩端微翹）。兩扇直拼舊木門（四片板、兩道橫帶、斜撐、鐵門環），左扇關、右扇半開往院內；石門檻。兩側各一段 0.45 m 乾砌石牆（0.62 m 厚、0.95 m 高，和 R01 一樣），端面接 R01。",
+  "note": "院門（照三視圖 GT01-cand-2）：淨寬 1.6 m、總高約 2.6 m。兩根 0.2 m 方木柱立在石礎上，門楣下兩個雀替，柱頂挑頭托前後簷檁，短瓜柱托脊檁；上面一道小雙坡瓦簷（VL 筒瓦板瓦、望板、椽頭、博風板、瓦當、低正脊加圓脊瓦、兩端微翹）。兩扇直拼舊木門（四片板、兩道橫帶、斜撐、鐵門環），左扇關、右扇半開往院內；石門檻。兩側各一段 1 m 石牆（v002，#165 審查）（0.62 m 厚、0.95 m 高，和 R01 一樣），端面接 R01。 v002：灰泥厚 8 mm，石縫填土，殘灰沿裂面留在左牆；兩側石牆延長到 1 m（0.62 m 厚，和 R01 一樣）；照概念圖 6，左牆兩面抹一層有厚度的石灰，掉在牆腳一條參差的帶子、外端一條和幾個手掌大的小崩點，右牆是乾砌石；牆頭苔加多。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 28758,
+      "triangles": 55262,
       "objects": 4,
       "objects_without_detail": 3,
       "materials": 2
     },
     "LOD1": {
-      "triangles": 14379,
+      "triangles": 27631,
       "objects": 4,
       "objects_without_detail": 3,
       "materials": 2
     },
     "LOD2": {
-      "triangles": 4269,
+      "triangles": 8246,
       "objects": 4,
       "objects_without_detail": 3,
       "materials": 2
@@ -67,39 +67,39 @@
   "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
   "origin": "threshold centre at ground level; the lane side faces -Y; the leaves (DoorL / DoorR objects) have their own origins on the hinge lines",
   "dimensions_m": [
-    2.9,
+    4.0,
     1.622,
     2.5973
   ],
   "bounds_min_m": [
-    -1.45,
+    -2.0,
     -0.811,
     0.0
   ],
   "bounds_max_m": [
-    1.45,
+    2.0,
     0.811,
     2.5973
   ],
   "size_limit_m": [
-    2.95,
+    4.1,
     1.6,
     2.7
   ],
   "pieces": {
     "Main": {
       "dims_m": [
-        2.9,
+        4.0,
         1.622,
         2.5973
       ],
       "min": [
-        -1.45,
+        -2.0,
         -0.811,
         0.0
       ],
       "max": [
-        1.45,
+        2.0,
         0.811,
         2.5973
       ]
@@ -140,27 +140,27 @@
     },
     "Detail_Small": {
       "dims_m": [
-        2.8076,
-        0.8254,
-        0.9582
+        3.8253,
+        0.7899,
+        0.9592
       ],
       "min": [
-        -1.3924,
-        -0.4121,
+        -1.8776,
+        -0.3741,
         0.0
       ],
       "max": [
-        1.4152,
-        0.4133,
-        0.9582
+        1.9477,
+        0.4158,
+        0.9592
       ]
     }
   },
   "lods": {
     "Stone": {
-      "LOD0": 13752,
-      "LOD1": 6876,
-      "LOD2": 2062
+      "LOD0": 38732,
+      "LOD1": 19365,
+      "LOD2": 5809
     },
     "Wood": {
       "LOD0": 5058,
@@ -178,9 +178,9 @@
       "LOD2": 530
     },
     "Detail_Small": {
-      "LOD0": 1044,
-      "LOD1": 521,
-      "LOD2": 155
+      "LOD0": 2568,
+      "LOD1": 1284,
+      "LOD2": 385
     },
     "Roof": {
       "LOD0": 1824,
@@ -189,9 +189,9 @@
     }
   },
   "lod_totals": {
-    "LOD0": 28758,
-    "LOD1": 14379,
-    "LOD2": 4269
+    "LOD0": 55262,
+    "LOD1": 27631,
+    "LOD2": 8246
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -259,12 +259,12 @@
   },
   "sockets_blender_xyz": {
     "Socket_Wall_L": [
-      -1.45,
+      -2.0,
       0.0,
       0.0
     ],
     "Socket_Wall_R": [
-      1.45,
+      2.0,
       0.0,
       0.0
     ],
@@ -286,12 +286,12 @@
       0.0
     ],
     "Socket_Wall_L.001": [
-      -1.45,
+      -2.0,
       0.0,
       0.0
     ],
     "Socket_Wall_R.001": [
-      1.45,
+      2.0,
       0.0,
       0.0
     ],
@@ -321,10 +321,10 @@
     "Socket_Wall_R.001",
     "Socket_Yard.001"
   ],
-  "glb": "GT01_01_YardGate_v001.glb",
+  "glb": "GT01_01_YardGate_v002.glb",
   "interface": {
     "opening_m": 1.6,
-    "wall_end_x_m": 1.45,
+    "wall_end_x_m": 2.0,
     "wall_section_m": [
       0.62,
       0.95
@@ -334,16 +334,16 @@
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 251.2,
-        "median": 253.3,
-        "p90": 257.6,
-        "area_m2": 34.0
+        "p10": 221.3,
+        "median": 223.6,
+        "p90": 227.0,
+        "area_m2": 45.2
       },
       "inside_or_covered": {
-        "p10": 43.6,
-        "median": 113.3,
-        "p90": 197.6,
-        "area_m2": 13.8
+        "p10": 38.6,
+        "median": 100.0,
+        "p90": 174.3,
+        "area_m2": 17.1
       },
       "atlas_px": 2048,
       "style_spec_target": "256 px/m for buildings"
