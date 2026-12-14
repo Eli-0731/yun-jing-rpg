@@ -15,39 +15,39 @@
     3.2002
   ],
   "bounds_min_m": [
-    -0.2508,
+    -0.251,
     -0.2207,
     0.0
   ],
   "bounds_max_m": [
-    0.2513,
+    0.2511,
     0.2225,
     3.2002
   ],
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 8052,
+      "triangles": 9274,
       "objects": 1,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 4026,
+      "triangles": 4636,
       "objects": 1,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 1205,
+      "triangles": 1390,
       "objects": 1,
       "objects_without_detail": 1,
       "materials": 1
     }
   },
   "lod_totals": {
-    "LOD0": 8052,
-    "LOD1": 4026,
-    "LOD2": 1205
+    "LOD0": 9274,
+    "LOD1": 4636,
+    "LOD2": 1390
   },
   "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
   "materials": [

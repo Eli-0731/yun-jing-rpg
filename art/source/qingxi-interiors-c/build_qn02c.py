@@ -17,6 +17,8 @@ import bpy
 import bmesh
 import numpy as np
 from mathutils import Vector, Matrix, Euler, noise
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import qn_oldwood   # r3：家具舊木灰褐底色
 
 ROOT = Path(__file__).resolve().parents[3]
 SOURCE = Path(__file__).resolve().parent
@@ -135,7 +137,7 @@ def _load_wood060(key):
     return im
 
 
-def make_wood_material(name, is_countertop=False, stain=(0.44, 0.275, 0.15)):
+def make_wood_material(name, is_countertop=False, stain=qn_oldwood.COUNTER_FRAME):
     """Wood060 掃描順向木紋 + 三尺度老化 + 稜角磨淺 + 檯面溫潤包漿/底部積塵。
     使用物件上的 'GrainUV' UV 層驅動方向性木紋，烘焙時自動輸出到 'BakeUV'。"""
     m = bpy.data.materials.new(name)
@@ -163,18 +165,19 @@ def make_wood_material(name, is_countertop=False, stain=(0.44, 0.275, 0.15)):
     attr_tv = N.new('ShaderNodeAttribute')
     attr_tv.attribute_name = 'tv'
     tv_tint = _ramp(N, L, attr_tv.outputs['Fac'], [
-        (0.0, (0.80, 0.76, 0.71)),
+        (0.0, (0.78, 0.80, 0.84)),
         (0.5, (1.00, 1.00, 1.00)),
-        (1.0, (1.18, 1.13, 1.05)),
+        (1.0, (1.22, 1.12, 1.00)),
     ])
 
     # 順向程序細木紋 + 細裂紋（沿 GrainUV.U 方向拉長，補強近距離顆粒與纖維層次）
-    fine_grain = _nz(N, L, 1.0, detail=9, rough=0.66, stretch=(3.0, 44.0, 1.0), vec=uv_vec)
+    fine_grain = _nz(N, L, 1.0, detail=9, rough=0.66, stretch=(2.0, 52.0, 1.0), vec=uv_vec)
     med_mottle = _nz(N, L, 2.2, detail=6, rough=0.60, stretch=(1.2, 4.8, 1.0), vec=uv_vec)
     macro_var = _nz(N, L, 1.35, detail=4, rough=0.55)
 
-    # 基底染色：暖栗褐老藥鋪木（對齊 pharmacy-01.png 與 three-view-04.png，避免暗部發紫黑）
-    c = _mix(N, L, 1.0, t_col.outputs['Color'], stain, 'MULTIPLY')
+    # 基底染色：暖灰褐老藥鋪木（去橘紅，保留溫潤木質層次）
+    # r3（#166 審查第 1 點）：照片只取明暗 × 灰褐（stain 現在是線性底色，不再乘橘紅照片）
+    c = qn_oldwood.grey_photo(N, L, t_col.outputs['Color'], stain, contrast=1.30 if is_countertop else 1.15)
     c = _mix(N, L, 1.0, c, tv_tint, 'MULTIPLY')
 
     # 大/中尺度色彩深淺變化（避免遠看變成一片均勻色塊）
@@ -187,12 +190,12 @@ def make_wood_material(name, is_countertop=False, stain=(0.44, 0.275, 0.15)):
 
     # 細木裂紋與深纖維溝（拉近看也有清晰順向木絲）
     crack_mask = _ramp(N, L, fine_grain, [
-        (0.32, (0.44, 0.39, 0.34)),
+        (0.32, (0.32, 0.28, 0.24)),
         (0.41, (0.88, 0.86, 0.83)),
         (0.52, (1.00, 1.00, 1.00)),
         (0.70, (1.10, 1.06, 1.00)),
     ])
-    c = _mix(N, L, 0.50, c, crack_mask, 'MULTIPLY')
+    c = _mix(N, L, 0.58, c, crack_mask, 'MULTIPLY')
 
     # 幾何稜角磨損與縫隙積灰（AO + Pointiness；samples=4 兼顧細節與速度）
     ao = N.new('ShaderNodeAmbientOcclusion')
@@ -220,12 +223,17 @@ def make_wood_material(name, is_countertop=False, stain=(0.44, 0.275, 0.15)):
     wear_fac = attr_wear.outputs['Fac']
 
     if is_countertop:
-        # 檯面中央與圓鼻前緣：手油溫潤包漿、邊緣磨出暖栗琥珀色
+        # 檯面中央與圓鼻前緣：手油溫潤包漿、邊緣磨出暖灰褐淺木
         c = _mix(N, L, _mth(N, L, 'MULTIPLY', wear_fac, 0.52), c,
-                 _mix(N, L, 1.0, c, (1.26, 1.14, 1.00), 'MULTIPLY'))
+                 _mix(N, L, 1.0, c, (1.16, 1.10, 1.02), 'MULTIPLY'))
         # 檯面局部深色草藥/茶水老漬斑
         stain_patch = _mask(N, L, med_mottle, 0.58, 0.76)
-        c = _mix(N, L, _mth(N, L, 'MULTIPLY', stain_patch, 0.24), c, (0.065, 0.038, 0.020))
+        c = _mix(N, L, _mth(N, L, 'MULTIPLY', stain_patch, 0.30), c, (0.010, 0.0075, 0.0055))
+        # r3（審查：檯面要磨亮的中間、變暗的邊）：外包框四邊 8 cm 內積髒變暗，中間一大片磨亮
+        edge_d = qn_oldwood.top_edge_mask(N, L, 0.10)
+        c = _mix(N, L, _mth(N, L, 'MULTIPLY', edge_d, 0.65), c, _mix(N, L, 1.0, c, (0.55, 0.52, 0.48), 'MULTIPLY'))
+        mid = _mth(N, L, 'SUBTRACT', 1.0, qn_oldwood.top_edge_mask(N, L, 0.32))
+        c = _mix(N, L, _mth(N, L, 'MULTIPLY', mid, 0.55), c, _mix(N, L, 1.0, c, (1.18, 1.12, 1.04), 'MULTIPLY'))
 
         # 粗糙度：細砂手磨包漿 (0.40..0.56)，保留溫潤手油微光同時避免背光掠射反白
         r_base = N.new('ShaderNodeMapRange')
@@ -240,14 +248,16 @@ def make_wood_material(name, is_countertop=False, stain=(0.44, 0.275, 0.15)):
 
         r_out = _mix(N, L, wear_fac, r_base.outputs['Result'], r_burnish.outputs['Result'])
         r_out = _mix(N, L, _mth(N, L, 'SUBTRACT', 1.0, ao.outputs['AO']), r_out, (0.86, 0.86, 0.86))
-        B.inputs['Specular IOR Level'].default_value = 0.30
+        r_out = _mix(N, L, _mth(N, L, 'MULTIPLY', mid, 0.6), r_out, (0.50, 0.50, 0.50))   # r3b：0.38 反天光，整片發灰
+        r_out = _mix(N, L, _mth(N, L, 'MULTIPLY', edge_d, 0.6), r_out, (0.84, 0.84, 0.84))
+        B.inputs['Specular IOR Level'].default_value = 0.18   # r3c：0.30 掠射角反白牆，檯面整片發灰像石頭
     else:
-        # 櫃身：靠近地面 z=0..0.14 m 帶微灰掃地磨舊；面板與層板自然半啞光
+        # 櫃身：靠近地面 z=0..0.34 m 拖地水痕與腳踢發黑（r4b：修掉原本亮灰錯位色塊）
         pos_z = N.new('ShaderNodeSeparateXYZ')
         L.new(geo.outputs['Position'], pos_z.inputs['Vector'])
-        floor_dust = _mth(N, L, 'SUBTRACT', 1.0, _mask(N, L, pos_z.outputs['Z'], 0.005, 0.14))
+        floor_dust = _mth(N, L, 'SUBTRACT', 1.0, _mask(N, L, pos_z.outputs['Z'], 0.08, 0.34))
         dust_nz = _mth(N, L, 'MULTIPLY', floor_dust, _mask(N, L, macro_var, 0.30, 0.72))
-        c = _mix(N, L, _mth(N, L, 'MULTIPLY', dust_nz, 0.44), c, (0.28, 0.23, 0.175))
+        c = _mix(N, L, _mth(N, L, 'MULTIPLY', dust_nz, 0.72), c, (0.005, 0.004, 0.003))
 
         # 層板前緣/手碰處微磨光
         c = _mix(N, L, _mth(N, L, 'MULTIPLY', wear_fac, 0.35), c,
@@ -418,9 +428,9 @@ def make_paper_material(name='QN02c_WrapPaper'):
 
 
 # 建立材質庫（暖栗褐老藥鋪實木，對齊 pharmacy-01.png & three-view-04.png）
-mat_top = make_wood_material('M_QN02c_CounterTop', is_countertop=True, stain=(0.47, 0.285, 0.15))
-mat_wood_frame = make_wood_material('M_QN02c_WoodFrame', is_countertop=False, stain=(0.42, 0.255, 0.135))
-mat_wood_panel = make_wood_material('M_QN02c_WoodPanel', is_countertop=False, stain=(0.48, 0.295, 0.158))
+mat_top = make_wood_material('M_QN02c_CounterTop', is_countertop=True, stain=qn_oldwood.COUNTER_TOP)
+mat_wood_frame = make_wood_material('M_QN02c_WoodFrame', is_countertop=False, stain=qn_oldwood.COUNTER_FRAME)
+mat_wood_panel = make_wood_material('M_QN02c_WoodPanel', is_countertop=False, stain=qn_oldwood.COUNTER_PANEL)
 mat_brass = make_brass_material('M_QN02c_OldBrass')
 mat_stone = make_stone_material('M_QN02c_MortarStone')
 mat_paper = make_paper_material('M_QN02c_WrapPaper')

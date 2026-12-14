@@ -33,6 +33,10 @@ namespace YunJing.Editor
         {
             { "QN02b_Full_Wood", 2048 }, { "QN02b_Full_Hardware", 1024 }, { "QN02b_Half_Wood", 2048 }, { "QN02b_Half_Hardware", 1024 },
             { "QN02c_Straight", 2048 }, { "QN02c_Return", 1024 }, { "QN02e_Sickbed", 2048 },
+            // r3d: the jar shelf is 2.1 m tall; the plaque (1.3 m) is smaller than a person; the tag rod is 2.5 m long but only a 35 mm pole
+            // and paper strips, so its two sheets stay 1024 (about 900 px/m on the tags)
+            { "QN02f_Shelf_Wood", 2048 }, { "QN02f_Shelf_Hardware", 1024 }, { "QN02g_Plaque_Wood", 1024 }, { "QN02g_Plaque_Hardware", 1024 },
+            { "QN02h_TagRod_Wood", 1024 }, { "QN02h_TagRod_Hardware", 1024 },
         };
         static int ExpectedSize(string prefix) =>
             Expected.TryGetValue(prefix, out var e) ? e : prefix.StartsWith("QN01_Window") ? 1024 : prefix.StartsWith("QN01_") ? 2048 : prefix.StartsWith("QN02d_") ? 1024 : -1;

@@ -26,28 +26,28 @@
   ],
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 82824,
+      "triangles": 82848,
       "objects": 1,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 41412,
+      "triangles": 41424,
       "objects": 1,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 12422,
+      "triangles": 12426,
       "objects": 1,
       "objects_without_detail": 1,
       "materials": 1
     }
   },
   "lod_totals": {
-    "LOD0": 82824,
-    "LOD1": 41412,
-    "LOD2": 12422
+    "LOD0": 82848,
+    "LOD1": 41424,
+    "LOD2": 12426
   },
   "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
   "materials": [

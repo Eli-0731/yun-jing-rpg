@@ -25,20 +25,27 @@ from mathutils import Vector, Matrix
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / 'docs/standards/material-kit'))
 import ct_mats as ct   # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_qn01_lib as lib   # noqa: E402
 
 _MATS = {}
 
 
 def mats():
+    try:
+        _MATS and _MATS['wz'].name
+    except ReferenceError:   # a reset_scene between items removed them
+        _MATS.clear()
     if not _MATS:
-        dark = ((.020, .012, .007), (.070, .043, .026), (.140, .092, .058))   # weathered grey-brown, darker than WOOD_DARK (door/window three-views)
-        _MATS['wz'] = ct.old_wood('QN01_WoodZ', 'Z', dark)
-        _MATS['wx'] = ct.old_wood('QN01_WoodX', 'X', dark)
-        _MATS['wy'] = ct.old_wood('QN01_WoodY', 'Y', dark)
+        # 12-13 r2 (#166): grey-brown old wood with the Wood062 scan along the grain, per-piece tv, floor grime, hand wear
+        # (build_qn01_lib.wood_mat); doors and windows a little greyer (street side), the roof timbers the darkest
+        for ax in 'XYZ':
+            _MATS['w' + ax.lower()] = lib.wood_mat(f'QN01_Wood{ax}', ax, lib.WOOD_DOOR_R2)
+            _MATS['b' + ax.lower()] = lib.wood_mat(f'QN01_Beam{ax}', ax, lib.WOOD_BEAM_R2, rough=0.84)
         _MATS['stone'] = ct.stone('QN01_PivotStone', moss=0)
         _MATS['iron'] = _iron()
         _MATS['tile'] = ct.tile_mat('QN01_TileUnder', moss=0)
-        _MATS['plaster'] = ct.plaster_mat('QN01_GablePlaster')
+        _MATS['plaster'] = lib.get_material_suite('old')['plaster']   # the gables age like the walls under them
     return _MATS
 
 
@@ -270,14 +277,14 @@ def build_roof(prefix, ext_w=8.0, ext_d=6.0, wall_t=0.35):
     xs = [(-hw + wall_t) + (ext_w - 2 * wall_t) * (k + 1) / (n_tr + 1) for k in range(n_tr)]
     y_q = yw / 2
     for k, x in enumerate(xs):   # trusses: tie beam, king post, queen posts, struts
-        main.append(log(f'{prefix}_TieBeam{k}', (x, -yw - 0.12, r_tie), (x, yw + 0.12, r_tie), r_tie, M['wy']))
-        main.append(log(f'{prefix}_KingPost{k}', (x, 0.0, r_tie * 1.6), (x, 0.0, z_ridge - r_ridge * 0.4), 0.07, M['wz']))
+        main.append(log(f'{prefix}_TieBeam{k}', (x, -yw - 0.12, r_tie), (x, yw + 0.12, r_tie), r_tie, M['by']))
+        main.append(log(f'{prefix}_KingPost{k}', (x, 0.0, r_tie * 1.6), (x, 0.0, z_ridge - r_ridge * 0.4), 0.07, M['bz']))
         for s in (-1, 1):
-            main.append(log(f'{prefix}_QueenPost{k}{s}', (x, s * y_q, r_tie * 1.6), (x, s * y_q, slope(y_q) - r_pur * 0.4), 0.06, M['wz']))
-            main.append(log(f'{prefix}_Strut{k}{s}', (x, s * y_q, slope(y_q) * 0.45), (x, s * 0.10, z_ridge * 0.62), 0.045, M['wz']))
+            main.append(log(f'{prefix}_QueenPost{k}{s}', (x, s * y_q, r_tie * 1.6), (x, s * y_q, slope(y_q) - r_pur * 0.4), 0.06, M['bz']))
+            main.append(log(f'{prefix}_Strut{k}{s}', (x, s * y_q, slope(y_q) * 0.45), (x, s * 0.10, z_ridge * 0.62), 0.045, M['bz']))
     for y, z, r, nm in ((0.0, z_ridge, r_ridge, 'Ridge'), (y_q, slope(y_q), r_pur, 'PurlinB'), (-y_q, slope(y_q), r_pur, 'PurlinF'),
                         (yw, z_wall_pur, r_pur, 'PlateB'), (-yw, z_wall_pur, r_pur, 'PlateF')):
-        main.append(log(f'{prefix}_{nm}', (-xg, y, z), (xg, y, z), r, M['wx']))
+        main.append(log(f'{prefix}_{nm}', (-xg, y, z), (xg, y, z), r, M['bx']))
     # rafters: hewn, 0.06 x 0.045, every 0.24 m, from the ridge out past the wall by 0.45 m
     n_r = int((2 * xg) / 0.24)
     y_out = yw + 0.45
@@ -290,13 +297,14 @@ def build_roof(prefix, ext_w=8.0, ext_d=6.0, wall_t=0.35):
             x = -xg + 2 * xg * k / n_r
             yc = s * (y_out + y_in) / 2
             zc = z_ridge + r_ridge + 0.022 - rise * (y_out + y_in) / 2
-            o = box(f'{prefix}_Rafter{"F" if s < 0 else "B"}{k}', (x, yc, zc), (0.045, L, 0.06), M['wy'], wob=0.25)
+            o = box(f'{prefix}_Rafter{"F" if s < 0 else "B"}{k}', (x, yc, zc), (0.045, L, 0.06), M['by'], wob=0.25)
             o.rotation_euler = (s * -ang, 0.0, 0.0)
             main.append(o)
         # tile underside: one closed slab per slope with a gentle wave across the rafters (tiles sag between them)
         main.append(_tile_slab(f'{prefix}_Tiles{"F" if s < 0 else "B"}', s, xg + 0.02, y_out, z_ridge + r_ridge + 0.055, rise, M['tile']))
     for s in (-1, 1):   # gable infills above the 3.2 m walls, their top edge just under the tiles
         main.append(_gable(f'{prefix}_Gable{"L" if s < 0 else "R"}', s * xg, yw + wall_t / 2, z_ridge + r_ridge + 0.03, rise, wall_t, M['plaster']))
+        main.append(_eave_infill(f'{prefix}_EaveWall{"F" if s < 0 else "B"}', s, xg - wall_t / 2 - 0.002, yw, wall_t, z_ridge + r_ridge + 0.03, rise, M['plaster']))
     return main, det
 
 
@@ -339,5 +347,21 @@ def _gable(name, x, half_y, z_top, rise, t, mat):
     bm.faces.new(vs[0][::-1]); bm.faces.new(vs[1])
     for k in range(5):
         bm.faces.new((vs[0][k], vs[0][(k + 1) % 5], vs[1][(k + 1) % 5], vs[1][k]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return ct.mesh_obj(bm, name, mat, False)
+
+
+def _eave_infill(name, s, x_half, yw, t, z_top, rise, mat):
+    """Seal the wall-top to roof-slope gap along the front (-Y) and back (+Y) eaves."""
+    y0 = s * (yw - t / 2)
+    y1 = s * (yw + t / 2)
+    if y0 > y1:
+        y0, y1 = y1, y0
+    pts = [(y0, 0.0), (y1, 0.0), (y1, z_top - rise * abs(y1)), (y0, z_top - rise * abs(y0))]
+    bm = bmesh.new()
+    vs = [[bm.verts.new((x, y, z)) for y, z in pts] for x in (-x_half, x_half)]
+    bm.faces.new(vs[0][::-1]); bm.faces.new(vs[1])
+    for k in range(4):
+        bm.faces.new((vs[0][k], vs[0][(k + 1) % 4], vs[1][(k + 1) % 4], vs[1][k]))
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     return ct.mesh_obj(bm, name, mat, False)

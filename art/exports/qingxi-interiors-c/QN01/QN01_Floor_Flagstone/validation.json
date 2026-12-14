@@ -5,12 +5,12 @@
     {
       "check": "origin",
       "pass": true,
-      "detail": "LOD0 z from 0.0000 to 0.1538 m, x centre 0.0000 m (floor at z = 0, x centre 0.0 by model_info)"
+      "detail": "LOD0 z from 0.0000 to 0.1530 m, x centre 0.0000 m (floor at z = 0, x centre 0.0 by model_info)"
     },
     {
       "check": "lods",
       "pass": true,
-      "detail": "triangles LOD0/1/2 = 848 / 424 / 116 (50% / 14%); objects 1 / 1 / 1"
+      "detail": "triangles LOD0/1/2 = 936 / 468 / 130 (50% / 14%); objects 1 / 1 / 1"
     },
     {
       "check": "collision",

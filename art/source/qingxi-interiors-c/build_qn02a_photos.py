@@ -5,6 +5,7 @@
   QN02a_door_view.png  from the doorway into the shop, eye height 1.6 m
   QN02a_top_view.png   from above with the roof hidden, a 1.75 m figure and the 0.9 m walkways from the layout drawn on the floor
   QN02a_closeup.png    counter and medicine wall from the customer side
+  QN02a_ref_view.png   from the front-left corner toward the back-right, the same way as the user's reference image 2
 The lights here (sun through the openings, two warm points at the lamp markers) are for the photos only.
 """
 from pathlib import Path
@@ -77,6 +78,8 @@ def shot(c, path, res=(1600, 1000)):
 if '--top-only' not in sys.argv:
     shot(cam('DoorCam', (0.0, -2.35, 1.6), (-0.7, 1.6, 1.25), lens=16), PREV / 'QN02a_door_view.png')
     shot(cam('CloseCam', (-0.2, -0.85, 1.45), (-1.4, 1.9, 1.05), lens=24), PREV / 'QN02a_closeup.png')
+    # r3d：和使用者給的參考圖二同方向（左前角看向右後：背牆藥櫃、右牆多寶格與匾）
+    shot(cam('RefCam', (-2.7, -2.3, 1.6), (1.3, 1.7, 1.45), lens=18), PREV / 'QN02a_ref_view.png')
 
 # top view: hide the roof, add the figure and the walkway strips
 for o in bpy.data.objects:

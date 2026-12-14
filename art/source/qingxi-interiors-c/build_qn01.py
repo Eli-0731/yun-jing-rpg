@@ -17,6 +17,8 @@ import math
 from pathlib import Path
 import bpy
 import bmesh
+import zlib
+import numpy as np
 from mathutils import Vector
 
 SRC_DIR = Path(__file__).resolve().parent
@@ -108,6 +110,13 @@ def build_module_to_scene(item_id, col=None):
     elif item_id == 'QN01_Floor_Flagstone':
         main_objs = lib.build_floor_flagstone(item_id, 2.0, 2.0, 0.15, z_top=0.15, seed=201, col=col)
         meta['desc'] = 'Tileable old blue-grey flagstone floor module, 2.0 x 2.0 x 0.15 m (+0.15 m elevated slab)'
+    elif item_id in ('QN01_Floor_Flagstone_Edge', 'QN01_Floor_Flagstone_Corner'):   # r2: dust along the wall side(s)
+        corner = item_id.endswith('Corner')
+        main_objs = lib.build_floor_flagstone(item_id, 2.0, 2.0, 0.15, z_top=0.15, seed=203 if corner else 204, col=col,
+                                              mat_key='flagstone_corner' if corner else 'flagstone_edge')
+        meta['desc'] = ('Flagstone floor module for a room corner: dust along the +X and +Y sides' if corner else
+                        'Flagstone floor module along a wall: dust along the +Y side') + \
+            ' (from 0.35 m in, where the inside face of a 0.35 m wall stands when the slab runs under it), 2.0 x 2.0 x 0.15 m; turn it so that side meets the wall'
     elif item_id == 'QN01_Floor_PackedEarth':
         res = lib.build_floor_packed_earth(item_id, 2.0, 2.0, 0.15, z_top=0.15, seed=202, col=col)
         main_objs = [o for o in res if not o.name.startswith('Detail_')]
@@ -132,7 +141,33 @@ def build_module_to_scene(item_id, col=None):
         raise ValueError(f'Unknown QN01 item: {item_id}')
 
     apply_all_modifiers_and_transforms(main_objs + detail_objs)
+    write_wear_attrs(main_objs + detail_objs, item_id, meta)
     return main_objs, detail_objs, meta
+
+
+def write_wear_attrs(objs, item_id, meta):
+    """r2: point attributes the materials read (build_qn01_lib.wood_mat, plaster): gz = height above the room floor once
+    mounted, tv = one shade per piece (kept where a builder already wrote one per stone / slab), wr = worn by hands and
+    feet (door pulls, the meeting stiles, the middle of the threshold)."""
+    mount = meta.get('mountOffsetZ', 0.0) - (0.15 if 'Floor' in item_id else 0.0)
+    door = item_id.startswith('QN01_Door')
+    for o in objs:
+        if o.type != 'MESH':
+            continue
+        me = o.data
+        co = np.empty(len(me.vertices) * 3, np.float32)
+        me.vertices.foreach_get('co', co)
+        co = co.reshape(-1, 3)
+        x, z = co[:, 0], co[:, 2]
+        for nm, vals in (('gz', z + mount),
+                         ('wr', (np.maximum(np.exp(-((np.abs(x) - 0.09) ** 2 / 0.12 ** 2 + (z - 1.13) ** 2 / 0.24 ** 2)) * ('_Leaf' in o.name),
+                                            np.exp(-(x / 0.24) ** 2) * (z > 0.07) * ('Threshold' in o.name)) if door else np.zeros(len(z))))):
+            if nm in me.attributes:
+                me.attributes.remove(me.attributes[nm])
+            me.attributes.new(nm, 'FLOAT', 'POINT').data.foreach_set('value', np.asarray(vals, np.float32))
+        if 'tv' not in me.attributes:
+            me.attributes.new('tv', 'FLOAT', 'POINT').data.foreach_set(
+                'value', np.full(len(z), (zlib.crc32(o.name.encode()) % 1000) / 999.0, np.float32))
 
 
 ALL_ITEMS = [
@@ -147,6 +182,8 @@ ALL_ITEMS = [
     'QN01_Wall_Corner_Old',
     'QN01_Wall_Corner_New',
     'QN01_Floor_Flagstone',
+    'QN01_Floor_Flagstone_Edge',
+    'QN01_Floor_Flagstone_Corner',
     'QN01_Floor_PackedEarth',
     'QN01_Door_A',
     'QN01_Door_B',

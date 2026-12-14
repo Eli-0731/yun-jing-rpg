@@ -3,7 +3,7 @@
   "version": "v001",
   "minTier": "standard",
   "detailObjects": [],
-  "name_zh": "舊石板地（2 × 2 m）",
+  "name_zh": "舊石板地（2 × 2 m，走道款）",
   "note": "Tileable old blue-grey flagstone floor module, 2.0 x 2.0 x 0.15 m (+0.15 m elevated slab)",
   "units": "meters",
   "front": "-Y (Blender)",
@@ -12,7 +12,7 @@
   "dimensions_m": [
     2.0,
     2.0,
-    0.1538
+    0.153
   ],
   "bounds_min_m": [
     -1.0,
@@ -22,32 +22,32 @@
   "bounds_max_m": [
     1.0,
     1.0,
-    0.1538
+    0.153
   ],
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 848,
+      "triangles": 936,
       "objects": 1,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 424,
+      "triangles": 468,
       "objects": 1,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 116,
+      "triangles": 130,
       "objects": 1,
       "objects_without_detail": 1,
       "materials": 1
     }
   },
   "lod_totals": {
-    "LOD0": 848,
-    "LOD1": 424,
-    "LOD2": 116
+    "LOD0": 936,
+    "LOD1": 468,
+    "LOD2": 130
   },
   "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
   "materials": [

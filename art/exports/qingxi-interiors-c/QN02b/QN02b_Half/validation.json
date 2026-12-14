@@ -5,7 +5,7 @@
     {
       "check": "origin",
       "pass": true,
-      "detail": "LOD0 z from 0.0000 to 2.2002 m, x centre -0.0000 m (floor at z = 0, centred)"
+      "detail": "LOD0 z from 0.0000 to 2.2002 m, x centre -0.0000 m (floor at z = 0, x centre 0.0 by model_info)"
     },
     {
       "check": "lods",

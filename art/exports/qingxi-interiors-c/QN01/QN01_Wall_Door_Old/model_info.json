@@ -8,11 +8,11 @@
   "units": "meters",
   "front": "-Y (Blender)",
   "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
-  "origin": "bottom centre of the segment; front -Y; ends cut flat on the 1 m grid",
+  "origin": "bottom centre of the segment; front -Y; ends cut flat on the grid (1 m segments, 0.5 m half segments)",
   "dimensions_m": [
-    2.0016,
+    2.0017,
     0.4466,
-    3.2002
+    3.2004
   ],
   "bounds_min_m": [
     -1.0007,
@@ -20,34 +20,34 @@
     0.0
   ],
   "bounds_max_m": [
-    1.0009,
+    1.001,
     0.2221,
-    3.2002
+    3.2004
   ],
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 18364,
+      "triangles": 23576,
       "objects": 1,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 9182,
+      "triangles": 11788,
       "objects": 1,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 2754,
+      "triangles": 3536,
       "objects": 1,
       "objects_without_detail": 1,
       "materials": 1
     }
   },
   "lod_totals": {
-    "LOD0": 18364,
-    "LOD1": 9182,
-    "LOD2": 2754
+    "LOD0": 23576,
+    "LOD1": 11788,
+    "LOD2": 3536
   },
   "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
   "materials": [
