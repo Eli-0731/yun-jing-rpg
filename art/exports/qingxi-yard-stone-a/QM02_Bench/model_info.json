@@ -1,0 +1,68 @@
+{
+  "name_zh": "磨刀石台 擱在矮木凳上，旁邊一盆水（磨刀石中間磨凹、凳面濕水痕）",
+  "package": "docs/execution/2026-12-15/A-150h-john.md",
+  "slot": "A1_QingxiVillage_Yard",
+  "materials": [
+    "Wood",
+    "Whet",
+    "Water",
+    "Ground"
+  ],
+  "texture_files": [
+    "QM02_Bench_Ground_Albedo.png",
+    "QM02_Bench_Ground_MaskURP.png",
+    "QM02_Bench_Ground_Normal.png",
+    "QM02_Bench_Ground_ORM.png",
+    "QM02_Bench_Water_Albedo.png",
+    "QM02_Bench_Water_MaskURP.png",
+    "QM02_Bench_Water_Normal.png",
+    "QM02_Bench_Water_ORM.png",
+    "QM02_Bench_Whet_Albedo.png",
+    "QM02_Bench_Whet_MaskURP.png",
+    "QM02_Bench_Whet_Normal.png",
+    "QM02_Bench_Whet_ORM.png",
+    "QM02_Bench_Wood_Albedo.png",
+    "QM02_Bench_Wood_MaskURP.png",
+    "QM02_Bench_Wood_Normal.png",
+    "QM02_Bench_Wood_ORM.png"
+  ],
+  "bench_m": [
+    0.6,
+    0.28,
+    0.42
+  ],
+  "whetstone_m": [
+    0.3,
+    0.1,
+    0.06
+  ],
+  "basin_diameter_m": 0.25,
+  "asset": "QM02_Bench",
+  "version": "v001",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 5804,
+      "materials": 4
+    },
+    "LOD1": {
+      "triangles": 2902,
+      "materials": 4
+    },
+    "LOD2": {
+      "triangles": 870,
+      "materials": 4
+    }
+  },
+  "collision": {
+    "objects": [
+      "QM02_Bench_Collision_Bench",
+      "QM02_Bench_Collision_Top"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 24
+  },
+  "sockets": [],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}
