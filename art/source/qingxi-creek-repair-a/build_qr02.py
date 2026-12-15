@@ -12,10 +12,12 @@ sys.path.insert(0, KIT); sys.path.insert(0, COM)
 import ct_mats as K, qs_common as Q
 import look_v2 as V
 PKG = 'docs/execution/2026-12-07/A-150h-creek-repair-states.md'
+_s7 = open(os.path.join(COM, 'build_qr0708.py'), encoding='utf-8').read(); exec(_s7[_s7.index('def bake_group('):_s7.index('def coil(')])
 BLEACH = CFG.get('bleach', ((.115, .092, .064), (.31, .262, .195), (.5, .435, .335)))   # v002b review: grey-white, warm driftwood (x.62 by the qs_common wood patch)
 
 
-def deadwood_mat(name):
+def deadwood_mat(name, soaked=False):
+    if soaked: return soaked_mat(name)
     m = K.old_wood(name, axis='X', cols=BLEACH, crack=1.2)
     N, L = m.node_tree.nodes, m.node_tree.links
     B = next(n for n in N if n.type == 'BSDF_PRINCIPLED'); src = B.inputs['Base Color'].links[0].from_socket
@@ -27,6 +29,29 @@ def deadwood_mat(name):
     c = K.mix(N, L, K.mth(N, L, 'MULTIPLY', mud, .75), c, (.07, .055, .04))                                               # silt on the underside
     L.new(c, B.inputs['Base Color'])
     V.bark_over(m, K.mth(N, L, 'MULTIPLY', bark, K.mth(N, L, 'SUBTRACT', 1, mud)), scale=.5, dark=1.0)
+    return m
+
+
+SOAK = CFG.get('soak', ((.03, .026, .021), (.075, .064, .05), (.13, .112, .088)))   # v002c review: creek-soaked log, dark grey-brown
+
+
+def soaked_mat(name):
+    """v002c review (#175): a log that lay in the creek - scanned bark over most of it (no noise speckle), dark grey-brown,
+    black where wet (lower half), moss on top; the bare wood showing through is dark too, not bleached"""
+    m = K.old_wood(name, axis='X', cols=SOAK, crack=.8)
+    N, L = m.node_tree.nodes, m.node_tree.links; B = next(n for n in N if n.type == 'BSDF_PRINCIPLED')
+    ob = N.new('ShaderNodeTexCoord').outputs['Object']
+    bark = K.mask(N, L, K.nz(N, L, 1.6, 5, .6, None, ob), CFG.get('bark2', .3), CFG.get('bark2', .3) + .06)                # bark on ~85 %
+    V.bark_over(m, bark, scale=CFG.get('bscale', .55), dark=CFG.get('bdark', .36))
+    c = B.inputs['Base Color'].links[0].from_socket
+    hs = N.new('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value = CFG.get('bsat', .75); L.new(c, hs.inputs['Color']); c = hs.outputs[0]   # grey-brown, not red-brown
+    oz = K.obj_z(N, L)
+    wet = K.mth(N, L, 'SUBTRACT', 1, K.mask(N, L, K.mth(N, L, 'ADD', oz, K.mth(N, L, 'MULTIPLY', K.nz(N, L, 3, 5, .6, None, ob), .12)), .12, .4))
+    c = K.mix(N, L, K.mth(N, L, 'MULTIPLY', wet, .8), c, (.3, .28, .26), 'MULTIPLY')                                       # soaked: near black below
+    L.new(c, B.inputs['Base Color'])
+    rg = B.inputs['Roughness'].links[0].from_socket if B.inputs['Roughness'].links else B.inputs['Roughness'].default_value
+    L.new(K.mth(N, L, 'SUBTRACT', rg, K.mth(N, L, 'MULTIPLY', wet, .3)), B.inputs['Roughness'])
+    K.mossify(m, CFG.get('lmoss', .9), reach=.2, lichen=.1, col=Q.QS01_MOSS)
     return m
 
 
@@ -85,8 +110,32 @@ def piece(pid, P):
     L, r0, r1 = P['L'], P['r0'], P['r1']
     trunk = path((-L / 2, 0, r0), Vector((1, 0, P.get('rise', .06))), L, max(10, int(L / .06)), rr, bend=P.get('bend', .1))
     n = len(trunk); rad = [r0 + (r1 - r0) * i / (n - 1) for i in range(n)]
-    if P.get('roots'): rad = [r * (1 + .9 * max(0, 1 - i / (n * .12)) ** 2) for i, r in enumerate(rad)]   # v002: trunk flares into the root plate
-    tube(bm, trunk, rad, rr, seg=P.get('seg', 16), broken=(not P.get('roots'), True), fib=P.get('fib', .06))
+    if P.get('roots') or P.get('rootball'): rad = [r * (1 + .9 * max(0, 1 - i / (n * .12)) ** 2) for i, r in enumerate(rad)]   # v002: trunk flares into the root plate
+    tube(bm, trunk, rad, rr, seg=P.get('seg', 16), broken=(not (P.get('roots') or P.get('rootball')), True), fib=P.get('fib', .06), wob=P.get('twob', .12))
+    soil, stones = None, []
+    if P.get('rootball'):                                         # v002c review: one big tangled root mass with soil and stones caught in it
+        B0 = trunk[0]; bmr = bmesh.new()
+        for k in range(P['rootball']):
+            a = rr.uniform(0, 6.283); rs = r0 * rr.uniform(.2, 1.6)         # v002c: roots start all over the plate face and hug it
+            st0 = B0 + Vector((rr.uniform(-.32, .05), math.cos(a) * rs, math.sin(a) * rs))
+            tng = Vector((0, -math.sin(a), math.cos(a))) * rr.choice((-1, 1)) * rr.uniform(.6, 1.4)
+            d = Vector((rr.uniform(-.35, .1), math.cos(a) * .7, math.sin(a) * .7)) + tng
+            ln = rr.uniform(.35, .9); rp = path(st0, d, ln, 9, rr, rr.uniform(1.0, 1.5))
+            rr0 = r0 * rr.uniform(.07, .2); tube(bm, rp, [rr0 * (1 - .65 * i / 9) for i in range(10)], rr, seg=8, broken=(False, False), wob=.25)
+            for q_i in range(2):                                   # rootlets curling back into the mass -> tangle, not a ring of spikes
+                q = rp[rr.randint(3, 8)]; back = (B0 + Vector((-.3, 0, 0)) - q).normalized()
+                d2 = (back + Vector((rr.uniform(-.7, .7), rr.uniform(-.7, .7), rr.uniform(-.7, .7)))).normalized()
+                tp = path(q, d2, rr.uniform(.3, .75), 6, rr, .9); tube(bm, tp, [max(.012, rr0 * .45) * (1 - .5 * j / 6) for j in range(7)], rr, seg=6, broken=(False, False), wob=.2)
+        cs = P.get('clump', (.6, 1.8, 1.55))
+        soil = K.rock(pid + '_Soil', cs, V.mud(pid + '_SoilProc', wet=.4), seed=rr.randint(1, 99), round_=.95, cuts=4, crack=0, sub=4)
+        soil.location = B0 + Vector((-.12, 0, -.05)); Q.apply_all(soil); bpy.ops.object.transform_apply(location=True)
+        sm = Q.qs01_stone(pid + '_StoneProc', moss=.3, reach=.1)
+        for k in range(P.get('nstones', 7)):
+            a = rr.uniform(0, 6.283); sz = rr.uniform(.09, .22)
+            sp = Vector((rr.uniform(-.38, -.05), math.cos(a) * cs[1] * .42, math.sin(a) * cs[2] * .42))
+            so = K.rock(f'{pid}_Stone{k}', (sz * 1.3, sz, sz * .8), sm, seed=rr.randint(1, 999), round_=.35, cuts=8, crack=.3, sub=3)
+            so.location = B0 + Vector((-.12, 0, -.05)) + sp; so.rotation_euler = (rr.uniform(0, 3), rr.uniform(0, 3), rr.uniform(0, 3))
+            Q.apply_all(so); bpy.ops.object.transform_apply(location=True); stones.append(so)
     if P.get('roots'):                                            # root plate: stubs radiating around the base
         for k in range(P['roots']):
             a = k / P['roots'] * 6.283 + rr.uniform(-.4, .4)
@@ -99,6 +148,14 @@ def piece(pid, P):
     for k in range(P.get('branches', 0)):                         # side branches, broken off
         i = rr.randint(int(n * .25), n - 3); t = (trunk[i + 1] - trunk[i]).normalized()
         a = rr.uniform(0, 6.283); d = (t * .8 + Vector((0, math.cos(a), .35 * abs(math.sin(a)) + .05))).normalized()
+        if P.get('stubs'):                                        # v002c review: thick, short broken-off limbs; only a few thin curved twigs
+            ln = rr.uniform(.22, .7) * P.get('blen', 1); bp = path(trunk[i], d, ln, 7, rr, .12)
+            rb = rad[i] * rr.uniform(.4, .62); tube(bm, bp, [rb * (1 - .3 * j / 7) for j in range(8)], rr, seg=12, broken=(False, True), wob=.1, fib=.03)
+            straw.append(trunk[i] + d * (rad[i] + .03) + Vector((0, 0, rad[i] * .6)))
+            if rr.random() < .4:
+                q = bp[rr.randint(3, 6)]; d2 = (d + Vector((rr.uniform(-.6, .6), rr.uniform(-.6, .6), .5))).normalized()
+                tp = path(q, d2, rr.uniform(.35, .7), 7, rr, .7); tube(bm, tp, [max(.018, rb * .3) * (1 - .35 * j / 7) for j in range(8)], rr, seg=7, broken=(False, False), wob=.1)
+            continue
         ln = rr.uniform(.5, 1.5) * P.get('blen', 1) * CFG.get('blenk', 1.6); bp = path(trunk[i], d, ln, 7, rr, .2)
         rb = rad[i] * rr.uniform(.3, .5); tube(bm, bp, [rb * (1 - .75 * j / 7) for j in range(8)], rr, seg=7, broken=(False, True), wob=.15)
         straw.append(trunk[i] + d * (rad[i] + .03) + Vector((0, 0, rad[i] * .6)))
@@ -111,10 +168,20 @@ def piece(pid, P):
         tl = rr.uniform(.2, .55); tp = path(trunk[i], d, tl, 5, rr, .3)
         tube(bm, tp, [max(.005, rad[i] * .3) * (1 - .8 * j / 5) for j in range(6)], rr, seg=5, wob=.15)
     me = bpy.data.meshes.new(pid); bm.to_mesh(me); o = bpy.data.objects.new(pid, me); bpy.context.scene.collection.objects.link(o)
-    o.rotation_euler.z = P.get('rz', 0); Q.apply_all(o)
+    extra = [x for x in [soil] + stones if x]
+    if P.get('rootball'):                                         # root mass rests on the bed: what would go under the log's underside is pressed flat
+        for ob_ in [o] + extra:
+            for v in ob_.data.vertices:
+                if v.co.z < -.04: v.co.z = -.04 + (v.co.z + .04) * .12
+            ob_.data.update()
+    if P.get('smooth'):
+        for f in o.data.polygons: f.use_smooth = True
+    for ob_ in [o] + extra: ob_.rotation_euler.z = P.get('rz', 0); Q.apply_all(ob_)
     zs = [v.co.z for v in o.data.vertices]; z0 = min(zs)
-    for v in o.data.vertices: v.co.z -= z0 + .03                     # sits 3 cm into the gravel
-    o.data.update()
+    for ob_ in [o] + extra:
+        for v in ob_.data.vertices: v.co.z -= z0 + .03                # sits 3 cm into the gravel
+        ob_.data.update()
+    o['extra'] = [x.name for x in extra]
     cz = -z0 - .03; ca, sa = math.cos(P.get('rz', 0)), math.sin(P.get('rz', 0))
     straw = [Vector((s.x * ca - s.y * sa, s.x * sa + s.y * ca, s.z + cz)) for s in straw]
     under = [Vector((v.co.x, v.co.y, 0)) for v in o.data.vertices if v.co.z < .03][::7]          # grass/leaves piled against the underside
@@ -127,11 +194,19 @@ def build(pid, P):
     bpy.ops.wm.read_factory_settings(use_empty=True); bpy.context.scene.world = bpy.data.worlds.new('W')
     rr = random.Random(P['seed'] + 1)
     o, straw, under = piece(pid, P)
-    o.data.materials.append(deadwood_mat(pid + '_Proc'))
-    col = Q.collision([o], pid, faces=120)
+    o.data.materials.append(deadwood_mat(pid + '_Proc', P.get('soaked')))
+    extra = [bpy.data.objects[n] for n in o.get('extra', [])]
+    col = Q.collision([o] + extra, pid, faces=120)
     tex = 2048 if P['L'] > 3 else 1024
-    Q.decimate(o, min(1, P['tris'] / Q.tris(o))); Q.uv_unwrap(o, angle=60)
-    Q.bake(o, os.path.join(d, 'Textures', pid), tex, off=(P['seed'] % 31, P['seed'] % 17, 0))
+    if extra:                                                     # v002c: wood / soil / stones baked separately, one mesh, three materials
+        soil = [x for x in extra if x.name.endswith('_Soil')]; stones = [x for x in extra if '_Stone' in x.name]
+        o.name = pid + '_Wood'
+        parts = [bake_group([o], pid, 'Wood', tex, P['tris'], d, P['seed']), bake_group(soil, pid, 'Soil', 1024, P.get('soil_tris', 2500), d, P['seed']),
+                 bake_group(stones, pid, 'Stone', 512, P.get('stone_tris', 1400), d, P['seed'])]
+        o = Q.join(parts, pid)
+    else:
+        Q.decimate(o, min(1, P['tris'] / Q.tris(o))); Q.uv_unwrap(o, angle=60)
+        Q.bake(o, os.path.join(d, 'Textures', pid), tex, off=(P['seed'] % 31, P['seed'] % 17, 0))
     Ls = Q.lods(o, pid)
     atlas = os.path.join(OUT, '_shared', 'QS_LeafAtlas.png'); os.makedirs(os.path.dirname(atlas), exist_ok=True)
     if not os.path.exists(atlas): Q.leaf_atlas(atlas)
@@ -144,13 +219,15 @@ def build(pid, P):
         det = Q.ground_detail(f'{pid}_Detail_Straw', pts or [(0, 0, 0)], rr, atlas, leaves=int(12 * P['L']), tufts=max(3, len(straw) + 2), h=.16, tuft_dry=.9)
     info = {'name_zh': P['zh'], 'package': PKG, 'slot': 'A1_QingxiCreek_Deadwood', 'state': 'broken (dry creek stage)',
             'size_m': {k: round(v, 2) for k, v in zip('xyz', o.dimensions)},
-            'texture_resolution_px': {f'{pid}_{s}.png': [tex, tex] for s in ('Albedo', 'Normal', 'ORM', 'MaskURP')},
+            'texture_resolution_px': ({f'{pid}_{s}.png': [tex, tex] for s in ('Albedo', 'Normal', 'ORM', 'MaskURP')} if not extra else
+                                      {f'{pid}_Wood_*.png': [tex, tex], f'{pid}_Soil_*.png': [1024, 1024], f'{pid}_Stone_*.png': [512, 512]}),
             'detail_texture': '../_shared/QS_LeafAtlas.png (Detail_Straw: dry grass caught in forks + leaves under the log)'}
     Q.export(d, pid, info, Ls, col, details=[det], blend_dir=os.path.join(OUT, '_blend'))
 
 
 PIECES = {
-    'QR02_Trunk_Roots': dict(zh='倒木 大（5 m，帶大根團，樹皮剝落、灰白漂流木）', seed=2011, L=5.0, r0=.42, r1=.2, roots=18, branches=6, tris=20000, rise=.07, seg=20),
+    'QR02_Trunk_Roots': dict(zh='倒木 大（5 m，帶糾結的大根團、夾泥土和石頭；泡過水的深灰褐樹皮，下半部濕黑，長苔）', seed=2011, L=5.0, r0=.42, r1=.2,
+                             rootball=56, branches=5, stubs=True, tris=36000, rise=.07, seg=36, fib=.015, twob=.06, soaked=True, smooth=True),   # v002c review
     'QR02_Trunk_Broken': dict(zh='倒木 斷幹（3.5 m，兩頭斷裂）', seed=2027, L=3.5, r0=.3, r1=.21, branches=3, blen=.8, tris=10000, rz=.4, ttw=5, seg=18),
     'QR02_Branch_Tangle': dict(zh='斷枝 一團（2 m，幾根枝交纏）', seed=2039, L=2.0, r0=.1, r1=.05, branches=8, blen=1.0, tris=6000, seg=9, bend=.3, ttw=12),
     'QR02_Branch_Fork': dict(zh='斷枝 分叉（1.5 m，Y 字）', seed=2053, L=1.5, r0=.12, r1=.06, branches=1, blen=1.2, tris=3500, seg=9, bend=.2, ttw=7),

@@ -16,8 +16,9 @@ import look_v2 as V
 src = open(os.path.join(COM, 'build_qr02.py'), encoding='utf-8').read()
 exec(src[src.index('def frame(t):'):src.index('def piece(pid, P):')])          # frame(), tube(), path()
 PKG = 'docs/execution/2026-12-07/A-150h-creek-repair-states.md'
-NEW_STONE = CFG.get('newst', ((.3, .29, .27), (.62, .6, .56)))          # v002b review: fresh pale granite
+NEW_STONE = CFG.get('newst', ((.16, .14, .115), (.4, .35, .285)))        # v002c review: QS01's warm granite, freshly split (lighter, no moss)
 WARM = CFG.get('warm', ((.075, .048, .026), (.2, .135, .075), (.33, .24, .15)))   # warm brown wood (review: not grey / black)
+OLD = CFG.get('old', ((.045, .03, .018), (.12, .082, .048), (.21, .15, .095)))    # v002c review: darker, weathered wood for the tripod and rammer handles
 
 
 def mesh_of(bm, name, mat):
@@ -92,7 +93,7 @@ def rammer_stone(name, mat, rr, r=.2, h=.36):
 
 def frame_piece(pid, P, d):
     rr = random.Random(P['seed'])
-    wm = K.old_wood(pid + '_WoodProc', axis='Z', cols=WARM, crack=1.0); rm = rope_mat(pid + '_RopeProc'); sm = Q.qs01_granite(pid + '_StoneProc', moss=.4, reach=.08)
+    wm = K.old_wood(pid + '_WoodProc', axis='Z', cols=OLD, crack=1.3); rm = rope_mat(pid + '_RopeProc'); sm = Q.qs01_granite(pid + '_StoneProc', moss=.4, reach=.08)
     im = iron_mat(pid + '_IronProc')
     apex = Vector((0, 0, 3.5)); feet = [Vector((1.3 * math.cos(a), 1.3 * math.sin(a), -.05)) for a in (math.radians(-90 + 60), math.radians(-90 - 60), math.radians(90))]
     bm = bmesh.new()
@@ -102,16 +103,16 @@ def frame_piece(pid, P, d):
         tube(bm, pts, [.13 - .025 * k / 16 for k in range(17)], rr, seg=14, broken=(False, False), wob=.06, fib=.03)   # thick poles (review)
     legs = mesh_of(bm, pid + '_Legs', wm)
     bm = bmesh.new()
-    coil(bm, apex, Vector((0, 0, 1)), .2, -.24, .06, 9, rr, .022)           # thick lashing round the crossing, several turns
-    for f in feet: coil(bm, apex, (apex - f), .15, -.1, .1, 3, rr, .02)      # frapping turns over each leg (X-wrap look)
+    coil(bm, apex, Vector((0, 0, 1)), .21, -.24, .06, 9, rr, .03)           # thick lashing round the crossing, several turns
+    for f in feet: coil(bm, apex, (apex - f), .155, -.1, .1, 3, rr, .027)      # frapping turns over each leg (X-wrap look)
     for f in feet:                                                         # rope wraps at the feet (stakes)
-        dvec = (apex - f).normalized(); coil(bm, f, dvec, .145, .15, .34, 5, rr, .018)
+        dvec = (apex - f).normalized(); coil(bm, f, dvec, .15, .15, .34, 5, rr, .025)
     pul = apex + Vector((0, 0, -.42))
     hook = Vector((0, 0, 1.25))
-    tube(bm, [pul + Vector((.11, 0, 0)) + (hook + Vector((.03, 0, .42)) - pul - Vector((.11, 0, 0))) * k / 10 for k in range(11)], [.012] * 11, rr, seg=6, broken=(False, False), wob=.02)
+    tube(bm, [pul + Vector((.11, 0, 0)) + (hook + Vector((.03, 0, .42)) - pul - Vector((.11, 0, 0))) * k / 10 for k in range(11)], [.017] * 11, rr, seg=6, broken=(False, False), wob=.02)
     f0 = feet[0] + (apex - feet[0]) * .3                                   # haul line from the pulley down to a leg, tied off
-    tube(bm, [pul + Vector((-.11, 0, 0)) + (f0 - pul - Vector((-.11, 0, 0))) * k / 14 + Vector((0, 0, -.12 * math.sin(math.pi * k / 14))) for k in range(15)], [.012] * 15, rr, seg=6, broken=(False, False), wob=.02)
-    coil(bm, f0, (apex - feet[0]), .145, -.06, .06, 3, rr, .016)
+    tube(bm, [pul + Vector((-.11, 0, 0)) + (f0 - pul - Vector((-.11, 0, 0))) * k / 14 + Vector((0, 0, -.12 * math.sin(math.pi * k / 14))) for k in range(15)], [.017] * 15, rr, seg=6, broken=(False, False), wob=.02)
+    coil(bm, f0, (apex - feet[0]), .15, -.06, .06, 3, rr, .022)
     # rope cradle round the hanging rammer
     hs, hh = .22, .42; zb = hook.z - .42 - hh                               # square rammer: half size, height, bottom z (review: square stone, rope tied in a cross)
     for ax in (0, 1):                                                      # two bands round under the bottom, crossing
@@ -121,13 +122,13 @@ def frame_piece(pid, P, d):
         seg_pts = []
         for i in range(3):
             for k in range(8): seg_pts.append(pts[i] + (pts[i + 1] - pts[i]) * k / 8)
-        seg_pts.append(pts[3]); tube(bm, seg_pts, [.014] * len(seg_pts), rr, seg=6, broken=(False, False), wob=.02)
+        seg_pts.append(pts[3]); tube(bm, seg_pts, [.019] * len(seg_pts), rr, seg=6, broken=(False, False), wob=.02)
     ring = [Vector(((hs + .013) * (1 if k in (0, 3, 4) else -1), (hs + .013) * (1 if k in (0, 1, 4) else -1), zb + hh * .55)) for k in range(5)]
-    tube(bm, [ring[i // 6] + (ring[i // 6 + 1] - ring[i // 6]) * (i % 6) / 6 for i in range(24)] + [ring[4]], [.013] * 25, rr, seg=6, broken=(False, False), wob=.02)
+    tube(bm, [ring[i // 6] + (ring[i // 6 + 1] - ring[i // 6]) * (i % 6) / 6 for i in range(24)] + [ring[4]], [.018] * 25, rr, seg=6, broken=(False, False), wob=.02)
     knot = Vector((0, 0, hook.z - .1))
     for cx, cy in ((1, 1), (1, -1), (-1, 1), (-1, -1)):                    # four slings from the top corners to the knot under the hook
-        c0 = Vector((cx * hs, cy * hs, zb + hh + .01)); tube(bm, [c0 + (knot - c0) * k / 8 for k in range(9)], [.013] * 9, rr, seg=6, broken=(False, False), wob=.02)
-    coil(bm, knot, Vector((0, 0, 1)), .03, -.04, .06, 4, rr, .016)
+        c0 = Vector((cx * hs, cy * hs, zb + hh + .01)); tube(bm, [c0 + (knot - c0) * k / 8 for k in range(9)], [.018] * 9, rr, seg=6, broken=(False, False), wob=.02)
+    coil(bm, knot, Vector((0, 0, 1)), .035, -.04, .06, 4, rr, .022)
     rope = mesh_of(bm, pid + '_Rope', rm)
     st = K.cut_stone(pid + '_Rammer', (2 * hs, 2 * hs, hh), sm, seed=rr.randint(1, 99), chip=.8, res=.025); st.location = (0, 0, zb + hh / 2); Q.apply_all(st); bpy.ops.object.transform_apply(location=True)
     tv = [rr.random()] * len(st.data.vertices); K.set_tv(st, tv)
@@ -145,13 +146,13 @@ def frame_piece(pid, P, d):
 def hand_rammer(pid, P, d):
     rr = random.Random(P['seed'])
     sm = Q.qs01_granite(pid + '_StoneProc', moss=0)
-    hm = K.old_wood(pid + '_HandleProc', axis='X', cols=CFG.get('hcols', WARM), crack=.6)
+    hm = K.old_wood(pid + '_HandleProc', axis='X', cols=CFG.get('hcols', OLD), crack=1.5)                        # v002c review: old, dark, cracked
     Bh = next(n for n in hm.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'); N, L = hm.node_tree.nodes, hm.node_tree.links
     ob = N.new('ShaderNodeTexCoord').outputs['Object']; sep = N.new('ShaderNodeSeparateXYZ'); L.new(ob, sep.inputs[0])
     grip = K.mask(N, L, K.mth(N, L, 'ABSOLUTE', sep.outputs['X']), .2, .3)                                                 # polished where held (|x| > .25)
-    L.new(K.mth(N, L, 'SUBTRACT', .85, K.mth(N, L, 'MULTIPLY', grip, .55)), Bh.inputs['Roughness'])
+    L.new(K.mth(N, L, 'SUBTRACT', .9, K.mth(N, L, 'MULTIPLY', grip, .6)), Bh.inputs['Roughness'])
     srcc = Bh.inputs['Base Color'].links[0].from_socket
-    L.new(K.mix(N, L, K.mth(N, L, 'MULTIPLY', grip, .35), srcc, (.2, .14, .085)), Bh.inputs['Base Color'])   # hand-polished, lighter (review: looked like black iron)
+    L.new(K.mix(N, L, K.mth(N, L, 'MULTIPLY', grip, .5), srcc, (.15, .095, .05)), Bh.inputs['Base Color'])   # v002c: hand-worn smooth, glossy honey-brown grips
     st = rammer_stone(pid + '_Stone', sm, rr, P.get('r', .2), .38); K.set_tv(st, [.5] * len(st.data.vertices)); st.data.materials.clear(); st.data.materials.append(sm)
     hs = []; bm = bmesh.new(); hz = .38 * .55
     for k in range(2):

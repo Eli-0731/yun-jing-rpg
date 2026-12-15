@@ -66,12 +66,12 @@ def bed(name, x0, x1, mat, rr):
         if x1 - (x + ln) < .15: ln = x1 - x
         o = K.cut_stone(f'{name}_S{len(parts)}', (ln - .012, IW + .04, .1), mat, seed=rr.randint(1, 99), chip=.5, res=.04)
         o.location = (x + ln / 2, 0, BED - .05 + rr.uniform(-.006, .006)); o.rotation_euler = (rr.uniform(-.01, .01), rr.uniform(-.01, .01), rr.uniform(-.015, .015))
-        Q.apply_all(o); K.set_tv(o, [rr.random() * .6] * len(o.data.vertices)); parts.append(o); x += ln
-    for i in range(int((x1 - x0) * CFG.get('cob', 4))):
+        Q.apply_all(o); K.set_tv(o, [.4 + rr.random() * .6] * len(o.data.vertices)); parts.append(o); x += ln
+    for i in range(int((x1 - x0) * CFG.get('cob', 9))):
         s = rr.uniform(.05, .12)
         c = K.rock(f'{name}_Cob{i}', (s * 1.3, s, s * .55), mat, seed=rr.randint(1, 999), round_=.85, cuts=5, crack=0, sub=2)
         c.location = (rr.uniform(x0 + .1, x1 - .1), rr.uniform(-IW / 2 + .08, IW / 2 - .08), BED + s * .12); c.rotation_euler.z = rr.uniform(0, 6.28)
-        Q.apply_all(c); K.set_tv(c, [rr.random() * .5] * len(c.data.vertices)); parts.append(c)
+        Q.apply_all(c); K.set_tv(c, [.5 + rr.random() * .5] * len(c.data.vertices)); parts.append(c)
     return parts
 
 
@@ -90,7 +90,7 @@ def build(pid, P):
     if os.path.exists(os.path.join(d, f'{pid}_{Q.VER}.fbx')) and not FORCE: print('SKIP', pid); return
     bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; sc.world = bpy.data.worlds.new('W')
     rr = random.Random(P['seed']); L = P['L']; x0, x1 = -L / 2, L / 2
-    mat = Q.qs01_granite(pid + '_Proc', moss=CFG.get('moss', .45) * P.get('moss', 1), wl=WL, reach=CFG.get('reach', .05))   # moss only in joints / shade (review)
+    mat = Q.qs01_stone(pid + '_Proc', moss=CFG.get('moss', .45) * P.get('moss', 1), wl=WL, reach=CFG.get('reach', .05))   # v002c review: QS01's own warm material
     parts = []
     walls = {1: wall(pid + '_WallL', x0, x1, 1, mat, rr), -1: wall(pid + '_WallR', x0, x1, -1, mat, rr)}
     for s in walls.values(): parts += s
