@@ -1,0 +1,71 @@
+{
+  "name_zh": "獨輪車（雞公車）載兩袋麻袋",
+  "package": "docs/execution/2026-12-15/A-150h-john.md",
+  "slot": "A1_QingxiVillage_Yard",
+  "materials": [
+    "Wood",
+    "Wheel",
+    "Iron",
+    "Sack",
+    "Rope"
+  ],
+  "texture_files": [
+    "QM08_Barrow_Loaded_Iron_Albedo.png",
+    "QM08_Barrow_Loaded_Iron_MaskURP.png",
+    "QM08_Barrow_Loaded_Iron_Normal.png",
+    "QM08_Barrow_Loaded_Iron_ORM.png",
+    "QM08_Barrow_Loaded_Rope_Albedo.png",
+    "QM08_Barrow_Loaded_Rope_MaskURP.png",
+    "QM08_Barrow_Loaded_Rope_Normal.png",
+    "QM08_Barrow_Loaded_Rope_ORM.png",
+    "QM08_Barrow_Loaded_Sack_Albedo.png",
+    "QM08_Barrow_Loaded_Sack_MaskURP.png",
+    "QM08_Barrow_Loaded_Sack_Normal.png",
+    "QM08_Barrow_Loaded_Sack_ORM.png",
+    "QM08_Barrow_Loaded_Wheel_Albedo.png",
+    "QM08_Barrow_Loaded_Wheel_MaskURP.png",
+    "QM08_Barrow_Loaded_Wheel_Normal.png",
+    "QM08_Barrow_Loaded_Wheel_ORM.png",
+    "QM08_Barrow_Loaded_Wood_Albedo.png",
+    "QM08_Barrow_Loaded_Wood_MaskURP.png",
+    "QM08_Barrow_Loaded_Wood_Normal.png",
+    "QM08_Barrow_Loaded_Wood_ORM.png"
+  ],
+  "length_m": 1.6,
+  "wheel_diameter_m": 0.8,
+  "deck_height_m": 0.49,
+  "front": "+X (wheel)",
+  "loaded": true,
+  "asset": "QM08_Barrow_Loaded",
+  "version": "v001",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 10448,
+      "materials": 5
+    },
+    "LOD1": {
+      "triangles": 5224,
+      "materials": 5
+    },
+    "LOD2": {
+      "triangles": 1566,
+      "materials": 5
+    }
+  },
+  "collision": {
+    "objects": [
+      "QM08_Barrow_Loaded_Collision_Wheel",
+      "QM08_Barrow_Loaded_Collision_Deck",
+      "QM08_Barrow_Loaded_Collision_Handles"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 36
+  },
+  "sockets": [
+    "Socket_GripL",
+    "Socket_GripR"
+  ],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}

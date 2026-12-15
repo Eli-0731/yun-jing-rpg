@@ -1,0 +1,61 @@
+{
+  "name_zh": "獨輪車（雞公車）空車",
+  "package": "docs/execution/2026-12-15/A-150h-john.md",
+  "slot": "A1_QingxiVillage_Yard",
+  "materials": [
+    "Wood",
+    "Wheel",
+    "Iron"
+  ],
+  "texture_files": [
+    "QM08_Barrow_Empty_Iron_Albedo.png",
+    "QM08_Barrow_Empty_Iron_MaskURP.png",
+    "QM08_Barrow_Empty_Iron_Normal.png",
+    "QM08_Barrow_Empty_Iron_ORM.png",
+    "QM08_Barrow_Empty_Wheel_Albedo.png",
+    "QM08_Barrow_Empty_Wheel_MaskURP.png",
+    "QM08_Barrow_Empty_Wheel_Normal.png",
+    "QM08_Barrow_Empty_Wheel_ORM.png",
+    "QM08_Barrow_Empty_Wood_Albedo.png",
+    "QM08_Barrow_Empty_Wood_MaskURP.png",
+    "QM08_Barrow_Empty_Wood_Normal.png",
+    "QM08_Barrow_Empty_Wood_ORM.png"
+  ],
+  "length_m": 1.6,
+  "wheel_diameter_m": 0.8,
+  "deck_height_m": 0.49,
+  "front": "+X (wheel)",
+  "loaded": false,
+  "asset": "QM08_Barrow_Empty",
+  "version": "v001",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 6688,
+      "materials": 3
+    },
+    "LOD1": {
+      "triangles": 3344,
+      "materials": 3
+    },
+    "LOD2": {
+      "triangles": 1002,
+      "materials": 3
+    }
+  },
+  "collision": {
+    "objects": [
+      "QM08_Barrow_Empty_Collision_Wheel",
+      "QM08_Barrow_Empty_Collision_Deck",
+      "QM08_Barrow_Empty_Collision_Handles"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 36
+  },
+  "sockets": [
+    "Socket_GripL",
+    "Socket_GripR"
+  ],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}

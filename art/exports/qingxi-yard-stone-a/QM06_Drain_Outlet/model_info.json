@@ -1,0 +1,63 @@
+{
+  "name_zh": "滴水溝 出水口（尾端出水、卵石和濕泥）",
+  "package": "docs/execution/2026-12-15/A-150h-john.md",
+  "slot": "A1_QingxiVillage_Yard",
+  "materials": [
+    "Stone",
+    "Soil",
+    "Water"
+  ],
+  "texture_files": [
+    "QM06_Drain_Outlet_Soil_Albedo.png",
+    "QM06_Drain_Outlet_Soil_MaskURP.png",
+    "QM06_Drain_Outlet_Soil_Normal.png",
+    "QM06_Drain_Outlet_Soil_ORM.png",
+    "QM06_Drain_Outlet_Stone_Albedo.png",
+    "QM06_Drain_Outlet_Stone_MaskURP.png",
+    "QM06_Drain_Outlet_Stone_Normal.png",
+    "QM06_Drain_Outlet_Stone_ORM.png",
+    "QM06_Drain_Outlet_Water_Albedo.png",
+    "QM06_Drain_Outlet_Water_MaskURP.png",
+    "QM06_Drain_Outlet_Water_Normal.png",
+    "QM06_Drain_Outlet_Water_ORM.png"
+  ],
+  "kind": "outlet",
+  "length_m": 1.2,
+  "inner_width_m": 0.18,
+  "bed_z_m": 0.015,
+  "edge_top_z_m": [
+    0.11,
+    0.135
+  ],
+  "note": "sits on the ground (soil banks slope down to z=0 about 37 cm out from the centre line); ends join end to end (Socket_In -> Socket_Out)",
+  "asset": "QM06_Drain_Outlet",
+  "version": "v001",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 8416,
+      "materials": 3
+    },
+    "LOD1": {
+      "triangles": 4207,
+      "materials": 3
+    },
+    "LOD2": {
+      "triangles": 1259,
+      "materials": 3
+    }
+  },
+  "collision": {
+    "objects": [
+      "QM06_Drain_Outlet_Collision"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 40
+  },
+  "sockets": [
+    "Socket_In",
+    "Socket_Out"
+  ],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}
