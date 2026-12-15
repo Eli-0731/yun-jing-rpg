@@ -185,14 +185,19 @@ def kerb(pid, P, d):
 
 # ---------------- QW06 retaining wall ----------------
 def wall_mat(name):
-    m = Q.qs01_granite(name, moss=CFG.get('moss6', 1.1), reach=.25, warm=(1.08, 1.0, .88))
+    m = Q.qs01_stone(name, moss=CFG.get('moss6', .35), reach=.04)                                   # v002d review: QS01's warm granite, moss only in joints / foot
     N, L = m.node_tree.nodes, m.node_tree.links; B = next(n for n in N if n.type == 'BSDF_PRINCIPLED')
+    oz6 = K.obj_z(N, L); gm6 = N.new('ShaderNodeNewGeometry')
+    cav = K.mth(N, L, 'SUBTRACT', 1, K.mask(N, L, gm6.outputs['Pointiness'], .45, .51))                   # joints / recesses
+    foot = K.mth(N, L, 'SUBTRACT', 1, K.mask(N, L, K.mth(N, L, 'ADD', oz6, K.mth(N, L, 'MULTIPLY', K.nz(N, L, 4, 4, .6), .12)), .05, .35))   # wall foot
+    mz = K.mth(N, L, 'MULTIPLY', K.mth(N, L, 'MAXIMUM', cav, foot), K.mask(N, L, K.nz(N, L, 9, 5, .6), .35, .55))
+    L.new(K.mix(N, L, K.mth(N, L, 'MULTIPLY', mz, .85), B.inputs['Base Color'].links[0].from_socket, K.ramp(N, L, K.nz(N, L, 30, 4, .6), [(.3, Q.QS01_MOSS[0]), (.7, Q.QS01_MOSS[1])])), B.inputs['Base Color'])
     ob = N.new('ShaderNodeTexCoord').outputs['Object']; sp = N.new('ShaderNodeSeparateXYZ'); L.new(ob, sp.inputs[0])
-    m4 = N.new('ShaderNodeMapping'); m4.inputs['Scale'].default_value = (24, 24, .7); L.new(ob, m4.inputs['Vector'])
+    m4 = N.new('ShaderNodeMapping'); m4.inputs['Scale'].default_value = (11, 11, .55); L.new(ob, m4.inputs['Vector'])
     streak = K.mask(N, L, K.nz(N, L, 1, 3, .5, None, m4.outputs['Vector']), .5, .58)               # vertical rain streaks (v002b: darker, longer)
     streak = K.mth(N, L, 'MULTIPLY', streak, K.mask(N, L, sp.outputs['Z'], -.2, .9))
     c = B.inputs['Base Color'].links[0].from_socket
-    L.new(K.mix(N, L, K.mth(N, L, 'MULTIPLY', streak, CFG.get('streak', .45)), c, (.03, .028, .024)), B.inputs['Base Color']); return m
+    L.new(K.mix(N, L, K.mth(N, L, 'MULTIPLY', streak, CFG.get('streak', .25)), c, (.03, .028, .024)), B.inputs['Base Color']); return m
 
 
 def rwall(pid, P, d):
