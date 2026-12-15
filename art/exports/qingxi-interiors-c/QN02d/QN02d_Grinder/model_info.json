@@ -1,0 +1,96 @@
+{
+  "asset": "QN02d_Grinder",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "QN02d_Grinder_Detail_HubHardware_LOD0"
+  ],
+  "name_zh": "藥碾子（船形鑄鐵槽＋碾輪木柄）",
+  "note": "船形鑄鐵藥碾子（長 0.52 m），一體鑄造拱底外撇雙腳，厚鑄鐵碾輪與車製雙槽硬木橫柄，含軸心墊圈銷釘細節件（Detail_HubHardware）。槽底摩擦軌與輪緣磨亮，凹處帶鐵鏽與砂鑄顆粒。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 under cast-iron feet, front facing -Y",
+  "dimensions_m": [
+    0.522,
+    0.3384,
+    0.1839
+  ],
+  "bounds_min_m": [
+    -0.2611,
+    -0.1692,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.2609,
+    0.1692,
+    0.1839
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 13300,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 6650,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 2074,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 13300,
+    "LOD1": 6650,
+    "LOD2": 2074
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN02d_Grinder"
+  ],
+  "textures": [
+    "QN02d_Grinder_Albedo.png",
+    "QN02d_Grinder_MaskURP.png",
+    "QN02d_Grinder_Normal.png",
+    "QN02d_Grinder_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN02d_Grinder_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN02d_Grinder_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN02d_Grinder_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN02d_Grinder_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN02d_Grinder_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN02d_Grinder.glb",
+  "fbx": "QN02d_Grinder.fbx",
+  "blend": "QN02d_Grinder.blend",
+  "reference": "art/references/QN02d/grinder-prompt.txt (grinder-three-view-01.png, grinder-scene-01.png)"
+}

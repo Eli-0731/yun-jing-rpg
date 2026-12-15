@@ -1,0 +1,115 @@
+{
+  "asset": "QN01_Door_A",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "QN01_Door_A_Detail_Hardware_LOD0"
+  ],
+  "name_zh": "雙扇木門 A（拼板鐵箍）",
+  "note": "Double wooden door, plank-and-batten with iron straps, 1.0 x 2.1 m opening, threshold and pivot stones; leaves swing inward (+Y) on their hinges",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom centre of the 1.0 x 2.1 m opening at floor level; front -Y",
+  "dimensions_m": [
+    1.007,
+    0.2572,
+    2.1003
+  ],
+  "bounds_min_m": [
+    -0.5054,
+    -0.1072,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.5016,
+    0.15,
+    2.1003
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 6544,
+      "objects": 4,
+      "objects_without_detail": 3,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 3272,
+      "objects": 4,
+      "objects_without_detail": 3,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 978,
+      "objects": 4,
+      "objects_without_detail": 3,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 6544,
+    "LOD1": 3272,
+    "LOD2": 978
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN01_Door_A"
+  ],
+  "textures": [
+    "QN01_Door_A_Albedo.png",
+    "QN01_Door_A_MaskURP.png",
+    "QN01_Door_A_Normal.png",
+    "QN01_Door_A_ORM.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_resolution_px": {
+    "QN01_Door_A_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN01_Door_A_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN01_Door_A_ORM.png": [
+      2048,
+      2048
+    ],
+    "QN01_Door_A_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN01_Door_A_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN01_Door_A.glb",
+  "fbx": "QN01_Door_A.fbx",
+  "blend": "QN01_Door_A.blend",
+  "reference": "art/references/QN01/prompt.txt (door-three-view-cand-3.png)",
+  "leaves": {
+    "QN01_Door_A_LeafL": {
+      "hinge_m": [
+        -0.413,
+        0.087,
+        0.114
+      ],
+      "opens": "inward, about +Z toward +Y, up to 100°"
+    },
+    "QN01_Door_A_LeafR": {
+      "hinge_m": [
+        0.413,
+        0.087,
+        0.114
+      ],
+      "opens": "inward, about +Z toward +Y, up to 100°"
+    }
+  },
+  "collision_note": "the last box is the closed leaves; turn it off while the door is open"
+}
