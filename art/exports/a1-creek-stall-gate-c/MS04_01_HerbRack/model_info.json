@@ -1,28 +1,28 @@
 {
   "asset": "MS04_01_HerbRack",
-  "version": "v002",
+  "version": "v003",
   "minTier": "standard",
   "detailObjects": [
     "MS04_01_HerbRack_Detail_Small"
   ],
   "name_zh": "竹架貨台",
   "slot": "A1_QingxiVillage_StallRack",
-  "note": "竹架貨台（照三視圖 MS04-cand-2）：四根立竹、前上方一根掛竿伸出立竹外，頂上側竿和後竿、背面交叉斜撐，每個接點用麻繩綁；0.8 m 一層竹板放三個竹盤（紅豆、小米、乾根切片），0.2 m 下層兩個竹簍（一個蓋布）。掛竿上一排倒掛的藥草束（綠葉、黃花、薰衣草紫）和兩串乾辣椒。 v002（#165 審查）：竹竿加粗到 6–8 cm、竹盤加大並堆成小山、11 束乾藥草（葉束 14 枝、黃花 16 枝、紫穗 17 枝）與兩串辣椒、下層和地上各兩個竹簍，分別做高低提把、直篾和菱形交叉篾，另有兩袋穀子。",
+  "note": "竹架貨台（照三視圖 MS04-cand-2）：四根立竹、前上方一根掛竿伸出立竹外，頂上側竿和後竿、背面交叉斜撐，每個接點用麻繩綁；0.8 m 一層竹板放三個竹盤（紅豆、小米、乾根切片），0.2 m 下層兩個竹簍（一個蓋布）。掛竿上一排倒掛的藥草束（綠葉、黃花、薰衣草紫）和兩串乾辣椒。 v003（#165 複審）：竹竿加粗到 6–8 cm、竹盤加大並堆成小山、7 束長約 50–60 cm 的乾藥草（葉束 23 枝、黃花 21 枝、紫穗 29 枝）與兩串辣椒、下層和地上各兩個竹簍，分別做高低提把、直篾和菱形交叉篾，另有兩袋穀子。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 189036,
+      "triangles": 209018,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 94517,
+      "triangles": 104508,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 28354,
+      "triangles": 31352,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
@@ -108,9 +108,9 @@
   },
   "lods": {
     "Wood": {
-      "LOD0": 135116,
-      "LOD1": 67557,
-      "LOD2": 20266
+      "LOD0": 155098,
+      "LOD1": 77548,
+      "LOD2": 23264
     },
     "Detail_Small": {
       "LOD0": 53920,
@@ -119,9 +119,9 @@
     }
   },
   "lod_totals": {
-    "LOD0": 189036,
-    "LOD1": 94517,
-    "LOD2": 28354
+    "LOD0": 209018,
+    "LOD1": 104508,
+    "LOD2": 31352
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -189,7 +189,7 @@
     "Socket_Front.001",
     "Socket_ShelfTop.001"
   ],
-  "glb": "MS04_01_HerbRack_v002.glb",
+  "glb": "MS04_01_HerbRack_v003.glb",
   "interface": {
     "shelf_top_m": 0.8,
     "hang_pole_m": 1.9
@@ -198,12 +198,17 @@
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 88.2,
-        "median": 141.4,
-        "p90": 204.0,
-        "area_m2": 34.8
+        "p10": 76.7,
+        "median": 144.4,
+        "p90": 234.2,
+        "area_m2": 34.7
       },
-      "inside_or_covered": null,
+      "inside_or_covered": {
+        "p10": 59.0,
+        "median": 71.6,
+        "p90": 187.0,
+        "area_m2": 3.6
+      },
       "atlas_px": 2048,
       "style_spec_target": "256 px/m for buildings"
     }

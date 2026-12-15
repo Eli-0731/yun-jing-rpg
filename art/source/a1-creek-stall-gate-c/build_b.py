@@ -29,6 +29,15 @@ for mod in ('dk01', 'ms04', 'gt01'):
     if m and hasattr(m, 'checks'): setattr(bvh, f'{mod}_checks', m.checks)
 
 
+_bake = bvh.pl.bake
+def bake(tex_dir, size, objs=None, prefix=None):
+    if prefix == 'MS04_01_HerbRack':
+        import herb_cells
+        return herb_cells.bake(_bake,tex_dir,size,objs,prefix)
+    return _bake(tex_dir,size,objs=objs,prefix=prefix)
+bvh.pl.bake = bake
+
+
 _merge = bvh.merge_per_lod
 def merge_per_lod():
     _merge()
@@ -43,6 +52,10 @@ def tidy_info(aid):
     d = json.loads(f.read_text(encoding='utf-8'))
     d['textures_note'] = 'baked atlas: Albedo (sRGB), Normal (OpenGL +Y), ORM (R AO, G roughness, B metallic), MaskURP (R metallic, G AO, A smoothness)' + \
         ('; roof tiles: shared VL_RoofTiles_* (Josh)' if any('RoofTiles' in m for m in d.get('materials', [])) else '')
+    if aid == 'GT01_01_YardGate' and d.get('version') == 'v003':
+        d['textures_note'] = d['textures_note'].replace('shared VL_RoofTiles_* (Josh)', 'local dark VL_RoofTiles_* variant with moss in the channels')
+        d['modeling_method'] = bvh.ASSETS[aid]['method']
+        d['unity']['materials']['M_' + aid + '_RoofTiles']['uv'] = 'own (tile cells, local dark variant)'
     f.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding='utf-8')
 
 

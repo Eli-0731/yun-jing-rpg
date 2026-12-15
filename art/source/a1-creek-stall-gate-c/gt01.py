@@ -52,6 +52,130 @@ VAR = {1: dict(ang=(0., -62.), old=False, hang=False, r2=True), 2: dict(ang=(0.,
        3: dict(ang=(12., -24.), old=True, hang=False), 4: dict(ang=(80., -78.), old=False, hang=True)}
 
 
+SHARED_TILES = RF.TILE_DIR
+
+
+def gate_tiles():
+    # Private tile cells; never write to the shared house material.
+    import numpy as np
+    from pathlib import Path
+    out = Path(__file__).resolve().parents[4] / 'tooling/bake-cache/gt01_01_v003_clay/Textures'
+    out.mkdir(parents=True,exist_ok=True)
+    name = 'VL_RoofTiles_BaseColor.png'
+    im = bpy.data.images.load(str(SHARED_TILES/name),check_existing=False)
+    w,h = im.size
+    rgba = np.empty(w*h*4,np.float32)
+    im.pixels.foreach_get(rgba)
+    rgb = rgba.reshape(h,w,4)[:,:,:3]
+    lum = rgb.mean(axis=2)
+    y,x = np.mgrid[0:h,0:w]
+    u = (x*8/w)%1
+    rng = np.random.default_rng(165)
+    def noise(k):
+        a = rng.random((h//k+2,w//k+2))
+        ix,iy = x//k,y//k
+        tx,ty = (x%k)/k,(y%k)/k
+        return (a[iy,ix]*(1-tx)+a[iy,ix+1]*tx)*(1-ty)+(a[iy+1,ix]*(1-tx)+a[iy+1,ix+1]*tx)*ty
+    coarse,grain,dust = noise(49),noise(11),noise(2)
+    grey = np.clip(.119+.36*(lum-np.median(lum))+.041*(coarse-.5)+.023*(grain-.5)+.022*(dust-.5),.065,.195)
+    # Sample 24 interiors from ambientCG RoofingTiles001. Leave the
+    # shingle edges out: each cell belongs to one curved clay tile.
+    import os
+    textures = Path(os.environ.get('YC_PHOTO_TEX') or Path(__file__).resolve().parents[4]/'tooling/textures')
+    row = (y*3//h)
+    sx = ((x*8//w+.5+(u-.5)*.52)/8)
+    sy = ((row*5+.37+((y*3/h)%1-.5)*.64)/16)
+    sx += (row%2)*.0625
+    def sample(label):
+        path = textures/'RoofingTiles001'/('RoofingTiles001_2K-JPG_'+label+'.jpg')
+        source = bpy.data.images.load(str(path),check_existing=False)
+        source.colorspace_settings.name='Non-Color'
+        sw,sh = source.size
+        data = np.empty((sh,sw,4),np.float32)
+        source.pixels.foreach_get(data.ravel())
+        bpy.data.images.remove(source)
+        return data[sh-1-(sy*sh).astype(int),(sx*sw).astype(int)%sw,:3]
+    def contrast(a):
+        return np.clip((a-np.median(a))/max(.01,a.std()),-2.4,2.4)
+    weather = contrast(sample('Color').mean(axis=2))
+    clay_rough = contrast(sample('Roughness')[:,:,0])
+    clay_normal = sample('NormalGL')[:,:,:2]*2-1
+    grey = np.clip(grey + .026*weather,.05,.245)
+    # Water runs down the centres of pan tiles, collecting behind overlapping lips.
+    wet = (x<w/2)*np.exp(-((u-.5)/.285)**2)
+    band = (y*3/h)%1
+    moss = np.clip((.55*coarse+.27*grain+.18*dust+.295*wet+.10*(band<.18)-.879)*7,0,1)
+    rgb[:] = grey[:,:,None]*np.array([1.035,1.015,.98])*(1-moss[:,:,None])+moss[:,:,None]*(.52+.55*grain[:,:,None])*np.array([.305,.308,.123])
+    # Each of eight columns holds three clay courses. The first .06 is
+    # the vertical return of a lip; its raised edge catches the light.
+    clip = lambda v: np.clip(v,0.,1.)
+    kiln = noise(24)
+    flint = noise(4)
+    worn = np.exp(-((band-.071+.018*(flint-.5))/.026)**2)
+    under = clip((band-.825)/.175)**1.45
+    pitting = clip((.245-dust)*7)*clip((.66-grain)*4)
+    shade = np.clip(1+.67*(kiln-.5)+.61*(grain-.5)+.62*(flint-.5)
+                    +.48*(dust-.5)-.52*pitting-.56*under, .25,1.9)
+    shade *= np.where(band<.047,.56,1.)
+    shade *= 1-.22*wet
+    rgb[:] *= shade[:,:,None]
+    rgb[:] += (worn*(.052+.157*grain))[:,:,None]*np.array([1.,.94,.82])
+    rgb[:] += (clip((flint-.72)*5)*clip((grain-.5)*6)*.096)[:,:,None]
+    rgb[:] = np.clip(rgb,.026,.44)
+    im.pixels.foreach_set(rgba)
+    im.filepath_raw=str(out/name); im.file_format='PNG'; im.save()
+    bpy.data.images.remove(im)
+    # Use the same weathering for relief and reflectance. The eave lip
+    # is abraded, moss stays matte and retained rain darkens the trough.
+    relief = .34*grain+.20*flint+.15*dust-.39*pitting+.42*worn+.68*moss
+    dy,dx = np.gradient(relief)
+    for kind in ('Normal','Roughness','MetallicSmoothness'):
+        path = 'VL_RoofTiles_'+kind+'.png'
+        tex = bpy.data.images.load(str(SHARED_TILES/path),check_existing=False)
+        tex.colorspace_settings.name='Non-Color'
+        tex.pixels.foreach_get(rgba)
+        if kind=='Normal':
+            vec = rgb*2.-1.
+            vec[:,:,0] -= dx*.94 - .85*clay_normal[:,:,0]
+            vec[:,:,1] -= dy*1.21 + .85*clay_normal[:,:,1]
+            rgb[:] = .5+.5*vec/np.maximum(np.linalg.norm(vec,axis=2,keepdims=True),.001)
+        elif kind=='Roughness':
+            rough = np.clip(.75+.087*clay_rough+.15*(kiln-.5)+.18*(flint-.5)+.17*pitting-.17*worn-.16*wet+.23*moss,.44,.97)
+            rgb[:] = rough[:,:,None]
+        else:
+            rgba.reshape(h,w,4)[:,:,3] = 1-rough
+        tex.pixels.foreach_set(rgba)
+        tex.filepath_raw=str(out/path);tex.file_format='PNG';tex.save()
+        bpy.data.images.remove(tex)
+    return out
+
+
+def checked_timber():
+    # DK01 deck wood, with long splits parallel to each member and a pale exposed lip.
+    from photo_tex import _outs
+    m = vw.old_wood('Weathered_Gate_Frame',(.039,.031,.022),(.175,.134,.091),
+                    weather=(.18,.162,.137),grey=.74,ground_h=.32,checks=1.65,wear=.72,period=.044)
+    photo_wood(m,'Wood062',along=1.8,across=.40,contrast=1.48,sat=.19,bump=.68)
+    g = tm.G(m)
+    ci,col,ri,rough,nin = _outs(g)
+    co,_ = tm._grain_coords(g,(1,1,1))
+    u,v,w = vw._sep(g,co)
+    mul = lambda a,b:g.math('MULTIPLY',a,b)
+    add = lambda a,b:g.math('ADD',a,b)
+    bend = g.noise(vw._vec(g,mul(u,3.),v,w),1.,4,.61)
+    phase = add(mul(add(v,mul(w,.87)),9.),mul(bend,.19))
+    line = g.math('ABSOLUTE',g.math('SUBTRACT',g.math('FRACT',phase),.5))
+    breaks = g.noise(vw._vec(g,mul(u,1.8),mul(v,13.),mul(w,12.)),1.,3,.52)
+    tip = g.maprange(breaks,.38,.61)
+    crack = g.maprange(g.math('SUBTRACT',line,mul(tip,.045)),.022,.001)
+    crack = mul(crack,g.maprange(tip,.04,.27))
+    edge = mul(g.maprange(line,.112,.046),tip)
+    col = g.mix(mul(edge,.44),col,(.235,.20,.15))
+    g.link(g.mix(crack,col,(.005,.0035,.0025)),ci)
+    g.link(g.bump(mul(crack,-1.),.85,.009,nin.links[0].from_socket),nin)
+    return m
+
+
 def palette():
     P = {}
     P['timber'] = vw.old_wood('Frame_Timber', (.05, .03, .018), (.15, .09, .052), weather=(.13, .118, .1), grey=.35, ground_h=.15, period=.05)
@@ -66,6 +190,7 @@ def palette():
     photo_stone(P['base'], 'Rock001', .5, contrast=1.2, bump=.45, bump_dist=.003)
     P['core'] = tm.plain('Wall_Core', (.05, .045, .038), rough=.95, noise=.3)
     if V.get('r2'):
+        P['exposed'] = checked_timber()
         P['stone'] = [cm.stone(f'Wall_Stone_R2_{i}', light=l, dark=d, ochre=(.2, .19, .15), moss=m, lichen=.7, crack=.5)
                       for i, (l, d, m) in enumerate((((.2, .19, .17), (.085, .08, .07), 1.7), ((.17, .16, .145), (.07, .066, .058), 2.0)))]
         for i, m in enumerate(P['stone']): photo_stone(m, 'Rock001', .55, contrast=1.25, bump=.5, bump_dist=.004, seed=(i * 3.7, 0., 0.))
@@ -89,8 +214,11 @@ def palette():
             fleck = g.math('ADD',g.noise(pos,13.,4,.6),g.math('MULTIPLY',g.noise(pos,80.,3,.6),.6))
             patina = g.math('MULTIPLY',zone,g.maprange(fleck,.68,.98))
             g.link(g.mix(patina,ci.links[0].from_socket,(.29,.263,.214)),ci)
+    RF.TILE_DIR = gate_tiles() if V.get('r2') else SHARED_TILES
     P['roof'] = RF.roof_material()
     P['tile'] = cm.tile('Ridge_Tile', base=(.06, .058, .054), light=(.13, .125, .115), moss=1.)
+    if V.get('r2'):
+        P['tile'] = cm.tile('Soot_Grey_Ridge',base=(.009,.009,.008),light=(.024,.023,.021),moss=1.6)
     P['iron'] = vl_mats.iron('Nail_Iron')
     P['moss'] = cm.moss_tuft('Roof_Moss', soft=True)
     P['grass'] = cm.weed_leaf('Eave_Grass', (.03, .06, .02), (.1, .17, .045), (.2, .24, .07))
@@ -119,6 +247,8 @@ def tiles(P):
     R = random.Random('gt01-tiles' + str(V['var']))
     moss = .45 if V['old'] else .6
     cell = lambda kind, r: (0 if r < moss else 1 if r < .85 else 2) + (4 if kind == 'roll' else 0)
+    if V.get('r2'):
+        cell = lambda kind,r: min(3,int(4*r)) + (4 if kind=='roll' else 0)
     jits = {}
     s_of = lambda t: (1 - t) / sfac
     for lod, (nu_p, nu_r, grp, mask) in enumerate(((4, 4, 1, 1), (2, 2, 1, 2), (1, 2, 3, 4))):
@@ -138,10 +268,48 @@ def tiles(P):
                     rs = jits[key]
                     place = lambda dx, t, dz, side=side, x0=x0: tuple(roof_pt(side, s_of(t), x0 + (dx if side < 0 else -dx), dz))
                     RF.strip(Vv, F, UV, M, place, kind, nu_p if kind == 'pan' else nu_r, ks, lambda kk, rs=rs, kind=kind: cell(kind, rs[kk]),
-                             (lambda kk: kk % 3) if kind == 'pan' else (lambda kk: (kk + 1) % 3), mask, grp,
+                             (lambda kk: int(rs[(kk+4)%12]*3)) if V.get('r2') else ((lambda kk: kk % 3) if kind == 'pan' else (lambda kk: (kk + 1) % 3)), mask, grp,
                              jit=lambda kk, rs=rs: ((rs[kk] - .5) * .005, 0.))
         RF.uv_part(f'Roof_Tiles_LOD{lod}', Vv, F, UV, M, P['roof'])
     V['n_courses'] = len(ks)
+    if V.get('r2'):
+        bpy.context.view_layer.update()
+        leaf_litter(P)
+
+
+def leaf_litter(P):
+    from mathutils.bvhtree import BVHTree
+    # Gather at the lip of a course, conform to the actual curved clay surface.
+    surface = next(o for o in S['parts'] if o.name.startswith('Roof_Tiles_LOD0'))
+    me = surface.data
+    tree = BVHTree.FromPolygons([surface.matrix_world @ v.co for v in me.vertices],[list(f.vertices) for f in me.polygons])
+    rng = random.Random('gate-litter')
+    dry = [tm.plain('Fallen_Leaf_'+str(i),c,rough=.88,noise=.42,scale=68.) for i,c in enumerate(
+        ((.265,.125,.025),(.16,.066,.014),(.32,.225,.061)))]
+    for side in (-1,1):
+        for col,course,count in [(-4,1,3),(-3,0,1),(-1,2,2),(1,1,1),(3,2,4),(4,0,2)]:
+            for k in range(count):
+                x = side*col*RF.PITCH + rng.uniform(-.031,.031)
+                y = side*(Y_E-(course+.28)*COURSE*.91+rng.uniform(-.038,.038))
+                a = rng.uniform(-1.3,1.3)
+                length = rng.uniform(.065,.108)
+                verts,faces = [],[]
+                for j in range(5):
+                    t = j*.25
+                    for q in (-1,0,1):
+                        dx = q*length*.215*(.07+.93*math.sin(math.pi*t))
+                        dy = (t-.5)*length
+                        px,py = x+dx*math.cos(a)+dy*math.sin(a), y-dx*math.sin(a)+dy*math.cos(a)
+                        hit = tree.ray_cast(Vector((px,py,3)),Vector((0,0,-1)))[0]
+                        if hit is None: continue
+                        verts.append((px,py,hit.z+.001+abs(q)*.004+.006*(2*t-1)**4))
+                    if j:
+                        for u in range(2):
+                            n = (j-1)*3+u
+                            faces.append((n,n+1,n+4,n+3))
+                if len(verts)==15:
+                    mesh('Caught_Leaf',verts,faces,rng.choice(dry),solid=.0018,group='Stone',detail=1,uvw=1.7)
+
 
 
 def roof_parts(P, R):
@@ -160,7 +328,10 @@ def roof_parts(P, R):
         # eave caps (round tile ends) on every roll
         for j in range(-5, 5):
             x = (j + .5) * RF.PITCH; p = roof_pt(side, 0., x, RF.ROLL_BASE + RF.LIFT + .02)
-            cyl('Eave_Cap', (p.x, p.y + side * .004, p.z), .05, .014, P['tile'], axis='y', verts=8, bevel=0., detail=1, group='Stone')
+            cyl('Eave_Cap', (p.x, p.y + side * .004, p.z), .05, .014, P['tile'], axis='y', verts=16 if V.get('r2') else 8, bevel=0., detail=1, group='Stone',uvw=3. if V.get('r2') else 1.)
+            if V.get('r2'):
+                torus('Pressed_Rim',(p.x,p.y+side*.011,p.z),.039,.0045,P['tile'],rot=(math.pi/2,0,0),
+                      major=16,minor=5,detail=1,group='Stone',uvw=2.)
     # barge boards on the gable ends
     for sx in (-1, 1):
         x = sx * (X + .025)
@@ -170,7 +341,7 @@ def roof_parts(P, R):
     # ridge: a low body, a round cap tile, small turned-up ends
     x1 = X + .04; zr = roof_pt(-1, 1., 0.).z
     xs = [-x1 + 2 * x1 * i / 16 for i in range(17)]
-    RF.sweep_box('Ridge_Body', [(x, 0., zr + .09 + .03 * (abs(x) / x1) ** 4) for x in xs], .17, .11, P['tile'], up=(0, 0, 1), grain='x', group='Stone')
+    RF.sweep_box('Ridge_Body', [(x, 0., zr + .09 + .03 * (abs(x) / x1) ** 4) for x in xs], .17, .11, P['tile'], up=(0, 0, 1), grain='x', group='Stone',uvw=3. if V.get('r2') else 1.)
     Vv, F = [], []; seg = 8
     for x in xs:
         for q in range(seg + 1):
@@ -180,7 +351,7 @@ def roof_parts(P, R):
         for q in range(seg):
             a = k * (seg + 1) + q
             F.append((a, a + seg + 1, a + seg + 2, a + 1))
-    mesh('Ridge_Cap', Vv, F, P['tile'], smooth=True, grain='x', solid=.01, group='Stone')
+    mesh('Ridge_Cap', Vv, F, P['tile'], smooth=True, grain='x', solid=.01, group='Stone',uvw=3. if V.get('r2') else 1.)
     for sx in (-1, 1):
         x = sx * x1; z0 = zr + .09 + .03
         pts = [(x - sx * .16, 0., z0), (x - sx * .04, 0., z0 + .01), (x + sx * .03, 0., z0 + .04), (x + sx * .05, 0., z0 + .08)]
@@ -212,8 +383,8 @@ def frame(P, R):
         rbox(f'Post_Base_{sx}', (x, 0., BASE_H / 2), (.34, .34, BASE_H), P['base'], r=.025, amp=.006, chips=3, hew=5, seed=11 + sx,
              group='Stone', flat='z', taper=(.9, .9))
         ztop = HEAD_Z0 + HEAD_H
-        rbox(f'Post_{sx}', (x, 0., (BASE_H + ztop) / 2), (POST, POST, ztop - BASE_H), P['timber'], r=.02, amp=.003, chips=2, hew=4,
-             seed=21 + sx, group='Wood', grain='z', div=.08)
+        rbox(f'Post_{sx}', (x, 0., (BASE_H + ztop) / 2), (POST, POST, ztop - BASE_H), P.get('exposed', P['timber']), r=.02, amp=.003, chips=2, hew=4,
+             seed=21 + sx, group='Wood', grain='z', div=.08, uvw=2.1 if V.get('r2') else 1.)
         bracket(f'Bracket_{sx}', sx * (OPEN / 2), -sx, P)
         # bracket arm along y on the post top, carrying the eave purlins; its ends cut at a slant
         zc = ARM_Z0 + ARM_H / 2
@@ -226,8 +397,8 @@ def frame(P, R):
         zr = roof_pt(-1, 1., 0.).z + RF.UNDER_TOP - .05
         rbox(f'Strut_{sx}', (x, 0., (ARM_Z0 + ARM_H + zr - .09) / 2), (.12, .12, zr - .09 - ARM_Z0 - ARM_H), P['timber'], r=.012, seed=41 + sx,
              group='Wood', grain='z')
-    between('Head_Beam', (-PX - POST / 2 - .2, 0., HEAD_Z0 + HEAD_H / 2), (PX + POST / 2 + .2, 0., HEAD_Z0 + HEAD_H / 2), HEAD_D, HEAD_H, P['timber'],
-            r=.015, amp=.003, chips=3, seed=51, group='Wood', div=.08)
+    between('Head_Beam', (-PX - POST / 2 - .2, 0., HEAD_Z0 + HEAD_H / 2), (PX + POST / 2 + .2, 0., HEAD_Z0 + HEAD_H / 2), HEAD_D, HEAD_H, P.get('exposed', P['timber']),
+            r=.015, amp=.003, chips=3, seed=51, group='Wood', div=.08, uvw=2.1 if V.get('r2') else 1.)
     # purlins: two eave purlins and the ridge purlin
     X = XH + .1
     for yy, name in ((-(Y_E - .2), 'Purlin_F'), (Y_E - .2, 'Purlin_B'), (0., 'Ridge_Purlin')):
@@ -273,6 +444,35 @@ def wall_x():
     return WALL_X_R2 if V.get('r2') else WALL_X
 
 
+def mixed_stones(P,R,xa,xb):
+    # Stagger joints vertically: deep footing at the post, a large through-stone
+    # at the return and small wedges between the two. Last face stays on the R01 plane.
+    blocks = [(0,.48,0,.33),(.48,.66,0,.15),(.66,1,0,.15),(.48,.75,.15,.33),
+              (.75,1,.15,.50),(0,.19,.33,.55),(.19,.59,.33,.55),
+              (.59,.75,.33,.50),(.59,1,.50,.72),(0,.32,.55,.83),
+              (.32,.59,.55,.69),(.32,.59,.69,.83),(.59,.81,.72,.83),(.81,1,.72,.83)]
+    for face in (-1,1):
+        for i,(l,r,b,t) in enumerate(blocks):
+            length = (xb-xa)*(r-l)
+            depth = R.uniform(.19,.25)
+            radius = min(.064,(t-b)*.26,length*.24)
+            x = xa+(xb-xa)*(l+r)*.5
+            y = face*(WALL_T/2-depth/2+R.uniform(-.009,.011))
+            rbox('Mixed_Fieldstone',(x,y,(b+t)/2),(length-.007,depth,t-b-.006),
+                 R.choice(P['stone']),r=radius,amp=.021,freq=5.4,chips=5,hew=5,
+                 skew=(R.uniform(-.022,.022) if r<1 and l>0 else 0.,R.uniform(-.02,.02)),
+                 seed=R.randrange(9999),group='Stone',div=.044,
+                 flat=('X' if r==1 else '')+('z' if b==0 else ''))
+    for b,t in [(0,.25),(.25,.59),(.59,.72),(.72,.83)]:
+        rbox('Wall_End_Stone',(xb-.11,0.,(b+t)/2),(.22,WALL_T-.26,t-b-.008),
+             R.choice(P['stone']),r=.037,amp=.015,chips=3,hew=4,seed=R.randrange(9999),
+             group='Stone',div=.05,flat='X')
+    for l,r in [(0,.42),(.42,.63),(.63,1)]:
+        rbox('Wall_Cap',(xa+(xb-xa)*(l+r)/2,0.,WALL_H-.06),
+             ((xb-xa)*(r-l)-.01,WALL_T-.016,.12),R.choice(P['stone']),r=.03,amp=.016,
+             chips=3,hew=4,seed=R.randrange(9999),group='Stone',div=.05,flat='X' if r==1 else '')
+
+
 def walls(P, R):
     """Dry-laid stub walls from the posts out to x = +-WALL_X: a hidden core and coursed rough stones on both faces and the top.
     r2: 1 m long; a lime skin with real thickness on both faces, fallen away as ct_mats / #167 _loss do it (left wall: a ragged band over
@@ -282,32 +482,35 @@ def walls(P, R):
         xa, xb = min(x0, x1), max(x0, x1)
         ca, cb = (xa + .15, xb) if sx < 0 else (xa, xb - .15)          # the core stops short of the outer end (end stones cover it)
         box(f'Wall_Core_{sx}', ((ca + cb) / 2, 0., WALL_H / 2 - .04), (cb - ca, WALL_T - (.088 if V.get("r2") else .14), WALL_H - .1), P['core'], bevel=0., group='Stone', uvw=.2)
-        z = 0.; course = 0
-        while z < WALL_H - .12:
-            h = R.uniform(.15, .27) if z + .3 < WALL_H - .12 else WALL_H - .12 - z
-            for face in (-1, 1):
-                x = xa
-                while x < xb - .02:
-                    L = min(R.uniform(.14, .34), xb - x)
-                    if xb - x - L < .08: L = xb - x
-                    d = R.uniform(.17, .24)
-                    rbox('Wall_Stone', (x + L / 2, face * (WALL_T / 2 - d / 2), z + h / 2), (L - .008, d, h - .008), R.choice(P['stone']), r=.035, amp=.018,
-                         freq=5., chips=R.randint(2, 4), hew=4, seed=R.randrange(9999), group='Stone', div=.05,
-                         flat=('x' if abs(x - xa) < 1e-6 and sx < 0 else '') + ('X' if abs(x + L - xb) < 1e-6 and sx > 0 else ''))
-                    x += L
-            # the outer end (where R01 butts on): one stone across the middle, its outer face flat on the end plane
-            xe = xb if sx > 0 else xa
-            rbox('Wall_End_Stone', (xe - sx * .11, R.uniform(-.02, .02), z + h / 2), (.22, WALL_T - .26, h - .01), R.choice(P['stone']), r=.03, amp=.012,
-                 chips=2, hew=3, seed=R.randrange(9999), group='Stone', div=.05, flat='X' if sx > 0 else 'x')
-            z += h; course += 1
-        # cap course: flatter, wider stones across the whole thickness
-        x = xa
-        while x < xb - .02:
-            L = min(R.uniform(.22, .34), xb - x)
-            if xb - x - L < .08: L = xb - x
-            rbox('Wall_Cap', (x + L / 2, R.uniform(-.02, .02), WALL_H - .06), (L - .01, WALL_T - .02, .12), R.choice(P['stone']), r=.03, amp=.012, chips=3,
-                 hew=4, seed=R.randrange(9999), group='Stone', div=.05, flat=('x' if abs(x - xa) < 1e-6 and sx < 0 else '') + ('X' if abs(x + L - xb) < 1e-6 and sx > 0 else ''))
-            x += L
+        if V.get('r2') and sx > 0:
+            mixed_stones(P,R,xa,xb)
+        else:
+            z = 0.; course = 0
+            while z < WALL_H - .12:
+                h = R.uniform(.15, .27) if z + .3 < WALL_H - .12 else WALL_H - .12 - z
+                for face in (-1, 1):
+                    x = xa
+                    while x < xb - .02:
+                        L = min(R.uniform(.14, .34), xb - x)
+                        if xb - x - L < .08: L = xb - x
+                        d = R.uniform(.17, .24)
+                        rbox('Wall_Stone', (x + L / 2, face * (WALL_T / 2 - d / 2), z + h / 2), (L - .008, d, h - .008), R.choice(P['stone']), r=.035, amp=.018,
+                             freq=5., chips=R.randint(2, 4), hew=4, seed=R.randrange(9999), group='Stone', div=.05,
+                             flat=('x' if abs(x - xa) < 1e-6 and sx < 0 else '') + ('X' if abs(x + L - xb) < 1e-6 and sx > 0 else ''))
+                        x += L
+                # the outer end (where R01 butts on): one stone across the middle, its outer face flat on the end plane
+                xe = xb if sx > 0 else xa
+                rbox('Wall_End_Stone', (xe - sx * .11, R.uniform(-.02, .02), z + h / 2), (.22, WALL_T - .26, h - .01), R.choice(P['stone']), r=.03, amp=.012,
+                     chips=2, hew=3, seed=R.randrange(9999), group='Stone', div=.05, flat='X' if sx > 0 else 'x')
+                z += h; course += 1
+            # cap course: flatter, wider stones across the whole thickness
+            x = xa
+            while x < xb - .02:
+                L = min(R.uniform(.22, .34), xb - x)
+                if xb - x - L < .08: L = xb - x
+                rbox('Wall_Cap', (x + L / 2, R.uniform(-.02, .02), WALL_H - .06), (L - .01, WALL_T - .02, .12), R.choice(P['stone']), r=.03, amp=.012, chips=3,
+                     hew=4, seed=R.randrange(9999), group='Stone', div=.05, flat=('x' if abs(x - xa) < 1e-6 and sx < 0 else '') + ('X' if abs(x + L - xb) < 1e-6 and sx > 0 else ''))
+                x += L
         for k in range(9 if V.get('r2') else 3):
             FP.moss_patch('Wall_Moss', (R.uniform(xa + .08, xb - .08) if V.get('r2') else (xa + xb) / 2 + R.uniform(-.15, .15), R.uniform(-.22, .22), WALL_H + .005),
                           (0, 0, 1), .09 if V.get('r2') else .07, P['moss'], seed=R.randrange(99), detail=1)
@@ -615,6 +818,6 @@ def register(ASSETS):
     for k, aid in names.items():
         ASSETS[aid] = dict(common, zh=zh[k], build=build_for(k), palette=palette_for(k), note=NOTES[k])
     # r2 (12-13, #165): GT01_01 first, a new version; the stub walls run 1 m out (to x = +-2.0)
-    ASSETS['GT01_01_YardGate'].update(ver='v002', limit=(4.1, 1.6, 2.7), box=((-2.03, -.9, 0.), (2.03, .95, 2.68)),
-                                      note=NOTES[1].replace('兩側各一段 0.45 m 乾砌石牆', '兩側各一段 1 m 石牆（v002，#165 審查）') +
-                                      ' v002：灰泥厚 8 mm，石縫填土，殘灰沿裂面留在左牆；兩側石牆延長到 1 m（0.62 m 厚，和 R01 一樣）；照概念圖 6，左牆兩面抹一層有厚度的石灰，掉在牆腳一條參差的帶子、外端一條和幾個手掌大的小崩點，右牆是乾砌石；牆頭苔加多。')
+    ASSETS['GT01_01_YardGate'].update(ver='v003', method=common['method'].replace('shared 1024 VL tile texture (VL_Shared)','local 1024 dark clay variant (GT01_01 only, ambientCG RoofingTiles001 surface detail)'), limit=(4.1, 1.6, 2.7), box=((-2.03, -.9, 0.), (2.03, .95, 2.68)),
+                                      note=NOTES[1].replace('兩側各一段 0.45 m 乾砌石牆', '兩側各一段 1 m 石牆（v003，#165 複審）') +
+                                      ' v003：深灰舊瓦有陶土細孔、磨亮的搭接邊和瓦當凸圈，瓦溝有青苔與落葉，門柱和橫樑沿紋開裂，右側大小亂石錯縫。左牆灰泥厚 8 mm，石縫填土，殘灰沿裂面留在左牆；兩側石牆延長到 1 m（0.62 m 厚，和 R01 一樣）；照概念圖 6，左牆兩面抹一層有厚度的石灰，掉在牆腳一條參差的帶子、外端一條和幾個手掌大的小崩點，右牆是乾砌石；牆頭苔加多。')

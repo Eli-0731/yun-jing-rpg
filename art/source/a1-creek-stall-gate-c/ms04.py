@@ -32,12 +32,12 @@ Z_SHELF, Z_LOW = .80, .20      # shelf tops
 Z_HANG = 1.90                  # hanging pole axis
 V = {}
 # r2 (12-13, #165 review, MS04_01 first): culms 6-8 cm like concept 3 (v001's rails, bearers and slats read as twigs), bigger trays heaped into
-# mounds with grains spilt round them, big baskets and bulging sacks below and on the ground, 13 dense dry bundles on the pole
+# mounds with grains spilt round them, big baskets and bulging sacks below and on the ground, seven broad herb bundles and two strings of chillies on the pole
 SZ_V1 = dict(RU=.038, hang=.032, top=.026, bear=.022, rail=.02, slat=.012, brace=.02, slats=(11, 9), tray=.33, heap=.05, stems=(14, 16), Ls=(.46, .56))
 SZ_R2 = dict(RU=.043, hang=.039, top=.034, bear=.032, rail=.030, slat=.017, brace=.028, slats=(9, 7), tray=.375, heap=.17, stems=(22, 26), Ls=(.52, .66))
 SZ = dict(SZ_V1)
 VAR = {
-    1: dict(hang='HYLHHYCHLHYHC', trays=('bean', 'millet', 'root'), baskets=2, cloth=True, r2=True),   # r2 (12-13, #165): see SZ_R2
+    1: dict(hang='HYLCHYLHC', trays=('bean', 'millet', 'root'), baskets=2, cloth=True, r2=True),   # r2 (12-13, #165): see SZ_R2
     2: dict(hang='HYLHHYLHY', trays=('root', 'herb', 'millet'), baskets=1, cloth=False),
     3: dict(hang='CCNHCNCYC', trays=('bean', 'chilli', 'millet'), baskets=2, cloth=True),
     4: dict(hang='H.L..Y..C', trays=('stood', 'root', None), baskets=1, cloth=False),
@@ -456,14 +456,51 @@ def dry_leaf(mat, root, axis, length, turn):
         c = root + length*(axis*t + front*(.14*math.sin(3*t)-.16*t*t) + w*.12*t*t)
         for q in (-1,0,1):
             edge = abs(q)*width*(.07+.045*q*math.sin(5*t+turn))
-            verts.append(tuple(c+length*(q*width*.18*w+front*edge)))
+            verts.append(tuple(c+length*(q*width*.215*w+front*edge)))
             coords.append((.246+.147*q*width,.13+.695*t,0.))
         if k:
             for j in (0,1):
                 a = (k-1)*3+j
                 faces.append((a,a+1,a+4,a+3))
-    o = mesh('Herb_Leaf',verts,faces,mat,solid=.0014,grain='z',detail=1,group='Wood',uvw=2.4)
+    o = mesh('Herb_Leaf',verts,faces,mat,solid=.0014,grain='z',detail=1,group='Wood',uvw=.55)
     set_attr_list(o,'leaf_uv',coords)
+    cell = 3 if 'Brown' in mat.name else 2 if 'Pale' in mat.name else 1
+    set_attr_list(o,'herb_cell',[(q,t,cell) for t in (0.,.24,.52,.80,1.) for q in (-1.,0.,1.)])
+
+
+def lavender(P, tip, d, angle, seed):
+    # Four staggered whorls, with a short apical bud over the last one.
+    u = d.orthogonal().normalized()
+    v = d.cross(u)
+    sprig('Flower_Core',[tip,tip+d*.101],[.0022,.0012],P['stem'],5)
+    verts,faces,uv = [],[],[]
+    for j in range(13):
+        tier = j//3
+        phi = angle + j*2.39996
+        side = u*math.cos(phi)+v*math.sin(phi)
+        w = d.cross(side)
+        axis = (d+side*(.85-.12*tier)).normalized()
+        depth = w.cross(axis)
+        center = tip+d*(tier*.023+.002*math.sin(seed+j))
+        size = .00635*(1-.067*tier+.13*math.cos(3*j+angle))
+        length = .032-.001*tier+.002*math.sin(j+seed)
+        cell = 4+(j+seed)%5
+        b = len(verts)
+        verts.append(tuple(center))
+        uv.append((0.,0.,cell))
+        for k,(t,r) in enumerate(((.46,.88),(.82,.92))):
+            for i in range(6):
+                a = i*math.pi/3
+                verts.append(tuple(center+axis*length*t+size*r*(math.cos(a)*w+math.sin(a)*depth)))
+                uv.append((math.cos(a+.16),t,cell))
+        verts.append(tuple(center+axis*length))
+        uv.append((0.,1.,cell))
+        for i in range(6):
+            l,m=b+1+i,b+1+(i+1)%6
+            faces.extend([(b,m,l),(l,m,m+6,l+6),(l+6,m+6,b+13)])
+    o = mesh('Flower_Buds',verts,faces,P['lavender_tip' if seed%3 else 'lavender'],
+             grain='z',group='Wood',detail=1,smooth=True,uvw=.45)
+    set_attr_list(o,'herb_cell',uv)
 
 
 def herb_bundle(P, R, x, kind):
@@ -482,24 +519,26 @@ def herb_bundle(P, R, x, kind):
     n = R.randint(*SZ['stems']) if kind != 'L' else R.randint(24, 28) + (8 if V.get('r2') else 0)
     Ls = R.uniform(*SZ['Ls']) if kind != 'L' else R.uniform(.36, .44) + (.06 if V.get('r2') else 0.)
     if V.get('r2'):
-        n = {'H':14,'Y':16,'L':17}[kind]
-        Ls = {'H':.46,'Y':.395,'L':.35}[kind] + R.uniform(-.045,.055)
+        n = {'H':23,'Y':21,'L':29}[kind]
+        Ls = {'H':.521,'Y':.510,'L':.453}[kind] + R.uniform(-.018,.018)
     for s in range(n):
         a = R.uniform(0, math.tau); spread = R.uniform(.05, .3)
         if V.get('r2'):
             a = s*2.39996 + V['bundle']
-            spread = R.uniform(.048, .138)
+            spread = R.uniform(.09, .248)
         d = Vector((math.sin(spread) * math.cos(a), math.sin(spread) * math.sin(a) * .7, -math.cos(spread))).normalized()
-        L = Ls * R.uniform(.75, 1.)
+        L = Ls * R.uniform(.84 if V.get("r2") else .75, 1.)
         tip = K + d * L
         if V.get('r2'):
             offset = Vector((math.cos(a)*.014,math.sin(a)*.014,0))
             K0 = K+offset
             sprig('Herb_Stem',[K0+Vector((0,0,.043+.012*math.sin(s))),K0,tip],[.0026,.002,.0016],P['stem'],5)
             if kind=='L':
-                sprig('Flower_Spike',[tip+d*(j*.009) for j in range(9)],
-                      [.005,.011,.006,.012,.006,.010,.005,.008,.002],
-                      P['lavender_tip' if s%3 else 'lavender'],6,2.4)
+                # Elongated purple racemes, two narrow leaves halfway down each stem.
+                for k in range(2):
+                    root = K0.lerp(tip,.39+.24*k+.07*math.sin(a))
+                    dry_leaf(P['leaf'],root,(d+Vector((.29*math.cos(a+k*3),.3*math.sin(a),0))).normalized(),.078,a+k)
+                lavender(P,tip,d,a,s)
                 continue
         else:
             tube('Herb_Stem', [tuple(K + Vector((0, 0, .04))), tuple(K), tuple(tip)], .0025, P['stem'], res=4, detail=1, group='Wood')
@@ -508,17 +547,17 @@ def herb_bundle(P, R, x, kind):
             sphere('Lavender_Spike', tuple(q), .011, P['lavender'], scale=(1, 1, 3.6), seg=8, ring=6, detail=1, group='Wood').rotation_euler = \
                 d.to_track_quat('Z', 'Y').to_euler()
             continue
-        nl = R.randint(3, 4) if V.get('r2') else R.randint(5, 6)
+        nl = R.randint(4, 5) if V.get('r2') else R.randint(5, 6)
         for k in range(nl):
             t = .22 + .78 * k / (nl - 1)
             if V.get('r2'):
-                t = .17 + .77*(k+.38*math.sin(s*4.7+k))/(nl-1)
+                t = .17 + (.63 if kind=='Y' else .74)*(k+.30*math.sin(s*4.7+k))/(nl-1)
                 b = K0.lerp(tip,t)
             else:
                 b = K + d * (L * t)
             side = d.cross(Vector((0, 1, 0)) if abs(d.y) < .9 else Vector((1, 0, 0))).normalized()
             out = (side * R.choice((-1, 1)) * math.cos(k * 2.1) + d.cross(side) * math.sin(k * 2.1)).normalized()
-            ll = R.uniform(.065,.094) if V.get("r2") else R.uniform(.07, .1)
+            ll = R.uniform(.075,.105) if V.get("r2") else R.uniform(.07, .1)
             leaf_dir = (out * .55 + d * .8).normalized()
             from ti_core import leaf_petal
             lm = (P['leaf'] if (s + k) % 3 else P['leaf2']) if not V.get('r2') else \
@@ -533,13 +572,13 @@ def herb_bundle(P, R, x, kind):
             for j in range(5):
                 a0 = a+math.tau*j/5
                 p = Vector((math.cos(a0),math.sin(a0),-.65))
-                sprig('Flower_Head',[tip,tip+p*.014,tip+p*.021],[.003,.009,.004],
+                sprig('Flower_Head',[tip,tip+p*.018,tip+p*.025],[.003,.011,.005],
                       P['flower_tip' if j%2 else 'yellow'],5,2.)
         elif kind == 'Y':
             for j in range(4):
                 c = tip + Vector((R.uniform(-.012, .012), R.uniform(-.012, .012), R.uniform(-.01, .01)))
                 sphere('Yellow_Flower', tuple(c), R.uniform(.009, .013), P['yellow'], scale=(1, 1, .7), seg=6, ring=4, detail=1, group='Wood')
-    V['low'] = min(V.get('low', 9.), K.z - Ls - .05)
+    V['low'] = min(V.get('low', 9.), K.z - Ls - (.12 if V.get('r2') else .05))
 
 
 def chilli_string(P, R, x):
@@ -603,7 +642,7 @@ def hanging(P, R):
         V['bundle'] = i
         x = -1.06 + 2.12 * i / (n - 1) + R.uniform(-.02, .02)
         if V.get('r2'):
-            x = -1.062 + .177*i + .006*math.sin(3.8*i)
+            x = -1.062 + (2.124/(n-1))*i + .006*math.sin(3.8*i)
             pole_loop(P,x)
         if k in 'HYL': herb_bundle(P, R, x, k)
         elif k == 'C': (dried_chillies if V.get('r2') else chilli_string)(P, R, x)
@@ -611,41 +650,120 @@ def hanging(P, R):
 
 
 # ------------------------------------------------------------------ shelf goods
+def grain_pile(P, kind, z, radius, height):
+    # Project every kernel onto the same triangulated surface used for the mound.
+    from mathutils.bvhtree import BVHTree
+    rng = random.Random('tray:'+kind)
+    bean = kind=='bean'
+    n, rows = 48, 14
+    pts,faces = [(0.,0.,z+height+.005)], []
+    for row in range(1,rows+1):
+        t = row/rows
+        for j in range(n):
+            a = math.tau*j/n
+            r = radius*.916*t*(1+.038*math.cos(3*a)+.026*math.sin(7*a+2*t))
+            h = height*(1-t**1.35)**1.45*(1+.063*math.sin(5*a)*t)
+            pts.append((r*math.cos(a),r*math.sin(a),z+.005+h+rng.uniform(-.003,.003)))
+            l = 1+(row-1)*n+j
+            u = 1+(row-1)*n+(j+1)%n
+            if row==1: faces.append((0,l,u))
+            else: faces.extend([(l-n,l,u),(l-n,u,u-n)])
+    surface = BVHTree.FromPolygons(pts,faces,all_triangles=True)
+    last=len(pts)-n
+    pts.append((0.,0.,z-.002))
+    for j in range(n):
+        faces.append((len(pts)-1,last+(j+1)%n,last+j))
+    body=tm.plain('Bed_'+kind,(.107,.016,.009) if bean else (.49,.255,.036),rough=.61,noise=.32)
+    g=tm.G(body)
+    ci,col=_out_color(g)
+    cells=g.voronoi(g.geo('Position'),55. if bean else 102.)
+    grain=g.ramp(cells,[(0.,(.14,.11,.075)),(.09,(.72,.60,.43)),(.24,(1.47,1.36,1.16))])
+    g.link(g.mul(1.,col,grain),ci)
+    bs=next(a for a in g.n if a.type=='BSDF_PRINCIPLED')
+    g.link(g.bump(cells,.75,.004),bs.inputs['Normal'])
+    mesh('Tray_'+kind+'_Heap',pts,faces,body,smooth=True,group='Wood',grain='z',uvw=11.)
+    # Low-poly ellipsoids in three shades, batched to keep generation cheap.
+    colors = ((.155,.021,.014),(.26,.050,.023),(.084,.012,.011)) if bean else (
+        (.80,.50,.075),(.63,.34,.045),(.91,.71,.235))
+    batches = [([],[]) for _ in colors]
+    count = 675 if bean else 1220
+    for k in range(count):
+        a = k*2.39996323+rng.uniform(-.013,.013)
+        r = radius*math.sqrt((k+.5)/count)*.976
+        x,y = r*math.cos(a),r*math.sin(a)
+        hit,normal,*_=surface.ray_cast(Vector((x,y,1.)),Vector((0,0,-1)))
+        if hit is None:
+            if rng.random()<.42: continue
+            hit=Vector((x,y,.014+.005*r/radius))
+            normal=Vector((0,0,1))
+        rad=(.0103 if bean else .0061)*rng.uniform(.81,1.14)
+        c=hit+normal*(rad*.36)
+        verts,polys=batches[rng.randrange(3)]
+        yaw=rng.uniform(0,math.tau)
+        u=Vector((math.cos(yaw),math.sin(yaw),0.))
+        v=normal.cross(u).normalized()
+        u=v.cross(normal).normalized()
+        seg=6 if bean else 5
+        b=len(verts)
+        verts.append(tuple(c-normal*rad*.77))
+        for j in range(seg):
+            theta=math.tau*j/seg
+            verts.append(tuple(c+rad*((1.28 if bean else 1.)*math.cos(theta)*u+.93*math.sin(theta)*v)))
+        verts.append(tuple(c+normal*rad*.82))
+        for j in range(seg):
+            l=b+1+j; m=b+1+(j+1)%seg
+            polys.extend([(b,m,l),(b+1+seg,l,m)])
+    for i,((verts,polys),tone) in enumerate(zip(batches,colors)):
+        mat=tm.plain('Grain_'+kind+str(i),tone,rough=.32 if bean else .64,noise=.16)
+        mesh('Loose_'+kind,verts,polys,mat,smooth=True,group='Wood',detail=2,uvw=1.35)
+
+
+def root_slices(z):
+    rng = random.Random("sun-dried roots")
+    mat = tm.plain("Dried_Root", (.55,.35,.16), rough=.78, noise=.48, scale=93.)
+    g = tm.G(mat)
+    ci,col = _out_color(g)
+    sep = g.node('ShaderNodeSeparateXYZ')
+    g.link(g.attr('root_uv'),sep.inputs[0])
+    tone = g.ramp(sep.outputs[0], [
+        (0.,(.26,.105,.032)),(.21,(.49,.25,.075)),(.28,(.75,.52,.24)),
+        (.52,(.62,.4,.18)),(.62,(.44,.21,.057)),(.69,(.87,.67,.39)),
+        (.83,(.82,.6,.32)),(.88,(.17,.064,.023)),(1.,(.087,.035,.011))])
+    g.link(g.mix(.94,col,tone),ci)
+    verts,faces,uv = [],[],[]
+    n = 11
+    for row,count in enumerate((1,6,11,16,21,7,10)):
+        for j in range(count):
+            a = math.tau*j/count + row*1.7 + rng.uniform(-.04,.04)
+            r = (0,.071,.139,.21,.279,.082,.17)[row] + rng.uniform(-.01,.01)
+            h = z + .006*(r/.28)**2 + (.009 if row>=5 else 0.)
+            pose = T(r*math.cos(a),r*math.sin(a),h) @ RZ(rng.uniform(0,math.tau)) @ RX(rng.uniform(-.14,.14))
+            width = rng.uniform(.031,.046)
+            outline = [(width*math.cos(i*math.tau/n)*rng.uniform(.87,1.12),
+                        .027*math.sin(i*math.tau/n)*rng.uniform(.89,1.12)) for i in range(n)]
+            for k,(scale,d) in enumerate(((.98,-.003),(1.,.006),(.83,.007),(.57,.007),(.2,.007))):
+                b = len(verts)
+                for i,(u,v) in enumerate(outline):
+                    verts.append(tuple(pose @ Vector((scale*u,scale*v,d))))
+                    uv.append((scale,0.,0.))
+                    if k:
+                        l,m = b+i,b+(i+1)%n
+                        faces.append((l-n,m-n,m,l))
+                if not k:
+                    faces.append(tuple(reversed(range(b,b+n))))
+            faces.append(tuple(range(b,b+n)))
+    o = mesh('Root_Cuts',verts,faces,mat,group='Wood',grain='z',detail=1,uvw=8.)
+    set_attr_list(o,'root_uv',uv)
+
+
 def fill(P, R, x, y, z, Rr, kind):
     """What lies in a tray: a mound (beans, millet; r2 a heaped hill with grains spilt round its foot), a scatter of slices (root), or chillies / herb sprigs."""
     hh = SZ['heap']
     if kind in ('bean', 'millet') and V.get('r2'):
-        # a hill, not a disc: high in the middle, a lumpy slope, a thin skirt to the rim, then loose grains on the tray floor
-        import bmesh as _bm
-        from ti_core import mesh as _mesh
-        ns, nr = 40, 12; Vv, F = [(x, y, z + hh)], []
-        for j in range(1, nr + 1):
-            t = j / nr
-            for i in range(ns):
-                a = math.tau * i / ns; lump = 1 + .12 * math.sin(a * 3 + j) * t + .07 * math.sin(a * 7 + 2 * j) * t
-                rr = Rr * .9 * t * lump
-                h = hh * max(0., 1 - t ** .95) ** 1.25 * (1 + .12 * math.sin(a * 5 + j * 1.7) + .07 * math.sin(a * 11 + j * 3.1))
-                Vv.append((x + rr * math.cos(a), y + rr * math.sin(a), z + h + .001))
-        for i in range(ns):
-            F.append((0, 1 + i, 1 + (i + 1) % ns))
-        for j in range(nr - 1):
-            for i in range(ns):
-                a0, a1 = 1 + j * ns + i, 1 + j * ns + (i + 1) % ns
-                F.append((a0, a0 + ns, a1 + ns, a1))
-        c0 = len(Vv); Vv.append((x, y, z + .001))
-        last = 1 + (nr - 1) * ns
-        for i in range(ns):
-            F.append((c0, last + (i + 1) % ns, last + i))
-        _mesh(f'Tray_{kind.title()}_Heap', Vv, F, P[kind], smooth=True, detail=0, group='Wood', grain='z')
-        nb = 460 if kind == 'bean' else 320; rg = .0105 if kind == 'bean' else .0048
-        for k in range(nb):
-            a = R.uniform(0, math.tau)
-            if k < nb * .8:                                  # on the hill
-                t = math.sqrt(R.random()) * .92; r = Rr * .9 * t; hz = z + hh * max(0., 1 - t ** .95) ** 1.25 * .97 + rg * .5
-            else:                                            # spilt round its foot
-                r = Rr * R.uniform(.86, 1.0); hz = z + rg * .55
-            sphere('Bean' if kind == 'bean' else 'Millet_Grain', (x + r * math.cos(a), y + r * math.sin(a), hz), rg, P[kind],
-                   scale=(1.3, .9, .8) if kind == 'bean' else (1, 1, .85), seg=6, ring=4, detail=2, group='Wood')
+        # Preserve the seeded placement of the next two trays and all lower goods.
+        for _ in range(2*(460 if kind=='bean' else 320)):
+            R.random()
+        grain_pile(P,kind,z,Rr,hh)
         return
     if kind in ('bean', 'millet'):
         prof = [(0., .05), (Rr * .3, .046), (Rr * .6, .033), (Rr * .85, .014), (Rr * .95, .004), (Rr * .95, 0.), (0., 0.)]
@@ -654,6 +772,9 @@ def fill(P, R, x, y, z, Rr, kind):
             for k in range(80):
                 a = R.uniform(0, math.tau); r = Rr * .9 * math.sqrt(R.random()); hz = z + .05 * (1 - (r / Rr) ** 1.6) + .004
                 sphere('Bean', (x + r * math.cos(a), y + r * math.sin(a), hz), .0105, P['bean'], scale=(1.3, .9, .8), seg=6, ring=4, detail=2, group='Wood')
+    elif kind == 'root' and V.get('r2'):
+        for _ in range(16*5): R.random()
+        root_slices(z)
     elif kind == 'root':
         for k in range(16):
             a = R.uniform(0, math.tau); r = Rr * .75 * math.sqrt(R.random())
@@ -688,7 +809,11 @@ def shelf_goods(P, R):
         x += R.uniform(-.03, .03); y = R.uniform(-.04, .02)
         tilt = math.radians(R.uniform(4, 7)) if V.get('r2') else 0.      # r2: tipped a little toward the customer, like concept 3
         with xf(T(x, y, zsh + .006) @ RZ(R.uniform(0, math.tau)) if not V.get('r2') else T(x, y, zsh + .006 + Rt * math.sin(tilt)) @ RX(tilt)):
+            first=len(S['parts'])
             vc.bamboo_tray(P, (0., 0., 0.), R=Rt, tilt=0.)
+            if V.get('r2'):
+                for o in S['parts'][first:]:
+                    o['uvw'] = 10. if o.name.startswith('Bamboo_Tray.') or o.name=='Bamboo_Tray' else 5.
             if V.get('r2'):
                 fill(P, R, 0., 0., .012, Rt - .05, kind)
         if not V.get('r2'):
@@ -746,7 +871,15 @@ def build_for(var):
         _setup(var)
         V['var'] = var
         R = random.Random(f'MS04_0{var}')
-        frame(P, R); hanging(P, R); shelf_goods(P, R); growth(P, R)
+        frame(P, R)
+        if var == 1:
+            hanging(P, random.Random('MS04_01_drying'))
+            # Keep v002 trays, grains, sacks and baskets identical after changing the bunch count.
+            for _ in range(3774):
+                R.getrandbits(32)
+        else:
+            hanging(P, R)
+        shelf_goods(P, R); growth(P, R)
         if V.get('r2'): r2_ground(P, R)
         socket('Socket_Front', (0., -PY - .45, 0.), rot=(0, 0, math.pi))
         socket('Socket_ShelfTop', (0., 0., Z_SHELF))
@@ -787,6 +920,6 @@ def register(ASSETS):
     for k, aid in names.items():
         ASSETS[aid] = dict(common, zh=zh[k], build=build_for(k), palette=palette_for(k), note=NOTES[k])
     # r2 (12-13, #165): MS04_01 first, as a new version; the ground goods widen the footprint
-    ASSETS['MS04_01_HerbRack'].update(ver='v002', tex=2048, method=common['method'].replace('1024','2048'),   # 3.9 m with the ground goods: at 1024 the basket and sack weave baked away
+    ASSETS['MS04_01_HerbRack'].update(ver='v003', tex=2048, method=common['method'].replace('1024','2048'),   # 3.9 m with the ground goods: at 1024 the basket and sack weave baked away
                                       box=((-2.05, -1.42, 0.), (2.05, .62, 2.05)),
-                                      note=NOTES[1] + ' v002（#165 審查）：竹竿加粗到 6–8 cm、竹盤加大並堆成小山、11 束乾藥草（葉束 14 枝、黃花 16 枝、紫穗 17 枝）與兩串辣椒、下層和地上各兩個竹簍，分別做高低提把、直篾和菱形交叉篾，另有兩袋穀子。')
+                                      note=NOTES[1] + ' v003（#165 複審）：竹竿加粗到 6–8 cm、竹盤加大並堆成小山、7 束長約 50–60 cm 的乾藥草（葉束 23 枝、黃花 21 枝、紫穗 29 枝）與兩串辣椒、下層和地上各兩個竹簍，分別做高低提把、直篾和菱形交叉篾，另有兩袋穀子。')

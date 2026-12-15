@@ -7,12 +7,12 @@
       "detail": {
         "min": [
           -2.0,
-          -0.811,
+          -0.8153,
           0.0
         ],
         "max": [
           2.0,
-          0.811,
+          0.8153,
           2.5973
         ],
         "box_m": [
@@ -87,17 +87,17 @@
       "pass": true,
       "detail": {
         "triangles": {
-          "LOD0": 55262,
-          "LOD1": 27631,
-          "LOD2": 8246
+          "LOD0": 62160,
+          "LOD1": 31081,
+          "LOD2": 9279
         },
         "LOD1": 0.5,
         "LOD2": 0.149,
         "per_group": {
           "Stone": {
-            "LOD0": 38732,
-            "LOD1": 19365,
-            "LOD2": 5809
+            "LOD0": 45624,
+            "LOD1": 22812,
+            "LOD2": 6842
           },
           "Wood": {
             "LOD0": 5058,
@@ -115,8 +115,8 @@
             "LOD2": 530
           },
           "Detail_Small": {
-            "LOD0": 2568,
-            "LOD1": 1284,
+            "LOD0": 2574,
+            "LOD1": 1287,
             "LOD2": 385
           },
           "Roof": {
@@ -133,16 +133,16 @@
       "detail": {
         "fbx_lod0_dims_m": [
           4.0,
-          1.622,
+          1.6306,
           2.5973
         ],
         "blend_dims_m": [
           4.0,
-          1.622,
+          1.6306,
           2.5973
         ],
         "tolerance_m": 0.02,
-        "max_error_m": 2e-05
+        "max_error_m": 4e-05
       }
     },
     {
@@ -204,7 +204,7 @@
       "check": "glb_written",
       "pass": true,
       "detail": {
-        "bytes": 5327436
+        "bytes": 6236048
       }
     },
     {
@@ -214,7 +214,7 @@
     }
   ],
   "all_pass": true,
-  "seconds": 2104,
+  "seconds": 181,
   "not_checked": [
     "in-engine lighting and walking (see the Unity report)",
     "mobile frame rate (not measured)"
