@@ -60,9 +60,26 @@ def box_col(pid, nm, c, s):
 
 
 # ---------------- v002b (PR #174 review 2026-12-14): one granite for QS05-07 = the QS01 creek-boulder stone ----------------
+WARM = CFG.get('warm', (1.05, 1.02, .95))                         # v002c review: warm grey with a beige cast (H2/H3), not cold grey
+
+
 def granite(name, moss=1.0, reach=.12, warm=(1, 1, 1)):
-    return Q.qs01_granite(name, moss=moss, reach=reach, warm=warm, lichen=CFG.get('lich', .35), scale=CFG.get('gscale', 1.0),
-                          flat=CFG.get('flat', .68), grain=CFG.get('grain', 150), speck=CFG.get('speck', .12))
+    m = Q.qs01_stone(name, moss=moss, reach=reach, warm=tuple(warm[i] * WARM[i] for i in range(3)))   # v002c: QS01's own material
+    orange_lichen(m, CFG.get('olich', 1.0)); return m
+
+
+def orange_lichen(m, amt):
+    """v002c review: orange-yellow crustose lichen spots (H2/H3) - small round patches, mostly on up- and outward-facing stone"""
+    if not amt: return
+    N, L = m.node_tree.nodes, m.node_tree.links; B = next(n for n in N if n.type == 'BSDF_PRINCIPLED')
+    gm = N.new('ShaderNodeNewGeometry'); sz = N.new('ShaderNodeSeparateXYZ'); L.new(gm.outputs['Normal'], sz.inputs[0])
+    face = K.mask(N, L, sz.outputs['Z'], -.5, .3)                                                   # tops and faces, not undersides
+    spots = K.mask(N, L, K.nz(N, L, 26, 3, .55), .62, .66)                                           # small crusty patches (v002c: were paint-blob sized)
+    clus = K.mask(N, L, K.nz(N, L, 2.2, 3, .5), .42, .6)                                           # patches cluster in places
+    fac = K.mth(N, L, 'MULTIPLY', K.mth(N, L, 'MULTIPLY', spots, clus), K.mth(N, L, 'MULTIPLY', face, .7 * amt))
+    tone = K.mix(N, L, K.mask(N, L, K.nz(N, L, 30, 2, .5), .4, .6), (.42, .23, .06), (.5, .34, .1))   # orange to ochre within a patch
+    c = B.inputs['Base Color'].links[0].from_socket
+    L.new(K.mix(N, L, fac, c, tone), B.inputs['Base Color'])
 
 
 def joint_mat(name):
@@ -126,8 +143,9 @@ def facet(o, rr, n=4, cut=.22):
         c = sum((v.co for v in isl), Vector()) / len(isl)
         ext = max((v.co - c).length for v in isl)
         for _ in range(n):
-            nv = Vector((rr.uniform(-1, 1), rr.uniform(-1, -.2), rr.uniform(-.6, 1))).normalized()     # facing out of the wall face / top
-            dd = max((v.co - c).dot(nv) for v in isl) * (1 - rr.uniform(.4, 1) * cut)
+            if _ == 0: nv = Vector((rr.uniform(-.15, .15), -1, rr.uniform(-.15, .15))).normalized()    # v002c: one flat split face to the front
+            else: nv = Vector((rr.uniform(-1, 1), rr.uniform(-1, .3), rr.uniform(-.8, 1))).normalized()  # facing out of the wall face / top / ends
+            dd = max((v.co - c).dot(nv) for v in isl) * (1 - rr.uniform(.5, 1) * cut)
             for v in isl:
                 k = (v.co - c).dot(nv)
                 if k > dd: v.co -= nv * (k - dd)
@@ -139,7 +157,7 @@ def stone_bm(bm, tvs, c, d, rr, ex=3.2, val=None):
     r = bmesh.ops.create_icosphere(bm, subdivisions=3, radius=1); sd = Vector((rr.uniform(0, 99), rr.uniform(0, 99), rr.uniform(0, 99))); k = rr.random() if val is None else val
     for v in r['verts']:
         p = v.co; q = (abs(p.x) ** ex + abs(p.y) ** ex + abs(p.z) ** ex) ** (1 / ex); p = p / q
-        p = p * (1 + .06 * K.fb(p + sd, 1.3, 3))
+        p = p * (1 + .035 * K.fb(p + sd, 1.3, 3))
         v.co = Vector((c[0] + p.x * d[0] / 2, c[1] + p.y * d[1] / 2, c[2] + p.z * d[2] / 2)); tvs.append(k)
 
 
@@ -166,7 +184,7 @@ def dry_rubble(name, L, h, mat, rr, t=.4):
             x += ln + gap
         z += rh
     o = K.mesh_obj(bm, name, mat); K.set_tv(o, tvs)
-    o.location = (0, 0, -.05); fix(o); facet(o, rr, n=CFG.get('facets', 4), cut=CFG.get('cut6', .2)); return o
+    o.location = (0, 0, -.05); fix(o); facet(o, rr, n=CFG.get('facets', 7), cut=CFG.get('cut6', .42)); return o     # v002c review: 2-3 flat faces per stone, broken edges
 
 
 def rubble_run(name, L, h, mat, rr, t=.4):
@@ -197,7 +215,7 @@ def wall(pid, P):
                 o.data.update()
             for i in range(9):
                 s = rr.uniform(.18, .34)
-                r = K.rock(f'{pid}_F{i}', (s * 1.3, s, s * .6), mat, seed=rr.randint(1, 999), round_=.25, cuts=9, crack=.4, sub=3)
+                r = K.rock(f'{pid}_F{i}', (s * 1.3, s, s * .6), mat, seed=rr.randint(1, 999), round_=.1, cuts=9, crack=.4, sub=3)   # v002c: angular fallen stones
                 r.location = (rr.uniform(-1.4, .8), -rr.uniform(.35, 1.1), s * .25); r.rotation_euler = (rr.uniform(-.4, .4), rr.uniform(-.4, .4), rr.uniform(0, 6))
                 Q.apply_all(r); tv(r, rr.random()); parts.append(r)
         if kind == 'bend':
