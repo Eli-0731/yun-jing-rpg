@@ -24,7 +24,7 @@ BED, WATER = -.7, -.4
 
 def worn_stone(name, moss=1.0, wear=1.0, wl=WATER, chis=True):
     """creek stone + foot polish: tops near the walking line (|y| small or tagged by tv) lighter, smoother, no moss"""
-    m = Q.qs01_granite(name, moss=moss * .8, reach=CFG.get('reach', .18), wl=wl)          # v002b review: QS01 granite
+    m = Q.qs01_stone(name, moss=moss * .6, reach=CFG.get('reach', .12), wl=wl, wet=.25)  # v002d review: QS01's own warm granite
     N, L = m.node_tree.nodes, m.node_tree.links; B = next(n for n in N if n.type == 'BSDF_PRINCIPLED')
     if wl is not None and CFG.get('wlmoss', 1):                     # a ring of moss just above the water line (review QW02 / QW03)
         oz = K.obj_z(N, L); src_ = B.inputs['Base Color'].links[0].from_socket
@@ -58,11 +58,27 @@ def set_worn(o, fn):
 
 
 def slab(name, L_, W, T, mat, rr, dip=.025):
-    o = K.cut_stone(name, (L_, W, T), mat, seed=rr.randint(1, 999), chip=CFG.get('chip', .8), res=.035)
+    o = K.cut_stone(name, (L_, W, T), mat, seed=rr.randint(1, 999), chip=CFG.get('chip', .15), res=.03)   # v002d review: flat faces, tight arrises
     for v in o.data.vertices:                                       # worn dip down the middle of the top
         if v.co.z > T / 2 - .03:
-            v.co.z -= dip * math.exp(-(v.co.y / (W * .35)) ** 2) * (1 - (2 * v.co.x / L_) ** 4)
+            v.co.z -= dip * .6 * math.exp(-(v.co.y / (W * .35)) ** 2) * (1 - (2 * v.co.x / L_) ** 4)
+    spall(o, L_, W, T, rr, CFG.get('spalls', int(4 + 3 * L_)))
     o.data.update(); return o
+
+
+def spall(o, L_, W, T, rr, n):
+    """v002d review: broken edges - flat conchoidal spalls knocked off the top arrises and corners (sharp facets, not a round bevel)"""
+    for _ in range(n):
+        if rr.random() < .7: out = Vector((0, rr.choice((-1, 1)), 0)); xc = rr.uniform(-L_ / 2, L_ / 2); p0 = Vector((xc, out.y * W / 2, T / 2)); ext = rr.uniform(.08, .28)
+        else: out = Vector((rr.choice((-1, 1)), 0, 0)); yc = rr.uniform(-W / 2, W / 2); p0 = Vector((out.x * L_ / 2, yc, T / 2)); ext = rr.uniform(.06, .2)
+        if rr.random() < .3: p0.z = -T / 2; up = -1
+        else: up = 1
+        nrm = (out + Vector((0, 0, up * rr.uniform(.6, 1.4)))).normalized(); dep = rr.uniform(.012, .04)
+        for v in o.data.vertices:
+            lat = (v.co.x - p0.x) if out.y else (v.co.y - p0.y)
+            wgt = max(0, 1 - (lat / ext) ** 2)
+            k = (v.co - p0).dot(nrm) + dep
+            if k > 0 and wgt > 0: v.co -= nrm * k * min(1, wgt * 2.5)
 
 
 def split_face(o, rr, k=1.0):
