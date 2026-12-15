@@ -1,0 +1,45 @@
+{
+  "asset": "QS01_Pile3",
+  "version": "v002",
+  "name_zh": "石堆三（長臥石沿岸，中小石疊在一端）",
+  "type": "layout of QS01 stones (one large, two medium, three small)",
+  "members": [
+    {
+      "stone": "QS01_L3",
+      "x": 0,
+      "y": 0,
+      "rotZ_deg": 8
+    },
+    {
+      "stone": "QS01_M2",
+      "x": 1.9,
+      "y": 0.35,
+      "rotZ_deg": 75
+    },
+    {
+      "stone": "QS01_M4",
+      "x": -1.95,
+      "y": -0.3,
+      "rotZ_deg": 20
+    },
+    {
+      "stone": "QS01_S2",
+      "x": 1.2,
+      "y": 1.05,
+      "rotZ_deg": 10
+    },
+    {
+      "stone": "QS01_S3",
+      "x": 2.65,
+      "y": 1.0,
+      "rotZ_deg": 55
+    },
+    {
+      "stone": "QS01_S5",
+      "x": -0.9,
+      "y": 0.95,
+      "rotZ_deg": -20
+    }
+  ],
+  "note": "Same meshes and textures as the single stones; in Unity prefer building the pile prefab from the single-stone prefabs with these offsets."
+}

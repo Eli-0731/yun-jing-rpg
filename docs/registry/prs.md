@@ -1,6 +1,6 @@
 # PR 總帳
 
-> 由 `tools/registry/build-registry.mjs` 產生，**不要手改**；要更新就重跑。產生時間：2026-12-06 13:53 UTC。
+> 由 `tools/registry/build-registry.mjs` 產生，**不要手改**；要更新就重跑。產生時間：2026-12-12 00:31 UTC。
 > 人：A = Johnnnny0823（John）、B = joshsu54（Josh）、C = Eli-0731（Eli）、核心組 = z1nnz（含 Claude Code、Codex 代提交）。
 
 | PR | 誰 | 狀態 | 日期 | 分支 | 做了什麼（標題） | 動到的主要資料夾（檔案數） |
@@ -162,3 +162,9 @@
 | [#159](https://github.com/z1nnz/chengtian/pull/159) | 核心組 | 已合併 | 2026-12-04 | `docs/core-1204-registry-after-158` | docs: 重新產生帳本（#158 合併後） | `docs/registry/branches.md`(1)、`docs/registry/folders.md`(1)、`docs/registry/prs.md`(1) |
 | [#160](https://github.com/z1nnz/chengtian/pull/160) | 核心組 | 開啟中 | 2026-12-04 | `art/core-1204-a1-core-houses` | 【核心組】12/04 H01–H23（核心 10 棟）：A1 青溪村房屋 Blender 來源檔 | `art/source/a1-core-houses-v1`(53) |
 | [#161](https://github.com/z1nnz/chengtian/pull/161) | 核心組 | 已合併 | 2026-12-06 | `fix/c-1128-yp04-wt01-v002` | 【核心組】12/06 YP04、WT01 v002：石臼和洗衣石台代改（接 #157） | `art/previews/a1-yard-props-c`(183)、`art/exports/a1-yard-props-c`(96)、`art/source/a1-yard-props-c`(8) |
+| [#162](https://github.com/z1nnz/chengtian/pull/162) | 核心組 | 已合併 | 2026-12-06 | `docs/core-1206-registry` | 【核心組】12/06 記錄表重產（6 張合併、#155 關閉） | `docs/registry/branches.md`(1)、`docs/registry/folders.md`(1)、`docs/registry/prs.md`(1) |
+| [#163](https://github.com/z1nnz/chengtian/pull/163) | 核心組 | 已合併 | 2026-12-06 | `art/core-1206-polish-collab` | C 院子小物：石臼、洗衣石台 v003（核心組代改） | `art/previews/a1-yard-props-c`(183)、`art/exports/a1-yard-props-c`(96)、`art/source/a1-yard-props-c`(8) |
+| [#164](https://github.com/z1nnz/chengtian/pull/164) | 核心組 | 已合併 | 2026-12-07 | `docs/core-1207-village-packs` | 【核心組】12/07 QN、QR、QY：青溪村室內、修溪、院子三份工作包 | `docs/execution/2026-12-07`(3)、`"docs/execution`(1) |
+| [#165](https://github.com/z1nnz/chengtian/pull/165) | C | 開啟中 | 2026-12-07 | `Eli-0731:art/c-1128-dk-ms-gt-creek-stall-gate` | 【C】11/28 DK01、MS04、GT01：溪邊木平台、竹架貨台、院門（10 件，木頭竹子石頭疊照片掃描材質） | `art/previews/a1-creek-stall-gate-c`(234)、`art/exports/a1-creek-stall-gate-c`(97)、`art/source/a1-creek-stall-gate-c`(18)、`art/references/DK01`(5)、`art/references/GT01`(5) 等 6 處 |
+| [#166](https://github.com/z1nnz/chengtian/pull/166) | C | 開啟中 | 2026-12-09 | `Eli-0731:art/c-1207-qn-pharmacy` | 【C】12/07 QN01–QN02：房間殼套件、青溪藥鋪室內 | `art/previews/qingxi-interiors-c`(463)、`art/exports/qingxi-interiors-c`(309)、`art/source/qingxi-interiors-c`(26)、`art/references/QN02d`(23)、`art/references/QN01`(17) 等 9 處 |
+| [#167](https://github.com/z1nnz/chengtian/pull/167) | B | 已合併 | 2026-12-12 | `art/b-1204-qb-watermill` | 【B】12/04 QB01：青溪水磨坊（房子 v005、水輪 v001） | `art/exports/qingxi-mill-vines-b`(143)、`art/previews/qingxi-mill-vines-b`(106)、`art/source/qingxi-mill-vines-b`(10)、`art/references/QB01a`(5) |
