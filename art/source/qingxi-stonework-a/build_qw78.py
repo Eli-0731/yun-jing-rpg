@@ -23,7 +23,7 @@ def place(o, loc, rot=(0, 0, 0)):
 
 
 def roller_mesh(name, mat, rr, L=.7, R=.2, grooves=18):
-    bpy.ops.mesh.primitive_cylinder_add(vertices=grooves * 4, radius=R, depth=L); o = bpy.context.object; o.name = name
+    bpy.ops.mesh.primitive_cylinder_add(vertices=grooves * 8, radius=R, depth=L); o = bpy.context.object; o.name = name
     md = o.modifiers.new('b', 'BEVEL'); md.width = .025; md.segments = 2; md.limit_method = 'ANGLE'; md.angle_limit = math.radians(50)
     bpy.context.view_layer.objects.active = o; bpy.ops.object.modifier_apply(modifier='b')
     bm = bmesh.new(); bm.from_mesh(o.data)
@@ -33,7 +33,8 @@ def roller_mesh(name, mat, rr, L=.7, R=.2, grooves=18):
         r = math.hypot(v.co.x, v.co.y)
         if r > R * .8:
             a = math.atan2(v.co.y, v.co.x); g = (a / (2 * math.pi) * grooves) % 1
-            groove = .014 * max(0, 1 - abs(g - .5) / .18)                      # V groove between ribs
+            groove = .032 * max(0, 1 - abs(g - .5) / .3) ** .75                # v002d review: deep V groove; ribs keep a worn, rounded crest
+            groove += .004 * (abs(g - .5) / .5) ** 2
             wob = .006 * noise.noise(Vector((a * 3, v.co.z * 6, sd))) + .004 * noise.noise(v.co * 25)
             k = (r - groove + wob) / r; v.co.x *= k; v.co.y *= k
         else:
@@ -42,7 +43,7 @@ def roller_mesh(name, mat, rr, L=.7, R=.2, grooves=18):
 
 
 def roller_stone_mat(name):
-    m = Q.work_stone(name, moss=CFG.get('moss7', .5), reach=.06)
+    m = Q.qs01_stone(name, moss=CFG.get('moss7', .3), reach=.06)          # v002d review: QS01 granite, fine grain (no camouflage blotches)
     N, L = m.node_tree.nodes, m.node_tree.links; B = next(n for n in N if n.type == 'BSDF_PRINCIPLED')
     ob = N.new('ShaderNodeTexCoord').outputs['Object']; sp = N.new('ShaderNodeSeparateXYZ'); L.new(ob, sp.inputs[0])
     rad = K.mth(N, L, 'SQRT', K.mth(N, L, 'ADD', K.mth(N, L, 'MULTIPLY', sp.outputs['X'], sp.outputs['X']), K.mth(N, L, 'MULTIPLY', sp.outputs['Y'], sp.outputs['Y'])))
@@ -67,27 +68,31 @@ def roller(pid, P, d):
         L_.new(K.mix(N_, L_, K.mth(N_, L_, 'MULTIPLY', foot, .9), B_.inputs['Base Color'].links[0].from_socket, Q.QS01_MOSS[1]), B_.inputs['Base Color'])   # moss creeping up the post feet
         if B_.inputs['Roughness'].links: L_.new(K.mth(N_, L_, 'MAXIMUM', .78, B_.inputs['Roughness'].links[0].from_socket), B_.inputs['Roughness'])
         else: B_.inputs['Roughness'].default_value = max(.78, B_.inputs['Roughness'].default_value)
-        hz = .72                                                              # axle height
+        hz = RR + .01                                                         # v002d review: roller on the threshing floor, frame round it
         place(st, (0, 0, hz), (0, math.pi / 2, 0))
-        wood = []; px = RL / 2 + .1
-        for sx in (-1, 1):
-            po = K.hewn_box(f'{pid}_Post{sx}', (0, 0, 0), (.17, .19, .96), wm, wob=1.0)
-            for v in po.data.vertices:                                        # slight flare towards the foot
-                k = 1 + .1 * max(0, .2 - v.co.z / .96); v.co.y *= k
-            po.data.update(); wood.append(place(po, (sx * px, 0, .48), (0, rr.uniform(-.02, .02), rr.uniform(-.03, .03))))
-            wood.append(place(K.hewn_box(f'{pid}_Peg{sx}', (0, 0, 0), (.05, .05, .06), wm, wob=.3), (sx * (px + .1), .0, .4)))
-            bpc = bmesh.new(); bmesh.ops.create_cone(bpc, cap_ends=True, segments=10, radius1=.05, radius2=.05, depth=.04)
-            for v in bpc.verts: v.co = Vector((v.co.z + sx * (px + .1), v.co.y, v.co.x + hz))
-            wood.append(mesh_of(bpc, f'{pid}_AxleCap{sx}', wm))                # round wedge cap on the axle end
-        wood.append(place(K.hewn_box(pid + '_Beam', (0, 0, 0), (2 * px + .3, .15, .16), wm, wob=1.0), (0, .0, hz - RR - .1)))
-        bm = bmesh.new()
-        bmesh.ops.create_cone(bm, cap_ends=True, segments=12, radius1=.045, radius2=.045, depth=2 * px + .2)
-        for v in bm.verts: v.co = Vector((v.co.z, v.co.y, v.co.x + hz))
-        wood.append(mesh_of(bm, pid + '_Axle', wm))
+        wood = []; ex = RL / 2 + .07; ey = RR + .13; fz = hz + .02
+        for sx in (-1, 1):                                                    # both ends: a cross timber with the axle pin through it
+            wood.append(place(K.hewn_box(f'{pid}_End{sx}', (0, 0, 0), (.1, 2 * ey + .12, .15), wm, wob=1.0), (sx * ex, 0, fz), (rr.uniform(-.02, .02), 0, rr.uniform(-.02, .02))))
+            bpc = bmesh.new(); bmesh.ops.create_cone(bpc, cap_ends=True, segments=12, radius1=.045, radius2=.045, depth=.24)
+            for v in bpc.verts: v.co = Vector((v.co.z + sx * (ex - .02), v.co.y, v.co.x + hz))
+            wood.append(mesh_of(bpc, f'{pid}_Pin{sx}', wm))                       # axle pin into the end of the roller
+            wood.append(place(K.hewn_box(f'{pid}_Wedge{sx}', (0, 0, 0), (.04, .05, .1), wm, wob=.3), (sx * (ex + .08), 0, hz)))
+        for sy in (-1, 1):                                                    # side rails joining the two end timbers
+            wood.append(place(K.hewn_box(f'{pid}_Rail{sy}', (0, 0, 0), (2 * ex + .2, .1, .12), wm, wob=1.0), (0, sy * ey, fz + .1), (0, 0, rr.uniform(-.015, .015))))
+        PL, PZ = CFG.get('pole_len', 1.9), CFG.get('pole_z', .78)               # pull pole (draught pole) forward from the front rail, rising to the yoke
+        pitch = math.atan2(PZ - (fz + .1), PL)
+        pc = Vector((0, -ey - PL / 2, (fz + .1 + PZ) / 2))
+        wood.append(place(K.hewn_box(pid + '_Pole', (0, 0, 0), (.09, PL + .1, .09), wm, wob=1.0), pc, (pitch, 0, 0)))
+        wood.append(place(K.hewn_box(pid + '_Yoke', (0, 0, 0), (.7, .08, .08), wm, wob=1.0), (0, -ey - PL + .02, PZ + .02)))
+        for sx in (-1, 1):                                                    # two braces from the pole to the front-rail ends
+            a_, b_ = Vector((sx * ex * .9, -ey, fz + .1)), Vector((0, -ey - .7, fz + .1 + .7 * math.tan(pitch)))
+            m_ = (a_ + b_) / 2; dv = b_ - a_
+            br = K.hewn_box(f'{pid}_Brace{sx}', (0, 0, 0), (.06, dv.length, .06), wm, wob=.6)
+            wood.append(place(br, m_, (math.atan2(dv.z, math.hypot(dv.x, dv.y)), 0, math.atan2(-dv.x, dv.y))))
         for w in wood: w.data.materials.clear(); w.data.materials.append(wm)
         col = Q.collision(None, pid, hulls=[[st], wood], faces=60)
         parts = [bake_group([st], pid, 'Stone', 1024, 4000, d, P['seed']), bake_group(wood, pid, 'Wood', 1024, 2500, d, P['seed'])]
-        size = {'roller_length': RL, 'roller_diameter': 2 * RR, 'frame_length': round(2 * px + .3, 2), 'frame_height': .96, 'axle_z': hz}
+        size = {'roller_length': RL, 'roller_diameter': 2 * RR, 'frame_x': round(2 * ex + .2, 2), 'frame_y': round(2 * ey + .12, 2), 'pull_pole_m': PL, 'axle_z': round(hz, 2)}
     else:
         place(st, (0, 0, .2 - .012), (rr.uniform(-.3, .3), math.pi / 2, rr.uniform(-.08, .08)))  # v002c review: lying on its side, axis along X, sunk a little into the ground
         col = Q.collision([st], pid, faces=60)
@@ -183,7 +188,7 @@ def trough(pid, P, d):
 
 
 PIECES = {
-    'QW07_Framed': (roller, dict(zh='石滾（裝在兩根舊木頭的木框裡、木軸）', seed=7011, framed=True)),
+    'QW07_Framed': (roller, dict(zh='石滾（橫躺在地上，四邊木框夾住兩端軸心，前面一根拉桿和軛木）', seed=7011, framed=True)),
     'QW07_Alone': (roller, dict(zh='石滾 單獨一顆（橫躺在曬穀場地上，不是直立）', seed=7027)),
     'QW08_Full': (trough, dict(zh='石水槽 完整（1.5 m）', seed=8011)),
     'QW08_Cracked': (trough, dict(zh='石水槽 裂一道縫（縫下地面濕）', seed=8027, crack=True, L=1.4)),

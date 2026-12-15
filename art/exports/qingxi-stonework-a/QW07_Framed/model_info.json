@@ -1,13 +1,14 @@
 {
-  "name_zh": "石滾（裝在兩根舊木頭的木框裡、木軸）",
+  "name_zh": "石滾（橫躺在地上，四邊木框夾住兩端軸心，前面一根拉桿和軛木）",
   "package": "docs/execution/2026-12-12/A-104h-creek-stonework.md",
   "slot": "A1_QingxiVillage_ThreshingFloor",
   "size_m": {
     "roller_length": 0.8,
     "roller_diameter": 0.58,
-    "frame_length": 1.3,
-    "frame_height": 0.96,
-    "axle_z": 0.72
+    "frame_x": 1.14,
+    "frame_y": 0.96,
+    "pull_pole_m": 1.9,
+    "axle_z": 0.3
   },
   "materials": [
     "Stone",
@@ -29,15 +30,15 @@
   "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 3244,
+      "triangles": 6208,
       "materials": 2
     },
     "LOD1": {
-      "triangles": 1622,
+      "triangles": 3104,
       "materials": 2
     },
     "LOD2": {
-      "triangles": 486,
+      "triangles": 930,
       "materials": 2
     }
   },
