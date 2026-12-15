@@ -327,6 +327,29 @@ def qs01_granite(name, moss=1.0, reach=.12, warm=(1, 1, 1), wl=None, lichen=.35,
     return m
 
 
+QS01_WARM = (1.22, 1.1, .88)                                          # v002c reviews: read as warm beige-grey in the sheets, not cold
+
+
+def qs01_stone(name, moss=1.0, reach=.12, wl=None, warm=(1, 1, 1), wet=.35):
+    """v002c (reviews #173 / #174): exactly QS01's own stone (build_qs01.creek_stone: K.stone on QS01 colours, speck .11,
+    streak .35, grain 95, QS01 moss) - warm beige-grey granite. qs01_granite (scan based) read too cold / blue-grey.
+    wl: soft damp band below the water line (light, so a channel interior still reads as stone, not black)."""
+    cols = tuple(tuple(c[i] * warm[i] * QS01_WARM[i] for i in range(3)) for c in QS01_COLS)
+    m = K.stone(name, cols, speck=.11, moss=0, streak=.35, grain=95)
+    if moss: K.mossify(m, moss, reach=reach, lichen=.08, col=QS01_MOSS)
+    if wl is not None and wet:
+        N, L = m.node_tree.nodes, m.node_tree.links; B = next(n for n in N if n.type == 'BSDF_PRINCIPLED')
+        ob = N.new('ShaderNodeTexCoord').outputs['Object']; oz = K.obj_z(N, L)
+        edge = K.mth(N, L, 'ADD', oz, K.mth(N, L, 'MULTIPLY', K.nz(N, L, 4, 5, .6, None, ob), .06))
+        dmp = K.mth(N, L, 'SUBTRACT', 1, K.mask(N, L, edge, wl - .02, wl + .08))
+        c = B.inputs['Base Color'].links[0].from_socket
+        c = K.mix(N, L, K.mth(N, L, 'MULTIPLY', dmp, wet), c, (.55, .5, .42), 'MULTIPLY')
+        line = K.mth(N, L, 'MULTIPLY', K.mask(N, L, edge, wl - .05, wl + .01), K.mth(N, L, 'SUBTRACT', 1, K.mask(N, L, edge, wl + .02, wl + .06)))
+        c = K.mix(N, L, K.mth(N, L, 'MULTIPLY', line, K.mth(N, L, 'MULTIPLY', K.mask(N, L, K.nz(N, L, 3.5, 4, .6, None, ob), .4, .6), .7)), c, QS01_MOSS[1])   # moss along the water line
+        L.new(c, B.inputs['Base Color'])
+    return m
+
+
 def joint_mat(name, moss=.75):
     """what shows in the joints between stones: dark soil with moss"""
     m = V.mud(name, wet=.1, tint=(.55, .5, .45)); K.mossify(m, moss, reach=.5, col=QS01_MOSS); return m
