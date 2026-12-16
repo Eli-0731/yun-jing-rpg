@@ -1,0 +1,103 @@
+[
+ {
+  "file": "E:\\yun-jing-rpg-main\\workspaces\\eli-0731-qn\\art\\exports\\qingxi-interiors-c\\QN02c\\QN02c_Counter_Straight\\QN02c_Counter_Straight.glb",
+  "objects": [
+   {
+    "object": "Detail_BrassScale_LOD0",
+    "res": "2048x2048",
+    "faces": 3164,
+    "islands": 310,
+    "uv_outside": 0,
+    "overlap_px": 0,
+    "overlap_pairs": 0,
+    "min_gap_px": ">8",
+    "pairs_under_2px": 0,
+    "pairs_under_4px": 0,
+    "pairs_under_8px": 0
+   },
+   {
+    "object": "Detail_MortarPestle_LOD0",
+    "res": "2048x2048",
+    "faces": 2024,
+    "islands": 17,
+    "uv_outside": 0,
+    "overlap_px": 0,
+    "overlap_pairs": 0,
+    "min_gap_px": ">8",
+    "pairs_under_2px": 0,
+    "pairs_under_4px": 0,
+    "pairs_under_8px": 0
+   },
+   {
+    "object": "Detail_WrappingPaper_LOD0",
+    "res": "2048x2048",
+    "faces": 2220,
+    "islands": 52,
+    "uv_outside": 0,
+    "overlap_px": 0,
+    "overlap_pairs": 0,
+    "min_gap_px": ">8",
+    "pairs_under_2px": 0,
+    "pairs_under_4px": 0,
+    "pairs_under_8px": 0
+   },
+   {
+    "object": "QN02c_Counter_Straight_Front_LOD0",
+    "res": "2048x2048",
+    "faces": 4360,
+    "islands": 538,
+    "uv_outside": 0,
+    "overlap_px": 0,
+    "overlap_pairs": 0,
+    "min_gap_px": ">8",
+    "pairs_under_2px": 0,
+    "pairs_under_4px": 0,
+    "pairs_under_8px": 0
+   },
+   {
+    "object": "QN02c_Counter_Straight_Interior_LOD0",
+    "res": "2048x2048",
+    "faces": 2532,
+    "islands": 270,
+    "uv_outside": 0,
+    "overlap_px": 0,
+    "overlap_pairs": 0,
+    "min_gap_px": ">8",
+    "pairs_under_2px": 0,
+    "pairs_under_4px": 0,
+    "pairs_under_8px": 0
+   },
+   {
+    "object": "QN02c_Counter_Straight_Top_LOD0",
+    "res": "2048x2048",
+    "faces": 7184,
+    "islands": 8,
+    "uv_outside": 0,
+    "overlap_px": 0,
+    "overlap_pairs": 0,
+    "min_gap_px": ">8",
+    "pairs_under_2px": 0,
+    "pairs_under_4px": 0,
+    "pairs_under_8px": 0
+   }
+  ]
+ },
+ {
+  "file": "E:\\yun-jing-rpg-main\\workspaces\\eli-0731-qn\\art\\exports\\qingxi-interiors-c\\QN02c\\QN02c_Counter_Return\\QN02c_Counter_Return.glb",
+  "objects": [
+   {
+    "object": "QN02c_Counter_Return_LOD0",
+    "res": "1024x1024",
+    "faces": 8188,
+    "islands": 662,
+    "uv_outside": 0,
+    "overlap_px": 0,
+    "overlap_pairs": 0,
+    "min_gap_px": 6.0,
+    "pairs_under_2px": 0,
+    "pairs_under_4px": 0,
+    "pairs_under_8px": 236
+   }
+  ]
+ }
+]

@@ -1,0 +1,42 @@
+{
+  "asset": "QN02d_Scale",
+  "pass": true,
+  "checks": [
+    {
+      "check": "origin",
+      "pass": true,
+      "detail": "LOD0 z from 0.0000 to 0.3110 m, x centre -0.0050 m (floor at z = 0, x centre 0.0 by model_info)"
+    },
+    {
+      "check": "lods",
+      "pass": true,
+      "detail": "triangles LOD0/1/2 = 5632 / 2816 / 912 (50% / 16%); objects 2 / 2 / 2"
+    },
+    {
+      "check": "collision",
+      "pass": true,
+      "detail": "['QN02d_Scale_Collision']"
+    },
+    {
+      "check": "scale",
+      "pass": true,
+      "detail": "all scales 1"
+    },
+    {
+      "check": "textures",
+      "pass": true,
+      "detail": "1 material(s) ['M_QN02d_Scale'], 4 maps each at the model_info size"
+    },
+    {
+      "check": "mesh_qa",
+      "pass": true,
+      "detail": "qa_check game profile over LOD0 (Detail_* z-fighting at 0.2 mm): 0 error(s): []"
+    }
+  ],
+  "mesh_qa_warnings": [
+    "QN02d_Scale_LOD0: duplicate verts=2 loose verts=0",
+    "QN02d_Scale_LOD0: 10 n-gons",
+    "hidden back-to-back faces: QN02d_Scale_Detail_SpareWeights_LOD0<->QN02d_Scale_LOD0 (58 pairs) - delete to save tris",
+    "hidden back-to-back faces: QN02d_Scale_LOD0 (23 pairs) - delete to save tris"
+  ]
+}

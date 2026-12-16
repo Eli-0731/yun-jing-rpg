@@ -1,0 +1,176 @@
+{
+  "name_zh": "青溪村豬圈 QY01a（石牆＋茅草斜頂）",
+  "work_pack": "docs/execution/2026-12-15/B-150h-josh.md（規格：docs/execution/2026-12-07/B-150h-yard-life.md QY01）",
+  "placement": "Z2 後院 H11（擺放由核心組做）",
+  "note": "平面 2.5 × 2 m、亂石矮牆高 0.9 m（暖灰褐花崗岩，照 QS01 那套）、牆厚 0.34 m；正面（-Y）中間一扇往裡半開的舊木板柵門（0.74 m 洞），麻繩當鉸鏈。後面六成搭一片單坡茅草頂：前柱立在兩側牆頂、頂高 1.36 m，後柱立在後牆頂、頂高 1.92 m（約 33°）；四層草片一層壓一層，每層下緣一排草把末端，屋面一根壓草竿、兩道橫繩，後簷一捆草把加脊竿。裡面是被踩爛的泥地（蹄印、拱過的淺坑、靠石槽和門口最濕），後半屋頂下鋪一層乾草，前半散落稻草；右牆邊一條整塊鑿的長石槽（1.0 × 0.36 × 0.3 m，槽口磨亮，裡面剩一點餿水）；牆外柵門右邊一個舊木餿水桶（鐵箍、木瓢）。沒有動物。",
+  "reference": "art/references/QY01a/（Codex image_gen 出的情境圖 4 張、三視圖 4 張；選用與理由見 prompt.txt）",
+  "method": "程序建模（art/source/qingxi-yards-b/qy01.py＋qy_common.py），材質照 docs/standards/material-kit 的 ct_mats 做法（花崗岩、舊木、茅草、苔），烘成五套 2048 貼圖（牆石、地面與石槽、茅草、屋架木頭、柵門與木桶）；屋簷和地上的細草莖不另外烘，UV 指到根部那塊茅草",
+  "double_sided": "茅草、稻草的材質要雙面（Unity：Render Face = Both）",
+  "texel_density_px_per_m_median": {
+    "Wall": 366,
+    "Ground": 357,
+    "GateBucket": 702,
+    "Wood": 467,
+    "Thatch": 312
+  },
+  "texel_density_note": "LOD0 各材質面的中位數（2048 貼圖）；細草莖不算（UV 指到根部的草片，不佔貼圖面積）。數字是 2026-12-16 這版實測，改模型後要重量",
+  "textures": {
+    "files": {
+      "QY01a_PigPen_Wall_Albedo.png": [
+        2048,
+        2048
+      ],
+      "QY01a_PigPen_Wall_Normal.png": [
+        2048,
+        2048
+      ],
+      "QY01a_PigPen_Wall_ORM.png": [
+        2048,
+        2048
+      ],
+      "QY01a_PigPen_Wall_MaskURP.png": [
+        2048,
+        2048
+      ],
+      "QY01a_PigPen_Ground_Albedo.png": [
+        2048,
+        2048
+      ],
+      "QY01a_PigPen_Ground_Normal.png": [
+        2048,
+        2048
+      ],
+      "QY01a_PigPen_Ground_ORM.png": [
+        2048,
+        2048
+      ],
+      "QY01a_PigPen_Ground_MaskURP.png": [
+        2048,
+        2048
+      ],
+      "QY01a_PigPen_Thatch_Albedo.png": [
+        2048,
+        2048
+      ],
+      "QY01a_PigPen_Thatch_Normal.png": [
+        2048,
+        2048
+      ],
+      "QY01a_PigPen_Thatch_ORM.png": [
+        2048,
+        2048
+      ],
+      "QY01a_PigPen_Thatch_MaskURP.png": [
+        2048,
+        2048
+      ],
+      "QY01a_PigPen_Wood_Albedo.png": [
+        2048,
+        2048
+      ],
+      "QY01a_PigPen_Wood_Normal.png": [
+        2048,
+        2048
+      ],
+      "QY01a_PigPen_Wood_ORM.png": [
+        2048,
+        2048
+      ],
+      "QY01a_PigPen_Wood_MaskURP.png": [
+        2048,
+        2048
+      ],
+      "QY01a_PigPen_GateBucket_Albedo.png": [
+        2048,
+        2048
+      ],
+      "QY01a_PigPen_GateBucket_Normal.png": [
+        2048,
+        2048
+      ],
+      "QY01a_PigPen_GateBucket_ORM.png": [
+        2048,
+        2048
+      ],
+      "QY01a_PigPen_GateBucket_MaskURP.png": [
+        2048,
+        2048
+      ]
+    },
+    "channels": "Albedo sRGB；Normal OpenGL（Unity 選 Normal map）；ORM = R AO、G 粗糙度、B 金屬；MaskURP = R 金屬、G AO、A 光滑度（URP Lit 的 Metallic/Smoothness 用）",
+    "folder": "Textures/（FBX 用相對路徑）"
+  },
+  "objects_and_materials": {
+    "objects_per_lod": 1,
+    "materials_per_lod": 5,
+    "material_names": [
+      "QY01a_PigPen_Wall_Mat",
+      "QY01a_PigPen_Ground_Mat",
+      "QY01a_PigPen_GateBucket_Mat",
+      "QY01a_PigPen_Wood_Mat",
+      "QY01a_PigPen_Thatch_Mat"
+    ]
+  },
+  "asset": "QY01a_PigPen",
+  "version": "v001",
+  "author": "joshsu54",
+  "unit": "1 Blender unit = 1 m",
+  "origin": "bottom centre, z = 0 on the ground; front faces -Y (Blender) / -Z (FBX)",
+  "bounds_m": {
+    "min": [
+      -1.556,
+      -1.497,
+      -0.03
+    ],
+    "max": [
+      1.553,
+      1.103,
+      2.492
+    ],
+    "size": [
+      3.109,
+      2.6,
+      2.522
+    ]
+  },
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 95653,
+      "materials": 5,
+      "objects": 1
+    },
+    "LOD1": {
+      "triangles": 52311,
+      "materials": 5,
+      "objects": 1
+    },
+    "LOD2": {
+      "triangles": 19129,
+      "materials": 5,
+      "objects": 1
+    }
+  },
+  "collision": {
+    "objects": [
+      "UCX_QY01a_PigPen_00",
+      "UCX_QY01a_PigPen_01",
+      "UCX_QY01a_PigPen_02",
+      "UCX_QY01a_PigPen_03",
+      "UCX_QY01a_PigPen_04",
+      "UCX_QY01a_PigPen_05",
+      "UCX_QY01a_PigPen_06"
+    ],
+    "type": "box colliders (Unity BoxCollider / MeshCollider convex)",
+    "triangles": 84
+  },
+  "sockets": [
+    "Socket_Gate",
+    "Socket_TroughFill",
+    "Socket_SwillBucket"
+  ],
+  "files": {
+    "fbx": "QY01a_PigPen_v001.fbx",
+    "glb": "QY01a_PigPen_v001.glb",
+    "blend": "QY01a_PigPen_v001.blend"
+  }
+}

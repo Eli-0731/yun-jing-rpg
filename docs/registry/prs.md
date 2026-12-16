@@ -1,6 +1,6 @@
 # PR 總帳
 
-> 由 `tools/registry/build-registry.mjs` 產生，**不要手改**；要更新就重跑。產生時間：2026-12-12 00:31 UTC。
+> 由 `tools/registry/build-registry.mjs` 產生，**不要手改**；要更新就重跑。產生時間：2026-12-16 08:34 UTC。
 > 人：A = Johnnnny0823（John）、B = joshsu54（Josh）、C = Eli-0731（Eli）、核心組 = z1nnz（含 Claude Code、Codex 代提交）。
 
 | PR | 誰 | 狀態 | 日期 | 分支 | 做了什麼（標題） | 動到的主要資料夾（檔案數） |
@@ -165,6 +165,25 @@
 | [#162](https://github.com/z1nnz/chengtian/pull/162) | 核心組 | 已合併 | 2026-12-06 | `docs/core-1206-registry` | 【核心組】12/06 記錄表重產（6 張合併、#155 關閉） | `docs/registry/branches.md`(1)、`docs/registry/folders.md`(1)、`docs/registry/prs.md`(1) |
 | [#163](https://github.com/z1nnz/chengtian/pull/163) | 核心組 | 已合併 | 2026-12-06 | `art/core-1206-polish-collab` | C 院子小物：石臼、洗衣石台 v003（核心組代改） | `art/previews/a1-yard-props-c`(183)、`art/exports/a1-yard-props-c`(96)、`art/source/a1-yard-props-c`(8) |
 | [#164](https://github.com/z1nnz/chengtian/pull/164) | 核心組 | 已合併 | 2026-12-07 | `docs/core-1207-village-packs` | 【核心組】12/07 QN、QR、QY：青溪村室內、修溪、院子三份工作包 | `docs/execution/2026-12-07`(3)、`"docs/execution`(1) |
-| [#165](https://github.com/z1nnz/chengtian/pull/165) | C | 開啟中 | 2026-12-07 | `Eli-0731:art/c-1128-dk-ms-gt-creek-stall-gate` | 【C】11/28 DK01、MS04、GT01：溪邊木平台、竹架貨台、院門（10 件，木頭竹子石頭疊照片掃描材質） | `art/previews/a1-creek-stall-gate-c`(234)、`art/exports/a1-creek-stall-gate-c`(97)、`art/source/a1-creek-stall-gate-c`(18)、`art/references/DK01`(5)、`art/references/GT01`(5) 等 6 處 |
-| [#166](https://github.com/z1nnz/chengtian/pull/166) | C | 開啟中 | 2026-12-09 | `Eli-0731:art/c-1207-qn-pharmacy` | 【C】12/07 QN01–QN02：房間殼套件、青溪藥鋪室內 | `art/previews/qingxi-interiors-c`(463)、`art/exports/qingxi-interiors-c`(309)、`art/source/qingxi-interiors-c`(26)、`art/references/QN02d`(23)、`art/references/QN01`(17) 等 9 處 |
+| [#165](https://github.com/z1nnz/chengtian/pull/165) | C | 開啟中 | 2026-12-07 | `Eli-0731:art/c-1128-dk-ms-gt-creek-stall-gate` | 【C】11/28 DK01、MS04、GT01：溪邊木平台、竹架貨台、院門（10 件，木頭竹子石頭疊照片掃描材質） | — |
+| [#166](https://github.com/z1nnz/chengtian/pull/166) | C | 已合併 | 2026-12-15 | `Eli-0731:art/c-1207-qn-pharmacy` | 【C】12/07 QN01–QN02：房間殼套件、青溪藥鋪室內 | `art/previews/qingxi-interiors-c`(536)、`art/exports/qingxi-interiors-c`(366)、`art/source/qingxi-interiors-c`(28)、`art/references/QN02d`(23)、`art/references/QN01`(17) 等 12 處 |
 | [#167](https://github.com/z1nnz/chengtian/pull/167) | B | 已合併 | 2026-12-12 | `art/b-1204-qb-watermill` | 【B】12/04 QB01：青溪水磨坊（房子 v005、水輪 v001） | `art/exports/qingxi-mill-vines-b`(143)、`art/previews/qingxi-mill-vines-b`(106)、`art/source/qingxi-mill-vines-b`(10)、`art/references/QB01a`(5) |
+| [#168](https://github.com/z1nnz/chengtian/pull/168) | 核心組 | 已合併 | 2026-12-12 | `docs/core-1212-registry` | 【核心組】1212 帳本：#167 合併後更新 | `docs/registry/branches.md`(1)、`docs/registry/folders.md`(1)、`docs/registry/prs.md`(1) |
+| [#169](https://github.com/z1nnz/chengtian/pull/169) | 核心組 | 已合併 | 2026-12-12 | `docs/core-1212-john-method` | 【核心組】12/12 教學＋A/B 分工調整：做法細節、較難件核心接手、樹木不再外包、補足包 | `docs/standards/material-kit`(10)、`docs/execution/2026-12-04`(2)、`docs/execution/2026-12-07`(2)、`docs/execution/2026-12-12`(2)、`"docs/execution`(1) 等 6 處 |
+| [#170](https://github.com/z1nnz/chengtian/pull/170) | 核心組 | 開啟中 | 2026-12-12 | `docs/core-1212-registry-169` | 【核心組】12/12 帳本更新（#169 合併後） | `docs/registry/branches.md`(1)、`docs/registry/prs.md`(1) |
+| [#171](https://github.com/z1nnz/chengtian/pull/171) | C | 已合併 | 2026-12-13 | `Eli-0731:art/c-1204-qp-bamboo` | 【C】12/04 QP04、QP07：竹籬笆三種和田邊竹樁 | `art/previews/qingxi-bamboo-flowers-c`(250)、`art/exports/qingxi-bamboo-flowers-c`(190)、`art/source/qingxi-bamboo-flowers-c`(15)、`art/references/QP04a`(5)、`art/references/QP04b`(5) 等 7 處 |
+| [#172](https://github.com/z1nnz/chengtian/pull/172) | A | 已合併 | 2026-12-13 | `art/a-1204-qs-boulders` | ¡iA¡j12/04 QS01¡VQS02¡G«C·˧ø·˩¤¤j¥۩M­a¥Û | `art/exports/qingxi-stone-a`(135)、`art/previews/qingxi-stone-a`(25)、`art/source/qingxi-stone-a`(25)、`art/references/QS01`(6)、`art/references/QS02`(6) |
+| [#173](https://github.com/z1nnz/chengtian/pull/173) | A | 關閉未合併 | 2026-12-15 | `art/a-1204-qs-channel` | ¡iA¡j12/04 QS04¡G¥۬ä¤ô´ë¡]12/12¡GQS03 ¥Ѯ֤߲հµ¡^ | `art/exports/qingxi-stone-a`(43)、`art/previews/qingxi-stone-a`(12)、`art/source/qingxi-stone-a`(11)、`art/references/QS04`(6) |
+| [#174](https://github.com/z1nnz/chengtian/pull/174) | A | 開啟中 | 2026-12-13 | `art/a-1204-qs-walls-posts` | ¡iA¡j12/04 QS05¡VQS07¡G¾ôÀY¥۬W¡B¸G¥ÛÀð¡Bªá§ɥÛÃä | — |
+| [#175](https://github.com/z1nnz/chengtian/pull/175) | A | 關閉未合併 | 2026-12-15 | `art/a-1207-qr-dry-creek` | ¡iA¡j12/07 QR02¡VQR03¡G­ˤì¡B²J´ë¡]QR01¡BQR04 ¥Ѯ֤߲հµ¡^ | `art/exports/qingxi-creek-repair-a`(75)、`art/previews/qingxi-creek-repair-a`(27)、`art/source/qingxi-creek-repair-a`(14)、`art/references/QR02`(10)、`art/references/QR03`(10) |
+| [#176](https://github.com/z1nnz/chengtian/pull/176) | A | 開啟中 | 2026-12-13 | `art/a-1207-qr-worksite` | ¡iA¡j12/07 QR06¡VQR08¡G¤ì¼ÎÅ@©¤¡B¥´¼ά[¡B·s¥۰ï¡]QR05 ¥Ѯ֤߲հµ¡^ | — |
+| [#177](https://github.com/z1nnz/chengtian/pull/177) | A | 開啟中 | 2026-12-13 | `art/a-1207-qr-repaired` | ¡iA¡j12/07 QR09¡VQR10¡G­צnªº´ë¡B¯ó³U³ò³÷¡]QR09 ³÷Åé¡BQR11¡BQR12 ¥Ѯ֤߲հµ¡^ | — |
+| [#178](https://github.com/z1nnz/chengtian/pull/178) | A | 開啟中 | 2026-12-13 | `art/a-1212-qw-crossings` | ¡iA¡j12/12 QW01¡VQW03¡G¥۪O¤p¾ô¡B½ñ¸}¥ۡB¬~¦ç¥۰ð | — |
+| [#179](https://github.com/z1nnz/chengtian/pull/179) | A | 開啟中 | 2026-12-13 | `art/a-1212-qw-paths-walls` | ¡iA¡j12/12 QW04¡VQW06¡G¤U¤ô¥۶¥¡B§Z¥ۤp®\|¡B¾פg¥ÛÀð | — |
+| [#180](https://github.com/z1nnz/chengtian/pull/180) | A | 開啟中 | 2026-12-13 | `art/a-1212-qw-village-stone` | ¡iA¡j12/12 QW07¡VQW08¡G¥ۺu¡B¥ۤô¼Ñ | — |
+| [#181](https://github.com/z1nnz/chengtian/pull/181) | B | 關閉未合併 | 2026-12-15 | `art/b-1204-qb-vines` | B 12/04 青溪爬牆藤 QB02：十款 v001 | `art/previews/qingxi-mill-vines-b`(294)、`art/exports/qingxi-mill-vines-b`(266)、`art/source/qingxi-mill-vines-b`(12)、`art/references/QB02bcd`(7)、`art/references/QB02a`(3) |
+| [#182](https://github.com/z1nnz/chengtian/pull/182) | 核心組 | 開啟中 | 2026-12-13 | `docs/core-1214-registry-171-172` | 【核心組】12/14 帳本更新（#171、#172 合併後） | `docs/registry/branches.md`(1)、`docs/registry/folders.md`(1)、`docs/registry/prs.md`(1) |
+| [#183](https://github.com/z1nnz/chengtian/pull/183) | 核心組 | 已合併 | 2026-12-15 | `docs/core-1215-packs-150h` | 【核心組】12/15 青溪村工作包整理：難的件改核心組做，每人 150 小時 | `docs/execution/2026-12-15`(3)、`"docs/execution`(1) |
+| [#184](https://github.com/z1nnz/chengtian/pull/184) | B | 開啟中 | 2026-12-16 | `art/b-1207-qy-animal-pens` | 【B】12/15 QY01a：豬圈樣品（石牆＋單坡茅草頂） | — |
+| [#185](https://github.com/z1nnz/chengtian/pull/185) | A | 開啟中 | 2026-12-16 | `art/a-1215-qm-stone` | 【A】12/15 QM01–QM05：拴牛石樁、磨刀石、石桌凳、門墩、石碾 | — |
+| [#186](https://github.com/z1nnz/chengtian/pull/186) | A | 開啟中 | 2026-12-16 | `art/a-1215-qm-bamboo-wood` | 【A】12/15 QM06–QM11：滴水溝、竹梯、獨輪車、竹筒引水、雞罩狗窩、扁擔小工具 | — |

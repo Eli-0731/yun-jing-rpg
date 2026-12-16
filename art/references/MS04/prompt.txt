@@ -1,0 +1,17 @@
+MS04 竹架貨台（11/28 工作包 C 的 B 批；A1 攤位；概念圖 3 右）三視圖與自評（2026-12-01）
+選用：MS04-cand-2.png（92分）
+
+物件句照工作包 docs/execution/2026-11-28/C-150h-A1-pavilion-cottage-and-yard.md 和共同標準寫，加 A1 概念圖的光線與色調。評分：形體與尺寸比例 30／和概念圖同一個世界 30／提示詞細節 25／乾淨無字、三面同一地線同比例 15。
+- cand-1：91（28+28+23+12）。乾淨，側面頂部畫成 A 字，和正面對不上。
+- cand-2：92（28+28+24+12）。選用。四根立竿、每個接點綁繩、背面交叉斜撐；頂橫竿掛一排藥草束（綠、黃綠、淡紫）和兩串辣椒；0.8 m 高一層竹板放三個竹盤（豆、穀、切片根），下層兩個竹簍。
+- cand-3：90（27+28+23+12）。藥草束太密，竹盤被擋住。
+- cand-4：90（27+28+23+12）。側面多出一支歪竿。
+
+建模取捨：照 cand-2。竹竿、綁繩、竹盤、竹簍用 Josh 套件的竹材質（cr_mats culm）和自己的編織；四種變化：MS04_01 照三視圖、MS04_02 只掛藥草、MS04_03 掛辣椒和玉米多一點、MS04_04 半空（收攤後）。
+
+== 正面提示詞（MS04） ==
+Three-view orthographic turnaround sheet of an old bamboo drying rack market stall of a southern Chinese mountain village, 2.5 m long, 1 m deep and 2 m tall, a frame of thick weathered yellow-brown bamboo poles lashed together at every joint with dark rope and split-bamboo ties, four upright poles and two crossed diagonal braces at the back, a top horizontal bamboo pole from which hang a row of tied bundles of dried herbs (green, yellow-green and a few lavender-purple flower bundles, hanging upside down) and two strings of dried red chillies, a slatted bamboo shelf at about 0.8 m height holding three large round shallow woven bamboo trays with dried beans, grain and sliced roots, a low shelf near the ground with two woven baskets, worn and lived-in, natural colours, no writing. Layout: front view, side view and back view side by side in one image, all at the same scale and aligned on the same ground line, orthographic (no perspective), centred, full object visible with margin around it, plain light warm-grey background, even soft studio lighting so shapes and materials read clearly, no cast shadows on the background, one object only.
+Art direction: stylized hand-painted 3D game art for an Eastern xianxia fantasy world (Chinese immortal-cultivation setting), warm golden morning light from a low sun, soft warm rim light on edges and silhouettes, gentle blue-violet shadows (never pure black), painterly textures made of large soft colour gradients with a few visible brush strokes, rich but natural colour palette, lived-in details: wear on edges, moss and soil in the joints, small cracks, weathered wood grain, high level of detail with clear readable shapes and a strong silhouette, real-world scale and proportions, cohesive with a hand-painted southern Chinese valley village of white lime-plaster houses and dark tile roofs, game-ready asset look, high quality, masterpiece.
+
+== 負面提示詞 ==
+Japanese, torii, red lacquer, gold, ornate palace, photorealistic, photograph, photo texture, scanned texture, realistic PBR, plastic, glossy, chrome, pure black shadows, harsh contrast, neon colours, oversaturated, flat lighting, modern objects, nails with shiny heads, metal brackets, concrete, glass, text, letters, Chinese characters, signature, logo, UI, watermark, frame, border, anime screenshot, cel-shaded flat colour, Genshin Impact, Mihoyo, copy of an existing game asset, blocky low-poly, voxel, cartoon chibi, noisy texture, blurry, low resolution, cropped, cut off, duplicate objects, floating parts, distorted perspective, fisheye, people, animals

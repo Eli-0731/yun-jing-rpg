@@ -1,0 +1,96 @@
+{
+  "asset": "QN02d_Jar_A",
+  "version": "v001",
+  "minTier": "high",
+  "detailObjects": [
+    "QN02d_Jar_A_Detail_PaperSeal_LOD0"
+  ],
+  "name_zh": "陶藥罐 A（深褐直筒階肩罐）",
+  "note": "高 240 mm 深褐鐵釉直筒階肩儲藥罐，含可取下鈕蓋、圈足露胎、拉坯微紋與素紙封條（Detail_PaperSeal，無文字）。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 under unglazed foot ring, front facing -Y",
+  "dimensions_m": [
+    0.1455,
+    0.1479,
+    0.24
+  ],
+  "bounds_min_m": [
+    -0.0723,
+    -0.0748,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.0732,
+    0.0731,
+    0.24
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 12036,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 6018,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1824,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 12036,
+    "LOD1": 6018,
+    "LOD2": 1824
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN02d_Jar_A"
+  ],
+  "textures": [
+    "QN02d_Jar_A_Albedo.png",
+    "QN02d_Jar_A_MaskURP.png",
+    "QN02d_Jar_A_Normal.png",
+    "QN02d_Jar_A_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN02d_Jar_A_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN02d_Jar_A_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN02d_Jar_A_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN02d_Jar_A_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN02d_Jar_A_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN02d_Jar_A.glb",
+  "fbx": "QN02d_Jar_A.fbx",
+  "blend": "QN02d_Jar_A.blend",
+  "reference": "art/references/QN02d/jars-prompt.txt (jars-three-view-01.png, jars-scene-01.png)"
+}

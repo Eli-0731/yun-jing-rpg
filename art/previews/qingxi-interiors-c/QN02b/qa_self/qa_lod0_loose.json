@@ -1,0 +1,27 @@
+[
+ {
+  "file": "E:\\yun-jing-rpg-main\\workspaces\\eli-0731-qn\\art\\exports\\qingxi-interiors-c\\QN02b\\QN02b_Full\\QN02b_Full_v001.glb",
+  "objects": 10,
+  "triangles": 70804,
+  "findings": [
+   {
+    "kind": "zero-area UV",
+    "object": "QN02b_Full_LOD0",
+    "count": 3,
+    "note": "3 of 29216 faces"
+   },
+   {
+    "kind": "coplanar overlap",
+    "object": "QN02b_Full_Detail_DrawerHerbs_LOD0",
+    "count": 4,
+    "note": "4 triangle pairs {'side two pieces': 4}, e.g. at [[-0.675, -0.269, 1.733, 'n+0-0+1'], [0.49, -0.305, 1.416, 'n+1-0+0'], [0.505, -0.297, 1.404, 'n+1-0+0'], [0.496, -0.293, 1.395, 'n-1+0-1']]"
+   },
+   {
+    "kind": "coplanar overlap",
+    "object": "QN02b_Full_LOD0",
+    "count": 2,
+    "note": "2 triangle pairs {'up two pieces': 1, 'down two pieces': 1}, e.g. at [[1.11, 0.146, 2.158, 'n-0+0+1'], [1.11, -0.146, 2.079, 'n-0-0-1']]"
+   }
+  ]
+ }
+]
