@@ -1,0 +1,17 @@
+DK01 溪邊木平台（11/28 工作包 C 的 B 批；A1 溪邊；概念圖 4 左下）三視圖與自評（2026-12-01）
+選用：DK01-cand-2.png（91分）
+
+物件句照工作包 docs/execution/2026-11-28/C-150h-A1-pavilion-cottage-and-yard.md 和共同標準寫，加 A1 概念圖的光線與色調。評分：形體與尺寸比例 30／和概念圖同一個世界 30／提示詞細節 25／乾淨無字、三面同一地線同比例 15。
+- cand-1：84（24+26+22+12）。正面畫成俯視，看起來像門板，比例不好讀。
+- cand-2：91（28+28+23+12）。選用。順向木板有縫、兩根橫梁、側面縱梁加木銷頭；水端兩根樁高出板面當繫船柱、樁腳有苔和水痕；岸端擱在一塊扁石上。
+- cand-3：90（27+28+23+12）。樁太長，岸石偏小。
+- cand-4：90（27+28+23+12）。乾淨，繫船柱短。
+
+建模取捨：照 cand-2。四根樁改成水端兩根加近岸兩根（工作包寫四根木樁插進水裡），岸端擱在扁石上；木色照 Josh 的 VH 舊木（vh_wood），靠水一半加潮濕變深。兩件：DK01_01 照三視圖；DK01_02 舊一點，水端多一級低踏板、一片換過的新板、繫船柱繞麻繩。z = 0 定在水面。
+
+== 正面提示詞（DK01） ==
+Three-view orthographic turnaround sheet of a small old wooden creekside platform (a little landing deck at the edge of a mountain creek) of a southern Chinese village, 3 m long and 1.5 m wide, the deck 0.4 m above the water line, weathered silver-grey and brown timber deck planks laid along the length of the platform with narrow gaps between them, plank ends slightly uneven and rounded by wear, two square timber cross bearers under the planks, four thick square timber posts at the corners driven down into the creek bed about 1 m below the deck, the two posts at the water end stick up about 0.25 m above the deck as mooring posts, the half of the platform that reaches over the water is darker and damp with green algae and moss on the posts near the water line, the land end rests on a flat stone, simple wooden pegs instead of nails, no railing, weathered and lived-in, natural colours, no writing. Layout: front view, side view and back view side by side in one image, all at the same scale and aligned on the same ground line, orthographic (no perspective), centred, full object visible with margin around it, plain light warm-grey background, even soft studio lighting so shapes and materials read clearly, no cast shadows on the background, one object only.
+Art direction: stylized hand-painted 3D game art for an Eastern xianxia fantasy world (Chinese immortal-cultivation setting), warm golden morning light from a low sun, soft warm rim light on edges and silhouettes, gentle blue-violet shadows (never pure black), painterly textures made of large soft colour gradients with a few visible brush strokes, rich but natural colour palette, lived-in details: wear on edges, moss and soil in the joints, small cracks, weathered wood grain, high level of detail with clear readable shapes and a strong silhouette, real-world scale and proportions, cohesive with a hand-painted southern Chinese valley village of white lime-plaster houses and dark tile roofs, game-ready asset look, high quality, masterpiece.
+
+== 負面提示詞 ==
+Japanese, torii, red lacquer, gold, ornate palace, photorealistic, photograph, photo texture, scanned texture, realistic PBR, plastic, glossy, chrome, pure black shadows, harsh contrast, neon colours, oversaturated, flat lighting, modern objects, nails with shiny heads, metal brackets, concrete, glass, text, letters, Chinese characters, signature, logo, UI, watermark, frame, border, anime screenshot, cel-shaded flat colour, Genshin Impact, Mihoyo, copy of an existing game asset, blocky low-poly, voxel, cartoon chibi, noisy texture, blurry, low resolution, cropped, cut off, duplicate objects, floating parts, distorted perspective, fisheye, people, animals

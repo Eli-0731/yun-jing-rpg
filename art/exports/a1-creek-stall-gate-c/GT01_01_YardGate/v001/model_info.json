@@ -1,0 +1,357 @@
+{
+  "asset": "GT01_01_YardGate",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "GT01_01_YardGate_Detail_Small"
+  ],
+  "name_zh": "院門",
+  "slot": "A1_QingxiVillage_YardGate",
+  "note": "院門（照三視圖 GT01-cand-2）：淨寬 1.6 m、總高約 2.6 m。兩根 0.2 m 方木柱立在石礎上，門楣下兩個雀替，柱頂挑頭托前後簷檁，短瓜柱托脊檁；上面一道小雙坡瓦簷（VL 筒瓦板瓦、望板、椽頭、博風板、瓦當、低正脊加圓脊瓦、兩端微翹）。兩扇直拼舊木門（四片板、兩道橫帶、斜撐、鐵門環），左扇關、右扇半開往院內；石門檻。兩側各一段 0.45 m 乾砌石牆（0.62 m 厚、0.95 m 高，和 R01 一樣），端面接 R01。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 28758,
+      "objects": 4,
+      "objects_without_detail": 3,
+      "materials": 2
+    },
+    "LOD1": {
+      "triangles": 14379,
+      "objects": 4,
+      "objects_without_detail": 3,
+      "materials": 2
+    },
+    "LOD2": {
+      "triangles": 4269,
+      "objects": 4,
+      "objects_without_detail": 3,
+      "materials": 2
+    }
+  },
+  "texture_resolution_px": {
+    "GT01_01_YardGate_Albedo.png": [
+      2048,
+      2048
+    ],
+    "GT01_01_YardGate_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "GT01_01_YardGate_Normal.png": [
+      2048,
+      2048
+    ],
+    "GT01_01_YardGate_ORM.png": [
+      2048,
+      2048
+    ],
+    "VL_RoofTiles_BaseColor.png": [
+      1024,
+      1024
+    ],
+    "VL_RoofTiles_MetallicSmoothness.png": [
+      1024,
+      1024
+    ],
+    "VL_RoofTiles_Normal.png": [
+      1024,
+      1024
+    ],
+    "VL_RoofTiles_Roughness.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "threshold centre at ground level; the lane side faces -Y; the leaves (DoorL / DoorR objects) have their own origins on the hinge lines",
+  "dimensions_m": [
+    2.9,
+    1.622,
+    2.5973
+  ],
+  "bounds_min_m": [
+    -1.45,
+    -0.811,
+    0.0
+  ],
+  "bounds_max_m": [
+    1.45,
+    0.811,
+    2.5973
+  ],
+  "size_limit_m": [
+    2.95,
+    1.6,
+    2.7
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        2.9,
+        1.622,
+        2.5973
+      ],
+      "min": [
+        -1.45,
+        -0.811,
+        0.0
+      ],
+      "max": [
+        1.45,
+        0.811,
+        2.5973
+      ]
+    },
+    "DoorL": {
+      "dims_m": [
+        0.7839,
+        0.0967,
+        1.82
+      ],
+      "min": [
+        -0.7916,
+        0.0063,
+        0.096
+      ],
+      "max": [
+        -0.0077,
+        0.103,
+        1.916
+      ]
+    },
+    "DoorR": {
+      "dims_m": [
+        0.4203,
+        0.7073,
+        1.82
+      ],
+      "min": [
+        0.3916,
+        0.0179,
+        0.096
+      ],
+      "max": [
+        0.8119,
+        0.7251,
+        1.916
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        2.8076,
+        0.8254,
+        0.9582
+      ],
+      "min": [
+        -1.3924,
+        -0.4121,
+        0.0
+      ],
+      "max": [
+        1.4152,
+        0.4133,
+        0.9582
+      ]
+    }
+  },
+  "lods": {
+    "Stone": {
+      "LOD0": 13752,
+      "LOD1": 6876,
+      "LOD2": 2062
+    },
+    "Wood": {
+      "LOD0": 5058,
+      "LOD1": 2530,
+      "LOD2": 760
+    },
+    "DoorL": {
+      "LOD0": 3540,
+      "LOD1": 1770,
+      "LOD2": 530
+    },
+    "DoorR": {
+      "LOD0": 3540,
+      "LOD1": 1770,
+      "LOD2": 530
+    },
+    "Detail_Small": {
+      "LOD0": 1044,
+      "LOD1": 521,
+      "LOD2": 155
+    },
+    "Roof": {
+      "LOD0": 1824,
+      "LOD1": 912,
+      "LOD2": 232
+    }
+  },
+  "lod_totals": {
+    "LOD0": 28758,
+    "LOD1": 14379,
+    "LOD2": 4269
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_GT01_01_YardGate_Main",
+    "M_GT01_01_YardGate_RoofTiles"
+  ],
+  "textures": [
+    "GT01_01_YardGate_Albedo.png",
+    "GT01_01_YardGate_MaskURP.png",
+    "GT01_01_YardGate_Normal.png",
+    "GT01_01_YardGate_ORM.png",
+    "VL_RoofTiles_BaseColor.png",
+    "VL_RoofTiles_MetallicSmoothness.png",
+    "VL_RoofTiles_Normal.png",
+    "VL_RoofTiles_Roughness.png"
+  ],
+  "texture_size_px": 2048,
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_GT01_01_YardGate_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "GT01_01_YardGate_Albedo.png",
+        "Normal": "GT01_01_YardGate_Normal.png",
+        "MetallicSmoothness": "GT01_01_YardGate_MaskURP.png",
+        "Occlusion": "GT01_01_YardGate_MaskURP.png (G)",
+        "ORM": "GT01_01_YardGate_ORM.png"
+      },
+      "M_GT01_01_YardGate_RoofTiles": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "VL_RoofTiles_BaseColor.png",
+        "Normal": "VL_RoofTiles_Normal.png",
+        "MetallicSmoothness": "VL_RoofTiles_MetallicSmoothness.png",
+        "uv": "own (tile cells, shared VL texture)"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "GT01_01_YardGate_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": true,
+  "parts": {
+    "leaves": {
+      "DoorL": {
+        "hinge_blender_xyz": [
+          -0.764,
+          0.05,
+          0.0
+        ],
+        "rest_angle_deg_about_z": 0.0,
+        "open_direction": "into the yard (+Y); left leaf opens with +angle, right leaf with -angle; 0 = shut"
+      },
+      "DoorR": {
+        "hinge_blender_xyz": [
+          0.764,
+          0.05,
+          0.0
+        ],
+        "rest_angle_deg_about_z": -62.0,
+        "open_direction": "into the yard (+Y); left leaf opens with +angle, right leaf with -angle; 0 = shut"
+      }
+    }
+  },
+  "sockets_blender_xyz": {
+    "Socket_Wall_L": [
+      -1.45,
+      0.0,
+      0.0
+    ],
+    "Socket_Wall_R": [
+      1.45,
+      0.0,
+      0.0
+    ],
+    "Socket_Lane": [
+      0.0,
+      -0.6,
+      0.0
+    ],
+    "Socket_Yard": [
+      0.0,
+      0.9,
+      0.0
+    ]
+  },
+  "sockets_fbx_reimport_xyz": {
+    "Socket_Lane.001": [
+      0.0,
+      -0.6,
+      0.0
+    ],
+    "Socket_Wall_L.001": [
+      -1.45,
+      0.0,
+      0.0
+    ],
+    "Socket_Wall_R.001": [
+      1.45,
+      0.0,
+      0.0
+    ],
+    "Socket_Yard.001": [
+      0.0,
+      0.9,
+      -0.0
+    ]
+  },
+  "fbx_objects": [
+    "GT01_01_YardGate.001",
+    "GT01_01_YardGate_Collision.001",
+    "GT01_01_YardGate_Detail_Small_LOD0.001",
+    "GT01_01_YardGate_Detail_Small_LOD1.001",
+    "GT01_01_YardGate_Detail_Small_LOD2.001",
+    "GT01_01_YardGate_DoorL_LOD0.001",
+    "GT01_01_YardGate_DoorL_LOD1.001",
+    "GT01_01_YardGate_DoorL_LOD2.001",
+    "GT01_01_YardGate_DoorR_LOD0.001",
+    "GT01_01_YardGate_DoorR_LOD1.001",
+    "GT01_01_YardGate_DoorR_LOD2.001",
+    "GT01_01_YardGate_LOD0.001",
+    "GT01_01_YardGate_LOD1.001",
+    "GT01_01_YardGate_LOD2.001",
+    "Socket_Lane.001",
+    "Socket_Wall_L.001",
+    "Socket_Wall_R.001",
+    "Socket_Yard.001"
+  ],
+  "glb": "GT01_01_YardGate_v001.glb",
+  "interface": {
+    "opening_m": 1.6,
+    "wall_end_x_m": 1.45,
+    "wall_section_m": [
+      0.62,
+      0.95
+    ]
+  },
+  "modeling_method": "procedural mesh construction (art/source/a1-creek-stall-gate-c/gt01.py on the village-houses-b kit: vl_roof tile strips on a small two-slope roof, vh_wood timber, cr_parts stones); procedural shaders baked to one 2048 atlas; roof tiles on the shared 1024 VL tile texture (VL_Shared)",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": {
+        "p10": 251.2,
+        "median": 253.3,
+        "p90": 257.6,
+        "area_m2": 34.0
+      },
+      "inside_or_covered": {
+        "p10": 43.6,
+        "median": 113.3,
+        "p90": 197.6,
+        "area_m2": 13.8
+      },
+      "atlas_px": 2048,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": null,
+  "reference": "art/references/GT01/prompt.txt (three-view GT01-cand-2; sizes from the work pack)",
+  "unity_import_verified": "see art/previews/a1-creek-stall-gate-c/unity/report.txt",
+  "based_on": "concept 6 (left, the yard gate with a small tiled eave) and the GT01 sizes; R01 wall section; materials, tile cells and part builders from art/source/village-houses-b/ (Josh)",
+  "textures_note": "baked atlas: Albedo (sRGB), Normal (OpenGL +Y), ORM (R AO, G roughness, B metallic), MaskURP (R metallic, G AO, A smoothness); roof tiles: shared VL_RoofTiles_* (Josh)"
+}

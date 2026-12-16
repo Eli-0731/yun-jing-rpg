@@ -1,0 +1,221 @@
+{
+  "asset": "DK01_02_CreekPlatformStep",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "DK01_02_CreekPlatformStep_Detail_Small"
+  ],
+  "name_zh": "溪邊木平台（帶踏板）",
+  "slot": "A1_QingxiVillage_CreekPlatform",
+  "note": "溪邊木平台（舊一點的一座；三視圖 DK01-cand-2）：同 DK01_01 的平台，水端多一級低踏板（z 約 0.2 m，兩支短腳），一片換過的新板（顏色淺），左邊繫船柱繞著一段麻繩、垂到踏板；水端最外一片板短一截。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 27614,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 13807,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 4139,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "texture_resolution_px": {
+    "DK01_02_CreekPlatformStep_Albedo.png": [
+      1024,
+      1024
+    ],
+    "DK01_02_CreekPlatformStep_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "DK01_02_CreekPlatformStep_Normal.png": [
+      1024,
+      1024
+    ],
+    "DK01_02_CreekPlatformStep_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "footprint centre; z = 0 is the water surface (the piles reach down to z = -0.72 in the creek bed); the water end faces -Y",
+  "dimensions_m": [
+    2.2181,
+    3.5971,
+    1.394
+  ],
+  "bounds_min_m": [
+    -1.1025,
+    -1.9073,
+    -0.72
+  ],
+  "bounds_max_m": [
+    1.1156,
+    1.6897,
+    0.674
+  ],
+  "size_limit_m": [
+    2.4,
+    4.0,
+    1.4
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        2.2181,
+        3.528,
+        1.394
+      ],
+      "min": [
+        -1.1025,
+        -1.9073,
+        -0.72
+      ],
+      "max": [
+        1.1156,
+        1.6206,
+        0.674
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        1.9598,
+        3.1171,
+        0.2999
+      ],
+      "min": [
+        -1.0676,
+        -1.4274,
+        0.0323
+      ],
+      "max": [
+        0.8922,
+        1.6897,
+        0.3322
+      ]
+    }
+  },
+  "lods": {
+    "Wood": {
+      "LOD0": 23116,
+      "LOD1": 11558,
+      "LOD2": 3466
+    },
+    "Stone": {
+      "LOD0": 3500,
+      "LOD1": 1750,
+      "LOD2": 524
+    },
+    "Detail_Small": {
+      "LOD0": 998,
+      "LOD1": 499,
+      "LOD2": 149
+    }
+  },
+  "lod_totals": {
+    "LOD0": 27614,
+    "LOD1": 13807,
+    "LOD2": 4139
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_DK01_02_CreekPlatformStep_Main"
+  ],
+  "textures": [
+    "DK01_02_CreekPlatformStep_Albedo.png",
+    "DK01_02_CreekPlatformStep_MaskURP.png",
+    "DK01_02_CreekPlatformStep_Normal.png",
+    "DK01_02_CreekPlatformStep_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_DK01_02_CreekPlatformStep_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "DK01_02_CreekPlatformStep_Albedo.png",
+        "Normal": "DK01_02_CreekPlatformStep_Normal.png",
+        "MetallicSmoothness": "DK01_02_CreekPlatformStep_MaskURP.png",
+        "Occlusion": "DK01_02_CreekPlatformStep_MaskURP.png (G)",
+        "ORM": "DK01_02_CreekPlatformStep_ORM.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "DK01_02_CreekPlatformStep_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": true,
+  "sockets_blender_xyz": {
+    "Socket_WaterEnd": [
+      0.0,
+      -1.8,
+      0.18
+    ],
+    "Socket_LandEnd": [
+      0.0,
+      1.5,
+      0.4
+    ]
+  },
+  "sockets_fbx_reimport_xyz": {
+    "Socket_LandEnd.001": [
+      0.0,
+      1.5,
+      0.4
+    ],
+    "Socket_WaterEnd.001": [
+      0.0,
+      -1.8,
+      0.18
+    ]
+  },
+  "fbx_objects": [
+    "DK01_02_CreekPlatformStep.001",
+    "DK01_02_CreekPlatformStep_Collision.001",
+    "DK01_02_CreekPlatformStep_Detail_Small_LOD0.001",
+    "DK01_02_CreekPlatformStep_Detail_Small_LOD1.001",
+    "DK01_02_CreekPlatformStep_Detail_Small_LOD2.001",
+    "DK01_02_CreekPlatformStep_LOD0.001",
+    "DK01_02_CreekPlatformStep_LOD1.001",
+    "DK01_02_CreekPlatformStep_LOD2.001",
+    "Socket_LandEnd.001",
+    "Socket_WaterEnd.001"
+  ],
+  "glb": "DK01_02_CreekPlatformStep_v001.glb",
+  "interface": {
+    "deck_top_m": 0.4,
+    "water_z_m": 0.0
+  },
+  "modeling_method": "procedural mesh construction (art/source/a1-creek-stall-gate-c/dk01.py on the village-houses-b kit: vh_wood timber, cr_parts boards and stones); procedural shaders baked to one 1024 atlas",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": {
+        "p10": 160.4,
+        "median": 160.8,
+        "p90": 162.0,
+        "area_m2": 23.3
+      },
+      "inside_or_covered": null,
+      "atlas_px": 1024,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": null,
+  "reference": "art/references/DK01/prompt.txt (three-view DK01-cand-2; sizes from the work pack)",
+  "unity_import_verified": "see art/previews/a1-creek-stall-gate-c/unity/report.txt",
+  "based_on": "concept 4 (lower left, the plank landing by the bridge) and the DK01 sizes; materials and part builders from art/source/village-houses-b/ (Josh)",
+  "textures_note": "baked atlas: Albedo (sRGB), Normal (OpenGL +Y), ORM (R AO, G roughness, B metallic), MaskURP (R metallic, G AO, A smoothness)"
+}
