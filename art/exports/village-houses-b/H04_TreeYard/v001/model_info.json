@@ -1,0 +1,388 @@
+{
+  "asset": "H04_TreeYard",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "H04_TreeYard_Detail_Small"
+  ],
+  "name_zh": "青溪民居 H04 樹後 L 院",
+  "slot": "A1_QingxiVillage_House",
+  "note": "青溪村 H04 樹後 L 院（工作包 2026-12-01 B 批樣品）：10 × 7 m 地塊，一層，正面（落點圖紅邊）。正房在後、屋脊順長邊；左側廂房較矮、山牆朝前，屋頂鑽進正房簷下，屋脊插進正房前坡，交線鋪天溝瓦。正面照 P3：0.5 m 亂石台、四級登台、台邊一排陶罐；深褐木板壁、雙扇木門、三串辣椒，簷下竹竿掛玉米（P1、P3）。東端開敞小棚和柴架、背面窗旁掛玉米辣椒（工作包 N1 文字）。屋頂接合同 H08（qx_roof.py），黛黑瓦用 QX_Shared 共用貼圖。碰撞：正房、廂房、石台石階、廂房踏石、陶罐、柴架、棚柱、砍柴墩、後牆柴堆。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 236036,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 4
+    },
+    "LOD1": {
+      "triangles": 118016,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 4
+    },
+    "LOD2": {
+      "triangles": 34640,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 4
+    }
+  },
+  "texture_resolution_px": {
+    "H04_TreeYard_BaseColor.png": [
+      4096,
+      4096
+    ],
+    "H04_TreeYard_Metallic.png": [
+      4096,
+      4096
+    ],
+    "H04_TreeYard_MetallicSmoothness.png": [
+      4096,
+      4096
+    ],
+    "H04_TreeYard_Normal.png": [
+      4096,
+      4096
+    ],
+    "H04_TreeYard_Roughness.png": [
+      4096,
+      4096
+    ],
+    "H04_TreeYard_Stone_BaseColor.png": [
+      2048,
+      2048
+    ],
+    "H04_TreeYard_Stone_Metallic.png": [
+      2048,
+      2048
+    ],
+    "H04_TreeYard_Stone_MetallicSmoothness.png": [
+      2048,
+      2048
+    ],
+    "H04_TreeYard_Stone_Normal.png": [
+      2048,
+      2048
+    ],
+    "H04_TreeYard_Stone_Roughness.png": [
+      2048,
+      2048
+    ],
+    "H04_TreeYard_Wood_BaseColor.png": [
+      4096,
+      4096
+    ],
+    "H04_TreeYard_Wood_Metallic.png": [
+      4096,
+      4096
+    ],
+    "H04_TreeYard_Wood_MetallicSmoothness.png": [
+      4096,
+      4096
+    ],
+    "H04_TreeYard_Wood_Normal.png": [
+      4096,
+      4096
+    ],
+    "H04_TreeYard_Wood_Roughness.png": [
+      4096,
+      4096
+    ],
+    "QX_RoofTiles_BaseColor.png": [
+      1024,
+      1024
+    ],
+    "QX_RoofTiles_MetallicSmoothness.png": [
+      1024,
+      1024
+    ],
+    "QX_RoofTiles_Normal.png": [
+      1024,
+      1024
+    ],
+    "QX_RoofTiles_Roughness.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "centre of the lot at ground level, front (the placement plan's red edge) -Y",
+  "dimensions_m": [
+    9.6754,
+    6.7953,
+    5.1346
+  ],
+  "bounds_min_m": [
+    -4.91,
+    -3.3053,
+    0.0
+  ],
+  "bounds_max_m": [
+    4.7654,
+    3.49,
+    5.1346
+  ],
+  "size_limit_m": [
+    10.0,
+    7.0,
+    6.0
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        9.6754,
+        6.7229,
+        5.1346
+      ],
+      "min": [
+        -4.91,
+        -3.2329,
+        0.0
+      ],
+      "max": [
+        4.7654,
+        3.49,
+        5.1346
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        8.8791,
+        6.1324,
+        2.7825
+      ],
+      "min": [
+        -4.546,
+        -3.3053,
+        0.0
+      ],
+      "max": [
+        4.3332,
+        2.8271,
+        2.7825
+      ]
+    }
+  },
+  "lods": {
+    "Main": {
+      "LOD0": 22952,
+      "LOD1": 11475,
+      "LOD2": 3442
+    },
+    "Stone": {
+      "LOD0": 83112,
+      "LOD1": 41555,
+      "LOD2": 12465
+    },
+    "Wood": {
+      "LOD0": 39688,
+      "LOD1": 19844,
+      "LOD2": 5952
+    },
+    "Detail_Small": {
+      "LOD0": 53324,
+      "LOD1": 26662,
+      "LOD2": 7997
+    },
+    "Roof": {
+      "LOD0": 36960,
+      "LOD1": 18480,
+      "LOD2": 4784
+    }
+  },
+  "lod_totals": {
+    "LOD0": 236036,
+    "LOD1": 118016,
+    "LOD2": 34640
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_H04_TreeYard_Main",
+    "M_H04_TreeYard_RoofTiles",
+    "M_H04_TreeYard_Stone",
+    "M_H04_TreeYard_Wood"
+  ],
+  "textures": [
+    "H04_TreeYard_BaseColor.png",
+    "H04_TreeYard_Metallic.png",
+    "H04_TreeYard_MetallicSmoothness.png",
+    "H04_TreeYard_Normal.png",
+    "H04_TreeYard_Roughness.png",
+    "H04_TreeYard_Stone_BaseColor.png",
+    "H04_TreeYard_Stone_Metallic.png",
+    "H04_TreeYard_Stone_MetallicSmoothness.png",
+    "H04_TreeYard_Stone_Normal.png",
+    "H04_TreeYard_Stone_Roughness.png",
+    "H04_TreeYard_Wood_BaseColor.png",
+    "H04_TreeYard_Wood_Metallic.png",
+    "H04_TreeYard_Wood_MetallicSmoothness.png",
+    "H04_TreeYard_Wood_Normal.png",
+    "H04_TreeYard_Wood_Roughness.png",
+    "QX_RoofTiles_BaseColor.png",
+    "QX_RoofTiles_MetallicSmoothness.png",
+    "QX_RoofTiles_Normal.png",
+    "QX_RoofTiles_Roughness.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_size_px_per_atlas": {
+    "Main": 4096,
+    "Stone": 2048,
+    "Wood": 4096
+  },
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_H04_TreeYard_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "H04_TreeYard_BaseColor.png",
+        "Normal": "H04_TreeYard_Normal.png",
+        "MetallicSmoothness": "H04_TreeYard_MetallicSmoothness.png"
+      },
+      "M_H04_TreeYard_RoofTiles": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "QX_RoofTiles_BaseColor.png",
+        "Normal": "QX_RoofTiles_Normal.png",
+        "MetallicSmoothness": "QX_RoofTiles_MetallicSmoothness.png",
+        "uv": "own (tile cells)"
+      },
+      "M_H04_TreeYard_Stone": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "H04_TreeYard_Stone_BaseColor.png",
+        "Normal": "H04_TreeYard_Stone_Normal.png",
+        "MetallicSmoothness": "H04_TreeYard_Stone_MetallicSmoothness.png"
+      },
+      "M_H04_TreeYard_Wood": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "H04_TreeYard_Wood_BaseColor.png",
+        "Normal": "H04_TreeYard_Wood_Normal.png",
+        "MetallicSmoothness": "H04_TreeYard_Wood_MetallicSmoothness.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "H04_TreeYard_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": true,
+  "sockets_blender_xyz": {
+    "Socket_Door": [
+      0.75,
+      -0.35,
+      0.5
+    ],
+    "Socket_Wing_Door": [
+      -1.6,
+      -1.9,
+      0.25
+    ],
+    "Socket_Shed": [
+      3.8,
+      1.0,
+      0.08
+    ]
+  },
+  "sockets_fbx_reimport_xyz": {
+    "Socket_Door.001": [
+      0.75,
+      -0.35,
+      0.5
+    ],
+    "Socket_Shed.001": [
+      3.8,
+      1.0,
+      0.08
+    ],
+    "Socket_Wing_Door.001": [
+      -1.6,
+      -1.9,
+      0.25
+    ]
+  },
+  "fbx_objects": [
+    "H04_TreeYard.001",
+    "H04_TreeYard_Collision.001",
+    "H04_TreeYard_Detail_Small_LOD0.001",
+    "H04_TreeYard_Detail_Small_LOD1.001",
+    "H04_TreeYard_Detail_Small_LOD2.001",
+    "H04_TreeYard_LOD0.001",
+    "H04_TreeYard_LOD1.001",
+    "H04_TreeYard_LOD2.001",
+    "Socket_Door.001",
+    "Socket_Shed.001",
+    "Socket_Wing_Door.001"
+  ],
+  "glb": "H04_TreeYard_v001.glb",
+  "interface": {
+    "ridge_m": [
+      5.022,
+      5.018,
+      5.022
+    ],
+    "wing_ridge_m": [
+      4.121,
+      4.118
+    ]
+  },
+  "modeling_method": "procedural mesh construction (art/source/village-houses-b/qx_h04.py on qx_house.py, qx_roof.py, vh_roof.py); procedural shaders baked to three atlases (Main 4096, Stone 2048, Wood 4096); roof tiles on the shared 1024 QX tile texture (QX_Shared)",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": {
+        "p10": 242.4,
+        "median": 300.9,
+        "p90": 484.2,
+        "area_m2": 69.0
+      },
+      "inside_or_covered": {
+        "p10": 13.5,
+        "median": 55.2,
+        "p90": 112.7,
+        "area_m2": 243.3
+      },
+      "atlas_px": 4096,
+      "style_spec_target": "256 px/m for buildings"
+    },
+    "Stone": {
+      "visible": {
+        "p10": 131.4,
+        "median": 192.4,
+        "p90": 198.6,
+        "area_m2": 53.1
+      },
+      "inside_or_covered": {
+        "p10": 14.0,
+        "median": 34.3,
+        "p90": 137.9,
+        "area_m2": 128.2
+      },
+      "atlas_px": 2048,
+      "style_spec_target": "256 px/m for buildings"
+    },
+    "Wood": {
+      "visible": {
+        "p10": 248.2,
+        "median": 337.5,
+        "p90": 340.0,
+        "area_m2": 93.3
+      },
+      "inside_or_covered": {
+        "p10": 10.5,
+        "median": 45.4,
+        "p90": 124.6,
+        "area_m2": 247.8
+      },
+      "atlas_px": 4096,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": [
+    28600,
+    62052
+  ],
+  "reference": "art/references/H04/ (AI three-view, Codex image_gen; proportions from the work pack)",
+  "unity_import_verified": "see artifacts/village-houses-unity/ (local Unity batch check, not committed)",
+  "based_on": "new house (work pack 2026-12-01 A1 16 houses); materials, walls and props shared with VL01-05 and VH01-05"
+}

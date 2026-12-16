@@ -1,0 +1,57 @@
+{
+  "name_zh": "竹梯 新的（3 m，八根橫檔）",
+  "package": "docs/execution/2026-12-15/A-150h-john.md",
+  "slot": "A1_QingxiVillage_Yard",
+  "materials": [
+    "Bamboo",
+    "Lashing"
+  ],
+  "texture_files": [
+    "QM07_Ladder_New_Bamboo_Albedo.png",
+    "QM07_Ladder_New_Bamboo_MaskURP.png",
+    "QM07_Ladder_New_Bamboo_Normal.png",
+    "QM07_Ladder_New_Bamboo_ORM.png",
+    "QM07_Ladder_New_Rope_Albedo.png",
+    "QM07_Ladder_New_Rope_MaskURP.png",
+    "QM07_Ladder_New_Rope_Normal.png",
+    "QM07_Ladder_New_Rope_ORM.png"
+  ],
+  "length_m": 3.0,
+  "lean_deg": 75,
+  "top_contact": [
+    0,
+    0.816,
+    2.898
+  ],
+  "note": "feet at y=0, leans on a wall face at y≈0.82; rotate about X to change the lean",
+  "missing_rung": false,
+  "asset": "QM07_Ladder_New",
+  "version": "v001",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 15000,
+      "materials": 2
+    },
+    "LOD1": {
+      "triangles": 7500,
+      "materials": 2
+    },
+    "LOD2": {
+      "triangles": 2218,
+      "materials": 2
+    }
+  },
+  "collision": {
+    "objects": [
+      "QM07_Ladder_New_Collision_Ladder"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 12
+  },
+  "sockets": [
+    "Socket_WallTop"
+  ],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}

@@ -1,0 +1,212 @@
+{
+  "asset": "WT01_01_WashingStone",
+  "version": "v002",
+  "minTier": "standard",
+  "detailObjects": [
+    "WT01_01_WashingStone_Detail_Small"
+  ],
+  "name_zh": "洗衣石台",
+  "slot": "A1_QingxiVillage_WashingStone",
+  "note": "洗衣石台（照三視圖 WT01-cand-1）：溪邊一塊約 1.5 × 1 m、高約 0.35 m 的扁平天然石板，輪廓不規則、上寬下縮，頂面平、中間略凹，頂邊是有缺口的斷口；側面是粗糙的破裂岩面：一塊塊寬扁的破裂面成層，加幾個斜切的大面；中間洗衣的地方磨得較亮、有水跡較濕，下半濕深、帶苔，底邊小石和草；左端縱放一塊刻了深橫槽的搓衣板，中間一個兩道扁竹箍的木盆裝著三摺灰藍色濕布，右前方一支寬板搗衣棒。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 32788,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 16392,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 4916,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "texture_resolution_px": {
+    "WT01_01_WashingStone_Albedo.png": [
+      1024,
+      1024
+    ],
+    "WT01_01_WashingStone_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "WT01_01_WashingStone_Normal.png": [
+      1024,
+      1024
+    ],
+    "WT01_01_WashingStone_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "footprint centre, z = 0 on the bank; -Y faces the water",
+  "dimensions_m": [
+    1.6873,
+    1.2485,
+    0.6902
+  ],
+  "bounds_min_m": [
+    -0.8408,
+    -0.6299,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.8465,
+    0.6187,
+    0.6902
+  ],
+  "size_limit_m": [
+    1.8,
+    1.3,
+    0.8
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        1.5405,
+        0.9776,
+        0.6902
+      ],
+      "min": [
+        -0.7415,
+        -0.4845,
+        0.0
+      ],
+      "max": [
+        0.799,
+        0.4931,
+        0.6902
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        1.6873,
+        1.2485,
+        0.579
+      ],
+      "min": [
+        -0.8408,
+        -0.6299,
+        0.0
+      ],
+      "max": [
+        0.8465,
+        0.6187,
+        0.579
+      ]
+    }
+  },
+  "lods": {
+    "Main": {
+      "LOD0": 27226,
+      "LOD1": 13612,
+      "LOD2": 4082
+    },
+    "Detail_Small": {
+      "LOD0": 5562,
+      "LOD1": 2780,
+      "LOD2": 834
+    }
+  },
+  "lod_totals": {
+    "LOD0": 32788,
+    "LOD1": 16392,
+    "LOD2": 4916
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_WT01_01_WashingStone_Main"
+  ],
+  "textures": [
+    "WT01_01_WashingStone_Albedo.png",
+    "WT01_01_WashingStone_MaskURP.png",
+    "WT01_01_WashingStone_Normal.png",
+    "WT01_01_WashingStone_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_size_px_per_atlas": {
+    "Main": 1024
+  },
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_WT01_01_WashingStone_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "WT01_01_WashingStone_Albedo.png",
+        "Normal": "WT01_01_WashingStone_Normal.png",
+        "MetallicSmoothness": "WT01_01_WashingStone_MaskURP.png",
+        "Occlusion": "WT01_01_WashingStone_MaskURP.png (G)",
+        "ORM": "WT01_01_WashingStone_ORM.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "WT01_01_WashingStone_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": true,
+  "sockets_blender_xyz": {
+    "Socket_WaterSide": [
+      0.0,
+      -0.5,
+      0.0
+    ]
+  },
+  "sockets_fbx_reimport_xyz": {
+    "Socket_WaterSide.001": [
+      0.0,
+      -0.5,
+      0.0
+    ]
+  },
+  "fbx_objects": [
+    "Socket_WaterSide.001",
+    "WT01_01_WashingStone.001",
+    "WT01_01_WashingStone_Collision.001",
+    "WT01_01_WashingStone_Detail_Small_LOD0.001",
+    "WT01_01_WashingStone_Detail_Small_LOD1.001",
+    "WT01_01_WashingStone_Detail_Small_LOD2.001",
+    "WT01_01_WashingStone_LOD0.001",
+    "WT01_01_WashingStone_LOD1.001",
+    "WT01_01_WashingStone_LOD2.001"
+  ],
+  "glb": "WT01_01_WashingStone_v002.glb",
+  "interface": {
+    "stone_top_m": 0.35
+  },
+  "modeling_method": "procedural mesh construction (art/source/a1-yard-props-c/wt01.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": {
+        "p10": 220.0,
+        "median": 236.8,
+        "p90": 426.7,
+        "area_m2": 5.6
+      },
+      "inside_or_covered": {
+        "p10": 50.0,
+        "median": 50.5,
+        "p90": 50.8,
+        "area_m2": 1.0
+      },
+      "atlas_px": 1024,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": null,
+  "reference": "art/references/WT01/prompt.txt (three-view WT01-cand-1; sizes from the work pack)",
+  "unity_import_verified": "see art/previews/a1-yard-props-c/unity/report.txt",
+  "based_on": "three-view WT01 (cand-1); materials (cr_mats stone, vh_wood, mk_mats bamboo) from art/source/village-houses-b/ (Josh)",
+  "textures_note": "baked atlas: Albedo (sRGB), Normal (OpenGL +Y), ORM (R AO, G roughness, B metallic), MaskURP (R metallic, G AO, A smoothness)"
+}

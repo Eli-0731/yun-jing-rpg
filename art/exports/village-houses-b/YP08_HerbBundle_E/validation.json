@@ -1,0 +1,152 @@
+{
+  "asset": "YP08_HerbBundle_E",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -0.0846,
+          -0.0825,
+          0.0
+        ],
+        "max": [
+          0.1002,
+          0.0641,
+          0.4332
+        ],
+        "box_m": [
+          [
+            -0.135,
+            -0.11475,
+            0.0
+          ],
+          [
+            0.135,
+            0.11475,
+            0.5
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 0
+      }
+    },
+    {
+      "check": "hanging_length",
+      "pass": true,
+      "detail": {
+        "length_m": 0.433,
+        "expected_m": [
+          0.36,
+          0.5
+        ]
+      }
+    },
+    {
+      "check": "items_count",
+      "pass": true,
+      "detail": {
+        "items": 32,
+        "minimum": 32
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 27838,
+          "LOD1": 13918,
+          "LOD2": 4174
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.15,
+        "per_group": {
+          "Main": {
+            "LOD0": 5678,
+            "LOD1": 2838,
+            "LOD2": 850
+          },
+          "Detail_Small": {
+            "LOD0": 22160,
+            "LOD1": 11080,
+            "LOD2": 3324
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          0.1848,
+          0.1467,
+          0.4332
+        ],
+        "blend_dims_m": [
+          0.1848,
+          0.1467,
+          0.4332
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 3e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "Socket_Hang.001",
+        "YP08_HerbBundle_E.001",
+        "YP08_HerbBundle_E_Detail_Small_LOD0.001",
+        "YP08_HerbBundle_E_Detail_Small_LOD1.001",
+        "YP08_HerbBundle_E_Detail_Small_LOD2.001",
+        "YP08_HerbBundle_E_LOD0.001",
+        "YP08_HerbBundle_E_LOD1.001",
+        "YP08_HerbBundle_E_LOD2.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {
+        "Socket_Hang.001": [
+          0.0,
+          0.0,
+          0.4374
+        ]
+      }
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 3174904
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 83,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}

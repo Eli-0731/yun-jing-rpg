@@ -1,0 +1,8 @@
+Tool: Codex CLI image generation (no negative-prompt field, so the negative prompt follows 'Avoid:').
+Aspect: landscape 3:2 (at least 1536 px wide)
+
+中國南方山村場景物件三視圖（正面、側面、背面，正交，白底，同比例並排），寫實遊戲美術風格，白天柔和日光。舊、有使用痕跡、材質紋理清楚：木頭看得到順向木紋和裂縫，石頭看得到顆粒和崩角，植物看得到葉脈。不要文字、不要人物、不要日式。農家院子拴牛的方形石樁，頂端有穿繩的孔，孔邊被繩子磨亮，樁腳一圈泥。灰褐色暖色花崗岩。  Avoid: text, people, Japanese style, sunset, orange light, cartoon, plastic
+
+
+選用：QM01_option2.png
+自評：方石樁、頂端橫穿繩孔、孔口倒角被繩磨亮、樁腳一圈踩爛的泥。模型照做：方形粗鑿石樁＋穿孔＋孔口磨光環＋繩圈打結＋泥裙。另做一件自然長條石（QM01b 參考：腰上有繩溝）。差異：AI 圖的石色偏冷灰，模型一律用 QS01 暖灰褐花崗岩。

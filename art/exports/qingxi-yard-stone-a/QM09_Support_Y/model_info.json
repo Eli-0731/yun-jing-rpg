@@ -1,0 +1,56 @@
+{
+  "name_zh": "竹筒引水 Y 字竹架 A（竹柱頂上綁兩根短竹成 Y、下面地濕）",
+  "package": "docs/execution/2026-12-15/A-150h-john.md",
+  "slot": "A1_QingxiVillage_Yard",
+  "materials": [
+    "Culms",
+    "Lashing",
+    "Ground"
+  ],
+  "texture_files": [
+    "QM09_Support_Y_Bamboo_Albedo.png",
+    "QM09_Support_Y_Bamboo_MaskURP.png",
+    "QM09_Support_Y_Bamboo_Normal.png",
+    "QM09_Support_Y_Bamboo_ORM.png",
+    "QM09_Support_Y_Ground_Albedo.png",
+    "QM09_Support_Y_Ground_MaskURP.png",
+    "QM09_Support_Y_Ground_Normal.png",
+    "QM09_Support_Y_Ground_ORM.png",
+    "QM09_Support_Y_Rope_Albedo.png",
+    "QM09_Support_Y_Rope_MaskURP.png",
+    "QM09_Support_Y_Rope_Normal.png",
+    "QM09_Support_Y_Rope_ORM.png"
+  ],
+  "seat_height_m": 0.9,
+  "fork": "Y",
+  "buried_m": 0.15,
+  "asset": "QM09_Support_Y",
+  "version": "v001",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 5348,
+      "materials": 3
+    },
+    "LOD1": {
+      "triangles": 2673,
+      "materials": 3
+    },
+    "LOD2": {
+      "triangles": 801,
+      "materials": 3
+    }
+  },
+  "collision": {
+    "objects": [
+      "QM09_Support_Y_Collision_Post"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 12
+  },
+  "sockets": [
+    "Socket_Seat"
+  ],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}

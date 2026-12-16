@@ -1,0 +1,152 @@
+{
+  "asset": "YP08_GarlicString_C",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -0.0898,
+          -0.0831,
+          0.0
+        ],
+        "max": [
+          0.0902,
+          0.0879,
+          0.6216
+        ],
+        "box_m": [
+          [
+            -0.12,
+            -0.09,
+            0.0
+          ],
+          [
+            0.12,
+            0.09,
+            0.7000000000000001
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 0
+      }
+    },
+    {
+      "check": "hanging_length",
+      "pass": true,
+      "detail": {
+        "length_m": 0.622,
+        "expected_m": [
+          0.605,
+          0.66
+        ]
+      }
+    },
+    {
+      "check": "items_count",
+      "pass": true,
+      "detail": {
+        "items": 15,
+        "minimum": 15
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 15776,
+          "LOD1": 7888,
+          "LOD2": 2366
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.15,
+        "per_group": {
+          "Main": {
+            "LOD0": 13976,
+            "LOD1": 6988,
+            "LOD2": 2096
+          },
+          "Detail_Small": {
+            "LOD0": 1800,
+            "LOD1": 900,
+            "LOD2": 270
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          0.18,
+          0.171,
+          0.6216
+        ],
+        "blend_dims_m": [
+          0.18,
+          0.171,
+          0.6216
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 3e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "Socket_Hang.001",
+        "YP08_GarlicString_C.001",
+        "YP08_GarlicString_C_Detail_Small_LOD0.001",
+        "YP08_GarlicString_C_Detail_Small_LOD1.001",
+        "YP08_GarlicString_C_Detail_Small_LOD2.001",
+        "YP08_GarlicString_C_LOD0.001",
+        "YP08_GarlicString_C_LOD1.001",
+        "YP08_GarlicString_C_LOD2.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {
+        "Socket_Hang.001": [
+          0.0,
+          0.0,
+          0.6258
+        ]
+      }
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 1355896
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 123,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}

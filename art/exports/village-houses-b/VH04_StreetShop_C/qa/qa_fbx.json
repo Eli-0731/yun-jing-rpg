@@ -1,0 +1,97 @@
+{
+ "asset": "VH04_StreetShop_C_v001",
+ "tris": 179514,
+ "objects": [
+  "VH04_StreetShop_C_Detail_Small_LOD0",
+  "VH04_StreetShop_C_LOD0"
+ ],
+ "near_coplanar": {
+  "1mm": {
+   "state_alternatives": 0,
+   "same_underside_on_ground": 0,
+   "same_between": 0,
+   "same_inside": 0,
+   "same": 0,
+   "two_sides": 2396,
+   "groups": {
+    "C|two_sides_between": {
+     "pairs": 2232,
+     "overlap_cm2": 87019.58
+    },
+    "C/C_Detail_Small|two_sides_between": {
+     "pairs": 163,
+     "overlap_cm2": 555.16
+    },
+    "C_Detail_Small|two_sides_inside": {
+     "pairs": 1,
+     "overlap_cm2": 0.54
+    }
+   },
+   "same_at": []
+  },
+  "0.5mm": {
+   "state_alternatives": 0,
+   "same_underside_on_ground": 0,
+   "same_between": 0,
+   "same_inside": 0,
+   "same": 0,
+   "two_sides": 2164,
+   "groups": {
+    "C|two_sides_between": {
+     "pairs": 2000,
+     "overlap_cm2": 82689.67
+    },
+    "C/C_Detail_Small|two_sides_between": {
+     "pairs": 163,
+     "overlap_cm2": 555.16
+    },
+    "C_Detail_Small|two_sides_inside": {
+     "pairs": 1,
+     "overlap_cm2": 0.54
+    }
+   },
+   "same_at": []
+  },
+  "0.1mm": {
+   "state_alternatives": 0,
+   "same_underside_on_ground": 0,
+   "same_between": 0,
+   "same_inside": 0,
+   "same": 0,
+   "two_sides": 1781,
+   "groups": {
+    "C|two_sides_between": {
+     "pairs": 1618,
+     "overlap_cm2": 82208.78
+    },
+    "C/C_Detail_Small|two_sides_between": {
+     "pairs": 163,
+     "overlap_cm2": 555.16
+    }
+   },
+   "same_at": []
+  }
+ },
+ "zero_uv": {
+  "1e-12": 0,
+  "1e-10": 10,
+  "1e-09": 35,
+  "1e-08": 169
+ },
+ "zero_uv_by_object": {
+  "1e-12": {},
+  "1e-10": {
+   "VH04_StreetShop_C_Detail_Small_LOD0": 10
+  },
+  "1e-09": {
+   "VH04_StreetShop_C_Detail_Small_LOD0": 35
+  },
+  "1e-08": {
+   "VH04_StreetShop_C_Detail_Small_LOD0": 93,
+   "VH04_StreetShop_C_LOD0": 76
+  }
+ },
+ "pieces": 1474,
+ "loose_over_5mm": 0,
+ "loose_list": []
+}

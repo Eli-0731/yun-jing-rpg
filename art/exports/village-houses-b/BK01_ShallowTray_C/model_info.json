@@ -1,0 +1,213 @@
+{
+  "asset": "BK01_ShallowTray_C",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "BK01_ShallowTray_C_Detail_Small"
+  ],
+  "name_zh": "竹籃：淺竹盤 C",
+  "slot": "A1_QingxiVillage_Basket",
+  "note": "淺竹盤（口徑約 0.74 m、口沿高 0.09 m，用過幾年的蜜黃色；概念圖 3、6）：竹篾一條一條真的上下交錯編在形狀上（不是貼圖），底是十字交錯的竹片；口沿內外兩道扁竹箍夾住、用藤條纏綁，底下一道竹圈墊腳。中間平、近口沿翹起的淺盤，底下兩根十字竹撐。原點在底部中心（z = 0），Socket_Goods 是 ST01 貨品放進去的位置。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 21424,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 10712,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 3598,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "texture_resolution_px": {
+    "BK01_ShallowTray_C_BaseColor.png": [
+      1024,
+      1024
+    ],
+    "BK01_ShallowTray_C_Metallic.png": [
+      1024,
+      1024
+    ],
+    "BK01_ShallowTray_C_MetallicSmoothness.png": [
+      1024,
+      1024
+    ],
+    "BK01_ShallowTray_C_Normal.png": [
+      1024,
+      1024
+    ],
+    "BK01_ShallowTray_C_Roughness.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom centre (z = 0 under the foot hoop or the braces), front -Y; Socket_Goods where ST01 goods sit",
+  "dimensions_m": [
+    0.7504,
+    0.7519,
+    0.0836
+  ],
+  "bounds_min_m": [
+    -0.3738,
+    -0.376,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.3766,
+    0.376,
+    0.0836
+  ],
+  "size_limit_m": [
+    0.8,
+    0.8200000000000001,
+    0.10500000000000001
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        0.7415,
+        0.7415,
+        0.081
+      ],
+      "min": [
+        -0.3708,
+        -0.3708,
+        0.0
+      ],
+      "max": [
+        0.3708,
+        0.3708,
+        0.081
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        0.7504,
+        0.7519,
+        0.0252
+      ],
+      "min": [
+        -0.3738,
+        -0.376,
+        0.0584
+      ],
+      "max": [
+        0.3766,
+        0.376,
+        0.0836
+      ]
+    }
+  },
+  "lods": {
+    "Main": {
+      "LOD0": 16624,
+      "LOD1": 8312,
+      "LOD2": 2492
+    },
+    "Detail_Small": {
+      "LOD0": 4800,
+      "LOD1": 2400,
+      "LOD2": 1106
+    }
+  },
+  "lod_totals": {
+    "LOD0": 21424,
+    "LOD1": 10712,
+    "LOD2": 3598
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_BK01_ShallowTray_C_Main"
+  ],
+  "textures": [
+    "BK01_ShallowTray_C_BaseColor.png",
+    "BK01_ShallowTray_C_Metallic.png",
+    "BK01_ShallowTray_C_MetallicSmoothness.png",
+    "BK01_ShallowTray_C_Normal.png",
+    "BK01_ShallowTray_C_Roughness.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_size_px_per_atlas": {
+    "Main": 1024
+  },
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_BK01_ShallowTray_C_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "BK01_ShallowTray_C_BaseColor.png",
+        "Normal": "BK01_ShallowTray_C_Normal.png",
+        "MetallicSmoothness": "BK01_ShallowTray_C_MetallicSmoothness.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "BK01_ShallowTray_C_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": false,
+  "sockets_blender_xyz": {
+    "Socket_Goods": [
+      0.0,
+      0.0,
+      0.02
+    ]
+  },
+  "sockets_fbx_reimport_xyz": {
+    "Socket_Goods.001": [
+      0.0,
+      0.0,
+      0.02
+    ]
+  },
+  "fbx_objects": [
+    "BK01_ShallowTray_C.001",
+    "BK01_ShallowTray_C_Detail_Small_LOD0.001",
+    "BK01_ShallowTray_C_Detail_Small_LOD1.001",
+    "BK01_ShallowTray_C_Detail_Small_LOD2.001",
+    "BK01_ShallowTray_C_LOD0.001",
+    "BK01_ShallowTray_C_LOD1.001",
+    "BK01_ShallowTray_C_LOD2.001",
+    "Socket_Goods.001"
+  ],
+  "glb": "BK01_ShallowTray_C_v001.glb",
+  "interface": {
+    "largest_dimension_m": 0.752,
+    "kind": "tray",
+    "rim_z": 0.071,
+    "top": 0.077,
+    "inner_r": 0.35,
+    "pitch": 0.022
+  },
+  "modeling_method": "procedural mesh construction (art/source/village-houses-b/bk_baskets.py, bk_weave.py: every split-bamboo strip a flat ribbon woven over and under in the geometry, rim hoops, rattan lashing, bent handle); procedural shaders baked to one 1024 atlas (Main), one material",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": null,
+      "inside_or_covered": {
+        "p10": 254.9,
+        "median": 280.1,
+        "p90": 287.3,
+        "area_m2": 2.1
+      },
+      "atlas_px": 1024,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": null,
+  "reference": "art/references/BK01/ (crops of A1_concept_6_homes_lane and A1_concept_3_landmark baskets and sieves)",
+  "unity_import_verified": "see artifacts/village-houses-unity/ (local Unity batch check, not committed)",
+  "based_on": "new piece (work pack 2026-11-28 BK01); bamboo and hemp shaders from mk_mats"
+}

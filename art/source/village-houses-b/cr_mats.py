@@ -175,7 +175,7 @@ def culm(name, green=(.06, .085, .02), straw=(.21, .16, .055), mud_h=.45, slot='
     return m
 
 
-def canvas(name, base=(.4, .3, .165), stain=(.17, .1, .04), slot='Main', seams=(), faded=.4, dirt=.9):
+def canvas(name, base=(.4, .3, .165), stain=(.17, .1, .04), slot='Main', seams=(), faded=.4, dirt=.9, spots=.55):
     """Sun-faded canvas on 'cuv': pale washed centre, tea-brown water stains with soft blooms, darker hem, stitched seams."""
     base = tuple(c * .74 for c in base)      # same reason as stone(): it must still read as old cloth in full sun
     m, g = tm._new(name, slot)
@@ -193,7 +193,7 @@ def canvas(name, base=(.4, .3, .165), stain=(.17, .1, .04), slot='Main', seams=(
         st = g.maprange(n, .56, .6)                                   # hard bloom edge of a dried water stain
         inner = g.maprange(n, .56, .72, .9, .3)
         col = g.mix(g.math('MULTIPLY', g.math('MULTIPLY', st, inner), dirt), col, stain)
-        spots = g.math('MULTIPLY', g.maprange(g.noise(P, 26.0, 3, .55), .6, .68), .55)
+        spots = g.math('MULTIPLY', g.maprange(g.noise(P, 26.0, 3, .55), .6, .68), spots)
         col = g.mix(spots, col, tuple(c * .8 for c in stain))
     du = g.math('MINIMUM', u, g.math('SUBTRACT', 1.0, u)); dv = g.math('MINIMUM', v, g.math('SUBTRACT', 1.0, v))
     hem = g.maprange(g.math('MINIMUM', du, dv), .035, .004)
@@ -211,7 +211,7 @@ def canvas(name, base=(.4, .3, .165), stain=(.17, .1, .04), slot='Main', seams=(
     return m
 
 
-def tile(name, base=(.03, .042, .055), light=(.078, .096, .11), moss=.8, slot='Main', edge_amt=.5, tone=None):
+def tile(name, base=(.03, .042, .055), light=(.078, .096, .11), moss=.8, slot='Main', edge_amt=.5, tone=None, rough=.6, ao_dark=(.2, .2, .26)):
     """Fired roof tile. tone: a per-vertex attribute (x in 0..1) giving each tile course its own firing shade; edge_amt: worn-edge highlight."""
     m, g = tm._new(name, slot)
     co, r = tm._grain_coords(g, (1, 1, 1))
@@ -222,7 +222,7 @@ def tile(name, base=(.03, .042, .055), light=(.078, .096, .11), moss=.8, slot='M
     streak = g.maprange(g.noise(g.vmath('MULTIPLY', co, (1.0, 26, 26)), 3.0, 2, .5), .55, .7)
     col = g.mix(g.math('MULTIPLY', streak, .3), col, (.11, .1, .08))      # lime and rain streaks
     ao = g.ao(.06)
-    col = g.mul(1.0, col, g.ramp(ao, [(0, (.2, .2, .26)), (1, (1, 1, 1))]))
+    col = g.mul(1.0, col, g.ramp(ao, [(0, ao_dark), (1, (1, 1, 1))]))
     e = g.edge(.004)
     col = g.mix(g.math('MULTIPLY', e, edge_amt), col, tuple(min(1, c * 1.5 + .02) for c in light))
     if tone:
@@ -231,7 +231,7 @@ def tile(name, base=(.03, .042, .055), light=(.078, .096, .11), moss=.8, slot='M
         col = g.mix(g.math('MULTIPLY', g.maprange(tv, .6, 1.), .6), col, tuple(c * 1.15 for c in light))  # paler, weathered courses
     if moss:
         col, _, _ = _moss(g, col, P, ao, up, g.val(9.0), moss)
-    tm._finish(g, col, g.math('ADD', .6, g.math('MULTIPLY', n, .15)), 0.0, g.bump(g.math('ADD', d, g.math('MULTIPLY', n, .6)), .3, .002), spec=.3)
+    tm._finish(g, col, g.math('ADD', rough, g.math('MULTIPLY', n, .15)), 0.0, g.bump(g.math('ADD', d, g.math('MULTIPLY', n, .6)), .3, .002), spec=.3)
     return m
 
 
@@ -364,6 +364,20 @@ def moss_tuft(name, slot='Main', soft=False):
     ao = g.ao(.02)
     col = g.mul(1.0, col, g.ramp(ao, [(0, (.35, .4, .35)), (1, (1, 1, 1))]))
     tm._finish(g, col, .9, 0.0, g.bump(n, .6, .003), spec=.15)
+    return m
+
+
+def moss_cushion(name, slot='Main'):
+    """Cushion moss on old roof tiles (village-houses-b 2026-11-29): the olive of the moss on the baked tile cells, lifted to yellow-green
+    on the crowns where the light catches the fronds, dark in the hollows, a dense fine bump."""
+    m, g = tm._new(name, slot)
+    P, Z, up = _p(g)
+    n = g.noise(P, 70.0, 4, .62); d = dabs(g, P, 140.0); big = g.noise(P, 9.0, 2, .5)
+    t = g.math('ADD', g.math('ADD', g.math('MULTIPLY', n, .5), g.math('MULTIPLY', d, .3)), g.math('MULTIPLY', big, .2))
+    col = g.ramp(t, [(.28, (.022, .03, .009)), (.5, (.06, .074, .02)), (.7, (.13, .14, .036)), (.85, (.2, .19, .05))])
+    ao = g.ao(.015)
+    col = g.mul(1.0, col, g.ramp(ao, [(0, (.3, .34, .3)), (1, (1, 1, 1))]))
+    tm._finish(g, col, .95, 0.0, g.bump(g.math('ADD', n, g.math('MULTIPLY', d, .7)), .8, .004), spec=.1)
     return m
 
 

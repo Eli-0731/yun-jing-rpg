@@ -1,0 +1,136 @@
+{
+  "asset": "YP17_06_BasinStack",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -0.3007,
+          -0.3007,
+          0.0
+        ],
+        "max": [
+          0.3007,
+          0.3007,
+          0.3129
+        ],
+        "box_m": [
+          [
+            -0.42,
+            -0.42,
+            0.0
+          ],
+          [
+            0.42,
+            0.42,
+            0.5
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 0.01003
+      }
+    },
+    {
+      "check": "size_0p2_to_0p6_per_piece",
+      "pass": true,
+      "detail": {
+        "largest_horizontal_m": 0.601,
+        "design_m": 0.62,
+        "note": "single pieces 0.2-0.6 m; the set and the stool add the pieces beside / under the basin"
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 23490,
+          "LOD1": 11745,
+          "LOD2": 3522
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.15,
+        "per_group": {
+          "Main": {
+            "LOD0": 12896,
+            "LOD1": 6448,
+            "LOD2": 1933
+          },
+          "Detail_Small": {
+            "LOD0": 10594,
+            "LOD1": 5297,
+            "LOD2": 1589
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          0.6014,
+          0.6014,
+          0.3129
+        ],
+        "blend_dims_m": [
+          0.6014,
+          0.6014,
+          0.3129
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 3e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "YP17_06_BasinStack.001",
+        "YP17_06_BasinStack_Collision.001",
+        "YP17_06_BasinStack_Detail_Small_LOD0.001",
+        "YP17_06_BasinStack_Detail_Small_LOD1.001",
+        "YP17_06_BasinStack_Detail_Small_LOD2.001",
+        "YP17_06_BasinStack_LOD0.001",
+        "YP17_06_BasinStack_LOD1.001",
+        "YP17_06_BasinStack_LOD2.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": "collision mesh present"
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 1783676
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 258,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}

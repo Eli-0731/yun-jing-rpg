@@ -1,0 +1,227 @@
+{
+  "asset": "FG01_ForgeShed",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -2.4265,
+          -1.912,
+          0.0
+        ],
+        "max": [
+          2.4529,
+          1.912,
+          3.4965
+        ],
+        "box_m": [
+          [
+            -2.5,
+            -2.0,
+            0.0
+          ],
+          [
+            2.5,
+            2.0,
+            3.5
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 0.01006
+      }
+    },
+    {
+      "check": "open_shed_sides",
+      "pass": true,
+      "detail": {
+        "first_hit_m": {
+          "front": null,
+          "left": null,
+          "right": null
+        }
+      }
+    },
+    {
+      "check": "forge_mouth_open",
+      "pass": true,
+      "detail": {
+        "mouth_first_hit_y_m": 0.623,
+        "forge_front_y_m": 0.36
+      }
+    },
+    {
+      "check": "chimney_through_roof",
+      "pass": true,
+      "detail": {
+        "chimney_top_m": 3.442,
+        "roof_by_chimney_m": 2.856
+      }
+    },
+    {
+      "check": "anvil_working_height",
+      "pass": true,
+      "detail": {
+        "anvil_face_m": 0.997
+      }
+    },
+    {
+      "check": "forge_embers_present",
+      "pass": true,
+      "detail": {
+        "glowing_parts": 41
+      }
+    },
+    {
+      "check": "collision_floor_open",
+      "pass": true,
+      "detail": {
+        "first_hit_from_above_m": 2.513
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 113822,
+          "LOD1": 56911,
+          "LOD2": 16706
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.147,
+        "per_group": {
+          "Detail_Small": {
+            "LOD0": 25954,
+            "LOD1": 12977,
+            "LOD2": 3892
+          },
+          "Wood": {
+            "LOD0": 26728,
+            "LOD1": 13364,
+            "LOD2": 4008
+          },
+          "Stone": {
+            "LOD0": 41824,
+            "LOD1": 20912,
+            "LOD2": 6272
+          },
+          "Main": {
+            "LOD0": 4900,
+            "LOD1": 2450,
+            "LOD2": 734
+          },
+          "Roof": {
+            "LOD0": 14416,
+            "LOD1": 7208,
+            "LOD2": 1800
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          4.8794,
+          3.824,
+          3.4965
+        ],
+        "blend_dims_m": [
+          4.8794,
+          3.824,
+          3.4965
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 3e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "FG01_ForgeShed.001",
+        "FG01_ForgeShed_Collision.001",
+        "FG01_ForgeShed_Detail_Small_LOD0.001",
+        "FG01_ForgeShed_Detail_Small_LOD1.001",
+        "FG01_ForgeShed_Detail_Small_LOD2.001",
+        "FG01_ForgeShed_LOD0.001",
+        "FG01_ForgeShed_LOD1.001",
+        "FG01_ForgeShed_LOD2.001",
+        "Socket_Anvil_Work.001",
+        "Socket_Chimney_Smoke.001",
+        "Socket_ForgeLight.001",
+        "Socket_Forge_Front.001",
+        "Socket_Quench.001",
+        "Socket_Tool_Rack.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {
+        "Socket_Anvil_Work.001": [
+          0.2,
+          -1.1,
+          0.03
+        ],
+        "Socket_Chimney_Smoke.001": [
+          -1.5,
+          1.0,
+          3.5
+        ],
+        "Socket_Forge_Front.001": [
+          -1.5,
+          -0.24,
+          0.03
+        ],
+        "Socket_ForgeLight.001": [
+          -1.5,
+          0.7,
+          0.8
+        ],
+        "Socket_Quench.001": [
+          1.625,
+          -0.54,
+          0.6
+        ],
+        "Socket_Tool_Rack.001": [
+          1.075,
+          1.13,
+          0.03
+        ]
+      }
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": "collision mesh present"
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 14640672
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 1257,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}

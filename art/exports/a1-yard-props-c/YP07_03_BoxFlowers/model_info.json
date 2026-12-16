@@ -1,0 +1,198 @@
+{
+  "asset": "YP07_03_BoxFlowers",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "YP07_03_BoxFlowers_Detail_Small"
+  ],
+  "name_zh": "盆栽：長木盒種小花",
+  "slot": "A1_QingxiVillage_PottedPlant",
+  "note": "盆栽（長木盒種小花；概念圖 6 巷弄）：三層風化灰褐木板拼成的長木盒（0.60 × 0.20 × 0.17 m，板縫起伏約 3 mm，板角有缺口，正面木節有深裂紋，接縫和底緣留下潮痕和成片青苔）。四簇花枝由中層橫枝串連，右端最高離土約 0.42 m，左側展寬。粉紅與珊瑚色花朵、花苞和少數白花錯落成簇，窄葉由橄欖綠漸轉黃綠。五枝越過前框，其中數枝下垂約 8–12 cm。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 52214,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 26106,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 7854,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "texture_resolution_px": {
+    "YP07_03_BoxFlowers_Albedo.png": [
+      1024,
+      1024
+    ],
+    "YP07_03_BoxFlowers_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "YP07_03_BoxFlowers_Normal.png": [
+      1024,
+      1024
+    ],
+    "YP07_03_BoxFlowers_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "footprint centre, z = 0 on the sill / ground",
+  "dimensions_m": [
+    0.6004,
+    0.3272,
+    0.5856
+  ],
+  "bounds_min_m": [
+    -0.3002,
+    -0.2064,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.3002,
+    0.1208,
+    0.5856
+  ],
+  "size_limit_m": [
+    0.72,
+    0.56,
+    0.66
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        0.6004,
+        0.3272,
+        0.5856
+      ],
+      "min": [
+        -0.3002,
+        -0.2064,
+        0.0
+      ],
+      "max": [
+        0.3002,
+        0.1208,
+        0.5856
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        0.5763,
+        0.2986,
+        0.5407
+      ],
+      "min": [
+        -0.2883,
+        -0.1969,
+        0.039
+      ],
+      "max": [
+        0.288,
+        0.1016,
+        0.5797
+      ]
+    }
+  },
+  "lods": {
+    "Main": {
+      "LOD0": 45444,
+      "LOD1": 22722,
+      "LOD2": 6816
+    },
+    "Detail_Small": {
+      "LOD0": 6770,
+      "LOD1": 3384,
+      "LOD2": 1038
+    }
+  },
+  "lod_totals": {
+    "LOD0": 52214,
+    "LOD1": 26106,
+    "LOD2": 7854
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_YP07_03_BoxFlowers_Main"
+  ],
+  "textures": [
+    "YP07_03_BoxFlowers_Albedo.png",
+    "YP07_03_BoxFlowers_MaskURP.png",
+    "YP07_03_BoxFlowers_Normal.png",
+    "YP07_03_BoxFlowers_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_size_px_per_atlas": {
+    "Main": 1024
+  },
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_YP07_03_BoxFlowers_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "YP07_03_BoxFlowers_Albedo.png",
+        "Normal": "YP07_03_BoxFlowers_Normal.png",
+        "MetallicSmoothness": "YP07_03_BoxFlowers_MaskURP.png",
+        "Occlusion": "YP07_03_BoxFlowers_MaskURP.png (G)",
+        "ORM": "YP07_03_BoxFlowers_ORM.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "YP07_03_BoxFlowers_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": false,
+  "sockets_blender_xyz": {},
+  "sockets_fbx_reimport_xyz": {},
+  "fbx_objects": [
+    "YP07_03_BoxFlowers.001",
+    "YP07_03_BoxFlowers_Detail_Small_LOD0.001",
+    "YP07_03_BoxFlowers_Detail_Small_LOD1.001",
+    "YP07_03_BoxFlowers_Detail_Small_LOD2.001",
+    "YP07_03_BoxFlowers_LOD0.001",
+    "YP07_03_BoxFlowers_LOD1.001",
+    "YP07_03_BoxFlowers_LOD2.001"
+  ],
+  "glb": "YP07_03_BoxFlowers_v001.glb",
+  "interface": {
+    "largest_m": 0.6
+  },
+  "modeling_method": "procedural mesh construction (art/source/a1-yard-props-c/yp07.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": {
+        "p10": 312.1,
+        "median": 330.5,
+        "p90": 544.3,
+        "area_m2": 2.2
+      },
+      "inside_or_covered": {
+        "p10": 179.4,
+        "median": 182.2,
+        "p90": 248.5,
+        "area_m2": 1.0
+      },
+      "atlas_px": 1024,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": null,
+  "reference": "art/references/YP07/prompt.txt (three-view YP07-cand-4; sizes from the work pack)",
+  "unity_import_verified": "see art/previews/a1-yard-props-c/unity/report.txt",
+  "based_on": "three-view YP07 (cand-4) and concept 2; clay, wood, bamboo and soil materials from art/source/village-houses-b/ (Josh)",
+  "textures_note": "baked atlas: Albedo (sRGB), Normal (OpenGL +Y), ORM (R AO, G roughness, B metallic), MaskURP (R metallic, G AO, A smoothness)"
+}

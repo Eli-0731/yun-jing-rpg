@@ -1,0 +1,17 @@
+YP01 菜圃（11/28 工作包 C 的 C 批；A1 院子；概念圖 2、4、6）三視圖與自評（2026-12-02）
+選用：YP01-cand-1.png（92分）
+
+物件句照工作包 docs/execution/2026-11-28/C-150h-A1-pavilion-cottage-and-yard.md 和共同標準寫，加 A1 概念圖的光線與色調。評分：形體與尺寸比例 30／和概念圖同一個世界 30／提示詞細節 25／乾淨無字、三面同一地線同比例 15。
+- cand-1：92（28+28+24+12）。選用。三條圓頂壟、壟溝踩實，左壟六棵包心白菜（白梗、淡綠皺葉）、中壟一叢叢蔥、右壟一對對細竹竿交叉成 A 字、頂上一根橫竿、豆藤心形葉往上爬；四周小石和雜草；俯視圖乾淨。
+- cand-2：89（27+27+23+12）。正面把三種作物疊在一起，看不清壟。
+- cand-3：91（28+27+24+12）。A 字架與橫竿清楚，但白菜偏圓像高麗菜。
+- cand-4：91（28+27+24+12）。和 cand-3 類似，土邊偏厚。
+
+建模取捨：照 cand-1，A 字架的橫竿參考 cand-3。為了「三種作物可換」，土和每一排作物分開成件：YP01_01 是三條空壟的土；每一排作物自帶一層培土、剛好蓋住任一條壟。八件：YP01_01 土、_02 白菜、_03 蔥、_04 豆苗 A 字竹架、_05 白菜苗、_06 收過一半的白菜、_07 剛搭的竹架與豆芽、_08 整塊（照三視圖）。
+
+== 正面提示詞（YP01） ==
+Three-view orthographic turnaround sheet of a small vegetable garden plot in the yard of a southern Chinese mountain village house, a 2 m by 3 m patch of dark brown tilled soil with three long raised rounded soil beds running along the 3 m length, separated by narrow trodden furrows, soil edges sloping down unevenly to the ground, on one bed a row of six plump green Chinese cabbages with pale crinkled leaves and thick white stems, on the middle bed a row of clumps of tall thin dark-green spring onions, on the third bed a row of A-frame trellises made of thin bamboo poles crossed in pairs and tied with rope at the top, carrying one horizontal bamboo ridge pole, with young climbing bean vines with heart-shaped leaves winding up the poles, a few small stones and weeds at the soil edge, lived-in, natural colours, no writing. Layout: front view, side view and top view (seen straight from above) side by side in one image, all at the same scale and aligned on the same ground line, orthographic (no perspective), centred, full object visible with margin around it, plain light warm-grey background, even soft studio lighting so shapes and materials read clearly, no cast shadows on the background, only the object or small set described, nothing else.
+Art direction: stylized hand-painted 3D game art for an Eastern xianxia fantasy world (Chinese immortal-cultivation setting), warm golden morning light from a low sun, soft warm rim light on edges and silhouettes, gentle blue-violet shadows (never pure black), painterly textures made of large soft colour gradients with a few visible brush strokes, rich but natural colour palette, lived-in details: wear on edges, moss and soil in the joints, small cracks, weathered wood grain, high level of detail with clear readable shapes and a strong silhouette, real-world scale and proportions, cohesive with a hand-painted southern Chinese valley village of white lime-plaster houses and dark tile roofs, game-ready asset look, high quality, masterpiece.
+
+== 負面提示詞 ==
+Japanese, torii, red lacquer, gold, ornate palace, photorealistic, photograph, photo texture, scanned texture, realistic PBR, plastic, glossy, chrome, pure black shadows, harsh contrast, neon colours, oversaturated, flat lighting, modern objects, nails with shiny heads, metal brackets, concrete, glass, text, letters, Chinese characters, signature, logo, UI, watermark, frame, border, anime screenshot, cel-shaded flat colour, Genshin Impact, Mihoyo, copy of an existing game asset, blocky low-poly, voxel, cartoon chibi, noisy texture, blurry, low resolution, cropped, cut off, duplicate objects, floating parts, distorted perspective, fisheye, people, animals

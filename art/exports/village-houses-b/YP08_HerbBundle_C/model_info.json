@@ -1,0 +1,209 @@
+{
+  "asset": "YP08_HerbBundle_C",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "YP08_HerbBundle_C_Detail_Small"
+  ],
+  "name_zh": "倒掛藥草束 C（帶花的）",
+  "slot": "A1_QingxiVillage_HangingString",
+  "note": "倒掛藥草束 C（長約 0.50 m，約 26 枝帶花的乾草藥（益母草一類）；概念圖 3 右側攤位橫桿下那一排倒掛的藥草）：莖的切口朝上，在上面用麻繩紮緊，一個麻繩圈掛在釘子或吊環上；紮口以下每枝莖各自往外、往下散開，整束像一把倒過來的掃帚；淡黃色的小花，每個節上兩三朵圍著莖，從莖的上段一路長到尖端，尖端一小簇；每朵是四瓣收口的小鐘形；上段一兩片細長乾葉。原點在最低點正下方（z = 0），Socket_Hang 在繩圈頂端。沒有碰撞。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 40854,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 20426,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 6126,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "texture_resolution_px": {
+    "YP08_HerbBundle_C_BaseColor.png": [
+      1024,
+      1024
+    ],
+    "YP08_HerbBundle_C_Metallic.png": [
+      1024,
+      1024
+    ],
+    "YP08_HerbBundle_C_MetallicSmoothness.png": [
+      1024,
+      1024
+    ],
+    "YP08_HerbBundle_C_Normal.png": [
+      1024,
+      1024
+    ],
+    "YP08_HerbBundle_C_Roughness.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom centre (z = 0 at the lowest point), front -Y; Socket_Hang at the nail",
+  "dimensions_m": [
+    0.2208,
+    0.1863,
+    0.452
+  ],
+  "bounds_min_m": [
+    -0.1021,
+    -0.0933,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.1187,
+    0.093,
+    0.452
+  ],
+  "size_limit_m": [
+    0.30000000000000004,
+    0.255,
+    0.54
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        0.2051,
+        0.173,
+        0.4425
+      ],
+      "min": [
+        -0.0916,
+        -0.0857,
+        0.0096
+      ],
+      "max": [
+        0.1135,
+        0.0873,
+        0.452
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        0.2208,
+        0.1863,
+        0.3686
+      ],
+      "min": [
+        -0.1021,
+        -0.0933,
+        0.0
+      ],
+      "max": [
+        0.1187,
+        0.093,
+        0.3686
+      ]
+    }
+  },
+  "lods": {
+    "Main": {
+      "LOD0": 4898,
+      "LOD1": 2448,
+      "LOD2": 734
+    },
+    "Detail_Small": {
+      "LOD0": 35956,
+      "LOD1": 17978,
+      "LOD2": 5392
+    }
+  },
+  "lod_totals": {
+    "LOD0": 40854,
+    "LOD1": 20426,
+    "LOD2": 6126
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_YP08_HerbBundle_C_Main"
+  ],
+  "textures": [
+    "YP08_HerbBundle_C_BaseColor.png",
+    "YP08_HerbBundle_C_Metallic.png",
+    "YP08_HerbBundle_C_MetallicSmoothness.png",
+    "YP08_HerbBundle_C_Normal.png",
+    "YP08_HerbBundle_C_Roughness.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_size_px_per_atlas": {
+    "Main": 1024
+  },
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_YP08_HerbBundle_C_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "YP08_HerbBundle_C_BaseColor.png",
+        "Normal": "YP08_HerbBundle_C_Normal.png",
+        "MetallicSmoothness": "YP08_HerbBundle_C_MetallicSmoothness.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "YP08_HerbBundle_C_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": false,
+  "sockets_blender_xyz": {
+    "Socket_Hang": [
+      0.0,
+      0.0,
+      0.4562
+    ]
+  },
+  "sockets_fbx_reimport_xyz": {
+    "Socket_Hang.001": [
+      0.0,
+      0.0,
+      0.4562
+    ]
+  },
+  "fbx_objects": [
+    "Socket_Hang.001",
+    "YP08_HerbBundle_C.001",
+    "YP08_HerbBundle_C_Detail_Small_LOD0.001",
+    "YP08_HerbBundle_C_Detail_Small_LOD1.001",
+    "YP08_HerbBundle_C_Detail_Small_LOD2.001",
+    "YP08_HerbBundle_C_LOD0.001",
+    "YP08_HerbBundle_C_LOD1.001",
+    "YP08_HerbBundle_C_LOD2.001"
+  ],
+  "glb": "YP08_HerbBundle_C_v001.glb",
+  "interface": {
+    "length_m": 0.452,
+    "items": 26
+  },
+  "modeling_method": "procedural mesh construction (art/source/village-houses-b/yp_more.py: lofted stems packed at the tie and fanned out, lobed leaf ribbons, lofted seed spikes / flower whorls, hemp tie and loop); one 1024 atlas, one material",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": null,
+      "inside_or_covered": {
+        "p10": 696.4,
+        "median": 761.1,
+        "p90": 894.4,
+        "area_m2": 0.2
+      },
+      "atlas_px": 1024,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": null,
+  "reference": "art/references/YP08/ and art/references/ST01-stall-goods/ST01-concept3-right-herb-bundles.png (A1_concept_3_landmark, right stall)",
+  "unity_import_verified": "see artifacts/village-houses-unity/ (local Unity batch check, not committed)",
+  "based_on": "new piece (whole-package check against concept 3; not on the 11/28 work pack list); stem and leaf shaders from st_goods (ST01 herbs)"
+}

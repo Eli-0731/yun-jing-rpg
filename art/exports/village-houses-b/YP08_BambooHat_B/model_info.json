@@ -1,0 +1,209 @@
+{
+  "asset": "YP08_BambooHat_B",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "YP08_BambooHat_B_Detail_Small"
+  ],
+  "name_zh": "斗笠 B",
+  "slot": "A1_QingxiVillage_HangingString",
+  "note": "斗笠 B（直徑約 0.60 m，舊而發灰；概念圖 2 右上掛在牆上的那頂）：竹篾編成微凹的圓錐，編紋上下交錯做在形狀上，頂上一個竹製帽頂、圓頭；笠沿內外兩道扁竹箍、藤條纏綁。用帽帶掛在釘子上、帽頂朝外（-Y）。原點在最低點正下方，Socket_Hang 在帽帶結上。沒有碰撞。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 26736,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 13368,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 4274,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "texture_resolution_px": {
+    "YP08_BambooHat_B_BaseColor.png": [
+      1024,
+      1024
+    ],
+    "YP08_BambooHat_B_Metallic.png": [
+      1024,
+      1024
+    ],
+    "YP08_BambooHat_B_MetallicSmoothness.png": [
+      1024,
+      1024
+    ],
+    "YP08_BambooHat_B_Normal.png": [
+      1024,
+      1024
+    ],
+    "YP08_BambooHat_B_Roughness.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom centre (z = 0 at the lowest point), front -Y; Socket_Hang at the nail",
+  "dimensions_m": [
+    0.6282,
+    0.2247,
+    0.6868
+  ],
+  "bounds_min_m": [
+    -0.3141,
+    -0.196,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.3141,
+    0.0287,
+    0.6868
+  ],
+  "size_limit_m": [
+    0.63,
+    0.25,
+    0.73
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        0.6225,
+        0.2247,
+        0.6868
+      ],
+      "min": [
+        -0.3113,
+        -0.196,
+        0.0
+      ],
+      "max": [
+        0.3113,
+        0.0287,
+        0.6868
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        0.6282,
+        0.0275,
+        0.6192
+      ],
+      "min": [
+        -0.3141,
+        -0.0151,
+        0.0016
+      ],
+      "max": [
+        0.3141,
+        0.0124,
+        0.6209
+      ]
+    }
+  },
+  "lods": {
+    "Main": {
+      "LOD0": 22800,
+      "LOD1": 11400,
+      "LOD2": 3420
+    },
+    "Detail_Small": {
+      "LOD0": 3936,
+      "LOD1": 1968,
+      "LOD2": 854
+    }
+  },
+  "lod_totals": {
+    "LOD0": 26736,
+    "LOD1": 13368,
+    "LOD2": 4274
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_YP08_BambooHat_B_Main"
+  ],
+  "textures": [
+    "YP08_BambooHat_B_BaseColor.png",
+    "YP08_BambooHat_B_Metallic.png",
+    "YP08_BambooHat_B_MetallicSmoothness.png",
+    "YP08_BambooHat_B_Normal.png",
+    "YP08_BambooHat_B_Roughness.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_size_px_per_atlas": {
+    "Main": 1024
+  },
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_YP08_BambooHat_B_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "YP08_BambooHat_B_BaseColor.png",
+        "Normal": "YP08_BambooHat_B_Normal.png",
+        "MetallicSmoothness": "YP08_BambooHat_B_MetallicSmoothness.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "YP08_BambooHat_B_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": false,
+  "sockets_blender_xyz": {
+    "Socket_Hang": [
+      0.0,
+      0.0,
+      0.6873
+    ]
+  },
+  "sockets_fbx_reimport_xyz": {
+    "Socket_Hang.001": [
+      0.0,
+      0.0,
+      0.6873
+    ]
+  },
+  "fbx_objects": [
+    "Socket_Hang.001",
+    "YP08_BambooHat_B.001",
+    "YP08_BambooHat_B_Detail_Small_LOD0.001",
+    "YP08_BambooHat_B_Detail_Small_LOD1.001",
+    "YP08_BambooHat_B_Detail_Small_LOD2.001",
+    "YP08_BambooHat_B_LOD0.001",
+    "YP08_BambooHat_B_LOD1.001",
+    "YP08_BambooHat_B_LOD2.001"
+  ],
+  "glb": "YP08_BambooHat_B_v001.glb",
+  "interface": {
+    "length_m": 0.687,
+    "items": 1
+  },
+  "modeling_method": "procedural mesh construction (art/source/village-houses-b/yp_more.py with bk_weave.py: a woven split-bamboo cone in geometry, crown cap and knob, rim hoops, rattan lashing, hemp strap); one 1024 atlas, one material",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": null,
+      "inside_or_covered": {
+        "p10": 281.7,
+        "median": 300.5,
+        "p90": 363.3,
+        "area_m2": 1.9
+      },
+      "atlas_px": 1024,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": null,
+  "reference": "art/references/YP08/ (crops of A1_concept_6_homes_lane and A1_concept_2_entry)",
+  "unity_import_verified": "see artifacts/village-houses-unity/ (local Unity batch check, not committed)",
+  "based_on": "new piece (work pack 2026-11-28 YP08); bamboo and hemp shaders from mk_mats"
+}

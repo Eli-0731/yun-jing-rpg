@@ -1,0 +1,198 @@
+{
+  "asset": "YP07_02_GlazedPerilla",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "YP07_02_GlazedPerilla_Detail_Small"
+  ],
+  "name_zh": "盆栽：釉陶盆種紫蘇",
+  "slot": "A1_QingxiVillage_PottedPlant",
+  "note": "盆栽（釉陶盆種紫蘇；三視圖 YP07-cand-4）：深褐釉陶盆（前緣有缺角，肩部光亮釉面帶冷色斑，盆身下方約四分之一斑駁露出暖色陶胎，盆腳有苔痕），高 0.30 m，種紫蘇（雙峰高低錯落，朝前葉面可見鋸齒與分岔葉脈，翻起的葉片露出紫紅葉背）；土面看得到。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 16238,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 8118,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 2462,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "texture_resolution_px": {
+    "YP07_02_GlazedPerilla_Albedo.png": [
+      1024,
+      1024
+    ],
+    "YP07_02_GlazedPerilla_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "YP07_02_GlazedPerilla_Normal.png": [
+      1024,
+      1024
+    ],
+    "YP07_02_GlazedPerilla_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "footprint centre, z = 0 on the sill / ground",
+  "dimensions_m": [
+    0.5101,
+    0.4959,
+    0.6527
+  ],
+  "bounds_min_m": [
+    -0.2512,
+    -0.2353,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.2589,
+    0.2606,
+    0.6527
+  ],
+  "size_limit_m": [
+    0.68,
+    0.68,
+    0.67
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        0.5101,
+        0.4959,
+        0.6527
+      ],
+      "min": [
+        -0.2512,
+        -0.2353,
+        0.0
+      ],
+      "max": [
+        0.2589,
+        0.2606,
+        0.6527
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        0.361,
+        0.3644,
+        0.3315
+      ],
+      "min": [
+        -0.1881,
+        -0.176,
+        0.2726
+      ],
+      "max": [
+        0.1728,
+        0.1884,
+        0.6041
+      ]
+    }
+  },
+  "lods": {
+    "Main": {
+      "LOD0": 14912,
+      "LOD1": 7456,
+      "LOD2": 2236
+    },
+    "Detail_Small": {
+      "LOD0": 1326,
+      "LOD1": 662,
+      "LOD2": 226
+    }
+  },
+  "lod_totals": {
+    "LOD0": 16238,
+    "LOD1": 8118,
+    "LOD2": 2462
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_YP07_02_GlazedPerilla_Main"
+  ],
+  "textures": [
+    "YP07_02_GlazedPerilla_Albedo.png",
+    "YP07_02_GlazedPerilla_MaskURP.png",
+    "YP07_02_GlazedPerilla_Normal.png",
+    "YP07_02_GlazedPerilla_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_size_px_per_atlas": {
+    "Main": 1024
+  },
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_YP07_02_GlazedPerilla_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "YP07_02_GlazedPerilla_Albedo.png",
+        "Normal": "YP07_02_GlazedPerilla_Normal.png",
+        "MetallicSmoothness": "YP07_02_GlazedPerilla_MaskURP.png",
+        "Occlusion": "YP07_02_GlazedPerilla_MaskURP.png (G)",
+        "ORM": "YP07_02_GlazedPerilla_ORM.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "YP07_02_GlazedPerilla_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": false,
+  "sockets_blender_xyz": {},
+  "sockets_fbx_reimport_xyz": {},
+  "fbx_objects": [
+    "YP07_02_GlazedPerilla.001",
+    "YP07_02_GlazedPerilla_Detail_Small_LOD0.001",
+    "YP07_02_GlazedPerilla_Detail_Small_LOD1.001",
+    "YP07_02_GlazedPerilla_Detail_Small_LOD2.001",
+    "YP07_02_GlazedPerilla_LOD0.001",
+    "YP07_02_GlazedPerilla_LOD1.001",
+    "YP07_02_GlazedPerilla_LOD2.001"
+  ],
+  "glb": "YP07_02_GlazedPerilla_v001.glb",
+  "interface": {
+    "largest_m": 0.653
+  },
+  "modeling_method": "procedural mesh construction (art/source/a1-yard-props-c/yp07.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": {
+        "p10": 406.9,
+        "median": 447.9,
+        "p90": 740.0,
+        "area_m2": 1.7
+      },
+      "inside_or_covered": {
+        "p10": 218.8,
+        "median": 220.5,
+        "p90": 222.6,
+        "area_m2": 0.7
+      },
+      "atlas_px": 1024,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": null,
+  "reference": "art/references/YP07/prompt.txt (three-view YP07-cand-4; sizes from the work pack)",
+  "unity_import_verified": "see art/previews/a1-yard-props-c/unity/report.txt",
+  "based_on": "three-view YP07 (cand-4) and concept 2; clay, wood, bamboo and soil materials from art/source/village-houses-b/ (Josh)",
+  "textures_note": "baked atlas: Albedo (sRGB), Normal (OpenGL +Y), ORM (R AO, G roughness, B metallic), MaskURP (R metallic, G AO, A smoothness)"
+}

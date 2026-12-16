@@ -1,0 +1,143 @@
+{
+  "asset": "YP07_09_BoxHerbs",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -0.3004,
+          -0.1266,
+          0.0
+        ],
+        "max": [
+          0.3002,
+          0.1069,
+          0.4533
+        ],
+        "box_m": [
+          [
+            -0.36,
+            -0.28,
+            0.0
+          ],
+          [
+            0.36,
+            0.28,
+            0.66
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 0.00031
+      }
+    },
+    {
+      "check": "prop_overall_size",
+      "pass": true,
+      "detail": {
+        "size_m": [
+          0.601,
+          0.234,
+          0.453
+        ],
+        "largest_m": 0.601,
+        "design_m": [
+          0.28,
+          0.7
+        ],
+        "note": "尺寸含葉冠與花枝。"
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 16180,
+          "LOD1": 8089,
+          "LOD2": 2426
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.15,
+        "per_group": {
+          "Main": {
+            "LOD0": 14700,
+            "LOD1": 7349,
+            "LOD2": 2204
+          },
+          "Detail_Small": {
+            "LOD0": 1480,
+            "LOD1": 740,
+            "LOD2": 222
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          0.6006,
+          0.2335,
+          0.4533
+        ],
+        "blend_dims_m": [
+          0.6006,
+          0.2335,
+          0.4533
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 3e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "YP07_09_BoxHerbs.001",
+        "YP07_09_BoxHerbs_Detail_Small_LOD0.001",
+        "YP07_09_BoxHerbs_Detail_Small_LOD1.001",
+        "YP07_09_BoxHerbs_Detail_Small_LOD2.001",
+        "YP07_09_BoxHerbs_LOD0.001",
+        "YP07_09_BoxHerbs_LOD1.001",
+        "YP07_09_BoxHerbs_LOD2.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 1686060
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 141,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}

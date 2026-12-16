@@ -1,0 +1,198 @@
+{
+  "asset": "YP07_14_SillTrio",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "YP07_14_SillTrio_Detail_Small"
+  ],
+  "name_zh": "盆栽：窗台三盆（蔥、紫蘇、小花）",
+  "slot": "A1_QingxiVillage_PottedPlant",
+  "note": "盆栽（窗台三盆（蔥、紫蘇、小花）；三視圖 YP07-cand-4）：0.95 m 長、14 mm 厚的窗台木板前緣比原先內縮 10 mm。板上依次擺著素燒紅陶蔥盆、雙峰紫蘇的深褐釉盆，以及 0.47 × 0.165 × 0.12 m 的風化木花槽。淡色蔥白露出土面，平口前有約 12–18 mm 的缺角。紫蘇峰下添有兩支短枝，朝前可見綠葉的鋸齒與分岔葉脈，間有紫紅葉背，釉盆下方露出暖色陶胎。花槽左側白花較低，右側鮭粉色花較高，短枝密生，幾枝垂過前緣。木板正面可見兩處深裂木節和淺色磨痕，底縫和角木腳留有零散苔斑。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 51530,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 25763,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 7728,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "texture_resolution_px": {
+    "YP07_14_SillTrio_Albedo.png": [
+      1024,
+      1024
+    ],
+    "YP07_14_SillTrio_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "YP07_14_SillTrio_Normal.png": [
+      1024,
+      1024
+    ],
+    "YP07_14_SillTrio_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "footprint centre, z = 0 on the sill / ground",
+  "dimensions_m": [
+    0.9929,
+    0.3135,
+    0.399
+  ],
+  "bounds_min_m": [
+    -0.5082,
+    -0.1738,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.4847,
+    0.1398,
+    0.399
+  ],
+  "size_limit_m": [
+    1.04,
+    0.5,
+    0.44
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        0.9929,
+        0.3135,
+        0.399
+      ],
+      "min": [
+        -0.5082,
+        -0.1738,
+        0.0
+      ],
+      "max": [
+        0.4847,
+        0.1398,
+        0.399
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        0.7091,
+        0.2224,
+        0.3327
+      ],
+      "min": [
+        -0.2569,
+        -0.1183,
+        0.0405
+      ],
+      "max": [
+        0.4522,
+        0.1041,
+        0.3732
+      ]
+    }
+  },
+  "lods": {
+    "Main": {
+      "LOD0": 45816,
+      "LOD1": 22907,
+      "LOD2": 6872
+    },
+    "Detail_Small": {
+      "LOD0": 5714,
+      "LOD1": 2856,
+      "LOD2": 856
+    }
+  },
+  "lod_totals": {
+    "LOD0": 51530,
+    "LOD1": 25763,
+    "LOD2": 7728
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_YP07_14_SillTrio_Main"
+  ],
+  "textures": [
+    "YP07_14_SillTrio_Albedo.png",
+    "YP07_14_SillTrio_MaskURP.png",
+    "YP07_14_SillTrio_Normal.png",
+    "YP07_14_SillTrio_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_size_px_per_atlas": {
+    "Main": 1024
+  },
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_YP07_14_SillTrio_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "YP07_14_SillTrio_Albedo.png",
+        "Normal": "YP07_14_SillTrio_Normal.png",
+        "MetallicSmoothness": "YP07_14_SillTrio_MaskURP.png",
+        "Occlusion": "YP07_14_SillTrio_MaskURP.png (G)",
+        "ORM": "YP07_14_SillTrio_ORM.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "YP07_14_SillTrio_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": false,
+  "sockets_blender_xyz": {},
+  "sockets_fbx_reimport_xyz": {},
+  "fbx_objects": [
+    "YP07_14_SillTrio.001",
+    "YP07_14_SillTrio_Detail_Small_LOD0.001",
+    "YP07_14_SillTrio_Detail_Small_LOD1.001",
+    "YP07_14_SillTrio_Detail_Small_LOD2.001",
+    "YP07_14_SillTrio_LOD0.001",
+    "YP07_14_SillTrio_LOD1.001",
+    "YP07_14_SillTrio_LOD2.001"
+  ],
+  "glb": "YP07_14_SillTrio_v001.glb",
+  "interface": {
+    "largest_m": 0.993
+  },
+  "modeling_method": "procedural mesh construction (art/source/a1-yard-props-c/yp07.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": {
+        "p10": 318.2,
+        "median": 321.6,
+        "p90": 555.4,
+        "area_m2": 2.7
+      },
+      "inside_or_covered": {
+        "p10": 166.9,
+        "median": 184.1,
+        "p90": 232.8,
+        "area_m2": 0.9
+      },
+      "atlas_px": 1024,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": null,
+  "reference": "art/references/YP07/prompt.txt (three-view YP07-cand-4; sizes from the work pack)",
+  "unity_import_verified": "see art/previews/a1-yard-props-c/unity/report.txt",
+  "based_on": "three-view YP07 (cand-4) and concept 2; clay, wood, bamboo and soil materials from art/source/village-houses-b/ (Josh)",
+  "textures_note": "baked atlas: Albedo (sRGB), Normal (OpenGL +Y), ORM (R AO, G roughness, B metallic), MaskURP (R metallic, G AO, A smoothness)"
+}

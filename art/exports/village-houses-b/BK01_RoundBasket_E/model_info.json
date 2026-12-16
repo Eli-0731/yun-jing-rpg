@@ -1,0 +1,215 @@
+{
+  "asset": "BK01_RoundBasket_E",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "BK01_RoundBasket_E_Detail_Small"
+  ],
+  "name_zh": "竹籃：大圓籃 E",
+  "slot": "A1_QingxiVillage_Basket",
+  "note": "大圓籃（口徑約 0.40 m、口沿高 0.40 m，用過幾年的蜜黃色；概念圖 3、6）：竹篾一條一條真的上下交錯編在形狀上（不是貼圖），底是十字交錯的竹片；口沿內外兩道扁竹箍夾住、用藤條纏綁，底下一道竹圈墊腳。敞口大籃。鼓腹。原點在底部中心（z = 0），Socket_Goods 是 ST01 貨品放進去的位置。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 28720,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 14360,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 4584,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "texture_resolution_px": {
+    "BK01_RoundBasket_E_BaseColor.png": [
+      1024,
+      1024
+    ],
+    "BK01_RoundBasket_E_Metallic.png": [
+      1024,
+      1024
+    ],
+    "BK01_RoundBasket_E_MetallicSmoothness.png": [
+      1024,
+      1024
+    ],
+    "BK01_RoundBasket_E_Normal.png": [
+      1024,
+      1024
+    ],
+    "BK01_RoundBasket_E_Roughness.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom centre (z = 0 under the foot hoop or the braces), front -Y; Socket_Goods where ST01 goods sit",
+  "dimensions_m": [
+    0.5202,
+    0.5198,
+    0.4041
+  ],
+  "bounds_min_m": [
+    -0.2601,
+    -0.2599,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.2601,
+    0.26,
+    0.4041
+  ],
+  "size_limit_m": [
+    0.6240000000000001,
+    0.6440000000000001,
+    0.42000000000000004
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        0.5202,
+        0.5198,
+        0.4008
+      ],
+      "min": [
+        -0.2601,
+        -0.2599,
+        0.0
+      ],
+      "max": [
+        0.2601,
+        0.26,
+        0.4008
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        0.4221,
+        0.4233,
+        0.0242
+      ],
+      "min": [
+        -0.21,
+        -0.2116,
+        0.3799
+      ],
+      "max": [
+        0.2121,
+        0.2116,
+        0.4041
+      ]
+    }
+  },
+  "lods": {
+    "Main": {
+      "LOD0": 24688,
+      "LOD1": 12344,
+      "LOD2": 3702
+    },
+    "Detail_Small": {
+      "LOD0": 4032,
+      "LOD1": 2016,
+      "LOD2": 882
+    }
+  },
+  "lod_totals": {
+    "LOD0": 28720,
+    "LOD1": 14360,
+    "LOD2": 4584
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_BK01_RoundBasket_E_Main"
+  ],
+  "textures": [
+    "BK01_RoundBasket_E_BaseColor.png",
+    "BK01_RoundBasket_E_Metallic.png",
+    "BK01_RoundBasket_E_MetallicSmoothness.png",
+    "BK01_RoundBasket_E_Normal.png",
+    "BK01_RoundBasket_E_Roughness.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_size_px_per_atlas": {
+    "Main": 1024
+  },
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_BK01_RoundBasket_E_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "BK01_RoundBasket_E_BaseColor.png",
+        "Normal": "BK01_RoundBasket_E_Normal.png",
+        "MetallicSmoothness": "BK01_RoundBasket_E_MetallicSmoothness.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "BK01_RoundBasket_E_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": true,
+  "sockets_blender_xyz": {
+    "Socket_Goods": [
+      0.0,
+      0.0,
+      0.362
+    ]
+  },
+  "sockets_fbx_reimport_xyz": {
+    "Socket_Goods.001": [
+      0.0,
+      0.0,
+      0.362
+    ]
+  },
+  "fbx_objects": [
+    "BK01_RoundBasket_E.001",
+    "BK01_RoundBasket_E_Collision.001",
+    "BK01_RoundBasket_E_Detail_Small_LOD0.001",
+    "BK01_RoundBasket_E_Detail_Small_LOD1.001",
+    "BK01_RoundBasket_E_Detail_Small_LOD2.001",
+    "BK01_RoundBasket_E_LOD0.001",
+    "BK01_RoundBasket_E_LOD1.001",
+    "BK01_RoundBasket_E_LOD2.001",
+    "Socket_Goods.001"
+  ],
+  "glb": "BK01_RoundBasket_E_v001.glb",
+  "interface": {
+    "largest_dimension_m": 0.52,
+    "kind": "round",
+    "stakes": 70,
+    "weavers": 17,
+    "rim_z": 0.392,
+    "top": 0.398,
+    "inner_r": 0.188
+  },
+  "modeling_method": "procedural mesh construction (art/source/village-houses-b/bk_baskets.py, bk_weave.py: every split-bamboo strip a flat ribbon woven over and under in the geometry, rim hoops, rattan lashing, bent handle); procedural shaders baked to one 1024 atlas (Main), one material",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": null,
+      "inside_or_covered": {
+        "p10": 182.5,
+        "median": 194.9,
+        "p90": 202.9,
+        "area_m2": 2.6
+      },
+      "atlas_px": 1024,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": null,
+  "reference": "art/references/BK01/ (crops of A1_concept_6_homes_lane and A1_concept_3_landmark baskets and sieves)",
+  "unity_import_verified": "see artifacts/village-houses-unity/ (local Unity batch check, not committed)",
+  "based_on": "new piece (work pack 2026-11-28 BK01); bamboo and hemp shaders from mk_mats"
+}

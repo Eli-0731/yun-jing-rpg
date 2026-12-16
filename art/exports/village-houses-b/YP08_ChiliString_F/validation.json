@@ -1,0 +1,152 @@
+{
+  "asset": "YP08_ChiliString_F",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -0.1815,
+          -0.17,
+          0.0
+        ],
+        "max": [
+          0.1882,
+          0.1652,
+          0.8762
+        ],
+        "box_m": [
+          [
+            -0.22,
+            -0.17,
+            0.0
+          ],
+          [
+            0.22,
+            0.17,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 0.00539
+      }
+    },
+    {
+      "check": "hanging_length",
+      "pass": true,
+      "detail": {
+        "length_m": 0.876,
+        "expected_m": [
+          0.82,
+          0.92
+        ]
+      }
+    },
+    {
+      "check": "chilies_count",
+      "pass": true,
+      "detail": {
+        "chilies": 89,
+        "minimum": 65
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 20954,
+          "LOD1": 10476,
+          "LOD2": 3141
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.15,
+        "per_group": {
+          "Main": {
+            "LOD0": 15970,
+            "LOD1": 7984,
+            "LOD2": 2394
+          },
+          "Detail_Small": {
+            "LOD0": 4984,
+            "LOD1": 2492,
+            "LOD2": 747
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          0.3697,
+          0.3352,
+          0.8762
+        ],
+        "blend_dims_m": [
+          0.3697,
+          0.3352,
+          0.8762
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 2e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "Socket_Hang.001",
+        "YP08_ChiliString_F.001",
+        "YP08_ChiliString_F_Detail_Small_LOD0.001",
+        "YP08_ChiliString_F_Detail_Small_LOD1.001",
+        "YP08_ChiliString_F_Detail_Small_LOD2.001",
+        "YP08_ChiliString_F_LOD0.001",
+        "YP08_ChiliString_F_LOD1.001",
+        "YP08_ChiliString_F_LOD2.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {
+        "Socket_Hang.001": [
+          0.0,
+          0.0,
+          0.8804
+        ]
+      }
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 2004896
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 305,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}

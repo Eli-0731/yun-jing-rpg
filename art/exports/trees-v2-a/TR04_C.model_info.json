@@ -1,0 +1,132 @@
+{
+ "id": "TR04_C",
+ "package": "docs/execution/2026-11-14/樹木重做-v2-分工.md（A：TR04／06／07／08／09 v002，TR06 先交樣品）",
+ "author": "A (Johnnnny0823)",
+ "version": "v002",
+ "status": "Exported; Imported: see README (Unity 6000.3.28f1 check); In-game Verified: 未驗",
+ "block": "D3、A3",
+ "species": "楓",
+ "heightRange_m": [
+  8,
+  12
+ ],
+ "windBaseMax": 0.05,
+ "leanSide": "+X（樹幹和長枝斜向 +X）",
+ "dimensions_m": [
+  11.173,
+  10.262,
+  9.281
+ ],
+ "bounds_min_m": [
+  -3.622,
+  -5.249,
+  -0.317
+ ],
+ "bounds_max_m": [
+  7.551,
+  5.012,
+  8.964
+ ],
+ "origin": "樹幹底部中心，z = 0 是地面；根往下埋 0.3 m",
+ "lods": [
+  {
+   "lod": 0,
+   "triangles": 57283,
+   "materials": [
+    "M_TR04_C_Bark",
+    "M_TreeV2_Bark_Maple",
+    "M_TreeV2_Leaf"
+   ]
+  },
+  {
+   "lod": 1,
+   "triangles": 11496,
+   "materials": [
+    "M_TR04_C_Bark",
+    "M_TreeV2_Leaf"
+   ]
+  },
+  {
+   "lod": 2,
+   "triangles": 3899,
+   "materials": [
+    "M_TR04_C_Bark",
+    "M_TreeV2_Leaf"
+   ]
+  },
+  {
+   "lod": 3,
+   "triangles": 4,
+   "materials": [
+    "M_TR04_C_Far"
+   ]
+  }
+ ],
+ "structure": {
+  "culms": 0,
+  "mainLimbs": 6,
+  "canopyAnchors": 20,
+  "anchorsFrontWaterSide": 10,
+  "anchorsBack": 10,
+  "twigStreams": 271,
+  "leavesLOD0": 5282,
+  "blossomsLOD0": 0,
+  "leafVertices": 9,
+  "leafShape": "掌狀五裂（LOD0）；LOD1/2 用 5 頂點葉"
+ },
+ "fbxBaseColor_linear": {
+  "M_TR04_C_Bark": [
+   0.0559,
+   0.0462,
+   0.0294
+  ],
+  "M_TreeV2_Bark_Maple": [
+   0.12,
+   0.0983,
+   0.0811
+  ],
+  "M_TreeV2_Leaf": [
+   0.2278,
+   0.0614,
+   0.0334
+  ],
+  "M_TR04_C_Far": [
+   0.0405,
+   0.014,
+   0.0099
+  ]
+ },
+ "vertexData": {
+  "colour": "RGB = 葉色（依樹冠內高度與內外連續混色），A = 樹冠遮蔽；樹皮 RGB 白、A = 根部遮蔽",
+  "uv2": "x = 風權重（主幹 0、主枝 0.05–0.3、次枝 0.3–0.55、垂枝 0.55–0.9、葉 0.9–1.0），y = 葉冠錨點相位"
+ },
+ "materials": [
+  "M_TR04_C_Bark",
+  "M_TR04_C_Far",
+  "M_TreeV2_Bark_Maple",
+  "M_TreeV2_Leaf"
+ ],
+ "barkTint": [
+  0.92,
+  0.92,
+  0.95
+ ],
+ "textures": {
+  "T_TreeV2_Bark_Albedo": "1024x1024（細枝）",
+  "T_TreeV2_Bark_Normal": "1024x1024（細枝）",
+  "T_TR04_C_Far": "1024x512 (LOD3 only, alpha)",
+  "T_TR04_C_Bark_Albedo": "2048x2048（樹幹與枝：Poly Haven bark_brown_02 掃描推進高模後烘焙）",
+  "T_TR04_C_Bark_Normal": "2048x2048"
+ },
+ "barkScan": {
+  "set": "bark_brown_02",
+  "source": "https://polyhaven.com/a/bark_brown_02",
+  "license": "CC0",
+  "furrowDepth_m": "branch radius x 0.38, 0.004-0.11"
+ },
+ "seedSalt": null,
+ "collision": "TR04_C_Collision（樹幹下段，8 邊管）",
+ "seed": "zlib.crc32(\"TR04_C\")",
+ "fbx": "art/exports/trees-v2-a/TR04_C.fbx",
+ "fps": "不寫（手機未實測）"
+}

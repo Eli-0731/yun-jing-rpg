@@ -1,0 +1,198 @@
+{
+  "asset": "YP07_10_TubPerilla",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "YP07_10_TubPerilla_Detail_Small"
+  ],
+  "name_zh": "盆栽：木盆種紫蘇",
+  "slot": "A1_QingxiVillage_PottedPlant",
+  "note": "盆栽（木盆種紫蘇；三視圖 YP07-cand-4）：木片拼成、兩道竹箍的木盆（直徑 0.34 m），種紫蘇（雙峰高低錯落，朝前葉面可見鋸齒與分岔葉脈，翻起的葉片露出紫紅葉背）；土面看得到。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 18994,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 9496,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 2848,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "texture_resolution_px": {
+    "YP07_10_TubPerilla_Albedo.png": [
+      1024,
+      1024
+    ],
+    "YP07_10_TubPerilla_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "YP07_10_TubPerilla_Normal.png": [
+      1024,
+      1024
+    ],
+    "YP07_10_TubPerilla_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "footprint centre, z = 0 on the sill / ground",
+  "dimensions_m": [
+    0.4617,
+    0.4403,
+    0.5853
+  ],
+  "bounds_min_m": [
+    -0.2313,
+    -0.22,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.2304,
+    0.2203,
+    0.5853
+  ],
+  "size_limit_m": [
+    0.72,
+    0.56,
+    0.66
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        0.4617,
+        0.4403,
+        0.5853
+      ],
+      "min": [
+        -0.2313,
+        -0.22,
+        0.0
+      ],
+      "max": [
+        0.2304,
+        0.2203,
+        0.5853
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        0.3492,
+        0.3543,
+        0.5062
+      ],
+      "min": [
+        -0.178,
+        -0.1773,
+        0.0411
+      ],
+      "max": [
+        0.1711,
+        0.177,
+        0.5473
+      ]
+    }
+  },
+  "lods": {
+    "Main": {
+      "LOD0": 14884,
+      "LOD1": 7442,
+      "LOD2": 2232
+    },
+    "Detail_Small": {
+      "LOD0": 4110,
+      "LOD1": 2054,
+      "LOD2": 616
+    }
+  },
+  "lod_totals": {
+    "LOD0": 18994,
+    "LOD1": 9496,
+    "LOD2": 2848
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_YP07_10_TubPerilla_Main"
+  ],
+  "textures": [
+    "YP07_10_TubPerilla_Albedo.png",
+    "YP07_10_TubPerilla_MaskURP.png",
+    "YP07_10_TubPerilla_Normal.png",
+    "YP07_10_TubPerilla_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_size_px_per_atlas": {
+    "Main": 1024
+  },
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_YP07_10_TubPerilla_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "YP07_10_TubPerilla_Albedo.png",
+        "Normal": "YP07_10_TubPerilla_Normal.png",
+        "MetallicSmoothness": "YP07_10_TubPerilla_MaskURP.png",
+        "Occlusion": "YP07_10_TubPerilla_MaskURP.png (G)",
+        "ORM": "YP07_10_TubPerilla_ORM.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "YP07_10_TubPerilla_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": false,
+  "sockets_blender_xyz": {},
+  "sockets_fbx_reimport_xyz": {},
+  "fbx_objects": [
+    "YP07_10_TubPerilla.001",
+    "YP07_10_TubPerilla_Detail_Small_LOD0.001",
+    "YP07_10_TubPerilla_Detail_Small_LOD1.001",
+    "YP07_10_TubPerilla_Detail_Small_LOD2.001",
+    "YP07_10_TubPerilla_LOD0.001",
+    "YP07_10_TubPerilla_LOD1.001",
+    "YP07_10_TubPerilla_LOD2.001"
+  ],
+  "glb": "YP07_10_TubPerilla_v001.glb",
+  "interface": {
+    "largest_m": 0.585
+  },
+  "modeling_method": "procedural mesh construction (art/source/a1-yard-props-c/yp07.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": {
+        "p10": 407.9,
+        "median": 429.0,
+        "p90": 725.4,
+        "area_m2": 1.6
+      },
+      "inside_or_covered": {
+        "p10": 214.6,
+        "median": 216.4,
+        "p90": 219.2,
+        "area_m2": 0.7
+      },
+      "atlas_px": 1024,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": null,
+  "reference": "art/references/YP07/prompt.txt (three-view YP07-cand-4; sizes from the work pack)",
+  "unity_import_verified": "see art/previews/a1-yard-props-c/unity/report.txt",
+  "based_on": "three-view YP07 (cand-4) and concept 2; clay, wood, bamboo and soil materials from art/source/village-houses-b/ (Josh)",
+  "textures_note": "baked atlas: Albedo (sRGB), Normal (OpenGL +Y), ORM (R AO, G roughness, B metallic), MaskURP (R metallic, G AO, A smoothness)"
+}

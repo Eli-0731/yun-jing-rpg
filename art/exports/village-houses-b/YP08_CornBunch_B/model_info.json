@@ -1,0 +1,187 @@
+{
+  "asset": "YP08_CornBunch_B",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "玉米串 B",
+  "slot": "A1_QingxiVillage_HangingString",
+  "note": "玉米串 B（長約 0.53 m，3 穗一層；概念圖 6 院門旁辣椒串右邊那串）：每穗乾玉米尖端朝下，自己的苞葉往上翻過穗柄、收到頂上用麻繩紮成一束；穗上十四行玉米粒的起伏做在形狀上，一粒一粒的圓粒烘在法線貼圖；苞葉是淡麥稈色的薄片，往外微捲。原點在最下面穗尖正下方（z = 0），Socket_Hang 在繩圈頂端。沒有碰撞。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 7276,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 3638,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1090,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "texture_resolution_px": {
+    "YP08_CornBunch_B_BaseColor.png": [
+      1024,
+      1024
+    ],
+    "YP08_CornBunch_B_Metallic.png": [
+      1024,
+      1024
+    ],
+    "YP08_CornBunch_B_MetallicSmoothness.png": [
+      1024,
+      1024
+    ],
+    "YP08_CornBunch_B_Normal.png": [
+      1024,
+      1024
+    ],
+    "YP08_CornBunch_B_Roughness.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom centre (z = 0 at the lowest point), front -Y; Socket_Hang at the nail",
+  "dimensions_m": [
+    0.2137,
+    0.1978,
+    0.5332
+  ],
+  "bounds_min_m": [
+    -0.1145,
+    -0.0972,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.0993,
+    0.1006,
+    0.5332
+  ],
+  "size_limit_m": [
+    0.4,
+    0.3,
+    0.5900000000000001
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        0.2137,
+        0.1978,
+        0.5332
+      ],
+      "min": [
+        -0.1145,
+        -0.0972,
+        0.0
+      ],
+      "max": [
+        0.0993,
+        0.1006,
+        0.5332
+      ]
+    }
+  },
+  "lods": {
+    "Main": {
+      "LOD0": 7276,
+      "LOD1": 3638,
+      "LOD2": 1090
+    }
+  },
+  "lod_totals": {
+    "LOD0": 7276,
+    "LOD1": 3638,
+    "LOD2": 1090
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_YP08_CornBunch_B_Main"
+  ],
+  "textures": [
+    "YP08_CornBunch_B_BaseColor.png",
+    "YP08_CornBunch_B_Metallic.png",
+    "YP08_CornBunch_B_MetallicSmoothness.png",
+    "YP08_CornBunch_B_Normal.png",
+    "YP08_CornBunch_B_Roughness.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_size_px_per_atlas": {
+    "Main": 1024
+  },
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_YP08_CornBunch_B_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "YP08_CornBunch_B_BaseColor.png",
+        "Normal": "YP08_CornBunch_B_Normal.png",
+        "MetallicSmoothness": "YP08_CornBunch_B_MetallicSmoothness.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "YP08_CornBunch_B_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": false,
+  "sockets_blender_xyz": {
+    "Socket_Hang": [
+      0.0,
+      0.0,
+      0.5371
+    ]
+  },
+  "sockets_fbx_reimport_xyz": {
+    "Socket_Hang.001": [
+      0.0,
+      0.0,
+      0.5371
+    ]
+  },
+  "fbx_objects": [
+    "Socket_Hang.001",
+    "YP08_CornBunch_B.001",
+    "YP08_CornBunch_B_LOD0.001",
+    "YP08_CornBunch_B_LOD1.001",
+    "YP08_CornBunch_B_LOD2.001"
+  ],
+  "glb": "YP08_CornBunch_B_v001.glb",
+  "interface": {
+    "length_m": 0.533,
+    "items": 3
+  },
+  "modeling_method": "procedural mesh construction (art/source/village-houses-b/yp_more.py: lofted ears with kernel rows, husk ribbons, hemp knot and loop); one 1024 atlas, one material",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": {
+        "p10": 1190.2,
+        "median": 1251.1,
+        "p90": 1296.2,
+        "area_m2": 0.1
+      },
+      "inside_or_covered": {
+        "p10": 919.3,
+        "median": 1047.2,
+        "p90": 1085.8,
+        "area_m2": 0.2
+      },
+      "atlas_px": 1024,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": null,
+  "reference": "art/references/YP08/ (crops of A1_concept_6_homes_lane and A1_concept_2_entry)",
+  "unity_import_verified": "see artifacts/village-houses-unity/ (local Unity batch check, not committed)",
+  "based_on": "new piece (work pack 2026-11-28 YP08)"
+}

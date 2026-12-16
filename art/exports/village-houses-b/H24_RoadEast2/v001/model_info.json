@@ -1,0 +1,362 @@
+{
+  "asset": "H24_RoadEast2",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "H24_RoadEast2_Detail_Small"
+  ],
+  "name_zh": "青溪民居 H24 路東2",
+  "slot": "A1_QingxiVillage_House",
+  "note": "青溪村 H24 路東2（工作包 2026-12-01 A 批）：7 × 5 m 地塊，一層，屋脊順長邊，正面朝路。H3 背面（43 m）：兩扇並排深木格窗、上方一道小瓦簷（木斜撐）（照做）。E1 側面（33 m）：門口掛玉米、門前石階（照做：兩級石階、門右一長串玉米）。A2 遠景同型小屋：格窗、木門、橫桿掛辣椒草藥、牆腳陶甕。E3 被前景屋頂擋住。其餘照三視圖 cand-2：窗在左、門居中、橫桿一串辣椒三束草藥、左角兩個大陶甕與一盆花、門右牆腳幾塊散石，山牆素面。屋頂接合同 H08（qx_roof.py），瓦用 QX2_RoofTiles。碰撞：屋體、兩級石階、陶甕、花盆。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 96581,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 4
+    },
+    "LOD1": {
+      "triangles": 48289,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 4
+    },
+    "LOD2": {
+      "triangles": 13938,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 4
+    }
+  },
+  "texture_resolution_px": {
+    "H24_RoadEast2_BaseColor.png": [
+      4096,
+      4096
+    ],
+    "H24_RoadEast2_Metallic.png": [
+      4096,
+      4096
+    ],
+    "H24_RoadEast2_MetallicSmoothness.png": [
+      4096,
+      4096
+    ],
+    "H24_RoadEast2_Normal.png": [
+      4096,
+      4096
+    ],
+    "H24_RoadEast2_Roughness.png": [
+      4096,
+      4096
+    ],
+    "H24_RoadEast2_Stone_BaseColor.png": [
+      2048,
+      2048
+    ],
+    "H24_RoadEast2_Stone_Metallic.png": [
+      2048,
+      2048
+    ],
+    "H24_RoadEast2_Stone_MetallicSmoothness.png": [
+      2048,
+      2048
+    ],
+    "H24_RoadEast2_Stone_Normal.png": [
+      2048,
+      2048
+    ],
+    "H24_RoadEast2_Stone_Roughness.png": [
+      2048,
+      2048
+    ],
+    "H24_RoadEast2_Wood_BaseColor.png": [
+      4096,
+      4096
+    ],
+    "H24_RoadEast2_Wood_Metallic.png": [
+      4096,
+      4096
+    ],
+    "H24_RoadEast2_Wood_MetallicSmoothness.png": [
+      4096,
+      4096
+    ],
+    "H24_RoadEast2_Wood_Normal.png": [
+      4096,
+      4096
+    ],
+    "H24_RoadEast2_Wood_Roughness.png": [
+      4096,
+      4096
+    ],
+    "QX2_RoofTiles_BaseColor.png": [
+      1024,
+      1024
+    ],
+    "QX2_RoofTiles_MetallicSmoothness.png": [
+      1024,
+      1024
+    ],
+    "QX2_RoofTiles_Normal.png": [
+      1024,
+      1024
+    ],
+    "QX2_RoofTiles_Roughness.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "centre of the lot at ground level, front (the placement plan's red edge) -Y",
+  "dimensions_m": [
+    6.7714,
+    4.98,
+    4.8452
+  ],
+  "bounds_min_m": [
+    -3.3857,
+    -2.49,
+    0.0
+  ],
+  "bounds_max_m": [
+    3.3857,
+    2.49,
+    4.8452
+  ],
+  "size_limit_m": [
+    7.0,
+    5.0,
+    6.0
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        6.7714,
+        4.98,
+        4.8452
+      ],
+      "min": [
+        -3.3857,
+        -2.49,
+        0.0
+      ],
+      "max": [
+        3.3857,
+        2.49,
+        4.8452
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        6.0915,
+        3.8422,
+        2.19
+      ],
+      "min": [
+        -3.0603,
+        -2.1006,
+        0.0
+      ],
+      "max": [
+        3.0312,
+        1.7416,
+        2.19
+      ]
+    }
+  },
+  "lods": {
+    "Main": {
+      "LOD0": 6780,
+      "LOD1": 3390,
+      "LOD2": 1016
+    },
+    "Wood": {
+      "LOD0": 16372,
+      "LOD1": 8186,
+      "LOD2": 2454
+    },
+    "Stone": {
+      "LOD0": 38593,
+      "LOD1": 19295,
+      "LOD2": 5788
+    },
+    "Detail_Small": {
+      "LOD0": 12324,
+      "LOD1": 6162,
+      "LOD2": 1848
+    },
+    "Roof": {
+      "LOD0": 22512,
+      "LOD1": 11256,
+      "LOD2": 2832
+    }
+  },
+  "lod_totals": {
+    "LOD0": 96581,
+    "LOD1": 48289,
+    "LOD2": 13938
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_H24_RoadEast2_Main",
+    "M_H24_RoadEast2_RoofTiles",
+    "M_H24_RoadEast2_Stone",
+    "M_H24_RoadEast2_Wood"
+  ],
+  "textures": [
+    "H24_RoadEast2_BaseColor.png",
+    "H24_RoadEast2_Metallic.png",
+    "H24_RoadEast2_MetallicSmoothness.png",
+    "H24_RoadEast2_Normal.png",
+    "H24_RoadEast2_Roughness.png",
+    "H24_RoadEast2_Stone_BaseColor.png",
+    "H24_RoadEast2_Stone_Metallic.png",
+    "H24_RoadEast2_Stone_MetallicSmoothness.png",
+    "H24_RoadEast2_Stone_Normal.png",
+    "H24_RoadEast2_Stone_Roughness.png",
+    "H24_RoadEast2_Wood_BaseColor.png",
+    "H24_RoadEast2_Wood_Metallic.png",
+    "H24_RoadEast2_Wood_MetallicSmoothness.png",
+    "H24_RoadEast2_Wood_Normal.png",
+    "H24_RoadEast2_Wood_Roughness.png",
+    "QX2_RoofTiles_BaseColor.png",
+    "QX2_RoofTiles_MetallicSmoothness.png",
+    "QX2_RoofTiles_Normal.png",
+    "QX2_RoofTiles_Roughness.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_size_px_per_atlas": {
+    "Main": 4096,
+    "Stone": 2048,
+    "Wood": 4096
+  },
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_H24_RoadEast2_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "H24_RoadEast2_BaseColor.png",
+        "Normal": "H24_RoadEast2_Normal.png",
+        "MetallicSmoothness": "H24_RoadEast2_MetallicSmoothness.png"
+      },
+      "M_H24_RoadEast2_RoofTiles": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "QX2_RoofTiles_BaseColor.png",
+        "Normal": "QX2_RoofTiles_Normal.png",
+        "MetallicSmoothness": "QX2_RoofTiles_MetallicSmoothness.png",
+        "uv": "own (tile cells)"
+      },
+      "M_H24_RoadEast2_Stone": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "H24_RoadEast2_Stone_BaseColor.png",
+        "Normal": "H24_RoadEast2_Stone_Normal.png",
+        "MetallicSmoothness": "H24_RoadEast2_Stone_MetallicSmoothness.png"
+      },
+      "M_H24_RoadEast2_Wood": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "H24_RoadEast2_Wood_BaseColor.png",
+        "Normal": "H24_RoadEast2_Wood_Normal.png",
+        "MetallicSmoothness": "H24_RoadEast2_Wood_MetallicSmoothness.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "H24_RoadEast2_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": true,
+  "sockets_blender_xyz": {
+    "Socket_Door": [
+      -0.05,
+      -1.6,
+      0.3
+    ]
+  },
+  "sockets_fbx_reimport_xyz": {
+    "Socket_Door.001": [
+      -0.05,
+      -1.6,
+      0.3
+    ]
+  },
+  "fbx_objects": [
+    "H24_RoadEast2.001",
+    "H24_RoadEast2_Collision.001",
+    "H24_RoadEast2_Detail_Small_LOD0.001",
+    "H24_RoadEast2_Detail_Small_LOD1.001",
+    "H24_RoadEast2_Detail_Small_LOD2.001",
+    "H24_RoadEast2_LOD0.001",
+    "H24_RoadEast2_LOD1.001",
+    "H24_RoadEast2_LOD2.001",
+    "Socket_Door.001"
+  ],
+  "glb": "H24_RoadEast2_v001.glb",
+  "interface": {
+    "ridge_m": [
+      4.72,
+      4.718,
+      4.72
+    ]
+  },
+  "modeling_method": "procedural mesh construction (art/source/village-houses-b/qx_h24.py on qx_h21.py, qx_h02.py, qx_h05.py, qx_h04.py, qx_house.py, qx_roof.py, vh_roof.py); procedural shaders baked to three atlases (Main 4096, Stone 2048, Wood 4096); roof tiles on the shared 1024 QX tile texture, lighter set QX2_RoofTiles (QX_Shared)",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": {
+        "p10": 387.4,
+        "median": 457.0,
+        "p90": 457.0,
+        "area_m2": 48.6
+      },
+      "inside_or_covered": {
+        "p10": 19.4,
+        "median": 79.2,
+        "p90": 161.6,
+        "area_m2": 122.3
+      },
+      "atlas_px": 4096,
+      "style_spec_target": "256 px/m for buildings"
+    },
+    "Stone": {
+      "visible": {
+        "p10": 194.5,
+        "median": 285.7,
+        "p90": 294.2,
+        "area_m2": 27.0
+      },
+      "inside_or_covered": {
+        "p10": 20.7,
+        "median": 42.5,
+        "p90": 206.9,
+        "area_m2": 62.2
+      },
+      "atlas_px": 2048,
+      "style_spec_target": "256 px/m for buildings"
+    },
+    "Wood": {
+      "visible": {
+        "p10": 293.0,
+        "median": 485.3,
+        "p90": 487.9,
+        "area_m2": 40.8
+      },
+      "inside_or_covered": {
+        "p10": 15.2,
+        "median": 117.8,
+        "p90": 210.8,
+        "area_m2": 113.0
+      },
+      "atlas_px": 4096,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": [
+    9397,
+    22660
+  ],
+  "reference": "art/references/H24/ (AI three-view, Codex image_gen; proportions from the work pack)",
+  "unity_import_verified": "see artifacts/village-houses-unity/ (local Unity batch check, not committed)",
+  "based_on": "new house (work pack 2026-12-01 A1 16 houses); materials, walls and props shared with VL01-05 and VH01-05"
+}

@@ -1,0 +1,163 @@
+{
+  "asset": "YP17_01_GourdDipper",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "葫蘆水瓢",
+  "slot": "A1_QingxiVillage_WaterBasins",
+  "note": "葫蘆水瓢：一整顆曬乾的葫蘆，大肚子側面切開一個橢圓口當瓢（裡面是淡色的纖維、切口一圈淡綠白），葫蘆頸子直接當握柄、末端圓鈍；外皮光滑金黃。長約 0.29 m，放在地上時瓢肚和柄尾著地。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 12456,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 6228,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1868,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "texture_resolution_px": {
+    "YP17_01_GourdDipper_Albedo.png": [
+      1024,
+      1024
+    ],
+    "YP17_01_GourdDipper_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "YP17_01_GourdDipper_Normal.png": [
+      1024,
+      1024
+    ],
+    "YP17_01_GourdDipper_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "footprint centre, z = 0 on the ground",
+  "dimensions_m": [
+    0.3299,
+    0.1535,
+    0.1034
+  ],
+  "bounds_min_m": [
+    -0.1363,
+    -0.0768,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.1936,
+    0.0768,
+    0.1034
+  ],
+  "size_limit_m": [
+    0.44,
+    0.24,
+    0.25
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        0.3299,
+        0.1535,
+        0.1034
+      ],
+      "min": [
+        -0.1363,
+        -0.0768,
+        0.0
+      ],
+      "max": [
+        0.1936,
+        0.0768,
+        0.1034
+      ]
+    }
+  },
+  "lods": {
+    "Main": {
+      "LOD0": 12456,
+      "LOD1": 6228,
+      "LOD2": 1868
+    }
+  },
+  "lod_totals": {
+    "LOD0": 12456,
+    "LOD1": 6228,
+    "LOD2": 1868
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_YP17_01_GourdDipper_Main"
+  ],
+  "textures": [
+    "YP17_01_GourdDipper_Albedo.png",
+    "YP17_01_GourdDipper_MaskURP.png",
+    "YP17_01_GourdDipper_Normal.png",
+    "YP17_01_GourdDipper_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_YP17_01_GourdDipper_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "YP17_01_GourdDipper_Albedo.png",
+        "Normal": "YP17_01_GourdDipper_Normal.png",
+        "MetallicSmoothness": "YP17_01_GourdDipper_MaskURP.png",
+        "Occlusion": "YP17_01_GourdDipper_MaskURP.png (G)",
+        "ORM": "YP17_01_GourdDipper_ORM.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "YP17_01_GourdDipper_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": false,
+  "sockets_blender_xyz": {},
+  "sockets_fbx_reimport_xyz": {},
+  "fbx_objects": [
+    "YP17_01_GourdDipper.001",
+    "YP17_01_GourdDipper_LOD0.001",
+    "YP17_01_GourdDipper_LOD1.001",
+    "YP17_01_GourdDipper_LOD2.001"
+  ],
+  "glb": "YP17_01_GourdDipper_v001.glb",
+  "interface": {
+    "span_m": 0.33
+  },
+  "modeling_method": "procedural mesh construction (art/source/a1-yard-props-c/yp17.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": {
+        "p10": 2009.8,
+        "median": 2177.4,
+        "p90": 2289.9,
+        "area_m2": 0.1
+      },
+      "inside_or_covered": null,
+      "atlas_px": 1024,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": null,
+  "reference": "art/references/YP17/prompt.txt (three-view YP17-cand-1; sizes from the work pack)",
+  "unity_import_verified": "see art/previews/a1-yard-props-c/unity/report.txt",
+  "based_on": "three-view YP17 (cand-1; the bamboo dipper after cand-2) and concept 6; materials (vh_wood, mk_mats bamboo) from art/source/village-houses-b/ (Josh)",
+  "textures_note": "baked atlas: Albedo (sRGB), Normal (OpenGL +Y), ORM (R AO, G roughness, B metallic), MaskURP (R metallic, G AO, A smoothness)"
+}

@@ -1,0 +1,243 @@
+{
+  "asset": "YP02_DryingRack_E",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "YP02_DryingRack_E_Detail_Small"
+  ],
+  "name_zh": "竹三腳晾衣架 E",
+  "slot": "A1_QingxiVillage_DryingRack",
+  "note": "竹三腳晾衣架 E（概念圖 6 院牆後那副晾衣架）：兩端各兩根竹竿交叉、在交叉處用麻繩綁緊，再斜靠一根竹竿撐住，成一個三腳；一根長竹竿架在兩個交叉口上，跨度 3.10 m，竹竿頂高 2.2 m；用了幾年的灰黃竹子。竿上搭著灰藍一條寬褲、褐色一件短褂、米白一塊布，都是褪色的舊布，對折掛在竿上；布料用布料模擬自然垂下，自己收出長長的直褶，短衫的袖子順著竹竿攤平。原點在底部中心，正面 -Y，橫竿沿 X。碰撞只有六根腳，衣服不擋人。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 38920,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 19460,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 6062,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "texture_resolution_px": {
+    "YP02_DryingRack_E_BaseColor.png": [
+      2048,
+      2048
+    ],
+    "YP02_DryingRack_E_Metallic.png": [
+      2048,
+      2048
+    ],
+    "YP02_DryingRack_E_MetallicSmoothness.png": [
+      2048,
+      2048
+    ],
+    "YP02_DryingRack_E_Normal.png": [
+      2048,
+      2048
+    ],
+    "YP02_DryingRack_E_Roughness.png": [
+      2048,
+      2048
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom centre, front -Y; the crossbar along X; Socket_Cloth_<i> where each garment hangs",
+  "dimensions_m": [
+    3.1,
+    1.2841,
+    2.2129
+  ],
+  "bounds_min_m": [
+    -1.55,
+    -0.6425,
+    0.0
+  ],
+  "bounds_max_m": [
+    1.55,
+    0.6416,
+    2.2129
+  ],
+  "size_limit_m": [
+    3.15,
+    1.44,
+    2.25
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        3.1,
+        1.2841,
+        2.2129
+      ],
+      "min": [
+        -1.55,
+        -0.6425,
+        0.0
+      ],
+      "max": [
+        1.55,
+        0.6416,
+        2.2129
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        2.9398,
+        1.1905,
+        2.0215
+      ],
+      "min": [
+        -1.4685,
+        -0.5861,
+        0.13
+      ],
+      "max": [
+        1.4713,
+        0.6043,
+        2.1515
+      ]
+    }
+  },
+  "lods": {
+    "Main": {
+      "LOD0": 32612,
+      "LOD1": 16306,
+      "LOD2": 4890
+    },
+    "Detail_Small": {
+      "LOD0": 6308,
+      "LOD1": 3154,
+      "LOD2": 1172
+    }
+  },
+  "lod_totals": {
+    "LOD0": 38920,
+    "LOD1": 19460,
+    "LOD2": 6062
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_YP02_DryingRack_E_Main"
+  ],
+  "textures": [
+    "YP02_DryingRack_E_BaseColor.png",
+    "YP02_DryingRack_E_Metallic.png",
+    "YP02_DryingRack_E_MetallicSmoothness.png",
+    "YP02_DryingRack_E_Normal.png",
+    "YP02_DryingRack_E_Roughness.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_size_px_per_atlas": {
+    "Main": 2048
+  },
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_YP02_DryingRack_E_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "YP02_DryingRack_E_BaseColor.png",
+        "Normal": "YP02_DryingRack_E_Normal.png",
+        "MetallicSmoothness": "YP02_DryingRack_E_MetallicSmoothness.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "YP02_DryingRack_E_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": true,
+  "sockets_blender_xyz": {
+    "Socket_Cloth_0": [
+      -0.9,
+      0.0,
+      2.1425
+    ],
+    "Socket_Cloth_1": [
+      0.0,
+      0.0,
+      2.1425
+    ],
+    "Socket_Cloth_2": [
+      0.9,
+      0.0,
+      2.1425
+    ]
+  },
+  "sockets_fbx_reimport_xyz": {
+    "Socket_Cloth_0.001": [
+      -0.9,
+      0.0,
+      2.1425
+    ],
+    "Socket_Cloth_1.001": [
+      0.0,
+      0.0,
+      2.1425
+    ],
+    "Socket_Cloth_2.001": [
+      0.9,
+      0.0,
+      2.1425
+    ]
+  },
+  "fbx_objects": [
+    "Socket_Cloth_0.001",
+    "Socket_Cloth_1.001",
+    "Socket_Cloth_2.001",
+    "YP02_DryingRack_E.001",
+    "YP02_DryingRack_E_Collision.001",
+    "YP02_DryingRack_E_Detail_Small_LOD0.001",
+    "YP02_DryingRack_E_Detail_Small_LOD1.001",
+    "YP02_DryingRack_E_Detail_Small_LOD2.001",
+    "YP02_DryingRack_E_LOD0.001",
+    "YP02_DryingRack_E_LOD1.001",
+    "YP02_DryingRack_E_LOD2.001"
+  ],
+  "glb": "YP02_DryingRack_E_v001.glb",
+  "interface": {
+    "top_m": 2.213,
+    "span_m": 3.1,
+    "bar_centre_m": 2.115,
+    "hems_m": [
+      1.82,
+      1.52,
+      1.67
+    ]
+  },
+  "modeling_method": "procedural mesh construction (art/source/village-houses-b/yp_rack.py: bamboo poles with nodes, hemp lashings, garments as draped cloth sheets settled with the Blender cloth solver, pinned over the bar, folds from the solver); procedural shaders baked to one 2048 atlas (Main), one material",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": {
+        "p10": 516.8,
+        "median": 548.6,
+        "p90": 568.2,
+        "area_m2": 4.7
+      },
+      "inside_or_covered": {
+        "p10": 450.3,
+        "median": 517.0,
+        "p90": 545.2,
+        "area_m2": 2.6
+      },
+      "atlas_px": 2048,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": null,
+  "reference": "art/references/YP02/ (crops of A1_concept_6_homes_lane drying rack and clothes)",
+  "unity_import_verified": "see artifacts/village-houses-unity/ (local Unity batch check, not committed)",
+  "based_on": "new piece (work pack 2026-11-28 YP02); bamboo and hemp shaders from mk_mats, faded cotton shader garment_mat in yp_rack.py (built on ti_mats)"
+}

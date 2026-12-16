@@ -1,0 +1,196 @@
+{
+  "asset": "H12_Lane5",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -3.6246,
+          -2.51,
+          0.0
+        ],
+        "max": [
+          3.6246,
+          2.51,
+          6.9052
+        ],
+        "box_m": [
+          [
+            -4.0,
+            -3.0,
+            0.0
+          ],
+          [
+            4.0,
+            3.0,
+            8.0
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 0.01006
+      }
+    },
+    {
+      "check": "ridge_along_front",
+      "pass": true,
+      "detail": {
+        "ridge_top_m": [
+          6.849,
+          6.793,
+          6.852
+        ]
+      }
+    },
+    {
+      "check": "back_eave_overhang_about_1m",
+      "pass": true,
+      "detail": {
+        "back_eave_y_m": 2.468,
+        "back_wall_y_m": 1.45
+      }
+    },
+    {
+      "check": "front_door",
+      "pass": true,
+      "detail": {
+        "door_y_m": -1.375
+      }
+    },
+    {
+      "check": "lean_to_over_ground_floor",
+      "pass": true,
+      "detail": {
+        "lean_to_top_m": 2.78
+      }
+    },
+    {
+      "check": "upper_window_on_second_floor",
+      "pass": true,
+      "detail": {
+        "upper_window_y_m": -1.513
+      }
+    },
+    {
+      "check": "no_holes_in_roof",
+      "pass": true,
+      "detail": {
+        "low_points": []
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 129040,
+          "LOD1": 64520,
+          "LOD2": 18922
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.147,
+        "per_group": {
+          "Main": {
+            "LOD0": 14760,
+            "LOD1": 7380,
+            "LOD2": 2213
+          },
+          "Wood": {
+            "LOD0": 22732,
+            "LOD1": 11366,
+            "LOD2": 3408
+          },
+          "Stone": {
+            "LOD0": 41098,
+            "LOD1": 20549,
+            "LOD2": 6164
+          },
+          "Detail_Small": {
+            "LOD0": 24658,
+            "LOD1": 12329,
+            "LOD2": 3697
+          },
+          "Roof": {
+            "LOD0": 25792,
+            "LOD1": 12896,
+            "LOD2": 3440
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          7.2492,
+          5.02,
+          6.9052
+        ],
+        "blend_dims_m": [
+          7.2492,
+          5.02,
+          6.9052
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 4e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "H12_Lane5.001",
+        "H12_Lane5_Collision.001",
+        "H12_Lane5_Detail_Small_LOD0.001",
+        "H12_Lane5_Detail_Small_LOD1.001",
+        "H12_Lane5_Detail_Small_LOD2.001",
+        "H12_Lane5_LOD0.001",
+        "H12_Lane5_LOD1.001",
+        "H12_Lane5_LOD2.001",
+        "Socket_Door.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {
+        "Socket_Door.001": [
+          0.65,
+          -1.6,
+          0.3
+        ]
+      }
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": "collision mesh present"
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 18196780
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 781,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}

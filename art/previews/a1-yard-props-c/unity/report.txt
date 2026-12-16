@@ -1,0 +1,432 @@
+Unity 6000.3.28f1, pipeline URP
+PASS WT01_01_WashingStone: imported size 1.687 x 1.249 x 0.690 m matches model_info 1.6873 x 1.2485 x 0.6902 within 2 cm
+PASS WT01_01_WashingStone: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS WT01_01_WashingStone: triangles LOD0/1/2 = 32788 / 16392 / 4916 (50% / 15%), model_info 32788 / 16392 / 4916
+PASS WT01_01_WashingStone: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS WT01_01_WashingStone: 1 URP Lit materials (WT01_01_WashingStone_Main), every one with base, normal and mask maps
+PASS WT01_01_WashingStone: baked atlases WT01_01_WashingStone_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS WT01_01_WashingStone: WT01_01_WashingStone_Collision imported as a MeshCollider (12 triangles)
+PASS WT01_01_WashingStone: a ray from behind (+Z) at x = 0.0, y = 0.1 m stops on the collider at z = 0.45
+PASS WT01_02_WashingStoneDone: imported size 1.726 x 1.239 x 0.572 m matches model_info 1.7257 x 1.2393 x 0.5715 within 2 cm
+PASS WT01_02_WashingStoneDone: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS WT01_02_WashingStoneDone: triangles LOD0/1/2 = 24820 / 12408 / 3721 (50% / 15%), model_info 24820 / 12408 / 3721
+PASS WT01_02_WashingStoneDone: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS WT01_02_WashingStoneDone: 1 URP Lit materials (WT01_02_WashingStoneDone_Main), every one with base, normal and mask maps
+PASS WT01_02_WashingStoneDone: baked atlases WT01_02_WashingStoneDone_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS WT01_02_WashingStoneDone: WT01_02_WashingStoneDone_Collision imported as a MeshCollider (12 triangles)
+PASS WT01_02_WashingStoneDone: a ray from behind (+Z) at x = 0.0, y = 0.1 m stops on the collider at z = 0.45
+PASS YP01_01_VegBed: imported size 2.117 x 3.113 x 0.264 m matches model_info 2.1165 x 3.1129 x 0.2638 within 2 cm
+PASS YP01_01_VegBed: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP01_01_VegBed: triangles LOD0/1/2 = 10764 / 5381 / 1613 (50% / 15%), model_info 10764 / 5381 / 1613
+PASS YP01_01_VegBed: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP01_01_VegBed: 1 URP Lit materials (YP01_01_VegBed_Main), every one with base, normal and mask maps
+PASS YP01_01_VegBed: baked atlases YP01_01_VegBed_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP01_01_VegBed: YP01_01_VegBed_Collision imported as a MeshCollider (12 triangles)
+PASS YP01_01_VegBed: a ray from behind (+Z) at x = 0.0, y = 0.1 m stops on the collider at z = 1.44
+PASS YP01_02_RowCabbage: imported size 0.641 x 2.886 x 0.570 m matches model_info 0.6405 x 2.8858 x 0.5698 within 2 cm
+PASS YP01_02_RowCabbage: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP01_02_RowCabbage: triangles LOD0/1/2 = 18184 / 9092 / 2726 (50% / 15%), model_info 18184 / 9092 / 2726
+PASS YP01_02_RowCabbage: objects per LOD 1 / 1 / 1 (model_info 1 / 1 / 1)
+PASS YP01_02_RowCabbage: 1 URP Lit materials (YP01_02_RowCabbage_Main), every one with base, normal and mask maps
+PASS YP01_02_RowCabbage: baked atlases YP01_02_RowCabbage_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP01_02_RowCabbage: no collision mesh (model_info collision = false)
+PASS YP01_03_RowScallion: imported size 0.500 x 2.800 x 0.757 m matches model_info 0.5 x 2.8 x 0.7573 within 2 cm
+PASS YP01_03_RowScallion: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP01_03_RowScallion: triangles LOD0/1/2 = 9944 / 4972 / 1490 (50% / 15%), model_info 9944 / 4972 / 1490
+PASS YP01_03_RowScallion: objects per LOD 1 / 1 / 1 (model_info 1 / 1 / 1)
+PASS YP01_03_RowScallion: 1 URP Lit materials (YP01_03_RowScallion_Main), every one with base, normal and mask maps
+PASS YP01_03_RowScallion: baked atlases YP01_03_RowScallion_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP01_03_RowScallion: no collision mesh (model_info collision = false)
+PASS YP01_04_RowBeanTrellis: imported size 0.940 x 2.840 x 1.373 m matches model_info 0.94 x 2.8402 x 1.3727 within 2 cm
+PASS YP01_04_RowBeanTrellis: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP01_04_RowBeanTrellis: triangles LOD0/1/2 = 53540 / 26770 / 8026 (50% / 15%), model_info 53540 / 26770 / 8026
+PASS YP01_04_RowBeanTrellis: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP01_04_RowBeanTrellis: 1 URP Lit materials (YP01_04_RowBeanTrellis_Main), every one with base, normal and mask maps
+PASS YP01_04_RowBeanTrellis: baked atlases YP01_04_RowBeanTrellis_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP01_04_RowBeanTrellis: YP01_04_RowBeanTrellis_Collision imported as a MeshCollider (12 triangles)
+PASS YP01_04_RowBeanTrellis: a ray from behind (+Z) at x = 0.0, y = 0.1 m stops on the collider at z = 1.45
+PASS YP01_05_RowCabbageYoung: imported size 0.500 x 2.800 x 0.298 m matches model_info 0.5 x 2.8 x 0.2983 within 2 cm
+PASS YP01_05_RowCabbageYoung: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP01_05_RowCabbageYoung: triangles LOD0/1/2 = 6296 / 3148 / 944 (50% / 15%), model_info 6296 / 3148 / 944
+PASS YP01_05_RowCabbageYoung: objects per LOD 1 / 1 / 1 (model_info 1 / 1 / 1)
+PASS YP01_05_RowCabbageYoung: 1 URP Lit materials (YP01_05_RowCabbageYoung_Main), every one with base, normal and mask maps
+PASS YP01_05_RowCabbageYoung: baked atlases YP01_05_RowCabbageYoung_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP01_05_RowCabbageYoung: no collision mesh (model_info collision = false)
+PASS YP01_06_RowCabbageCut: imported size 0.538 x 2.800 x 0.554 m matches model_info 0.5377 x 2.8 x 0.554 within 2 cm
+PASS YP01_06_RowCabbageCut: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP01_06_RowCabbageCut: triangles LOD0/1/2 = 10766 / 5382 / 1614 (50% / 15%), model_info 10766 / 5382 / 1614
+PASS YP01_06_RowCabbageCut: objects per LOD 1 / 1 / 1 (model_info 1 / 1 / 1)
+PASS YP01_06_RowCabbageCut: 1 URP Lit materials (YP01_06_RowCabbageCut_Main), every one with base, normal and mask maps
+PASS YP01_06_RowCabbageCut: baked atlases YP01_06_RowCabbageCut_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP01_06_RowCabbageCut: no collision mesh (model_info collision = false)
+PASS YP01_07_RowTrellisSprouts: imported size 0.803 x 2.840 x 1.362 m matches model_info 0.803 x 2.8402 x 1.362 within 2 cm
+PASS YP01_07_RowTrellisSprouts: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP01_07_RowTrellisSprouts: triangles LOD0/1/2 = 18900 / 9450 / 2832 (50% / 15%), model_info 18900 / 9450 / 2832
+PASS YP01_07_RowTrellisSprouts: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP01_07_RowTrellisSprouts: 1 URP Lit materials (YP01_07_RowTrellisSprouts_Main), every one with base, normal and mask maps
+PASS YP01_07_RowTrellisSprouts: baked atlases YP01_07_RowTrellisSprouts_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP01_07_RowTrellisSprouts: YP01_07_RowTrellisSprouts_Collision imported as a MeshCollider (12 triangles)
+PASS YP01_07_RowTrellisSprouts: a ray from behind (+Z) at x = 0.0, y = 0.1 m stops on the collider at z = 1.45
+PASS YP01_08_VegPlot: imported size 2.099 x 3.093 x 1.364 m matches model_info 2.0988 x 3.0925 x 1.3642 within 2 cm
+PASS YP01_08_VegPlot: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP01_08_VegPlot: triangles LOD0/1/2 = 91074 / 45537 / 13659 (50% / 15%), model_info 91074 / 45537 / 13659
+PASS YP01_08_VegPlot: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP01_08_VegPlot: 1 URP Lit materials (YP01_08_VegPlot_Main), every one with base, normal and mask maps
+PASS YP01_08_VegPlot: baked atlases YP01_08_VegPlot_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP01_08_VegPlot: YP01_08_VegPlot_Collision imported as a MeshCollider (24 triangles)
+PASS YP01_08_VegPlot: a ray from behind (+Z) at x = 0.0, y = 0.1 m stops on the collider at z = 1.44
+PASS YP04_01_MortarPestle: imported size 0.865 x 0.641 x 1.072 m matches model_info 0.865 x 0.6406 x 1.0719 within 2 cm
+PASS YP04_01_MortarPestle: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP04_01_MortarPestle: triangles LOD0/1/2 = 12095 / 6046 / 1812 (50% / 15%), model_info 12095 / 6046 / 1812
+PASS YP04_01_MortarPestle: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP04_01_MortarPestle: 1 URP Lit materials (YP04_01_MortarPestle_Main), every one with base, normal and mask maps
+PASS YP04_01_MortarPestle: baked atlases YP04_01_MortarPestle_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP04_01_MortarPestle: YP04_01_MortarPestle_Collision imported as a MeshCollider (36 triangles)
+PASS YP04_01_MortarPestle: a ray from behind (+Z) at x = 0.0, y = 0.1 m stops on the collider at z = 0.28
+PASS YP04_02_MortarRice: imported size 0.633 x 0.636 x 1.162 m matches model_info 0.6328 x 0.6358 x 1.1619 within 2 cm
+PASS YP04_02_MortarRice: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP04_02_MortarRice: triangles LOD0/1/2 = 12402 / 6199 / 1858 (50% / 15%), model_info 12402 / 6199 / 1858
+PASS YP04_02_MortarRice: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP04_02_MortarRice: 1 URP Lit materials (YP04_02_MortarRice_Main), every one with base, normal and mask maps
+PASS YP04_02_MortarRice: baked atlases YP04_02_MortarRice_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP04_02_MortarRice: YP04_02_MortarRice_Collision imported as a MeshCollider (36 triangles)
+PASS YP04_02_MortarRice: a ray from behind (+Z) at x = 0.0, y = 0.1 m stops on the collider at z = 0.28
+PASS YP04_03_MortarOld: imported size 0.633 x 0.638 x 0.502 m matches model_info 0.6328 x 0.638 x 0.5024 within 2 cm
+PASS YP04_03_MortarOld: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP04_03_MortarOld: triangles LOD0/1/2 = 9232 / 4615 / 1382 (50% / 15%), model_info 9232 / 4615 / 1382
+PASS YP04_03_MortarOld: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP04_03_MortarOld: 1 URP Lit materials (YP04_03_MortarOld_Main), every one with base, normal and mask maps
+PASS YP04_03_MortarOld: baked atlases YP04_03_MortarOld_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP04_03_MortarOld: YP04_03_MortarOld_Collision imported as a MeshCollider (36 triangles)
+PASS YP04_03_MortarOld: a ray from behind (+Z) at x = 0.0, y = 0.1 m stops on the collider at z = 0.28
+PASS YP04_04_MortarLarge: imported size 0.990 x 0.750 x 1.366 m matches model_info 0.9899 x 0.7504 x 1.3664 within 2 cm
+PASS YP04_04_MortarLarge: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP04_04_MortarLarge: triangles LOD0/1/2 = 12342 / 6169 / 1849 (50% / 15%), model_info 12342 / 6169 / 1849
+PASS YP04_04_MortarLarge: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP04_04_MortarLarge: 1 URP Lit materials (YP04_04_MortarLarge_Main), every one with base, normal and mask maps
+PASS YP04_04_MortarLarge: baked atlases YP04_04_MortarLarge_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP04_04_MortarLarge: YP04_04_MortarLarge_Collision imported as a MeshCollider (36 triangles)
+PASS YP04_04_MortarLarge: a ray from behind (+Z) at x = 0.0, y = 0.1 m stops on the collider at z = 0.33
+PASS YP05_01_BenchLong: imported size 1.801 x 0.390 x 0.488 m matches model_info 1.8013 x 0.3903 x 0.4879 within 2 cm
+PASS YP05_01_BenchLong: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP05_01_BenchLong: triangles LOD0/1/2 = 21396 / 10698 / 3208 (50% / 15%), model_info 21396 / 10698 / 3208
+PASS YP05_01_BenchLong: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP05_01_BenchLong: 1 URP Lit materials (YP05_01_BenchLong_Main), every one with base, normal and mask maps
+PASS YP05_01_BenchLong: baked atlases YP05_01_BenchLong_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP05_01_BenchLong: YP05_01_BenchLong_Collision imported as a MeshCollider (36 triangles)
+PASS YP05_01_BenchLong: a ray from behind (+Z) at x = 0.0, y = 0.4 m stops on the collider at z = 0.17
+PASS YP05_02_BenchShort: imported size 1.202 x 0.358 x 0.488 m matches model_info 1.2024 x 0.358 x 0.488 within 2 cm
+PASS YP05_02_BenchShort: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP05_02_BenchShort: triangles LOD0/1/2 = 16592 / 8295 / 2488 (50% / 15%), model_info 16592 / 8295 / 2488
+PASS YP05_02_BenchShort: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP05_02_BenchShort: 1 URP Lit materials (YP05_02_BenchShort_Main), every one with base, normal and mask maps
+PASS YP05_02_BenchShort: baked atlases YP05_02_BenchShort_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP05_02_BenchShort: YP05_02_BenchShort_Collision imported as a MeshCollider (36 triangles)
+PASS YP05_02_BenchShort: a ray from behind (+Z) at x = 0.0, y = 0.4 m stops on the collider at z = 0.15
+PASS YP05_03_BenchLongOld: imported size 1.802 x 0.425 x 0.488 m matches model_info 1.8019 x 0.4253 x 0.4879 within 2 cm
+PASS YP05_03_BenchLongOld: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP05_03_BenchLongOld: triangles LOD0/1/2 = 21718 / 10859 / 3257 (50% / 15%), model_info 21718 / 10859 / 3257
+PASS YP05_03_BenchLongOld: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP05_03_BenchLongOld: 1 URP Lit materials (YP05_03_BenchLongOld_Main), every one with base, normal and mask maps
+PASS YP05_03_BenchLongOld: baked atlases YP05_03_BenchLongOld_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP05_03_BenchLongOld: YP05_03_BenchLongOld_Collision imported as a MeshCollider (36 triangles)
+PASS YP05_03_BenchLongOld: a ray from behind (+Z) at x = 0.0, y = 0.4 m stops on the collider at z = 0.17
+PASS YP05_04_BenchShortOld: imported size 1.205 x 0.384 x 0.488 m matches model_info 1.2053 x 0.3841 x 0.4877 within 2 cm
+PASS YP05_04_BenchShortOld: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP05_04_BenchShortOld: triangles LOD0/1/2 = 16896 / 8447 / 2534 (50% / 15%), model_info 16896 / 8447 / 2534
+PASS YP05_04_BenchShortOld: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP05_04_BenchShortOld: 1 URP Lit materials (YP05_04_BenchShortOld_Main), every one with base, normal and mask maps
+PASS YP05_04_BenchShortOld: baked atlases YP05_04_BenchShortOld_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP05_04_BenchShortOld: YP05_04_BenchShortOld_Collision imported as a MeshCollider (36 triangles)
+PASS YP05_04_BenchShortOld: a ray from behind (+Z) at x = 0.0, y = 0.4 m stops on the collider at z = 0.15
+PASS YP05_05_BenchLongMended: imported size 1.801 x 0.392 x 0.488 m matches model_info 1.8012 x 0.3918 x 0.4879 within 2 cm
+PASS YP05_05_BenchLongMended: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP05_05_BenchLongMended: triangles LOD0/1/2 = 22912 / 11455 / 3436 (50% / 15%), model_info 22912 / 11455 / 3436
+PASS YP05_05_BenchLongMended: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP05_05_BenchLongMended: 1 URP Lit materials (YP05_05_BenchLongMended_Main), every one with base, normal and mask maps
+PASS YP05_05_BenchLongMended: baked atlases YP05_05_BenchLongMended_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP05_05_BenchLongMended: YP05_05_BenchLongMended_Collision imported as a MeshCollider (36 triangles)
+PASS YP05_05_BenchLongMended: a ray from behind (+Z) at x = 0.0, y = 0.4 m stops on the collider at z = 0.17
+PASS YP05_06_BenchShortMended: imported size 1.214 x 0.368 x 0.488 m matches model_info 1.2135 x 0.3678 x 0.4878 within 2 cm
+PASS YP05_06_BenchShortMended: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP05_06_BenchShortMended: triangles LOD0/1/2 = 17294 / 8647 / 2593 (50% / 15%), model_info 17294 / 8647 / 2593
+PASS YP05_06_BenchShortMended: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP05_06_BenchShortMended: 1 URP Lit materials (YP05_06_BenchShortMended_Main), every one with base, normal and mask maps
+PASS YP05_06_BenchShortMended: baked atlases YP05_06_BenchShortMended_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP05_06_BenchShortMended: YP05_06_BenchShortMended_Collision imported as a MeshCollider (36 triangles)
+PASS YP05_06_BenchShortMended: a ray from behind (+Z) at x = 0.0, y = 0.4 m stops on the collider at z = 0.15
+PASS YP05_07_BenchLongChilli: imported size 1.802 x 0.430 x 0.493 m matches model_info 1.8021 x 0.43 x 0.493 within 2 cm
+PASS YP05_07_BenchLongChilli: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP05_07_BenchLongChilli: triangles LOD0/1/2 = 24276 / 12138 / 3639 (50% / 15%), model_info 24276 / 12138 / 3639
+PASS YP05_07_BenchLongChilli: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP05_07_BenchLongChilli: 1 URP Lit materials (YP05_07_BenchLongChilli_Main), every one with base, normal and mask maps
+PASS YP05_07_BenchLongChilli: baked atlases YP05_07_BenchLongChilli_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP05_07_BenchLongChilli: YP05_07_BenchLongChilli_Collision imported as a MeshCollider (36 triangles)
+PASS YP05_07_BenchLongChilli: a ray from behind (+Z) at x = 0.0, y = 0.4 m stops on the collider at z = 0.17
+PASS YP05_08_BenchShortBasket: imported size 1.221 x 0.421 x 0.764 m matches model_info 1.2213 x 0.4208 x 0.7637 within 2 cm
+PASS YP05_08_BenchShortBasket: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP05_08_BenchShortBasket: triangles LOD0/1/2 = 21928 / 10963 / 3288 (50% / 15%), model_info 21928 / 10963 / 3288
+PASS YP05_08_BenchShortBasket: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP05_08_BenchShortBasket: 1 URP Lit materials (YP05_08_BenchShortBasket_Main), every one with base, normal and mask maps
+PASS YP05_08_BenchShortBasket: baked atlases YP05_08_BenchShortBasket_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP05_08_BenchShortBasket: YP05_08_BenchShortBasket_Collision imported as a MeshCollider (36 triangles)
+PASS YP05_08_BenchShortBasket: a ray from behind (+Z) at x = 0.0, y = 0.4 m stops on the collider at z = 0.15
+PASS YP05_09_BenchLongHat: imported size 1.802 x 0.440 x 0.574 m matches model_info 1.8022 x 0.44 x 0.574 within 2 cm
+PASS YP05_09_BenchLongHat: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP05_09_BenchLongHat: triangles LOD0/1/2 = 22882 / 11441 / 3430 (50% / 15%), model_info 22882 / 11441 / 3430
+PASS YP05_09_BenchLongHat: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP05_09_BenchLongHat: 1 URP Lit materials (YP05_09_BenchLongHat_Main), every one with base, normal and mask maps
+PASS YP05_09_BenchLongHat: baked atlases YP05_09_BenchLongHat_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP05_09_BenchLongHat: YP05_09_BenchLongHat_Collision imported as a MeshCollider (36 triangles)
+PASS YP05_09_BenchLongHat: a ray from behind (+Z) at x = 0.0, y = 0.4 m stops on the collider at z = 0.17
+PASS YP05_10_BenchLongTwoPlank: imported size 1.784 x 0.394 x 0.488 m matches model_info 1.7837 x 0.3943 x 0.4878 within 2 cm
+PASS YP05_10_BenchLongTwoPlank: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP05_10_BenchLongTwoPlank: triangles LOD0/1/2 = 23780 / 11889 / 3565 (50% / 15%), model_info 23780 / 11889 / 3565
+PASS YP05_10_BenchLongTwoPlank: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP05_10_BenchLongTwoPlank: 1 URP Lit materials (YP05_10_BenchLongTwoPlank_Main), every one with base, normal and mask maps
+PASS YP05_10_BenchLongTwoPlank: baked atlases YP05_10_BenchLongTwoPlank_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP05_10_BenchLongTwoPlank: YP05_10_BenchLongTwoPlank_Collision imported as a MeshCollider (36 triangles)
+PASS YP05_10_BenchLongTwoPlank: a ray from behind (+Z) at x = 0.0, y = 0.4 m stops on the collider at z = 0.17
+PASS YP06_01_MatFlat: imported size 2.087 x 3.078 x 0.054 m matches model_info 2.0868 x 3.0779 x 0.0541 within 2 cm
+PASS YP06_01_MatFlat: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP06_01_MatFlat: triangles LOD0/1/2 = 15168 / 7584 / 2274 (50% / 15%), model_info 15168 / 7584 / 2274
+PASS YP06_01_MatFlat: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP06_01_MatFlat: 1 URP Lit materials (YP06_01_MatFlat_Main), every one with base, normal and mask maps
+PASS YP06_01_MatFlat: baked atlases YP06_01_MatFlat_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP06_01_MatFlat: no collision mesh (model_info collision = false)
+PASS YP06_02_MatRice: imported size 2.085 x 3.070 x 0.054 m matches model_info 2.0844 x 3.07 x 0.054 within 2 cm
+PASS YP06_02_MatRice: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP06_02_MatRice: triangles LOD0/1/2 = 28690 / 14344 / 4302 (50% / 15%), model_info 28690 / 14344 / 4302
+PASS YP06_02_MatRice: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP06_02_MatRice: 1 URP Lit materials (YP06_02_MatRice_Main), every one with base, normal and mask maps
+PASS YP06_02_MatRice: baked atlases YP06_02_MatRice_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP06_02_MatRice: no collision mesh (model_info collision = false)
+PASS YP06_03_MatChilli: imported size 2.098 x 3.072 x 0.054 m matches model_info 2.0978 x 3.0723 x 0.0541 within 2 cm
+PASS YP06_03_MatChilli: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP06_03_MatChilli: triangles LOD0/1/2 = 29688 / 14844 / 4452 (50% / 15%), model_info 29688 / 14844 / 4452
+PASS YP06_03_MatChilli: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP06_03_MatChilli: 1 URP Lit materials (YP06_03_MatChilli_Main), every one with base, normal and mask maps
+PASS YP06_03_MatChilli: baked atlases YP06_03_MatChilli_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP06_03_MatChilli: no collision mesh (model_info collision = false)
+PASS YP06_04_MatBeans: imported size 2.084 x 3.081 x 0.054 m matches model_info 2.0842 x 3.0808 x 0.0541 within 2 cm
+PASS YP06_04_MatBeans: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP06_04_MatBeans: triangles LOD0/1/2 = 24764 / 12382 / 3713 (50% / 15%), model_info 24764 / 12382 / 3713
+PASS YP06_04_MatBeans: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP06_04_MatBeans: 1 URP Lit materials (YP06_04_MatBeans_Main), every one with base, normal and mask maps
+PASS YP06_04_MatBeans: baked atlases YP06_04_MatBeans_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP06_04_MatBeans: no collision mesh (model_info collision = false)
+PASS YP06_05_MatRolled: imported size 2.009 x 0.317 x 0.257 m matches model_info 2.0086 x 0.3173 x 0.2574 within 2 cm
+PASS YP06_05_MatRolled: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP06_05_MatRolled: triangles LOD0/1/2 = 16098 / 8048 / 2412 (50% / 15%), model_info 16098 / 8048 / 2412
+PASS YP06_05_MatRolled: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP06_05_MatRolled: 1 URP Lit materials (YP06_05_MatRolled_Main), every one with base, normal and mask maps
+PASS YP06_05_MatRolled: baked atlases YP06_05_MatRolled_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP06_05_MatRolled: YP06_05_MatRolled_Collision imported as a MeshCollider (12 triangles)
+PASS YP06_05_MatRolled: a ray from behind (+Z) at x = 0.0, y = 0.1 m stops on the collider at z = 0.12
+PASS YP06_06_MatRolledUpright: imported size 0.318 x 0.257 x 2.009 m matches model_info 0.3183 x 0.2574 x 2.0086 within 2 cm
+PASS YP06_06_MatRolledUpright: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP06_06_MatRolledUpright: triangles LOD0/1/2 = 16098 / 8048 / 2412 (50% / 15%), model_info 16098 / 8048 / 2412
+PASS YP06_06_MatRolledUpright: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP06_06_MatRolledUpright: 1 URP Lit materials (YP06_06_MatRolledUpright_Main), every one with base, normal and mask maps
+PASS YP06_06_MatRolledUpright: baked atlases YP06_06_MatRolledUpright_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP06_06_MatRolledUpright: YP06_06_MatRolledUpright_Collision imported as a MeshCollider (36 triangles)
+PASS YP06_06_MatRolledUpright: a ray from behind (+Z) at x = 0.0, y = 0.1 m stops on the collider at z = 0.11
+PASS YP07_01_PotScallion: imported size 0.389 x 0.361 x 0.533 m matches model_info 0.3886 x 0.3606 x 0.533 within 2 cm
+PASS YP07_01_PotScallion: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP07_01_PotScallion: triangles LOD0/1/2 = 5492 / 2746 / 822 (50% / 15%), model_info 5492 / 2746 / 822
+PASS YP07_01_PotScallion: objects per LOD 1 / 1 / 1 (model_info 1 / 1 / 1)
+PASS YP07_01_PotScallion: 1 URP Lit materials (YP07_01_PotScallion_Main), every one with base, normal and mask maps
+PASS YP07_01_PotScallion: baked atlases YP07_01_PotScallion_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP07_01_PotScallion: no collision mesh (model_info collision = false)
+PASS YP07_02_GlazedPerilla: imported size 0.510 x 0.496 x 0.653 m matches model_info 0.5101 x 0.4959 x 0.6527 within 2 cm
+PASS YP07_02_GlazedPerilla: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP07_02_GlazedPerilla: triangles LOD0/1/2 = 16238 / 8118 / 2462 (50% / 15%), model_info 16238 / 8118 / 2462
+PASS YP07_02_GlazedPerilla: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP07_02_GlazedPerilla: 1 URP Lit materials (YP07_02_GlazedPerilla_Main), every one with base, normal and mask maps
+PASS YP07_02_GlazedPerilla: baked atlases YP07_02_GlazedPerilla_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP07_02_GlazedPerilla: no collision mesh (model_info collision = false)
+PASS YP07_03_BoxFlowers: imported size 0.600 x 0.327 x 0.586 m matches model_info 0.6004 x 0.3272 x 0.5856 within 2 cm
+PASS YP07_03_BoxFlowers: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP07_03_BoxFlowers: triangles LOD0/1/2 = 52214 / 26106 / 7854 (50% / 15%), model_info 52214 / 26106 / 7854
+PASS YP07_03_BoxFlowers: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP07_03_BoxFlowers: 1 URP Lit materials (YP07_03_BoxFlowers_Main), every one with base, normal and mask maps
+PASS YP07_03_BoxFlowers: baked atlases YP07_03_BoxFlowers_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP07_03_BoxFlowers: no collision mesh (model_info collision = false)
+PASS YP07_04_PotScallionSmall: imported size 0.308 x 0.278 x 0.400 m matches model_info 0.3079 x 0.2785 x 0.3995 within 2 cm
+PASS YP07_04_PotScallionSmall: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP07_04_PotScallionSmall: triangles LOD0/1/2 = 4532 / 2266 / 679 (50% / 15%), model_info 4532 / 2266 / 679
+PASS YP07_04_PotScallionSmall: objects per LOD 1 / 1 / 1 (model_info 1 / 1 / 1)
+PASS YP07_04_PotScallionSmall: 1 URP Lit materials (YP07_04_PotScallionSmall_Main), every one with base, normal and mask maps
+PASS YP07_04_PotScallionSmall: baked atlases YP07_04_PotScallionSmall_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP07_04_PotScallionSmall: no collision mesh (model_info collision = false)
+PASS YP07_05_PotMint: imported size 0.364 x 0.362 x 0.494 m matches model_info 0.364 x 0.3621 x 0.4938 within 2 cm
+PASS YP07_05_PotMint: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP07_05_PotMint: triangles LOD0/1/2 = 11344 / 5672 / 1700 (50% / 15%), model_info 11344 / 5672 / 1700
+PASS YP07_05_PotMint: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP07_05_PotMint: 1 URP Lit materials (YP07_05_PotMint_Main), every one with base, normal and mask maps
+PASS YP07_05_PotMint: baked atlases YP07_05_PotMint_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP07_05_PotMint: no collision mesh (model_info collision = false)
+PASS YP07_06_PotFlowers: imported size 0.265 x 0.248 x 0.335 m matches model_info 0.2647 x 0.2482 x 0.335 within 2 cm
+PASS YP07_06_PotFlowers: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP07_06_PotFlowers: triangles LOD0/1/2 = 8178 / 4088 / 1224 (50% / 15%), model_info 8178 / 4088 / 1224
+PASS YP07_06_PotFlowers: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP07_06_PotFlowers: 1 URP Lit materials (YP07_06_PotFlowers_Main), every one with base, normal and mask maps
+PASS YP07_06_PotFlowers: baked atlases YP07_06_PotFlowers_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP07_06_PotFlowers: no collision mesh (model_info collision = false)
+PASS YP07_07_GlazedFlowers: imported size 0.352 x 0.350 x 0.384 m matches model_info 0.3522 x 0.3496 x 0.3836 within 2 cm
+PASS YP07_07_GlazedFlowers: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP07_07_GlazedFlowers: triangles LOD0/1/2 = 9716 / 4858 / 1456 (50% / 15%), model_info 9716 / 4858 / 1456
+PASS YP07_07_GlazedFlowers: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP07_07_GlazedFlowers: 1 URP Lit materials (YP07_07_GlazedFlowers_Main), every one with base, normal and mask maps
+PASS YP07_07_GlazedFlowers: baked atlases YP07_07_GlazedFlowers_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP07_07_GlazedFlowers: no collision mesh (model_info collision = false)
+PASS YP07_08_BoxScallion: imported size 0.600 x 0.258 x 0.455 m matches model_info 0.6005 x 0.2577 x 0.4554 within 2 cm
+PASS YP07_08_BoxScallion: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP07_08_BoxScallion: triangles LOD0/1/2 = 4956 / 2478 / 740 (50% / 15%), model_info 4956 / 2478 / 740
+PASS YP07_08_BoxScallion: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP07_08_BoxScallion: 1 URP Lit materials (YP07_08_BoxScallion_Main), every one with base, normal and mask maps
+PASS YP07_08_BoxScallion: baked atlases YP07_08_BoxScallion_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP07_08_BoxScallion: no collision mesh (model_info collision = false)
+PASS YP07_09_BoxHerbs: imported size 0.601 x 0.234 x 0.453 m matches model_info 0.6006 x 0.2335 x 0.4533 within 2 cm
+PASS YP07_09_BoxHerbs: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP07_09_BoxHerbs: triangles LOD0/1/2 = 16180 / 8089 / 2426 (50% / 15%), model_info 16180 / 8089 / 2426
+PASS YP07_09_BoxHerbs: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP07_09_BoxHerbs: 1 URP Lit materials (YP07_09_BoxHerbs_Main), every one with base, normal and mask maps
+PASS YP07_09_BoxHerbs: baked atlases YP07_09_BoxHerbs_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP07_09_BoxHerbs: no collision mesh (model_info collision = false)
+PASS YP07_10_TubPerilla: imported size 0.462 x 0.440 x 0.585 m matches model_info 0.4617 x 0.4403 x 0.5853 within 2 cm
+PASS YP07_10_TubPerilla: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP07_10_TubPerilla: triangles LOD0/1/2 = 18994 / 9496 / 2848 (50% / 15%), model_info 18994 / 9496 / 2848
+PASS YP07_10_TubPerilla: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP07_10_TubPerilla: 1 URP Lit materials (YP07_10_TubPerilla_Main), every one with base, normal and mask maps
+PASS YP07_10_TubPerilla: baked atlases YP07_10_TubPerilla_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP07_10_TubPerilla: no collision mesh (model_info collision = false)
+PASS YP07_11_TubFlowers: imported size 0.342 x 0.343 x 0.342 m matches model_info 0.3423 x 0.3429 x 0.3422 within 2 cm
+PASS YP07_11_TubFlowers: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP07_11_TubFlowers: triangles LOD0/1/2 = 13970 / 6984 / 2093 (50% / 15%), model_info 13970 / 6984 / 2093
+PASS YP07_11_TubFlowers: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP07_11_TubFlowers: 1 URP Lit materials (YP07_11_TubFlowers_Main), every one with base, normal and mask maps
+PASS YP07_11_TubFlowers: baked atlases YP07_11_TubFlowers_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP07_11_TubFlowers: no collision mesh (model_info collision = false)
+PASS YP07_12_PotEmpty: imported size 0.337 x 0.340 x 0.337 m matches model_info 0.3373 x 0.3399 x 0.337 within 2 cm
+PASS YP07_12_PotEmpty: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP07_12_PotEmpty: triangles LOD0/1/2 = 3438 / 1719 / 515 (50% / 15%), model_info 3438 / 1719 / 515
+PASS YP07_12_PotEmpty: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP07_12_PotEmpty: 1 URP Lit materials (YP07_12_PotEmpty_Main), every one with base, normal and mask maps
+PASS YP07_12_PotEmpty: baked atlases YP07_12_PotEmpty_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP07_12_PotEmpty: no collision mesh (model_info collision = false)
+PASS YP07_13_PotFallen: imported size 0.284 x 0.444 x 0.290 m matches model_info 0.2837 x 0.4437 x 0.2897 within 2 cm
+PASS YP07_13_PotFallen: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP07_13_PotFallen: triangles LOD0/1/2 = 3376 / 1687 / 506 (50% / 15%), model_info 3376 / 1687 / 506
+PASS YP07_13_PotFallen: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP07_13_PotFallen: 1 URP Lit materials (YP07_13_PotFallen_Main), every one with base, normal and mask maps
+PASS YP07_13_PotFallen: baked atlases YP07_13_PotFallen_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP07_13_PotFallen: no collision mesh (model_info collision = false)
+PASS YP07_14_SillTrio: imported size 0.993 x 0.314 x 0.399 m matches model_info 0.9929 x 0.3135 x 0.399 within 2 cm
+PASS YP07_14_SillTrio: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP07_14_SillTrio: triangles LOD0/1/2 = 51530 / 25763 / 7728 (50% / 15%), model_info 51530 / 25763 / 7728
+PASS YP07_14_SillTrio: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP07_14_SillTrio: 1 URP Lit materials (YP07_14_SillTrio_Main), every one with base, normal and mask maps
+PASS YP07_14_SillTrio: baked atlases YP07_14_SillTrio_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP07_14_SillTrio: no collision mesh (model_info collision = false)
+PASS YP07_15_GlazedScallion: imported size 0.434 x 0.414 x 0.547 m matches model_info 0.4345 x 0.4145 x 0.5468 within 2 cm
+PASS YP07_15_GlazedScallion: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP07_15_GlazedScallion: triangles LOD0/1/2 = 5652 / 2826 / 846 (50% / 15%), model_info 5652 / 2826 / 846
+PASS YP07_15_GlazedScallion: objects per LOD 1 / 1 / 1 (model_info 1 / 1 / 1)
+PASS YP07_15_GlazedScallion: 1 URP Lit materials (YP07_15_GlazedScallion_Main), every one with base, normal and mask maps
+PASS YP07_15_GlazedScallion: baked atlases YP07_15_GlazedScallion_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP07_15_GlazedScallion: no collision mesh (model_info collision = false)
+PASS YP17_01_GourdDipper: imported size 0.330 x 0.154 x 0.103 m matches model_info 0.3299 x 0.1535 x 0.1034 within 2 cm
+PASS YP17_01_GourdDipper: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP17_01_GourdDipper: triangles LOD0/1/2 = 12456 / 6228 / 1868 (50% / 15%), model_info 12456 / 6228 / 1868
+PASS YP17_01_GourdDipper: objects per LOD 1 / 1 / 1 (model_info 1 / 1 / 1)
+PASS YP17_01_GourdDipper: 1 URP Lit materials (YP17_01_GourdDipper_Main), every one with base, normal and mask maps
+PASS YP17_01_GourdDipper: baked atlases YP17_01_GourdDipper_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP17_01_GourdDipper: no collision mesh (model_info collision = false)
+PASS YP17_02_BambooLadle: imported size 0.452 x 0.100 x 0.140 m matches model_info 0.4518 x 0.1 x 0.1397 within 2 cm
+PASS YP17_02_BambooLadle: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP17_02_BambooLadle: triangles LOD0/1/2 = 956 / 478 / 142 (50% / 15%), model_info 956 / 478 / 142
+PASS YP17_02_BambooLadle: objects per LOD 1 / 1 / 1 (model_info 1 / 1 / 1)
+PASS YP17_02_BambooLadle: 1 URP Lit materials (YP17_02_BambooLadle_Main), every one with base, normal and mask maps
+PASS YP17_02_BambooLadle: baked atlases YP17_02_BambooLadle_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP17_02_BambooLadle: no collision mesh (model_info collision = false)
+PASS YP17_03_BasinLarge: imported size 0.601 x 0.601 x 0.313 m matches model_info 0.6014 x 0.6014 x 0.3129 within 2 cm
+PASS YP17_03_BasinLarge: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP17_03_BasinLarge: triangles LOD0/1/2 = 10378 / 5189 / 1555 (50% / 15%), model_info 10378 / 5189 / 1555
+PASS YP17_03_BasinLarge: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP17_03_BasinLarge: 1 URP Lit materials (YP17_03_BasinLarge_Main), every one with base, normal and mask maps
+PASS YP17_03_BasinLarge: baked atlases YP17_03_BasinLarge_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP17_03_BasinLarge: YP17_03_BasinLarge_Collision imported as a MeshCollider (44 triangles)
+PASS YP17_03_BasinLarge: a ray from behind (+Z) at x = 0.0, y = 0.1 m stops on the collider at z = 0.30
+PASS YP17_04_BasinSmall: imported size 0.324 x 0.324 x 0.203 m matches model_info 0.3245 x 0.3245 x 0.2025 within 2 cm
+PASS YP17_04_BasinSmall: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP17_04_BasinSmall: triangles LOD0/1/2 = 6446 / 3222 / 965 (50% / 15%), model_info 6446 / 3222 / 965
+PASS YP17_04_BasinSmall: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP17_04_BasinSmall: 1 URP Lit materials (YP17_04_BasinSmall_Main), every one with base, normal and mask maps
+PASS YP17_04_BasinSmall: baked atlases YP17_04_BasinSmall_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP17_04_BasinSmall: YP17_04_BasinSmall_Collision imported as a MeshCollider (44 triangles)
+PASS YP17_04_BasinSmall: a ray from behind (+Z) at x = 0.0, y = 0.1 m stops on the collider at z = 0.16
+PASS YP17_05_BasinSet: imported size 0.886 x 0.651 x 0.507 m matches model_info 0.8859 x 0.6507 x 0.507 within 2 cm
+PASS YP17_05_BasinSet: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP17_05_BasinSet: triangles LOD0/1/2 = 27618 / 13808 / 4142 (50% / 15%), model_info 27618 / 13808 / 4142
+PASS YP17_05_BasinSet: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP17_05_BasinSet: 1 URP Lit materials (YP17_05_BasinSet_Main), every one with base, normal and mask maps
+PASS YP17_05_BasinSet: baked atlases YP17_05_BasinSet_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP17_05_BasinSet: YP17_05_BasinSet_Collision imported as a MeshCollider (44 triangles)
+PASS YP17_05_BasinSet: a ray from behind (+Z) at x = 0.0, y = 0.1 m stops on the collider at z = 0.21
+PASS YP17_06_BasinStack: imported size 0.601 x 0.601 x 0.313 m matches model_info 0.6014 x 0.6014 x 0.3129 within 2 cm
+PASS YP17_06_BasinStack: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP17_06_BasinStack: triangles LOD0/1/2 = 23490 / 11745 / 3522 (50% / 15%), model_info 23490 / 11745 / 3522
+PASS YP17_06_BasinStack: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP17_06_BasinStack: 1 URP Lit materials (YP17_06_BasinStack_Main), every one with base, normal and mask maps
+PASS YP17_06_BasinStack: baked atlases YP17_06_BasinStack_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP17_06_BasinStack: YP17_06_BasinStack_Collision imported as a MeshCollider (44 triangles)
+PASS YP17_06_BasinStack: a ray from behind (+Z) at x = 0.0, y = 0.1 m stops on the collider at z = 0.30
+PASS YP17_07_BasinGreens: imported size 0.601 x 0.601 x 0.313 m matches model_info 0.6014 x 0.6014 x 0.3129 within 2 cm
+PASS YP17_07_BasinGreens: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP17_07_BasinGreens: triangles LOD0/1/2 = 13248 / 6623 / 1984 (50% / 15%), model_info 13248 / 6623 / 1984
+PASS YP17_07_BasinGreens: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP17_07_BasinGreens: 1 URP Lit materials (YP17_07_BasinGreens_Main), every one with base, normal and mask maps
+PASS YP17_07_BasinGreens: baked atlases YP17_07_BasinGreens_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP17_07_BasinGreens: YP17_07_BasinGreens_Collision imported as a MeshCollider (44 triangles)
+PASS YP17_07_BasinGreens: a ray from behind (+Z) at x = 0.0, y = 0.1 m stops on the collider at z = 0.30
+PASS YP17_08_BasinCloth: imported size 0.601 x 0.601 x 0.313 m matches model_info 0.6014 x 0.6014 x 0.3129 within 2 cm
+PASS YP17_08_BasinCloth: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP17_08_BasinCloth: triangles LOD0/1/2 = 11702 / 5851 / 1754 (50% / 15%), model_info 11702 / 5851 / 1754
+PASS YP17_08_BasinCloth: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP17_08_BasinCloth: 1 URP Lit materials (YP17_08_BasinCloth_Main), every one with base, normal and mask maps
+PASS YP17_08_BasinCloth: baked atlases YP17_08_BasinCloth_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP17_08_BasinCloth: YP17_08_BasinCloth_Collision imported as a MeshCollider (44 triangles)
+PASS YP17_08_BasinCloth: a ray from behind (+Z) at x = 0.0, y = 0.1 m stops on the collider at z = 0.30
+PASS YP17_09_BasinHandled: imported size 0.586 x 0.573 x 0.335 m matches model_info 0.5859 x 0.5733 x 0.3354 within 2 cm
+PASS YP17_09_BasinHandled: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP17_09_BasinHandled: triangles LOD0/1/2 = 8220 / 4110 / 1232 (50% / 15%), model_info 8220 / 4110 / 1232
+PASS YP17_09_BasinHandled: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP17_09_BasinHandled: 1 URP Lit materials (YP17_09_BasinHandled_Main), every one with base, normal and mask maps
+PASS YP17_09_BasinHandled: baked atlases YP17_09_BasinHandled_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP17_09_BasinHandled: YP17_09_BasinHandled_Collision imported as a MeshCollider (44 triangles)
+PASS YP17_09_BasinHandled: a ray from behind (+Z) at x = 0.0, y = 0.1 m stops on the collider at z = 0.27
+PASS YP17_10_BasinDrying: imported size 0.601 x 0.646 x 0.649 m matches model_info 0.6014 x 0.6462 x 0.6493 within 2 cm
+PASS YP17_10_BasinDrying: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP17_10_BasinDrying: triangles LOD0/1/2 = 10586 / 5291 / 1587 (50% / 15%), model_info 10586 / 5291 / 1587
+PASS YP17_10_BasinDrying: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP17_10_BasinDrying: 1 URP Lit materials (YP17_10_BasinDrying_Main), every one with base, normal and mask maps
+PASS YP17_10_BasinDrying: baked atlases YP17_10_BasinDrying_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP17_10_BasinDrying: YP17_10_BasinDrying_Collision imported as a MeshCollider (44 triangles)
+PASS YP17_10_BasinDrying: a ray from behind (+Z) at x = 0.0, y = 0.1 m stops on the collider at z = 0.32
+PASS YP17_11_BasinSmallLadle: imported size 0.521 x 0.473 x 0.203 m matches model_info 0.5212 x 0.4727 x 0.2025 within 2 cm
+PASS YP17_11_BasinSmallLadle: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP17_11_BasinSmallLadle: triangles LOD0/1/2 = 7574 / 3787 / 1135 (50% / 15%), model_info 7574 / 3787 / 1135
+PASS YP17_11_BasinSmallLadle: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP17_11_BasinSmallLadle: 1 URP Lit materials (YP17_11_BasinSmallLadle_Main), every one with base, normal and mask maps
+PASS YP17_11_BasinSmallLadle: baked atlases YP17_11_BasinSmallLadle_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP17_11_BasinSmallLadle: no collision mesh (model_info collision = false)
+PASS YP17_12_BasinOnStool: imported size 0.601 x 0.601 x 0.593 m matches model_info 0.6014 x 0.6014 x 0.5929 within 2 cm
+PASS YP17_12_BasinOnStool: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
+PASS YP17_12_BasinOnStool: triangles LOD0/1/2 = 24036 / 12018 / 3604 (50% / 15%), model_info 24036 / 12018 / 3604
+PASS YP17_12_BasinOnStool: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS YP17_12_BasinOnStool: 1 URP Lit materials (YP17_12_BasinOnStool_Main), every one with base, normal and mask maps
+PASS YP17_12_BasinOnStool: baked atlases YP17_12_BasinOnStool_Albedo 1024 (imported 1024) (model_info 1024: 1024, all yard props are smaller than a person)
+PASS YP17_12_BasinOnStool: YP17_12_BasinOnStool_Collision imported as a MeshCollider (44 triangles)
+PASS YP17_12_BasinOnStool: a ray from behind (+Z) at x = 0.0, y = 0.1 m stops on the collider at z = 0.30
+INFO renders written to art/previews/a1-yard-props-c/unity

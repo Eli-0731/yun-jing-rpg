@@ -1,0 +1,144 @@
+{
+  "asset": "YP08_CornBunch_F",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -0.1019,
+          -0.0792,
+          0.0
+        ],
+        "max": [
+          0.0891,
+          0.0768,
+          0.528
+        ],
+        "box_m": [
+          [
+            -0.2,
+            -0.15,
+            0.0
+          ],
+          [
+            0.2,
+            0.15,
+            0.5800000000000001
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 0
+      }
+    },
+    {
+      "check": "hanging_length",
+      "pass": true,
+      "detail": {
+        "length_m": 0.528,
+        "expected_m": [
+          0.46,
+          0.58
+        ]
+      }
+    },
+    {
+      "check": "items_count",
+      "pass": true,
+      "detail": {
+        "items": 2,
+        "minimum": 2
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 5480,
+          "LOD1": 2740,
+          "LOD2": 822
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.15,
+        "per_group": {
+          "Main": {
+            "LOD0": 5480,
+            "LOD1": 2740,
+            "LOD2": 822
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          0.191,
+          0.156,
+          0.528
+        ],
+        "blend_dims_m": [
+          0.191,
+          0.156,
+          0.528
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 5e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "Socket_Hang.001",
+        "YP08_CornBunch_F.001",
+        "YP08_CornBunch_F_LOD0.001",
+        "YP08_CornBunch_F_LOD1.001",
+        "YP08_CornBunch_F_LOD2.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {
+        "Socket_Hang.001": [
+          0.0,
+          0.0,
+          0.532
+        ]
+      }
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 846828
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 340,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "asset": "ST01_Herb_E",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "ST01_Herb_E_Detail_Small"
+  ],
+  "name_zh": "藥材捆 E",
+  "slot": "A1_QingxiVillage_StallGoods",
+  "note": "一捆根類藥材（深褐、有縱皺和鬚根）（長 0.22 m，約 11 根；概念圖 3 攤上的藥材捆）：橫放，中間用麻繩紮緊，兩頭散開；沒有標籤、沒有寫字。放得進提籃，也可以直接放在 MS01 桌面。原點在底部中心。沒有碰撞。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 11628,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 5814,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1742,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "texture_resolution_px": {
+    "ST01_Herb_E_BaseColor.png": [
+      1024,
+      1024
+    ],
+    "ST01_Herb_E_Metallic.png": [
+      1024,
+      1024
+    ],
+    "ST01_Herb_E_MetallicSmoothness.png": [
+      1024,
+      1024
+    ],
+    "ST01_Herb_E_Normal.png": [
+      1024,
+      1024
+    ],
+    "ST01_Herb_E_Roughness.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom centre (z = 0 at the lowest point), front -Y",
+  "dimensions_m": [
+    0.2345,
+    0.0885,
+    0.0735
+  ],
+  "bounds_min_m": [
+    -0.1166,
+    -0.0392,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.1179,
+    0.0493,
+    0.0735
+  ],
+  "size_limit_m": [
+    0.62,
+    0.62,
+    0.5
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        0.2206,
+        0.0698,
+        0.0616
+      ],
+      "min": [
+        -0.1096,
+        -0.0382,
+        0.0068
+      ],
+      "max": [
+        0.1109,
+        0.0316,
+        0.0684
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        0.2345,
+        0.0885,
+        0.0735
+      ],
+      "min": [
+        -0.1166,
+        -0.0392,
+        0.0
+      ],
+      "max": [
+        0.1179,
+        0.0493,
+        0.0735
+      ]
+    }
+  },
+  "lods": {
+    "Main": {
+      "LOD0": 6792,
+      "LOD1": 3396,
+      "LOD2": 1018
+    },
+    "Detail_Small": {
+      "LOD0": 4836,
+      "LOD1": 2418,
+      "LOD2": 724
+    }
+  },
+  "lod_totals": {
+    "LOD0": 11628,
+    "LOD1": 5814,
+    "LOD2": 1742
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_ST01_Herb_E_Main"
+  ],
+  "textures": [
+    "ST01_Herb_E_BaseColor.png",
+    "ST01_Herb_E_Metallic.png",
+    "ST01_Herb_E_MetallicSmoothness.png",
+    "ST01_Herb_E_Normal.png",
+    "ST01_Herb_E_Roughness.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_size_px_per_atlas": {
+    "Main": 1024
+  },
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_ST01_Herb_E_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "ST01_Herb_E_BaseColor.png",
+        "Normal": "ST01_Herb_E_Normal.png",
+        "MetallicSmoothness": "ST01_Herb_E_MetallicSmoothness.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "ST01_Herb_E_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": false,
+  "sockets_blender_xyz": {},
+  "sockets_fbx_reimport_xyz": {},
+  "fbx_objects": [
+    "ST01_Herb_E.001",
+    "ST01_Herb_E_Detail_Small_LOD0.001",
+    "ST01_Herb_E_Detail_Small_LOD1.001",
+    "ST01_Herb_E_Detail_Small_LOD2.001",
+    "ST01_Herb_E_LOD0.001",
+    "ST01_Herb_E_LOD1.001",
+    "ST01_Herb_E_LOD2.001"
+  ],
+  "glb": "ST01_Herb_E_v001.glb",
+  "interface": {
+    "dims_m": [
+      0.235,
+      0.088,
+      0.073
+    ],
+    "kind": "herb",
+    "stems": 11
+  },
+  "modeling_method": "procedural mesh construction (art/source/village-houses-b/st_goods.py, herb); procedural shaders baked to one 1024 atlas (Main), one material",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": null,
+      "inside_or_covered": {
+        "p10": 1240.4,
+        "median": 1738.2,
+        "p90": 1831.4,
+        "area_m2": 0.1
+      },
+      "atlas_px": 1024,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": null,
+  "reference": "art/references/ST01-stall-goods/ (crops of A1_concept_3_landmark stall goods; the older art/references/ST01/ is the mountain-city street furniture set)",
+  "unity_import_verified": "see artifacts/village-houses-unity/ (local Unity batch check, not committed)",
+  "based_on": "new piece (work pack 2026-11-28 ST01)"
+}

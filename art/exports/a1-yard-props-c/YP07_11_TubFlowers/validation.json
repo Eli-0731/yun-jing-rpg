@@ -1,0 +1,143 @@
+{
+  "asset": "YP07_11_TubFlowers",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -0.1711,
+          -0.1718,
+          0.0
+        ],
+        "max": [
+          0.1711,
+          0.1711,
+          0.3422
+        ],
+        "box_m": [
+          [
+            -0.36,
+            -0.28,
+            0.0
+          ],
+          [
+            0.36,
+            0.28,
+            0.66
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 0.00033
+      }
+    },
+    {
+      "check": "prop_overall_size",
+      "pass": true,
+      "detail": {
+        "size_m": [
+          0.342,
+          0.343,
+          0.342
+        ],
+        "largest_m": 0.343,
+        "design_m": [
+          0.28,
+          0.7
+        ],
+        "note": "尺寸含葉冠與花枝。"
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 13970,
+          "LOD1": 6984,
+          "LOD2": 2093
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.15,
+        "per_group": {
+          "Main": {
+            "LOD0": 9824,
+            "LOD1": 4912,
+            "LOD2": 1473
+          },
+          "Detail_Small": {
+            "LOD0": 4146,
+            "LOD1": 2072,
+            "LOD2": 620
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          0.3423,
+          0.3429,
+          0.3422
+        ],
+        "blend_dims_m": [
+          0.3423,
+          0.3429,
+          0.3422
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 2e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "YP07_11_TubFlowers.001",
+        "YP07_11_TubFlowers_Detail_Small_LOD0.001",
+        "YP07_11_TubFlowers_Detail_Small_LOD1.001",
+        "YP07_11_TubFlowers_Detail_Small_LOD2.001",
+        "YP07_11_TubFlowers_LOD0.001",
+        "YP07_11_TubFlowers_LOD1.001",
+        "YP07_11_TubFlowers_LOD2.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 1436336
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 161,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}

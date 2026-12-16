@@ -1,0 +1,207 @@
+{
+  "asset": "YP02_DryingRack_E",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -1.55,
+          -0.6425,
+          0.0
+        ],
+        "max": [
+          1.55,
+          0.6416,
+          2.2129
+        ],
+        "box_m": [
+          [
+            -1.58,
+            -0.72,
+            0.0
+          ],
+          [
+            1.58,
+            0.72,
+            2.25
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 2e-05
+      }
+    },
+    {
+      "check": "frame_2.2m_high",
+      "pass": true,
+      "detail": {
+        "top_m": 2.213
+      }
+    },
+    {
+      "check": "span_about_3m",
+      "pass": true,
+      "detail": {
+        "span_m": 3.1
+      }
+    },
+    {
+      "check": "two_or_three_garments",
+      "pass": true,
+      "detail": {
+        "garments": 3
+      }
+    },
+    {
+      "check": "garment_trousers_at_-0.90_hangs_in_front",
+      "pass": true,
+      "detail": {
+        "first_hit_y_m": -0.022
+      }
+    },
+    {
+      "check": "garment_jacket_at_+0.00_hangs_in_front",
+      "pass": true,
+      "detail": {
+        "first_hit_y_m": -0.034
+      }
+    },
+    {
+      "check": "garment_cloth_at_+0.90_hangs_in_front",
+      "pass": true,
+      "detail": {
+        "first_hit_y_m": -0.048
+      }
+    },
+    {
+      "check": "hems_above_knee_height",
+      "pass": true,
+      "detail": {
+        "hem_z_m": [
+          1.82,
+          1.52,
+          1.67
+        ]
+      }
+    },
+    {
+      "check": "collision_legs_only",
+      "pass": true,
+      "detail": {
+        "leg_hit": true,
+        "under_bar_free": true
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 38920,
+          "LOD1": 19460,
+          "LOD2": 6062
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.156,
+        "per_group": {
+          "Main": {
+            "LOD0": 32612,
+            "LOD1": 16306,
+            "LOD2": 4890
+          },
+          "Detail_Small": {
+            "LOD0": 6308,
+            "LOD1": 3154,
+            "LOD2": 1172
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          3.1,
+          1.2841,
+          2.2129
+        ],
+        "blend_dims_m": [
+          3.1,
+          1.2841,
+          2.2129
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 5e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "Socket_Cloth_0.001",
+        "Socket_Cloth_1.001",
+        "Socket_Cloth_2.001",
+        "YP02_DryingRack_E.001",
+        "YP02_DryingRack_E_Collision.001",
+        "YP02_DryingRack_E_Detail_Small_LOD0.001",
+        "YP02_DryingRack_E_Detail_Small_LOD1.001",
+        "YP02_DryingRack_E_Detail_Small_LOD2.001",
+        "YP02_DryingRack_E_LOD0.001",
+        "YP02_DryingRack_E_LOD1.001",
+        "YP02_DryingRack_E_LOD2.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {
+        "Socket_Cloth_0.001": [
+          -0.9,
+          0.0,
+          2.1425
+        ],
+        "Socket_Cloth_1.001": [
+          0.0,
+          0.0,
+          2.1425
+        ],
+        "Socket_Cloth_2.001": [
+          0.9,
+          0.0,
+          2.1425
+        ]
+      }
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": "collision mesh present"
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 2615532
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 238,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}

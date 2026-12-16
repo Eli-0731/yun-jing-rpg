@@ -1,0 +1,152 @@
+{
+  "asset": "YP08_BambooHat_E",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -0.3341,
+          -0.206,
+          0.0
+        ],
+        "max": [
+          0.3341,
+          0.0288,
+          0.7296
+        ],
+        "box_m": [
+          [
+            -0.335,
+            -0.22,
+            0.0
+          ],
+          [
+            0.335,
+            0.05,
+            0.77
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 0
+      }
+    },
+    {
+      "check": "hanging_length",
+      "pass": true,
+      "detail": {
+        "length_m": 0.73,
+        "expected_m": [
+          0.68,
+          0.74
+        ]
+      }
+    },
+    {
+      "check": "items_count",
+      "pass": true,
+      "detail": {
+        "items": 1,
+        "minimum": 1
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 27632,
+          "LOD1": 13816,
+          "LOD2": 4484
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.162,
+        "per_group": {
+          "Main": {
+            "LOD0": 23312,
+            "LOD1": 11656,
+            "LOD2": 3496
+          },
+          "Detail_Small": {
+            "LOD0": 4320,
+            "LOD1": 2160,
+            "LOD2": 988
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          0.6682,
+          0.2348,
+          0.7296
+        ],
+        "blend_dims_m": [
+          0.6682,
+          0.2348,
+          0.7296
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 3e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "Socket_Hang.001",
+        "YP08_BambooHat_E.001",
+        "YP08_BambooHat_E_Detail_Small_LOD0.001",
+        "YP08_BambooHat_E_Detail_Small_LOD1.001",
+        "YP08_BambooHat_E_Detail_Small_LOD2.001",
+        "YP08_BambooHat_E_LOD0.001",
+        "YP08_BambooHat_E_LOD1.001",
+        "YP08_BambooHat_E_LOD2.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {
+        "Socket_Hang.001": [
+          0.0,
+          0.0,
+          0.7301
+        ]
+      }
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 2754940
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 164,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}

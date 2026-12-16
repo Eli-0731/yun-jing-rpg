@@ -1,0 +1,144 @@
+{
+  "asset": "YP04_02_MortarRice",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -0.315,
+          -0.3196,
+          0.0
+        ],
+        "max": [
+          0.3178,
+          0.3162,
+          1.1619
+        ],
+        "box_m": [
+          [
+            -0.45,
+            -0.4,
+            0.0
+          ],
+          [
+            0.55,
+            0.4,
+            1.5
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 0.02018
+      }
+    },
+    {
+      "check": "mortar_height_and_bowl",
+      "pass": true,
+      "detail": {
+        "rim_z_m": 0.501,
+        "design_m": 0.5,
+        "first_hit_in_the_bowl_z_m": 0.248,
+        "note": "the bowl probe may land on rice / rain water / the pestle"
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 12402,
+          "LOD1": 6199,
+          "LOD2": 1858
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.15,
+        "per_group": {
+          "Main": {
+            "LOD0": 9838,
+            "LOD1": 4918,
+            "LOD2": 1474
+          },
+          "Detail_Small": {
+            "LOD0": 2564,
+            "LOD1": 1281,
+            "LOD2": 384
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          0.6328,
+          0.6358,
+          1.1619
+        ],
+        "blend_dims_m": [
+          0.6328,
+          0.6358,
+          1.1619
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 4e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "Socket_Bowl.001",
+        "YP04_02_MortarRice.001",
+        "YP04_02_MortarRice_Collision.001",
+        "YP04_02_MortarRice_Detail_Small_LOD0.001",
+        "YP04_02_MortarRice_Detail_Small_LOD1.001",
+        "YP04_02_MortarRice_Detail_Small_LOD2.001",
+        "YP04_02_MortarRice_LOD0.001",
+        "YP04_02_MortarRice_LOD1.001",
+        "YP04_02_MortarRice_LOD2.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {
+        "Socket_Bowl.001": [
+          0.0,
+          0.0,
+          0.23
+        ]
+      }
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": "collision mesh present"
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 1413896
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 157,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}

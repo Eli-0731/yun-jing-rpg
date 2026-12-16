@@ -1,0 +1,250 @@
+PASS T_TreeV2_Bark_Albedo / _Normal imported
+PASS T_TR04_A_Bark_Albedo / _Normal imported: source 2048 / 2048, in-game max 1024 / 1024 (QingxiImportBudget)
+PASS T_TR04_B_Bark_Albedo / _Normal imported: source 2048 / 2048, in-game max 1024 / 1024 (QingxiImportBudget)
+PASS T_TR04_C_Bark_Albedo / _Normal imported: source 2048 / 2048, in-game max 1024 / 1024 (QingxiImportBudget)
+PASS T_TR06_A_Bark_Albedo / _Normal imported: source 2048 / 2048, in-game max 1024 / 1024 (QingxiImportBudget)
+PASS T_TR06_B_Bark_Albedo / _Normal imported: source 2048 / 2048, in-game max 1024 / 1024 (QingxiImportBudget)
+PASS T_TR06_C_Bark_Albedo / _Normal imported: source 2048 / 2048, in-game max 1024 / 1024 (QingxiImportBudget)
+PASS T_TR07_A_Bark_Albedo / _Normal imported: source 2048 / 2048, in-game max 1024 / 1024 (QingxiImportBudget)
+PASS T_TR07_B_Bark_Albedo / _Normal imported: source 2048 / 2048, in-game max 1024 / 1024 (QingxiImportBudget)
+PASS T_TR07_C_Bark_Albedo / _Normal imported: source 2048 / 2048, in-game max 1024 / 1024 (QingxiImportBudget)
+PASS T_TR08_A_Bark_Albedo / _Normal imported: source 2048 / 2048, in-game max 1024 / 1024 (QingxiImportBudget)
+PASS T_TR08_B_Bark_Albedo / _Normal imported: source 2048 / 2048, in-game max 1024 / 1024 (QingxiImportBudget)
+PASS T_TR08_C_Bark_Albedo / _Normal imported: source 2048 / 2048, in-game max 1024 / 1024 (QingxiImportBudget)
+PASS T_TR04_A_Far imported (1024 x 512)
+PASS T_TR04_B_Far imported (1024 x 512)
+PASS T_TR04_C_Far imported (1024 x 512)
+PASS T_TR06_A_Far imported (1024 x 512)
+PASS T_TR06_B_Far imported (1024 x 512)
+PASS T_TR06_C_Far imported (1024 x 512)
+PASS T_TR07_A_Far imported (1024 x 512)
+PASS T_TR07_B_Far imported (1024 x 512)
+PASS T_TR07_C_Far imported (1024 x 512)
+PASS T_TR08_A_Far imported (1024 x 512)
+PASS T_TR08_B_Far imported (1024 x 512)
+PASS T_TR08_C_Far imported (1024 x 512)
+PASS T_TR09_A_Far imported (1024 x 512)
+PASS T_TR09_B_Far imported (1024 x 512)
+PASS T_TR09_C_Far imported (1024 x 512)
+Unity 6000.3.28f1, pipeline URP
+INFO axis: Blender +X -> Unity +X (the water side), Blender +Y -> Unity +Z, Blender +Z -> Unity +Y
+PASS TR04_A: imported size 10.491 x 10.083 x 9.741 m matches model_info 10.491 x 10.083 x 9.74
+PASS TR04_A: height 9.42 m (package 8-12 m)
+PASS TR04_A: roots end 0.320 m below ground (package 0.3 m)
+PASS TR04_A: triangles LOD0/1/2/3 = 56977 / 11312 / 3900 / 4, model_info 56977 / 11312 / 3900 / 4
+PASS TR04_A: within the package budget 60,000 / 15,000 / 4,000 / 200
+PASS TR04_A: every FBX material slot mapped
+PASS TR04_A: materials M_TR04_A_Bark, M_TR04_A_Far, M_TreeV2_Bark_Maple, M_TreeV2_Leaf (model_info M_TR04_A_Bark, M_TR04_A_Far, M_TreeV2_Bark_Maple, M_TreeV2_Leaf)
+PASS TR04_A: LODGroup 4 levels x 1 renderer
+PASS TR04_A: trunk collision as MeshCollider (368 tris), render hidden
+PASS TR04_A: a ray at 1 m from 3 m on the land side hits the trunk at 2.78 m
+PASS TR04_A: LOD0 has UV2 (57777) and vertex colours (57777) on all 57777 vertices
+PASS TR04_A: wind weight <= 0.05 on 100% of the 859 trunk-base vertices (the rest are twigs hanging beside the trunk)
+PASS TR04_A: wind weight on all 47421 leaf vertices >= 0.85 (min 0.906)
+PASS TR04_A: leaf occlusion in vertex alpha 0.50-0.97
+PASS TR04_A: leaf colour varies (r+g 0.53-0.86)
+PASS TR04_B: imported size 8.600 x 9.278 x 10.559 m matches model_info 8.6 x 9.278 x 10.558
+PASS TR04_B: height 10.24 m (package 8-12 m)
+PASS TR04_B: roots end 0.322 m below ground (package 0.3 m)
+PASS TR04_B: triangles LOD0/1/2/3 = 54497 / 10576 / 3900 / 4, model_info 54497 / 10576 / 3900 / 4
+PASS TR04_B: within the package budget 60,000 / 15,000 / 4,000 / 200
+PASS TR04_B: every FBX material slot mapped
+PASS TR04_B: materials M_TR04_B_Bark, M_TR04_B_Far, M_TreeV2_Bark_Maple, M_TreeV2_Leaf (model_info M_TR04_B_Bark, M_TR04_B_Far, M_TreeV2_Bark_Maple, M_TreeV2_Leaf)
+PASS TR04_B: LODGroup 4 levels x 1 renderer
+PASS TR04_B: trunk collision as MeshCollider (368 tris), render hidden
+PASS TR04_B: a ray at 1 m from 3 m on the land side hits the trunk at 2.80 m
+PASS TR04_B: LOD0 has UV2 (56014) and vertex colours (56014) on all 56014 vertices
+PASS TR04_B: wind weight <= 0.05 on 100% of the 709 trunk-base vertices (the rest are twigs hanging beside the trunk)
+PASS TR04_B: wind weight on all 47610 leaf vertices >= 0.85 (min 0.906)
+PASS TR04_B: leaf occlusion in vertex alpha 0.49-1.00
+PASS TR04_B: leaf colour varies (r+g 0.53-0.89)
+PASS TR04_C: imported size 11.173 x 10.262 x 9.281 m matches model_info 11.173 x 10.262 x 9.281
+PASS TR04_C: height 8.96 m (package 8-12 m)
+PASS TR04_C: roots end 0.317 m below ground (package 0.3 m)
+PASS TR04_C: triangles LOD0/1/2/3 = 57283 / 11496 / 3899 / 4, model_info 57283 / 11496 / 3899 / 4
+PASS TR04_C: within the package budget 60,000 / 15,000 / 4,000 / 200
+PASS TR04_C: every FBX material slot mapped
+PASS TR04_C: materials M_TR04_C_Bark, M_TR04_C_Far, M_TreeV2_Bark_Maple, M_TreeV2_Leaf (model_info M_TR04_C_Bark, M_TR04_C_Far, M_TreeV2_Bark_Maple, M_TreeV2_Leaf)
+PASS TR04_C: LODGroup 4 levels x 1 renderer
+PASS TR04_C: trunk collision as MeshCollider (368 tris), render hidden
+PASS TR04_C: a ray at 1 m from 3 m on the land side hits the trunk at 2.77 m
+PASS TR04_C: LOD0 has UV2 (57974) and vertex colours (57974) on all 57974 vertices
+PASS TR04_C: wind weight <= 0.05 on 100% of the 989 trunk-base vertices (the rest are twigs hanging beside the trunk)
+PASS TR04_C: wind weight on all 47538 leaf vertices >= 0.85 (min 0.906)
+PASS TR04_C: leaf occlusion in vertex alpha 0.49-0.96
+PASS TR04_C: leaf colour varies (r+g 0.53-0.87)
+PASS TR06_A: imported size 9.631 x 9.077 x 9.484 m matches model_info 9.63 x 9.077 x 9.483
+PASS TR06_A: height 9.16 m (package 8-12 m)
+PASS TR06_A: roots end 0.324 m below ground (package 0.3 m)
+PASS TR06_A: triangles LOD0/1/2/3 = 59075 / 14599 / 3899 / 4, model_info 59075 / 14599 / 3899 / 4
+PASS TR06_A: within the package budget 60,000 / 15,000 / 4,000 / 200
+PASS TR06_A: every FBX material slot mapped
+PASS TR06_A: materials M_TR06_A_Bark, M_TR06_A_Far, M_TreeV2_Bark, M_TreeV2_Leaf (model_info M_TR06_A_Bark, M_TR06_A_Far, M_TreeV2_Bark, M_TreeV2_Leaf)
+PASS TR06_A: LODGroup 4 levels x 1 renderer
+PASS TR06_A: trunk collision as MeshCollider (368 tris), render hidden
+PASS TR06_A: a ray at 1 m from 3 m on the land side hits the trunk at 2.63 m
+PASS TR06_A: LOD0 has UV2 (67098) and vertex colours (67098) on all 67098 vertices
+PASS TR06_A: wind weight <= 0.05 on 100% of the 781 trunk-base vertices (the rest are twigs hanging beside the trunk)
+PASS TR06_A: wind weight on all 58805 leaf vertices >= 0.85 (min 0.906)
+PASS TR06_A: leaf occlusion in vertex alpha 0.55-0.95
+PASS TR06_A: leaf colour varies (r+g 0.53-1.09)
+PASS TR06_B: imported size 8.781 x 8.254 x 11.041 m matches model_info 8.78 x 8.253 x 11.041
+PASS TR06_B: height 10.71 m (package 8-12 m)
+PASS TR06_B: roots end 0.330 m below ground (package 0.3 m)
+PASS TR06_B: triangles LOD0/1/2/3 = 58391 / 14600 / 3899 / 4, model_info 58391 / 14600 / 3899 / 4
+PASS TR06_B: within the package budget 60,000 / 15,000 / 4,000 / 200
+PASS TR06_B: every FBX material slot mapped
+PASS TR06_B: materials M_TR06_B_Bark, M_TR06_B_Far, M_TreeV2_Bark, M_TreeV2_Leaf (model_info M_TR06_B_Bark, M_TR06_B_Far, M_TreeV2_Bark, M_TreeV2_Leaf)
+PASS TR06_B: LODGroup 4 levels x 1 renderer
+PASS TR06_B: trunk collision as MeshCollider (368 tris), render hidden
+PASS TR06_B: a ray at 1 m from 3 m on the land side hits the trunk at 2.66 m
+PASS TR06_B: LOD0 has UV2 (66818) and vertex colours (66818) on all 66818 vertices
+PASS TR06_B: wind weight <= 0.05 on 100% of the 655 trunk-base vertices (the rest are twigs hanging beside the trunk)
+PASS TR06_B: wind weight on all 59265 leaf vertices >= 0.85 (min 0.906)
+PASS TR06_B: leaf occlusion in vertex alpha 0.55-0.95
+PASS TR06_B: leaf colour varies (r+g 0.58-1.16)
+PASS TR06_C: imported size 9.943 x 9.256 x 9.184 m matches model_info 9.942 x 9.256 x 9.183
+PASS TR06_C: height 8.84 m (package 8-12 m)
+PASS TR06_C: roots end 0.343 m below ground (package 0.3 m)
+PASS TR06_C: triangles LOD0/1/2/3 = 57366 / 14600 / 3898 / 4, model_info 57366 / 14600 / 3898 / 4
+PASS TR06_C: within the package budget 60,000 / 15,000 / 4,000 / 200
+PASS TR06_C: every FBX material slot mapped
+PASS TR06_C: materials M_TR06_C_Bark, M_TR06_C_Far, M_TreeV2_Bark, M_TreeV2_Leaf (model_info M_TR06_C_Bark, M_TR06_C_Far, M_TreeV2_Bark, M_TreeV2_Leaf)
+PASS TR06_C: LODGroup 4 levels x 1 renderer
+PASS TR06_C: trunk collision as MeshCollider (368 tris), render hidden
+PASS TR06_C: a ray at 1 m from 3 m on the land side hits the trunk at 2.46 m
+PASS TR06_C: LOD0 has UV2 (65850) and vertex colours (65850) on all 65850 vertices
+PASS TR06_C: wind weight <= 0.05 on 99% of the 886 trunk-base vertices (the rest are twigs hanging beside the trunk)
+PASS TR06_C: wind weight on all 58860 leaf vertices >= 0.85 (min 0.906)
+PASS TR06_C: leaf occlusion in vertex alpha 0.54-0.91
+PASS TR06_C: leaf colour varies (r+g 0.58-1.11)
+PASS TR07_A: imported size 4.571 x 3.680 x 5.653 m matches model_info 4.571 x 3.679 x 5.653
+PASS TR07_A: height 5.33 m (package 4-6 m)
+PASS TR07_A: roots end 0.322 m below ground (package 0.3 m)
+PASS TR07_A: triangles LOD0/1/2/3 = 22580 / 9370 / 3900 / 4, model_info 22580 / 9370 / 3900 / 4
+PASS TR07_A: within the package budget 60,000 / 15,000 / 4,000 / 200
+PASS TR07_A: every FBX material slot mapped
+PASS TR07_A: materials M_TR07_A_Bark, M_TR07_A_Far, M_TreeV2_Bark_Plum, M_TreeV2_Leaf (model_info M_TR07_A_Bark, M_TR07_A_Far, M_TreeV2_Bark_Plum, M_TreeV2_Leaf)
+PASS TR07_A: LODGroup 4 levels x 1 renderer
+PASS TR07_A: trunk collision as MeshCollider (368 tris), render hidden
+PASS TR07_A: a ray at 1 m from 3 m on the land side hits the trunk at 2.86 m
+PASS TR07_A: LOD0 has UV2 (23226) and vertex colours (23226) on all 23226 vertices
+PASS TR07_A: wind weight <= 0.05 on 100% of the 968 trunk-base vertices (the rest are twigs hanging beside the trunk)
+PASS TR07_A: wind weight on all 17585 leaf vertices >= 0.85 (min 0.906)
+PASS TR07_A: leaf occlusion in vertex alpha 0.62-0.89
+PASS TR07_A: leaf colour varies (r+g 0.75-1.94)
+PASS TR07_B: imported size 4.483 x 3.688 x 5.376 m matches model_info 4.482 x 3.688 x 5.376
+PASS TR07_B: height 5.05 m (package 4-6 m)
+PASS TR07_B: roots end 0.322 m below ground (package 0.3 m)
+PASS TR07_B: triangles LOD0/1/2/3 = 22150 / 9342 / 3899 / 4, model_info 22150 / 9342 / 3899 / 4
+PASS TR07_B: within the package budget 60,000 / 15,000 / 4,000 / 200
+PASS TR07_B: every FBX material slot mapped
+PASS TR07_B: materials M_TR07_B_Bark, M_TR07_B_Far, M_TreeV2_Bark_Plum, M_TreeV2_Leaf (model_info M_TR07_B_Bark, M_TR07_B_Far, M_TreeV2_Bark_Plum, M_TreeV2_Leaf)
+PASS TR07_B: LODGroup 4 levels x 1 renderer
+PASS TR07_B: trunk collision as MeshCollider (368 tris), render hidden
+PASS TR07_B: a ray at 1 m from 3 m on the land side hits the trunk at 2.85 m
+PASS TR07_B: LOD0 has UV2 (22944) and vertex colours (22944) on all 22944 vertices
+PASS TR07_B: wind weight <= 0.05 on 100% of the 1008 trunk-base vertices (the rest are twigs hanging beside the trunk)
+PASS TR07_B: wind weight on all 17755 leaf vertices >= 0.85 (min 0.906)
+PASS TR07_B: leaf occlusion in vertex alpha 0.60-0.90
+PASS TR07_B: leaf colour varies (r+g 0.75-1.94)
+PASS TR07_C: imported size 3.850 x 3.691 x 6.062 m matches model_info 3.849 x 3.691 x 6.062
+PASS TR07_C: height 5.74 m (package 4-6 m)
+PASS TR07_C: roots end 0.326 m below ground (package 0.3 m)
+PASS TR07_C: triangles LOD0/1/2/3 = 22071 / 9024 / 3899 / 4, model_info 22071 / 9024 / 3899 / 4
+PASS TR07_C: within the package budget 60,000 / 15,000 / 4,000 / 200
+PASS TR07_C: every FBX material slot mapped
+PASS TR07_C: materials M_TR07_C_Bark, M_TR07_C_Far, M_TreeV2_Bark_Plum, M_TreeV2_Leaf (model_info M_TR07_C_Bark, M_TR07_C_Far, M_TreeV2_Bark_Plum, M_TreeV2_Leaf)
+PASS TR07_C: LODGroup 4 levels x 1 renderer
+PASS TR07_C: trunk collision as MeshCollider (368 tris), render hidden
+PASS TR07_C: a ray at 1 m from 3 m on the land side hits the trunk at 2.85 m
+PASS TR07_C: LOD0 has UV2 (22938) and vertex colours (22938) on all 22938 vertices
+PASS TR07_C: wind weight <= 0.05 on 100% of the 818 trunk-base vertices (the rest are twigs hanging beside the trunk)
+PASS TR07_C: wind weight on all 17925 leaf vertices >= 0.85 (min 0.906)
+PASS TR07_C: leaf occlusion in vertex alpha 0.60-0.98
+PASS TR07_C: leaf colour varies (r+g 0.75-1.94)
+PASS TR08_A: imported size 9.174 x 8.553 x 9.225 m matches model_info 9.173 x 8.553 x 9.225
+PASS TR08_A: height 8.90 m (package 6-9 m)
+PASS TR08_A: roots end 0.321 m below ground (package 0.3 m)
+PASS TR08_A: triangles LOD0/1/2/3 = 48324 / 14600 / 3899 / 4, model_info 48324 / 14600 / 3899 / 4
+PASS TR08_A: within the package budget 60,000 / 15,000 / 4,000 / 200
+PASS TR08_A: every FBX material slot mapped
+PASS TR08_A: materials M_TR08_A_Bark, M_TR08_A_Far, M_TreeV2_Bark_Dead (model_info M_TR08_A_Bark, M_TR08_A_Far, M_TreeV2_Bark_Dead)
+PASS TR08_A: LODGroup 4 levels x 1 renderer
+PASS TR08_A: trunk collision as MeshCollider (368 tris), render hidden
+PASS TR08_A: a ray at 1 m from 3 m on the land side hits the trunk at 2.71 m
+PASS TR08_A: LOD0 has UV2 (37777) and vertex colours (37777) on all 37777 vertices
+PASS TR08_A: wind weight <= 0.05 on 100% of the 944 trunk-base vertices (the rest are twigs hanging beside the trunk)
+INFO TR08_A: no leaves (leafless tree), leaf checks skipped
+PASS TR08_B: imported size 8.649 x 7.760 x 9.166 m matches model_info 8.648 x 7.76 x 9.165
+PASS TR08_B: height 8.83 m (package 6-9 m)
+PASS TR08_B: roots end 0.336 m below ground (package 0.3 m)
+PASS TR08_B: triangles LOD0/1/2/3 = 35828 / 14599 / 3899 / 4, model_info 35828 / 14599 / 3899 / 4
+PASS TR08_B: within the package budget 60,000 / 15,000 / 4,000 / 200
+PASS TR08_B: every FBX material slot mapped
+PASS TR08_B: materials M_TR08_B_Bark, M_TR08_B_Far, M_TreeV2_Bark_Dead (model_info M_TR08_B_Bark, M_TR08_B_Far, M_TreeV2_Bark_Dead)
+PASS TR08_B: LODGroup 4 levels x 1 renderer
+PASS TR08_B: trunk collision as MeshCollider (368 tris), render hidden
+PASS TR08_B: a ray at 1 m from 3 m on the land side hits the trunk at 2.74 m
+PASS TR08_B: LOD0 has UV2 (27830) and vertex colours (27830) on all 27830 vertices
+PASS TR08_B: wind weight <= 0.05 on 100% of the 938 trunk-base vertices (the rest are twigs hanging beside the trunk)
+INFO TR08_B: no leaves (leafless tree), leaf checks skipped
+PASS TR08_C: imported size 9.521 x 8.784 x 8.679 m matches model_info 9.52 x 8.784 x 8.679
+PASS TR08_C: height 8.35 m (package 6-9 m)
+PASS TR08_C: roots end 0.329 m below ground (package 0.3 m)
+PASS TR08_C: triangles LOD0/1/2/3 = 43000 / 14600 / 3899 / 4, model_info 43000 / 14600 / 3899 / 4
+PASS TR08_C: within the package budget 60,000 / 15,000 / 4,000 / 200
+PASS TR08_C: every FBX material slot mapped
+PASS TR08_C: materials M_TR08_C_Bark, M_TR08_C_Far, M_TreeV2_Bark_Dead (model_info M_TR08_C_Bark, M_TR08_C_Far, M_TreeV2_Bark_Dead)
+PASS TR08_C: LODGroup 4 levels x 1 renderer
+PASS TR08_C: trunk collision as MeshCollider (368 tris), render hidden
+PASS TR08_C: a ray at 1 m from 3 m on the land side hits the trunk at 2.67 m
+PASS TR08_C: LOD0 has UV2 (33571) and vertex colours (33571) on all 33571 vertices
+PASS TR08_C: wind weight <= 0.05 on 100% of the 1218 trunk-base vertices (the rest are twigs hanging beside the trunk)
+INFO TR08_C: no leaves (leafless tree), leaf checks skipped
+PASS TR09_A: imported size 4.217 x 4.283 x 7.185 m matches model_info 4.217 x 4.283 x 7.184
+PASS TR09_A: height 6.88 m (package 6-8 m)
+PASS TR09_A: roots end 0.300 m below ground (package 0.3 m)
+PASS TR09_A: triangles LOD0/1/2/3 = 47085 / 14599 / 3899 / 4, model_info 47085 / 14599 / 3899 / 4
+PASS TR09_A: within the package budget 60,000 / 15,000 / 4,000 / 200
+PASS TR09_A: every FBX material slot mapped
+PASS TR09_A: materials M_TR09_A_Far, M_TreeV2_Bamboo, M_TreeV2_Bark_Bamboo, M_TreeV2_Leaf (model_info M_TR09_A_Far, M_TreeV2_Bamboo, M_TreeV2_Bark_Bamboo, M_TreeV2_Leaf)
+PASS TR09_A: LODGroup 4 levels x 1 renderer
+PASS TR09_A: trunk collision as MeshCollider (32 tris), render hidden
+PASS TR09_A: a ray at 1 m from 3 m on the land side hits the trunk at 2.62 m
+PASS TR09_A: LOD0 has UV2 (52352) and vertex colours (52352) on all 52352 vertices
+PASS TR09_A: wind weight <= 0.13 on 93% of the 927 trunk-base vertices (the rest are twigs hanging beside the trunk)
+PASS TR09_A: wind weight on all 45045 leaf vertices >= 0.85 (min 0.950)
+PASS TR09_A: leaf occlusion in vertex alpha 0.49-0.89
+PASS TR09_A: leaf colour varies (r+g 0.53-1.00)
+PASS TR09_B: imported size 5.037 x 3.967 x 7.107 m matches model_info 5.037 x 3.967 x 7.107
+PASS TR09_B: height 6.81 m (package 6-8 m)
+PASS TR09_B: roots end 0.300 m below ground (package 0.3 m)
+PASS TR09_B: triangles LOD0/1/2/3 = 43535 / 14599 / 3900 / 4, model_info 43535 / 14599 / 3900 / 4
+PASS TR09_B: within the package budget 60,000 / 15,000 / 4,000 / 200
+PASS TR09_B: every FBX material slot mapped
+PASS TR09_B: materials M_TR09_B_Far, M_TreeV2_Bamboo, M_TreeV2_Bark_Bamboo, M_TreeV2_Leaf (model_info M_TR09_B_Far, M_TreeV2_Bamboo, M_TreeV2_Bark_Bamboo, M_TreeV2_Leaf)
+PASS TR09_B: LODGroup 4 levels x 1 renderer
+PASS TR09_B: trunk collision as MeshCollider (32 tris), render hidden
+PASS TR09_B: a ray at 1 m from 3 m on the land side hits the trunk at 2.64 m
+PASS TR09_B: LOD0 has UV2 (48985) and vertex colours (48985) on all 48985 vertices
+PASS TR09_B: wind weight <= 0.13 on 92% of the 784 trunk-base vertices (the rest are twigs hanging beside the trunk)
+PASS TR09_B: wind weight on all 42810 leaf vertices >= 0.85 (min 0.950)
+PASS TR09_B: leaf occlusion in vertex alpha 0.49-0.91
+PASS TR09_B: leaf colour varies (r+g 0.53-1.02)
+PASS TR09_C: imported size 4.360 x 4.395 x 7.836 m matches model_info 4.36 x 4.395 x 7.836
+PASS TR09_C: height 7.54 m (package 6-8 m)
+PASS TR09_C: roots end 0.300 m below ground (package 0.3 m)
+PASS TR09_C: triangles LOD0/1/2/3 = 50795 / 14600 / 3899 / 4, model_info 50795 / 14600 / 3899 / 4
+PASS TR09_C: within the package budget 60,000 / 15,000 / 4,000 / 200
+PASS TR09_C: every FBX material slot mapped
+PASS TR09_C: materials M_TR09_C_Far, M_TreeV2_Bamboo, M_TreeV2_Bark_Bamboo, M_TreeV2_Leaf (model_info M_TR09_C_Far, M_TreeV2_Bamboo, M_TreeV2_Bark_Bamboo, M_TreeV2_Leaf)
+PASS TR09_C: LODGroup 4 levels x 1 renderer
+PASS TR09_C: trunk collision as MeshCollider (32 tris), render hidden
+PASS TR09_C: a ray at 1 m from 3 m on the land side hits the trunk at 2.58 m
+PASS TR09_C: LOD0 has UV2 (54853) and vertex colours (54853) on all 54853 vertices
+PASS TR09_C: wind weight <= 0.13 on 97% of the 1056 trunk-base vertices (the rest are twigs hanging beside the trunk)
+PASS TR09_C: wind weight on all 44980 leaf vertices >= 0.85 (min 0.950)
+PASS TR09_C: leaf occlusion in vertex alpha 0.48-0.90
+PASS TR09_C: leaf colour varies (r+g 0.53-1.00)
+INFO renders written to art/previews/trees-v2-a/unity

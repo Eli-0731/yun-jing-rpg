@@ -1,0 +1,149 @@
+{
+  "asset": "BK01_RoundBasket_G",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -0.3702,
+          -0.3716,
+          0.0
+        ],
+        "max": [
+          0.3721,
+          0.3716,
+          0.2441
+        ],
+        "box_m": [
+          [
+            -0.39,
+            -0.4,
+            0.0
+          ],
+          [
+            0.39,
+            0.4,
+            0.26
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 0.00259
+      }
+    },
+    {
+      "check": "size_0.3_to_0.8_m",
+      "pass": true,
+      "detail": {
+        "largest_dimension_m": 0.743
+      }
+    },
+    {
+      "check": "woven_wall_in_geometry",
+      "pass": true,
+      "detail": {
+        "stakes": 78,
+        "weavers": 9
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 25232,
+          "LOD1": 12616,
+          "LOD2": 4132
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.164,
+        "per_group": {
+          "Main": {
+            "LOD0": 20048,
+            "LOD1": 10024,
+            "LOD2": 3006
+          },
+          "Detail_Small": {
+            "LOD0": 5184,
+            "LOD1": 2592,
+            "LOD2": 1126
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          0.7423,
+          0.7431,
+          0.2441
+        ],
+        "blend_dims_m": [
+          0.7423,
+          0.7431,
+          0.2441
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 4e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "BK01_RoundBasket_G.001",
+        "BK01_RoundBasket_G_Collision.001",
+        "BK01_RoundBasket_G_Detail_Small_LOD0.001",
+        "BK01_RoundBasket_G_Detail_Small_LOD1.001",
+        "BK01_RoundBasket_G_Detail_Small_LOD2.001",
+        "BK01_RoundBasket_G_LOD0.001",
+        "BK01_RoundBasket_G_LOD1.001",
+        "BK01_RoundBasket_G_LOD2.001",
+        "Socket_Goods.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {
+        "Socket_Goods.001": [
+          0.0,
+          0.0,
+          0.202
+        ]
+      }
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": "collision mesh present"
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 2708744
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 211,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "asset": "BK01_CarryBasket_E",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -0.1763,
+          -0.1671,
+          0.0
+        ],
+        "max": [
+          0.1763,
+          0.1671,
+          0.4761
+        ],
+        "box_m": [
+          [
+            -0.185,
+            -0.195,
+            0.0
+          ],
+          [
+            0.185,
+            0.195,
+            0.49000000000000005
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 0.00089
+      }
+    },
+    {
+      "check": "size_0.3_to_0.8_m",
+      "pass": true,
+      "detail": {
+        "largest_dimension_m": 0.476
+      }
+    },
+    {
+      "check": "woven_wall_in_geometry",
+      "pass": true,
+      "detail": {
+        "stakes": 56,
+        "weavers": 16
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 25356,
+          "LOD1": 12678,
+          "LOD2": 4168
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.164,
+        "per_group": {
+          "Main": {
+            "LOD0": 20652,
+            "LOD1": 10326,
+            "LOD2": 3096
+          },
+          "Detail_Small": {
+            "LOD0": 4704,
+            "LOD1": 2352,
+            "LOD2": 1072
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          0.3526,
+          0.3342,
+          0.4761
+        ],
+        "blend_dims_m": [
+          0.3526,
+          0.3342,
+          0.4761
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 0.0
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "BK01_CarryBasket_E.001",
+        "BK01_CarryBasket_E_Collision.001",
+        "BK01_CarryBasket_E_Detail_Small_LOD0.001",
+        "BK01_CarryBasket_E_Detail_Small_LOD1.001",
+        "BK01_CarryBasket_E_Detail_Small_LOD2.001",
+        "BK01_CarryBasket_E_LOD0.001",
+        "BK01_CarryBasket_E_LOD1.001",
+        "BK01_CarryBasket_E_LOD2.001",
+        "Socket_Goods.001",
+        "Socket_Hang.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {
+        "Socket_Goods.001": [
+          0.0,
+          0.0,
+          0.232
+        ],
+        "Socket_Hang.001": [
+          0.0,
+          0.0,
+          0.466
+        ]
+      }
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": "collision mesh present"
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 2867468
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 352,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}

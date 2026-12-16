@@ -1,0 +1,198 @@
+{
+  "asset": "YP07_07_GlazedFlowers",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "YP07_07_GlazedFlowers_Detail_Small"
+  ],
+  "name_zh": "盆栽：釉陶盆種小花",
+  "slot": "A1_QingxiVillage_PottedPlant",
+  "note": "盆栽（釉陶盆種小花；三視圖 YP07-cand-4）：深褐釉陶盆（前緣有缺角，肩部光亮釉面帶冷色斑，盆身下方約四分之一斑駁露出暖色陶胎，盆腳有苔痕），高 0.26 m，種白色和粉紅色的五瓣小花；土面看得到。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 9716,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 4858,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1456,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "texture_resolution_px": {
+    "YP07_07_GlazedFlowers_Albedo.png": [
+      1024,
+      1024
+    ],
+    "YP07_07_GlazedFlowers_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "YP07_07_GlazedFlowers_Normal.png": [
+      1024,
+      1024
+    ],
+    "YP07_07_GlazedFlowers_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "footprint centre, z = 0 on the sill / ground",
+  "dimensions_m": [
+    0.3522,
+    0.3496,
+    0.3836
+  ],
+  "bounds_min_m": [
+    -0.176,
+    -0.1746,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.1761,
+    0.1749,
+    0.3836
+  ],
+  "size_limit_m": [
+    0.72,
+    0.56,
+    0.66
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        0.3522,
+        0.3496,
+        0.3836
+      ],
+      "min": [
+        -0.176,
+        -0.1746,
+        0.0
+      ],
+      "max": [
+        0.1761,
+        0.1749,
+        0.3836
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        0.2344,
+        0.27,
+        0.1465
+      ],
+      "min": [
+        -0.1193,
+        -0.1549,
+        0.2364
+      ],
+      "max": [
+        0.1151,
+        0.115,
+        0.3829
+      ]
+    }
+  },
+  "lods": {
+    "Main": {
+      "LOD0": 8648,
+      "LOD1": 4324,
+      "LOD2": 1296
+    },
+    "Detail_Small": {
+      "LOD0": 1068,
+      "LOD1": 534,
+      "LOD2": 160
+    }
+  },
+  "lod_totals": {
+    "LOD0": 9716,
+    "LOD1": 4858,
+    "LOD2": 1456
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_YP07_07_GlazedFlowers_Main"
+  ],
+  "textures": [
+    "YP07_07_GlazedFlowers_Albedo.png",
+    "YP07_07_GlazedFlowers_MaskURP.png",
+    "YP07_07_GlazedFlowers_Normal.png",
+    "YP07_07_GlazedFlowers_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_size_px_per_atlas": {
+    "Main": 1024
+  },
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_YP07_07_GlazedFlowers_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "YP07_07_GlazedFlowers_Albedo.png",
+        "Normal": "YP07_07_GlazedFlowers_Normal.png",
+        "MetallicSmoothness": "YP07_07_GlazedFlowers_MaskURP.png",
+        "Occlusion": "YP07_07_GlazedFlowers_MaskURP.png (G)",
+        "ORM": "YP07_07_GlazedFlowers_ORM.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "YP07_07_GlazedFlowers_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": false,
+  "sockets_blender_xyz": {},
+  "sockets_fbx_reimport_xyz": {},
+  "fbx_objects": [
+    "YP07_07_GlazedFlowers.001",
+    "YP07_07_GlazedFlowers_Detail_Small_LOD0.001",
+    "YP07_07_GlazedFlowers_Detail_Small_LOD1.001",
+    "YP07_07_GlazedFlowers_Detail_Small_LOD2.001",
+    "YP07_07_GlazedFlowers_LOD0.001",
+    "YP07_07_GlazedFlowers_LOD1.001",
+    "YP07_07_GlazedFlowers_LOD2.001"
+  ],
+  "glb": "YP07_07_GlazedFlowers_v001.glb",
+  "interface": {
+    "largest_m": 0.384
+  },
+  "modeling_method": "procedural mesh construction (art/source/a1-yard-props-c/yp07.py on the village-houses-b kit); procedural shaders baked to one 1024 atlas",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": {
+        "p10": 687.3,
+        "median": 746.9,
+        "p90": 1265.6,
+        "area_m2": 0.8
+      },
+      "inside_or_covered": {
+        "p10": 418.5,
+        "median": 426.2,
+        "p90": 435.0,
+        "area_m2": 0.2
+      },
+      "atlas_px": 1024,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": null,
+  "reference": "art/references/YP07/prompt.txt (three-view YP07-cand-4; sizes from the work pack)",
+  "unity_import_verified": "see art/previews/a1-yard-props-c/unity/report.txt",
+  "based_on": "three-view YP07 (cand-4) and concept 2; clay, wood, bamboo and soil materials from art/source/village-houses-b/ (Josh)",
+  "textures_note": "baked atlas: Albedo (sRGB), Normal (OpenGL +Y), ORM (R AO, G roughness, B metallic), MaskURP (R metallic, G AO, A smoothness)"
+}

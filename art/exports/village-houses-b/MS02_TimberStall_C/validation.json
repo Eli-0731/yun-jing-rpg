@@ -1,0 +1,284 @@
+{
+  "asset": "MS02_TimberStall_C",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -1.747,
+          -1.2544,
+          0.0
+        ],
+        "max": [
+          1.747,
+          1.2295,
+          2.6025
+        ],
+        "box_m": [
+          [
+            -1.75,
+            -1.26,
+            0.0
+          ],
+          [
+            1.75,
+            1.24,
+            3.2
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 0
+      }
+    },
+    {
+      "check": "roof_over_counter",
+      "pass": true,
+      "detail": {
+        "roof_m": [
+          2.48,
+          2.501,
+          2.501
+        ]
+      }
+    },
+    {
+      "check": "counter_height",
+      "pass": true,
+      "detail": {
+        "counter_top_m": 0.892,
+        "design_m": 0.9
+      }
+    },
+    {
+      "check": "entry_head_room_1_85m",
+      "pass": true,
+      "detail": {
+        "entry_x_m": 0.93,
+        "first_hit_y_m": 0.981,
+        "front_beam_bottom_m": 2.28
+      }
+    },
+    {
+      "check": "back_wall_closed",
+      "pass": true,
+      "detail": {
+        "wall_outer_y_m": 1.008
+      }
+    },
+    {
+      "check": "drawer_cabinet_20_drawers",
+      "pass": true,
+      "detail": {
+        "drawers": 20
+      }
+    },
+    {
+      "check": "four_posts",
+      "pass": true,
+      "detail": {
+        "post_face_y_m": [
+          -0.98,
+          1.006,
+          -0.98,
+          1.006
+        ]
+      }
+    },
+    {
+      "check": "collision_counter_blocks_entry_open",
+      "pass": true,
+      "detail": {
+        "counter_front_collision_y_m": -0.84,
+        "entry_first_hit_y_m": 0.322
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 12560,
+          "LOD1": 6280,
+          "LOD2": 1880
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.15,
+        "per_group": {
+          "Stone": {
+            "LOD0": 192,
+            "LOD1": 96,
+            "LOD2": 28
+          },
+          "Wood": {
+            "LOD0": 8572,
+            "LOD1": 4286,
+            "LOD2": 1284
+          },
+          "Detail_Small": {
+            "LOD0": 3608,
+            "LOD1": 1804,
+            "LOD2": 540
+          },
+          "Main": {
+            "LOD0": 188,
+            "LOD1": 94,
+            "LOD2": 28
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          3.494,
+          2.4839,
+          2.6025
+        ],
+        "blend_dims_m": [
+          3.494,
+          2.4839,
+          2.6025
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 5e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "MS02_TimberStall_C.001",
+        "MS02_TimberStall_C_Collision.001",
+        "MS02_TimberStall_C_Detail_Small_LOD0.001",
+        "MS02_TimberStall_C_Detail_Small_LOD1.001",
+        "MS02_TimberStall_C_Detail_Small_LOD2.001",
+        "MS02_TimberStall_C_LOD0.001",
+        "MS02_TimberStall_C_LOD1.001",
+        "MS02_TimberStall_C_LOD2.001",
+        "Socket_Cabinet_Top.001",
+        "Socket_Counter_0.001",
+        "Socket_Counter_1.001",
+        "Socket_Counter_2.001",
+        "Socket_Counter_Under.001",
+        "Socket_Customer.001",
+        "Socket_Lantern.001",
+        "Socket_Shelf_0.001",
+        "Socket_Shelf_1.001",
+        "Socket_Shelf_2.001",
+        "Socket_Shelf_3.001",
+        "Socket_Shelf_4.001",
+        "Socket_Sign.001",
+        "Socket_Vendor.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {
+        "Socket_Cabinet_Top.001": [
+          0.82,
+          0.722,
+          1.15
+        ],
+        "Socket_Counter_0.001": [
+          -1.02,
+          -0.55,
+          0.9
+        ],
+        "Socket_Counter_1.001": [
+          -0.41,
+          -0.55,
+          0.9
+        ],
+        "Socket_Counter_2.001": [
+          0.2,
+          -0.55,
+          0.9
+        ],
+        "Socket_Counter_Under.001": [
+          -0.41,
+          -0.54,
+          0.42
+        ],
+        "Socket_Customer.001": [
+          -0.41,
+          -1.5,
+          0.0
+        ],
+        "Socket_Lantern.001": [
+          -1.05,
+          -1.03,
+          2.26
+        ],
+        "Socket_Shelf_0.001": [
+          -0.765,
+          0.762,
+          0.1525
+        ],
+        "Socket_Shelf_1.001": [
+          -0.765,
+          0.762,
+          0.5725
+        ],
+        "Socket_Shelf_2.001": [
+          -0.765,
+          0.762,
+          0.9925
+        ],
+        "Socket_Shelf_3.001": [
+          -0.765,
+          0.762,
+          1.4125
+        ],
+        "Socket_Shelf_4.001": [
+          -0.765,
+          0.762,
+          1.8525
+        ],
+        "Socket_Sign.001": [
+          0.0,
+          -0.99,
+          2.35
+        ],
+        "Socket_Vendor.001": [
+          -0.41,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": "collision mesh present"
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 2222080
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 167,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}

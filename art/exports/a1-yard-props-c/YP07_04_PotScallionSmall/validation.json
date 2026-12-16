@@ -1,0 +1,135 @@
+{
+  "asset": "YP07_04_PotScallionSmall",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -0.1537,
+          -0.1728,
+          0.0
+        ],
+        "max": [
+          0.1542,
+          0.1057,
+          0.3995
+        ],
+        "box_m": [
+          [
+            -0.36,
+            -0.28,
+            0.0
+          ],
+          [
+            0.36,
+            0.28,
+            0.66
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 0.0
+      }
+    },
+    {
+      "check": "prop_overall_size",
+      "pass": true,
+      "detail": {
+        "size_m": [
+          0.308,
+          0.278,
+          0.4
+        ],
+        "largest_m": 0.4,
+        "design_m": [
+          0.28,
+          0.7
+        ],
+        "note": "尺寸含葉冠與花枝。"
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 4532,
+          "LOD1": 2266,
+          "LOD2": 679
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.15,
+        "per_group": {
+          "Main": {
+            "LOD0": 4532,
+            "LOD1": 2266,
+            "LOD2": 679
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          0.3079,
+          0.2785,
+          0.3995
+        ],
+        "blend_dims_m": [
+          0.3079,
+          0.2785,
+          0.3995
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 2e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "YP07_04_PotScallionSmall.001",
+        "YP07_04_PotScallionSmall_LOD0.001",
+        "YP07_04_PotScallionSmall_LOD1.001",
+        "YP07_04_PotScallionSmall_LOD2.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 545804
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 271,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}

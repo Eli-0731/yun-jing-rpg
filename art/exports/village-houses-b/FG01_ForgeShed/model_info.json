@@ -1,0 +1,425 @@
+{
+  "asset": "FG01_ForgeShed",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "FG01_ForgeShed_Detail_Small"
+  ],
+  "name_zh": "工坊爐棚",
+  "slot": "A1_QingxiVillage_ForgeShed",
+  "note": "工坊爐棚（概念圖 1 右下）：5 × 4 m、高 3.5 m 的開敞木棚，六根柱子立在石柱礎上，前後簷檁、三道橫樑加短柱頂住脊檁和兩道檁條，屋頂下看得到椽子；瓦頂用 VL 筒瓦板瓦（和 VL01–05、VH01–04 同一套），為了 3.5 m 限高壓得比較平，煙囪穿出瓦面的地方開洞、補一圈灰泥，煙囪周圍是燻黑的新瓦；兩坡簷口一帶和山牆端長苔（概念圖 1 的爐棚屋頂苔多）。四面敞開。左後角一座圓頂石爐（照概念圖 1 右下）：橢圓形爐身（1.25 × 1.04 m）用灰褐毛石一圈一圈砌、灰泥芯，每塊石頭順著弧面、圓頂部分往內傾，上半收成圓頂，接一根圓石煙囪穿出屋頂（頂端燻黑，冒煙接口）；正面拱形爐口（楔形石拱圈順著爐身弧面、拱心石凸出），一塊長石當爐檻，爐口周圍與煙囪頂的石頭燻黑；爐膛裡燻黑、底下一層炭，部分炭在燒，炭上七道橘色火舌（炭和火焰的發光烘在 Main、Stone 圖集的 Emission，強度由遊戲設定）。炭堆做法照 RS02 鐵匠鋪改版；鐵砧（含木墩和錘子）、箱式風箱、火鉤直接用 RS02 的零件。周圍：木板淬火水槽（鐵箍、有水，槽邊擱一把火鉗）、工具架（掛五把火鉗、層板上三把錘和一塊型砧）、爐邊一籃木炭、右側簷下一排劈好的柴。碰撞：六根柱、爐身與煙囪、風箱、鐵砧與木墩、水槽、工具架、柴堆、炭籃、屋頂（沿弧度往上疊的方塊）；棚內可以走。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 113822,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 4
+    },
+    "LOD1": {
+      "triangles": 56911,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 4
+    },
+    "LOD2": {
+      "triangles": 16706,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 4
+    }
+  },
+  "texture_resolution_px": {
+    "FG01_ForgeShed_BaseColor.png": [
+      2048,
+      2048
+    ],
+    "FG01_ForgeShed_Emission.png": [
+      2048,
+      2048
+    ],
+    "FG01_ForgeShed_Metallic.png": [
+      2048,
+      2048
+    ],
+    "FG01_ForgeShed_MetallicSmoothness.png": [
+      2048,
+      2048
+    ],
+    "FG01_ForgeShed_Normal.png": [
+      2048,
+      2048
+    ],
+    "FG01_ForgeShed_Roughness.png": [
+      2048,
+      2048
+    ],
+    "FG01_ForgeShed_Stone_BaseColor.png": [
+      2048,
+      2048
+    ],
+    "FG01_ForgeShed_Stone_Emission.png": [
+      2048,
+      2048
+    ],
+    "FG01_ForgeShed_Stone_Metallic.png": [
+      2048,
+      2048
+    ],
+    "FG01_ForgeShed_Stone_MetallicSmoothness.png": [
+      2048,
+      2048
+    ],
+    "FG01_ForgeShed_Stone_Normal.png": [
+      2048,
+      2048
+    ],
+    "FG01_ForgeShed_Stone_Roughness.png": [
+      2048,
+      2048
+    ],
+    "FG01_ForgeShed_Wood_BaseColor.png": [
+      4096,
+      4096
+    ],
+    "FG01_ForgeShed_Wood_Metallic.png": [
+      4096,
+      4096
+    ],
+    "FG01_ForgeShed_Wood_MetallicSmoothness.png": [
+      4096,
+      4096
+    ],
+    "FG01_ForgeShed_Wood_Normal.png": [
+      4096,
+      4096
+    ],
+    "FG01_ForgeShed_Wood_Roughness.png": [
+      4096,
+      4096
+    ],
+    "VL_RoofTiles_BaseColor.png": [
+      1024,
+      1024
+    ],
+    "VL_RoofTiles_MetallicSmoothness.png": [
+      1024,
+      1024
+    ],
+    "VL_RoofTiles_Normal.png": [
+      1024,
+      1024
+    ],
+    "VL_RoofTiles_Roughness.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "centre of the footprint at ground level, front (the open working side) -Y",
+  "dimensions_m": [
+    4.8794,
+    3.824,
+    3.4965
+  ],
+  "bounds_min_m": [
+    -2.4265,
+    -1.912,
+    0.0
+  ],
+  "bounds_max_m": [
+    2.4529,
+    1.912,
+    3.4965
+  ],
+  "size_limit_m": [
+    5.0,
+    4.0,
+    3.5
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        4.8794,
+        3.824,
+        3.4965
+      ],
+      "min": [
+        -2.4265,
+        -1.912,
+        0.0
+      ],
+      "max": [
+        2.4529,
+        1.912,
+        3.4965
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        4.7055,
+        3.7479,
+        3.1638
+      ],
+      "min": [
+        -2.3595,
+        -1.8662,
+        0.0
+      ],
+      "max": [
+        2.3461,
+        1.8818,
+        3.1638
+      ]
+    }
+  },
+  "lods": {
+    "Detail_Small": {
+      "LOD0": 25954,
+      "LOD1": 12977,
+      "LOD2": 3892
+    },
+    "Wood": {
+      "LOD0": 26728,
+      "LOD1": 13364,
+      "LOD2": 4008
+    },
+    "Stone": {
+      "LOD0": 41824,
+      "LOD1": 20912,
+      "LOD2": 6272
+    },
+    "Main": {
+      "LOD0": 4900,
+      "LOD1": 2450,
+      "LOD2": 734
+    },
+    "Roof": {
+      "LOD0": 14416,
+      "LOD1": 7208,
+      "LOD2": 1800
+    }
+  },
+  "lod_totals": {
+    "LOD0": 113822,
+    "LOD1": 56911,
+    "LOD2": 16706
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_FG01_ForgeShed_Main",
+    "M_FG01_ForgeShed_RoofTiles",
+    "M_FG01_ForgeShed_Stone",
+    "M_FG01_ForgeShed_Wood"
+  ],
+  "textures": [
+    "FG01_ForgeShed_BaseColor.png",
+    "FG01_ForgeShed_Emission.png",
+    "FG01_ForgeShed_Metallic.png",
+    "FG01_ForgeShed_MetallicSmoothness.png",
+    "FG01_ForgeShed_Normal.png",
+    "FG01_ForgeShed_Roughness.png",
+    "FG01_ForgeShed_Stone_BaseColor.png",
+    "FG01_ForgeShed_Stone_Emission.png",
+    "FG01_ForgeShed_Stone_Metallic.png",
+    "FG01_ForgeShed_Stone_MetallicSmoothness.png",
+    "FG01_ForgeShed_Stone_Normal.png",
+    "FG01_ForgeShed_Stone_Roughness.png",
+    "FG01_ForgeShed_Wood_BaseColor.png",
+    "FG01_ForgeShed_Wood_Metallic.png",
+    "FG01_ForgeShed_Wood_MetallicSmoothness.png",
+    "FG01_ForgeShed_Wood_Normal.png",
+    "FG01_ForgeShed_Wood_Roughness.png",
+    "VL_RoofTiles_BaseColor.png",
+    "VL_RoofTiles_MetallicSmoothness.png",
+    "VL_RoofTiles_Normal.png",
+    "VL_RoofTiles_Roughness.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_size_px_per_atlas": {
+    "Main": 2048,
+    "Stone": 2048,
+    "Wood": 4096
+  },
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_FG01_ForgeShed_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "FG01_ForgeShed_BaseColor.png",
+        "Normal": "FG01_ForgeShed_Normal.png",
+        "MetallicSmoothness": "FG01_ForgeShed_MetallicSmoothness.png"
+      },
+      "M_FG01_ForgeShed_RoofTiles": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "VL_RoofTiles_BaseColor.png",
+        "Normal": "VL_RoofTiles_Normal.png",
+        "MetallicSmoothness": "VL_RoofTiles_MetallicSmoothness.png",
+        "uv": "own (tile cells)"
+      },
+      "M_FG01_ForgeShed_Stone": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "FG01_ForgeShed_Stone_BaseColor.png",
+        "Normal": "FG01_ForgeShed_Stone_Normal.png",
+        "MetallicSmoothness": "FG01_ForgeShed_Stone_MetallicSmoothness.png"
+      },
+      "M_FG01_ForgeShed_Wood": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "FG01_ForgeShed_Wood_BaseColor.png",
+        "Normal": "FG01_ForgeShed_Wood_Normal.png",
+        "MetallicSmoothness": "FG01_ForgeShed_Wood_MetallicSmoothness.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "FG01_ForgeShed_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": true,
+  "sockets_blender_xyz": {
+    "Socket_Quench": [
+      1.625,
+      -0.54,
+      0.6
+    ],
+    "Socket_Tool_Rack": [
+      1.075,
+      1.13,
+      0.03
+    ],
+    "Socket_ForgeLight": [
+      -1.5,
+      0.7,
+      0.8
+    ],
+    "Socket_Chimney_Smoke": [
+      -1.5,
+      1.0,
+      3.5
+    ],
+    "Socket_Anvil_Work": [
+      0.2,
+      -1.1,
+      0.03
+    ],
+    "Socket_Forge_Front": [
+      -1.5,
+      -0.24,
+      0.03
+    ]
+  },
+  "sockets_fbx_reimport_xyz": {
+    "Socket_Anvil_Work.001": [
+      0.2,
+      -1.1,
+      0.03
+    ],
+    "Socket_Chimney_Smoke.001": [
+      -1.5,
+      1.0,
+      3.5
+    ],
+    "Socket_Forge_Front.001": [
+      -1.5,
+      -0.24,
+      0.03
+    ],
+    "Socket_ForgeLight.001": [
+      -1.5,
+      0.7,
+      0.8
+    ],
+    "Socket_Quench.001": [
+      1.625,
+      -0.54,
+      0.6
+    ],
+    "Socket_Tool_Rack.001": [
+      1.075,
+      1.13,
+      0.03
+    ]
+  },
+  "fbx_objects": [
+    "FG01_ForgeShed.001",
+    "FG01_ForgeShed_Collision.001",
+    "FG01_ForgeShed_Detail_Small_LOD0.001",
+    "FG01_ForgeShed_Detail_Small_LOD1.001",
+    "FG01_ForgeShed_Detail_Small_LOD2.001",
+    "FG01_ForgeShed_LOD0.001",
+    "FG01_ForgeShed_LOD1.001",
+    "FG01_ForgeShed_LOD2.001",
+    "Socket_Anvil_Work.001",
+    "Socket_Chimney_Smoke.001",
+    "Socket_ForgeLight.001",
+    "Socket_Forge_Front.001",
+    "Socket_Quench.001",
+    "Socket_Tool_Rack.001"
+  ],
+  "glb": "FG01_ForgeShed_v001.glb",
+  "interface": {
+    "chimney_top_m": 3.442,
+    "anvil_face_m": 0.997,
+    "forge_stones": 406
+  },
+  "modeling_method": "procedural mesh construction (art/source/village-houses-b/fg_forge.py; anvil, stump, bellows and fire hook from art/source/village-reskin-b/rs02_props.py; roof on vh_roof.py); procedural shaders baked to three atlases (Main 2048 with an Emission map for the burning coal and flames, Stone 2048, Wood 4096); roof tiles on the shared 1024 VL tile texture (VL_Shared)",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": {
+        "p10": 425.1,
+        "median": 493.0,
+        "p90": 981.0,
+        "area_m2": 3.2
+      },
+      "inside_or_covered": {
+        "p10": 35.7,
+        "median": 135.0,
+        "p90": 145.9,
+        "area_m2": 35.6
+      },
+      "atlas_px": 2048,
+      "style_spec_target": "256 px/m for buildings"
+    },
+    "Stone": {
+      "visible": {
+        "p10": 227.9,
+        "median": 361.9,
+        "p90": 371.8,
+        "area_m2": 15.3
+      },
+      "inside_or_covered": {
+        "p10": 41.6,
+        "median": 67.7,
+        "p90": 252.5,
+        "area_m2": 33.2
+      },
+      "atlas_px": 2048,
+      "style_spec_target": "256 px/m for buildings"
+    },
+    "Wood": {
+      "visible": {
+        "p10": 326.2,
+        "median": 419.1,
+        "p90": 510.8,
+        "area_m2": 47.9
+      },
+      "inside_or_covered": {
+        "p10": 13.2,
+        "median": 62.6,
+        "p90": 157.9,
+        "area_m2": 115.5
+      },
+      "atlas_px": 4096,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": [
+    21166,
+    42603
+  ],
+  "reference": "art/references/FG01/ (crop of A1_concept_1_overview lower right; proportions from the work pack written sizes, not measured from the image)",
+  "unity_import_verified": "see artifacts/village-houses-unity/ (local Unity batch check, not committed)",
+  "based_on": "new piece (work pack 2026-11-28 FG01, concept A1_concept_1_overview lower right); round stone forge after concept 1, coal after RS02 (rs02_props.py), its anvil, stump, bellows and poker reused"
+}

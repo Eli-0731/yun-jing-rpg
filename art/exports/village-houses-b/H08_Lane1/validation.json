@@ -1,0 +1,211 @@
+{
+  "asset": "H08_Lane1",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -3.738,
+          -2.98,
+          0.0
+        ],
+        "max": [
+          3.8371,
+          3.0,
+          4.9384
+        ],
+        "box_m": [
+          [
+            -4.0,
+            -3.0,
+            0.0
+          ],
+          [
+            4.0,
+            3.0,
+            6.0
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 0.0206
+      }
+    },
+    {
+      "check": "ridge_along_front",
+      "pass": true,
+      "detail": {
+        "ridge_top_m": [
+          4.819,
+          4.818,
+          4.819
+        ],
+        "roof_near_eaves_m": [
+          3.036,
+          3.079
+        ]
+      }
+    },
+    {
+      "check": "ridge_raised_over_tiles",
+      "pass": true,
+      "detail": {
+        "ridge_m": 4.818,
+        "tiles_0_5m_down_m": 4.001
+      }
+    },
+    {
+      "check": "front_eave_overhang_about_1m",
+      "pass": true,
+      "detail": {
+        "front_eave_y_m": -2.922,
+        "front_wall_y_m": -1.92
+      }
+    },
+    {
+      "check": "west_door_with_hood",
+      "pass": true,
+      "detail": {
+        "door_hit_x_m": -2.926,
+        "wall_hit_x_m": -3.004,
+        "hood_top_m": 2.668
+      }
+    },
+    {
+      "check": "back_shed_lower_open",
+      "pass": true,
+      "detail": {
+        "shed_roof_m": [
+          3.112,
+          2.309
+        ]
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 203643,
+          "LOD1": 101821,
+          "LOD2": 30298
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.149,
+        "per_group": {
+          "Main": {
+            "LOD0": 16264,
+            "LOD1": 8132,
+            "LOD2": 2438
+          },
+          "Stone": {
+            "LOD0": 60603,
+            "LOD1": 30301,
+            "LOD2": 9090
+          },
+          "Wood": {
+            "LOD0": 20192,
+            "LOD1": 10096,
+            "LOD2": 3028
+          },
+          "Detail_Small": {
+            "LOD0": 80104,
+            "LOD1": 40052,
+            "LOD2": 12014
+          },
+          "Roof": {
+            "LOD0": 26480,
+            "LOD1": 13240,
+            "LOD2": 3728
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          7.5751,
+          5.98,
+          4.9384
+        ],
+        "blend_dims_m": [
+          7.5751,
+          5.98,
+          4.9384
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 4e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "H08_Lane1.001",
+        "H08_Lane1_Collision.001",
+        "H08_Lane1_Detail_Small_LOD0.001",
+        "H08_Lane1_Detail_Small_LOD1.001",
+        "H08_Lane1_Detail_Small_LOD2.001",
+        "H08_Lane1_LOD0.001",
+        "H08_Lane1_LOD1.001",
+        "H08_Lane1_LOD2.001",
+        "Socket_Door.001",
+        "Socket_Shed.001",
+        "Socket_Stall.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {
+        "Socket_Door.001": [
+          -3.15,
+          -1.05,
+          0.35
+        ],
+        "Socket_Shed.001": [
+          -0.4,
+          1.935,
+          0.1
+        ],
+        "Socket_Stall.001": [
+          2.975,
+          -0.4,
+          0.0
+        ]
+      }
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": "collision mesh present"
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 25674424
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 1041,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "asset": "YP07_13_PotFallen",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -0.1419,
+          -0.2219,
+          0.0
+        ],
+        "max": [
+          0.1419,
+          0.2219,
+          0.2897
+        ],
+        "box_m": [
+          [
+            -0.3,
+            -0.3,
+            0.0
+          ],
+          [
+            0.3,
+            0.3,
+            0.45
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 0
+      }
+    },
+    {
+      "check": "prop_overall_size",
+      "pass": true,
+      "detail": {
+        "size_m": [
+          0.284,
+          0.444,
+          0.29
+        ],
+        "largest_m": 0.444,
+        "design_m": [
+          0.28,
+          0.7
+        ],
+        "note": "尺寸含葉冠與花枝。"
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 3376,
+          "LOD1": 1687,
+          "LOD2": 506
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.15,
+        "per_group": {
+          "Main": {
+            "LOD0": 3316,
+            "LOD1": 1657,
+            "LOD2": 497
+          },
+          "Detail_Small": {
+            "LOD0": 60,
+            "LOD1": 30,
+            "LOD2": 9
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          0.2837,
+          0.4437,
+          0.2897
+        ],
+        "blend_dims_m": [
+          0.2837,
+          0.4437,
+          0.2897
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 4e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "YP07_13_PotFallen.001",
+        "YP07_13_PotFallen_Detail_Small_LOD0.001",
+        "YP07_13_PotFallen_Detail_Small_LOD1.001",
+        "YP07_13_PotFallen_Detail_Small_LOD2.001",
+        "YP07_13_PotFallen_LOD0.001",
+        "YP07_13_PotFallen_LOD1.001",
+        "YP07_13_PotFallen_LOD2.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 386496
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 226,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}

@@ -1,0 +1,488 @@
+{
+  "asset": "VH05_YardHouse_B",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "VH05_YardHouse_B_Detail_Small"
+  ],
+  "name_zh": "帶廂房的小院 B（左右相反）",
+  "slot": "A1_QingxiVillage_YardHouse",
+  "note": "帶廂房的小院 B：和 A 同一個配置左右相反（廂房在右邊，院子在左前方），老人家：牆面補過、屋頂苔多、石腳苔多；廂房門邊兩口水缸，院子裡多一張小凳。其他同 A。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 236384,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 4
+    },
+    "LOD1": {
+      "triangles": 118192,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 4
+    },
+    "LOD2": {
+      "triangles": 34237,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 4
+    }
+  },
+  "texture_resolution_px": {
+    "VH05_YardHouse_B_BaseColor.png": [
+      4096,
+      4096
+    ],
+    "VH05_YardHouse_B_Metallic.png": [
+      4096,
+      4096
+    ],
+    "VH05_YardHouse_B_MetallicSmoothness.png": [
+      4096,
+      4096
+    ],
+    "VH05_YardHouse_B_Normal.png": [
+      4096,
+      4096
+    ],
+    "VH05_YardHouse_B_Roughness.png": [
+      4096,
+      4096
+    ],
+    "VH05_YardHouse_B_Stone_BaseColor.png": [
+      4096,
+      4096
+    ],
+    "VH05_YardHouse_B_Stone_Metallic.png": [
+      4096,
+      4096
+    ],
+    "VH05_YardHouse_B_Stone_MetallicSmoothness.png": [
+      4096,
+      4096
+    ],
+    "VH05_YardHouse_B_Stone_Normal.png": [
+      4096,
+      4096
+    ],
+    "VH05_YardHouse_B_Stone_Roughness.png": [
+      4096,
+      4096
+    ],
+    "VH05_YardHouse_B_Wood_BaseColor.png": [
+      4096,
+      4096
+    ],
+    "VH05_YardHouse_B_Wood_Metallic.png": [
+      4096,
+      4096
+    ],
+    "VH05_YardHouse_B_Wood_MetallicSmoothness.png": [
+      4096,
+      4096
+    ],
+    "VH05_YardHouse_B_Wood_Normal.png": [
+      4096,
+      4096
+    ],
+    "VH05_YardHouse_B_Wood_Roughness.png": [
+      4096,
+      4096
+    ],
+    "VL_RoofTiles_BaseColor.png": [
+      1024,
+      1024
+    ],
+    "VL_RoofTiles_MetallicSmoothness.png": [
+      1024,
+      1024
+    ],
+    "VL_RoofTiles_Normal.png": [
+      1024,
+      1024
+    ],
+    "VL_RoofTiles_Roughness.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "centre of the lot at ground level, front (the lane) -Y",
+  "dimensions_m": [
+    11.7811,
+    9.7802,
+    5.765
+  ],
+  "bounds_min_m": [
+    -5.8906,
+    -4.9182,
+    0.0
+  ],
+  "bounds_max_m": [
+    5.8906,
+    4.862,
+    5.765
+  ],
+  "size_limit_m": [
+    12.0,
+    10.0,
+    6.5
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        11.7811,
+        9.7802,
+        5.765
+      ],
+      "min": [
+        -5.8906,
+        -4.9182,
+        0.0
+      ],
+      "max": [
+        5.8906,
+        4.862,
+        5.765
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        11.6192,
+        9.6963,
+        5.1188
+      ],
+      "min": [
+        -5.8089,
+        -4.8616,
+        0.0
+      ],
+      "max": [
+        5.8103,
+        4.8348,
+        5.1188
+      ]
+    }
+  },
+  "lods": {
+    "Detail_Small": {
+      "LOD0": 67388,
+      "LOD1": 33694,
+      "LOD2": 10107
+    },
+    "Wood": {
+      "LOD0": 31868,
+      "LOD1": 15934,
+      "LOD2": 4780
+    },
+    "Stone": {
+      "LOD0": 78452,
+      "LOD1": 39226,
+      "LOD2": 11766
+    },
+    "Main": {
+      "LOD0": 8756,
+      "LOD1": 4378,
+      "LOD2": 1312
+    },
+    "Roof": {
+      "LOD0": 49920,
+      "LOD1": 24960,
+      "LOD2": 6272
+    }
+  },
+  "lod_totals": {
+    "LOD0": 236384,
+    "LOD1": 118192,
+    "LOD2": 34237
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_VH05_YardHouse_B_Main",
+    "M_VH05_YardHouse_B_RoofTiles",
+    "M_VH05_YardHouse_B_Stone",
+    "M_VH05_YardHouse_B_Wood"
+  ],
+  "textures": [
+    "VH05_YardHouse_B_BaseColor.png",
+    "VH05_YardHouse_B_Metallic.png",
+    "VH05_YardHouse_B_MetallicSmoothness.png",
+    "VH05_YardHouse_B_Normal.png",
+    "VH05_YardHouse_B_Roughness.png",
+    "VH05_YardHouse_B_Stone_BaseColor.png",
+    "VH05_YardHouse_B_Stone_Metallic.png",
+    "VH05_YardHouse_B_Stone_MetallicSmoothness.png",
+    "VH05_YardHouse_B_Stone_Normal.png",
+    "VH05_YardHouse_B_Stone_Roughness.png",
+    "VH05_YardHouse_B_Wood_BaseColor.png",
+    "VH05_YardHouse_B_Wood_Metallic.png",
+    "VH05_YardHouse_B_Wood_MetallicSmoothness.png",
+    "VH05_YardHouse_B_Wood_Normal.png",
+    "VH05_YardHouse_B_Wood_Roughness.png",
+    "VL_RoofTiles_BaseColor.png",
+    "VL_RoofTiles_MetallicSmoothness.png",
+    "VL_RoofTiles_Normal.png",
+    "VL_RoofTiles_Roughness.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_size_px_per_atlas": {
+    "Main": 4096,
+    "Stone": 4096,
+    "Wood": 4096
+  },
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_VH05_YardHouse_B_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "VH05_YardHouse_B_BaseColor.png",
+        "Normal": "VH05_YardHouse_B_Normal.png",
+        "MetallicSmoothness": "VH05_YardHouse_B_MetallicSmoothness.png"
+      },
+      "M_VH05_YardHouse_B_RoofTiles": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "VL_RoofTiles_BaseColor.png",
+        "Normal": "VL_RoofTiles_Normal.png",
+        "MetallicSmoothness": "VL_RoofTiles_MetallicSmoothness.png",
+        "uv": "own (tile cells)"
+      },
+      "M_VH05_YardHouse_B_Stone": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "VH05_YardHouse_B_Stone_BaseColor.png",
+        "Normal": "VH05_YardHouse_B_Stone_Normal.png",
+        "MetallicSmoothness": "VH05_YardHouse_B_Stone_MetallicSmoothness.png"
+      },
+      "M_VH05_YardHouse_B_Wood": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "VH05_YardHouse_B_Wood_BaseColor.png",
+        "Normal": "VH05_YardHouse_B_Wood_Normal.png",
+        "MetallicSmoothness": "VH05_YardHouse_B_Wood_MetallicSmoothness.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "VH05_YardHouse_B_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": true,
+  "sockets_blender_xyz": {
+    "Socket_Chimney_Smoke": [
+      3.8,
+      -1.55,
+      5.688
+    ],
+    "Socket_Lane_Gate": [
+      -0.49,
+      -5.0,
+      0.0
+    ],
+    "Socket_Main_Door": [
+      0.0,
+      1.0,
+      0.45
+    ],
+    "Socket_Wing_Door": [
+      2.3,
+      -2.2,
+      0.25
+    ],
+    "Socket_Washing_YP02": [
+      -3.7,
+      -1.05,
+      0.0
+    ],
+    "Socket_Vegetable_Bed": [
+      -3.7,
+      -3.0,
+      0.12
+    ],
+    "Socket_Woodpile_R03": [
+      6.0,
+      -2.8,
+      0.0
+    ],
+    "Socket_R01_Lane_Start": [
+      2.15,
+      -4.69,
+      0.0
+    ],
+    "Socket_R01_Gate_Near": [
+      0.21,
+      -4.69,
+      0.0
+    ],
+    "Socket_R01_Gate_Far": [
+      -1.19,
+      -4.69,
+      0.0
+    ],
+    "Socket_R01_Corner": [
+      -5.69,
+      -4.69,
+      0.0
+    ],
+    "Socket_R01_Side_End": [
+      -5.69,
+      0.1,
+      0.0
+    ]
+  },
+  "sockets_fbx_reimport_xyz": {
+    "Socket_Chimney_Smoke.001": [
+      3.8,
+      -1.55,
+      5.688
+    ],
+    "Socket_Lane_Gate.001": [
+      -0.49,
+      -5.0,
+      0.0
+    ],
+    "Socket_Main_Door.001": [
+      0.0,
+      1.0,
+      0.45
+    ],
+    "Socket_R01_Corner.001": [
+      -5.69,
+      -4.69,
+      0.0
+    ],
+    "Socket_R01_Gate_Far.001": [
+      -1.19,
+      -4.69,
+      0.0
+    ],
+    "Socket_R01_Gate_Near.001": [
+      0.21,
+      -4.69,
+      0.0
+    ],
+    "Socket_R01_Lane_Start.001": [
+      2.15,
+      -4.69,
+      0.0
+    ],
+    "Socket_R01_Side_End.001": [
+      -5.69,
+      0.1,
+      -0.0
+    ],
+    "Socket_Vegetable_Bed.001": [
+      -3.7,
+      -3.0,
+      0.12
+    ],
+    "Socket_Washing_YP02.001": [
+      -3.7,
+      -1.05,
+      0.0
+    ],
+    "Socket_Wing_Door.001": [
+      2.3,
+      -2.2,
+      0.25
+    ],
+    "Socket_Woodpile_R03.001": [
+      6.0,
+      -2.8,
+      0.0
+    ]
+  },
+  "fbx_objects": [
+    "Socket_Chimney_Smoke.001",
+    "Socket_Lane_Gate.001",
+    "Socket_Main_Door.001",
+    "Socket_R01_Corner.001",
+    "Socket_R01_Gate_Far.001",
+    "Socket_R01_Gate_Near.001",
+    "Socket_R01_Lane_Start.001",
+    "Socket_R01_Side_End.001",
+    "Socket_Vegetable_Bed.001",
+    "Socket_Washing_YP02.001",
+    "Socket_Wing_Door.001",
+    "Socket_Woodpile_R03.001",
+    "VH05_YardHouse_B.001",
+    "VH05_YardHouse_B_Collision.001",
+    "VH05_YardHouse_B_Detail_Small_LOD0.001",
+    "VH05_YardHouse_B_Detail_Small_LOD1.001",
+    "VH05_YardHouse_B_Detail_Small_LOD2.001",
+    "VH05_YardHouse_B_LOD0.001",
+    "VH05_YardHouse_B_LOD1.001",
+    "VH05_YardHouse_B_LOD2.001"
+  ],
+  "glb": "VH05_YardHouse_B_v001.glb",
+  "interface": {
+    "main_ridge_m": [
+      5.321,
+      5.321,
+      5.321
+    ],
+    "wing_ridge_m": [
+      4.471,
+      4.471
+    ],
+    "chimney_top_m": 5.765
+  },
+  "modeling_method": "procedural mesh construction (art/source/village-houses-b/vh_yard.py, vh_roof.py, walls, windows, doors and props from vh_court.py); procedural shaders baked to three 4096 atlases (Main, Stone, Wood); roof tiles on the shared 1024 VL tile texture (VL_Shared)",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": {
+        "p10": 201.3,
+        "median": 257.8,
+        "p90": 324.7,
+        "area_m2": 81.4
+      },
+      "inside_or_covered": {
+        "p10": 13.8,
+        "median": 56.2,
+        "p90": 114.8,
+        "area_m2": 417.9
+      },
+      "atlas_px": 4096,
+      "style_spec_target": "256 px/m for buildings"
+    },
+    "Stone": {
+      "visible": {
+        "p10": 246.6,
+        "median": 298.5,
+        "p90": 301.1,
+        "area_m2": 118.6
+      },
+      "inside_or_covered": {
+        "p10": 36.8,
+        "median": 41.5,
+        "p90": 235.4,
+        "area_m2": 75.7
+      },
+      "atlas_px": 4096,
+      "style_spec_target": "256 px/m for buildings"
+    },
+    "Wood": {
+      "visible": {
+        "p10": 220.3,
+        "median": 267.9,
+        "p90": 268.7,
+        "area_m2": 112.3
+      },
+      "inside_or_covered": {
+        "p10": 8.2,
+        "median": 47.0,
+        "p90": 107.6,
+        "area_m2": 295.0
+      },
+      "atlas_px": 4096,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": [
+    34650,
+    85392
+  ],
+  "reference": "art/references/VH05/ (crop of A1_concept_1_overview upper right; proportions from the work pack written sizes, not measured from the image)",
+  "unity_import_verified": "see artifacts/village-houses-unity/ (local Unity batch check, not committed)",
+  "based_on": "new outline (work pack 2026-11-28 VH05, concept A1_concept_1_overview upper right); materials and roof tiles shared with VL01-05 and VH01-04"
+}

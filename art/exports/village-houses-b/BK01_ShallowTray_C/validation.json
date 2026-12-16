@@ -1,0 +1,147 @@
+{
+  "asset": "BK01_ShallowTray_C",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -0.3738,
+          -0.376,
+          0.0
+        ],
+        "max": [
+          0.3766,
+          0.376,
+          0.0836
+        ],
+        "box_m": [
+          [
+            -0.4,
+            -0.41000000000000003,
+            0.0
+          ],
+          [
+            0.4,
+            0.41000000000000003,
+            0.10500000000000001
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 0
+      }
+    },
+    {
+      "check": "size_0.3_to_0.8_m",
+      "pass": true,
+      "detail": {
+        "largest_dimension_m": 0.752
+      }
+    },
+    {
+      "check": "woven_sheet_in_geometry",
+      "pass": true,
+      "detail": {
+        "strip_pitch_m": 0.022
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 21424,
+          "LOD1": 10712,
+          "LOD2": 3598
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.168,
+        "per_group": {
+          "Main": {
+            "LOD0": 16624,
+            "LOD1": 8312,
+            "LOD2": 2492
+          },
+          "Detail_Small": {
+            "LOD0": 4800,
+            "LOD1": 2400,
+            "LOD2": 1106
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          0.7504,
+          0.7519,
+          0.0836
+        ],
+        "blend_dims_m": [
+          0.7504,
+          0.7519,
+          0.0836
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 4e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "BK01_ShallowTray_C.001",
+        "BK01_ShallowTray_C_Detail_Small_LOD0.001",
+        "BK01_ShallowTray_C_Detail_Small_LOD1.001",
+        "BK01_ShallowTray_C_Detail_Small_LOD2.001",
+        "BK01_ShallowTray_C_LOD0.001",
+        "BK01_ShallowTray_C_LOD1.001",
+        "BK01_ShallowTray_C_LOD2.001",
+        "Socket_Goods.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {
+        "Socket_Goods.001": [
+          0.0,
+          0.0,
+          0.02
+        ]
+      }
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 2489660
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 156,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}

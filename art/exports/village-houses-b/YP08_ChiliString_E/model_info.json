@@ -1,0 +1,214 @@
+{
+  "asset": "YP08_ChiliString_E",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "YP08_ChiliString_E_Detail_Small"
+  ],
+  "name_zh": "辣椒串 E",
+  "slot": "A1_QingxiVillage_HangingString",
+  "note": "辣椒串 E（長約 0.50 m、8 層、深牛血紅為主；概念圖 6 左邊院門旁屋簷下那串、概念圖 2 攤位垂簾下的掛串）：麻繩圈掛在釘子上，底下一團麻繩把辣椒梗綁在一條麻繩上；順著繩子一層一層綁上乾辣椒，每根往外往下彎、皺縮，顏色是暗紅（深牛血紅、偏褐的暗紅，少數比較暗沉），不是鮮紅；上面最寬、往下收，尾端繩子上掛三根散的。每根辣椒有乾掉的五瓣萼片和一小段梗。原點在最下面辣椒尖端的正下方（z = 0），Socket_Hang 是繩圈頂端（掛在釘子上的位置）。沒有碰撞。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 13328,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 6664,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1998,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "texture_resolution_px": {
+    "YP08_ChiliString_E_BaseColor.png": [
+      1024,
+      1024
+    ],
+    "YP08_ChiliString_E_Metallic.png": [
+      1024,
+      1024
+    ],
+    "YP08_ChiliString_E_MetallicSmoothness.png": [
+      1024,
+      1024
+    ],
+    "YP08_ChiliString_E_Normal.png": [
+      1024,
+      1024
+    ],
+    "YP08_ChiliString_E_Roughness.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom centre of the string (z = 0 at its lowest tip), front -Y; Socket_Hang at the top of the loop",
+  "dimensions_m": [
+    0.3487,
+    0.2919,
+    0.5459
+  ],
+  "bounds_min_m": [
+    -0.1855,
+    -0.1578,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.1631,
+    0.1342,
+    0.5459
+  ],
+  "size_limit_m": [
+    0.44,
+    0.34,
+    1.0
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        0.3487,
+        0.2919,
+        0.5459
+      ],
+      "min": [
+        -0.1855,
+        -0.1578,
+        0.0
+      ],
+      "max": [
+        0.1631,
+        0.1342,
+        0.5459
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        0.0933,
+        0.0844,
+        0.3032
+      ],
+      "min": [
+        -0.0494,
+        -0.0448,
+        0.1192
+      ],
+      "max": [
+        0.0438,
+        0.0396,
+        0.4224
+      ]
+    }
+  },
+  "lods": {
+    "Main": {
+      "LOD0": 10192,
+      "LOD1": 5096,
+      "LOD2": 1528
+    },
+    "Detail_Small": {
+      "LOD0": 3136,
+      "LOD1": 1568,
+      "LOD2": 470
+    }
+  },
+  "lod_totals": {
+    "LOD0": 13328,
+    "LOD1": 6664,
+    "LOD2": 1998
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_YP08_ChiliString_E_Main"
+  ],
+  "textures": [
+    "YP08_ChiliString_E_BaseColor.png",
+    "YP08_ChiliString_E_Metallic.png",
+    "YP08_ChiliString_E_MetallicSmoothness.png",
+    "YP08_ChiliString_E_Normal.png",
+    "YP08_ChiliString_E_Roughness.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_size_px_per_atlas": {
+    "Main": 1024
+  },
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_YP08_ChiliString_E_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "YP08_ChiliString_E_BaseColor.png",
+        "Normal": "YP08_ChiliString_E_Normal.png",
+        "MetallicSmoothness": "YP08_ChiliString_E_MetallicSmoothness.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "YP08_ChiliString_E_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": false,
+  "sockets_blender_xyz": {
+    "Socket_Hang": [
+      0.0,
+      0.0,
+      0.55
+    ]
+  },
+  "sockets_fbx_reimport_xyz": {
+    "Socket_Hang.001": [
+      0.0,
+      0.0,
+      0.55
+    ]
+  },
+  "fbx_objects": [
+    "Socket_Hang.001",
+    "YP08_ChiliString_E.001",
+    "YP08_ChiliString_E_Detail_Small_LOD0.001",
+    "YP08_ChiliString_E_Detail_Small_LOD1.001",
+    "YP08_ChiliString_E_Detail_Small_LOD2.001",
+    "YP08_ChiliString_E_LOD0.001",
+    "YP08_ChiliString_E_LOD1.001",
+    "YP08_ChiliString_E_LOD2.001"
+  ],
+  "glb": "YP08_ChiliString_E_v001.glb",
+  "interface": {
+    "length_m": 0.546,
+    "chilies": 56
+  },
+  "modeling_method": "procedural mesh construction (art/source/village-houses-b/yp_strings.py: lofted wrinkled chillies with calyx and stem, hemp cord, loop and binding); procedural shaders baked to one 1024 atlas (Main), one material",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": {
+        "p10": 662.5,
+        "median": 717.5,
+        "p90": 759.1,
+        "area_m2": 0.6
+      },
+      "inside_or_covered": {
+        "p10": 438.9,
+        "median": 462.6,
+        "p90": 575.1,
+        "area_m2": 0.1
+      },
+      "atlas_px": 1024,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": null,
+  "reference": "art/references/YP08/ (crops of A1_concept_6_homes_lane left and A1_concept_2_entry stall strings)",
+  "unity_import_verified": "see artifacts/village-houses-unity/ (local Unity batch check, not committed)",
+  "based_on": "new piece (work pack 2026-11-28 YP08); hemp shader from mk_mats.hemp; same build as YP08_ChiliString_A with its own length, layers, colour mix and seed"
+}

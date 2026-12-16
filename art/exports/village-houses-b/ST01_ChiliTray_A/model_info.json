@@ -1,0 +1,206 @@
+{
+  "asset": "ST01_ChiliTray_A",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "ST01_ChiliTray_A_Detail_Small"
+  ],
+  "name_zh": "乾辣椒竹盤 A",
+  "slot": "A1_QingxiVillage_StallGoods",
+  "note": "乾辣椒竹盤（直徑 0.50 m，120 根；概念圖 3）：和 BK01 淺竹盤同一種竹編盤，上面攤兩層曬乾的辣椒（和 YP08 辣椒串同一種辣椒、同一種暗紅），放在 MS01 桌面上。原點在底部中心。沒有碰撞。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 39200,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 19600,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 5878,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "texture_resolution_px": {
+    "ST01_ChiliTray_A_BaseColor.png": [
+      1024,
+      1024
+    ],
+    "ST01_ChiliTray_A_Metallic.png": [
+      1024,
+      1024
+    ],
+    "ST01_ChiliTray_A_MetallicSmoothness.png": [
+      1024,
+      1024
+    ],
+    "ST01_ChiliTray_A_Normal.png": [
+      1024,
+      1024
+    ],
+    "ST01_ChiliTray_A_Roughness.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom centre (z = 0 at the lowest point), front -Y",
+  "dimensions_m": [
+    0.5091,
+    0.5113,
+    0.0878
+  ],
+  "bounds_min_m": [
+    -0.2525,
+    -0.2557,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.2566,
+    0.2557,
+    0.0878
+  ],
+  "size_limit_m": [
+    0.62,
+    0.62,
+    0.5
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        0.5015,
+        0.5015,
+        0.0878
+      ],
+      "min": [
+        -0.2508,
+        -0.2508,
+        0.0
+      ],
+      "max": [
+        0.2508,
+        0.2508,
+        0.0878
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        0.5091,
+        0.5113,
+        0.0537
+      ],
+      "min": [
+        -0.2525,
+        -0.2557,
+        0.0206
+      ],
+      "max": [
+        0.2566,
+        0.2557,
+        0.0742
+      ]
+    }
+  },
+  "lods": {
+    "Main": {
+      "LOD0": 29216,
+      "LOD1": 14608,
+      "LOD2": 4382
+    },
+    "Detail_Small": {
+      "LOD0": 9984,
+      "LOD1": 4992,
+      "LOD2": 1496
+    }
+  },
+  "lod_totals": {
+    "LOD0": 39200,
+    "LOD1": 19600,
+    "LOD2": 5878
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_ST01_ChiliTray_A_Main"
+  ],
+  "textures": [
+    "ST01_ChiliTray_A_BaseColor.png",
+    "ST01_ChiliTray_A_Metallic.png",
+    "ST01_ChiliTray_A_MetallicSmoothness.png",
+    "ST01_ChiliTray_A_Normal.png",
+    "ST01_ChiliTray_A_Roughness.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_size_px_per_atlas": {
+    "Main": 1024
+  },
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_ST01_ChiliTray_A_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "ST01_ChiliTray_A_BaseColor.png",
+        "Normal": "ST01_ChiliTray_A_Normal.png",
+        "MetallicSmoothness": "ST01_ChiliTray_A_MetallicSmoothness.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "ST01_ChiliTray_A_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": false,
+  "sockets_blender_xyz": {},
+  "sockets_fbx_reimport_xyz": {},
+  "fbx_objects": [
+    "ST01_ChiliTray_A.001",
+    "ST01_ChiliTray_A_Detail_Small_LOD0.001",
+    "ST01_ChiliTray_A_Detail_Small_LOD1.001",
+    "ST01_ChiliTray_A_Detail_Small_LOD2.001",
+    "ST01_ChiliTray_A_LOD0.001",
+    "ST01_ChiliTray_A_LOD1.001",
+    "ST01_ChiliTray_A_LOD2.001"
+  ],
+  "glb": "ST01_ChiliTray_A_v001.glb",
+  "interface": {
+    "dims_m": [
+      0.509,
+      0.511,
+      0.088
+    ],
+    "kind": "chili_tray",
+    "chilies": 120
+  },
+  "modeling_method": "procedural mesh construction (art/source/village-houses-b/st_goods.py, tray); procedural shaders baked to one 1024 atlas (Main), one material",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": {
+        "p10": 349.9,
+        "median": 379.7,
+        "p90": 401.3,
+        "area_m2": 0.5
+      },
+      "inside_or_covered": {
+        "p10": 265.0,
+        "median": 292.5,
+        "p90": 295.8,
+        "area_m2": 1.1
+      },
+      "atlas_px": 1024,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": null,
+  "reference": "art/references/ST01-stall-goods/ (crops of A1_concept_3_landmark stall goods; the older art/references/ST01/ is the mountain-city street furniture set)",
+  "unity_import_verified": "see artifacts/village-houses-unity/ (local Unity batch check, not committed)",
+  "based_on": "new piece (work pack 2026-11-28 ST01)"
+}

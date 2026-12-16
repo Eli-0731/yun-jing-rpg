@@ -1,0 +1,275 @@
+{
+  "asset": "VH05_YardHouse_A",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -5.8906,
+          -4.9182,
+          0.0
+        ],
+        "max": [
+          5.8906,
+          4.862,
+          5.765
+        ],
+        "box_m": [
+          [
+            -6.0,
+            -5.0,
+            0.0
+          ],
+          [
+            6.0,
+            5.0,
+            6.5
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 0.01006
+      }
+    },
+    {
+      "check": "l_shape_main_and_wing",
+      "pass": true,
+      "detail": {
+        "main_ridge_m": [
+          5.321,
+          5.321,
+          5.321
+        ],
+        "wing_ridge_m": [
+          4.471,
+          4.471
+        ],
+        "wing_side": "left"
+      }
+    },
+    {
+      "check": "two_buildings_gap",
+      "pass": true,
+      "detail": {
+        "first_hit_from_above_m": null,
+        "note": "None: nothing of the asset between the main eave and the wing gable (open to the ground)"
+      }
+    },
+    {
+      "check": "yard_patch_3x4_clear",
+      "pass": true,
+      "detail": {
+        "patch_m": [
+          3.0,
+          4.0
+        ],
+        "highest_m": 0.12
+      }
+    },
+    {
+      "check": "r01_wall_lines_clear",
+      "pass": true,
+      "detail": {
+        "lane_line_y_m": -4.69,
+        "side_line_x_m": 5.69,
+        "side_first_hit_y_m": null
+      }
+    },
+    {
+      "check": "chimney_above_wing_ridge",
+      "pass": true,
+      "detail": {
+        "chimney_top_m": 5.765
+      }
+    },
+    {
+      "check": "collision_houses_closed_yard_open",
+      "pass": true,
+      "detail": {
+        "yard_floor_hit": false,
+        "top_step_m": 0.45,
+        "from_lane_first_hit_y_m": 1.0
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 209442,
+          "LOD1": 104720,
+          "LOD2": 30199
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.144,
+        "per_group": {
+          "Detail_Small": {
+            "LOD0": 44062,
+            "LOD1": 22030,
+            "LOD2": 6609
+          },
+          "Wood": {
+            "LOD0": 31524,
+            "LOD1": 15762,
+            "LOD2": 4728
+          },
+          "Stone": {
+            "LOD0": 76908,
+            "LOD1": 38454,
+            "LOD2": 11536
+          },
+          "Main": {
+            "LOD0": 7028,
+            "LOD1": 3514,
+            "LOD2": 1054
+          },
+          "Roof": {
+            "LOD0": 49920,
+            "LOD1": 24960,
+            "LOD2": 6272
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          11.7811,
+          9.7802,
+          5.765
+        ],
+        "blend_dims_m": [
+          11.7811,
+          9.7802,
+          5.765
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 4e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "Socket_Chimney_Smoke.001",
+        "Socket_Lane_Gate.001",
+        "Socket_Main_Door.001",
+        "Socket_R01_Corner.001",
+        "Socket_R01_Gate_Far.001",
+        "Socket_R01_Gate_Near.001",
+        "Socket_R01_Lane_Start.001",
+        "Socket_R01_Side_End.001",
+        "Socket_Vegetable_Bed.001",
+        "Socket_Washing_YP02.001",
+        "Socket_Wing_Door.001",
+        "Socket_Woodpile_R03.001",
+        "VH05_YardHouse_A.001",
+        "VH05_YardHouse_A_Collision.001",
+        "VH05_YardHouse_A_Detail_Small_LOD0.001",
+        "VH05_YardHouse_A_Detail_Small_LOD1.001",
+        "VH05_YardHouse_A_Detail_Small_LOD2.001",
+        "VH05_YardHouse_A_LOD0.001",
+        "VH05_YardHouse_A_LOD1.001",
+        "VH05_YardHouse_A_LOD2.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {
+        "Socket_Chimney_Smoke.001": [
+          -3.8,
+          -1.55,
+          5.688
+        ],
+        "Socket_Lane_Gate.001": [
+          0.49,
+          -5.0,
+          0.0
+        ],
+        "Socket_Main_Door.001": [
+          0.0,
+          1.0,
+          0.45
+        ],
+        "Socket_R01_Corner.001": [
+          5.69,
+          -4.69,
+          0.0
+        ],
+        "Socket_R01_Gate_Far.001": [
+          1.19,
+          -4.69,
+          0.0
+        ],
+        "Socket_R01_Gate_Near.001": [
+          -0.21,
+          -4.69,
+          0.0
+        ],
+        "Socket_R01_Lane_Start.001": [
+          -2.15,
+          -4.69,
+          0.0
+        ],
+        "Socket_R01_Side_End.001": [
+          5.69,
+          0.1,
+          -0.0
+        ],
+        "Socket_Vegetable_Bed.001": [
+          3.7,
+          -3.0,
+          0.12
+        ],
+        "Socket_Washing_YP02.001": [
+          3.7,
+          -1.05,
+          0.0
+        ],
+        "Socket_Wing_Door.001": [
+          -2.3,
+          -2.2,
+          0.25
+        ],
+        "Socket_Woodpile_R03.001": [
+          -6.0,
+          -2.8,
+          0.0
+        ]
+      }
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": "collision mesh present"
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 25395692
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 2274,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}

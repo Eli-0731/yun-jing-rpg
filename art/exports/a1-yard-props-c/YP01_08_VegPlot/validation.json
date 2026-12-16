@@ -1,0 +1,168 @@
+{
+  "asset": "YP01_08_VegPlot",
+  "checks": [
+    {
+      "check": "footprint_within_limit",
+      "pass": true,
+      "detail": {
+        "min": [
+          -1.0284,
+          -1.556,
+          0.0
+        ],
+        "max": [
+          1.0704,
+          1.5365,
+          1.3642
+        ],
+        "box_m": [
+          [
+            -1.2,
+            -1.6,
+            0.0
+          ],
+          [
+            1.2,
+            1.6,
+            1.5
+          ]
+        ]
+      }
+    },
+    {
+      "check": "base_at_z0",
+      "pass": true,
+      "detail": {
+        "min_z": 0.0,
+        "design_min_z": 0.0,
+        "largest_clamp_m": 0.02203
+      }
+    },
+    {
+      "check": "crop_cap_on_ridge",
+      "pass": true,
+      "detail": {
+        "cap_z_at_0p2_m": [
+          0.17,
+          0.17,
+          0.172
+        ],
+        "bare_ridge_z_m": [
+          0.163,
+          0.163,
+          0.163
+        ],
+        "note": "the cap rims sit 4 mm under the bare ridge, its crown 9 mm over it"
+      }
+    },
+    {
+      "check": "lod_ratios_50_15",
+      "pass": true,
+      "detail": {
+        "triangles": {
+          "LOD0": 91074,
+          "LOD1": 45537,
+          "LOD2": 13659
+        },
+        "LOD1": 0.5,
+        "LOD2": 0.15,
+        "per_group": {
+          "Main": {
+            "LOD0": 36688,
+            "LOD1": 18344,
+            "LOD2": 5503
+          },
+          "Detail_Small": {
+            "LOD0": 45610,
+            "LOD1": 22805,
+            "LOD2": 6840
+          },
+          "Wood": {
+            "LOD0": 8776,
+            "LOD1": 4388,
+            "LOD2": 1316
+          }
+        }
+      }
+    },
+    {
+      "check": "fbx_reimport_dimensions",
+      "pass": true,
+      "detail": {
+        "fbx_lod0_dims_m": [
+          2.0988,
+          3.0925,
+          1.3642
+        ],
+        "blend_dims_m": [
+          2.0988,
+          3.0925,
+          1.3642
+        ],
+        "tolerance_m": 0.02,
+        "max_error_m": 2e-05
+      }
+    },
+    {
+      "check": "fbx_has_lod0_1_2",
+      "pass": true,
+      "detail": [
+        "Socket_Ridge_C.001",
+        "Socket_Ridge_L.001",
+        "Socket_Ridge_R.001",
+        "YP01_08_VegPlot.001",
+        "YP01_08_VegPlot_Collision.001",
+        "YP01_08_VegPlot_Detail_Small_LOD0.001",
+        "YP01_08_VegPlot_Detail_Small_LOD1.001",
+        "YP01_08_VegPlot_Detail_Small_LOD2.001",
+        "YP01_08_VegPlot_LOD0.001",
+        "YP01_08_VegPlot_LOD1.001",
+        "YP01_08_VegPlot_LOD2.001"
+      ]
+    },
+    {
+      "check": "fbx_sockets",
+      "pass": true,
+      "detail": {
+        "Socket_Ridge_C.001": [
+          0.0,
+          0.0,
+          0.26
+        ],
+        "Socket_Ridge_L.001": [
+          -0.62,
+          0.0,
+          0.26
+        ],
+        "Socket_Ridge_R.001": [
+          0.62,
+          0.0,
+          0.26
+        ]
+      }
+    },
+    {
+      "check": "fbx_collision",
+      "pass": true,
+      "detail": "collision mesh present"
+    },
+    {
+      "check": "glb_written",
+      "pass": true,
+      "detail": {
+        "bytes": 7064324
+      }
+    },
+    {
+      "check": "ten_views_rendered",
+      "pass": true,
+      "detail": "orthographic, framing asserted per view"
+    }
+  ],
+  "all_pass": true,
+  "seconds": 199,
+  "not_checked": [
+    "in-engine lighting and walking (see the Unity report)",
+    "mobile frame rate (not measured)"
+  ]
+}

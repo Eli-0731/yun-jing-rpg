@@ -1,0 +1,461 @@
+{
+  "asset": "VH04_StreetShop_B",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "VH04_StreetShop_B_Detail_Small"
+  ],
+  "name_zh": "臨街店屋 B（布莊）",
+  "slot": "A1_QingxiVillage_StreetShop_Cloth",
+  "note": "臨街店屋 B（布莊，勤快人家）：和 A 同一個屋架、店面、櫃台、貨架和碰撞範圍，賣布。木頭暖色、牆面乾淨、屋頂苔少；靛藍染的布篷（沒有補丁，垂簾整齊）；左間是兩根竹柱兩道竹橫桿的晾布架，掛著靛藍、本色、茜紅幾段布；櫃台上攤開一段靛藍布、疊著幾塊布、一把木尺、兩卷布；貨架上以布匹、布包為主；店前一張長凳放布卷，一只竹籃裝零頭布；右前角一只有蓋陶缸。碰撞同 A，店前長凳一帶高 0.5 m。",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 135818,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 4
+    },
+    "LOD1": {
+      "triangles": 67908,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 4
+    },
+    "LOD2": {
+      "triangles": 19856,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 4
+    }
+  },
+  "texture_resolution_px": {
+    "VH04_StreetShop_B_BaseColor.png": [
+      4096,
+      4096
+    ],
+    "VH04_StreetShop_B_Metallic.png": [
+      4096,
+      4096
+    ],
+    "VH04_StreetShop_B_MetallicSmoothness.png": [
+      4096,
+      4096
+    ],
+    "VH04_StreetShop_B_Normal.png": [
+      4096,
+      4096
+    ],
+    "VH04_StreetShop_B_Roughness.png": [
+      4096,
+      4096
+    ],
+    "VH04_StreetShop_B_Stone_BaseColor.png": [
+      2048,
+      2048
+    ],
+    "VH04_StreetShop_B_Stone_Metallic.png": [
+      2048,
+      2048
+    ],
+    "VH04_StreetShop_B_Stone_MetallicSmoothness.png": [
+      2048,
+      2048
+    ],
+    "VH04_StreetShop_B_Stone_Normal.png": [
+      2048,
+      2048
+    ],
+    "VH04_StreetShop_B_Stone_Roughness.png": [
+      2048,
+      2048
+    ],
+    "VH04_StreetShop_B_Wood_BaseColor.png": [
+      4096,
+      4096
+    ],
+    "VH04_StreetShop_B_Wood_Metallic.png": [
+      4096,
+      4096
+    ],
+    "VH04_StreetShop_B_Wood_MetallicSmoothness.png": [
+      4096,
+      4096
+    ],
+    "VH04_StreetShop_B_Wood_Normal.png": [
+      4096,
+      4096
+    ],
+    "VH04_StreetShop_B_Wood_Roughness.png": [
+      4096,
+      4096
+    ],
+    "VL_RoofTiles_BaseColor.png": [
+      1024,
+      1024
+    ],
+    "VL_RoofTiles_MetallicSmoothness.png": [
+      1024,
+      1024
+    ],
+    "VL_RoofTiles_Normal.png": [
+      1024,
+      1024
+    ],
+    "VL_RoofTiles_Roughness.png": [
+      1024,
+      1024
+    ]
+  },
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "centre of the lot at ground level, front (the street, the open shop front) -Y",
+  "dimensions_m": [
+    6.7642,
+    5.8443,
+    5.8842
+  ],
+  "bounds_min_m": [
+    -3.3821,
+    -2.9823,
+    0.0
+  ],
+  "bounds_max_m": [
+    3.3821,
+    2.862,
+    5.8842
+  ],
+  "size_limit_m": [
+    7.0,
+    6.0,
+    6.5
+  ],
+  "pieces": {
+    "Main": {
+      "dims_m": [
+        6.7642,
+        5.8443,
+        5.8842
+      ],
+      "min": [
+        -3.3821,
+        -2.9823,
+        0.0
+      ],
+      "max": [
+        3.3821,
+        2.862,
+        5.8842
+      ]
+    },
+    "Detail_Small": {
+      "dims_m": [
+        6.5765,
+        5.5917,
+        3.9104
+      ],
+      "min": [
+        -3.2965,
+        -2.916,
+        0.0
+      ],
+      "max": [
+        3.28,
+        2.6757,
+        3.9104
+      ]
+    }
+  },
+  "lods": {
+    "Stone": {
+      "LOD0": 23868,
+      "LOD1": 11934,
+      "LOD2": 3580
+    },
+    "Wood": {
+      "LOD0": 17932,
+      "LOD1": 8966,
+      "LOD2": 2688
+    },
+    "Main": {
+      "LOD0": 48528,
+      "LOD1": 24264,
+      "LOD2": 7278
+    },
+    "Detail_Small": {
+      "LOD0": 24370,
+      "LOD1": 12184,
+      "LOD2": 3654
+    },
+    "Roof": {
+      "LOD0": 21120,
+      "LOD1": 10560,
+      "LOD2": 2656
+    }
+  },
+  "lod_totals": {
+    "LOD0": 135818,
+    "LOD1": 67908,
+    "LOD2": 19856
+  },
+  "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
+  "materials": [
+    "M_VH04_StreetShop_B_Main",
+    "M_VH04_StreetShop_B_RoofTiles",
+    "M_VH04_StreetShop_B_Stone",
+    "M_VH04_StreetShop_B_Wood"
+  ],
+  "textures": [
+    "VH04_StreetShop_B_BaseColor.png",
+    "VH04_StreetShop_B_Metallic.png",
+    "VH04_StreetShop_B_MetallicSmoothness.png",
+    "VH04_StreetShop_B_Normal.png",
+    "VH04_StreetShop_B_Roughness.png",
+    "VH04_StreetShop_B_Stone_BaseColor.png",
+    "VH04_StreetShop_B_Stone_Metallic.png",
+    "VH04_StreetShop_B_Stone_MetallicSmoothness.png",
+    "VH04_StreetShop_B_Stone_Normal.png",
+    "VH04_StreetShop_B_Stone_Roughness.png",
+    "VH04_StreetShop_B_Wood_BaseColor.png",
+    "VH04_StreetShop_B_Wood_Metallic.png",
+    "VH04_StreetShop_B_Wood_MetallicSmoothness.png",
+    "VH04_StreetShop_B_Wood_Normal.png",
+    "VH04_StreetShop_B_Wood_Roughness.png",
+    "VL_RoofTiles_BaseColor.png",
+    "VL_RoofTiles_MetallicSmoothness.png",
+    "VL_RoofTiles_Normal.png",
+    "VL_RoofTiles_Roughness.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_size_px_per_atlas": {
+    "Main": 4096,
+    "Stone": 2048,
+    "Wood": 4096
+  },
+  "unity": {
+    "pipeline": "URP Lit",
+    "axes": "imported with bakeAxisConversion: Unity local = (Blender x, z, y); the model front faces Unity -Z",
+    "materials": {
+      "M_VH04_StreetShop_B_Main": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "VH04_StreetShop_B_BaseColor.png",
+        "Normal": "VH04_StreetShop_B_Normal.png",
+        "MetallicSmoothness": "VH04_StreetShop_B_MetallicSmoothness.png"
+      },
+      "M_VH04_StreetShop_B_RoofTiles": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "VL_RoofTiles_BaseColor.png",
+        "Normal": "VL_RoofTiles_Normal.png",
+        "MetallicSmoothness": "VL_RoofTiles_MetallicSmoothness.png",
+        "uv": "own (tile cells)"
+      },
+      "M_VH04_StreetShop_B_Stone": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "VH04_StreetShop_B_Stone_BaseColor.png",
+        "Normal": "VH04_StreetShop_B_Stone_Normal.png",
+        "MetallicSmoothness": "VH04_StreetShop_B_Stone_MetallicSmoothness.png"
+      },
+      "M_VH04_StreetShop_B_Wood": {
+        "shader": "Universal Render Pipeline/Lit",
+        "BaseColor": "VH04_StreetShop_B_Wood_BaseColor.png",
+        "Normal": "VH04_StreetShop_B_Wood_Normal.png",
+        "MetallicSmoothness": "VH04_StreetShop_B_Wood_MetallicSmoothness.png"
+      }
+    },
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, A smoothness",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root",
+    "collision": "VH04_StreetShop_B_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "collision": true,
+  "sockets_blender_xyz": {
+    "Socket_ShopFront": [
+      1.98,
+      -2.05,
+      0.0
+    ],
+    "Socket_Counter": [
+      0.0,
+      -0.76,
+      1.2
+    ],
+    "Socket_Table": [
+      -1.875,
+      -0.75,
+      0.92
+    ],
+    "Socket_Shelf_0": [
+      1.6,
+      1.73,
+      0.495
+    ],
+    "Socket_Shelf_1": [
+      1.6,
+      1.73,
+      1.145
+    ],
+    "Socket_Shelf_2": [
+      1.6,
+      1.73,
+      1.795
+    ],
+    "Socket_Shelf_3": [
+      1.6,
+      1.73,
+      2.445
+    ],
+    "Socket_BackDoor": [
+      0.0,
+      2.25,
+      0.3
+    ],
+    "Socket_Awning_Under": [
+      -0.2,
+      -2.13,
+      0.0
+    ]
+  },
+  "sockets_fbx_reimport_xyz": {
+    "Socket_Awning_Under.001": [
+      -0.2,
+      -2.13,
+      0.0
+    ],
+    "Socket_BackDoor.001": [
+      0.0,
+      2.25,
+      0.3
+    ],
+    "Socket_Counter.001": [
+      0.0,
+      -0.76,
+      1.2
+    ],
+    "Socket_Shelf_0.001": [
+      1.6,
+      1.73,
+      0.495
+    ],
+    "Socket_Shelf_1.001": [
+      1.6,
+      1.73,
+      1.145
+    ],
+    "Socket_Shelf_2.001": [
+      1.6,
+      1.73,
+      1.795
+    ],
+    "Socket_Shelf_3.001": [
+      1.6,
+      1.73,
+      2.445
+    ],
+    "Socket_ShopFront.001": [
+      1.98,
+      -2.05,
+      0.0
+    ],
+    "Socket_Table.001": [
+      -1.875,
+      -0.75,
+      0.92
+    ]
+  },
+  "fbx_objects": [
+    "Socket_Awning_Under.001",
+    "Socket_BackDoor.001",
+    "Socket_Counter.001",
+    "Socket_Shelf_0.001",
+    "Socket_Shelf_1.001",
+    "Socket_Shelf_2.001",
+    "Socket_Shelf_3.001",
+    "Socket_ShopFront.001",
+    "Socket_Table.001",
+    "VH04_StreetShop_B.001",
+    "VH04_StreetShop_B_Collision.001",
+    "VH04_StreetShop_B_Detail_Small_LOD0.001",
+    "VH04_StreetShop_B_Detail_Small_LOD1.001",
+    "VH04_StreetShop_B_Detail_Small_LOD2.001",
+    "VH04_StreetShop_B_LOD0.001",
+    "VH04_StreetShop_B_LOD1.001",
+    "VH04_StreetShop_B_LOD2.001"
+  ],
+  "glb": "VH04_StreetShop_B_v001.glb",
+  "interface": {
+    "ridge_m": [
+      5.78,
+      5.771,
+      5.78
+    ],
+    "counter_top_m": 1.21,
+    "awning_m": [
+      2.756,
+      2.732,
+      2.76
+    ],
+    "collision": {
+      "west": -3.12,
+      "east": 3.12,
+      "back": 2.37
+    }
+  },
+  "modeling_method": "procedural mesh construction (art/source/village-houses-b/vh_shop.py, vh_roof.py, props from vh_court.py); procedural shaders baked to atlases Main 4096, Stone 2048, Wood 4096; roof tiles on the shared 1024 VL tile texture (VL_Shared)",
+  "texel_density_px_per_m": {
+    "Main": {
+      "visible": {
+        "p10": 255.7,
+        "median": 283.7,
+        "p90": 486.5,
+        "area_m2": 83.1
+      },
+      "inside_or_covered": {
+        "p10": 12.2,
+        "median": 47.9,
+        "p90": 102.0,
+        "area_m2": 192.9
+      },
+      "atlas_px": 4096,
+      "style_spec_target": "256 px/m for buildings"
+    },
+    "Stone": {
+      "visible": {
+        "p10": 200.1,
+        "median": 276.8,
+        "p90": 280.9,
+        "area_m2": 35.9
+      },
+      "inside_or_covered": {
+        "p10": 34.4,
+        "median": 62.7,
+        "p90": 218.4,
+        "area_m2": 25.5
+      },
+      "atlas_px": 2048,
+      "style_spec_target": "256 px/m for buildings"
+    },
+    "Wood": {
+      "visible": {
+        "p10": 238.6,
+        "median": 328.3,
+        "p90": 329.5,
+        "area_m2": 89.2
+      },
+      "inside_or_covered": {
+        "p10": 10.2,
+        "median": 96.9,
+        "p90": 146.8,
+        "area_m2": 200.3
+      },
+      "atlas_px": 4096,
+      "style_spec_target": "256 px/m for buildings"
+    }
+  },
+  "hidden_faces_downweighted": [
+    16484,
+    39788
+  ],
+  "reference": "art/references/VH04/ (AI three-view VH04/VH04-threeview; proportions from the work pack's written sizes, not measured from the image)",
+  "unity_import_verified": "see artifacts/village-houses-unity/ (local Unity batch check, not committed)",
+  "based_on": "VH04_StreetShop (the sample, work pack 2026-11-28 VH04 x 3): the same frame, front, counter, shelves and collision footprint, variant B"
+}
