@@ -22,7 +22,7 @@ def place(o, loc, rot=(0, 0, 0)):
     o.location = loc; o.rotation_euler = rot; Q.apply_all(o); bpy.ops.object.transform_apply(location=True); return o
 
 
-def roller_mesh(name, mat, rr, L=.7, R=.2, grooves=18):
+def roller_mesh(name, mat, rr, L=.7, R=.2, grooves=12):            # core v002 (12/17): fewer, shallower grooves - 18-20 deep ones read as a bundle of logs
     bpy.ops.mesh.primitive_cylinder_add(vertices=grooves * 8, radius=R, depth=L); o = bpy.context.object; o.name = name
     md = o.modifiers.new('b', 'BEVEL'); md.width = .025; md.segments = 2; md.limit_method = 'ANGLE'; md.angle_limit = math.radians(50)
     bpy.context.view_layer.objects.active = o; bpy.ops.object.modifier_apply(modifier='b')
@@ -33,7 +33,7 @@ def roller_mesh(name, mat, rr, L=.7, R=.2, grooves=18):
         r = math.hypot(v.co.x, v.co.y)
         if r > R * .8:
             a = math.atan2(v.co.y, v.co.x); g = (a / (2 * math.pi) * grooves) % 1
-            groove = .032 * max(0, 1 - abs(g - .5) / .3) ** .75                # v002d review: deep V groove; ribs keep a worn, rounded crest
+            groove = .018 * max(0, 1 - abs(g - .5) / .22) ** .9                # v002d review: deep V groove; ribs keep a worn, rounded crest
             groove += .004 * (abs(g - .5) / .5) ** 2
             wob = .006 * noise.noise(Vector((a * 3, v.co.z * 6, sd))) + .004 * noise.noise(v.co * 25)
             k = (r - groove + wob) / r; v.co.x *= k; v.co.y *= k
@@ -60,9 +60,9 @@ def roller(pid, P, d):
         # v002b review (three-view option4): two thick square posts + one crossbeam under the roller, axle through the post tops; weathered
         # grey-brown wood with cracks and moss at the feet - not dark and smooth
         bpy.data.objects.remove(st); RL, RR = .8, .29
-        st = roller_mesh(pid + '_Roller', sm, rr, L=RL, R=RR, grooves=20); K.set_tv(st, [.5] * len(st.data.vertices))
-        wm = K.old_wood(pid + '_WoodProc', axis='Z', cols=CFG.get('wood7', ((.07, .056, .042), (.19, .158, .118), (.33, .285, .215))), crack=1.4)
-        K.mossify(wm, CFG.get('wmoss', .55), reach=.25, lichen=.25, col=Q.QS01_MOSS)
+        st = roller_mesh(pid + '_Roller', sm, rr, L=RL, R=RR, grooves=14); K.set_tv(st, [.5] * len(st.data.vertices))
+        wm = K.old_wood(pid + '_WoodProc', axis='Z', cols=CFG.get('wood7', ((.045, .033, .022), (.12, .09, .06), (.22, .17, .11))), crack=1.4)   # core v002: darker warm brown, not birch-white
+        K.mossify(wm, CFG.get('wmoss', .2), reach=.15, lichen=.05, col=Q.QS01_MOSS)
         N_, L_ = wm.node_tree.nodes, wm.node_tree.links; B_ = next(n for n in N_ if n.type == 'BSDF_PRINCIPLED')
         foot = K.mth(N_, L_, 'MULTIPLY', K.mth(N_, L_, 'SUBTRACT', 1, K.mask(N_, L_, K.mth(N_, L_, 'ADD', K.obj_z(N_, L_), K.mth(N_, L_, 'MULTIPLY', K.nz(N_, L_, 6, 4, .6), .12)), .08, .3)), K.mask(N_, L_, K.nz(N_, L_, 30, 5, .6), .4, .55))
         L_.new(K.mix(N_, L_, K.mth(N_, L_, 'MULTIPLY', foot, .9), B_.inputs['Base Color'].links[0].from_socket, Q.QS01_MOSS[1]), B_.inputs['Base Color'])   # moss creeping up the post feet
