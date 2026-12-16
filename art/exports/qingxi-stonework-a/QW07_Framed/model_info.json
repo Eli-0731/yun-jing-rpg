@@ -1,0 +1,55 @@
+{
+  "name_zh": "石滾（橫躺在地上，四邊木框夾住兩端軸心，前面一根拉桿和軛木）",
+  "package": "docs/execution/2026-12-12/A-104h-creek-stonework.md",
+  "slot": "A1_QingxiVillage_ThreshingFloor",
+  "size_m": {
+    "roller_length": 0.8,
+    "roller_diameter": 0.58,
+    "frame_x": 1.14,
+    "frame_y": 0.96,
+    "pull_pole_m": 1.9,
+    "axle_z": 0.3
+  },
+  "materials": [
+    "Stone",
+    "Wood"
+  ],
+  "texture_resolution_px": {
+    "QW07_Framed_Stone_*.png": [
+      1024,
+      1024
+    ],
+    "QW07_Framed_Wood_*.png": [
+      1024,
+      1024
+    ]
+  },
+  "asset": "QW07_Framed",
+  "version": "v002",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 5340,
+      "materials": 2
+    },
+    "LOD1": {
+      "triangles": 2670,
+      "materials": 2
+    },
+    "LOD2": {
+      "triangles": 800,
+      "materials": 2
+    }
+  },
+  "collision": {
+    "objects": [
+      "QW07_Framed_Collision_0",
+      "QW07_Framed_Collision_1"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 120
+  },
+  "sockets": [],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}
