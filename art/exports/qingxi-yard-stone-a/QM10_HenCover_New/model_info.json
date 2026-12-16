@@ -1,0 +1,46 @@
+{
+  "name_zh": "竹雞罩 新的（粗竹篾半球、頂上提把）",
+  "package": "docs/execution/2026-12-15/A-150h-john.md",
+  "slot": "A1_QingxiVillage_Yard",
+  "materials": [
+    "Cover"
+  ],
+  "texture_files": [
+    "QM10_HenCover_New_Bamboo_Albedo.png",
+    "QM10_HenCover_New_Bamboo_MaskURP.png",
+    "QM10_HenCover_New_Bamboo_Normal.png",
+    "QM10_HenCover_New_Bamboo_ORM.png"
+  ],
+  "diameter_m": 0.7,
+  "height_m": 0.41,
+  "torn_hole": false,
+  "asset": "QM10_HenCover_New",
+  "version": "v001",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 9444,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 4721,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1416,
+      "materials": 1
+    }
+  },
+  "collision": {
+    "objects": [
+      "QM10_HenCover_New_Collision"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 58
+  },
+  "sockets": [
+    "Socket_Handle"
+  ],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}
