@@ -1,0 +1,58 @@
+{
+  "name_zh": "門墩石 方墩 右（門在 −X）",
+  "package": "docs/execution/2026-12-15/A-150h-john.md",
+  "slot": "A1_QingxiVillage_Yard",
+  "materials": [
+    "Pier"
+  ],
+  "texture_files": [
+    "QM04_Square_R_Stone_Albedo.png",
+    "QM04_Square_R_Stone_MaskURP.png",
+    "QM04_Square_R_Stone_Normal.png",
+    "QM04_Square_R_Stone_ORM.png"
+  ],
+  "size_m": [
+    0.3,
+    0.45,
+    0.4
+  ],
+  "side": "right of door (door at -X)",
+  "pivot_slot": {
+    "x": -0.07,
+    "y": 0.07,
+    "size_m": [
+      0.075,
+      0.1,
+      0.05
+    ]
+  },
+  "asset": "QM04_Square_R",
+  "version": "v001",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 5000,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 2500,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 750,
+      "materials": 1
+    }
+  },
+  "collision": {
+    "objects": [
+      "QM04_Square_R_Collision_Pier"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 12
+  },
+  "sockets": [
+    "Socket_DoorPivot"
+  ],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}

@@ -1,0 +1,96 @@
+{
+  "asset": "QN02e_Sickbed",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "QN02e_Sickbed_Detail_Washcloth_LOD0"
+  ],
+  "name_zh": "藥鋪病床角（木床、草蓆、矮几、一盆熱水）",
+  "note": "單人木床 1.9 × 0.9 m（只有床頭板，床尾開放）、平鋪草蓆、床頭旁矮几上一盆半滿清水；素布巾為 Detail_Washcloth。乾淨但舊，是新人醒來的重生點。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center of the set at z=0, front facing -Y; bed runs along X with the headboard at +X",
+  "dimensions_m": [
+    1.912,
+    1.39,
+    0.88
+  ],
+  "bounds_min_m": [
+    -0.956,
+    -0.94,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.956,
+    0.45,
+    0.88
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 15552,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 7776,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 2330,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 15552,
+    "LOD1": 7776,
+    "LOD2": 2330
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN02e_Sickbed"
+  ],
+  "textures": [
+    "QN02e_Sickbed_Albedo.png",
+    "QN02e_Sickbed_MaskURP.png",
+    "QN02e_Sickbed_Normal.png",
+    "QN02e_Sickbed_ORM.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_resolution_px": {
+    "QN02e_Sickbed_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN02e_Sickbed_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN02e_Sickbed_ORM.png": [
+      2048,
+      2048
+    ],
+    "QN02e_Sickbed_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN02e_Sickbed_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN02e_Sickbed.glb",
+  "fbx": "QN02e_Sickbed.fbx",
+  "blend": "QN02e_Sickbed.blend",
+  "reference": "art/references/QN02e/prompt.txt"
+}

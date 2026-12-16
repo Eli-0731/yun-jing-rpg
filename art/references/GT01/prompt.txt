@@ -1,0 +1,17 @@
+GT01 院門（11/28 工作包 C 的 B 批；A1 民居巷；概念圖 6 左）三視圖與自評（2026-12-01）
+選用：GT01-cand-2.png（92分）
+
+物件句照工作包 docs/execution/2026-11-28/C-150h-A1-pavilion-cottage-and-yard.md 和共同標準寫，加 A1 概念圖的光線與色調。評分：形體與尺寸比例 30／和概念圖同一個世界 30／提示詞細節 25／乾淨無字、三面同一地線同比例 15。
+- cand-1：91（28+28+23+12）。比例好，門扇略薄。
+- cand-2：92（28+28+24+12）。選用。兩根方木柱立在石礎上、橫楣加短挑頭、上面一道小雙坡瓦簷（筒瓦、苔、短正脊）；兩扇直拼木門加兩道橫帶、門環，一扇關一扇半開；石門檻；兩側接一小段乾砌石牆。
+- cand-3：90（27+28+23+12）。雀替好看，但門扇開口太寬。
+- cand-4：91（28+28+23+12）。瓦簷偏低。
+
+建模取捨：照 cand-2，雀替參考 cand-3 和概念圖 6。瓦用 Josh 共用的 VL 瓦片、木頭用 VH 舊木（vh_wood）、石牆用 R01 同一套石材質。兩扇門是獨立物件、原點在門軸上，可以開關。四種變化：GT01_01 照三視圖（左扇關右扇半開）、GT01_02 兩扇都關、GT01_03 舊一點（門板缺一片、瓦簷長草）、GT01_04 門上掛辣椒串和玉米（和概念圖 6 一樣）。
+
+== 正面提示詞（GT01） ==
+Three-view orthographic turnaround sheet of an old wooden courtyard gate of a southern Chinese mountain village house, the opening 1.6 m wide and the whole gate 2.6 m tall, two thick square dark-brown timber posts standing on small square stone bases, a heavy timber lintel beam across the top with short bracket arms, above it a small narrow gable roof of dark grey-brown clay barrel tiles with green moss and a short straight ridge, the eaves overhanging about 0.4 m front and back, two old wooden plank door leaves hung between the posts, one leaf closed and one leaf half open, each leaf made of vertical planks with two horizontal battens, worn timber edges, a worn stone threshold sill on the ground between the posts, short stubs of dry-stacked grey stone wall about 0.4 m long attached at both sides of the posts, weathered and lived-in, natural colours, no writing. Layout: front view, side view and back view side by side in one image, all at the same scale and aligned on the same ground line, orthographic (no perspective), centred, full object visible with margin around it, plain light warm-grey background, even soft studio lighting so shapes and materials read clearly, no cast shadows on the background, one object only.
+Art direction: stylized hand-painted 3D game art for an Eastern xianxia fantasy world (Chinese immortal-cultivation setting), warm golden morning light from a low sun, soft warm rim light on edges and silhouettes, gentle blue-violet shadows (never pure black), painterly textures made of large soft colour gradients with a few visible brush strokes, rich but natural colour palette, lived-in details: wear on edges, moss and soil in the joints, small cracks, weathered wood grain, high level of detail with clear readable shapes and a strong silhouette, real-world scale and proportions, cohesive with a hand-painted southern Chinese valley village of white lime-plaster houses and dark tile roofs, game-ready asset look, high quality, masterpiece.
+
+== 負面提示詞 ==
+Japanese, torii, red lacquer, gold, ornate palace, photorealistic, photograph, photo texture, scanned texture, realistic PBR, plastic, glossy, chrome, pure black shadows, harsh contrast, neon colours, oversaturated, flat lighting, modern objects, nails with shiny heads, metal brackets, concrete, glass, text, letters, Chinese characters, signature, logo, UI, watermark, frame, border, anime screenshot, cel-shaded flat colour, Genshin Impact, Mihoyo, copy of an existing game asset, blocky low-poly, voxel, cartoon chibi, noisy texture, blurry, low resolution, cropped, cut off, duplicate objects, floating parts, distorted perspective, fisheye, people, animals

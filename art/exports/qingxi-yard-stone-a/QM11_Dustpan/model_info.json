@@ -1,0 +1,52 @@
+{
+  "name_zh": "竹畚箕（竹編、前緣髒）",
+  "package": "docs/execution/2026-12-15/A-150h-john.md",
+  "slot": "A1_QingxiVillage_Yard",
+  "materials": [
+    "Shell",
+    "Rim"
+  ],
+  "texture_files": [
+    "QM11_Dustpan_Rim_Albedo.png",
+    "QM11_Dustpan_Rim_MaskURP.png",
+    "QM11_Dustpan_Rim_Normal.png",
+    "QM11_Dustpan_Rim_ORM.png",
+    "QM11_Dustpan_Weave_Albedo.png",
+    "QM11_Dustpan_Weave_MaskURP.png",
+    "QM11_Dustpan_Weave_Normal.png",
+    "QM11_Dustpan_Weave_ORM.png"
+  ],
+  "size_m": [
+    0.42,
+    0.36,
+    0.2
+  ],
+  "front": "-Y (open lip)",
+  "asset": "QM11_Dustpan",
+  "version": "v001",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 2896,
+      "materials": 2
+    },
+    "LOD1": {
+      "triangles": 1448,
+      "materials": 2
+    },
+    "LOD2": {
+      "triangles": 434,
+      "materials": 2
+    }
+  },
+  "collision": {
+    "objects": [
+      "QM11_Dustpan_Collision_Pan"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 12
+  },
+  "sockets": [],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}

@@ -1,0 +1,172 @@
+Unity 6000.3.28f1, pipeline URP
+PASS QP04a_Corner: imported size 1.103 x 1.113 x 0.720 m matches model_info 1.1033 x 1.1132 x 0.7204 within 2 cm
+PASS QP04a_Corner: lowest point at y = 0.000 (origin on the floor)
+PASS QP04a_Corner: triangles LOD0/1/2 = 33884 / 16942 / 5080 (50% / 15%), model_info 33884 / 16942 / 5080
+PASS QP04a_Corner: objects per LOD 1 / 1 / 1 (model_info 1 / 1 / 1)
+PASS QP04a_Corner: 1 URP Lit materials (QP04a_Corner), every one with base, normal and mask maps
+PASS QP04a_Corner: baked atlases QP04a_Corner 2048 (2048 for pieces larger than a person, 1024 for the rest)
+PASS QP04a_Corner: QP04a_Corner_Collision imported as a MeshCollider (12 triangles)
+PASS QP04a_Corner: a ray from behind (+Z) at x = 0.45, y = 0.30 m stops on the collider at z = 1.00
+PASS QP04a_End: imported size 2.053 x 0.156 x 0.711 m matches model_info 2.0534 x 0.1561 x 0.7106 within 2 cm
+PASS QP04a_End: lowest point at y = 0.000 (origin on the floor)
+PASS QP04a_End: triangles LOD0/1/2 = 40698 / 20349 / 6098 (50% / 15%), model_info 40698 / 20349 / 6098
+PASS QP04a_End: objects per LOD 1 / 1 / 1 (model_info 1 / 1 / 1)
+PASS QP04a_End: 1 URP Lit materials (QP04a_End), every one with base, normal and mask maps
+PASS QP04a_End: baked atlases QP04a_End 2048 (2048 for pieces larger than a person, 1024 for the rest)
+PASS QP04a_End: QP04a_End_Collision imported as a MeshCollider (12 triangles)
+PASS QP04a_End: a ray from behind (+Z) at x = 0.03, y = 0.30 m stops on the collider at z = 0.05
+PASS QP04a_Straight_A: imported size 2.001 x 0.156 x 0.690 m matches model_info 2.0006 x 0.1563 x 0.69 within 2 cm
+PASS QP04a_Straight_A: lowest point at y = 0.000 (origin on the floor)
+PASS QP04a_Straight_A: triangles LOD0/1/2 = 35708 / 17853 / 5355 (50% / 15%), model_info 35708 / 17853 / 5355
+PASS QP04a_Straight_A: objects per LOD 1 / 1 / 1 (model_info 1 / 1 / 1)
+PASS QP04a_Straight_A: 1 URP Lit materials (QP04a_Straight_A), every one with base, normal and mask maps
+PASS QP04a_Straight_A: baked atlases QP04a_Straight_A 2048 (2048 for pieces larger than a person, 1024 for the rest)
+PASS QP04a_Straight_A: QP04a_Straight_A_Collision imported as a MeshCollider (12 triangles)
+PASS QP04a_Straight_A: a ray from behind (+Z) at x = 0.00, y = 0.30 m stops on the collider at z = 0.04
+PASS QP04a_Straight_B: imported size 2.001 x 0.156 x 0.703 m matches model_info 2.0006 x 0.1563 x 0.7031 within 2 cm
+PASS QP04a_Straight_B: lowest point at y = 0.000 (origin on the floor)
+PASS QP04a_Straight_B: triangles LOD0/1/2 = 36452 / 18226 / 5463 (50% / 15%), model_info 36452 / 18226 / 5463
+PASS QP04a_Straight_B: objects per LOD 1 / 1 / 1 (model_info 1 / 1 / 1)
+PASS QP04a_Straight_B: 1 URP Lit materials (QP04a_Straight_B), every one with base, normal and mask maps
+PASS QP04a_Straight_B: baked atlases QP04a_Straight_B 2048 (2048 for pieces larger than a person, 1024 for the rest)
+PASS QP04a_Straight_B: QP04a_Straight_B_Collision imported as a MeshCollider (12 triangles)
+PASS QP04a_Straight_B: a ray from behind (+Z) at x = 0.00, y = 0.30 m stops on the collider at z = 0.04
+PASS QP04a_Straight_C: imported size 2.001 x 0.156 x 0.690 m matches model_info 2.0006 x 0.1563 x 0.6902 within 2 cm
+PASS QP04a_Straight_C: lowest point at y = 0.000 (origin on the floor)
+PASS QP04a_Straight_C: triangles LOD0/1/2 = 35340 / 17670 / 5293 (50% / 15%), model_info 35340 / 17670 / 5293
+PASS QP04a_Straight_C: objects per LOD 1 / 1 / 1 (model_info 1 / 1 / 1)
+PASS QP04a_Straight_C: 1 URP Lit materials (QP04a_Straight_C), every one with base, normal and mask maps
+PASS QP04a_Straight_C: baked atlases QP04a_Straight_C 2048 (2048 for pieces larger than a person, 1024 for the rest)
+PASS QP04a_Straight_C: QP04a_Straight_C_Collision imported as a MeshCollider (12 triangles)
+PASS QP04a_Straight_C: a ray from behind (+Z) at x = 0.00, y = 0.30 m stops on the collider at z = 0.04
+PASS QP04b_End: imported size 2.056 x 0.190 x 1.260 m matches model_info 2.0561 x 0.1902 x 1.2597 within 2 cm
+PASS QP04b_End: lowest point at y = 0.000 (origin on the floor)
+PASS QP04b_End: triangles LOD0/1/2 = 55736 / 27867 / 8356 (50% / 15%), model_info 55736 / 27867 / 8356
+PASS QP04b_End: objects per LOD 1 / 1 / 1 (model_info 1 / 1 / 1)
+PASS QP04b_End: 1 URP Lit materials (QP04b_End), every one with base, normal and mask maps
+PASS QP04b_End: baked atlases QP04b_End 2048 (2048 for pieces larger than a person, 1024 for the rest)
+PASS QP04b_End: QP04b_End_Collision imported as a MeshCollider (12 triangles)
+PASS QP04b_End: a ray from behind (+Z) at x = 0.03, y = 0.30 m stops on the collider at z = 0.05
+PASS QP04b_Straight_A: imported size 2.001 x 0.182 x 1.240 m matches model_info 2.0005 x 0.182 x 1.2399 within 2 cm
+PASS QP04b_Straight_A: lowest point at y = 0.000 (origin on the floor)
+PASS QP04b_Straight_A: triangles LOD0/1/2 = 52982 / 26490 / 7942 (50% / 15%), model_info 52982 / 26490 / 7942
+PASS QP04b_Straight_A: objects per LOD 1 / 1 / 1 (model_info 1 / 1 / 1)
+PASS QP04b_Straight_A: 1 URP Lit materials (QP04b_Straight_A), every one with base, normal and mask maps
+PASS QP04b_Straight_A: baked atlases QP04b_Straight_A 2048 (2048 for pieces larger than a person, 1024 for the rest)
+PASS QP04b_Straight_A: QP04b_Straight_A_Collision imported as a MeshCollider (12 triangles)
+PASS QP04b_Straight_A: a ray from behind (+Z) at x = 0.00, y = 0.30 m stops on the collider at z = 0.05
+PASS QP04b_Straight_B: imported size 2.001 x 0.182 x 1.240 m matches model_info 2.0005 x 0.1816 x 1.2399 within 2 cm
+PASS QP04b_Straight_B: lowest point at y = 0.000 (origin on the floor)
+PASS QP04b_Straight_B: triangles LOD0/1/2 = 52426 / 26212 / 7860 (50% / 15%), model_info 52426 / 26212 / 7860
+PASS QP04b_Straight_B: objects per LOD 1 / 1 / 1 (model_info 1 / 1 / 1)
+PASS QP04b_Straight_B: 1 URP Lit materials (QP04b_Straight_B), every one with base, normal and mask maps
+PASS QP04b_Straight_B: baked atlases QP04b_Straight_B 2048 (2048 for pieces larger than a person, 1024 for the rest)
+PASS QP04b_Straight_B: QP04b_Straight_B_Collision imported as a MeshCollider (12 triangles)
+PASS QP04b_Straight_B: a ray from behind (+Z) at x = 0.00, y = 0.30 m stops on the collider at z = 0.05
+PASS QP04b_Vine_A: imported size 2.024 x 0.350 x 1.279 m matches model_info 2.0235 x 0.3503 x 1.2791 within 2 cm
+PASS QP04b_Vine_A: lowest point at y = 0.000 (origin on the floor)
+PASS QP04b_Vine_A: triangles LOD0/1/2 = 75102 / 37550 / 11236 (50% / 15%), model_info 75102 / 37550 / 11236
+PASS QP04b_Vine_A: objects per LOD 1 / 1 / 1 (model_info 1 / 1 / 1)
+PASS QP04b_Vine_A: 1 URP Lit materials (QP04b_Vine_A), every one with base, normal and mask maps
+PASS QP04b_Vine_A: baked atlases QP04b_Vine_A 2048 (2048 for pieces larger than a person, 1024 for the rest)
+PASS QP04b_Vine_A: material renders both faces (Cull Off), as model_info double_sided asks
+PASS QP04b_Vine_A: wind data on every LOD (vertex colour, UV2 with weights up to 1)
+PASS QP04b_Vine_A: QP04b_Vine_A_Collision imported as a MeshCollider (12 triangles)
+PASS QP04b_Vine_A: a ray from behind (+Z) at x = -0.01, y = 0.30 m stops on the collider at z = 0.05
+PASS QP04b_Vine_B: imported size 2.014 x 0.332 x 1.261 m matches model_info 2.0142 x 0.3319 x 1.2608 within 2 cm
+PASS QP04b_Vine_B: lowest point at y = 0.000 (origin on the floor)
+PASS QP04b_Vine_B: triangles LOD0/1/2 = 74919 / 37459 / 11202 (50% / 15%), model_info 74919 / 37459 / 11202
+PASS QP04b_Vine_B: objects per LOD 1 / 1 / 1 (model_info 1 / 1 / 1)
+PASS QP04b_Vine_B: 1 URP Lit materials (QP04b_Vine_B), every one with base, normal and mask maps
+PASS QP04b_Vine_B: baked atlases QP04b_Vine_B 2048 (2048 for pieces larger than a person, 1024 for the rest)
+PASS QP04b_Vine_B: material renders both faces (Cull Off), as model_info double_sided asks
+PASS QP04b_Vine_B: wind data on every LOD (vertex colour, UV2 with weights up to 1)
+PASS QP04b_Vine_B: QP04b_Vine_B_Collision imported as a MeshCollider (12 triangles)
+PASS QP04b_Vine_B: a ray from behind (+Z) at x = 0.01, y = 0.30 m stops on the collider at z = 0.05
+PASS QP04c_End: imported size 2.041 x 0.138 x 1.400 m matches model_info 2.0414 x 0.138 x 1.3995 within 2 cm
+PASS QP04c_End: lowest point at y = 0.000 (origin on the floor)
+PASS QP04c_End: triangles LOD0/1/2 = 61714 / 30856 / 9253 (50% / 15%), model_info 61714 / 30856 / 9253
+PASS QP04c_End: objects per LOD 1 / 1 / 1 (model_info 1 / 1 / 1)
+PASS QP04c_End: 1 URP Lit materials (QP04c_End), every one with base, normal and mask maps
+PASS QP04c_End: baked atlases QP04c_End 2048 (2048 for pieces larger than a person, 1024 for the rest)
+PASS QP04c_End: QP04c_End_Collision imported as a MeshCollider (12 triangles)
+PASS QP04c_End: a ray from behind (+Z) at x = 0.02, y = 0.30 m stops on the collider at z = 0.05
+PASS QP04c_Gap: imported size 2.001 x 0.145 x 1.393 m matches model_info 2.0004 x 0.1447 x 1.3931 within 2 cm
+PASS QP04c_Gap: lowest point at y = 0.000 (origin on the floor)
+PASS QP04c_Gap: triangles LOD0/1/2 = 52468 / 26234 / 7870 (50% / 15%), model_info 52468 / 26234 / 7870
+PASS QP04c_Gap: objects per LOD 1 / 1 / 1 (model_info 1 / 1 / 1)
+PASS QP04c_Gap: 1 URP Lit materials (QP04c_Gap), every one with base, normal and mask maps
+PASS QP04c_Gap: baked atlases QP04c_Gap 2048 (2048 for pieces larger than a person, 1024 for the rest)
+PASS QP04c_Gap: QP04c_Gap_Collision imported as a MeshCollider (12 triangles)
+PASS QP04c_Gap: a ray from behind (+Z) at x = 0.00, y = 0.30 m stops on the collider at z = 0.05
+PASS QP04c_Straight_A: imported size 2.001 x 0.123 x 1.393 m matches model_info 2.0005 x 0.1232 x 1.3931 within 2 cm
+PASS QP04c_Straight_A: lowest point at y = 0.000 (origin on the floor)
+PASS QP04c_Straight_A: triangles LOD0/1/2 = 60000 / 29999 / 8998 (50% / 15%), model_info 60000 / 29999 / 8998
+PASS QP04c_Straight_A: objects per LOD 1 / 1 / 1 (model_info 1 / 1 / 1)
+PASS QP04c_Straight_A: 1 URP Lit materials (QP04c_Straight_A), every one with base, normal and mask maps
+PASS QP04c_Straight_A: baked atlases QP04c_Straight_A 2048 (2048 for pieces larger than a person, 1024 for the rest)
+PASS QP04c_Straight_A: QP04c_Straight_A_Collision imported as a MeshCollider (12 triangles)
+PASS QP04c_Straight_A: a ray from behind (+Z) at x = 0.00, y = 0.30 m stops on the collider at z = 0.05
+PASS QP04c_Straight_B: imported size 2.000 x 0.123 x 1.401 m matches model_info 2.0004 x 0.1232 x 1.4013 within 2 cm
+PASS QP04c_Straight_B: lowest point at y = 0.000 (origin on the floor)
+PASS QP04c_Straight_B: triangles LOD0/1/2 = 60118 / 30059 / 9010 (50% / 15%), model_info 60118 / 30059 / 9010
+PASS QP04c_Straight_B: objects per LOD 1 / 1 / 1 (model_info 1 / 1 / 1)
+PASS QP04c_Straight_B: 1 URP Lit materials (QP04c_Straight_B), every one with base, normal and mask maps
+PASS QP04c_Straight_B: baked atlases QP04c_Straight_B 2048 (2048 for pieces larger than a person, 1024 for the rest)
+PASS QP04c_Straight_B: QP04c_Straight_B_Collision imported as a MeshCollider (12 triangles)
+PASS QP04c_Straight_B: a ray from behind (+Z) at x = 0.00, y = 0.30 m stops on the collider at z = 0.05
+PASS QP07_Rope_A: imported size 1.882 x 0.015 x 0.086 m matches model_info 1.8817 x 0.0154 x 0.0858 within 2 cm
+PASS QP07_Rope_A: lowest point at y = 0.000 (origin on the floor)
+PASS QP07_Rope_A: triangles LOD0/1/2 = 684 / 342 / 102 (50% / 15%), model_info 684 / 342 / 102
+PASS QP07_Rope_A: objects per LOD 1 / 1 / 1 (model_info 1 / 1 / 1)
+PASS QP07_Rope_A: 1 URP Lit materials (QP07_Rope_A), every one with base, normal and mask maps
+PASS QP07_Rope_A: baked atlases QP07_Rope_A 1024 (2048 for pieces larger than a person, 1024 for the rest)
+PASS QP07_Rope_A: no collision, as model_info says (never in the way)
+PASS QP07_Rope_B: imported size 1.883 x 0.038 x 0.131 m matches model_info 1.8828 x 0.038 x 0.1308 within 2 cm
+PASS QP07_Rope_B: lowest point at y = 0.000 (origin on the floor)
+PASS QP07_Rope_B: triangles LOD0/1/2 = 1044 / 522 / 156 (50% / 15%), model_info 1044 / 522 / 156
+PASS QP07_Rope_B: objects per LOD 1 / 1 / 1 (model_info 1 / 1 / 1)
+PASS QP07_Rope_B: 1 URP Lit materials (QP07_Rope_B), every one with base, normal and mask maps
+PASS QP07_Rope_B: baked atlases QP07_Rope_B 1024 (2048 for pieces larger than a person, 1024 for the rest)
+PASS QP07_Rope_B: no collision, as model_info says (never in the way)
+PASS QP07_Stake_A: imported size 0.238 x 0.125 x 1.242 m matches model_info 0.2381 x 0.1248 x 1.2416 within 2 cm
+PASS QP07_Stake_A: lowest point at y = 0.000 (origin on the floor)
+PASS QP07_Stake_A: triangles LOD0/1/2 = 4224 / 2112 / 632 (50% / 15%), model_info 4224 / 2112 / 632
+PASS QP07_Stake_A: objects per LOD 1 / 1 / 1 (model_info 1 / 1 / 1)
+PASS QP07_Stake_A: 1 URP Lit materials (QP07_Stake_A), every one with base, normal and mask maps
+PASS QP07_Stake_A: baked atlases QP07_Stake_A 1024 (2048 for pieces larger than a person, 1024 for the rest)
+PASS QP07_Stake_A: QP07_Stake_A_Collision imported as a MeshCollider (12 triangles)
+PASS QP07_Stake_A: a ray from behind (+Z) at x = 0.00, y = 0.30 m stops on the collider at z = 0.06
+PASS QP07_Stake_B: imported size 0.222 x 0.109 x 1.021 m matches model_info 0.2217 x 0.1087 x 1.0208 within 2 cm
+PASS QP07_Stake_B: lowest point at y = 0.000 (origin on the floor)
+PASS QP07_Stake_B: triangles LOD0/1/2 = 3872 / 1936 / 580 (50% / 15%), model_info 3872 / 1936 / 580
+PASS QP07_Stake_B: objects per LOD 1 / 1 / 1 (model_info 1 / 1 / 1)
+PASS QP07_Stake_B: 1 URP Lit materials (QP07_Stake_B), every one with base, normal and mask maps
+PASS QP07_Stake_B: baked atlases QP07_Stake_B 1024 (2048 for pieces larger than a person, 1024 for the rest)
+PASS QP07_Stake_B: QP07_Stake_B_Collision imported as a MeshCollider (12 triangles)
+PASS QP07_Stake_B: a ray from behind (+Z) at x = 0.02, y = 0.30 m stops on the collider at z = 0.05
+PASS QP07_Stake_C: imported size 0.230 x 0.122 x 1.131 m matches model_info 0.2299 x 0.1224 x 1.1315 within 2 cm
+PASS QP07_Stake_C: lowest point at y = 0.000 (origin on the floor)
+PASS QP07_Stake_C: triangles LOD0/1/2 = 4650 / 2324 / 696 (50% / 15%), model_info 4650 / 2324 / 696
+PASS QP07_Stake_C: objects per LOD 1 / 1 / 1 (model_info 1 / 1 / 1)
+PASS QP07_Stake_C: 1 URP Lit materials (QP07_Stake_C), every one with base, normal and mask maps
+PASS QP07_Stake_C: baked atlases QP07_Stake_C 1024 (2048 for pieces larger than a person, 1024 for the rest)
+PASS QP07_Stake_C: QP07_Stake_C_Collision imported as a MeshCollider (12 triangles)
+PASS QP07_Stake_C: a ray from behind (+Z) at x = 0.00, y = 0.30 m stops on the collider at z = 0.05
+PASS QP07_Stake_D: imported size 0.216 x 0.106 x 0.931 m matches model_info 0.2156 x 0.1055 x 0.9308 within 2 cm
+PASS QP07_Stake_D: lowest point at y = 0.000 (origin on the floor)
+PASS QP07_Stake_D: triangles LOD0/1/2 = 4096 / 2048 / 614 (50% / 15%), model_info 4096 / 2048 / 614
+PASS QP07_Stake_D: objects per LOD 1 / 1 / 1 (model_info 1 / 1 / 1)
+PASS QP07_Stake_D: 1 URP Lit materials (QP07_Stake_D), every one with base, normal and mask maps
+PASS QP07_Stake_D: baked atlases QP07_Stake_D 1024 (2048 for pieces larger than a person, 1024 for the rest)
+PASS QP07_Stake_D: QP07_Stake_D_Collision imported as a MeshCollider (12 triangles)
+PASS QP07_Stake_D: a ray from behind (+Z) at x = -0.02, y = 0.30 m stops on the collider at z = 0.06
+PASS QP07_Stake_E: imported size 0.244 x 0.131 x 1.300 m matches model_info 0.2441 x 0.131 x 1.3001 within 2 cm
+PASS QP07_Stake_E: lowest point at y = 0.000 (origin on the floor)
+PASS QP07_Stake_E: triangles LOD0/1/2 = 4952 / 2476 / 742 (50% / 15%), model_info 4952 / 2476 / 742
+PASS QP07_Stake_E: objects per LOD 1 / 1 / 1 (model_info 1 / 1 / 1)
+PASS QP07_Stake_E: 1 URP Lit materials (QP07_Stake_E), every one with base, normal and mask maps
+PASS QP07_Stake_E: baked atlases QP07_Stake_E 1024 (2048 for pieces larger than a person, 1024 for the rest)
+PASS QP07_Stake_E: QP07_Stake_E_Collision imported as a MeshCollider (12 triangles)
+PASS QP07_Stake_E: a ray from behind (+Z) at x = 0.00, y = 0.30 m stops on the collider at z = 0.07
+INFO renders written to art/previews/qingxi-bamboo-flowers-c/unity

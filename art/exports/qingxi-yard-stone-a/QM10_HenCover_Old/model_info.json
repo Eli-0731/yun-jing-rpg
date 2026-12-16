@@ -1,0 +1,46 @@
+{
+  "name_zh": "竹雞罩 舊的（灰、苔，側面破一個洞）",
+  "package": "docs/execution/2026-12-15/A-150h-john.md",
+  "slot": "A1_QingxiVillage_Yard",
+  "materials": [
+    "Cover"
+  ],
+  "texture_files": [
+    "QM10_HenCover_Old_Bamboo_Albedo.png",
+    "QM10_HenCover_Old_Bamboo_MaskURP.png",
+    "QM10_HenCover_Old_Bamboo_Normal.png",
+    "QM10_HenCover_Old_Bamboo_ORM.png"
+  ],
+  "diameter_m": 0.7,
+  "height_m": 0.41,
+  "torn_hole": true,
+  "asset": "QM10_HenCover_Old",
+  "version": "v001",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 8992,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 4496,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1348,
+      "materials": 1
+    }
+  },
+  "collision": {
+    "objects": [
+      "QM10_HenCover_Old_Collision"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 60
+  },
+  "sockets": [
+    "Socket_Handle"
+  ],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}

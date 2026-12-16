@@ -1,0 +1,91 @@
+{
+  "asset": "QN02c_Counter_Return",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "藥鋪櫃檯轉角回折段（1.2×0.6×1.0 m），-X 端與直段背面零縫拼接",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center z=0 facing -Y",
+  "dimensions_m": [
+    1.2,
+    0.6,
+    1.0
+  ],
+  "bounds_min_m": [
+    -0.6,
+    -0.3,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.6,
+    0.3,
+    1.0
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 8188,
+      "objects": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 4094,
+      "objects": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1228,
+      "objects": 1,
+      "materials": 1
+    }
+  },
+  "lods": {
+    "QN02c_Counter_Return": {
+      "LOD0": 8188,
+      "LOD1": 4094,
+      "LOD2": 1228
+    }
+  },
+  "lod_totals": {
+    "LOD0": 8188,
+    "LOD1": 4094,
+    "LOD2": 1228
+  },
+  "materials": [
+    "M_QN02c_Return"
+  ],
+  "textures": [
+    "Textures/QN02c_Return_Albedo.png",
+    "Textures/QN02c_Return_MaskURP.png",
+    "Textures/QN02c_Return_Normal.png",
+    "Textures/QN02c_Return_ORM.png"
+  ],
+  "texture_resolution_px": {
+    "Textures/QN02c_Return_Albedo.png": [
+      1024,
+      1024
+    ],
+    "Textures/QN02c_Return_Normal.png": [
+      1024,
+      1024
+    ],
+    "Textures/QN02c_Return_ORM.png": [
+      1024,
+      1024
+    ],
+    "Textures/QN02c_Return_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN02c_Counter_Return_Collision",
+  "files": {
+    "blend": "QN02c_Counter_Return.blend",
+    "fbx": "QN02c_Counter_Return.fbx",
+    "glb": "QN02c_Counter_Return.glb"
+  },
+  "reference": "art/references/QN02c/prompt.txt (three-view-04.png, pharmacy-01.png)",
+  "textures_note": "Baked PBR: Albedo (sRGB), Normal (OpenGL +Y), ORM (R=AO, G=Roughness, B=Metallic), MaskURP (R=Metallic, G=AO, A=1-Roughness)"
+}

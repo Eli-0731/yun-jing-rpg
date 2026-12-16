@@ -1,0 +1,73 @@
+{
+  "name_zh": "石板小橋 單跨（2.5 m、兩塊長石板並排）",
+  "slot": "A1_QingxiCreek_SlabBridge (replaces K5 block)",
+  "size_m": {
+    "span": 2.5,
+    "width": 1.0,
+    "slab_thickness": 0.27,
+    "deck_top_z": 0.57,
+    "abutment_top_z": 0.3
+  },
+  "orientation": "crosses along X; creek runs along Y",
+  "package": "docs/execution/2026-12-12/A-104h-creek-stonework.md",
+  "texture_resolution_px": {
+    "QW01_Single_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QW01_Single_Normal.png": [
+      2048,
+      2048
+    ],
+    "QW01_Single_ORM.png": [
+      2048,
+      2048
+    ],
+    "QW01_Single_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "frame": {
+    "bank_top_z": 0,
+    "creek_bed_z": -0.7,
+    "water_surface_z": -0.4
+  },
+  "asset": "QW01_Single",
+  "version": "v002",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 14000,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 7000,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 2100,
+      "materials": 1
+    }
+  },
+  "detailObjects": [
+    "QW01_Single_Detail_Fern"
+  ],
+  "detail_triangles": 18480,
+  "collision": {
+    "objects": [
+      "QW01_Single_Collision_Abutment-1",
+      "QW01_Single_Collision_Abutment1",
+      "QW01_Single_Collision_Deck"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 36
+  },
+  "sockets": [
+    "Socket_PathA",
+    "Socket_PathB",
+    "Socket_WaterSurface"
+  ],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}
