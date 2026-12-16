@@ -1,0 +1,50 @@
+{
+  "name_zh": "鼓凳 缺一角（凳面邊上崩掉一塊、斷面淺色）",
+  "package": "docs/execution/2026-12-15/A-150h-john.md",
+  "slot": "A1_QingxiVillage_Yard",
+  "materials": [
+    "Drum",
+    "Soil"
+  ],
+  "texture_files": [
+    "QM03_Stool_Chipped_Soil_Albedo.png",
+    "QM03_Stool_Chipped_Soil_MaskURP.png",
+    "QM03_Stool_Chipped_Soil_Normal.png",
+    "QM03_Stool_Chipped_Soil_ORM.png",
+    "QM03_Stool_Chipped_Stone_Albedo.png",
+    "QM03_Stool_Chipped_Stone_MaskURP.png",
+    "QM03_Stool_Chipped_Stone_Normal.png",
+    "QM03_Stool_Chipped_Stone_ORM.png"
+  ],
+  "height_m": 0.45,
+  "diameter_m": 0.41,
+  "buried_m": 0.06,
+  "chipped": true,
+  "asset": "QM03_Stool_Chipped",
+  "version": "v001",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 4698,
+      "materials": 2
+    },
+    "LOD1": {
+      "triangles": 2348,
+      "materials": 2
+    },
+    "LOD2": {
+      "triangles": 703,
+      "materials": 2
+    }
+  },
+  "collision": {
+    "objects": [
+      "QM03_Stool_Chipped_Collision"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 50
+  },
+  "sockets": [],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}
