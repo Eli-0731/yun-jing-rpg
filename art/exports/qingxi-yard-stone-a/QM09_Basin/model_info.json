@@ -1,0 +1,59 @@
+{
+  "name_zh": "竹筒引水 接水的石盆（內壁青苔、水、四周濕地）",
+  "package": "docs/execution/2026-12-15/A-150h-john.md",
+  "slot": "A1_QingxiVillage_Yard",
+  "materials": [
+    "Trough",
+    "Water",
+    "Ground"
+  ],
+  "texture_files": [
+    "QM09_Basin_Ground_Albedo.png",
+    "QM09_Basin_Ground_MaskURP.png",
+    "QM09_Basin_Ground_Normal.png",
+    "QM09_Basin_Ground_ORM.png",
+    "QM09_Basin_Stone_Albedo.png",
+    "QM09_Basin_Stone_MaskURP.png",
+    "QM09_Basin_Stone_Normal.png",
+    "QM09_Basin_Stone_ORM.png",
+    "QM09_Basin_Water_Albedo.png",
+    "QM09_Basin_Water_MaskURP.png",
+    "QM09_Basin_Water_Normal.png",
+    "QM09_Basin_Water_ORM.png"
+  ],
+  "size_m": [
+    0.9,
+    0.58,
+    0.45
+  ],
+  "water_level_z_m": 0.36,
+  "asset": "QM09_Basin",
+  "version": "v001",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 7962,
+      "materials": 3
+    },
+    "LOD1": {
+      "triangles": 3980,
+      "materials": 3
+    },
+    "LOD2": {
+      "triangles": 1193,
+      "materials": 3
+    }
+  },
+  "collision": {
+    "objects": [
+      "QM09_Basin_Collision_Trough"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 12
+  },
+  "sockets": [
+    "Socket_Inflow"
+  ],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}

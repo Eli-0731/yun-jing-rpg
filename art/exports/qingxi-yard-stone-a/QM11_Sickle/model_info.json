@@ -1,0 +1,50 @@
+{
+  "name_zh": "鐮刀（木柄握亮、刀背鏽、刃口磨亮）",
+  "package": "docs/execution/2026-12-15/A-150h-john.md",
+  "slot": "A1_QingxiVillage_Yard",
+  "materials": [
+    "Handle",
+    "Blade"
+  ],
+  "texture_files": [
+    "QM11_Sickle_Blade_Albedo.png",
+    "QM11_Sickle_Blade_MaskURP.png",
+    "QM11_Sickle_Blade_Normal.png",
+    "QM11_Sickle_Blade_ORM.png",
+    "QM11_Sickle_Handle_Albedo.png",
+    "QM11_Sickle_Handle_MaskURP.png",
+    "QM11_Sickle_Handle_Normal.png",
+    "QM11_Sickle_Handle_ORM.png"
+  ],
+  "length_m": 0.45,
+  "lies": "flat on the ground",
+  "asset": "QM11_Sickle",
+  "version": "v001",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 546,
+      "materials": 2
+    },
+    "LOD1": {
+      "triangles": 272,
+      "materials": 2
+    },
+    "LOD2": {
+      "triangles": 81,
+      "materials": 2
+    }
+  },
+  "collision": {
+    "objects": [
+      "QM11_Sickle_Collision_Sickle"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 12
+  },
+  "sockets": [
+    "Socket_Hang"
+  ],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}

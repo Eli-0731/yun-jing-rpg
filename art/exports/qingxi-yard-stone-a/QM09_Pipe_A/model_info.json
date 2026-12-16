@@ -1,0 +1,54 @@
+{
+  "name_zh": "竹筒引水 剖半竹管 A（2 m，直、新一點）",
+  "package": "docs/execution/2026-12-15/A-150h-john.md",
+  "slot": "A1_QingxiVillage_Yard",
+  "materials": [
+    "Pipe",
+    "Water"
+  ],
+  "texture_files": [
+    "QM09_Pipe_A_Bamboo_Albedo.png",
+    "QM09_Pipe_A_Bamboo_MaskURP.png",
+    "QM09_Pipe_A_Bamboo_Normal.png",
+    "QM09_Pipe_A_Bamboo_ORM.png",
+    "QM09_Pipe_A_Water_Albedo.png",
+    "QM09_Pipe_A_Water_MaskURP.png",
+    "QM09_Pipe_A_Water_Normal.png",
+    "QM09_Pipe_A_Water_ORM.png"
+  ],
+  "length_m": 2.0,
+  "outer_diameter_m": 0.12,
+  "seat_height_m": 0.9,
+  "fall_m": 0.03,
+  "note": "downstream end at +X (drips); overlap the next pipe ~10 cm; supports stand under each joint",
+  "asset": "QM09_Pipe_A",
+  "version": "v001",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 4206,
+      "materials": 2
+    },
+    "LOD1": {
+      "triangles": 2102,
+      "materials": 2
+    },
+    "LOD2": {
+      "triangles": 630,
+      "materials": 2
+    }
+  },
+  "collision": {
+    "objects": [
+      "QM09_Pipe_A_Collision_Pipe"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 12
+  },
+  "sockets": [
+    "Socket_In",
+    "Socket_Out"
+  ],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}
