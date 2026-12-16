@@ -1,0 +1,40 @@
+{
+  "asset": "QN02e_Sickbed",
+  "pass": true,
+  "checks": [
+    {
+      "check": "origin",
+      "pass": true,
+      "detail": "LOD0 z from 0.0000 to 0.8800 m, x centre 0.0000 m (floor at z = 0, x centre 0.0 by model_info)"
+    },
+    {
+      "check": "lods",
+      "pass": true,
+      "detail": "triangles LOD0/1/2 = 15552 / 7776 / 2330 (50% / 15%); objects 2 / 2 / 2"
+    },
+    {
+      "check": "collision",
+      "pass": true,
+      "detail": "['QN02e_Sickbed_Collision']"
+    },
+    {
+      "check": "scale",
+      "pass": true,
+      "detail": "all scales 1"
+    },
+    {
+      "check": "textures",
+      "pass": true,
+      "detail": "1 material(s) ['M_QN02e_Sickbed'], 4 maps each at the model_info size"
+    },
+    {
+      "check": "mesh_qa",
+      "pass": true,
+      "detail": "qa_check game profile over LOD0 (Detail_* z-fighting at 0.2 mm): 0 error(s): []"
+    }
+  ],
+  "mesh_qa_warnings": [
+    "hidden back-to-back faces: QN02e_Sickbed_LOD0 (2117 pairs) - delete to save tris",
+    "hidden back-to-back faces: QN02e_Sickbed_Detail_Washcloth_LOD0<->QN02e_Sickbed_LOD0 (107 pairs) - delete to save tris"
+  ]
+}

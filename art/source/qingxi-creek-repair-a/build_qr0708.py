@@ -16,7 +16,7 @@ import look_v2 as V
 src = open(os.path.join(COM, 'build_qr02.py'), encoding='utf-8').read()
 exec(src[src.index('def frame(t):'):src.index('def piece(pid, P):')])          # frame(), tube(), path()
 PKG = 'docs/execution/2026-12-07/A-150h-creek-repair-states.md'
-NEW_STONE = CFG.get('newst', ((.16, .14, .115), (.4, .35, .285)))        # v002c review: QS01's warm granite, freshly split (lighter, no moss)
+NEW_STONE = CFG.get('newst', ((.105, .09, .072), (.26, .225, .18)))   # core v002 (12/17): darker - read chalk-white in daylight;        # v002c review: QS01's warm granite, freshly split (lighter, no moss)
 WARM = CFG.get('warm', ((.075, .048, .026), (.2, .135, .075), (.33, .24, .15)))   # warm brown wood (review: not grey / black)
 OLD = CFG.get('old', ((.045, .03, .018), (.12, .082, .048), (.21, .15, .095)))    # v002c review: darker, weathered wood for the tripod and rammer handles
 

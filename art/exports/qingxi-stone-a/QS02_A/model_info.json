@@ -1,0 +1,62 @@
+{
+  "name_zh": "路邊大苔石 一（寬，苔帽厚）",
+  "package": "docs/execution/2026-12-04/A-150h-stone-and-water.md",
+  "slot": "A1_QingxiVillage_RoadsideMossStone",
+  "minTier": "standard",
+  "size_m": {
+    "x": 1.969,
+    "y": 1.32,
+    "above_ground": 0.95,
+    "below_ground": 0.45
+  },
+  "texture_resolution_px": {
+    "QS02_A_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QS02_A_Normal.png": [
+      2048,
+      2048
+    ],
+    "QS02_A_ORM.png": [
+      2048,
+      2048
+    ],
+    "QS02_A_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "detail_texture": "../_shared/QS_LeafAtlas.png (512, sRGB, alpha unused; vertex colour Tint rgb = leaf tint, a = wind weight)",
+  "asset": "QS02_A",
+  "version": "v002",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 6000,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 3000,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 900,
+      "materials": 1
+    }
+  },
+  "detailObjects": [
+    "QS02_A_Detail_Ground"
+  ],
+  "detail_triangles": 17280,
+  "collision": {
+    "objects": [
+      "QS02_A_Collision"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 180
+  },
+  "sockets": [],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}

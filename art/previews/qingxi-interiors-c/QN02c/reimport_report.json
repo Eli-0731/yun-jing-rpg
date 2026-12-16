@@ -1,0 +1,130 @@
+[
+  {
+    "file": "QN02c_Counter_Straight.glb",
+    "format": "glb",
+    "dims_m": [
+      2.4,
+      0.6,
+      1.3332
+    ],
+    "bounds_min_m": [
+      -1.2,
+      -0.3,
+      0.0
+    ],
+    "bounds_max_m": [
+      1.2,
+      0.3,
+      1.3332
+    ],
+    "tris_lod0": 21484,
+    "tris_lod1": 10742,
+    "tris_lod2": 3196,
+    "lod1_ratio": 0.5,
+    "lod2_ratio": 0.149,
+    "collision_objects": [
+      "QN02c_Counter_Straight_Collision"
+    ],
+    "collision_tris": 12,
+    "materials": [
+      "M_QN02c_Straight"
+    ],
+    "object_count": 19
+  },
+  {
+    "file": "QN02c_Counter_Straight.fbx",
+    "format": "fbx",
+    "dims_m": [
+      2.4,
+      0.6,
+      1.3332
+    ],
+    "bounds_min_m": [
+      -1.2,
+      -0.3,
+      -0.0
+    ],
+    "bounds_max_m": [
+      1.2,
+      0.3,
+      1.3332
+    ],
+    "tris_lod0": 21484,
+    "tris_lod1": 10742,
+    "tris_lod2": 3196,
+    "lod1_ratio": 0.5,
+    "lod2_ratio": 0.149,
+    "collision_objects": [
+      "QN02c_Counter_Straight_Collision"
+    ],
+    "collision_tris": 12,
+    "materials": [
+      "M_QN02c_Straight"
+    ],
+    "object_count": 19
+  },
+  {
+    "file": "QN02c_Counter_Return.glb",
+    "format": "glb",
+    "dims_m": [
+      1.2,
+      0.6,
+      1.0
+    ],
+    "bounds_min_m": [
+      -0.6,
+      -0.3,
+      0.0
+    ],
+    "bounds_max_m": [
+      0.6,
+      0.3,
+      1.0
+    ],
+    "tris_lod0": 8188,
+    "tris_lod1": 4094,
+    "tris_lod2": 1228,
+    "lod1_ratio": 0.5,
+    "lod2_ratio": 0.15,
+    "collision_objects": [
+      "QN02c_Counter_Return_Collision"
+    ],
+    "collision_tris": 12,
+    "materials": [
+      "M_QN02c_Return"
+    ],
+    "object_count": 4
+  },
+  {
+    "file": "QN02c_Counter_Return.fbx",
+    "format": "fbx",
+    "dims_m": [
+      1.2,
+      0.6,
+      1.0
+    ],
+    "bounds_min_m": [
+      -0.6,
+      -0.3,
+      -0.0
+    ],
+    "bounds_max_m": [
+      0.6,
+      0.3,
+      1.0
+    ],
+    "tris_lod0": 8188,
+    "tris_lod1": 4094,
+    "tris_lod2": 1228,
+    "lod1_ratio": 0.5,
+    "lod2_ratio": 0.15,
+    "collision_objects": [
+      "QN02c_Counter_Return_Collision"
+    ],
+    "collision_tris": 12,
+    "materials": [
+      "M_QN02c_Return"
+    ],
+    "object_count": 4
+  }
+]
