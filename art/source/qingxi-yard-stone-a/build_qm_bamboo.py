@@ -88,12 +88,12 @@ SEAT = .9                                                                # pipe 
 def pipe(pid, P, d):
     """three-view option1: a big culm split in half, nodes cut out, laid open side up on the forks; a film of water inside,
     drips at the downstream end. Origin under the middle of the pipe on the ground (same frame as the supports)."""
-    rr = random.Random(P['seed']); Ln = 2.0; r = .055; old = P.get('old', False); sag = P.get('sag', 0)
-    bmat = M.bamboo_mat(pid + '_BambooProc', moss=.55 if old else .3, grey=1.0 if old else .6, axis='X')
+    rr = random.Random(P['seed']); Ln = 2.0; r = .06; old = P.get('old', False); sag = P.get('sag', 0)
+    bmat = M.bamboo_mat(pid + '_BambooProc', moss=.22 if old else .1, grey=1.0 if old else .8, axis='X')   # core v002: less green
     N, L, B = M.bsdf(bmat); x, y, z = ocomp(N, L)
     inside = K.mth(N, L, 'SUBTRACT', 1, K.mask(N, L, z, SEAT + r * .55, SEAT + r * .8))
     wet(bmat, K.mth(N, L, 'MULTIPLY', inside, .9), .45, .2)                       # inside always wet, algae green
-    lay(bmat, K.mth(N, L, 'MULTIPLY', inside, K.mask(N, L, K.nz(N, L, 6, 4, .6), .45, .6)), (.05, .07, .02))
+    lay(bmat, K.mth(N, L, 'MULTIPLY', K.mth(N, L, 'MULTIPLY', inside, .55), K.mask(N, L, K.nz(N, L, 6, 4, .6), .55, .7)), (.06, .062, .03))   # core v002: thin brown-green slime in patches
     bm = bmesh.new(); nds = []
     rings = M.culm(bm, Vector((-Ln / 2, 0, SEAT + r)), Vector((Ln / 2, 0, SEAT + r)), r, r * .95, rr, .38, 14, nds, 'half')
     for ring in rings:                                                    # sag in the middle, slight fall towards +X
@@ -129,15 +129,15 @@ def support(pid, P, d):
     lay(bmat, K.mth(N, L, 'MULTIPLY', K.mth(N, L, 'SUBTRACT', 1, K.mask(N, L, z, .08, .3)), .6), (.05, .06, .02))
     specs = []; lash = bmesh.new()
     if kind == 'Y':
-        specs.append((Vector((0, 0, -.15)), Vector((0, 0, SEAT - .02)), .032, .028, None, rr.random()))
+        specs.append((Vector((0, 0, -.15)), Vector((0, 0, SEAT - .02)), .046, .04, None, rr.random()))
         for s in (-1, 1):
-            specs.append((Vector((0, s * .005, SEAT - .25)), Vector((0, s * .11, SEAT + .1)), .02, .017, None, rr.random()))
-        M.coil(lash, Vector((0, 0, 0)), Vector((0, 0, 1)), .045, SEAT - .24, SEAT - .14, 5, rr, .005)
-        M.coil(lash, Vector((0, 0, 0)), Vector((0, 0, 1)), .036, SEAT - .06, SEAT - .02, 2, rr, .005)
+            specs.append((Vector((0, s * .005, SEAT - .25)), Vector((0, s * .12, SEAT + .12)), .03, .026, None, rr.random()))
+        M.coil(lash, Vector((0, 0, 0)), Vector((0, 0, 1)), .06, SEAT - .24, SEAT - .14, 5, rr, .006)
+        M.coil(lash, Vector((0, 0, 0)), Vector((0, 0, 1)), .05, SEAT - .06, SEAT - .02, 2, rr, .006)
     else:
         a0, a1 = Vector((0, .32, -.12)), Vector((0, -.14, SEAT + .1))
         for s in (-1, 1):
-            specs.append((Vector((0, s * a0.y, a0.z)), Vector((0, s * a1.y, a1.z)), .026, .021, None, rr.random()))
+            specs.append((Vector((0, s * a0.y, a0.z)), Vector((0, s * a1.y, a1.z)), .036, .03, None, rr.random()))
         tcz = (SEAT - .12 - a0.z) / (a1.z - a0.z); c = Vector((0, 0, SEAT - .12))
         for s in (-1, 1):
             dv = Vector((0, s * (a1.y - a0.y), a1.z - a0.z)).normalized()
@@ -610,46 +610,45 @@ def barrow(pid, P, d):
     ir = M.iron_mat(pid + '_IronProc', .7)
     bmw = bmesh.new(); bmi = bmesh.new(); wheel(bmw, bmi, rr)
     wh = mesh_of(bmw, pid + '_Wheel', whm); tv(wh, .5); iron = mesh_of(bmi, pid + '_Iron', ir); tv(iron, .5)
-    W_ = []                                                              # frame (all hewn)
-    for s in (-1, 1):
-        W_.append(K.hewn_box(f'{pid}_Rail{s}', (-.05, s * .12, zr), (1.0, .06, .07), wx, wob=.5))                     # inner rails by the wheel
-        W_.append(K.hewn_box(f'{pid}_Out{s}', (-.05, s * .44, zr + .005), (.98, .05, .05), wx, wob=.5))                 # outer deck edge
-        for xx in (-.5, -.2, .15, .42):
-            W_.append(K.hewn_box(f'{pid}_X{s}{xx}', (xx, s * .29, zr - .045), (.05, .36, .045), wy, wob=.5))            # deck bearers
+    W_ = []                                                              # frame (all hewn) - core v002: one pair of long side beams
+    for s in (-1, 1):                                                    # that run back into the handles; a deck each side of the wheel
+        W_.append(K.hewn_box(f'{pid}_Rail{s}', (-.02, s * .12, zr), (.9, .055, .065), wx, wob=.5))                     # inner rails by the wheel
+        for xx in (-.38, -.05, .3):
+            W_.append(K.hewn_box(f'{pid}_X{s}{xx}', (xx, s * .23, zr - .04), (.05, .24, .045), wy, wob=.5))            # deck bearers
         for k in range(3):                                               # deck boards
-            yy = s * (.18 + .085 * k)
-            W_.append(K.hewn_box(f'{pid}_Deck{s}{k}', (-.04 + rr.uniform(-.02, .02), yy, zr + .04), (.95 + rr.uniform(-.04, .02), .078, .022), wx, rot=(rr.uniform(-.02, .02), 0, rr.uniform(-.01, .01)), wob=.6))
+            yy = s * (.165 + .07 * k)
+            W_.append(K.hewn_box(f'{pid}_Deck{s}{k}', (-.04 + rr.uniform(-.02, .02), yy, zr + .035), (.82 + rr.uniform(-.04, .02), .064, .022), wx, rot=(rr.uniform(-.02, .02), 0, rr.uniform(-.01, .01)), wob=.6))
         for xx in (-.33, .33):                                           # arch frame over the wheel: uprights
             W_.append(K.hewn_box(f'{pid}_Up{s}{xx}', (xx, s * .085, zr + .27), (.045, .045, .54), wz, rot=(0, -.08 * (1 if xx > 0 else -1), 0), wob=.5))
         W_.append(K.hewn_box(f'{pid}_Top{s}', (0, s * .085, zr + .53), (.86, .05, .055), wx, wob=.5))                   # top rail
     for xx in (-.3, 0, .3):                                              # slats across the top of the arch
         W_.append(K.hewn_box(f'{pid}_Slat{xx}', (xx, 0, zr + .575), (.06, .26, .03), wy, wob=.5))
-    for xx in (-.5, .45):
-        W_.append(K.hewn_box(f'{pid}_Cross{xx}', (xx, 0, zr - .02), (.05, .3, .05), wy, wob=.5))                       # cross members under the deck
-    bm = bmesh.new()                                                     # handles: continue the inner rails back and up to hip height
+    for xx in (-.42, .4):
+        W_.append(K.hewn_box(f'{pid}_Cross{xx}', (xx, 0, zr - .02), (.05, .7, .05), wy, wob=.5))                       # cross members under the deck
+    bm = bmesh.new()                                                     # side beams: along the outer deck edge, then back and up into the grips
     for s in (-1, 1):
-        M.tube(bm, [Vector((-.5, s * .12, zr)), Vector((-.8, s * .17, zr + .1)), Vector((-1.05, s * .2, zr + .2)), Vector((-1.15, s * .21, zr + .23))], [.032, .03, .025, .024], rr, seg=10, wob=.04)
+        M.tube(bm, [Vector((.45, s * .36, zr + .01)), Vector((-.45, s * .36, zr + .01)), Vector((-.8, s * .3, zr + .12)), Vector((-1.12, s * .25, zr + .24)), Vector((-1.2, s * .245, zr + .26))], [.034, .034, .03, .026, .025], rr, seg=10, wob=.04)
     hand = mesh_of(bm, pid + '_Handles', wx); tv(hand, .5); W_.append(hand)
-    bm = bmesh.new()                                                     # legs under the back of the deck
+    bm = bmesh.new()                                                     # legs under the back of the deck, from the side beams
     for s in (-1, 1):
-        M.tube(bm, [Vector((-.45, s * .14, zr - .02)), Vector((-.52, s * .2, .02)), Vector((-.53, s * .205, 0))], [.03, .028, .03], rr, seg=8, wob=.05)
+        M.tube(bm, [Vector((-.42, s * .36, zr)), Vector((-.47, s * .38, .02)), Vector((-.48, s * .385, 0))], [.03, .028, .03], rr, seg=8, wob=.05)
     legs = mesh_of(bm, pid + '_Legs', wz); tv(legs, .5); W_.append(legs)
     for o in W_: fix(o); tv(o, rr.random())
     extra = []; ropes = []
     if load:
         bmat = M.burlap_mat(pid + '_BurlapProc'); rope = rope_mat(pid)
         for k, s in enumerate((-1, 1)):
-            a, b = sack(pid, k, rr, (rr.uniform(-.1, .05), s * .3, zr + .05), bmat, rope); extra += a; ropes += b
+            a, b = sack(pid, k, rr, (rr.uniform(-.1, .05), s * .25, zr + .05), bmat, rope); extra += a; ropes += b
         bmr = bmesh.new()                                                # a rope from each sack to the arch frame
         for s in (-1, 1):
             M.tube(bmr, [Vector((.0, s * .3, zr + .38)), Vector((.0, s * .2, zr + .5)), Vector((.0, s * .1, zr + .54))], .007, rr, seg=6, wob=.05)
         ro = mesh_of(bmr, pid + '_Lash', rope); tv(ro, .5); ropes.append(ro)
-    col = [M_box(pid, 'Wheel', (0, 0, WR), (2 * WR, .2, 2 * WR)), M_box(pid, 'Deck', (-.05, 0, zr + .02), (1.0, .95, .1)),
-           M_box(pid, 'Handles', (-.85, 0, zr + .1), (.7, .46, .12))]
+    col = [M_box(pid, 'Wheel', (0, 0, WR), (2 * WR, .2, 2 * WR)), M_box(pid, 'Deck', (-.02, 0, zr + .02), (.9, .76, .1)),
+           M_box(pid, 'Handles', (-.85, 0, zr + .12), (.75, .62, .16))]
     parts = [bake(W_, pid, 'Wood', 2048, 11000, d, P), bake([wh], pid, 'Wheel', 1024, 5000, d, P), bake([iron], pid, 'Iron', 512, 2500, d, P)]
     if load: parts += [bake(extra, pid, 'Sack', 1024, 4000, d, P), bake(ropes, pid, 'Rope', 256, 1500, d, P)]
     return parts, col, {'length_m': 1.6, 'wheel_diameter_m': 2 * WR, 'deck_height_m': round(zr + .05, 2), 'front': '+X (wheel)', 'loaded': load},\
-        [Q.socket('Socket_GripL', (-1.12, -.21, zr + .22)), Q.socket('Socket_GripR', (-1.12, .21, zr + .22))]
+        [Q.socket('Socket_GripL', (-1.15, -.25, zr + .25)), Q.socket('Socket_GripR', (-1.15, .25, zr + .25))]
 
 
 PIECES.update({

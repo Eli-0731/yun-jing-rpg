@@ -47,4 +47,10 @@
 - 貼圖：Albedo（sRGB）、Normal（OpenGL）、ORM（R=AO、G=粗糙、B=金屬）、MaskURP（R=金屬、G=AO、A=光滑）。
 - 原點在底部中心 z=0（地面），正面 Blender −Y（FBX −Z）。
 - 尺寸、Socket、擺放說明見各件 `model_info.json`。
-- 重建：`blender -b --factory-startup -P art/source/qingxi-yard-stone-a/build_qm_bamboo.py -- docs/standards/material-kit art/source/qingxi-yard-stone-a art/source/qingxi-yard-stone-a <輸出目錄> [ID ...] --force`（`qs_common.py`、`look_v2.py` 是這批用的版本，放在同一資料夾；`ct_mats.py` 沒改）
+- 重建（12/17 起掃描貼圖請設 `YJ_POLYHAVEN` 指到放 brown_mud_02、mossy_rock 的資料夾）：`blender -b --factory-startup -P art/source/qingxi-yard-stone-a/build_qm_bamboo.py -- docs/standards/material-kit art/source/qingxi-yard-stone-a art/source/qingxi-yard-stone-a <輸出目錄> [ID ...] --force`（`qs_common.py`、`look_v2.py` 是這批用的版本，放在同一資料夾；`ct_mats.py` 沒改）
+
+## 12/17 核心組修改
+
+- 骨架改成一對長邊樑：沿著貨台外緣往後延伸、往上翹成把手（原本內側軌另外接出一組把手、外緣又一根長邊條，看起來像兩組把手）。
+- 兩邊貨台縮窄（每邊三片板、寬約 22 cm），麻袋往輪子靠；支腳改從邊樑下來。碰撞盒和握把 socket 跟著改。
+- 對照圖：`art/previews/qingxi-yard-stone-a/QM08/QM08_core_fix_1217.jpg`（左改前、右改後）。

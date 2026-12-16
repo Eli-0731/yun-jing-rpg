@@ -49,4 +49,10 @@
 - 貼圖：Albedo（sRGB）、Normal（OpenGL）、ORM（R=AO、G=粗糙、B=金屬）、MaskURP（R=金屬、G=AO、A=光滑）。
 - 原點在底部中心 z=0（地面），正面 Blender −Y（FBX −Z）。
 - 尺寸、Socket、擺放說明見各件 `model_info.json`。
-- 重建：`blender -b --factory-startup -P art/source/qingxi-yard-stone-a/build_qm_bamboo.py -- docs/standards/material-kit art/source/qingxi-yard-stone-a art/source/qingxi-yard-stone-a <輸出目錄> [ID ...] --force`（`qs_common.py`、`look_v2.py` 是這批用的版本，放在同一資料夾；`ct_mats.py` 沒改）
+- 重建（12/17 起掃描貼圖請設 `YJ_POLYHAVEN` 指到放 brown_mud_02、mossy_rock 的資料夾）：`blender -b --factory-startup -P art/source/qingxi-yard-stone-a/build_qm_bamboo.py -- docs/standards/material-kit art/source/qingxi-yard-stone-a art/source/qingxi-yard-stone-a <輸出目錄> [ID ...] --force`（`qs_common.py`、`look_v2.py` 是這批用的版本，放在同一資料夾；`ct_mats.py` 沒改）
+
+## 12/17 核心組修改
+
+- 竹管外徑 11 → 12 cm，管內青苔從整片綠改成一塊塊薄薄的褐綠水垢，竹子是舊的灰黃褐。
+- Y 字竹架和交叉竹架的竹子加粗（主柱 6.4 → 9 cm），綁繩跟著加粗。
+- 對照圖：`art/previews/qingxi-yard-stone-a/QM09/QM09_core_fix_1217.jpg`（左改前、右改後）。

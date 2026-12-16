@@ -32,15 +32,15 @@
   "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 6688,
+      "triangles": 5912,
       "materials": 3
     },
     "LOD1": {
-      "triangles": 3344,
+      "triangles": 2956,
       "materials": 3
     },
     "LOD2": {
-      "triangles": 1002,
+      "triangles": 886,
       "materials": 3
     }
   },
