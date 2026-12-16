@@ -1,0 +1,60 @@
+{
+  "name_zh": "擋土石牆 直段 A（4 m、1.2 m 高：岸高出水面約 1 m）",
+  "slot": "A1_QingxiVillage_RetainingWall",
+  "size_m": {
+    "length": 4.0,
+    "height": 1.2,
+    "batter_deg": 8
+  },
+  "orientation": "face looks -Y, bank behind at +Y, ground z = 0, ends flat at x = +-L/2",
+  "package": "docs/execution/2026-12-12/A-104h-creek-stonework.md",
+  "texture_resolution_px": {
+    "QW06_Straight_A_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QW06_Straight_A_Normal.png": [
+      2048,
+      2048
+    ],
+    "QW06_Straight_A_ORM.png": [
+      2048,
+      2048
+    ],
+    "QW06_Straight_A_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "asset": "QW06_Straight_A",
+  "version": "v002",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 16000,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 8000,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 2400,
+      "materials": 1
+    }
+  },
+  "detailObjects": [
+    "QW06_Straight_A_Detail_Grass"
+  ],
+  "detail_triangles": 55108,
+  "collision": {
+    "objects": [
+      "QW06_Straight_A_Collision_Wall"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 12
+  },
+  "sockets": [],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}

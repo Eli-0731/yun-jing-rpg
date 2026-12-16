@@ -85,6 +85,30 @@ if MODE == 'creek':
         place(K.rock(f'Pb{i}', (sz * 1.3, sz, sz * .55), stone, seed=rr.randint(1, 999), round_=.9, cuts=4, crack=0, sub=2), (x, y, BED + sz * .15), rr.uniform(0, 6))
     box('Water', (0, 0, (WATER + BED) / 2 - .05), (2 * XA + .1, L_, WATER - BED + .1), water_mat())
     gpts = lambda s: [(s * (XA + .15 + rr.uniform(0, 1) ** 1.8 * 5), rr.uniform(-L_ / 2, L_ / 2), 0) for _ in range(1500)]
+elif MODE == 'channel':                                            # sunk channel pieces (QS04/QR03/QR09): ground at z = 0 everywhere except where
+    from mathutils.bvhtree import BVHTree                          # looking straight down hits the piece below ground (the channel inside)
+    dg = bpy.context.evaluated_depsgraph_get()
+    trees = [BVHTree.FromObject(o, dg) for o in list(sc.objects) if o.type == 'MESH' and 'detail' not in o.name.lower()]
+    tw = [o.matrix_world.copy() for o in list(sc.objects) if o.type == 'MESH' and 'detail' not in o.name.lower()]
+    def hit_z(x, y):
+        best = None
+        for t, mw in zip(trees, tw):
+            inv = mw.inverted(); r = t.ray_cast(inv @ Vector((x, y, 5)), (inv.to_3x3() @ Vector((0, 0, -1))).normalized())
+            if r[0] is not None:
+                z = (mw @ r[0]).z; best = z if best is None else max(best, z)
+        return best
+    g0, g1, res = mn - Vector((1, 1, 0)), mx + Vector((1, 1, 0)), .04
+    bm = bmesh.new(); nx, ny = int((g1.x - g0.x) / res), int((g1.y - g0.y) / res)
+    for i in range(nx):
+        for j in range(ny):
+            x, y = g0.x + (i + .5) * res, g0.y + (j + .5) * res; hz = hit_z(x, y)
+            if hz is not None and hz < -.03: continue
+            vs = [bm.verts.new((g0.x + (i + a) * res, g0.y + (j + b) * res, 0)) for a, b in ((0, 0), (1, 0), (1, 1), (0, 1))]; bm.faces.new(vs)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=.001)
+    me = bpy.data.meshes.new('GroundCut'); bm.to_mesh(me); bm.free(); go = bpy.data.objects.new('GroundCut', me); sc.collection.objects.link(go); me.materials.append(gm)
+    for k, (c, sz) in enumerate((((0, g1.y + 100, -.05), (400, 200, .1)), ((0, g0.y - 100, -.05), (400, 200, .1)), ((g1.x + 100, (g0.y + g1.y) / 2, -.05), (200, g1.y - g0.y, .1)), ((g0.x - 100, (g0.y + g1.y) / 2, -.05), (200, g1.y - g0.y, .1)))):
+        box(f'Far{k}', c, sz, gm)
+    gpts = lambda s: [(rr.uniform(-8, 8), s * rr.uniform(0, 8), 0) for _ in range(1500)]
 else:
     box('Ground', (0, 0, -.05), (400, 400, .1), gm)
     gpts = lambda s: [(rr.uniform(-8, 8), s * rr.uniform(0, 8), 0) for _ in range(1500)]
