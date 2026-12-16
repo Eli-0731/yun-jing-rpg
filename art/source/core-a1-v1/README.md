@@ -23,3 +23,11 @@
 `A1_village_l16.blend` 單檔 2.79 GB（已壓縮），超過 GitHub LFS 單檔 2 GB 上限。
 要重建：依序跑 `a1_village.py` → `village_story.py` → `zones/village_zones.py`（見各腳本開頭的用法）。
 腳本裡的路徑目前寫死在 `D:/chengtian/4-素材與快取/a1-scene/`，掃描貼圖在 `D:/chengtian/tooling/textures/`。
+
+## 第二批（12/17，分支 `art/core-1217-a1-models-2`）
+
+- `blend/houses/`：H01–H26 村子現在用的版本（窗、門、灰牆、石腳升級版）、附屬小屋 A1–A3、院牆 YW、煉丹房 HA、窗件 QX_WindowKit。其中協作者工作包裡的房屋，原始設計與模型在 `art/exports/village-houses-b/`（Josh），這裡是核心組照同一設計提升材質後的版本。
+- `blend/landmarks/`：BR01 石拱橋、LT01 石燈籠、PV01 六角亭、TS01 遮棚、PZ 廣場、PZ01 樹台、PZ02 石凳、MS01 布攤、攤位貨品。
+- `blend/trees/`：GT02 老樟樹（遊戲用 v013）、WL01 柳樹、竹叢、柿子樹（pk4）、楓樹 A／B。
+- `trees/*.py`：樹的建模腳本。
+- 沒放：老樟樹高模 `camphor_hi.blend`（699 MB，村子渲染圖用；可用 `trees/camphor_cp50_approved.py` 重建）。
