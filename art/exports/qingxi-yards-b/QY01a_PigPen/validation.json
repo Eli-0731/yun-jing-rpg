@@ -1,0 +1,102 @@
+{
+  "asset": "QY01a_PigPen",
+  "version": "v001",
+  "fbx_reimport": {
+    "lod0_present": {
+      "pass": true,
+      "value": [
+        "QY01a_PigPen_LOD0",
+        "QY01a_PigPen_LOD1",
+        "QY01a_PigPen_LOD2",
+        "Socket_Gate",
+        "Socket_SwillBucket",
+        "Socket_TroughFill",
+        "UCX_QY01a_PigPen_00",
+        "UCX_QY01a_PigPen_01",
+        "UCX_QY01a_PigPen_02",
+        "UCX_QY01a_PigPen_03",
+        "UCX_QY01a_PigPen_04",
+        "UCX_QY01a_PigPen_05"
+      ]
+    },
+    "size_m": {
+      "pass": true,
+      "value": [
+        3.109,
+        2.6,
+        2.522
+      ]
+    },
+    "origin_bottom_centre": {
+      "pass": true,
+      "value": {
+        "min_z": -0.03,
+        "centre_xy": [
+          -0.001,
+          -0.197
+        ]
+      }
+    },
+    "lod_chain": {
+      "pass": true,
+      "value": {
+        "LOD0": 95653,
+        "LOD1": 52311,
+        "LOD2": 19122
+      }
+    },
+    "materials": {
+      "pass": true,
+      "value": [
+        "QY01a_PigPen_Wall_Mat.001",
+        "QY01a_PigPen_Ground_Mat.001",
+        "QY01a_PigPen_GateBucket_Mat.001",
+        "QY01a_PigPen_Wood_Mat.001",
+        "QY01a_PigPen_Thatch_Mat.001"
+      ]
+    },
+    "textures_found": {
+      "pass": true,
+      "value": [
+        "QY01a_PigPen_GateBucket_Albedo.png",
+        "QY01a_PigPen_GateBucket_Normal.png",
+        "QY01a_PigPen_Ground_Albedo.png",
+        "QY01a_PigPen_Ground_Normal.png",
+        "QY01a_PigPen_Thatch_Albedo.png",
+        "QY01a_PigPen_Thatch_Normal.png",
+        "QY01a_PigPen_Wall_Albedo.png",
+        "QY01a_PigPen_Wall_Normal.png",
+        "QY01a_PigPen_Wood_Albedo.png",
+        "QY01a_PigPen_Wood_Normal.png"
+      ]
+    },
+    "fbx_relative_texture_paths": {
+      "pass": true,
+      "value": [
+        "Textures\\QY01a_PigPen_GateBucket_Albedo.png",
+        "Textures\\QY01a_PigPen_GateBucket_Normal.png",
+        "Textures\\QY01a_PigPen_Ground_Albedo.png",
+        "Textures\\QY01a_PigPen_Ground_Normal.png",
+        "Textures\\QY01a_PigPen_Thatch_Albedo.png",
+        "Textures\\QY01a_PigPen_Thatch_Normal.png",
+        "Textures\\QY01a_PigPen_Wall_Albedo.png",
+        "Textures\\QY01a_PigPen_Wall_Normal.png",
+        "Textures\\QY01a_PigPen_Wood_Albedo.png",
+        "Textures\\QY01a_PigPen_Wood_Normal.png"
+      ]
+    },
+    "collision_present": {
+      "pass": true,
+      "value": [
+        "UCX_QY01a_PigPen_00",
+        "UCX_QY01a_PigPen_01",
+        "UCX_QY01a_PigPen_02",
+        "UCX_QY01a_PigPen_03",
+        "UCX_QY01a_PigPen_04",
+        "UCX_QY01a_PigPen_05",
+        "UCX_QY01a_PigPen_06"
+      ]
+    }
+  },
+  "all_pass": true
+}
