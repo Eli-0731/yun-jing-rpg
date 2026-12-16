@@ -1,0 +1,65 @@
+{
+  "name_zh": "挑水扁擔＋兩隻木水桶（扁擔中間磨亮、兩端掛鉤、桶有竹箍）",
+  "package": "docs/execution/2026-12-15/A-150h-john.md",
+  "slot": "A1_QingxiVillage_Yard",
+  "materials": [
+    "Buckets",
+    "Bamboo",
+    "Ropes",
+    "Hooks"
+  ],
+  "texture_files": [
+    "QM11_PoleBuckets_Bamboo_Albedo.png",
+    "QM11_PoleBuckets_Bamboo_MaskURP.png",
+    "QM11_PoleBuckets_Bamboo_Normal.png",
+    "QM11_PoleBuckets_Bamboo_ORM.png",
+    "QM11_PoleBuckets_Iron_Albedo.png",
+    "QM11_PoleBuckets_Iron_MaskURP.png",
+    "QM11_PoleBuckets_Iron_Normal.png",
+    "QM11_PoleBuckets_Iron_ORM.png",
+    "QM11_PoleBuckets_Rope_Albedo.png",
+    "QM11_PoleBuckets_Rope_MaskURP.png",
+    "QM11_PoleBuckets_Rope_Normal.png",
+    "QM11_PoleBuckets_Rope_ORM.png",
+    "QM11_PoleBuckets_Wood_Albedo.png",
+    "QM11_PoleBuckets_Wood_MaskURP.png",
+    "QM11_PoleBuckets_Wood_Normal.png",
+    "QM11_PoleBuckets_Wood_ORM.png"
+  ],
+  "pole_length_m": 1.6,
+  "bucket_m": [
+    0.32,
+    0.33
+  ],
+  "bucket_spacing_m": 1.24,
+  "asset": "QM11_PoleBuckets",
+  "version": "v001",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 4472,
+      "materials": 4
+    },
+    "LOD1": {
+      "triangles": 2235,
+      "materials": 4
+    },
+    "LOD2": {
+      "triangles": 664,
+      "materials": 4
+    }
+  },
+  "collision": {
+    "objects": [
+      "QM11_PoleBuckets_Collision_BucketL",
+      "QM11_PoleBuckets_Collision_BucketR"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 24
+  },
+  "sockets": [
+    "Socket_Shoulder"
+  ],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}

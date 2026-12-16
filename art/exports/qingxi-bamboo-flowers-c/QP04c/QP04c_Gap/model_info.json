@@ -1,0 +1,94 @@
+{
+  "asset": "QP04c_Gap",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "密直竹籬缺幾根",
+  "note": "長 2 m、高約 1.15–1.40 m。密直竹籬缺幾根：中間少了三根留出一道縫，縫邊兩根歪斜，右邊一根從中間折斷、上半截斜靠在旁邊的竹子上。背面兩道橫竹在 z = 0.35、1.0 m，大約每四根綁一次；接頭是半根較粗的竹，兩段相接剛好一整根。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (ground), front facing -Y",
+  "dimensions_m": [
+    2.0004,
+    0.1447,
+    1.3931
+  ],
+  "bounds_min_m": [
+    -1.0002,
+    -0.0966,
+    0.0
+  ],
+  "bounds_max_m": [
+    1.0002,
+    0.0481,
+    1.3931
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 52468,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 26234,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 7870,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 52468,
+    "LOD1": 26234,
+    "LOD2": 7870
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QP04c_Gap"
+  ],
+  "textures": [
+    "QP04c_Gap_Albedo.png",
+    "QP04c_Gap_MaskURP.png",
+    "QP04c_Gap_Normal.png",
+    "QP04c_Gap_ORM.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_resolution_px": {
+    "QP04c_Gap_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QP04c_Gap_Normal.png": [
+      2048,
+      2048
+    ],
+    "QP04c_Gap_ORM.png": [
+      2048,
+      2048
+    ],
+    "QP04c_Gap_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QP04c_Gap_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QP04c_Gap.glb",
+  "fbx": "QP04c_Gap.fbx",
+  "blend": "QP04c_Gap.blend",
+  "reference": "art/references/QP04c/prompt.txt (densefence-three-view-cand-3.png); docs/execution/2026-12-04/refs/QP04 (P3, N1)"
+}

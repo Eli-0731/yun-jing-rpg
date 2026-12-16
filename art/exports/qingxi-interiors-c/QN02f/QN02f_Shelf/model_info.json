@@ -1,0 +1,89 @@
+{
+  "asset": "QN02f_Shelf",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "QN02f_Shelf_Detail_JoineryPins_LOD0"
+  ],
+  "name_zh": "多寶格（藥罐架）",
+  "workpack": "docs/execution/2026-12-07/C-150h-shop-interiors.md",
+  "reference": "art/references/QN02f/prompt.txt (shelf-three-view-cand-1.png)",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center on ground (0, 0, 0), front facing -Y",
+  "carcass_dimensions_m": [
+    1.22,
+    0.36,
+    2.1
+  ],
+  "dimensions_m": [
+    1.2202,
+    0.3565,
+    2.1003
+  ],
+  "bounds_min_m": [
+    -0.6102,
+    -0.1803,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.61,
+    0.1762,
+    2.1003
+  ],
+  "open_drawer_objects": [],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 16148,
+      "triangles_without_detail": 14852,
+      "objects": 3,
+      "materials": 2
+    },
+    "LOD1": {
+      "triangles": 7878,
+      "ratio_pct": 48.8,
+      "objects": 3,
+      "materials": 2
+    },
+    "LOD2": {
+      "triangles": 2506,
+      "ratio_pct": 15.5,
+      "objects": 3,
+      "materials": 2
+    }
+  },
+  "collision": true,
+  "collision_object": "QN02f_Shelf_Collision",
+  "materials": [
+    "M_QN02f_Shelf_Wood",
+    "M_QN02f_Shelf_Hardware"
+  ],
+  "texture_size_px": {
+    "Wood": 2048,
+    "Hardware": 1024
+  },
+  "textures": [
+    "QN02f_Shelf_Wood_Albedo.png",
+    "QN02f_Shelf_Wood_Normal.png",
+    "QN02f_Shelf_Wood_ORM.png",
+    "QN02f_Shelf_Wood_MaskURP.png",
+    "QN02f_Shelf_Hardware_Albedo.png",
+    "QN02f_Shelf_Hardware_Normal.png",
+    "QN02f_Shelf_Hardware_ORM.png",
+    "QN02f_Shelf_Hardware_MaskURP.png"
+  ],
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "ORM": "R=AO, G=Roughness, B=Metallic",
+    "MaskURP": "R=Metallic, G=AO, A=Smoothness (1-Roughness)",
+    "lod_group": "objects end in _LOD0 / _LOD1 / _LOD2 under QN02f_Shelf",
+    "collision": "QN02f_Shelf_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "files": {
+    "blend": "QN02f_Shelf_v001.blend",
+    "glb": "QN02f_Shelf_v001.glb",
+    "fbx": "QN02f_Shelf_v001.fbx"
+  }
+}

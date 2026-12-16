@@ -1,0 +1,60 @@
+{
+  "name_zh": "竹掃把（枝條散開、尾端磨短，靠牆）",
+  "package": "docs/execution/2026-12-15/A-150h-john.md",
+  "slot": "A1_QingxiVillage_Yard",
+  "materials": [
+    "Handle",
+    "Twigs",
+    "Binding"
+  ],
+  "texture_files": [
+    "QM11_Broom_Binding_Albedo.png",
+    "QM11_Broom_Binding_MaskURP.png",
+    "QM11_Broom_Binding_Normal.png",
+    "QM11_Broom_Binding_ORM.png",
+    "QM11_Broom_Handle_Albedo.png",
+    "QM11_Broom_Handle_MaskURP.png",
+    "QM11_Broom_Handle_Normal.png",
+    "QM11_Broom_Handle_ORM.png",
+    "QM11_Broom_Twigs_Albedo.png",
+    "QM11_Broom_Twigs_MaskURP.png",
+    "QM11_Broom_Twigs_Normal.png",
+    "QM11_Broom_Twigs_ORM.png"
+  ],
+  "length_m": 1.68,
+  "lean_deg": 72,
+  "top_contact": [
+    0,
+    0.53,
+    1.569
+  ],
+  "asset": "QM11_Broom",
+  "version": "v001",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 6340,
+      "materials": 3
+    },
+    "LOD1": {
+      "triangles": 3170,
+      "materials": 3
+    },
+    "LOD2": {
+      "triangles": 690,
+      "materials": 3
+    }
+  },
+  "collision": {
+    "objects": [
+      "QM11_Broom_Collision_Broom"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 12
+  },
+  "sockets": [
+    "Socket_WallTop"
+  ],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}

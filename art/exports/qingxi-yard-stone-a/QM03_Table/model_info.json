@@ -1,0 +1,51 @@
+{
+  "name_zh": "石桌 圓桌（桌面手肘磨亮、茶碗圈印、腳埋進土）",
+  "package": "docs/execution/2026-12-15/A-150h-john.md",
+  "slot": "A1_QingxiVillage_Yard",
+  "materials": [
+    "Stone",
+    "Soil"
+  ],
+  "texture_files": [
+    "QM03_Table_Soil_Albedo.png",
+    "QM03_Table_Soil_MaskURP.png",
+    "QM03_Table_Soil_Normal.png",
+    "QM03_Table_Soil_ORM.png",
+    "QM03_Table_Stone_Albedo.png",
+    "QM03_Table_Stone_MaskURP.png",
+    "QM03_Table_Stone_Normal.png",
+    "QM03_Table_Stone_ORM.png"
+  ],
+  "diameter_m": 0.8,
+  "height_m": 0.75,
+  "top_thickness_m": 0.12,
+  "buried_m": 0.08,
+  "asset": "QM03_Table",
+  "version": "v001",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 10960,
+      "materials": 2
+    },
+    "LOD1": {
+      "triangles": 5480,
+      "materials": 2
+    },
+    "LOD2": {
+      "triangles": 1643,
+      "materials": 2
+    }
+  },
+  "collision": {
+    "objects": [
+      "QM03_Table_Collision_Top",
+      "QM03_Table_Collision_Pedestal"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 24
+  },
+  "sockets": [],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}

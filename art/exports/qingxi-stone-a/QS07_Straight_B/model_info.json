@@ -1,0 +1,74 @@
+{
+  "name_zh": "花圃矮石邊 直段 B",
+  "slot": "A1_QingxiVillage_FlowerBedEdge",
+  "height_m": 0.35,
+  "thickness_m": 0.2,
+  "kind": "straight",
+  "soil": "QS07_Straight_B_Detail_Soil: dark soil fill on the +Y (inside) side, top z ≈ 0.29, own 512 textures",
+  "texture_resolution_px": {
+    "QS07_Straight_B_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QS07_Straight_B_Normal.png": [
+      1024,
+      1024
+    ],
+    "QS07_Straight_B_ORM.png": [
+      1024,
+      1024
+    ],
+    "QS07_Straight_B_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "QS07_Straight_B_Soil_Albedo.png": [
+      512,
+      512
+    ],
+    "QS07_Straight_B_Soil_Normal.png": [
+      512,
+      512
+    ],
+    "QS07_Straight_B_Soil_ORM.png": [
+      512,
+      512
+    ],
+    "QS07_Straight_B_Soil_MaskURP.png": [
+      512,
+      512
+    ]
+  },
+  "package": "docs/execution/2026-12-04/A-150h-stone-and-water.md",
+  "asset": "QS07_Straight_B",
+  "version": "v002",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 3000,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 1500,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 450,
+      "materials": 1
+    }
+  },
+  "detailObjects": [
+    "QS07_Straight_B_Detail_Soil"
+  ],
+  "detail_triangles": 1964,
+  "collision": {
+    "objects": [
+      "QS07_Straight_B_Collision"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 166
+  },
+  "sockets": [],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}

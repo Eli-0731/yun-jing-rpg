@@ -1,0 +1,8 @@
+Tool: Codex CLI image generation (no negative-prompt field, so the negative prompt follows 'Avoid:').
+Aspect: landscape 3:2 (at least 1536 px wide)
+
+中國南方山村場景物件三視圖（正面、側面、背面，正交，白底，同比例並排），寫實遊戲美術風格，白天柔和日光。舊、有使用痕跡、材質紋理清楚：木頭看得到順向木紋和裂縫，石頭看得到顆粒和崩角，植物看得到葉脈。不要文字、不要人物、不要日式。民居門口一對樸素的方形門墩石，沒有雕刻，頂面有門軸凹槽，表面被坐得發亮。灰褐色暖色花崗岩。  Avoid: text, people, Japanese style, sunset, orange light, cartoon, plastic
+
+
+選用：QM04_option3.png
+自評：門墩：方塊坐在底座上、頂面圓潤被摸亮、側面一條刻線、上方長方形門軸槽。模型照做左右一對；另做鼓形門墩（QM04b 參考）。
