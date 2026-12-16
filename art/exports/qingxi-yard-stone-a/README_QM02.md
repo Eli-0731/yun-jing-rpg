@@ -48,3 +48,10 @@
 - 原點在底部中心 z=0（地面），正面 Blender −Y（FBX −Z）。
 - 尺寸、Socket、擺放說明見各件 `model_info.json`。
 - 重建：`blender -b --factory-startup -P art/source/qingxi-yard-stone-a/build_qm_stone.py -- docs/standards/material-kit art/source/qingxi-yard-stone-a art/source/qingxi-yard-stone-a <輸出目錄> [ID ...] --force`（`qs_common.py`、`look_v2.py` 是這批用的版本，放在同一資料夾；`ct_mats.py` 沒改）
+
+## 12/17 核心組修改
+
+- 木凳上的磨刀石放大成 40 × 13 × 8 cm，中間磨凹加深到 2.4 cm（原本 30 × 10 × 6 cm，在凳子上看不出來）；托木跟著拉開。
+- 井邊那塊磨刀石放大成 62 × 36 cm、露出地面多一點，主凹槽加深到 4 cm，遠處也看得出是一塊磨刀石。
+- 重建時請設 `YJ_POLYHAVEN` 指到放 brown_mud_02、mossy_rock 掃描貼圖的資料夾。
+- 對照圖：`art/previews/qingxi-yard-stone-a/QM02/QM02_core_fix_1217.jpg`（左改前、右改後）。

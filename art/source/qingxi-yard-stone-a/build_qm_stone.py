@@ -145,11 +145,11 @@ def whet_bench(pid, P, d):
             parts_w.append(lg)
         parts_w.append(K.hewn_box(pid + f'_Str{sx}', (sx * (BL / 2 - .075), 0, .13), (.035, BW - .02, .035), wy, wob=.6))
     parts_w.append(K.hewn_box(pid + '_StrL', (0, -(BW / 2 - .05), .22), (BL - .12, .035, .035), wm, wob=.6))   # long stretcher
-    for k, xx in enumerate((wsx - .08, wsx + .08)):                      # cradle battens under the whetstone
+    for k, xx in enumerate((wsx - .11, wsx + .11)):                      # cradle battens under the whetstone
         parts_w.append(K.hewn_box(pid + f'_Bat{k}', (xx, 0, BH + .015), (.035, .15, .03), wy, wob=.5))
     for o in parts_w: fix(o); tv(o, rr.random())
-    wsm = whet_mat(pid, .3, .06, BH + .03)
-    ws = whetstone(pid + '_Whet', wsm, rr, .3, .1, .06, .014); ws.location = (wsx, 0, BH + .03 + .03); ws.rotation_euler.z = .05; fix(ws); tv(ws, .4)
+    wsm = whet_mat(pid, .4, .08, BH + .03)                              # core v002: bigger stone, deeper hollow
+    ws = whetstone(pid + '_Whet', wsm, rr, .4, .13, .08, .024); ws.location = (wsx, 0, BH + .03 + .04); ws.rotation_euler.z = .05; fix(ws); tv(ws, .4)
     bmm = M.wood(pid + '_BasinProc', 'Z', crack=.8)
     bm = bmesh.new(); bz = BH
     M.lathe(bm, [(.1, .0), (.105, .004), (.122, .165), (.11, .165), (.095, .02), (0.0, .02)], 40, 'Z', lambda a, h, r: r * (1 + .012 * math.cos(a * 16)), c=(bsx, 0, bz))
@@ -165,7 +165,7 @@ def whet_bench(pid, P, d):
     col = [M_box(pid, 'Bench', (0, 0, BH / 2), (BL, BW + .04, BH)), M_box(pid, 'Top', (0, 0, BH + .08), (BL - .05, BW - .04, .16))]
     parts = [bake(parts_w + [basin, hoops], pid, 'Wood', 1024, 6000, d, P), bake([ws], pid, 'Whet', 512, 1500, d, P),
              bake([water], pid, 'Water', 128, 80, d, P), bake([md], pid, 'Ground', 512, 2000, d, P)]
-    return parts, col, {'bench_m': [BL, BW, BH], 'whetstone_m': [.3, .1, .06], 'basin_diameter_m': .25}, []
+    return parts, col, {'bench_m': [BL, BW, BH], 'whetstone_m': [.4, .13, .08], 'basin_diameter_m': .25}, []
 
 
 def M_box(pid, nm, c, s):
@@ -175,21 +175,21 @@ def M_box(pid, nm, c, s):
 
 def whet_well(pid, P, d):
     """a loose rough slab by the well: split sides, the top worn into a long hollow plus a narrow sickle slot"""
-    rr = random.Random(P['seed']); L_, W_, T_ = .46, .26, .2
+    rr = random.Random(P['seed']); L_, W_, T_ = .62, .36, .3              # core v002: bigger slab, sits higher out of the mud
     m = whet_mat(pid, L_, T_, -.07); M.mud_stain(m, .05, .7)
     s = K.rock(pid + '_Whet', (L_, W_, T_), m, seed=rr.randint(1, 999), round_=.25, cuts=9, crack=.3, sub=6)
     s.data.update()
     for v in s.data.vertices:                                            # flatten the top, then wear the hollow and the slot into it
         if v.co.z > T_ * .25:
-            v.co.z = T_ * .25 + (v.co.z - T_ * .25) * .35
+            v.co.z = T_ * .25 + (v.co.z - T_ * .25) * .55
     s.data.update()
     for v in s.data.vertices:
         if v.normal.z > .55:
             u = v.co.x / (L_ * .4); w = (v.co.y + .02) / (W_ * .28)
-            v.co.z -= .028 * max(0, 1 - u * u) ** .7 * max(0, 1 - w * w) ** .6
+            v.co.z -= .04 * max(0, 1 - u * u) ** .7 * max(0, 1 - w * w) ** .6
             w2 = (v.co.y - W_ * .3) / .014
             if abs(u) < .85: v.co.z -= .01 * max(0, 1 - w2 * w2) * (1 - u * u)
-    s.data.update(); s.location = (0, 0, T_ * .25 - .07 + .02); s.rotation_euler = (.03, -.04, .15); fix(s); tv(s, .55)
+    s.data.update(); s.location = (0, 0, T_ * .25 - .02); s.rotation_euler = (.03, -.04, .15); fix(s); tv(s, .55)
     md = M.mud_skirt(pid + '_Ground', .1, .7, rr, mud(pid, wetness=1.0), ztop=.016, dents=5, rx=1.25, ry=.9); tv(md, .5)
     col = Q.collision([s], pid, faces=40)
     parts = [bake([s], pid, 'Stone', 1024, 3500, d, P), bake([md], pid, 'Ground', 512, 2000, d, P)]
@@ -379,7 +379,12 @@ def mill(pid, P, d):
         return rv
     bm = bmesh.new()
     M.lathe(bm, [(R - .04, TOPZ - T), (R, TOPZ - T + .03), (R, TOPZ - .025), (R - .015, TOPZ - .004), (R - .03, TOPZ), (.1, TOPZ), (.1, TOPZ - .05), (0, TOPZ - .05)], 160, 'Z', edge)
-    slab = mesh_of(bm, pid + '_Slab', sm); M.remesh(slab, .014); M.displace(slab, .005, 7, P['seed']); tv(slab, .5)
+    slab = mesh_of(bm, pid + '_Slab', sm); M.remesh(slab, .014)
+    mw = slab.matrix_world.copy(); mi = mw.inverted(); ng = 0           # core v002: the roller's track worn into a real groove
+    for v in slab.data.vertices:
+        w = mw @ v.co; rv = math.hypot(w.x, w.y); q = (rv - RW) / (RD / 2 + .03)
+        if w.z > TOPZ - .02 and abs(q) < 1: w.z -= .03 * (1 - q * q) ** 1.2; v.co = mi @ w; ng += 1
+    slab.data.update(); print('MILL GROOVE VERTS', ng); M.displace(slab, .005, 7, P['seed']); tv(slab, .5)
     # base: a course of dressed blocks round a rubble core, set into the ground
     blocks = []; jm = Q.joint_mat(pid + '_JointProc', .7)          # option2: a ring of rough rubble stones under the slab, small chinks between
     a = 0.0; zt = TOPZ - T

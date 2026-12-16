@@ -17,9 +17,9 @@
     "QM02_Well_Stone_ORM.png"
   ],
   "stone_m": [
-    0.46,
-    0.26,
-    0.12
+    0.62,
+    0.36,
+    0.18
   ],
   "buried_m": 0.05,
   "note": "main hollow + narrow sickle slot on the top",
@@ -37,7 +37,7 @@
       "materials": 2
     },
     "LOD2": {
-      "triangles": 818,
+      "triangles": 819,
       "materials": 2
     }
   },

@@ -48,3 +48,9 @@
 - 原點在底部中心 z=0（地面），正面 Blender −Y（FBX −Z）。
 - 尺寸、Socket、擺放說明見各件 `model_info.json`。
 - 重建：`blender -b --factory-startup -P art/source/qingxi-yard-stone-a/build_qm_stone.py -- docs/standards/material-kit art/source/qingxi-yard-stone-a art/source/qingxi-yard-stone-a <輸出目錄> [ID ...] --force`（`qs_common.py`、`look_v2.py` 是這批用的版本，放在同一資料夾；`ct_mats.py` 沒改）
+
+## 12/17 核心組修改
+
+- 碾盤上碾輪走過的那一圈做成真的凹槽（半徑 0.62 m、寬約 36 cm、深 3 cm）；原本只有材質上的磨痕。
+- 重建時請設 `YJ_POLYHAVEN` 指到放 brown_mud_02、mossy_rock 掃描貼圖的資料夾。
+- 對照圖：`art/previews/qingxi-yard-stone-a/QM05/QM05_core_fix_1217.jpg`（左改前、右改後）。
