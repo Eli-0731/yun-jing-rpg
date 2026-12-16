@@ -26,7 +26,7 @@ def sack_mat(name):
         w = N.new('ShaderNodeTexWave'); w.wave_type = 'BANDS'; w.bands_direction = dr; w.inputs['Scale'].default_value = CFG.get('weave', 60)
         w.inputs['Distortion'].default_value = CFG.get('wdist', .5); w.inputs['Detail'].default_value = 3; L.new(ob, w.inputs['Vector']); wv.append(w.outputs['Fac'])
     weave = K.mth(N, L, 'MULTIPLY', K.mth(N, L, 'MULTIPLY', wv[0], wv[1]), K.mask(N, L, K.nz(N, L, 6, 3, .5, None, ob), .15, .55))   # patchy, worn in places (v002c: weave reads almost everywhere)
-    c = K.ramp(N, L, K.nz(N, L, 4, 5, .6, None, ob), CFG.get('sackc', [(.25, (.22, .15, .055)), (.75, (.38, .27, .11))]))   # v002b review: earthy yellow hessian
+    c = K.ramp(N, L, K.nz(N, L, 4, 5, .6, None, ob), CFG.get('sackc', [(.25, (.11, .085, .05)), (.75, (.2, .155, .095))]))   # v002b review: earthy yellow hessian
     c = K.mix(N, L, K.mth(N, L, 'MULTIPLY', weave, CFG.get('wk', .7)), c, (.12, .08, .03))
     oz = K.obj_z(N, L)
     wet = K.mth(N, L, 'SUBTRACT', 1, K.mask(N, L, K.mth(N, L, 'ADD', oz, K.mth(N, L, 'MULTIPLY', K.nz(N, L, 3, 4, .6, None, ob), .1)), CFG.get('wl', .09), CFG.get('wl', .09) + .08))   # only the bottom is soaked
