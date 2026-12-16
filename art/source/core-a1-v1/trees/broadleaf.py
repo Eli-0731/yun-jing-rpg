@@ -5,6 +5,8 @@ import os, sys, math, random
 from mathutils import Vector, noise
 
 KIND = os.environ.get('BL_KIND', 'B')
+if os.environ.get('JV') == 'S':
+    for k_, v_ in (('GT_BARK', 'jolcham_oak_bark_01'), ('GT_PT', '1'), ('GT_STEP', '.02'), ('GT_AMP', '.035')): os.environ.setdefault(k_, v_)
 BASE = 'D:/chengtian/4-素材與快取/bark-sample/godtree_base.py'
 src = open(BASE, encoding='utf-8').read()
 exec(compile(src.split('# ---------------- 樹幹')[0], BASE, 'exec'))
@@ -21,6 +23,8 @@ SPEC = {
     'J': dict(H=14.0 if os.environ.get('JV') == 'C' else 8.5 if os.environ.get('JV') == 'P' else 10.0, TR=.36 if os.environ.get('JV') in ('B', 'C') else .30 if os.environ.get('JV') == 'P' else .32, LL=(.085, .11) if os.environ.get('JV') == 'C' else (.065, .085),
               PAL=((.30, .05, .03), (.45, .09, .04), (.60, .16, .06), (.72, .26, .08), (.80, .38, .12))),
 }[KIND]
+if KIND == 'J' and os.environ.get('JV') == 'S':   # 12/17 桑樹：使用者說拳桑版（broadleaf_mb2.py）超級醜，改自然老桑樹：矮幹、低分叉、開展圓冠、葉密
+    SPEC.update(H=6.6, TR=.27, LL=(.05, .078))
 TH = SPEC['H']
 
 
@@ -28,11 +32,11 @@ def gh(x, y):
     return fb((x, y, 0), .05, 3) * .4
 
 
-_TG = 'C:/Users/User/AppData/Local/Temp/claude/5b1d5a1d6e0ced79/95010672-bf02-4e75-99c7-37774fc10d08/scratchpad/lifetree/tree_gen.py'
+_TG = 'D:/chengtian/4-素材與快取/bark-sample/tree_gen.py'   # 12/17 從暫存區搬過來
 code = open(_TG, encoding='utf-8').read()
 lm_src = code[code.index('def leaf_material'):code.index('def scene_and_render')]
 code = code[:code.index('def bark_material')] + lm_src
-code = code.replace("(.02 if level == 4 else .045)", "(.013 if level == 4 else .03)")
+code = code.replace("(.02 if level == 4 else .045)", "(.028 if level == 4 else .04)" if os.environ.get('JV') == 'S' else "(.013 if level == 4 else .03)")
 JV = os.environ.get('JV', 'A')   # A＝村口楓（AI 圖 6）、B＝溪邊斜生楓（AI 圖 4）
 if KIND == 'J':
     # 12/07 使用者從 AI 圖挑 4 跟 6：粗壯微 S 形的主幹，約 2.5 m 分成 4–6 根主枝，主枝彎彎地往上往外撐開，
@@ -42,7 +46,7 @@ if KIND == 'J':
            ("if level == 0: spread *= (.55 + .45 * (1 - (t - t0) / (1 - t0)))", "if level == 0: spread *= (.75 + .25 * (1 - (t - t0) / (1 - t0)))"),
            ("cl = length * {0: rr.uniform(1.15, 1.4),", "cl = length * {0: rr.uniform(1.3, 1.6),"),
            ("cr = r_here * {0: rr.uniform(.42, .58),", "cr = r_here * {0: rr.uniform(.6, .74),"),
-           ("elif level == 1: trop = UP * (.20 - .36 * t)", "elif level == 1: trop = UP * (.22 - .44 * t)" if JV in ('A', 'P') else "elif level == 1: trop = UP * (.14 - .6 * t)"),
+           ("elif level == 1: trop = UP * (.20 - .36 * t)", "elif level == 1: trop = UP * (.22 - .44 * t)" if JV in ('A', 'P', 'S') else "elif level == 1: trop = UP * (.14 - .6 * t)"),
            ("elif level == 2: trop = UP * (.10 - .2 * t)", "elif level == 2: trop = UP * (.04 - .2 * t)"),
            ("else: trop = UP * (-.05 - .22 * t)", "else: trop = UP * (.02 - .1 * t)"),
            ("* (.16 if level == 0 else .3 if level == 1 else .38)", "* (.14 if level == 0 else .28 if level == 1 else .3)")]
@@ -88,6 +92,17 @@ else:
             ([(.15, .1, 2.0), (.3, .2, 3.8), (.1, .4, 5.6), (.3, .2, 7.4)], .18),
             ([(.15, .05, 1.9), (1.2, -.6, 3.1), (2.5, -1.3, 4.6), (3.4, -1.7, 5.4)], .16),
             ([(.1, .1, 1.8), (1.1, 1.0, 2.9), (2.3, 2.1, 4.2), (3.0, 2.9, 4.9), (3.6, 3.2, 4.8)], .15)]
+    elif JV == 'S':
+        TRUNK = [(0, 0, -.6), (0, 0, .0), (.07, .02, .6), (.03, .05, 1.15), (.08, .05, 1.6), (.08, .06, 1.95)]
+        LIMBS = [   # 低低分叉，先往外撐再往上翹，高低長短不齊，中間不要一根獨大
+            ([(.04, .04, .95), (-.14, .07, 1.5), (-.80, .15, 2.2), (-1.65, .45, 3.05), (-2.45, .55, 4.15), (-2.9, .5, 4.9)], .155),
+            ([(.05, .03, 1.0), (.0, -.15, 1.55), (-.25, -.85, 2.35), (-.75, -1.75, 3.3), (-1.0, -2.5, 4.4)], .14),
+            ([(.08, .05, 1.3), (.06, .12, 2.1), (-.1, .3, 3.2), (.2, .35, 4.6), (.0, .25, 6.0)], .17),
+            ([(.06, .04, .95), (.25, -.05, 1.5), (.95, -.35, 2.2), (1.85, -.95, 3.1), (2.5, -1.25, 4.3), (2.8, -1.5, 5.0)], .15),
+            ([(.05, .05, .9), (.20, .20, 1.4), (.78, .78, 2.05), (1.55, 1.65, 2.8), (2.2, 2.3, 3.7), (2.6, 2.6, 4.3)], .135),
+            ([(.05, .06, 1.0), (-.03, .22, 1.6), (-.45, 1.0, 2.5), (-.85, 2.0, 3.4), (-1.0, 2.7, 4.3)], .12),
+            ([(.07, .05, 1.35), (-.2, -.05, 2.2), (-.8, -.35, 3.8), (-1.0, -.5, 5.5)], .12),
+            ([(.08, .05, 1.35), (.32, .12, 2.2), (.95, .25, 3.8), (1.25, .2, 5.5)], .12)]
     elif JV == 'A':
         TRUNK = [(0, 0, -.3), (.25, .05, 1.1), (-.12, 0, 2.0), (.08, .02, 2.8)]
         LIMBS = [  # 控制點（從分叉處出發），起點半徑
@@ -129,17 +144,17 @@ else:
     TG['branches'].append((0, tp, [max(.03, TR0 * (1.2 - 1.12 * (i / (len(tp) - 1)) ** .8)) if JV == 'C' else (TR0 * 1.3 * (1.25 - .6 * (i / (len(tp) - 1)) ** .6) * (1 + .45 * max(0, 1 - tp[i].z / 2.6) ** 2.5) if JV == 'B' else TR0 * (1.25 - .55 * (i / (len(tp) - 1)) ** .7)) for i in range(len(tp))]))   # B：幹加粗、近地 1.4 m 內往下張開
     rk = random.Random(SEED + 3)
     for li, (ctrl, r0) in enumerate(LIMBS):
-        lp = crspline(ctrl, 6, .28, SEED + li * 11)
-        n_ = len(lp); rad = [max(.02, r0 * 1.3 * (1 - .85 * (i / (n_ - 1)) ** .8)) for i in range(n_)]
+        lp = crspline(ctrl, 6, .2 if JV == 'S' else .28, SEED + li * 11)
+        n_ = len(lp); rad = [max(.007 if JV == 'S' else .02, r0 * 1.3 * (1 - (.97 if JV == 'S' else .85) * (i / (n_ - 1)) ** .8)) for i in range(n_)]
         TG['branches'].append((1, lp, rad))
         L_ = sum((lp[i + 1] - lp[i]).length for i in range(n_ - 1))
-        nk = int(L_ / .36)
+        nk = int(L_ / (.34 if JV == 'S' else .36))
         for k in range(nk):   # 沿主枝長出二級枝（往外、往上，B 版往下垂）
             t = .2 + .8 * (k + rk.uniform(.1, .9)) / nk; i = min(n_ - 2, int(t * (n_ - 1)))
             o = lp[i]; tan = (lp[i + 1] - lp[i]).normalized()
             side = TG['rotated'](TG['perp'](tan), tan, k * 2.39996 + rk.uniform(-.4, .4))
-            cd = (tan * .55 + side * .8 + Vector((0, 0, .25 if JV == 'A' else .18 - .25 * t if JV == 'P' else .35 if JV == 'C' else -.15 - .45 * t))).normalized()
-            TG['grow'](o, cd, rk.uniform(2.2, 3.3) * (1.15 - .4 * t), rad[i] * .55, 2, SEED * 7 + li * 100 + k)
+            cd = (tan * .55 + side * .8 + Vector((0, 0, .25 if JV == 'A' else .18 - .25 * t if JV == 'P' else .35 if JV == 'C' else .42 - .25 * t if JV == 'S' else -.15 - .45 * t))).normalized()
+            TG['grow'](o, cd, (rk.uniform(1.5, 2.2) if JV == 'S' else rk.uniform(2.2, 3.3)) * (1.15 - .4 * t), rad[i] * .55, 2, SEED * 7 + li * 100 + k)
 # 根：短、粗、很快鑽進土裡（不要尖刺狀長根）
 # z1nnz 11/21「樹根要調整一下」：根改成貼著樹幹往下展開的板根，直立扁平、順順地沒入土裡，不再像爪子
 _rr = random.Random(SEED + 5)
@@ -173,7 +188,7 @@ big = [b for b in TG['branches'] if b[0] <= 1]
 TG['branches'][:] = [b for b in TG['branches'] if b[0] > 1]
 
 
-LT = 'D:/chengtian/tooling/textures/LeafSet022/LeafSet022_2K-JPG_' if JV == 'P' else 'D:/chengtian/tooling/textures/LeafSet027/LeafSet027_2K-JPG_'
+LT = 'D:/chengtian/tooling/textures/LeafSet022/LeafSet022_2K-JPG_' if JV in ('P', 'S') else 'D:/chengtian/tooling/textures/LeafSet027/LeafSet027_2K-JPG_'
 
 
 def photo_leaves(old):
@@ -192,11 +207,13 @@ def photo_leaves(old):
         base = b0 - y * L * .12; cup = nn * w * rq.uniform(.18, .32)   # 葉中脈拱起
         i = len(V)
         V += [base - x * w, base + cup * .4, base + x * w, base + x * w + y * L, base + y * L + cup * .6, base - x * w + y * L]
+        if JV == 'S':   # 桑葉：下寬上尖
+            w2 = w * 1.12; V[-6:] = [base - x * w2, base + cup * .5, base + x * w2, base + x * w * .5 + y * L * 1.08 - nn * L * .10, base + y * L * 1.08 + cup * .3 - nn * L * .10, base - x * w * .5 + y * L * 1.08 - nn * L * .10]
         F += [(i, i + 1, i + 4, i + 5), (i + 1, i + 2, i + 3, i + 4)]
         # 上層、外層多紅葉；內層多黃綠
         c = cols[k * 5].color
         redness = min(1, max(0, (c[0] - .2) * 1.6 + rq.uniform(-.25, .25)))
-        if JV == 'P':   # LeafSet022：3 欄 × 2 列的橢圓全緣葉
+        if JV in ('P', 'S'):   # LeafSet022：3 欄 × 2 列的橢圓全緣葉
             ci = (rq.randrange(3), rq.randrange(2)); u0, v0 = ci[0] / 3 + .02, ci[1] / 2 + .01
             UV += [(u0, v0), (u0 + .145, v0), (u0 + .29, v0), (u0 + .29, v0 + .48), (u0 + .145, v0 + .48), (u0, v0 + .48)]
         else:
@@ -205,7 +222,11 @@ def photo_leaves(old):
             u0, v0 = ci[0] / 3 + .015, ci[1] / 3 + .005
             UV += [(u0, v0), (u0 + .15, v0), (u0 + .30, v0), (u0 + .30, v0 + .32), (u0 + .15, v0 + .32), (u0, v0 + .32)]
         g = .78 + .3 * min(1, (c[0] + c[1]) / 1.1) + rq.uniform(-.08, .08)
-        if JV == 'P':
+        if JV == 'S':   # 桑葉入秋：大多深綠，條子下段先轉黃
+            cl_ = noise.noise(b0 * .9 + Vector((3.1, 7.7, 1.3))) + rq.uniform(-.22, .22); au = min(1, max(0, (cl_ - .18) / .3)); dp = min(1, max(0, (c[0] - .25) / .45))
+            g2 = g * (.62 + .42 * dp)
+            C += [(g2 * (.62 + .62 * au), g2 * (.78 + .12 * au), g2 * (.46 - .18 * au), 1)] * 6
+        elif JV == 'P':
             au = rq.random() < .30 + .15 * redness
             C += [((g * 1.5, g * .62, g * .22, 1) if au else (g * .82, g * .9, g * .72, 1))] * 6
         else: C += ([(min(1.6, g * 1.45), g * .42, g * .3, 1)] if os.environ.get('JV') != 'C' else [(min(1.7, g * 1.55), g * (.6 + .3 * rq.random()), g * .2, 1)]) * 6
@@ -269,8 +290,9 @@ for i, (lev, pts, rad) in enumerate(big):
             if u <= 0:
                 return 0.0
             lobe = max(max(0.0, math.cos((ang - a) * 2.6)) ** 2.2 * w for a, w in _ph)
+            if JV == 'S': return SPEC['TR'] * (1.35 * lobe * u ** 2.2 + .22 * u ** 2)
             return SPEC['TR'] * (2.4 * lobe * u ** 2.0 + .25 * u ** 2)
-    os.environ['GT_NUMIN'] = '56' if lev == 0 else '16'
+    os.environ['GT_NUMIN'] = ('72' if lev == 0 else '40') if JV == 'S' else '56' if lev == 0 else '16'
     objs.append(tube(f'Limb{i}', [tuple(p) for p in pts], radius=rf, flat=lambda t: 1.0, seed=i * 1.7 + SEED,
                      rib=.10 if lev == 0 else .05, twist=.04, extra=ex))
 if KIND == 'J' and JV == 'B':   # 12/07：B 版另外長出貼地、半埋的表面根（板根稜接下去往外爬）
@@ -343,6 +365,9 @@ tail = tail[:tail.index('# 1.75 m 人形尺')]
 tail = tail.replace("primitive_grid_add(x_subdivisions=400, y_subdivisions=400, size=130)", "primitive_grid_add(x_subdivisions=200, y_subdivisions=200, size=100)")
 tail = tail.replace("vol.inputs['Density'].default_value = .0055", "vol.inputs['Density'].default_value = .003")
 exec(compile(tail, BASE, 'exec'))
+if JV == 'S':   # 用村子的白天光看，灰陰天看不出好壞
+    bg.inputs[0].default_value = (.46, .62, .86, 1); bg.inputs[1].default_value = 1.0; s.data.energy = 5.0; s.data.angle = math.radians(2); vol.inputs['Density'].default_value = 0
+    gr.color_ramp.elements[0].color = (.07, .09, .03, 1); gr.color_ramp.elements[1].color = (.16, .17, .07, 1)
 hm = bpy.data.materials.new('Human')
 hm.use_nodes = True
 next(n for n in hm.node_tree.nodes if n.type == 'BSDF_PRINCIPLED').inputs['Base Color'].default_value = (.75, .72, .66, 1)
@@ -361,13 +386,13 @@ def shot(n, loc, tgt, lens, res=(1200, 1200)):
     bpy.ops.render.render(write_still=True)
 
 
-s = TH / 16
+s = TH / 16 * (1.2 if JV == 'S' else 1)
 XO = 4.0 if KIND == 'J' and JV == 'B' else 0   # B 版樹冠偏右，鏡頭跟著移
-shot('full', (XO, -40 * s, 5 * s), (XO, 0, 8 * s), 32)
-shot('crown', (14 * s + XO, -16 * s, 6 * s), (XO, 0, 10 * s), 30)
-shot('base', (3.2 * s, -5.0 * s, 1.3), (0, 0, .9), 28, (1200, 900))
+shot('full', (XO, -40 * s, 5 * s), (XO, 0, 8 * s if JV != 'S' else 3.1), 42)
+shot('crown', (14 * s + XO, -16 * s, 6 * s), (XO, 0, 10 * s if JV != 'S' else 3.4), 30)
+shot('base', (3.2 * s, -5.0 * s, 1.3) if JV != 'S' else (2.2, -4.2, 1.6), (0, 0, .9) if JV != 'S' else (0, 0, 1.5), 28, (1200, 900))
 if KIND == 'J' and JV == 'P':
     shot('fruit', (4.6, -5.2, 3.0), (2.2, -1.6, 3.6), 40)
 if KIND == 'J':
     lo.hide_render = True
-    shot('bare', (XO, -40 * s, 5 * s), (XO, 0, 8 * s), 32)
+    shot('bare', (XO, -40 * s, 5 * s), (XO, 0, 8 * s if JV != 'S' else 3.1), 42)
