@@ -1,0 +1,40 @@
+{
+  "asset": "QN02d_Jar_A",
+  "pass": true,
+  "checks": [
+    {
+      "check": "origin",
+      "pass": true,
+      "detail": "LOD0 z from 0.0000 to 0.2400 m, x centre 0.0005 m (floor at z = 0, centred)"
+    },
+    {
+      "check": "lods",
+      "pass": true,
+      "detail": "triangles LOD0/1/2 = 12036 / 6018 / 1824 (50% / 15%); objects 2 / 2 / 2"
+    },
+    {
+      "check": "collision",
+      "pass": true,
+      "detail": "['QN02d_Jar_A_Collision']"
+    },
+    {
+      "check": "scale",
+      "pass": true,
+      "detail": "all scales 1"
+    },
+    {
+      "check": "textures",
+      "pass": true,
+      "detail": "1 material(s) ['M_QN02d_Jar_A'], 4 maps each at the model_info size"
+    },
+    {
+      "check": "mesh_qa",
+      "pass": true,
+      "detail": "qa_check game profile over LOD0: 0 error(s): []"
+    }
+  ],
+  "mesh_qa_warnings": [
+    "QN02d_Jar_A_LOD0: duplicate verts=80 loose verts=0",
+    "hidden back-to-back faces: QN02d_Jar_A_Detail_PaperSeal_LOD0 (72 pairs) - delete to save tris"
+  ]
+}

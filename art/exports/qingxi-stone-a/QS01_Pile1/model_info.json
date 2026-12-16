@@ -1,0 +1,45 @@
+{
+  "asset": "QS01_Pile1",
+  "version": "v002",
+  "name_zh": "石堆一（大石在後，中小石往溪心散開）",
+  "type": "layout of QS01 stones (one large, two medium, three small)",
+  "members": [
+    {
+      "stone": "QS01_L1",
+      "x": 0,
+      "y": 0,
+      "rotZ_deg": 0
+    },
+    {
+      "stone": "QS01_M1",
+      "x": 1.75,
+      "y": 0.55,
+      "rotZ_deg": 40
+    },
+    {
+      "stone": "QS01_M2",
+      "x": -1.7,
+      "y": 0.65,
+      "rotZ_deg": -25
+    },
+    {
+      "stone": "QS01_S1",
+      "x": 1.05,
+      "y": 1.35,
+      "rotZ_deg": 70
+    },
+    {
+      "stone": "QS01_S2",
+      "x": -0.75,
+      "y": 1.45,
+      "rotZ_deg": 15
+    },
+    {
+      "stone": "QS01_S3",
+      "x": 2.55,
+      "y": -0.35,
+      "rotZ_deg": 100
+    }
+  ],
+  "note": "Same meshes and textures as the single stones; in Unity prefer building the pile prefab from the single-stone prefabs with these offsets."
+}

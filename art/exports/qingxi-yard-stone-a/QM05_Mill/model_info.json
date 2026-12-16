@@ -1,0 +1,66 @@
+{
+  "name_zh": "石碾 碾盤（環形磨痕、邊緣崩角、中間木軸柱）",
+  "package": "docs/execution/2026-12-15/A-150h-john.md",
+  "slot": "A1_QingxiVillage_Yard",
+  "materials": [
+    "Stone",
+    "Core",
+    "Post",
+    "Soil"
+  ],
+  "texture_files": [
+    "QM05_Mill_Joint_Albedo.png",
+    "QM05_Mill_Joint_MaskURP.png",
+    "QM05_Mill_Joint_Normal.png",
+    "QM05_Mill_Joint_ORM.png",
+    "QM05_Mill_Soil_Albedo.png",
+    "QM05_Mill_Soil_MaskURP.png",
+    "QM05_Mill_Soil_Normal.png",
+    "QM05_Mill_Soil_ORM.png",
+    "QM05_Mill_Stone_Albedo.png",
+    "QM05_Mill_Stone_MaskURP.png",
+    "QM05_Mill_Stone_Normal.png",
+    "QM05_Mill_Stone_ORM.png",
+    "QM05_Mill_Wood_Albedo.png",
+    "QM05_Mill_Wood_MaskURP.png",
+    "QM05_Mill_Wood_Normal.png",
+    "QM05_Mill_Wood_ORM.png"
+  ],
+  "diameter_m": 2.2,
+  "height_m": 0.6,
+  "wear_ring_radius_m": [
+    0.47,
+    0.77
+  ],
+  "pivot_post_top_z_m": 1.0899999999999999,
+  "pair": "QM05_Roller sits on this bed; both share the origin (mill centre), the roller turns about Z",
+  "asset": "QM05_Mill",
+  "version": "v001",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 16280,
+      "materials": 4
+    },
+    "LOD1": {
+      "triangles": 8139,
+      "materials": 4
+    },
+    "LOD2": {
+      "triangles": 2442,
+      "materials": 4
+    }
+  },
+  "collision": {
+    "objects": [
+      "QM05_Mill_Collision"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 120
+  },
+  "sockets": [
+    "Socket_Pivot"
+  ],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}

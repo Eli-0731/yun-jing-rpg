@@ -1,0 +1,96 @@
+{
+  "asset": "QN02d_Scale",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "QN02d_Scale_Detail_SpareWeights_LOD0"
+  ],
+  "name_zh": "小銅秤／戥子（連木座架、三繩銅盤、銅砣）",
+  "note": "藥鋪櫃檯用小銅秤／戥子：深色舊木階梯底座與立架、骨黃漸縮秤桿配銅星點刻度（無文字）、三條細麻繩懸吊淺圓銅秤盤與活動銅砣，座上附兩枚備用小銅砝碼（Detail_SpareWeights）。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 under wooden plinth base, front facing -Y",
+  "dimensions_m": [
+    0.368,
+    0.1249,
+    0.311
+  ],
+  "bounds_min_m": [
+    -0.189,
+    -0.0819,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.179,
+    0.043,
+    0.311
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 5632,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 2816,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 912,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 5632,
+    "LOD1": 2816,
+    "LOD2": 912
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN02d_Scale"
+  ],
+  "textures": [
+    "QN02d_Scale_Albedo.png",
+    "QN02d_Scale_MaskURP.png",
+    "QN02d_Scale_Normal.png",
+    "QN02d_Scale_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN02d_Scale_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN02d_Scale_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN02d_Scale_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN02d_Scale_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN02d_Scale_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN02d_Scale.glb",
+  "fbx": "QN02d_Scale.fbx",
+  "blend": "QN02d_Scale.blend",
+  "reference": "art/references/QN02d/props-prompt.txt (art/references/QN02b/pharmacy-02.png, art/references/QN02c/pharmacy-01.png)"
+}

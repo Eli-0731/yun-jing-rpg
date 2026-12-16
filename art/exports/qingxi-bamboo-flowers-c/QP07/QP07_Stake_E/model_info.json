@@ -1,0 +1,94 @@
+{
+  "asset": "QP07_Stake_E",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "田邊竹樁 E",
+  "note": "高 1.30 m、徑 11.0 cm。曬到灰白的老竹，最粗最高，褐斑多，有一道短裂縫。頂端斜切中空、看得到竹壁和下面的節；麻繩纏兩道：z = 0.80 m 和 0.30 m 各四圈，上面那道兩邊各留一小段接樁間的繩。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (ground), front facing -Y",
+  "dimensions_m": [
+    0.2441,
+    0.131,
+    1.3001
+  ],
+  "bounds_min_m": [
+    -0.1221,
+    -0.0655,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.122,
+    0.0655,
+    1.3001
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 4952,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 2476,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 742,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 4952,
+    "LOD1": 2476,
+    "LOD2": 742
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QP07_Stake_E"
+  ],
+  "textures": [
+    "QP07_Stake_E_Albedo.png",
+    "QP07_Stake_E_MaskURP.png",
+    "QP07_Stake_E_Normal.png",
+    "QP07_Stake_E_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QP07_Stake_E_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QP07_Stake_E_Normal.png": [
+      1024,
+      1024
+    ],
+    "QP07_Stake_E_ORM.png": [
+      1024,
+      1024
+    ],
+    "QP07_Stake_E_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": true,
+  "collision_object": "QP07_Stake_E_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QP07_Stake_E.glb",
+  "fbx": "QP07_Stake_E.fbx",
+  "blend": "QP07_Stake_E.blend",
+  "reference": "art/references/QP07/prompt.txt (stakes-three-view-cand-3.png); docs/execution/2026-12-04/refs/QP07 (A1, A2)"
+}

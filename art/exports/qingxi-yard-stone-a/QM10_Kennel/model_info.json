@@ -1,0 +1,61 @@
+{
+  "name_zh": "狗窩（木板牆、木板頂、稻草墊、門口一塊沒草的泥）",
+  "package": "docs/execution/2026-12-15/A-150h-john.md",
+  "slot": "A1_QingxiVillage_Yard",
+  "materials": [
+    "Wood",
+    "Straw",
+    "Mud"
+  ],
+  "texture_files": [
+    "QM10_Kennel_Mud_Albedo.png",
+    "QM10_Kennel_Mud_MaskURP.png",
+    "QM10_Kennel_Mud_Normal.png",
+    "QM10_Kennel_Mud_ORM.png",
+    "QM10_Kennel_Straw_Albedo.png",
+    "QM10_Kennel_Straw_MaskURP.png",
+    "QM10_Kennel_Straw_Normal.png",
+    "QM10_Kennel_Straw_ORM.png",
+    "QM10_Kennel_Wood_Albedo.png",
+    "QM10_Kennel_Wood_MaskURP.png",
+    "QM10_Kennel_Wood_Normal.png",
+    "QM10_Kennel_Wood_ORM.png"
+  ],
+  "size_m": [
+    0.8,
+    0.6,
+    0.66
+  ],
+  "door_m": [
+    0.3,
+    0.35
+  ],
+  "front": "-Y (doorway)",
+  "asset": "QM10_Kennel",
+  "version": "v001",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 13272,
+      "materials": 3
+    },
+    "LOD1": {
+      "triangles": 6635,
+      "materials": 3
+    },
+    "LOD2": {
+      "triangles": 1699,
+      "materials": 3
+    }
+  },
+  "collision": {
+    "objects": [
+      "QM10_Kennel_Collision_Body"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 12
+  },
+  "sockets": [],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}

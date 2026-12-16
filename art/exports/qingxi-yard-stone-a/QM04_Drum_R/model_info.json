@@ -1,0 +1,61 @@
+{
+  "name_zh": "門墩石 圓鼓形 右（門在 −X）",
+  "package": "docs/execution/2026-12-15/A-150h-john.md",
+  "slot": "A1_QingxiVillage_Yard",
+  "materials": [
+    "Base",
+    "Drum"
+  ],
+  "texture_files": [
+    "QM04_Drum_R_Drum_Albedo.png",
+    "QM04_Drum_R_Drum_MaskURP.png",
+    "QM04_Drum_R_Drum_Normal.png",
+    "QM04_Drum_R_Drum_ORM.png",
+    "QM04_Drum_R_Stone_Albedo.png",
+    "QM04_Drum_R_Stone_MaskURP.png",
+    "QM04_Drum_R_Stone_Normal.png",
+    "QM04_Drum_R_Stone_ORM.png"
+  ],
+  "size_m": [
+    0.4,
+    0.3,
+    0.55
+  ],
+  "drum_diameter_m": 0.36,
+  "drum_face": "-Y (street side)",
+  "side": "right of door (door at -X)",
+  "pivot_socket": {
+    "x": -0.13,
+    "y": 0.095
+  },
+  "asset": "QM04_Drum_R",
+  "version": "v001",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 8532,
+      "materials": 2
+    },
+    "LOD1": {
+      "triangles": 4266,
+      "materials": 2
+    },
+    "LOD2": {
+      "triangles": 1278,
+      "materials": 2
+    }
+  },
+  "collision": {
+    "objects": [
+      "QM04_Drum_R_Collision_Base",
+      "QM04_Drum_R_Collision_Drum"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 24
+  },
+  "sockets": [
+    "Socket_DoorPivot"
+  ],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}

@@ -1,0 +1,94 @@
+{
+  "asset": "QN02b_Full",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "QN02b_Full_Detail_JoineryPins_LOD0",
+    "QN02b_Full_Detail_DrawerHerbs_LOD0"
+  ],
+  "name_zh": "百子櫃（整面藥櫃）",
+  "workpack": "docs/execution/2026-12-07/C-150h-shop-interiors.md",
+  "reference": "art/references/QN02b/prompt.txt (three-view-04.png, pharmacy-02.png)",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center on ground (0, 0, 0), front facing -Y",
+  "carcass_dimensions_m": [
+    2.4,
+    0.45,
+    2.2
+  ],
+  "dimensions_m": [
+    2.4003,
+    0.6089,
+    2.2002
+  ],
+  "bounds_min_m": [
+    -1.2001,
+    -0.3837,
+    0.0
+  ],
+  "bounds_max_m": [
+    1.2002,
+    0.2252,
+    2.2002
+  ],
+  "open_drawer_objects": [
+    "QN02b_Full_DrawerOpen_01_LOD0",
+    "QN02b_Full_DrawerOpen_02_LOD0",
+    "QN02b_Full_DrawerOpen_03_LOD0"
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 70804,
+      "triangles_without_detail": 65820,
+      "objects": 10,
+      "materials": 2
+    },
+    "LOD1": {
+      "triangles": 34652,
+      "ratio_pct": 48.9,
+      "objects": 10,
+      "materials": 2
+    },
+    "LOD2": {
+      "triangles": 10375,
+      "ratio_pct": 14.7,
+      "objects": 10,
+      "materials": 2
+    }
+  },
+  "collision": true,
+  "collision_object": "QN02b_Full_Collision",
+  "materials": [
+    "M_QN02b_Full_Wood",
+    "M_QN02b_Full_Hardware"
+  ],
+  "texture_size_px": {
+    "Wood": 2048,
+    "Hardware": 1024
+  },
+  "textures": [
+    "QN02b_Full_Wood_Albedo.png",
+    "QN02b_Full_Wood_Normal.png",
+    "QN02b_Full_Wood_ORM.png",
+    "QN02b_Full_Wood_MaskURP.png",
+    "QN02b_Full_Hardware_Albedo.png",
+    "QN02b_Full_Hardware_Normal.png",
+    "QN02b_Full_Hardware_ORM.png",
+    "QN02b_Full_Hardware_MaskURP.png"
+  ],
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "ORM": "R=AO, G=Roughness, B=Metallic",
+    "MaskURP": "R=Metallic, G=AO, A=Smoothness (1-Roughness)",
+    "lod_group": "objects end in _LOD0 / _LOD1 / _LOD2 under QN02b_Full",
+    "collision": "QN02b_Full_Collision: MeshCollider (convex off), renderer hidden"
+  },
+  "files": {
+    "blend": "QN02b_Full_v001.blend",
+    "glb": "QN02b_Full_v001.glb",
+    "fbx": "QN02b_Full_v001.fbx"
+  }
+}

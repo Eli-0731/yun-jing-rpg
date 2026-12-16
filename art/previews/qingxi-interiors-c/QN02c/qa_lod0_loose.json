@@ -1,0 +1,21 @@
+[
+ {
+  "file": "E:\\yun-jing-rpg-main\\workspaces\\eli-0731-qn\\art\\exports\\qingxi-interiors-c\\QN02c\\QN02c_Counter_Straight\\QN02c_Counter_Straight.glb",
+  "objects": 6,
+  "triangles": 21484,
+  "findings": [
+   {
+    "kind": "coplanar overlap",
+    "object": "Detail_BrassScale_LOD0",
+    "count": 36,
+    "note": "36 triangle pairs {'side one piece': 36}, e.g. at [[-0.629, 0.013, 1.33, 'n+1-0-0'], [-0.629, 0.01, 1.331, 'n+1+0-0'], [-0.629, 0.008, 1.33, 'n+1+0-0'], [-0.629, 0.006, 1.329, 'n+1+0-0'], [-0.629, 0.015, 1.329, 'n+1-0-0'], [-0.629, 0.004, 1.326, 'n+1+0-0']]"
+   }
+  ]
+ },
+ {
+  "file": "E:\\yun-jing-rpg-main\\workspaces\\eli-0731-qn\\art\\exports\\qingxi-interiors-c\\QN02c\\QN02c_Counter_Return\\QN02c_Counter_Return.glb",
+  "objects": 1,
+  "triangles": 8188,
+  "findings": []
+ }
+]

@@ -1,0 +1,96 @@
+{
+  "asset": "QP07_Stake_D",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "田邊竹樁 D",
+  "note": "高 0.93 m、徑 8.2 cm。細一點的青竹，最矮，往左後歪。頂端斜切中空、看得到竹壁和下面的節；麻繩纏兩道：z = 0.80 m 和 0.30 m 各四圈，上面那道兩邊各留一小段接樁間的繩。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (ground), front facing -Y",
+  "dimensions_m": [
+    0.2156,
+    0.1055,
+    0.9308
+  ],
+  "bounds_min_m": [
+    -0.1278,
+    -0.0486,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.0878,
+    0.0569,
+    0.9308
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 4096,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 2048,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 614,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 4096,
+    "LOD1": 2048,
+    "LOD2": 614
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QP07_Stake_D"
+  ],
+  "textures": [
+    "QP07_Stake_D_Albedo.png",
+    "QP07_Stake_D_MaskURP.png",
+    "QP07_Stake_D_Normal.png",
+    "QP07_Stake_D_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QP07_Stake_D_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QP07_Stake_D_Normal.png": [
+      1024,
+      1024
+    ],
+    "QP07_Stake_D_ORM.png": [
+      1024,
+      1024
+    ],
+    "QP07_Stake_D_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": true,
+  "collision_object": "QP07_Stake_D_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QP07_Stake_D.glb",
+  "fbx": "QP07_Stake_D.fbx",
+  "blend": "QP07_Stake_D.blend",
+  "reference": "art/references/QP07/prompt.txt (stakes-three-view-cand-3.png); docs/execution/2026-12-04/refs/QP07 (A1, A2)",
+  "origin_x_centre_m": -0.02,
+  "origin_note": "原點在樁腳中心；樁身傾斜，外框中心偏離原點，model_info 寫在 origin_x_centre_m。"
+}
