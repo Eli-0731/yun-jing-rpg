@@ -674,6 +674,384 @@ if 'fieldprops' in AV:
     if used:
         ux, uy = used[0]; SHOTS['FP1'] = ((ux + 9, uy - 11, 4.5), (ux, uy, 1.4), 32)
         ux, uy = used[2]; SHOTS['FP2'] = ((ux + 8, uy - 9, 3.5), (ux, uy, 1.0), 32)
+# ---------------- 12/17 桑樹（broadleaf JV=S 拳桑）：沿稻田外圍成排種，株距約 3 m ----------------
+# ---------------- 12/17 稻田收成 4×4＝16 塊（使用者：田太多）：東邊散的拿掉、補回草皮；南邊缺的補成整片 ----------------
+G16 = [(22 + 15 * i, -105 - 16 * j) for i in range(4) for j in range(4)]
+if 'paddy16' in AV:
+    import numpy as np
+    def ctr(o): b = [o.matrix_world @ Vector(c) for c in o.bound_box]; return sum(b, Vector()) / 8
+    bpy.context.view_layer.update(); pads = [(o, ctr(o)) for o in bpy.data.objects if o.type == 'MESH' and o.name.startswith(('V_Paddy', 'ZONE_PAD_V_Paddy'))]
+    ing = lambda c, g: abs(c.x - g[0]) < 3 and abs(c.y - g[1]) < 3
+    have = [g for g in G16 if any(ing(c, g) for _, c in pads)]; FREE = [(round(c.x), round(c.y)) for _, c in pads if not any(ing(c, g) for g in G16)]; NEW = [g for g in G16 if g not in have]
+    print('P16 have', len(have), 'free', FREE, 'new', NEW, flush=True)
+    don = {}      # 草皮樣本：取一塊長滿草的地
+    for nm in ('V_Ground2_E', 'V_GroundCover_E'):
+        o = bpy.data.objects[nm]; n = len(o.data.vertices); co = np.empty(n * 3, np.float32); o.data.vertices.foreach_get('co', co); co = co.reshape(-1, 3); don[nm] = co[(abs(co[:, 0] - 82) < 7.4) & (abs(co[:, 1] + 137) < 7.9)].copy(), np.nonzero((abs(co[:, 0] - 82) < 7.4) & (abs(co[:, 1] + 137) < 7.9))[0]
+    for o in list(bpy.data.objects):
+        if o.type == 'MESH' and o.name.startswith('ZONE_PAD_'):
+            c = ctr(o)
+            if any(abs(c.x - f[0]) < 8.2 and abs(c.y - f[1]) < 8.7 for f in FREE) and not any(abs(c.x - g[0]) < 7.6 and abs(c.y - g[1]) < 8.1 for g in G16): bpy.data.objects.remove(o, do_unlink=True)
+    SRC = (22.0, -105.0); src_objs = [o for o in bpy.data.objects if o.type == 'MESH' and o.name.startswith(('V_Paddy', 'V_RiceRidge')) and abs(ctr(o).x - SRC[0]) < 7.6 and abs(ctr(o).y - SRC[1]) < 8.1]
+    for cx, cy in NEW:
+        zs = sorted(ground_z(cx + u, cy + v) for u in (-7, -3.5, 0, 3.5, 7) for v in (-7.5, -3.75, 0, 3.75, 7.5)); z0_ = zs[len(zs) // 2] + .04; print('P16 new', cx, cy, 'slope', round(zs[-1] - zs[0], 2), 'z', round(z0_, 2), flush=True)
+        for o in list(bpy.data.objects):
+            if o.type != 'MESH' or o.name.startswith(('Ground', 'V_Ground2', 'Terrain', 'V_CreekBed', 'V_GroundCover', 'STORY_', 'V_Paddy', 'V_RiceRidge', 'ZONE_PAD')): continue
+            c = ctr(o); d = o.matrix_world.to_3x3() @ Vector(o.bound_box[6]) - o.matrix_world.to_3x3() @ Vector(o.bound_box[0])
+            if abs(c.x - cx) < 8 and abs(c.y - cy) < 8.5 and max(abs(d.x), abs(d.y)) < 30:
+                top = o
+                while top.parent: top = top.parent
+                if top.name.startswith(('ZONE_', 'STORY_', 'ZN')) and not top.name.startswith('ZONE_FIELD'): print('P16 KEEP?', o.name, top.name, flush=True); continue
+                print('P16 rm', o.name, flush=True); bpy.data.objects.remove(o, do_unlink=True)
+        clear_rect(cx, cy, 7.4, 7.9, keep=('Ground', 'V_Ground2', 'Terrain', 'V_CreekBed', 'ZN', 'STORY_', 'H', 'ZONE_', 'V_Paddy', 'V_RiceRidge'))
+        for gn_ in ('Ground', 'V_Ground2', 'V_Ground2_E', 'V_GroundCover_E'):
+            go_ = bpy.data.objects.get(gn_); M_ = go_.matrix_world; Mi_ = M_.inverted()
+            for v_ in go_.data.vertices:
+                w_ = M_ @ v_.co; ex_, ey_ = abs(w_.x - cx), abs(w_.y - cy)
+                if ex_ < 9.5 and ey_ < 10.0 and not any(abs(w_.x - g[0]) < 7.2 and abs(w_.y - g[1]) < 7.7 for g in have):
+                    t_ = min(1, max(0, max(ex_ - 7.3, ey_ - 7.8)) / 2.2); w_.z = (z0_ - .08) * (1 - t_) + w_.z * t_; v_.co = Mi_ @ w_      # 高的削、低的填
+            go_.data.update()
+        for o in src_objs:
+            c = o.copy(); sc.collection.objects.link(c); c.name = 'ZONE_PAD_' + o.name; c.location = o.location + Vector((cx - SRC[0], cy - SRC[1], z0_ + .05))
+        have.append((cx, cy))
+    for o in list(bpy.data.objects):      # 田中央的竹叢
+        if o.type == 'MESH' and o.name.startswith(('Bamboo_Clump', 'V_Bamboo')):
+            c = ctr(o)
+            if any(abs(c.x - g[0]) < 8.2 and abs(c.y - g[1]) < 8.7 for g in G16): print('P16 bamboo', o.name, flush=True); bpy.data.objects.remove(o, do_unlink=True)
+    _GBVH.clear()
+    KEY = {'FLOAT_VECTOR': ('vector', 3, np.float32), 'FLOAT': ('value', 1, np.float32), 'INT': ('value', 1, np.int32)}
+    for nm, (dco, di) in don.items():      # 空出來的地：補回草
+        o = bpy.data.objects[nm]; me = o.data; n = len(me.vertices); co = np.empty(n * 3, np.float32); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3); keep = np.ones(n, bool)
+        for fx, fy in FREE: keep &= ~((abs(co[:, 0] - fx) < 7.4) & (abs(co[:, 1] - fy) < 7.9))
+        inD = np.nonzero(keep & (abs(co[:, 0] - 82) < 7.4) & (abs(co[:, 1] + 137) < 7.9))[0]; parts = [co[keep]]; idx = [np.nonzero(keep)[0]]
+        for k, (fx, fy) in enumerate(FREE):
+            q = co[inD].copy(); sx, sy = (1, 1) if k % 2 else (-1, -1); q[:, 0] = fx + (q[:, 0] - 82) * sx; q[:, 1] = fy + (q[:, 1] + 137) * sy; q[:, 2] = [ground_z(float(a), float(b)) for a, b in q[:, :2]]; parts.append(q); idx.append(inD)
+        P_ = np.concatenate(parts); I_ = np.concatenate(idx); m2 = bpy.data.meshes.new(nm + '_16'); m2.vertices.add(len(P_)); m2.vertices.foreach_set('co', P_.astype(np.float32).ravel())
+        for a in me.attributes:
+            if a.domain != 'POINT' or a.name == 'position' or a.name.startswith('.') or a.data_type not in KEY: continue
+            key, w_, dt = KEY[a.data_type]; buf = np.empty(n * w_, dt); a.data.foreach_get(key, buf); m2.attributes.new(a.name, a.data_type, 'POINT').data.foreach_set(key, buf.reshape(n, w_)[I_].ravel())
+        for mm in me.materials: m2.materials.append(mm)
+        o.data = m2; print('P16 grass', nm, n, '->', len(P_), flush=True)
+    bpy.context.view_layer.update(); SHOTS['PP1'] = ((95, -185, 34), (48, -128, 0), 30); SHOTS['PP2'] = ((66, -84, 2.2), (84, -108, .6), 28)
+# ---------------- 12/17 溪中小島（使用者喜歡設計圖左邊「兩股水夾一塊小島」）：石堰下游分一股往西，繞過小島再合流往西南渡口；只踏腳石、不加橋 ----------------
+SHOTS.update({'OV1': ((0, -190, 85), (0, -40, 0), 26), 'H1': ((40, -64, 1.7), (20, -32, 4), 24), 'E2': ((15, -106, 1.7), (-3, -80, 2.5), 24), 'IS1': ((-22, -152, 50), (-62, -126, -1), 26), 'IS2': ((-33.5, -119, 1.9), (-60, -112, -.2), 26), 'IS3': ((-31, -84, 3.2), (-58, -118, -.6), 26), 'IS4': ((-96, -150, 5.5), (-62, -122, 0), 28)})
+if 'islet' in AV:
+    import numpy as np, random as _r; sys.path.insert(0, 'D:/chengtian/4-素材與快取/material-kit'); import ct_mats as K; from mathutils import noise
+    R_ = _r.Random(91); _ns = {}; _s = open('D:/chengtian/4-素材與快取/bark-sample/a1_plan.py', encoding='utf-8').read(); exec(_s[_s.index('CREEK = '):_s.index('FOOTPATHS')], _ns); CK = _ns['CREEK']
+    WST = [(-38, -87), (-50, -97), (-63, -108), (-74, -122), (-81, -138), (-87, -155), (-96, -176)]
+    def smooth(P, n=10):
+        p = [P[0]] + P + [P[-1]]; o = []
+        for i in range(1, len(p) - 2):
+            for k in range(n): t = k / n; o.append(tuple(.5 * (2 * p[i][j] + (p[i + 1][j] - p[i - 1][j]) * t + (2 * p[i - 1][j] - 5 * p[i][j] + 4 * p[i + 1][j] - p[i + 2][j]) * t * t + (3 * p[i][j] - p[i - 1][j] - 3 * p[i + 1][j] + p[i + 2][j]) * t ** 3) for j in (0, 1)))
+        return o + [P[-1]]
+    WS = smooth(WST)
+    def pdn(x, y, P):
+        d = np.full(x.shape, 1e9)
+        for (ax, ay), (bx, by) in zip(P, P[1:]): dx, dy = bx - ax, by - ay; t = np.clip(((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy), 0, 1); d = np.minimum(d, np.hypot(x - ax - t * dx, y - ay - t * dy))
+        return d
+    ss = lambda a, b, v: (lambda t: t * t * (3 - 2 * t))(np.clip((v - a) / (b - a), 0, 1)); nzv = lambda x, y, f, s: np.array([noise.fractal(Vector((a * f, b * f, s)), 1, 2, 3) for a, b in zip(x, y)])
+    INR = lambda x, y: (x > -125) & (x < -28) & (y < -84) & (y > -212)
+    WL = lambda y: -.85 - .25 * ss(120, 200, -y)      # 水面：往下游微降（原本下游會往上爬）
+    def H_(x, y, z):      # 新地形
+        n1 = nzv(x, y, .11, 3); n2 = nzv(x, y, .33, 8); dm = pdn(x, y, CK); dw = pdn(x, y, WS) + .9 * n1 + .4 * n2; dm2 = dm + (.9 * n1 + .4 * n2) * ss(112, 124, -y); dn = np.minimum(dm, dw); far = ss(116, 140, -y)
+        natural = z + 1.9 * (1 - ss(4.7, 6.2, dm))      # 原本沒挖溪時的高度
+        base = np.minimum(natural, .12 + np.maximum(0, dn - 8) * .16 + .25 * n1); base = natural * (1 - far) + base * far
+        isl = ss(0, 4, dm - 5.5) * ss(0, 4, dw - 4.5) * (pdn(x, y, [(-58, -112), (-62, -124), (-70, -138), (-80, -156)]) < 13); base = base + isl * (.28 + .34 * n1)
+        bed = WL(y) - 1.0 + .22 * n2; cm = 1 - ss(4.7 - .6 * far, 6.2 + 1.2 * far, dm2); cw = 1 - ss(2.4, 5.8, dw); c = np.maximum(cm, cw); return base * (1 - c) + np.minimum(bed, base) * c
+    g = bpy.data.objects['Ground']; bm = bmesh.new(); bm.from_mesh(g.data); M = g.matrix_world
+    fs = [f for f in bm.faces if (lambda c: -110 < c.x < -29 and -205 < c.y < -85.5)(M @ f.calc_center_median())]; bmesh.ops.subdivide_edges(bm, edges=list({e for f in fs for e in f.edges}), cuts=2, use_grid_fill=True); bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4]); bm.to_mesh(g.data); bm.free(); g.data.update()
+    n = len(g.data.vertices); co = np.empty(n * 3, np.float32); g.data.vertices.foreach_get('co', co); co = co.reshape(-1, 3); old_g = {}; _GBVH.clear(); ground_z(0, 0)
+    MOV = []      # 先記住每樣東西原本離地多高
+    for o in bpy.data.objects:
+        if o.parent is not None or o.type not in ('MESH', 'EMPTY', 'LIGHT'): continue
+        if o.type == 'MESH':
+            bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
+            if max(b.x for b in bb) - min(b.x for b in bb) > 30: continue
+            c = sum(bb, Vector()) / 8
+        else: c = o.matrix_world.translation
+        if -125 < c.x < -28 and -212 < c.y < -84: MOV.append((o, c.x, c.y, ground_z(c.x, c.y)))
+    m = INR(co[:, 0], co[:, 1]); x, y, z = co[m, 0].astype(float), co[m, 1].astype(float), co[m, 2].astype(float); ed = np.minimum.reduce([ss(-28, -34, x * 1) if False else ss(28, 33, -x), ss(84, 90, -y)]); nzz = H_(x, y, z); co[m, 2] = z * (1 - ed) + nzz * ed; g.data.vertices.foreach_set('co', co.ravel()); g.data.update(); _GBVH.clear()
+    ca = g.data.color_attributes['Col']; lv = np.empty(len(g.data.loops), np.int32); g.data.loops.foreach_get('vertex_index', lv); VC = np.empty(len(lv) * 4, np.float32); ca.data.foreach_get('color', VC); VC = VC.reshape(-1, 4); wet = np.zeros(n, bool); wet[np.nonzero(m)[0]] = co[m, 2] < WL(y) + .10; mud = np.zeros(n, bool); mud[np.nonzero(m)[0]] = (co[m, 2] < WL(y) + .62) & (np.minimum(pdn(x, y, CK), pdn(x, y, WS)) < 8.5); VC[mud[lv]] = (.115, .105, .062, 1); VC[wet[lv]] = (.085, .085, .055, 1); ca.data.foreach_set('color', VC.ravel())
+    print('ISL ground', n, 'wet', int(wet.sum()), flush=True)
+    dw1 = lambda x, y: float(pdn(np.array([x]), np.array([y]), WS)[0]); dm1 = lambda x, y: float(pdn(np.array([x]), np.array([y]), CK)[0]); rmn = 0; mv = 0
+    for o, cx, cy, z0 in MOV:
+        if o.name.startswith(('Creek', 'V_', 'Camera')) and not o.name.startswith(('V_Bamboo', 'V_FOREST')): continue
+        big = o.name.startswith(('Bamboo', 'TR', 'V_Bamboo', 'V_FOREST', 'QP'))
+        if big and (dw1(cx, cy) < (8.6 if 'Bamboo' in o.name else 6.5) or (cy < -116 and dm1(cx, cy) < 6.2)): print('ISL rm', o.name, flush=True) if rmn < 25 else None; bpy.data.objects.remove(o, do_unlink=True); rmn += 1; continue
+        d = ground_z(cx, cy) - z0
+        if abs(d) > .02 and (big or dm1(cx, cy) > 7): o.location.z += d; mv += 1
+    print('ISL objects removed', rmn, 'moved', mv, flush=True)
+    for nm in ('V_Ground2', 'V_Ground2_E', 'V_GroundCover', 'V_GroundCover_E', 'V_BankPlants'):      # 草：水裡的拿掉，其他貼回新地面
+        o = bpy.data.objects.get(nm)
+        if not o: continue
+        bm = bmesh.new(); bm.from_mesh(o.data); kill = []
+        for v in bm.verts:
+            if -125 < v.co.x < -28 and -212 < v.co.y < -86:
+                q = ground_z(v.co.x, v.co.y)
+                if q < WL(np.array(v.co.y)) + .06: kill.append(v)
+                else: v.co.z = q
+        bmesh.ops.delete(bm, geom=kill, context='VERTS'); bm.to_mesh(o.data); bm.free(); print('ISL grass', nm, 'cut', len(kill), flush=True)
+    ck = bpy.data.objects['Creek']; bm = bmesh.new(); bm.from_mesh(ck.data); bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.calc_center_median().y < -86], context='FACES'); lf = min(bm.faces, key=lambda f: f.calc_center_median().y); SA, SB = [v.co.copy() for v in sorted(lf.verts, key=lambda v: v.co.y)[:1] + [min((v for v in lf.verts if v.co.x < lf.calc_center_median().x), key=lambda v: v.co.y)]]; ymin = -84.0; bm.to_mesh(ck.data); bm.free()
+    bm = bmesh.new(); vm = {}      # 水面：兩股合成一張，不重疊
+    def V_(i, j):
+        if (i, j) not in vm: yy = j * .8; vm[(i, j)] = bm.verts.new((i * .8, yy, float(WL(np.array(yy)))))
+        return vm[(i, j)]
+    gi, gj = np.meshgrid(np.arange(-172, -35), np.arange(-262, int(ymin / .8) + 1)); px, py = (gi.ravel() + .5) * .8, (gj.ravel() + .5) * .8; ok = (np.minimum(pdn(px, py, CK), pdn(px, py, WS) + .4) < 7.6) & (py < ymin)
+    for i, j in zip(gi.ravel()[ok], gj.ravel()[ok]): bm.faces.new((V_(i, j), V_(i + 1, j), V_(i + 1, j + 1), V_(i, j + 1)))
+    e_ = (SB - SA).normalized(); nn_ = Vector((-e_.y, e_.x, 0)); nn_ = nn_ if nn_.y > 0 else -nn_; print('ISL seam', tuple(SA), tuple(SB), flush=True)      # 沿上游水面最後一條邊切齊，中間不留縫
+    bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=SA, plane_no=nn_, clear_outer=True)
+    wo = K.mesh_obj(bm, 'ZONE_ISL_Water', bpy.data.materials['Water']);
+    if wo.data.polygons[0].normal.z < 0: wo.data.flip_normals()      # 水面一定要朝上，反了會像鏡子
+    print('ISL nz', round(wo.data.polygons[0].normal.z, 2), end=' '); print('ISL water', len(wo.data.polygons), 'joint y', round(ymin, 2), flush=True)
+    src = bpy.data.objects['V_CreekCobbles']; sn = len(src.data.vertices); P = []      # 溪底卵石
+    while len(P) < 15000:
+        a, b = R_.uniform(-110, -34), R_.uniform(-180, -86)
+        if min(dm1(a, b) if b < -122 else 99, dw1(a, b)) < 4.6: P.append((a, b, ground_z(a, b) + .02))
+    me = bpy.data.meshes.new('ZONE_ISL_Cobbles'); me.vertices.add(len(P)); me.vertices.foreach_set('co', np.array(P, np.float32).ravel()); pk = np.random.RandomState(4).randint(0, sn, len(P))
+    for a, (key, w, dt) in {'siz': ('value', 1, np.float32), 'pid': ('value', 1, np.int32), 'rot': ('vector', 3, np.float32)}.items():
+        A_ = src.data.attributes[a]; buf = np.empty(sn * w, dt); A_.data.foreach_get(key, buf); me.attributes.new(a, A_.data_type, 'POINT').data.foreach_set(key, buf.reshape(sn, w)[pk].ravel())
+    co_ = bpy.data.objects.new('ZONE_ISL_Cobbles', me); sc.collection.objects.link(co_); co_.modifiers.new('GN', 'NODES').node_group = next(q for q in src.modifiers if q.type == 'NODES').node_group
+    BS = K.stone('ISL_Boulder', ((.060, .055, .045), (.24, .215, .17)), .05, .0, .35, 130); K.mossify(BS, .42, .12); PR = []      # 大石：八顆，稜角＋層理
+    for q in range(8):
+        bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=6, radius=1); sd = Vector((q * 7.3, q * 3.1, 2)); ax = (R_.uniform(.85, 1.2), R_.uniform(.7, .95), R_.uniform(.5, .72)); cuts = [(Vector((R_.gauss(0, 1), R_.gauss(0, 1), R_.gauss(0, .8))).normalized(), R_.uniform(.62, .86)) for _ in range(9)]
+        for v in bm.verts:
+            p = v.co.copy()
+            for nn, dd in cuts:
+                e = p.dot(nn) - dd
+                if e > 0: p -= nn * e * .88
+            p *= 1 + .10 * noise.fractal(p * 1.3 + sd, 1, 2, 4) + .022 * noise.fractal(p * 7 + sd, 1, 2, 4); v.co = Vector((p.x * ax[0], p.y * ax[1], p.z * ax[2]))
+        o = K.mesh_obj(bm, 'ISL_BoulderProto%d' % q, BS); PR.append(o.data); bpy.data.objects.remove(o, do_unlink=True)
+    SP = []      # 踏腳石：頂面踩得上去的平石，原點在頂面
+    for q in range(5):
+        bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=6, radius=1); sd = Vector((q * 5.1, 40, q)); cuts = [(Vector((math.cos(a), math.sin(a), R_.uniform(-.1, .25))).normalized(), R_.uniform(.66, .98)) for a in [R_.uniform(0, 6.283) for k_ in range(R_.randrange(5, 8))]]
+        for v in bm.verts:
+            p = v.co.copy(); p = Vector((p.x * 1.25, p.y * 1.25, p.z))
+            for nn, dd in cuts:
+                e = p.dot(nn) - dd
+                if e > 0: p -= nn * e * .9
+            p += Vector((p.x, p.y, 0)) * .05 * noise.fractal(p * 1.6 + sd, 1, 2, 4); top_ = .30 + .030 * noise.fractal(Vector((p.x * 1.5, p.y * 1.5, q)), 1, 2, 4) - .05 * max(0, math.hypot(p.x, p.y) - .6)
+            if p.z > top_: p.z = top_ + (p.z - top_) * .04
+            fl = 1 + .45 * max(0, .25 - p.z); v.co = Vector((p.x * fl, p.y * fl, (p.z - .32) * .72))
+        o = K.mesh_obj(bm, 'ISL_StepProto%d' % q, BS); SP.append(o.data); bpy.data.objects.remove(o, do_unlink=True)
+    nb = 0
+    def rock(x, y, s, sink=.25, q=None):
+        global nb
+        o = bpy.data.objects.new('ZONE_ISL_Rock_%03d' % nb, PR[R_.randrange(8) if q is None else q]); sc.collection.objects.link(o); o.scale = (s, s * R_.uniform(.85, 1.1), s * R_.uniform(.8, 1.1)); o.rotation_euler = (R_.uniform(-.2, .2), R_.uniform(-.2, .2), R_.uniform(0, 6.28)); o.location = (x, y, ground_z(x, y) + s * (.55 - sink)); nb += 1
+    for x, y, s in ((-46.5, -99.5, 1.9), (-49.0, -101.8, 1.35), (-44.6, -97.6, 1.15), (-48.4, -98.0, .9), (-51.6, -103.6, 1.0), (-45.8, -101.9, .75), (-43.4, -96.0, .6)): rock(x, y, s)      # 島頭：把水劈開的大石
+    for x, y, s in ((-52.6, -101.6, .8), (-47.6, -104.2, .9), (-54.4, -105.4, .7), (-44.0, -100.6, .55), (-50.2, -99.4, .6)): rock(x, y, s)
+    for k in range(150):      # 兩岸和水裡：三五成群
+        a, b = R_.uniform(-100, -36), R_.uniform(-172, -90); d = min(dm1(a, b) if b < -112 else 99, dw1(a, b) + .6)
+        if not 2.6 < d < 7.2: continue
+        s = R_.uniform(.45, 1.25); rock(a, b, s)
+        for _ in range(R_.randrange(1, 4)): u = R_.uniform(0, 6.28); r = s * R_.uniform(1.1, 1.9); rock(a + math.cos(u) * r, b + math.sin(u) * r, s * R_.uniform(.25, .55))
+    p0, p1 = Vector((-36.6, -112.2)), Vector((-54.2, -116.4)); L_ = (p1 - p0).length; k = 0; t = .2      # 踏腳石
+    while t < L_:
+        q = p0.lerp(p1, t / L_) + Vector((R_.uniform(-.10, .10), R_.uniform(-.30, .30))); w = float(WL(np.array(q.y))); gz_ = ground_z(q.x, q.y)
+        sz = R_.uniform(.42, .60); o = bpy.data.objects.new('ZONE_ISL_Step_%02d' % k, SP[k % 5]); sc.collection.objects.link(o); top = max(w + .17, gz_ + .06) + R_.uniform(-.02, .03); dz_ = max(.45, top - min(gz_, w) + .25); o.scale = (sz, sz * R_.uniform(.85, 1.05), dz_); o.rotation_euler.z = R_.uniform(0, 6.28); o.location = (q.x, q.y, top); k += 1; t += R_.uniform(.98, 1.20)
+    print('ISL rocks', nb, 'steps', k, flush=True)
+    BP = bpy.data.objects['V_BankPlants']; bn = len(BP.data.vertices); P = []; tries = 0      # 水邊補草：長在水線上一點
+    while len(P) < 5200 and tries < 400000:
+        tries += 1; a, b = R_.uniform(-112, -33), R_.uniform(-182, -90)
+        if min(dm1(a, b), dw1(a, b)) > 10.5 or noise.noise(Vector((a * .35, b * .35, 7))) < -.22: continue
+        q = ground_z(a, b); e = q - float(WL(np.array(b)))
+        if .04 < e < 1.25 and R_.random() < (1 if e < .7 else .45): P.append((a, b, q - .01))
+    me = bpy.data.meshes.new('ZONE_ISL_BankPlants'); me.vertices.add(len(P)); me.vertices.foreach_set('co', np.array(P, np.float32).ravel()); pk = np.random.RandomState(8).randint(0, bn, len(P))
+    for a, (key, w, dt) in {'siz': ('value', 1, np.float32), 'pid': ('value', 1, np.int32), 'rot': ('vector', 3, np.float32)}.items():
+        A_ = BP.data.attributes[a]; buf = np.empty(bn * w, dt); A_.data.foreach_get(key, buf); me.attributes.new(a, A_.data_type, 'POINT').data.foreach_set(key, buf.reshape(bn, w)[pk].ravel())
+    o = bpy.data.objects.new('ZONE_ISL_BankPlants', me); sc.collection.objects.link(o); o.modifiers.new('GN', 'NODES').node_group = next(q for q in BP.modifiers if q.type == 'NODES').node_group; print('ISL bank plants', len(P), flush=True)
+    o = next((o for o in bpy.data.objects if o.name.startswith('WS05_02_Body') and abs(o.matrix_world.translation.x - .1) < 3 and abs(o.matrix_world.translation.y + 100.9) < 3), None)      # 油燈旁的掃帚讓開一點
+    if o:
+        while o.parent: o = o.parent
+        print('ISL broom', o.name, flush=True); o.location.x -= 1.1
+    # 島上和兩岸的植物：拿村裡已有的（柳、芒草、竹）複製
+    def grp(pref, like):      # 同一組零件
+        base = next((o for o in bpy.data.objects if o.name.startswith(pref) and like in o.name), None); return base
+    def fam(o):
+        c = sum((o.matrix_world @ Vector(q) for q in o.bound_box), Vector()) / 8; stem = re.split(r'_(Leaves|Plumes|Stems|Culms|Trunk|Limb)', o.name)[0]; return c, [q for q in bpy.data.objects if q.type == 'MESH' and q.name.startswith(stem) and (q.matrix_world.translation - o.matrix_world.translation).length < .05]
+    import re; FAM = {}
+    for key, pref, like in (('reedL', 'QP', 'Clump_Large_Stems'), ('reedM', 'QP', 'Clump_Mid_Stems'), ('reedY', 'QP', 'Clump_Young_Leaves'), ('bam', 'Bamboo_Clump', '_Culms')):
+        o = grp(pref, like)
+        if o:
+            FAM[key] = fam(o)[1]
+            if key == 'bam': nn = o.name.replace('_Culms', '_Leaves'); FAM[key] = [o] + ([bpy.data.objects[nn]] if nn in bpy.data.objects else [])
+        print('ISL fam', key, [q.name for q in FAM.get(key, [])][:6], flush=True)
+    wl = [o for o in bpy.data.objects if o.name.startswith('WL') and o.type == 'EMPTY' or (o.type == 'EMPTY' and 'WILLOW' in o.name.upper())]; print('ISL willow', [(o.name, len(o.children), tuple(round(v, 1) for v in o.matrix_world.translation)) for o in wl][:8], flush=True)
+    def put(objs, ref, x, y, s=1., tag=''):
+        rz = Matrix.Rotation(R_.uniform(0, 6.28), 4, 'Z'); T = Matrix.Translation((x, y, ground_z(x, y) - .03)) @ rz @ Matrix.Scale(s, 4) @ Matrix.Translation(-ref)
+        for o in objs: c = o.copy(); c.parent = None; sc.collection.objects.link(c); c.matrix_world = T @ o.matrix_world; c.name = 'ZONE_ISL_' + tag + o.name
+    def ref_of(objs): o = objs[0]; bb = [o.matrix_world @ Vector(c) for c in o.bound_box]; return Vector((sum(b.x for b in bb) / 8, sum(b.y for b in bb) / 8, min(b.z for b in bb)))
+    for key, pts in {'reedL': [(-53.5, -106.5), (-60.5, -109.5), (-58.0, -127.5), (-73.5, -133.0), (-80.5, -153.0), (-40.5, -121.0), (-75.5, -108.5)], 'reedM': [(-51.6, -108.2), (-63.0, -111.5), (-59.8, -129.5), (-71.6, -131.0), (-38.8, -122.6), (-87.5, -128.0)], 'reedY': [(-55.0, -110.0), (-66.5, -128.5), (-76.5, -146.0)], 'bam': [(-66.0, -119.5), (-71.5, -141.0)]}.items():
+        if key in FAM and FAM[key]:
+            rf = ref_of(FAM[key])
+            for x, y in pts:
+                for _ in range(400):      # 只長在水線附近和岸上
+                    e = ground_z(x, y) - float(WL(np.array(float(y))))
+                    if (-.12 if key != 'bam' else .5) < e < 1.6: break
+                    x, y = x + R_.uniform(-.8, .8), y + R_.uniform(-.8, .8)
+                put(FAM[key], rf, x + R_.uniform(-.4, .4), y + R_.uniform(-.4, .4), R_.uniform(.85, 1.15), key + '_')
+    for j, (x, y) in enumerate(((-56.5, -115.5), (-68.0, -134.0))):      # 兩棵柳樹垂到水上
+        if wl:
+            s_ = wl[j % len(wl)]; kids = list(s_.children_recursive); e = s_.copy(); sc.collection.objects.link(e); e.name = 'ZONE_ISL_Willow%d' % j; mp = {s_: e}
+            for q in sorted(kids, key=lambda q: (lambda f: f(f, q))(lambda f, q: 0 if q.parent is None else 1 + f(f, q.parent))): c = q.copy(); sc.collection.objects.link(c); c.parent = mp.get(q.parent, e); mp[q] = c
+            e.location = (x, y, ground_z(x, y) - .05); e.rotation_euler.z += 2.1 + j
+    print('ISL DONE', flush=True)
+# ---------------- 12/17 三根燈柱拆開（藍圖：前兩盞在路兩側離路中 2.5 m，第三盞再往裡）----------------
+if 'lamps3' in AV:
+    bpy.context.view_layer.update(); root = next(o for o in bpy.data.objects if o.name.startswith('STORY_ST03')); T_ = [(.1, -100.9), (5.55, -100.9), (2.3, -76.9)]; OLDY = (-99.2, -96.6, -94.0); nl = [0, 0, 0]
+    z_old = root.matrix_world.translation.z
+    for o in list(root.children):
+        c = sum((o.matrix_world @ Vector(q) for q in o.bound_box), Vector()) / 8 if o.type == 'MESH' else o.matrix_world.translation; k = min(range(3), key=lambda i: abs(c.y - OLDY[i])); x, y = T_[k]
+        o.matrix_world = Matrix.Translation((x - 7.0, y - OLDY[k], ground_z(x, y) - .02 - z_old)) @ o.matrix_world; nl[k] += 1
+    bpy.context.view_layer.update(); print('LAMPS3', nl, root.name, flush=True)
+    for k, (x, y) in enumerate(T_):      # 檢查有沒有撞到東西
+        z = ground_z(x, y); hit = set()
+        for o in bpy.data.objects:
+            if o.type != 'MESH' or o.name.startswith(('ST03', 'Ground', 'V_Ground', 'V_Road', 'V_Hill', 'Terrain')): continue
+            b = [o.matrix_world @ Vector(c) for c in o.bound_box]
+            if max(q.x for q in b) - min(q.x for q in b) < 12 and min(q.x for q in b) < x + .35 and max(q.x for q in b) > x - .35 and min(q.y for q in b) < y + .35 and max(q.y for q in b) > y - .35 and max(q.z for q in b) > z + .15 and min(q.z for q in b) < z + 2.6: hit.add(o.name)
+        print('LAMP', k, (x, y), 'hits', list(hit)[:8], flush=True)
+    SHOTS['LP1'] = ((2.6, -119, 1.7), (1.6, -100, 2.2), 28); SHOTS['LP2'] = ((-.4, -90, 1.7), (2.0, -76, 1.9), 30)
+if 'mulberry' in AV:
+    import random as _r; R_ = _r.Random(44)
+    _src = open(A1 + 'annex/annex_plan.py', encoding='utf-8').read(); _g = {}
+    exec(_src[:_src.index('KINDS = ')].replace('from PIL import Image, ImageDraw, ImageFont', ''), _g)
+    CELLS = G16
+    def pad_d(x, y): return min(max(abs(x - cx) - 7, abs(y - cy) - 7.5) for cx, cy in CELLS)
+    bpy.context.view_layer.update()
+    BUSY = []      # 已經放好的東西（道具、故事物件、大樹）：用世界外框擋開
+    for o in sc.collection.all_objects:
+        if o.type != 'MESH' or not o.name.startswith(('ZONE_', 'STORY_', 'DW_', 'GT02', 'WL', 'ZN', 'YW_', 'PV', 'TS')) or o.name.startswith('ZONE_PAD'): continue
+        bb = [o.matrix_world @ Vector(c) for c in o.bound_box]; x0, x1 = min(b.x for b in bb), max(b.x for b in bb); y0, y1 = min(b.y for b in bb), max(b.y for b in bb)
+        if x1 - x0 < 25 and y1 - y0 < 25: BUSY.append((x0, x1, y0, y1))
+    print('MULB busy', len(BUSY), flush=True)
+    def okpt(x, y):
+        if not 2.6 < pad_d(x, y) < 8.5: return False
+        if not _g['free']([(x, y), (x + 1.8, y), (x - 1.8, y), (x, y + 1.8), (x, y - 1.8)]): return False
+        if any(math.hypot(x - r[0], y - r[1]) < max(r[4], r[5]) / 2 + 4.6 for r in _g['RECTS']): return False
+        return not any(a - 2.3 < x < b + 2.3 and c - 2.3 < y < d + 2.3 for a, b, c, d in BUSY)
+    rows = []
+    for x in range(8, 98):
+        for y in range(-166, -28):
+            for ang in (0, math.pi / 2):
+                pts = []
+                for k in range(6):
+                    q = (x + k * 4.3 * math.cos(ang), y + k * 4.3 * math.sin(ang))
+                    if not okpt(*q): break
+                    pts.append(q)
+                if len(pts) >= 3: rows.append((len(pts), -abs(pad_d(*pts[0]) - 3.2), R_.random(), pts))
+    rows.sort(reverse=True); pick = []
+    for r in rows:
+        if len(pick) >= 4: break
+        if any(math.hypot(a[0] - b[0], a[1] - b[1]) < 9 for q in pick for a in q for b in r[3]): continue
+        pick.append(r[3])
+    print('MULB rows', len(rows), [(len(q), q[0], q[-1]) for q in pick], flush=True)
+    SETS = []
+    for f in ('mn3', 'mn3b'):
+        with bpy.data.libraries.load('D:/chengtian/4-素材與快取/bark-sample/broadleaf_J_%s.blend' % f, link=False) as (s_, d_):
+            d_.objects = [n for n in s_.objects if n.startswith(('Leaves', 'Limb', 'Twigs'))]
+        SETS.append([o for o in d_.objects if o is not None])
+    n = 0
+    for ri, row in enumerate(pick):
+        skip = {1 + ri % 2, 4} if ri != 2 else {3}      # 抽掉幾棵、位置錯開，不要像圍籬
+        for qi, (x, y) in enumerate(row):
+            if qi in skip: continue
+            x += R_.uniform(-.8, .8); y += R_.uniform(-.8, .8)
+            root = bpy.data.objects.new('ZONE_MULBERRY_%02d' % n, None); sc.collection.objects.link(root)
+            for o in SETS[n % 2]:
+                c = o.copy(); sc.collection.objects.link(c); c.parent = root; c.name = 'ZONE_MULB_%02d_%s' % (n, o.name)
+            k_ = R_.uniform(.56, .80); root.scale = (k_, k_, k_); root.rotation_euler.z = R_.uniform(0, 6.28)
+            root.location = (x, y, ground_z(x, y) - .05); n += 1
+    print('MULB trees', n, flush=True)
+    for ri, row in enumerate(pick):
+        mx = sum(q[0] for q in row) / len(row); my = sum(q[1] for q in row) / len(row)
+        dx, dy = row[-1][0] - row[0][0], row[-1][1] - row[0][1]; L_ = math.hypot(dx, dy); dx /= L_; dy /= L_
+        near = min(CELLS, key=lambda c: math.hypot(c[0] - mx, c[1] - my)); nx, ny = -dy, dx
+        if (near[0] - mx) * nx + (near[1] - my) * ny < 0: nx, ny = -nx, -ny     # 鏡頭站在田那一側
+        e = Vector((mx - dx * 9 + nx * 9, my - dy * 9 + ny * 9, 0)); z0 = ground_z(mx, my)
+        SHOTS['MB%d' % (ri + 1)] = ((e.x, e.y, max(ground_z(e.x, e.y), z0) + 2.6), (mx, my, z0 + 1.6), 30)
+# ---------------- 12/17 村口木牌樓 PL01：跨在主路上，正面朝村外（南） ----------------
+if 'archway' in AV:
+    _src = open(A1 + 'annex/annex_plan.py', encoding='utf-8').read(); _g = {}
+    exec(_src[:_src.index('KINDS = ')].replace('from PIL import Image, ImageDraw, ImageFont', ''), _g)
+    RD = [Vector((q[0], q[1])) for q in _g['g']['ROAD_MAIN']]; YA = float(next((a[3:] for a in AV if a.startswith('ya=')), '-110.5'))
+    print('ARCH road', [tuple(round(c, 1) for c in q) for q in RD], flush=True)
+    for a, b in zip(RD, RD[1:]):
+        if (a.y - YA) * (b.y - YA) <= 0 and a.y != b.y:
+            t = (YA - a.y) / (b.y - a.y); c = a.lerp(b, t); d = (b - a).normalized(); break
+    if d.y < 0: d = -d      # d＝進村方向
+    rz = math.atan2(d.y, d.x) - math.pi / 2; side = Vector((d.y, -d.x))
+    with bpy.data.libraries.load(A1 + 'pl01/PL01_Archway_v003.blend', link=False) as (s_, d_):
+        d_.objects = [n for n in s_.objects if n.startswith('PL01_')]
+    bpy.context.view_layer.update()
+    for o in sc.collection.all_objects:      # 落點附近已經有什麼（只列出來，給人看）
+        if o.type == 'MESH' and len(o.data.vertices) < 400000:
+            w_ = o.matrix_world.translation
+            if abs(w_.x - c.x) < 4.2 and abs(w_.y - c.y) < 3 and max(o.dimensions) < 8: print('ARCH near', o.name, tuple(round(v, 1) for v in w_), tuple(round(v, 1) for v in o.dimensions), flush=True)
+    root = bpy.data.objects.new('ZONE_ARCHWAY', None); sc.collection.objects.link(root)
+    for o in d_.objects:
+        if o is None: continue
+        sc.collection.objects.link(o); o.name = 'ZONE_' + o.name
+        if o.parent is None: o.parent = root
+    fz = [ground_z(c.x + side.x * u + d.x * v, c.y + side.y * u + d.y * v) for u in (-2.25, 2.25) for v in (-1.6, 0, 1.6)]
+    root.location = (c.x, c.y, sorted(fz)[2] + .01); root.rotation_euler.z = rz
+    print('ARCH at', round(c.x, 1), round(c.y, 1), 'ground', [round(z, 2) for z in fz], flush=True)
+    z0 = sorted(fz)[2]; Q = lambda u, v, h: (c.x + side.x * u + d.x * v, c.y + side.y * u + d.y * v, z0 + h)
+    SHOTS['AR1'] = (Q(.6, -13, 1.7), Q(0, 4, 2.6), 28); SHOTS['AR2'] = (Q(-9, -9, 3.2), Q(0, 0, 2.6), 30); SHOTS['AR3'] = (Q(-.8, 15, 1.8), Q(0, 0, 2.6), 30)
+# ---------------- 12/17 煙囪 CH01：舊方塊煙囪（有的比屋脊還矮）全換掉、缺的補上，炊煙接到煙囪口 ----------------
+if 'chimney' in AV:
+    import random as _r, re as _re; R_ = _r.Random(58)
+    _src = open(A1 + 'annex/annex_plan.py', encoding='utf-8').read(); _g = {}
+    exec(_src[:_src.index('KINDS = ')].replace('from PIL import Image, ImageDraw, ImageFont', ''), _g)
+    bpy.context.view_layer.update(); OLD = {}
+    for o in [o for o in bpy.data.objects if o.type == 'MESH' and _re.search(r'_Chim(ney|Cap)(\.\d+)?$', o.name)]:
+        bb = [o.matrix_world @ Vector(c) for c in o.bound_box]; 
+        if 'ChimCap' not in o.name: OLD[o.parent.name if o.parent else o.name] = sum(bb, Vector()) / 8
+        bpy.data.objects.remove(o, do_unlink=True)
+    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
+    def roof(x, y):      # 由上往下打，跳過樹葉，只認屋頂
+        z = 30.
+        for _ in range(40):
+            ok, p, n, _, ob, _ = sc.ray_cast(dg, Vector((x, y, z)), Vector((0, 0, -1)), distance=40)
+            if not ok: return None
+            if _re.match(r'(t\d\d|QR_)', ob.name) or _re.search('Roof|_deck|Tile|Ridge|Verge', ob.name): return p.z
+            z = p.z - .02
+        return None
+    def slope(x, y, e=.8):      # 下坡方向
+        b = None
+        for k in range(24):
+            a = k / 24 * 2 * math.pi; h1, h0 = roof(x + e * math.cos(a), y + e * math.sin(a)), roof(x - e * math.cos(a), y - e * math.sin(a))
+            if h1 is None or h0 is None: continue
+            if b is None or h0 - h1 > b[0]: b = (h0 - h1, a)
+        return b
+    JOB = []      # (標籤, x, y, 款)
+    KOLD = {'HOUSE_廣場西南 店屋': 'b', 'HOUSE_樹後 兩層店住': 'a', 'HOUSE_廣場東 茶屋': 'a', 'HOUSE_煉丹房': 'a'}
+    for k, c in OLD.items(): JOB.append((k, c.x, c.y, KOLD.get(k, 'c')))
+    for hn, kd, sd in (('H05', 'b', 1), ('H14', 'b', -1), ('H16', 'b', 1), ('H10', 'a', -1), ('H19', 'b', 1), ('H25', 'b', -1), ('H26', 'c', 1)):
+        x, y, fx, fy, w, d = _g['frame'](_g['HS'][int(hn[1:]) - 1]); JOB.append((hn, x - fx * d * .17 - fy * sd * w * .27, y - fy * d * .17 + fx * sd * w * .27, kd))
+    with bpy.data.libraries.load(A1 + 'ch01/CH01_Chimney_v003.blend', link=False) as (s_, d_): d_.objects = [n for n in s_.objects if n.startswith(('CH01', 'MOUTH'))]
+    KIT = {k: [o for o in d_.objects if o is not None and o.parent is not None and o.parent.name.startswith('CH01' + k)] for k in 'abc'}; MZ = {k: next(o.location.z for o in KIT[k] if o.name.startswith('MOUTH')) for k in 'abc'}; MTH = {}
+    for j, (tag, x, y, kd) in enumerate(JOB):
+        h = roof(x, y); sl = slope(x, y)
+        if h is None or sl is None: print('CHIM miss', tag, round(x, 1), round(y, 1), flush=True); continue
+        top = max([q for q in (roof(x + r * math.cos(a), y + r * math.sin(a)) for r in (.8, 1.6, 2.4, 3.2) for a in [i * math.pi / 6 for i in range(12)]) if q is not None and q < h + 3] + [h])      # 附近屋脊
+        z = h - .06; lift = max(0, top + .45 - (z + MZ[kd])); z += min(lift, .75)      # 出煙口至少高過屋脊 0.45 m
+        root = bpy.data.objects.new('ZONE_CHIMNEY_%02d_%s' % (j, tag), None); sc.collection.objects.link(root); root.location = (x, y, z); root.rotation_euler.z = sl[1] - math.pi / 2
+        for o in KIT[kd]:
+            if o.type != 'MESH' or ('Collar' in o.name and lift > .12): continue
+            c = o.copy(); sc.collection.objects.link(c); c.parent = root; c.name = 'ZONE_CHIM_%02d_%s' % (j, o.name)
+        MTH[tag] = Vector((x, y, z + MZ[kd])); print('CHIM', tag, kd, tuple(round(v, 1) for v in (x, y, z)), 'roof', round(h, 2), 'ridge', round(top, 2), 'lift', round(lift, 2), flush=True)
+        q = MTH[tag]; a = sl[1] + .5; SHOTS['CM%02d' % j] = ((q.x + 6.5 * math.cos(a), q.y + 6.5 * math.sin(a), q.z + 1.2), (q.x, q.y, q.z - .5), 42)
+    SM = {o.name[-3:]: o for o in bpy.data.objects if o.name.startswith('ZONE_LIFE_Smoke_H')}; print('SMOKE', list(SM), list(MTH), flush=True)
+    with bpy.data.libraries.load(ZD + 'ZN18_Smoke_v005.blend', link=False) as (s_, d_): d_.meshes = [n for n in s_.meshes if n.startswith('SM01')]
+    NEWS = {m.name[:5]: m for m in d_.meshes}
+    for o in SM.values(): o.data = NEWS['SM01b' if 'Cooking' in o.data.name or 'SM01b' in o.data.name else 'SM01a']
+    def mv(key, o):
+        if key not in MTH: print('SMOKE no mouth', key, flush=True); return
+        o.location = MTH[key] + Vector((0, 0, .02))
+    for hn in ('H05', 'H14', 'H16'): mv(hn, SM[hn])
+    mv('ANNEX_H08_A1', SM['H08'])
+    for key, src in (('HOUSE_煉丹房', 'H14'), ('ANNEX_H21_A1', 'H16')):
+        c = SM[src].copy(); sc.collection.objects.link(c); c.name = 'ZONE_LIFE_Smoke_' + key; s_ = R_.uniform(.8, .95); c.scale = (s_, s_, s_); mv(key, c)
+    SHOTS['CS1'] = ((14, -108, 3.2), (-8, -88, 5.5), 30); SHOTS['CS2'] = ((2, -56, 1.7), (-20, -78, 4.2), 34)
 # ---------------- 12/16 稻草人、驅鳥竿、驅鳥繩（Codex QC01 v002，Claude 審過）放進稻田裡 ----------------
 if 'scarecrow' in AV:
     import random as _r; R_ = _r.Random(31)

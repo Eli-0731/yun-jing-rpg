@@ -31,3 +31,15 @@
 - `blend/trees/`：GT02 老樟樹（遊戲用 v013）、WL01 柳樹、竹叢、柿子樹（pk4）、楓樹 A／B。
 - `trees/*.py`：樹的建模腳本。
 - 沒放：老樟樹高模 `camphor_hi.blend`（699 MB，村子渲染圖用；可用 `trees/camphor_cp50_approved.py` 重建）。
+
+## 第三批（12/17，分支 `art/core-1217-a1-creek-chimney`）
+
+| ID | 內容 | 母稿 | 腳本 |
+|---|---|---|---|
+| PL01 | 村口木牌樓（匾額留白） | `blend/landmarks/PL01_Archway_v003.blend` | `pl01_archway.py` |
+| CH01 | 煙囪三款：a 石砌抹灰、b 青磚、c 陶管；`MOUTH_*` 是冒煙點。瓦直接接到磚邊，不做水泥圈 | `blend/landmarks/CH01_Chimney_v003.blend` | `ch01_chimney.py` |
+| SM01 | 炊煙 v005：一團一團往上冒、越高越散。Blender 用體積，進 Unity 改粒子 | `blend/ZN18_Smoke_v005.blend` | `zones/zn18_smoke.py` |
+| TR 桑樹 | 自然樹形兩棵，每棵約 36 萬面，進遊戲前要做 LOD | `blend/trees/TR_Mulberry_A_mn3.blend`、`TR_Mulberry_B_mn3b.blend` | `trees/broadleaf.py`（`BL_KIND=J JV=S`）、`trees/tree_gen.py` |
+
+村子配置（`zones/village_zones.py` 新增的開關）：`paddy16` 稻田收成 4×4、`lamps3` 三根燈柱拆開、`mulberry` 田邊桑樹、`archway` 牌樓、`chimney` 煙囪和炊煙、`islet` 溪中小島。
+目前村子版本 `A1_village_l19.blend`（2.4 GB，超過 LFS 單檔上限，不放進 repo）。小島提案圖在 `annex/`，前後對照在 `preview/`。
