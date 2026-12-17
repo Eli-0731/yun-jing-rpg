@@ -4,10 +4,12 @@
 
 | 資料夾 | 誰做的 | 第一次放進來 | 之後改過的 PR |
 |---|---|---|---|
+| `art/exports/a1-creek-stall-gate-c` | C | [#165](https://github.com/z1nnz/chengtian/pull/165) 【C】11/28 DK01、MS04、GT01：溪邊木平台、竹架貨台、院門（10 | — |
 | `art/exports/a1-pavilion-cottage-c` | C | [#147](https://github.com/z1nnz/chengtian/pull/147) 【C】11/28 PV01、VH06：A1 涼亭和小屋 | — |
 | `art/exports/a1-yard-props-c` | C、核心組 | [#157](https://github.com/z1nnz/chengtian/pull/157) YP01、YP04–YP07、YP17、WT01：A1 院子小物 57 件（11 | #161、#163 |
 | `art/exports/aptitude-plaza-v1` | 核心組 | [#5](https://github.com/z1nnz/chengtian/pull/5) art: add world direction and aptitude pl | — |
 | `art/exports/c2-home-interior-v1` | 核心組 | [#110](https://github.com/z1nnz/chengtian/pull/110) 【核心組】11/08 C2：借住處後門與室內配置對位（Codex） | — |
+| `art/exports/codex-a1-v1` | 核心組 | [#188](https://github.com/z1nnz/chengtian/pull/188) 【核心組】12/17 H01–H26、GT02、BR01、PZ、LF01–LF1 | — |
 | `art/exports/core-d2-v1` | 核心組 | [#118](https://github.com/z1nnz/chengtian/pull/118) 【核心組】11/14 AL01：D2 樹根下祭壇台石 | — |
 | `art/exports/creek-repair-b` | B | [#70](https://github.com/z1nnz/chengtian/pull/70) B：工地和三種修法模型 CR03–CR09（外加 CR14、CR15、F01_F | #72、#73 |
 | `art/exports/creek-repair-b-props` | B | [#71](https://github.com/z1nnz/chengtian/pull/71) B：修水路玩法（清淤、接渠、通水）與測試場景 | — |
@@ -39,6 +41,7 @@
 | `art/exports/qingxi-alchemy-b` | 核心組、B | [#37](https://github.com/z1nnz/chengtian/pull/37) 整合協作者青溪告示、回村道具與煉製工坊 | #36 |
 | `art/exports/qingxi-alchemy-table-v1` | 核心組 | [#49](https://github.com/z1nnz/chengtian/pull/49) 青溪新手村：A／B／C 協作者成果接入與路線地形 | — |
 | `art/exports/qingxi-bamboo-flowers-c` | C | [#171](https://github.com/z1nnz/chengtian/pull/171) 【C】12/04 QP04、QP07：竹籬笆三種和田邊竹樁 | — |
+| `art/exports/qingxi-creek-repair-a` | A | [#176](https://github.com/z1nnz/chengtian/pull/176) 【A】12/07 QR06–QR08：木樁護岸、打樁架、新開石塊（QR05 改由 | #177 |
 | `art/exports/qingxi-day12-c` | C | [#60](https://github.com/z1nnz/chengtian/pull/60) C：第 1、2 天模型 — RK03 官道茶亭、G01 村口石燈、TY04 守燈 | — |
 | `art/exports/qingxi-day34-c` | C | [#62](https://github.com/z1nnz/chengtian/pull/62) art(C): 第 3、4 天的模型 — 斷流石壩、溫石、水位刻痕石樁、畫了水路 | #64 |
 | `art/exports/qingxi-detail-props-v2` | 核心組 | [#17](https://github.com/z1nnz/chengtian/pull/17) 整合青溪世界分支並還原樹伴原樹葉冠 | — |
@@ -54,7 +57,8 @@
 | `art/exports/qingxi-road-props-v12` | 核心組 | [#20](https://github.com/z1nnz/chengtian/pull/20) 青溪道路近景與三件可擺放小物件 | — |
 | `art/exports/qingxi-road-props-v13` | 核心組 | [#27](https://github.com/z1nnz/chengtian/pull/27) 青溪入口與統一世界本機試玩 | — |
 | `art/exports/qingxi-sightings-c` | C | [#142](https://github.com/z1nnz/chengtian/pull/142) 【C】10/31 青溪見聞 A2-F01–HOME-F02：十二件見聞道具與示範 | — |
-| `art/exports/qingxi-stone-a` | A | [#172](https://github.com/z1nnz/chengtian/pull/172) ¡iA¡j12/04 QS01¡VQS02¡G«C·˧ø·˩¤¤j¥۩M­a¥Û | — |
+| `art/exports/qingxi-stone-a` | A | [#172](https://github.com/z1nnz/chengtian/pull/172) ¡iA¡j12/04 QS01¡VQS02¡G«C·˧ø·˩¤¤j¥۩M­a¥Û | #174 |
+| `art/exports/qingxi-stonework-a` | A | [#180](https://github.com/z1nnz/chengtian/pull/180) 【A】12/12 QW07–QW08：石滾、石水槽 | #178、#179 |
 | `art/exports/qingxi-town-blockout-v1` | 核心組 | [#17](https://github.com/z1nnz/chengtian/pull/17) 整合青溪世界分支並還原樹伴原樹葉冠 | — |
 | `art/exports/qingxi-training-yard-v1` | A | [#32](https://github.com/z1nnz/chengtian/pull/32) 青溪初入世：公共演武區六件模型與 PWA 練功展示 | #38 |
 | `art/exports/qingxi-village-signs-v1` | 核心組、C | [#37](https://github.com/z1nnz/chengtian/pull/37) 整合協作者青溪告示、回村道具與煉製工坊 | #34 |
@@ -63,6 +67,8 @@
 | `art/exports/qingxi-waterworks-b` | B | [#52](https://github.com/z1nnz/chengtian/pull/52) Add Qingxi waterworks B: old-channel rep | — |
 | `art/exports/qingxi-winding-road-v1` | 核心組 | [#17](https://github.com/z1nnz/chengtian/pull/17) 整合青溪世界分支並還原樹伴原樹葉冠 | — |
 | `art/exports/qingxi-world-ruins-b` | B | [#57](https://github.com/z1nnz/chengtian/pull/57) Add qingxi-world-ruins-b kit: boundary p | — |
+| `art/exports/qingxi-yard-stone-a` | A | [#185](https://github.com/z1nnz/chengtian/pull/185) 【A】12/15 QM01–QM05：拴牛石樁、磨刀石、石桌凳、門墩、石碾 | #186 |
+| `art/exports/qingxi-yards-b` | B | [#184](https://github.com/z1nnz/chengtian/pull/184) 【B】12/15 QY01a：豬圈樣品（石牆＋單坡茅草頂） | — |
 | `art/exports/roadside-landmarks-b` | B | [#102](https://github.com/z1nnz/chengtian/pull/102) 【B】11/09 PS01–02、BT01、FS01、RI04、FE04、BS0 | — |
 | `art/exports/sky-and-distance-v1` | 核心組 | [#107](https://github.com/z1nnz/chengtian/pull/107) 【核心組】11/08 MO01、SK：細彎缺月與天際線弧面骨架（Codex） | #112 |
 | `art/exports/tea-brewing-b` | B | [#58](https://github.com/z1nnz/chengtian/pull/58) feat: 第 1 天・在家泡茶（工作包 B）＋ TI09／RK04／TI10  | — |
@@ -185,6 +191,7 @@
 | `art/references/CR15` | B | [#70](https://github.com/z1nnz/chengtian/pull/70) B：工地和三種修法模型 CR03–CR09（外加 CR14、CR15、F01_F | — |
 | `art/references/CW01` | B | [#104](https://github.com/z1nnz/chengtian/pull/104) 【B】11/11 WE01、CW01、CW02、XB01：水井、院牆、院門、石板 | — |
 | `art/references/CW02` | B | [#104](https://github.com/z1nnz/chengtian/pull/104) 【B】11/11 WE01、CW01、CW02、XB01：水井、院牆、院門、石板 | — |
+| `art/references/DK01` | C | [#165](https://github.com/z1nnz/chengtian/pull/165) 【C】11/28 DK01、MS04、GT01：溪邊木平台、竹架貨台、院門（10 | — |
 | `art/references/DP01` | C | [#132](https://github.com/z1nnz/chengtian/pull/132) 【C】11/15 DP01–DP05：D2 古樹神木的蕈 | — |
 | `art/references/DP02` | C | [#132](https://github.com/z1nnz/chengtian/pull/132) 【C】11/15 DP01–DP05：D2 古樹神木的蕈 | — |
 | `art/references/DP03` | C | [#132](https://github.com/z1nnz/chengtian/pull/132) 【C】11/15 DP01–DP05：D2 古樹神木的蕈 | — |
@@ -244,6 +251,7 @@
 | `art/references/GC06` | C | [#130](https://github.com/z1nnz/chengtian/pull/130) 【C】11/07 GC01–GC06：地上小石與野菇六件，加 Q01–Q04、C | — |
 | `art/references/GC07` | C | [#134](https://github.com/z1nnz/chengtian/pull/134) 【C】11/08 GC07–GC08：枯枝散件與松果橡實散件 | — |
 | `art/references/GC08` | C | [#134](https://github.com/z1nnz/chengtian/pull/134) 【C】11/08 GC07–GC08：枯枝散件與松果橡實散件 | — |
+| `art/references/GT01` | C | [#165](https://github.com/z1nnz/chengtian/pull/165) 【C】11/28 DK01、MS04、GT01：溪邊木平台、竹架貨台、院門（10 | — |
 | `art/references/H02` | B | [#156](https://github.com/z1nnz/chengtian/pull/156) 【B】12/01 H02–H25（B 批 8 棟）：青溪村廣場邊、村北、溪西民居 | — |
 | `art/references/H04` | B | [#156](https://github.com/z1nnz/chengtian/pull/156) 【B】12/01 H02–H25（B 批 8 棟）：青溪村廣場邊、村北、溪西民居 | — |
 | `art/references/H05` | B | [#156](https://github.com/z1nnz/chengtian/pull/156) 【B】12/01 H02–H25（B 批 8 棟）：青溪村廣場邊、村北、溪西民居 | — |
@@ -313,10 +321,22 @@
 | `art/references/MK04` | B | [#63](https://github.com/z1nnz/chengtian/pull/63) 工作包 02-B：第 4 天・第一次收成（拔草、3D 分揀、秤重販售） | — |
 | `art/references/MS01` | B | [#148](https://github.com/z1nnz/chengtian/pull/148) 【B】11/28 MS01–02：A1 坊市攤位 | — |
 | `art/references/MS02` | B | [#148](https://github.com/z1nnz/chengtian/pull/148) 【B】11/28 MS01–02：A1 坊市攤位 | — |
+| `art/references/MS04` | C | [#165](https://github.com/z1nnz/chengtian/pull/165) 【C】11/28 DK01、MS04、GT01：溪邊木平台、竹架貨台、院門（10 | — |
 | `art/references/PS01` | B | [#102](https://github.com/z1nnz/chengtian/pull/102) 【B】11/09 PS01–02、BT01、FS01、RI04、FE04、BS0 | — |
 | `art/references/PS02` | B | [#102](https://github.com/z1nnz/chengtian/pull/102) 【B】11/09 PS01–02、BT01、FS01、RI04、FE04、BS0 | — |
 | `art/references/PV01` | C | [#147](https://github.com/z1nnz/chengtian/pull/147) 【C】11/28 PV01、VH06：A1 涼亭和小屋 | — |
 | `art/references/QB01a` | B | [#167](https://github.com/z1nnz/chengtian/pull/167) 【B】12/04 QB01：青溪水磨坊（房子 v005、水輪 v001） | — |
+| `art/references/QM01` | A | [#185](https://github.com/z1nnz/chengtian/pull/185) 【A】12/15 QM01–QM05：拴牛石樁、磨刀石、石桌凳、門墩、石碾 | — |
+| `art/references/QM02` | A | [#185](https://github.com/z1nnz/chengtian/pull/185) 【A】12/15 QM01–QM05：拴牛石樁、磨刀石、石桌凳、門墩、石碾 | — |
+| `art/references/QM03` | A | [#185](https://github.com/z1nnz/chengtian/pull/185) 【A】12/15 QM01–QM05：拴牛石樁、磨刀石、石桌凳、門墩、石碾 | — |
+| `art/references/QM04` | A | [#185](https://github.com/z1nnz/chengtian/pull/185) 【A】12/15 QM01–QM05：拴牛石樁、磨刀石、石桌凳、門墩、石碾 | — |
+| `art/references/QM05` | A | [#185](https://github.com/z1nnz/chengtian/pull/185) 【A】12/15 QM01–QM05：拴牛石樁、磨刀石、石桌凳、門墩、石碾 | — |
+| `art/references/QM06` | A | [#186](https://github.com/z1nnz/chengtian/pull/186) 【A】12/15 QM06–QM11：滴水溝、竹梯、獨輪車、竹筒引水、雞罩狗窩、 | — |
+| `art/references/QM07` | A | [#186](https://github.com/z1nnz/chengtian/pull/186) 【A】12/15 QM06–QM11：滴水溝、竹梯、獨輪車、竹筒引水、雞罩狗窩、 | — |
+| `art/references/QM08` | A | [#186](https://github.com/z1nnz/chengtian/pull/186) 【A】12/15 QM06–QM11：滴水溝、竹梯、獨輪車、竹筒引水、雞罩狗窩、 | — |
+| `art/references/QM09` | A | [#186](https://github.com/z1nnz/chengtian/pull/186) 【A】12/15 QM06–QM11：滴水溝、竹梯、獨輪車、竹筒引水、雞罩狗窩、 | — |
+| `art/references/QM10` | A | [#186](https://github.com/z1nnz/chengtian/pull/186) 【A】12/15 QM06–QM11：滴水溝、竹梯、獨輪車、竹筒引水、雞罩狗窩、 | — |
+| `art/references/QM11` | A | [#186](https://github.com/z1nnz/chengtian/pull/186) 【A】12/15 QM06–QM11：滴水溝、竹梯、獨輪車、竹筒引水、雞罩狗窩、 | — |
 | `art/references/QN01` | C | [#166](https://github.com/z1nnz/chengtian/pull/166) 【C】12/07 QN01–QN02：房間殼套件、青溪藥鋪室內 | — |
 | `art/references/QN02a` | C | [#166](https://github.com/z1nnz/chengtian/pull/166) 【C】12/07 QN01–QN02：房間殼套件、青溪藥鋪室內 | — |
 | `art/references/QN02b` | C | [#166](https://github.com/z1nnz/chengtian/pull/166) 【C】12/07 QN01–QN02：房間殼套件、青溪藥鋪室內 | — |
@@ -330,8 +350,19 @@
 | `art/references/QP04b` | C | [#171](https://github.com/z1nnz/chengtian/pull/171) 【C】12/04 QP04、QP07：竹籬笆三種和田邊竹樁 | — |
 | `art/references/QP04c` | C | [#171](https://github.com/z1nnz/chengtian/pull/171) 【C】12/04 QP04、QP07：竹籬笆三種和田邊竹樁 | — |
 | `art/references/QP07` | C | [#171](https://github.com/z1nnz/chengtian/pull/171) 【C】12/04 QP04、QP07：竹籬笆三種和田邊竹樁 | — |
+| `art/references/QR07` | A | [#176](https://github.com/z1nnz/chengtian/pull/176) 【A】12/07 QR06–QR08：木樁護岸、打樁架、新開石塊（QR05 改由 | — |
+| `art/references/QR08` | A | [#176](https://github.com/z1nnz/chengtian/pull/176) 【A】12/07 QR06–QR08：木樁護岸、打樁架、新開石塊（QR05 改由 | — |
+| `art/references/QR10` | A | [#177](https://github.com/z1nnz/chengtian/pull/177) 【A】12/07 QR09–QR10：修好的渠、草袋圍堰（QR09 堰體、QR1 | — |
 | `art/references/QS01` | A | [#172](https://github.com/z1nnz/chengtian/pull/172) ¡iA¡j12/04 QS01¡VQS02¡G«C·˧ø·˩¤¤j¥۩M­a¥Û | — |
 | `art/references/QS02` | A | [#172](https://github.com/z1nnz/chengtian/pull/172) ¡iA¡j12/04 QS01¡VQS02¡G«C·˧ø·˩¤¤j¥۩M­a¥Û | — |
+| `art/references/QS05` | A | [#174](https://github.com/z1nnz/chengtian/pull/174) 【A】12/04 QS05–QS07：橋頭石柱、矮石牆、花圃石邊 | — |
+| `art/references/QS06` | A | [#174](https://github.com/z1nnz/chengtian/pull/174) 【A】12/04 QS05–QS07：橋頭石柱、矮石牆、花圃石邊 | — |
+| `art/references/QS07` | A | [#174](https://github.com/z1nnz/chengtian/pull/174) 【A】12/04 QS05–QS07：橋頭石柱、矮石牆、花圃石邊 | — |
+| `art/references/QW01` | A | [#178](https://github.com/z1nnz/chengtian/pull/178) 【A】12/12 QW01–QW03：石板小橋、踏腳石、洗衣石埠 | — |
+| `art/references/QW02` | A | [#178](https://github.com/z1nnz/chengtian/pull/178) 【A】12/12 QW01–QW03：石板小橋、踏腳石、洗衣石埠 | — |
+| `art/references/QW06` | A | [#179](https://github.com/z1nnz/chengtian/pull/179) 【A】12/12 QW04–QW06：下水石階、卵石小徑、擋土石牆 | — |
+| `art/references/QW07` | A | [#180](https://github.com/z1nnz/chengtian/pull/180) 【A】12/12 QW07–QW08：石滾、石水槽 | — |
+| `art/references/QY01a` | B | [#184](https://github.com/z1nnz/chengtian/pull/184) 【B】12/15 QY01a：豬圈樣品（石牆＋單坡茅草頂） | — |
 | `art/references/RI03` | B | [#79](https://github.com/z1nnz/chengtian/pull/79) 【B】11/07 TE04、TE05、RI03：採茶竹簍與晾茶竹匾、東坡觀景亭、 | — |
 | `art/references/RI04` | B | [#102](https://github.com/z1nnz/chengtian/pull/102) 【B】11/09 PS01–02、BT01、FS01、RI04、FE04、BS0 | — |
 | `art/references/RK01` | A | [#68](https://github.com/z1nnz/chengtian/pull/68) A 包：把世界補起來 — 16 種世界模型（SC/RK/WM/TY） | — |
@@ -495,9 +526,12 @@
 | `art/references/world-directions-v1` | 核心組 | [#5](https://github.com/z1nnz/chengtian/pull/5) art: add world direction and aptitude pl | — |
 | `art/references/world-master-v1` | 核心組 | [#5](https://github.com/z1nnz/chengtian/pull/5) art: add world direction and aptitude pl | — |
 | `art/references/world-vision-v2` | 核心組 | [#17](https://github.com/z1nnz/chengtian/pull/17) 整合青溪世界分支並還原樹伴原樹葉冠 | — |
+| `art/source/a1-creek-stall-gate-c` | C | [#165](https://github.com/z1nnz/chengtian/pull/165) 【C】11/28 DK01、MS04、GT01：溪邊木平台、竹架貨台、院門（10 | — |
 | `art/source/a1-pavilion-cottage-c` | C | [#147](https://github.com/z1nnz/chengtian/pull/147) 【C】11/28 PV01、VH06：A1 涼亭和小屋 | — |
 | `art/source/a1-yard-props-c` | C、核心組 | [#157](https://github.com/z1nnz/chengtian/pull/157) YP01、YP04–YP07、YP17、WT01：A1 院子小物 57 件（11 | #161、#163 |
 | `art/source/c2-home-interior-v1` | 核心組 | [#110](https://github.com/z1nnz/chengtian/pull/110) 【核心組】11/08 C2：借住處後門與室內配置對位（Codex） | — |
+| `art/source/codex-a1-v1` | 核心組 | [#187](https://github.com/z1nnz/chengtian/pull/187) 【核心組】12/17 ST01–ST13、ZN01–ZN19：青溪村核心模型母稿 | #188 |
+| `art/source/core-a1-v1` | 核心組 | [#187](https://github.com/z1nnz/chengtian/pull/187) 【核心組】12/17 ST01–ST13、ZN01–ZN19：青溪村核心模型母稿 | #188、#189、#191 |
 | `art/source/core-d2-v1` | 核心組 | [#118](https://github.com/z1nnz/chengtian/pull/118) 【核心組】11/14 AL01：D2 樹根下祭壇台石 | — |
 | `art/source/creek-repair-b` | B | [#70](https://github.com/z1nnz/chengtian/pull/70) B：工地和三種修法模型 CR03–CR09（外加 CR14、CR15、F01_F | #72、#73 |
 | `art/source/creekside-life-c` | C | [#88](https://github.com/z1nnz/chengtian/pull/88) 【C】11/07 WL01–WL05：西溪洗衣小物五件 | #93 |
@@ -523,6 +557,7 @@
 | `art/source/qingxi-alchemy-b` | 核心組、B | [#37](https://github.com/z1nnz/chengtian/pull/37) 整合協作者青溪告示、回村道具與煉製工坊 | #36 |
 | `art/source/qingxi-alchemy-table-v1` | 核心組 | [#49](https://github.com/z1nnz/chengtian/pull/49) 青溪新手村：A／B／C 協作者成果接入與路線地形 | — |
 | `art/source/qingxi-bamboo-flowers-c` | C | [#171](https://github.com/z1nnz/chengtian/pull/171) 【C】12/04 QP04、QP07：竹籬笆三種和田邊竹樁 | — |
+| `art/source/qingxi-creek-repair-a` | A | [#176](https://github.com/z1nnz/chengtian/pull/176) 【A】12/07 QR06–QR08：木樁護岸、打樁架、新開石塊（QR05 改由 | #177 |
 | `art/source/qingxi-day12-c` | C | [#60](https://github.com/z1nnz/chengtian/pull/60) C：第 1、2 天模型 — RK03 官道茶亭、G01 村口石燈、TY04 守燈 | — |
 | `art/source/qingxi-day34-c` | C | [#62](https://github.com/z1nnz/chengtian/pull/62) art(C): 第 3、4 天的模型 — 斷流石壩、溫石、水位刻痕石樁、畫了水路 | #64 |
 | `art/source/qingxi-encounter-a` | A | [#39](https://github.com/z1nnz/chengtian/pull/39) 青溪林地山兔遭遇與試招（A01–A12＋遭遇循環＋操作錄影）— 10/29 工作 | — |
@@ -532,13 +567,16 @@
 | `art/source/qingxi-mountain-rabbit-v003` | A | [#21](https://github.com/z1nnz/chengtian/pull/21) 山兔 v003：Dondon v002 綁骨、五段動畫與 LOD／匯出（待 Un | — |
 | `art/source/qingxi-return-c` | 核心組、C | [#37](https://github.com/z1nnz/chengtian/pull/37) 整合協作者青溪告示、回村道具與煉製工坊 | #35 |
 | `art/source/qingxi-sightings-c` | C | [#142](https://github.com/z1nnz/chengtian/pull/142) 【C】10/31 青溪見聞 A2-F01–HOME-F02：十二件見聞道具與示範 | — |
-| `art/source/qingxi-stone-a` | A | [#172](https://github.com/z1nnz/chengtian/pull/172) ¡iA¡j12/04 QS01¡VQS02¡G«C·˧ø·˩¤¤j¥۩M­a¥Û | — |
+| `art/source/qingxi-stone-a` | A | [#172](https://github.com/z1nnz/chengtian/pull/172) ¡iA¡j12/04 QS01¡VQS02¡G«C·˧ø·˩¤¤j¥۩M­a¥Û | #174 |
+| `art/source/qingxi-stonework-a` | A | [#180](https://github.com/z1nnz/chengtian/pull/180) 【A】12/12 QW07–QW08：石滾、石水槽 | #178、#179 |
 | `art/source/qingxi-training-yard-v1` | A | [#32](https://github.com/z1nnz/chengtian/pull/32) 青溪初入世：公共演武區六件模型與 PWA 練功展示 | #38 |
 | `art/source/qingxi-village-signs-v1` | 核心組、C | [#37](https://github.com/z1nnz/chengtian/pull/37) 整合協作者青溪告示、回村道具與煉製工坊 | #34 |
 | `art/source/qingxi-water-report-c` | C | [#47](https://github.com/z1nnz/chengtian/pull/47) feat(C): 村民回應、七個形體變體與 3D 村角走查 | #55 |
 | `art/source/qingxi-waterhead-a` | A | [#45](https://github.com/z1nnz/chengtian/pull/45) 青溪上游調查（工作包 A）：河床重做、水材質與 B 組對齊、水土分離與碰撞 | — |
 | `art/source/qingxi-waterworks-b` | B | [#52](https://github.com/z1nnz/chengtian/pull/52) Add Qingxi waterworks B: old-channel rep | — |
 | `art/source/qingxi-world-ruins-b` | B | [#57](https://github.com/z1nnz/chengtian/pull/57) Add qingxi-world-ruins-b kit: boundary p | — |
+| `art/source/qingxi-yard-stone-a` | A | [#185](https://github.com/z1nnz/chengtian/pull/185) 【A】12/15 QM01–QM05：拴牛石樁、磨刀石、石桌凳、門墩、石碾 | #186 |
+| `art/source/qingxi-yards-b` | B | [#184](https://github.com/z1nnz/chengtian/pull/184) 【B】12/15 QY01a：豬圈樣品（石牆＋單坡茅草頂） | — |
 | `art/source/roadside-landmarks-b` | B | [#102](https://github.com/z1nnz/chengtian/pull/102) 【B】11/09 PS01–02、BT01、FS01、RI04、FE04、BS0 | — |
 | `art/source/sky-and-distance-v1` | 核心組 | [#107](https://github.com/z1nnz/chengtian/pull/107) 【核心組】11/08 MO01、SK：細彎缺月與天際線弧面骨架（Codex） | #112 |
 | `art/source/tea-terraces-b` | 核心組、B | [#74](https://github.com/z1nnz/chengtian/pull/74) B 東坡茶田第一批：TE01 梯田、TE02 茶樹、TE03 步道 | #79 |

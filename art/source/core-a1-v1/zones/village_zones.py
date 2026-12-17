@@ -2086,16 +2086,46 @@ if 'market' in AV: import re; exec(compile(open(ZD + 'market_ring.py', encoding=
 SHOTS.update({'MR1': ((.6, -31.5, 1.8), (0, 0, 4.2), 26), 'MR2': ((8.2, -9.2, 1.7), (14.5, 6, 1.5), 24), 'MR3': ((0, -40, 17), (0, -7, 0), 26), 'MR4': ((1.6, 10.8, 1.75), (-9.5, 11.5, 1.3), 24), 'MR5': ((-1.2, -24.5, 1.7), (3.2, -14, 1.7), 24)})      # 市集鏡頭
 if 'creek' in AV: import re, numpy as np; exec(compile(open(ZD + 'creekside.py', encoding='utf-8').read(), 'creekside.py', 'exec'))
 if 'entrance' in AV: import re, numpy as np; exec(compile(open(ZD + 'entrance.py', encoding='utf-8').read(), 'entrance.py', 'exec'))
+# 12/18 鏡頭移到設計圖的實際位置：K3 對準橋的中線、K1 站到溪邊、H3 避開柚子樹
+SHOTS.update({'D_K3': ((-30.0, -12.8, 1.75), (-46.3, -18.0, 1.7), 24), 'D_K1': ((-48.4, -45.6, 1.5), (-33, -14, 3.2), 22), 'D_H3': ((34.2, -44.6, 4.2), (27, -53, 2.0), 22)})
+if 'detail2' in AV: import re, numpy as np; exec(compile(open(ZD + 'detail2.py', encoding='utf-8').read(), 'detail2.py', 'exec'))
+SHOTS.update({'D_K4': ((-78.6, 77.6, 2.5), (-64.2, 60.5, 1.5), 24), 'D_K4b': ((-79, 71, 2.2), (-67, 69.5, 1.8), 24)})      # K4：站在上游看磨坊、水閘和村子
+if 'mill' in AV: import re, numpy as np; exec(compile(open(ZD + 'mill.py', encoding='utf-8').read(), 'mill.py', 'exec'))
+SHOTS.update({'D_T2': ((62.5, 10.5, 3.0), (45, -2, 1.2), 22), 'D_N1b': ((4.6, 64.5, 1.8), (3.5, 30, 2.4), 24)})
+if 'road3' in AV: import re, numpy as np; exec(compile(open(ZD + 'road3.py', encoding='utf-8').read(), 'road3.py', 'exec'))
+SHOTS['D_T2'] = ((66.6, 10.4, 3.2), (46, 1.2, 1.7), 23)
+if 'yard3' in AV: import re; exec(compile(open(ZD + 'yard3.py', encoding='utf-8').read(), 'yard3.py', 'exec'))
 if 'save' in AV: bpy.ops.wm.save_as_mainfile(filepath=A1 + 'village/' + SAVEAS + '.blend', compress=True)
 if 'render' in AV:
     cam = bpy.data.objects.new('zone_cam', bpy.data.cameras.new('zone_cam')); sc.collection.objects.link(cam); sc.camera = cam
     sc.cycles.transparent_max_bounces = 48; sc.cycles.samples = 64; sc.render.resolution_x, sc.render.resolution_y = 1600, 900
     try:
         pf = bpy.context.preferences.addons['cycles'].preferences; pf.compute_device_type = 'OPTIX'; pf.get_devices()
-        for x in pf.devices: x.use = True
+        for x in pf.devices: x.use = x.type == 'OPTIX'      # 只用顯示卡；CPU 一起開會多建一份 Embree BVH，記憶體翻倍
+        print('DEV', [(x.name, x.type, x.use) for x in pf.devices], flush=True)
         sc.cycles.device = 'GPU'
     except Exception as e: print(e)
     only = next((a[5:].split(',') for a in AV if a.startswith('only=')), list(SHOTS))
+    # 省記憶體：打包在檔案裡的貼圖寫到硬碟快取（同內容只留一份），Cycles 直接讀檔、重複的只載一次；只影響算圖
+    import hashlib; TC = 'D:/chengtian/4-素材與快取/a1-scene/zones/texcache/'; os.makedirs(TC, exist_ok=True); npk = 0; uq = set()
+    for im in list(bpy.data.images):
+        if not im.packed_file or im.source != 'FILE' or not im.users or len(im.packed_files) > 1: continue
+        dt = im.packed_file.data; h_ = hashlib.md5(dt).hexdigest(); ex = '.png' if dt[:4] == b'\x89PNG' else '.jpg' if dt[:2] == b'\xff\xd8' else '.exr' if dt[:4] == b'\x76\x2f\x31\x01' else os.path.splitext(im.filepath)[1] or '.png'; fp = TC + h_ + ex
+        if not os.path.exists(fp): open(fp, 'wb').write(dt)
+        im.unpack(method='REMOVE'); im.filepath = fp; npk += 1; uq.add(h_)
+    print('TEX unpacked', npk, 'unique', len(uq), 'all images', len(bpy.data.images), flush=True)
+    # 縮小版貼圖：先在硬碟縮好再讀，記憶體不會載入 4K 原圖（near 旗標 = 2048，給近拍）；只影響算圖，不存檔
+    if 'fulltex' not in AV:
+        import json, subprocess; MX = 2048 if 'near' in AV else 1024; SC = TC[:-1] + f'_{MX}/'; os.makedirs(SC, exist_ok=True); jb = []; im_ = []
+        for im in bpy.data.images:
+            if im.source != 'FILE' or not im.users or im.packed_file: continue
+            fp = os.path.normpath(bpy.path.abspath(im.filepath, library=im.library)); ex = os.path.splitext(fp)[1].lower()
+            if ex not in ('.png', '.jpg', '.jpeg', '.tga', '.tif', '.tiff', '.webp') or not os.path.exists(fp): continue
+            dst = SC + hashlib.md5((fp + str(os.path.getmtime(fp))).encode()).hexdigest() + ('.jpg' if ex in ('.jpg', '.jpeg') else '.png'); jb.append((fp, dst, MX)); im_.append((im, dst))
+        jf = SC + 'list.json'; json.dump(jb, open(jf, 'w', encoding='utf-8')); r_ = subprocess.run(['python', ZD + 'shrink.py', jf], capture_output=True, text=True); print(r_.stdout[-600:], r_.stderr[-400:], flush=True); ns_ = 0
+        for im, dst in im_:
+            if os.path.exists(dst): cs = im.colorspace_settings.name; am = im.alpha_mode; im.filepath = dst; im.colorspace_settings.name = cs; im.alpha_mode = am; ns_ += 1
+        print('TEX small', ns_, '/', len(im_), 'other', sum(1 for i in bpy.data.images if i.users and i.source == 'FILE') - len(im_), flush=True)
     if 'half' in AV: sc.cycles.samples = 40; sc.render.resolution_x, sc.render.resolution_y = 1120, 630
     if 'tex1k' in AV:      # 大遠景：貼圖最大 1024，只影響算圖
         sc.render.use_simplify = True; sc.render.simplify_subdivision_render = 6; print('TEX options', [i.identifier for i in sc.cycles.bl_rna.properties['texture_limit_render'].enum_items], flush=True); sc.cycles.texture_limit_render = '1024'
