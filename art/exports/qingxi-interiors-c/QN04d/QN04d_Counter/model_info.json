@@ -1,0 +1,94 @@
+{
+  "asset": "QN04d_Counter",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "掌櫃木櫃檯",
+  "note": "1.80 x 0.60 x 0.95 m。兩塊厚板檯面、四根方柱，正面和兩端是直板，上下橫檔；背面（掌櫃那側）開放，一層底板、一層中板，右上一個抽屜。檯面前緣被手磨亮、有茶碗水漬，踢腳檔沾黏土灰。正面 -Y 朝客人。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    1.8,
+    0.6027,
+    0.9511
+  ],
+  "bounds_min_m": [
+    -0.9,
+    -0.3015,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.9,
+    0.3012,
+    0.9511
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 14660,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 7330,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 2198,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 14660,
+    "LOD1": 7330,
+    "LOD2": 2198
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN04d_Counter"
+  ],
+  "textures": [
+    "QN04d_Counter_Albedo.png",
+    "QN04d_Counter_MaskURP.png",
+    "QN04d_Counter_Normal.png",
+    "QN04d_Counter_ORM.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_resolution_px": {
+    "QN04d_Counter_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN04d_Counter_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN04d_Counter_ORM.png": [
+      2048,
+      2048
+    ],
+    "QN04d_Counter_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN04d_Counter_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN04d_Counter.glb",
+  "fbx": "QN04d_Counter.fbx",
+  "blend": "QN04d_Counter.blend",
+  "reference": "art/references/QN04d/prompt.txt (counter-three-view-cand-1.png)"
+}

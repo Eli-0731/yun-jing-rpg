@@ -1,0 +1,96 @@
+{
+  "asset": "QN03e_TeaShelf",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "茶葉架（櫃檯後靠牆，三格五層）",
+  "note": "2.40 x 0.40 x 2.00 m。四支方立柱、側檔出頭榫；五層層板（0.12／0.52／0.92／1.32／1.70 m）被兩塊直隔板分成三格，長板中段微下垂；直拼背板；前緣磨亮、頂部被灶煙燻黑；左前柱上一根木釘和一根彎鐵釘。正面朝 -Y，背面貼牆。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    2.49,
+    0.45,
+    2.0208
+  ],
+  "bounds_min_m": [
+    -1.27,
+    -0.225,
+    0.0
+  ],
+  "bounds_max_m": [
+    1.22,
+    0.225,
+    2.0208
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 26776,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 13388,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 4016,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 26776,
+    "LOD1": 13388,
+    "LOD2": 4016
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN03e_TeaShelf"
+  ],
+  "textures": [
+    "QN03e_TeaShelf_Albedo.png",
+    "QN03e_TeaShelf_MaskURP.png",
+    "QN03e_TeaShelf_Normal.png",
+    "QN03e_TeaShelf_ORM.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_resolution_px": {
+    "QN03e_TeaShelf_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN03e_TeaShelf_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN03e_TeaShelf_ORM.png": [
+      2048,
+      2048
+    ],
+    "QN03e_TeaShelf_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN03e_TeaShelf_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN03e_TeaShelf.glb",
+  "fbx": "QN03e_TeaShelf.fbx",
+  "blend": "QN03e_TeaShelf.blend",
+  "reference": "art/references/QN03e/prompt.txt (teashelf-three-view-cand-2.png)",
+  "origin_x_centre_m": -0.025,
+  "origin_note": "origin on the frame centre; the wooden peg on the left front post sticks 0.07 m out to -X"
+}

@@ -4,50 +4,50 @@
   "minTier": "standard",
   "detailObjects": [],
   "name_zh": "茶屋燒水的磚灶",
-  "note": "1.40 x 0.70 x 0.80 m (stove), firewood bundle 0.44 m long beside it。青灰磚一塊塊砌（順砌、錯半磚），灶面三塊厚木板、一大一小兩個灶口有鐵口圈；正面兩個拱形添柴口，拱圈是楔形立磚，灶膛裡灰燼和炭火；灰泥補塊、添柴口上方和灶面前緣的煙燻、牆腳潮痕做在材質裡。炭火是獨立的發光材質（Embers）。左邊一捆劈柴，草繩綁兩道。",
+  "note": "1.40 x 0.70 x 0.80 m (stove), firewood bundle 0.44 m long beside it。青灰磚一塊塊砌（順砌、錯半磚），灶面三塊厚木板、一大一小兩個灶口有鐵口圈，小灶口加三根承壺鐵條；正面兩個拱形添柴口，拱圈是楔形立磚，灶膛裡灰燼和炭火；灰泥補塊、添柴口上方和灶面前緣的煙燻、牆腳潮痕做在材質裡。炭火是獨立的發光材質（Embers）。左邊一捆劈柴，草繩綁兩道。",
   "units": "meters",
   "front": "-Y (Blender)",
   "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
   "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
   "dimensions_m": [
-    1.7651,
+    1.7607,
     0.7416,
-    0.8115
+    0.8209
   ],
   "bounds_min_m": [
-    -1.0451,
+    -1.0407,
     -0.3707,
     0.0
   ],
   "bounds_max_m": [
     0.72,
     0.3709,
-    0.8115
+    0.8209
   ],
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 26240,
+      "triangles": 26840,
       "objects": 2,
       "objects_without_detail": 2,
       "materials": 2
     },
     "LOD1": {
-      "triangles": 13120,
+      "triangles": 13420,
       "objects": 2,
       "objects_without_detail": 2,
       "materials": 2
     },
     "LOD2": {
-      "triangles": 3909,
+      "triangles": 3999,
       "objects": 2,
       "objects_without_detail": 2,
       "materials": 2
     }
   },
   "lod_totals": {
-    "LOD0": 26240,
-    "LOD1": 13120,
-    "LOD2": 3909
+    "LOD0": 26840,
+    "LOD1": 13420,
+    "LOD2": 3999
   },
   "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
   "materials": [
@@ -112,7 +112,7 @@
   "fbx": "QN03d_Stove.fbx",
   "blend": "QN03d_Stove.blend",
   "reference": "art/references/QN03d/prompt.txt (stove-three-view-cand-2.png)",
-  "origin_x_centre_m": -0.1625,
+  "origin_x_centre_m": -0.1603,
   "origin_note": "origin at the bottom centre of the brick stove; the firewood bundle lies off to -X",
   "emissive": {
     "objects": "QN03d_Stove_Embers_LOD0/1/2",

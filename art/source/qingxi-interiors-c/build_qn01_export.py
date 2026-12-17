@@ -36,7 +36,8 @@ NAME_ZH = {
     'QN01_Wall_Window_Old': '窗洞牆段（舊）', 'QN01_Wall_Window_New': '窗洞牆段（較新）',
     'QN01_Wall_Door_Old': '門洞牆段（舊，2 m）', 'QN01_Wall_Door_New': '門洞牆段（較新，2 m）',
     'QN01_Wall_Corner_Old': '牆角（舊）', 'QN01_Wall_Corner_New': '牆角（較新）',
-    'QN01_Floor_Flagstone': '舊石板地（2 × 2 m）', 'QN01_Floor_PackedEarth': '壓實泥地（2 × 2 m）',
+    'QN01_Floor_Flagstone': '舊石板地（2 × 2 m，走道款）', 'QN01_Floor_Flagstone_Edge': '舊石板地（2 × 2 m，靠牆款：一邊積灰）',
+    'QN01_Floor_Flagstone_Corner': '舊石板地（2 × 2 m，牆角款：兩邊積灰）', 'QN01_Floor_PackedEarth': '壓實泥地（2 × 2 m）',
     'QN01_Door_A': '雙扇木門 A（拼板鐵箍）', 'QN01_Door_B': '雙扇木門 B（框板通氣格）',
     'QN01_Window_A': '木格窗 A（步步錦）', 'QN01_Window_B': '木格窗 B（直欞）',
     'QN01_Roof_8x6': '屋架與瓦底（8 × 6 m）', 'QN01_Roof_9x6': '屋架與瓦底（9 × 6 m）',
@@ -94,6 +95,36 @@ def join(objs, name):
     return o
 
 
+def earth_atlas(parts):
+    """One continuous square for the tread. Separate the skirt, bottom and
+    scattered stones so bake margins can never spill across the walking plane."""
+    for o in parts:
+        me = o.data
+        uv = me.uv_layers.active.data
+        if 'Detail_' in o.name:
+            for loop in uv:
+                loop.uv = (.82 + loop.uv.x*.17, .82 + loop.uv.y*.17)
+            continue
+        for e in me.edges:
+            a,b = (me.vertices[i].co for i in e.vertices)
+            if (abs(abs(a.x)-1.)<1e-5 and a.x==b.x or abs(abs(a.y)-1.)<1e-5 and a.y==b.y):
+                e.use_edge_sharp = True
+        for face in me.polygons:
+            n = face.normal
+            for i in face.loop_indices:
+                x,y,z = me.vertices[me.loops[i].vertex_index].co
+                if n.z > .9:
+                    xy = (.405+.39*x, .405+.39*y)
+                elif n.z < -.9:
+                    xy = (.906+.079*x, .115-.079*y)
+                else:
+                    side = 0 if n.x>.9 else 1 if n.x<-.9 else 2 if n.y>.9 else 3
+                    along = (y,-y,-x,x)[side]
+                    xy = (.405+.255*along, .814+.044*side+.165*z)
+                uv[i].uv = xy
+        me.update()
+
+
 def run(item):
     qb.reset_scene()
     main, det, meta = qb.build_module_to_scene(item)
@@ -131,6 +162,8 @@ def run(item):
 
     size = 1024 if item.startswith('QN01_Window') else 2048
     ensure_uv_non_overlapping(lod0, angle_deg=66.0, island_margin=0.003)
+    if item == 'QN01_Floor_PackedEarth':
+        earth_atlas(lod0)
     tex = bake_pbr_atlas(lod0, TEX / item, prefix=item, size=size, samples=16, ao_samples=32, margin=6)
     mat = make_baked_pbr_material(f'M_{item}', tex)
     for o in lod0:

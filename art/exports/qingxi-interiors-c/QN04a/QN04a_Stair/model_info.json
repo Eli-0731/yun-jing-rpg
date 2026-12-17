@@ -4,11 +4,11 @@
   "minTier": "standard",
   "detailObjects": [],
   "name_zh": "陶器店木樓梯（上到樓板口）",
-  "note": "0.80 m wide, 2.20 m run, 3.435 m rise to the upper floor surface, 14 treads。兩根梯梁夾 14 階踏板、不封踢面，每階中間踩凹 7 mm；開放的 +X 側三支立柱和扶手；頂端搭在樓板口的托梁框上。",
+  "note": "0.80 m wide, 2.20 m run, 3.411 m rise to the upper floor surface, 14 treads。兩根梯梁夾 14 階踏板、不封踢面，每階中間踩凹 7 mm；開放的 +X 側三支立柱和扶手；頂端搭在樓板口的托梁框上。",
   "units": "meters",
   "front": "-Y (Blender)",
   "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
-  "origin": "bottom centre of the stair foot; it climbs toward +Y to the upper floor surface (3.435 m)",
+  "origin": "bottom centre of the stair run; it climbs toward +Y to the upper floor surface (3.411 m)",
   "dimensions_m": [
     0.847,
     2.4285,

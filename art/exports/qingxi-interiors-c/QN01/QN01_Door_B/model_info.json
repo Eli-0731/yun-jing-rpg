@@ -38,7 +38,7 @@
       "materials": 1
     },
     "LOD2": {
-      "triangles": 916,
+      "triangles": 924,
       "objects": 3,
       "objects_without_detail": 3,
       "materials": 1
@@ -47,7 +47,7 @@
   "lod_totals": {
     "LOD0": 6184,
     "LOD1": 3092,
-    "LOD2": 916
+    "LOD2": 924
   },
   "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
   "materials": [

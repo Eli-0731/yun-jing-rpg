@@ -10,7 +10,7 @@
     {
       "check": "lods",
       "pass": true,
-      "detail": "triangles LOD0/1/2 = 58280 / 29140 / 8742 (50% / 15%); objects 1 / 1 / 1"
+      "detail": "triangles LOD0/1/2 = 59528 / 29764 / 8928 (50% / 15%); objects 1 / 1 / 1"
     },
     {
       "check": "collision",

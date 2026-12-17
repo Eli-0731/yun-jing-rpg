@@ -3,7 +3,6 @@ Blender 4.5 LTS 正式生產腳本：對齊 art/references/QN02e/sickbed-three-v
 原點於整組底部中心 z=0、正面朝 -Y。
 
 用法：
-  $env:CUDA_VISIBLE_DEVICES = "-1"
   blender -b --factory-startup -P art/source/qingxi-interiors-c/build_qn02e.py -- --round v1
 """
 from pathlib import Path
@@ -13,9 +12,14 @@ import sys
 import json
 import random
 import bpy
+import os as _qos, sys as _qsys
+_qsys.path.insert(0, _qos.path.dirname(_qos.path.abspath(__file__)))
+import qn_gpu   # 12-15：Cycles 用顯示卡
 import bmesh
 import numpy as np
 from mathutils import Vector, Matrix, Euler, noise
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import qn_oldwood   # r3：家具舊木灰褐底色
 
 ROOT = Path(__file__).resolve().parents[3]
 SOURCE = Path(__file__).resolve().parent
@@ -153,7 +157,7 @@ def make_sickbed_wood(name, stain=(0.30, 0.21, 0.145), burnished=False):
     fine_grain = _nz(N, L, 1.0, detail=9, rough=0.68, stretch=(3.0, 44.0, 1.0), vec=uv_vec)
     macro_var = _nz(N, L, 1.4, detail=4, rough=0.58)
 
-    c = _mix(N, L, 1.0, t_col.outputs['Color'], stain, 'MULTIPLY')
+    c = qn_oldwood.grey_photo(N, L, t_col.outputs['Color'], stain)   # r3：照片只取明暗 × 灰褐
     c = _mix(N, L, 1.0, c, tv_tint, 'MULTIPLY')
     c = _mix(N, L, 0.58, c, _ramp(N, L, macro_var, [
         (0.28, (0.80, 0.77, 0.73)), (0.52, (1.0, 1.0, 1.0)), (0.76, (1.16, 1.12, 1.05))
@@ -402,9 +406,9 @@ def make_cloth_material(name='M_QN02e_Washcloth'):
     return m
 
 
-mat_bed_frame = make_sickbed_wood('M_QN02e_BedWood', stain=(0.28, 0.195, 0.135), burnished=False)
-mat_bed_panel = make_sickbed_wood('M_QN02e_BedPanel', stain=(0.33, 0.23, 0.155), burnished=False)
-mat_table_top = make_sickbed_wood('M_QN02e_TableTop', stain=(0.34, 0.235, 0.155), burnished=True)
+mat_bed_frame = make_sickbed_wood('M_QN02e_BedWood', stain=qn_oldwood.BED_FRAME, burnished=False)
+mat_bed_panel = make_sickbed_wood('M_QN02e_BedPanel', stain=qn_oldwood.BED_PANEL, burnished=False)
+mat_table_top = make_sickbed_wood('M_QN02e_TableTop', stain=qn_oldwood.BED_TABLE, burnished=True)
 mat_straw = make_straw_mat_material('M_QN02e_StrawMat')
 mat_basin = make_basin_material('M_QN02e_BasinCeramic')
 mat_water = make_water_material('M_QN02e_CleanHotWater')
@@ -925,6 +929,7 @@ bed_dims = [round(max(p[i] for p in bed_pts) - min(p[i] for p in bed_pts), 4) fo
 print('CHECK QN02e:', json.dumps(dict(total_dims=dims, min=bmin, max=bmax, bed_dims=bed_dims), ensure_ascii=False))
 
 scene.render.engine = 'CYCLES'
+qn_gpu.use_gpu(scene)
 scene.cycles.samples = 64
 scene.cycles.use_denoising = True
 scene.view_settings.view_transform = 'AgX'

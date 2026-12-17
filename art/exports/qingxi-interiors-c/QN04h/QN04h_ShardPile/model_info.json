@@ -1,0 +1,97 @@
+{
+  "asset": "QN04h_ShardPile",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "碎陶片堆",
+  "note": "0.75 x 0.65 x 0.09 m。一堆破陶：底下一層紅褐陶土碎屑的低矮土堆，邊緣參差；褐、青、黑三種釉的弧形碎片四十片各自斜躺在上面或下面的碎片上，土堆邊上還散著十幾片濺出來的小碎片，最上面一只缺了大半邊的碗；破口露紅褐胎。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    0.5394,
+    0.4745,
+    0.1603
+  ],
+  "bounds_min_m": [
+    -0.2535,
+    -0.2571,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.2859,
+    0.2174,
+    0.1603
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 7440,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 3719,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1115,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 7440,
+    "LOD1": 3719,
+    "LOD2": 1115
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN04h_ShardPile"
+  ],
+  "textures": [
+    "QN04h_ShardPile_Albedo.png",
+    "QN04h_ShardPile_MaskURP.png",
+    "QN04h_ShardPile_Normal.png",
+    "QN04h_ShardPile_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN04h_ShardPile_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN04h_ShardPile_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN04h_ShardPile_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN04h_ShardPile_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN04h_ShardPile.glb",
+  "fbx": "QN04h_ShardPile.fbx",
+  "blend": "QN04h_ShardPile.blend",
+  "reference": "art/references/QN04h/prompt.txt (broken-three-view-cand-1.png)",
+  "collision_note": "a small piece on a table or shelf, never in the way",
+  "origin_x_centre_m": 0.0162,
+  "origin_note": "origin under the pile's middle; the shards fall where they fall, so x is not the bounds centre"
+}

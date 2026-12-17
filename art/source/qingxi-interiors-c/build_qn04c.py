@@ -258,9 +258,9 @@ def build_lamp_b():
     return root, parts, [], {'name_zh': '陶油燈 B（矮盞帶把）', 'note': '矮燈盞，一側捏出燈嘴、另一側一個小把，一根燈芯。'}
 
 
-def build_pot(key, glaze_key, seed, wall, neck, h, lidded, zh, note):
+def build_pot(key, glaze_key, seed, wall, neck, h, lidded, zh, note, flow=None):
     root = F.make_empty(f'QN04c_Pot_{key}_Root')
-    mat = glaze(f'M_QN04c_Pot_{key}_Glaze', glaze_key, seed)
+    mat = glaze(f'M_QN04c_Pot_{key}_Glaze', glaze_key, seed, flow=flow)
     if lidded:
         body, lid = thrown_pot(f'Pot_{key}', root, mat, wall, neck, h,
                                [(1.10, 3), (1.04, 6), (0.62, 9), (0.34, 11), (0.26, 16), (0.30, 19), (0.22, 21), (0, 21)],
@@ -287,9 +287,49 @@ def build_pot_c():
                      '小罐 C（黑釉）', '高約 0.13 m，黑釉小罐，肩上釉薄透褐。')
 
 
+# r3 (12-16, review: "the glaze repeats close up"): a second firing of the six pieces the shelves repeat most. Same
+# shapes (same three-view), a different glaze seed, mid tone and pour: where the pour starts, how far it runs and how
+# dark it is all move, so two neighbours on a board never carry the same runs. The layout alternates the two.
+def build_pot_a2():
+    return build_pot('A2', 'green', 161.7, [(42, 0), (55, 20), (68, 70), (62, 120), (46, 150), (42, 158)], 0, 0, False,
+                     '小罐 A2（青釉，另一窯）', '同小罐 A 的器形；釉色略深，肩上一道淡青垂流從 0.13 m 流到 0.07 m。',
+                     flow=((0.13, 0.17, 0.10), 0.13, 0.07, 0.158))
+
+
+def build_pot_b2():
+    return build_pot('B2', 'soy', 173.9, [(40, 6), (50, 14), (62, 50), (60, 100), (48, 128), (36, 136)], 30, 142, True,
+                     '小罐 B2（醬褐釉、帶蓋，另一窯）', '同小罐 B 的器形；肩上淡褐垂流從 0.12 m 流到 0.05 m，比 B 長。',
+                     flow=((0.21, 0.15, 0.08), 0.12, 0.05, 0.136))
+
+
+def build_pot_c2():
+    return build_pot('C2', 'black', 187.3, [(38, 0), (52, 24), (58, 64), (50, 100), (36, 118), (33, 124)], 0, 0, False,
+                     '小罐 C2（黑釉，另一窯）', '同小罐 C 的器形；口沿下一圈褐色釉薄處，從 0.11 m 只流到 0.08 m。',
+                     flow=((0.09, 0.05, 0.022), 0.11, 0.08, 0.124))
+
+
+def build_stack_b2():
+    root, parts = stack('Stack_B2', 'B', 'brown', 143.9, 5, 205, 34, 92, 4.5, True)
+    return root, parts, [], {'name_zh': '一疊褐釉盤（另一窯，五只）', 'note': '同 Stack_B 的盤形，五只，另一個釉種子：露胎點和釉色深淺都換了位置。'}
+
+
+def build_stack_c2():
+    root, parts = stack('Stack_C2', 'C', 'black', 157.1, 7, 180, 30, 80, 4.2, True)
+    return root, parts, [], {'name_zh': '一疊黑釉盤（另一窯，七只）', 'note': '同 Stack_C 的盤形，七只，另一個釉種子。'}
+
+
+def build_jar_b2():
+    root, parts = jar('Jar_B2', 'black', 133.3, [(100, 6), (125, 25), (160, 140), (165, 230), (140, 320), (100, 360), (80, 372)], 74, 380,
+                      [(1.10, 4), (1.04, 8), (0.60, 12), (0.34, 15), (0.28, 22), (0.34, 26), (0.26, 30), (0, 30)],
+                      flow=((0.11, 0.06, 0.028), 0.30, 0.13, 0.37))
+    return root, parts, [], {'name_zh': '甕 B2（黑釉，另一窯）', 'note': '同甕 B 的器形；褐色釉薄處從肩下 0.30 m 一直流到 0.13 m，比 B 長一倍。', 'collision': True}
+
+
 ITEMS = {'Vat_A': build_vat_a, 'Vat_B': build_vat_b, 'Jar_A': build_jar_a, 'Jar_B': build_jar_b, 'Jar_C': build_jar_c,
          'Stack_A': build_stack_a, 'Stack_B': build_stack_b, 'Stack_C': build_stack_c, 'Lamp_A': build_lamp_a,
-         'Lamp_B': build_lamp_b, 'Pot_A': build_pot_a, 'Pot_B': build_pot_b, 'Pot_C': build_pot_c}
+         'Lamp_B': build_lamp_b, 'Pot_A': build_pot_a, 'Pot_B': build_pot_b, 'Pot_C': build_pot_c,
+         'Pot_A2': build_pot_a2, 'Pot_B2': build_pot_b2, 'Pot_C2': build_pot_c2, 'Stack_B2': build_stack_b2,
+         'Stack_C2': build_stack_c2, 'Jar_B2': build_jar_b2}
 
 
 def build(item):

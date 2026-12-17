@@ -6,13 +6,15 @@
    - 三輪打磨對照圖 v1 -> v2 -> v3 + 參考圖（QN02c_polish_v1_v2_v3.png）
 
 用法：
-  $env:CUDA_VISIBLE_DEVICES = "-1"
   blender -b --factory-startup -P art/source/qingxi-interiors-c/build_qn02c_verify.py
 """
 from pathlib import Path
 import math
 import json
 import bpy
+import os as _qos, sys as _qsys
+_qsys.path.insert(0, _qos.path.dirname(_qos.path.abspath(__file__)))
+import qn_gpu   # 12-15：Cycles 用顯示卡
 import numpy as np
 from mathutils import Vector
 
@@ -105,7 +107,7 @@ def setup_render_scene(glb_straight, glb_return, show_mode='LOD0_ALL'):
     bpy.context.object.data.materials.append(simple('G', (0.22, 0.19, 0.14)))
 
     sc.render.engine = 'CYCLES'
-    sc.cycles.device = 'CPU'
+    qn_gpu.use_gpu(sc)
     sc.cycles.samples = 64
     sc.cycles.use_denoising = True
     sc.view_settings.view_transform = 'AgX'

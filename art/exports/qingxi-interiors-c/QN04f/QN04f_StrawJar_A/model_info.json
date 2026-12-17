@@ -1,0 +1,96 @@
+{
+  "asset": "QN04f_StrawJar_A",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "QN04f_StrawJar_A_Detail_Parts_LOD0"
+  ],
+  "name_zh": "草繩網兜的褐釉甕",
+  "note": "0.38 x 0.38 x 0.62 m。褐釉甕外面套一張草繩菱形網（五圈結、每圈八個），頸上一圈繩、口上一道提繩，網下塞幾根稻草；準備讓人挑走。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    0.4324,
+    0.4339,
+    0.592
+  ],
+  "bounds_min_m": [
+    -0.2154,
+    -0.2223,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.217,
+    0.2116,
+    0.592
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 42276,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 21138,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 6335,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 42276,
+    "LOD1": 21138,
+    "LOD2": 6335
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN04f_StrawJar_A"
+  ],
+  "textures": [
+    "QN04f_StrawJar_A_Albedo.png",
+    "QN04f_StrawJar_A_MaskURP.png",
+    "QN04f_StrawJar_A_Normal.png",
+    "QN04f_StrawJar_A_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN04f_StrawJar_A_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN04f_StrawJar_A_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN04f_StrawJar_A_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN04f_StrawJar_A_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN04f_StrawJar_A_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN04f_StrawJar_A.glb",
+  "fbx": "QN04f_StrawJar_A.fbx",
+  "blend": "QN04f_StrawJar_A.blend",
+  "reference": "art/references/QN04f/prompt.txt (strawjars-three-view-cand-1.png)"
+}

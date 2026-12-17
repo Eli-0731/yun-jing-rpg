@@ -1,0 +1,95 @@
+{
+  "asset": "QN03f_Tube",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "竹茶筒（木塞）",
+  "note": "0.09 x 0.09 x 0.34 m。一節粗竹，底下留竹節當底，上端近口處一個竹節環；車木木塞；腰上纏三圈深色藤。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    0.0863,
+    0.0861,
+    0.3421
+  ],
+  "bounds_min_m": [
+    -0.0431,
+    -0.0431,
+    -0.0001
+  ],
+  "bounds_max_m": [
+    0.0432,
+    0.043,
+    0.342
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 1848,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 923,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 276,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 1848,
+    "LOD1": 923,
+    "LOD2": 276
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN03f_Tube"
+  ],
+  "textures": [
+    "QN03f_Tube_Albedo.png",
+    "QN03f_Tube_MaskURP.png",
+    "QN03f_Tube_Normal.png",
+    "QN03f_Tube_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN03f_Tube_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN03f_Tube_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN03f_Tube_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN03f_Tube_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN03f_Tube.glb",
+  "fbx": "QN03f_Tube.fbx",
+  "blend": "QN03f_Tube.blend",
+  "reference": "art/references/QN03f/prompt.txt (canisters-three-view-cand-1.png)",
+  "collision_note": "a small piece on a table or shelf, never in the way"
+}

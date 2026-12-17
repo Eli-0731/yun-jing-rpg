@@ -8,6 +8,9 @@ import math
 import bpy
 import bmesh
 from mathutils import Vector, Matrix, Euler, noise
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+import qn_oldwood   # r3：家具舊木灰褐底色
 
 ROOT = Path(__file__).resolve().parents[3]
 WOOD060_DIR = Path(__import__('os').environ.get('YC_PHOTO_TEX') or ROOT.parent / 'tooling' / 'textures') / 'Wood060'   # ambientCG CC0, kept outside the repo
@@ -124,17 +127,8 @@ def create_cabinet_wood_material(name='M_QN02b_Wood_Proc'):
     att_grime = N.new('ShaderNodeAttribute')
     att_grime.attribute_name = 'grime'
 
-    # 1. 基色：深暖褐老藥櫃擦色（對照 pharmacy-02.png 與 wood.jpg，深沉老木底色凸顯手磨淺邊）
-    base = _mix_rgb(N, L, 1.0, imgs['Color'], (0.245, 0.17, 0.12), mode='MULTIPLY')   # 12-08: a little darker, less orange (closer to the scene image)
-
-    # 每塊抽屜/木板各自明暗與微色相偏移（避免 56 格像複製貼上）
-    tv_tint = _ramp(N, L, att_tv.outputs['Fac'], [
-        (0.0, (0.65, 0.58, 0.50)),
-        (0.35, (0.92, 0.87, 0.80)),
-        (0.68, (1.14, 1.06, 0.96)),
-        (1.0, (1.36, 1.24, 1.08)),
-    ])
-    col = _mix_rgb(N, L, 0.90, base, tv_tint, mode='MULTIPLY')
+    # 1. 基色：深灰褐老藥櫃擦色（r4c：適度對比凸顯木紋纖維，去橘紅保留沉穩老木感）
+    col = qn_oldwood.grey_photo(N, L, imgs['Color'], qn_oldwood.CABINET, contrast=1.25)
 
     # 2. 大中尺度木料自然斑駁 + 細裂紋（沿 WoodGrain UV 方向拉長，呼應 wood.jpg 的深淺條紋與節理）
     macro_streak = _noise(N, L, uv_wood.outputs['UV'], scale=2.2, detail=5.0, rough=0.60, stretch=(0.8, 7.5, 1.0))
@@ -148,23 +142,34 @@ def create_cabinet_wood_material(name='M_QN02b_Wood_Proc'):
     col = _mix_rgb(N, L, 0.82, col, mottle_tint, mode='MULTIPLY')
 
     # 細裂紋（順木紋 UV 的 U 軸拉長）
-    crack_n = _noise(N, L, uv_wood.outputs['UV'], scale=7.5, detail=8.0, rough=0.72, stretch=(1.0, 28.0, 1.0))
+    crack_n = _noise(N, L, uv_wood.outputs['UV'], scale=6.0, detail=8.0, rough=0.70, stretch=(0.9, 32.0, 1.0))
     crack_mask = _ramp(N, L, crack_n, [
-        (0.27, (0.30, 0.26, 0.22)),
+        (0.26, (0.26, 0.22, 0.19)),
         (0.37, (1.0, 1.0, 1.0)),
     ])
     col = _mix_rgb(N, L, 0.88, col, crack_mask, mode='MULTIPLY')
 
-    # 3. 磨損與邊角露淺木（wear 屬性 × 有機斑駁雜訊 + Pointiness 微邊緣）
-    wear_n = _noise(N, L, obj_pos, scale=10.5, detail=7.0, rough=0.68)
+    # 3. 磨損與邊角露淺木（wear 屬性 × 低頻斑駁雜訊 + Pointiness 微邊緣；降頻避免軟木板碎點）
+    wear_n = _noise(N, L, obj_pos, scale=4.2, detail=4.0, rough=0.55)
     wear_patch = _map_range(N, L, wear_n, 0.24, 0.70, 0.28, 1.0)
-    wear_comb = _math(N, L, 'MULTIPLY', att_wear.outputs['Fac'], wear_patch, clamp=True)
+    # r3c：wear 是頂點屬性，抽屜面只有四角幾個頂點，角上的 0.45–1.0 會內插成整面都磨亮，蓋掉底色。
+    # 只取 0.55 以上的部分（稜邊、拉環周圍才剩下來），中間的大面回到深色底
+    wear_hi = _map_range(N, L, att_wear.outputs['Fac'], 0.55, 1.0, 0.0, 1.0)
+    wear_comb = _math(N, L, 'MULTIPLY', wear_hi, wear_patch, clamp=True)
     pt_edge = _map_range(N, L, geom.outputs['Pointiness'], 0.504, 0.555, 0.0, 0.55)
     wear_total = _math(N, L, 'MAXIMUM', wear_comb, pt_edge, clamp=True)
 
-    # 磨亮後的裸露暖琥珀舊木（對照 pharmacy-02.png 抽屜邊緣、立柱稜線與拉環下方敲擊磨痕）
-    worn_wood = _mix_rgb(N, L, 1.0, imgs['Color'], (1.12, 0.80, 0.48), mode='MULTIPLY')
-    col = _mix_rgb(N, L, _math(N, L, 'MULTIPLY', wear_total, 0.88, clamp=True), col, worn_wood, mode='MIX')
+    # 磨亮後的裸露灰褐舊木（適度保留底木紋與抽屜邊緣手磨溫潤感）
+    worn_wood = qn_oldwood.grey_photo(N, L, imgs['Color'], qn_oldwood.CABINET_WORN, contrast=1.15)
+    col = _mix_rgb(N, L, _math(N, L, 'MULTIPLY', wear_total, 0.55, clamp=True), col, worn_wood, mode='MIX')
+
+    # 每塊抽屜/木板各自深淺與冷暖偏移（放在磨損混合後，避免 56 格抽屜差異被磨亮色蓋平）
+    tv_tint = _ramp(N, L, att_tv.outputs['Fac'], [
+        (0.0, (0.76, 0.78, 0.82)),
+        (0.5, (1.00, 1.00, 1.00)),
+        (1.0, (1.24, 1.14, 1.02)),
+    ])
+    col = _mix_rgb(N, L, 0.85, col, tv_tint, mode='MULTIPLY')
 
     # 4. 凹處與隙縫積灰變暗（Pointiness 凹角 + 幾何 grime 屬性）
     pt_cav = _map_range(N, L, geom.outputs['Pointiness'], 0.44, 0.50, 0.38, 1.0)
@@ -177,22 +182,33 @@ def create_cabinet_wood_material(name='M_QN02b_Wood_Proc'):
     # 底部近地腳、深槽與拉環座背微積灰/油垢
     grime_n = _noise(N, L, obj_pos, scale=9.5, detail=6.0, rough=0.65)
     grime_amt = _math(N, L, 'MULTIPLY', att_grime.outputs['Fac'], _map_range(N, L, grime_n, 0.22, 0.78, 0.52, 1.0), clamp=True)
-    col = _mix_rgb(N, L, _math(N, L, 'MULTIPLY', grime_amt, 0.72, clamp=True), col, (0.032, 0.024, 0.017), mode='MIX')
+    # r3c：積灰色原本寫死 (0.032, 0.024, 0.017)，底色調深後反而比木頭亮，積灰處變成淺斑；改成底色的 0.45 倍
+    grime_col = tuple(c * 0.45 for c in qn_oldwood.CABINET)
+    col = _mix_rgb(N, L, _math(N, L, 'MULTIPLY', grime_amt, 0.72, clamp=True), col, grime_col, mode='MIX')
+
+    # 世界座標 0–30 cm 拖地水痕與踢腳發黑
+    sep_z = N.new('ShaderNodeSeparateXYZ')
+    L.new(geom.outputs['Position'], sep_z.inputs['Vector'])
+    z_band = _map_range(N, L, sep_z.outputs['Z'], 0.06, 0.32, 1.0, 0.0)
+    z_nz = _map_range(N, L, _noise(N, L, obj_pos, scale=3.5, detail=4.0, rough=0.55), 0.25, 0.75, 0.55, 1.0)
+    z_grime = _math(N, L, 'MULTIPLY', z_band, z_nz, clamp=True)
+    col = _mix_rgb(N, L, _math(N, L, 'MULTIPLY', z_grime, 0.72, clamp=True), col, (0.005, 0.004, 0.003), mode='MIX')
 
     L.new(col, B.inputs['Base Color'])
 
-    # 5. 粗糙度：掃描基礎 + 手磨處變滑（~0.30）+ 積灰處變澀（~0.86）
+    # 5. 粗糙度：掃描基礎 + 手磨處變滑（~0.30）+ 積灰與近地水痕處變澀（<=0.95）
     r_scan = _map_range(N, L, imgs['Roughness'], 0.0, 1.0, 0.40, 0.78)
     r_worn = _math(N, L, 'SUBTRACT', r_scan, _math(N, L, 'MULTIPLY', wear_total, 0.24))
     r_final = _math(N, L, 'ADD', r_worn, _math(N, L, 'MULTIPLY', grime_amt, 0.18), clamp=True)
     r_clamped = _map_range(N, L, r_final, 0.0, 1.0, 0.28, 0.88)
-    L.new(r_clamped, B.inputs['Roughness'])
+    r_with_z = _math(N, L, 'MINIMUM', _math(N, L, 'ADD', r_clamped, _math(N, L, 'MULTIPLY', z_grime, 0.12), clamp=True), 0.95, clamp=True)
+    L.new(r_with_z, B.inputs['Roughness'])
     B.inputs['Specular IOR Level'].default_value = 0.38
 
-    # 6. 法線：Wood060 OpenGL 法線 + 柔和順紋裂縫凹凸（避免烘焙時高頻雜點顆粒化）
+    # 6. 法線：Wood060 OpenGL 法線 + 柔和順紋裂縫凹凸（降法線強度去除高頻碎點）
     nm = N.new('ShaderNodeNormalMap')
     nm.uv_map = 'WoodGrain'
-    nm.inputs['Strength'].default_value = 0.48
+    nm.inputs['Strength'].default_value = 0.34
     L.new(imgs['NormalGL'], nm.inputs['Color'])
 
     bmp = N.new('ShaderNodeBump')

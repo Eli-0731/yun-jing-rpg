@@ -1,0 +1,95 @@
+{
+  "asset": "QN03j_BlindRoll",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "捲起的竹簾（藍布包邊、麻繩吊）",
+  "note": "1.84 x 0.13 x 0.47 m。細竹篾橫條用麻線編，捲成直徑約 12 公分的捲（兩端看得到一圈圈的捲紋），上面留 24 公分平垂；上緣褪色藍布包邊；兩條麻繩從鐵鉤下來繞過捲底吊著；幾根斷篾從捲的兩端翹出來。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom centre of the roll at z=0; the two hooks on top (z = 0.43 m) go under a beam or a lintel",
+  "dimensions_m": [
+    1.9102,
+    0.1667,
+    0.4695
+  ],
+  "bounds_min_m": [
+    -0.9647,
+    -0.0873,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.9455,
+    0.0794,
+    0.4695
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 12636,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 6318,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1888,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 12636,
+    "LOD1": 6318,
+    "LOD2": 1888
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN03j_BlindRoll"
+  ],
+  "textures": [
+    "QN03j_BlindRoll_Albedo.png",
+    "QN03j_BlindRoll_MaskURP.png",
+    "QN03j_BlindRoll_Normal.png",
+    "QN03j_BlindRoll_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN03j_BlindRoll_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN03j_BlindRoll_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN03j_BlindRoll_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN03j_BlindRoll_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN03j_BlindRoll.glb",
+  "fbx": "QN03j_BlindRoll.fbx",
+  "blend": "QN03j_BlindRoll.blend",
+  "reference": "art/references/QN03j/prompt.txt (blindroll-three-view-cand-2.png)",
+  "collision_note": "a small piece on a table or shelf, never in the way"
+}

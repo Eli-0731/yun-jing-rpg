@@ -135,7 +135,14 @@ def make_sickbed_wood(name, stain=(0.30, 0.21, 0.145), burnished=False):
     fine_grain = _nz(N, L, 1.0, detail=9, rough=0.68, stretch=(3.0, 44.0, 1.0), vec=uv_vec)
     macro_var = _nz(N, L, 1.4, detail=4, rough=0.58)
 
-    c = _mix(N, L, 1.0, t_col.outputs['Color'], stain, 'MULTIPLY')
+    # Wood060 carries the fibre, while the old shop stain sets the colour.
+    from qn_oldwood import grey_photo
+    worn = 'Top' in name or 'Bench' in name or 'Stair' in name
+    tea = 'QN03b' in name
+    base = (.046, .020, .0088) if tea else (.039, .023, .012)
+    if 'PlankWood' in name: base = (.040, .030, .020)
+    grade = (stain[0]/.56)**.72 * (1.14 if worn else .85)
+    c = grey_photo(N,L,t_col.outputs['Color'],tuple(v*grade for v in base),contrast=1.23)
     c = _mix(N, L, 1.0, c, tv_tint, 'MULTIPLY')
     c = _mix(N, L, 0.58, c, _ramp(N, L, macro_var, [
         (0.28, (0.80, 0.77, 0.73)), (0.52, (1.0, 1.0, 1.0)), (0.76, (1.16, 1.12, 1.05))
@@ -161,13 +168,13 @@ def make_sickbed_wood(name, stain=(0.30, 0.21, 0.145), burnished=False):
     L.new(geo.outputs['Position'], pos_z.inputs['Vector'])
     floor_dust = _mth(N, L, 'SUBTRACT', 1.0, _mask(N, L, pos_z.outputs['Z'], 0.005, 0.13))
     dust_nz = _mth(N, L, 'MULTIPLY', floor_dust, _mask(N, L, macro_var, 0.30, 0.72))
-    c = _mix(N, L, _mth(N, L, 'MULTIPLY', dust_nz, 0.38), c, (0.26, 0.22, 0.175))
+    c = _mix(N, L, _mth(N, L, 'MULTIPLY', dust_nz, 0.54), c, (0.026, 0.016, 0.009))
 
     # 床緣與矮几面手摸磨亮（wear 屬性）
     attr_wear = N.new('ShaderNodeAttribute')
     attr_wear.attribute_name = 'wear'
     wf = attr_wear.outputs['Fac']
-    c = _mix(N, L, _mth(N, L, 'MULTIPLY', wf, 0.40), c, _mix(N, L, 1.0, c, (1.22, 1.14, 1.04), 'MULTIPLY'))
+    c = _mix(N, L, _mth(N, L, 'MULTIPLY', wf, 0.73), c, _mix(N, L, 1.0, c, (1.55, 1.46, 1.28), 'MULTIPLY'))
 
     r_base = N.new('ShaderNodeMapRange')
     r_base.inputs['To Min'].default_value = 0.48 if burnished else 0.60

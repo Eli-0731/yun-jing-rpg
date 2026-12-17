@@ -13,6 +13,7 @@ import json
 import math
 import bpy
 from mathutils import Vector, Matrix
+from mathutils.bvhtree import BVHTree
 
 ROOT = Path(__file__).resolve().parents[3]
 EXP = ROOT / 'art/exports/qingxi-interiors-c'
@@ -47,16 +48,24 @@ def footprint(asset, x, y, rot):
     return [min(p[0] for p in pts), min(p[1] for p in pts), max(p[0] for p in pts), max(p[1] for p in pts)]
 
 
-def _load(asset, i, root, sc):
-    d = files(asset)
-    blend = next(d.glob(f'{asset}*.blend'))
-    with bpy.data.libraries.load(str(blend), link=False) as (src, dst):
-        dst.objects = [n for n in src.objects if n.endswith('_LOD0')]
+def _load(asset, i, root, sc, cache):
+    # A full shop repeats many of the same vessels. Reuse their meshes
+    # and texture datablocks, while retaining separate transforms.
+    if asset in cache:
+        pieces = [ob.copy() for ob in cache[asset]]
+    else:
+        blend = next(files(asset).glob(f'{asset}*.blend'))
+        with bpy.data.libraries.load(str(blend), link=False) as (src, dst):
+            dst.objects = [n for n in src.objects if n.endswith('_LOD0')]
+        pieces = [ob for ob in dst.objects if ob is not None]
+        if not pieces:
+            raise ValueError(f'No LOD0 geometry in {blend}')
+        cache[asset] = pieces
     holder = bpy.data.objects.new(f'{asset}_{i:02d}', None)
     sc.collection.objects.link(holder)
     holder.parent = root
     objs = []
-    for o in dst.objects:
+    for o in pieces:
         if o is None:
             continue
         sc.collection.objects.link(o)
@@ -66,6 +75,37 @@ def _load(asset, i, root, sc):
     return holder, objs
 
 
+def _settle(holder, pieces, support, trees):
+    """A centre ray can land in a weave gap or below a bowed board's high point.
+    Fit the actual foot against its support, to within a tenth of a millimetre.
+    """
+    def surface(o, matrix):
+        return BVHTree.FromPolygons([matrix @ v.co for v in o.data.vertices],
+                                    [p.vertices[:] for p in o.data.polygons])
+    if support not in trees:
+        trees[support] = surface(support, support.matrix_world)
+    base = trees[support]
+    mat = holder.matrix_basis
+    world = [(ob, mat @ ob.matrix_basis) for ob in pieces]
+
+    def overlaps(dz):
+        lift = Matrix.Translation((0, 0, dz))
+        return any(base.overlap(surface(ob, lift @ m)) for ob, m in world)
+
+    if not overlaps(0):
+        return
+    low, high = 0.0, .008
+    if overlaps(high):
+        raise ValueError(f'Check placement of {holder.name} on {support.name} at {tuple(round(v, 3) for v in holder.location)}')
+    while high - low > .0001:
+        mid = (low + high) * .5
+        if overlaps(mid):
+            low = mid
+        else:
+            high = mid
+    holder.location.z = round(holder.location.z + high + .0002, 4)
+
+
 def build(room, lights, walk_fn, out_dir, extra=None):
     """Assemble, resolve the drops, check the walkways (walk_fn(fps) -> dict of named rects), write layout + blend."""
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -73,23 +113,29 @@ def build(room, lights, walk_fn, out_dir, extra=None):
     sc = bpy.context.scene
     root = bpy.data.objects.new(room.id, None)
     sc.collection.objects.link(root)
+    cache, trees = {}, {}
     for i, p in enumerate(room.P):
         a, x, y, z, r, z_from = p
-        holder, objs = _load(a, i, root, sc)
-        holder.rotation_euler = (0, 0, math.radians(r))
         if z_from is not None:
+            # Cast before linking the next vessel; a hidden copy must not
+            # become its own support.
             bpy.context.view_layer.update()
             dg = bpy.context.evaluated_depsgraph_get()
-            for o in objs:   # keep the falling piece out of its own ray
-                o.hide_set(True)
             hit, loc, _n, _i, ob, _m = sc.ray_cast(dg, Vector((x, y, z_from)), Vector((0, 0, -1)))
-            for o in objs:
-                o.hide_set(False)
+            if not hit or loc.z < .03:
+                raise ValueError(f'{a} has no support at {x},{y}')
+            if a.startswith('QN04c_') and not ob.name.startswith(('QN04b_Shelf', 'QN04c_Stack')):   # r3: a pot may stand on a plate stack
+                raise ValueError(f'{a} missed shelf at {x},{y}: {ob.name}')
             mi = model_info(a)
             z = round((loc.z if hit else 0.0) - mi['bounds_min_m'][2] + 0.0004, 4)   # 0.4 mm proud: resting, not sunk
             p[3] = z
             p.append(ob.name if hit else None)
+        holder, objs = _load(a,i,root,sc,cache)
+        holder.rotation_euler = (0,0,math.radians(r))
         holder.location = (x, y, z)
+        if z_from is not None:
+            _settle(holder, objs, ob, trees)
+            p[3] = round(holder.location.z, 4)
     for k, v in lights.items():
         e = bpy.data.objects.new(k, None)
         e.empty_display_type = 'SPHERE'
@@ -100,7 +146,7 @@ def build(room, lights, walk_fn, out_dir, extra=None):
     bpy.ops.wm.save_as_mainfile(filepath=str(out_dir / f'{room.id}.blend'))
 
     shell = ('QN01_', 'QN03a_PlankBay', 'QN04a_UpperFloor')   # the room itself, not furniture in the way (the stair is)
-    floor_items = [p for p in room.P if not p[0].startswith(shell) and p[3] < 0.5 and p[5] is None]
+    floor_items = [p for p in room.P if not p[0].startswith(shell) and not p[0].endswith('_FloorGrit') and p[3] < 0.5 and p[5] is None]
     fps = {f'{a}@{x},{y}': footprint(a, x, y, r) for a, x, y, z, r, *_ in floor_items}
     walk = walk_fn(fps)
     for v in walk.values():

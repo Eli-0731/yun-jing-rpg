@@ -1,0 +1,97 @@
+{
+  "asset": "QN03g_PegRail",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "牆上木釘排（蓑衣、斗笠、茶簍、麻繩、布袋）",
+  "note": "1.60 x 0.30 x 1.12 m (hanging 0.67-1.78 m above the floor)。1.6 m 木橫條兩根大鐵釘釘在牆上，五根斜上的木釘；由左到右掛：棕櫚蓑衣（四層披片）、竹編斗笠（下巴繩掛在釘上）、深竹茶簍（麻繩背帶）、一捆麻繩、一個綁口的舊布袋。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom of the lowest hanging thing (the cape hem) at z=0, under the rail centre; the rail is 0.90 m above it, its back on y = 0 against the wall (in the tea house the origin is 0.80 m above the floor)",
+  "dimensions_m": [
+    1.8325,
+    0.3027,
+    1.0428
+  ],
+  "bounds_min_m": [
+    -1.0068,
+    -0.3028,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.8257,
+    -0.0001,
+    1.0428
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 23712,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 11855,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 3552,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 23712,
+    "LOD1": 11855,
+    "LOD2": 3552
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN03g_PegRail"
+  ],
+  "textures": [
+    "QN03g_PegRail_Albedo.png",
+    "QN03g_PegRail_MaskURP.png",
+    "QN03g_PegRail_Normal.png",
+    "QN03g_PegRail_ORM.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_resolution_px": {
+    "QN03g_PegRail_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN03g_PegRail_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN03g_PegRail_ORM.png": [
+      2048,
+      2048
+    ],
+    "QN03g_PegRail_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN03g_PegRail.glb",
+  "fbx": "QN03g_PegRail.fbx",
+  "blend": "QN03g_PegRail.blend",
+  "reference": "art/references/QN03g/prompt.txt (wallhang-three-view-cand-1.png)",
+  "collision_note": "a small piece on a table or shelf, never in the way",
+  "origin_x_centre_m": -0.0905,
+  "origin_note": "origin under the rail centre; the coir cape on the first peg hangs a little past the rail end at -X"
+}

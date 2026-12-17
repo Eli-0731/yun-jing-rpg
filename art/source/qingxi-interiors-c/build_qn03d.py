@@ -140,7 +140,7 @@ def log_end_mat(name='M_QN03d_LogEnd'):
     m = bpy.data.materials.new(name)
     N, L, B = F._nodes(m)
     te = S.pbr(N, L, 'TreeEnd002', S.uv_vec(N, L, 'GrainUV'))
-    c = S.huesat(N, L, te['Color'], sat=0.78, val=0.82)
+    c = S.huesat(N, L, te['Color'], sat=0.78, val=0.48)
     c = F._mix(N, L, 1.0, c, (0.92, 0.88, 0.82), 'MULTIPLY')
     L.new(c, B.inputs['Base Color'])
     L.new(F._mth(N, L, 'ADD', 0.62, F._mth(N, L, 'MULTIPLY', S.to_fac(N, L, te['Roughness']), 0.3)), B.inputs['Roughness'])
@@ -443,10 +443,20 @@ def build_firewood(root, m_split, m_bark, m_rope, base=(-0.88, -0.10)):
     bpy.context.view_layer.update()
     P = [o.matrix_world @ v.co for o in parts for v in o.data.vertices]
     x0, x1, z1 = min(p.x for p in P), max(p.x for p in P), max(p.z for p in P)
-    hw, hh, tb = (x1 - x0) / 2 - 0.004, z1 / 2 - 0.004, 0.0045   # pulled tight: the cord sinks 4 mm into the bark
-    for yy in (-0.13, 0.13):
-        parts.append(qb.loop_around(f'Tie_{yy:+.2f}', root, m_rope, hw, hh, ((x0 + x1) / 2, base[1] + yy, hh + 2 * tb + 0.0002),
-                                    axis='Y', tube=tb, turns=2, pitch=0.010, round_r=0.045, seed=int(abs(yy) * 100)))
+    # Pull the two hemp ties over the actual outline of the split logs.
+    from mathutils.geometry import convex_hull_2d
+    tb = .0045
+    for yy in (-.13,.13):
+        cross = [Vector((p.x,p.z)) for p in P if abs(p.y-base[1]-yy)<.048]
+        hull = [cross[i] for i in convex_hull_2d(cross)]
+        profile = []
+        for i,corner in enumerate(hull):
+            # Ease each turn and keep the loop clear of the ground plane.
+            for pt in (corner.lerp(hull[i-1],.14),corner.lerp(hull[(i+1)%len(hull)],.14)):
+                if not profile or math.hypot(pt.x-profile[-1][0],pt.y-profile[-1][1])>.005:
+                    profile.append((pt.x,max(tb+.0004,pt.y)))
+        parts.append(qb.loop_around(f'Tie_{yy:+.2f}',root,m_rope,0,0,(0,base[1]+yy,0),
+                                    axis='Y',tube=tb,turns=2,pitch=.011,profile=profile))
     return parts
 
 
@@ -487,6 +497,12 @@ def build_stove():
         ring = [Vector((px + (r + 0.004) * math.cos(a), py + (r + 0.004) * math.sin(a), H_ + 0.003)) for a in
                 (2 * math.pi * i / 64 for i in range(65))]
         parts.append(tube(f'Rim_{k}', ring, [0.0085] * 65, m_iron, root, sides=10))
+    # Three iron bars on the smaller opening support the 20 cm kettle.
+    px,py,r = POTS[1]
+    for k,off in enumerate((-.056,0.,.056)):
+        span = math.sqrt((r+.010)**2-off**2)
+        parts.append(tube(f'PotRest_{k}',[(px-span,py+off,H_+.015),(px+span,py+off,H_+.015)],
+                          [.006,.006],m_iron,root,sides=10))
     # embers and ash in each firebox (Glow_ = the separate emissive material)
     m_ember = ember_mat()
     rng = random.Random(5)
@@ -510,10 +526,10 @@ def build_stove():
         o = bpy.data.objects.new(f'Glow_Embers_{k}', me); bpy.context.scene.collection.objects.link(o)
         o.data.materials.append(m_ember); o.parent = root
         parts.append(o)
-    m_split = qb.teahouse_wood('M_QN03d_SplitWood', stain=(0.62, 0.48, 0.34), fresh=0.55)
+    m_split = qb.teahouse_wood('M_QN03d_SplitWood', stain=(0.62, 0.48, 0.34), fresh=0.27)
     parts += build_firewood(root, m_split, bark_mat(), qb.rope_mat('M_QN03d_Rope'))
     meta = {'origin_axis': 'origin at the bottom centre of the brick stove; the firewood bundle lies off to -X', 'name_zh': '茶屋燒水的磚灶', 'size': '1.40 x 0.70 x 0.80 m (stove), firewood bundle 0.44 m long beside it',
-            'note': '青灰磚一塊塊砌（順砌、錯半磚），灶面三塊厚木板、一大一小兩個灶口有鐵口圈；正面兩個拱形添柴口，拱圈是楔形立磚，灶膛裡灰燼和炭火；'
+            'note': '青灰磚一塊塊砌（順砌、錯半磚），灶面三塊厚木板、一大一小兩個灶口有鐵口圈，小灶口加三根承壺鐵條；正面兩個拱形添柴口，拱圈是楔形立磚，灶膛裡灰燼和炭火；'
                     '灰泥補塊、添柴口上方和灶面前緣的煙燻、牆腳潮痕做在材質裡。炭火是獨立的發光材質（Embers）。左邊一捆劈柴，草繩綁兩道。',
             'glow_tag': 'Embers', 'glow_strength': 4.0}
     return root, parts, [], meta

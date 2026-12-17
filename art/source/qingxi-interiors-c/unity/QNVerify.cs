@@ -33,13 +33,23 @@ namespace YunJing.Editor
         {
             { "QN02b_Full_Wood", 2048 }, { "QN02b_Full_Hardware", 1024 }, { "QN02b_Half_Wood", 2048 }, { "QN02b_Half_Hardware", 1024 },
             { "QN02c_Straight", 2048 }, { "QN02c_Return", 1024 }, { "QN02e_Sickbed", 2048 },
+            // r3d: the jar shelf is 2.1 m tall; the plaque (1.3 m) is smaller than a person; the tag rod is 2.5 m long but only a 35 mm pole
+            // and paper strips, so its two sheets stay 1024 (about 900 px/m on the tags)
+            { "QN02f_Shelf_Wood", 2048 }, { "QN02f_Shelf_Hardware", 1024 }, { "QN02g_Plaque_Wood", 1024 }, { "QN02g_Plaque_Hardware", 1024 },
+            { "QN02h_TagRod_Wood", 1024 }, { "QN02h_TagRod_Hardware", 1024 },
+            // r4 tea-house dressing: the counter, the tea shelf and the 1.6 m peg rail 2048; the kettles, jars, lantern, blind,
+            // price board, vat, bucket, sieve and gongfu set are smaller than a person (or thin), 1024
+            { "QN03e_TeaShelf", 2048 }, { "QN03l_Counter", 2048 }, { "QN03g_PegRail", 2048 }, { "QN03g_Sieve", 1024 }, { "QN04d_Counter", 2048 },
         };
+        static readonly string[] R4Small = { "QN03f_", "QN03h_", "QN03i_", "QN03j_", "QN03k_", "QN03m_", "QN03n_",
+                                                    "QN04e_", "QN04f_", "QN04g_", "QN04h_", "QN04i_" };
         // batch two: tables and benches 2048 (1024 blurred the tea rings and knife cuts at table distance), the stove,
         // shelves, plank front, stair and upper floor 2048; tea things and pottery 1024; the stove's glowing embers have their
         // own 512 atlas
         static int ExpectedSize(string prefix) =>
             Expected.TryGetValue(prefix, out var e) ? e : prefix.EndsWith("_Embers") ? 512 : prefix.StartsWith("QN01_Window") ? 1024
             : prefix.StartsWith("QN01_") ? 2048 : prefix.StartsWith("QN02d_") || prefix.StartsWith("QN03c_") || prefix.StartsWith("QN04c_") ? 1024
+            : R4Small.Any(r => prefix.StartsWith(r)) ? 1024
             : prefix.StartsWith("QN03") || prefix.StartsWith("QN04") ? 2048 : -1;
 
         [Serializable] class Budget { public int triangles, objects, materials; }
@@ -156,7 +166,9 @@ namespace YunJing.Editor
             var b = Box(Level(go, 0)); var d = info.dimensions_m;
             Check(Mathf.Abs(b.size.x - d[0]) <= .02f && Mathf.Abs(b.size.z - d[1]) <= .02f && Mathf.Abs(b.size.y - d[2]) <= .02f,
                 $"{id}: imported size {b.size.x:0.000} x {b.size.z:0.000} x {b.size.y:0.000} m matches model_info {d[0]} x {d[1]} x {d[2]} within 2 cm");
-            Check(Mathf.Abs(b.min.y) < .005f, $"{id}: lowest point at y = {b.min.y:0.000} (origin on the floor)");
+            // 12-16: compare with model_info's own lowest point - 0 for every piece except a room's half-buried floor grit
+            var z0 = info.bounds_min_m != null && info.bounds_min_m.Length > 2 ? info.bounds_min_m[2] : 0f;
+            Check(Mathf.Abs(b.min.y - z0) < .005f, $"{id}: lowest point at y = {b.min.y:0.000} (model_info {z0:0.000}; origin on the floor)");
             var lv = info.budget_per_lod.All; var tris = Enumerable.Range(0, 3).Select(i => Tris(Level(go, i))).ToArray();
             Check(Enumerable.Range(0, 3).All(i => Mathf.Abs(tris[i] - lv[i].triangles) <= lv[i].triangles * .01f),
                 $"{id}: triangles LOD0/1/2 = {tris[0]} / {tris[1]} / {tris[2]} ({100f * tris[1] / tris[0]:0}% / {100f * tris[2] / tris[0]:0}%), model_info {lv[0].triangles} / {lv[1].triangles} / {lv[2].triangles}");

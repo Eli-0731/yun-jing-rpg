@@ -1,0 +1,94 @@
+{
+  "asset": "QN04h_BrokenJar",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "破甕（側躺）",
+  "note": "0.55 x 0.45 x 0.45 m。55 cm 褐釉甕側躺，肩上破一個大洞看得到裡面，破口是沒上釉的紅褐陶胎；口朝一邊。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    0.5404,
+    0.4464,
+    0.4429
+  ],
+  "bounds_min_m": [
+    -0.2702,
+    -0.2232,
+    -0.0
+  ],
+  "bounds_max_m": [
+    0.2702,
+    0.2232,
+    0.4429
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 30416,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 15208,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 4562,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 30416,
+    "LOD1": 15208,
+    "LOD2": 4562
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN04h_BrokenJar"
+  ],
+  "textures": [
+    "QN04h_BrokenJar_Albedo.png",
+    "QN04h_BrokenJar_MaskURP.png",
+    "QN04h_BrokenJar_Normal.png",
+    "QN04h_BrokenJar_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN04h_BrokenJar_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN04h_BrokenJar_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN04h_BrokenJar_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN04h_BrokenJar_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN04h_BrokenJar_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN04h_BrokenJar.glb",
+  "fbx": "QN04h_BrokenJar.fbx",
+  "blend": "QN04h_BrokenJar.blend",
+  "reference": "art/references/QN04h/prompt.txt (broken-three-view-cand-1.png)"
+}

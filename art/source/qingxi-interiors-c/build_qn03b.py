@@ -35,22 +35,17 @@ def teahouse_wood(name, stain=(0.62, 0.48, 0.34), rings=(), cuts=(), burnished=F
     B = next(n for n in N if n.type == 'BSDF_PRINCIPLED')
     base_link = next(l for l in L if l.to_socket == B.inputs['Base Color'])
     col = base_link.from_socket
-    # round 2: the photo wood reads orange; pull it to a dry grey-brown, grey it more on the big patches (sun, wiping)
-    # and push the grain pores and seams darker (grime), as on the three-view
-    hs = N.new('ShaderNodeHueSaturation')
-    hs.inputs['Saturation'].default_value = 0.74
-    hs.inputs['Value'].default_value = 1.30
-    L.new(col, hs.inputs['Color'])
-    col = F._mix(N, L, 1.0, hs.outputs['Color'], (1.10, 0.98, 0.80), 'MULTIPLY')   # round 4: warmer, ochre not mauve
     big = F._nz(N, L, 2.2, detail=5, rough=0.62)
-    col = F._mix(N, L, F._mth(N, L, 'MULTIPLY', F._mask(N, L, big, 0.55, 0.80), 0.18), col, (0.50, 0.42, 0.33))
+    col = F._mix(N, L, F._mth(N, L, 'MULTIPLY', F._mask(N, L, big, 0.55, 0.80), 0.18), col, (0.125, 0.083, 0.048))
     pores = F._nz(N, L, 1.0, detail=10, rough=0.75, stretch=(4.0, 60.0, 1.0),
                   vec=next(n for n in N if n.type == 'UVMAP').outputs['UV'])
-    col = F._mix(N, L, F._mth(N, L, 'MULTIPLY', F._mask(N, L, pores, 0.60, 0.72), 0.32), col, (0.13, 0.10, 0.08))
+    col = F._mix(N, L, F._mth(N, L, 'MULTIPLY', F._mask(N, L, pores, 0.60, 0.72), 0.64), col, (0.008, 0.004, 0.002))
     if fresh:   # a replaced part in new, unweathered wood: pale yellow, little grime
         # (colour sockets clamp at 1, so brighten with ADD and a mix toward pale new wood, not a >1 multiply)
-        col = F._mix(N, L, fresh, col, (0.20, 0.15, 0.07), 'ADD')
-        col = F._mix(N, L, fresh * 0.45, col, (0.66, 0.52, 0.34))
+        # r3 (12-16): a few years newer, not raw timber - a warmer, lighter brown that keeps the grain and pores
+        # (the r2 mix went near-white cream and read as an untextured part)
+        col = F._mix(N, L, fresh, col, (0.055, 0.036, 0.012), 'ADD')
+        col = F._mix(N, L, fresh * 0.22, col, (0.34, 0.23, 0.12))
     L.remove(base_link)
     if not rings and not cuts:
         L.new(col, B.inputs['Base Color'])
@@ -442,7 +437,7 @@ def rope_mat(name='M_QN03b_Rope'):
     return m
 
 
-def loop_around(name, parent, mat, half_w, half_h, center, axis='X', tube=0.0035, turns=1, pitch=0.0, seed=1, round_r=0.006):
+def loop_around(name, parent, mat, half_w, half_h, center, axis='X', tube=0.0035, turns=1, pitch=0.0, seed=1, round_r=0.006, profile=None):
     """A cord/band wrapped round a rectangular section (half_w across, half_h up), centre on `center`, wrapping about
     `axis` ('X' or 'Y'); turns > 1 makes a helix advancing `pitch` per turn."""
     path = []
@@ -453,6 +448,8 @@ def loop_around(name, parent, mat, half_w, half_h, center, axis='X', tube=0.0035
         for i in range(5):
             a = a0 + (math.pi / 2) * i / 4
             per.append((cx + r * math.cos(a), cz + r * math.sin(a)))
+    if profile is not None:
+        per = profile
     n = len(per)
     seg = 6
     bm = bmesh.new()

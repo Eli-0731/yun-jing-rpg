@@ -13,13 +13,25 @@ import json
 import math
 import sys
 import bpy
+import os as _qos, sys as _qsys
+_qsys.path.insert(0, _qos.path.dirname(_qos.path.abspath(__file__)))
+import qn_gpu   # 12-15：Cycles 用顯示卡
 from mathutils import Vector
 
 SHOTS = {
-    'QN03a_TeaHouse': dict(door=((0.0, -2.75, 1.6), (0.6, 1.6, 1.0), 16), close=((1.2, 0.1, 1.5), (3.0, 2.2, 0.7), 22),
-                           hide=('QN01_Roof',), fig=(0.0, -1.9), ortho=9.6, sun=(55, 0, -15)),
+    # r4: the close-up is now the counter, the tea shelf and the stove (the serving side); two extra views for the rest
+    'QN03a_TeaHouse': dict(door=((0.0, -2.75, 1.6), (0.6, 1.6, 1.0), 16), close=((0.75, -1.05, 1.6), (3.6, 1.2, 1.05), 20),
+                           extra={'leftwall': ((-1.2, -1.3, 1.6), (-4.1, 1.0, 1.25), 20),
+                                  'watercorner': ((-0.2, 0.2, 1.6), (2.0, 2.4, 0.8), 22),
+                                  'counter': ((1.05, -1.75, 1.6), (2.55, 0.55, 0.9), 26)},   # r5: the counter facing the door
+                           hide=('QN01_Roof',), fig=(0.0, -1.9), ortho=9.6, sun=(61, 0, -23),
+                           floor=((-1.25, -0.95, 1.05), (-0.75, -2.55, 0.0), 24)),
     'QN04a_PotteryShop': dict(door=((0.0, -2.55, 1.6), (0.4, 1.6, 1.2), 16), close=((-0.4, 0.4, 1.5), (2.2, 2.3, 1.0), 22),
-                              hide=('QN04a_UpperFloor',), fig=(0.0, -1.6), ortho=8.6, sun=(55, 0, -25)),
+                              # r4 (12-17): the new counter and the packing corner
+                              extra={'counter': ((-0.35, -0.55, 1.6), (1.95, -1.75, 0.85), 26),
+                                     'packing': ((0.55, -0.35, 1.6), (-1.75, 0.35, 0.35), 30)},
+                              hide=('QN04a_UpperFloor',), fig=(0.0, -1.6), ortho=8.6, sun=(63, 0, 26),
+                              floor=((-1.05, -1.15, 1.05), (-0.45, -2.6, 0.0), 24)),
 }
 ID = sys.argv[sys.argv.index('--') + 1]
 S = SHOTS[ID]
@@ -29,7 +41,7 @@ PREV.mkdir(parents=True, exist_ok=True)
 lay = json.loads((Path(bpy.data.filepath).parent / f'{ID}_Layout.json').read_text(encoding='utf-8'))
 sc = bpy.context.scene
 sc.render.engine = 'CYCLES'
-sc.cycles.device = 'CPU'
+qn_gpu.use_gpu(sc)
 sc.cycles.samples = 48
 sc.cycles.use_denoising = True
 sc.view_settings.view_transform = 'AgX'
@@ -43,19 +55,19 @@ nt.links.new(bg.outputs[0], wo.inputs[0])
 bg.inputs[0].default_value = (0.62, 0.70, 0.80, 1)
 bg.inputs[1].default_value = 0.9
 sun = bpy.data.objects.new('Sun', bpy.data.lights.new('Sun', 'SUN'))
-sun.data.energy = 4.0
+sun.data.energy = 6.2
 sun.data.angle = math.radians(2)
 sun.rotation_euler = tuple(math.radians(a) for a in S['sun'])
 sc.collection.objects.link(sun)
 for o in [o for o in bpy.data.objects if o.type == 'EMPTY' and o.name.startswith('Light_')]:
     if 'Lamp' in o.name or 'Fire' in o.name:
         L = bpy.data.objects.new(o.name + '_photo', bpy.data.lights.new(o.name + '_photo', 'POINT'))
-        L.data.energy = 60 if 'Fire' in o.name else 120
+        L.data.energy = 18 if 'Fire' in o.name else 50
         L.data.color = (1.0, 0.55, 0.25) if 'Fire' in o.name else (1.0, 0.78, 0.5)
         L.location = o.location
         sc.collection.objects.link(L)
 fill = bpy.data.objects.new('Fill', bpy.data.lights.new('Fill', 'AREA'))
-fill.data.energy = 1000
+fill.data.energy = 410
 fill.data.size = 5
 fill.location = (0, -0.5, 2.9)
 sc.collection.objects.link(fill)
@@ -87,17 +99,31 @@ def shot(c, path, res=(1600, 1000)):
 (dl, dk, dlens), (cl, ck, clens) = S['door'], S['close']
 shot(cam('DoorCam', dl, dk, lens=dlens), PREV / f'{ID}_door_view.png')
 shot(cam('CloseCam', cl, ck, lens=clens), PREV / f'{ID}_closeup.png')
+if 'floor' in S:   # r3: the floor by the door and the front wall foot, where the grit collects (qn_grit.py)
+    fl, fk, flens = S['floor']
+    shot(cam('FloorCam', fl, fk, lens=flens), PREV / f'{ID}_floor_closeup.png')
+for nm, (el, ek, elens) in S.get('extra', {}).items():   # r4: more corners of a busier room
+    shot(cam(f'Cam_{nm}', el, ek, lens=elens), PREV / f'{ID}_{nm}.png')
 for o in bpy.data.objects:   # top view: the roof / upper floor off, a figure, the walkway strips
     if o.type == 'MESH' and any(h in o.name for h in S['hide']):
         o.hide_render = True
 fx, fy = S['fig']
-bpy.ops.mesh.primitive_cylinder_add(radius=0.22, depth=1.75, location=(fx, fy, 0.875))
-fig = bpy.context.active_object
-fig.name = 'Figure_1.75m'
+# Render-only clearance gauge. From above, show the 44 cm shoulder span,
+# facing direction and head, so its scale is readable against the green paths.
 m = bpy.data.materials.new('FigureMat')
 m.use_nodes = True
 bsdf(m).inputs['Base Color'].default_value = (0.8, 0.15, 0.1, 1)
-fig.data.materials.append(m)
+for name, x, y, z, radii in (
+        ('Head', 0, .026, 1.631, (.092, .111, .119)),
+        ('Shoulders', 0, 0, 1.414, (.22, .124, .10)),
+        ('Body', 0, 0, 1.147, (.169, .113, .342)),
+        ('LegL', -.087, .018, .469, (.074, .08, .469)),
+        ('LegR', .087, -.018, .469, (.074, .08, .469))):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=16, location=(fx+x, fy+y, z))
+    fig = bpy.context.active_object
+    fig.name = 'Figure_1.75m_' + name
+    fig.scale = radii
+    fig.data.materials.append(m)
 g = bpy.data.materials.new('WalkMat')
 g.use_nodes = True
 bsdf(g).inputs['Base Color'].default_value = (0.15, 0.75, 0.3, 1)

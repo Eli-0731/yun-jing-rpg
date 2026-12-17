@@ -1,0 +1,32 @@
+{
+  "asset": "QN04c_Stack_C2",
+  "pass": true,
+  "checks": [
+    {
+      "check": "origin",
+      "pass": true,
+      "detail": "LOD0 z from 0.0000 to 0.0824 m, x centre -0.0001 m (floor at z = 0, x centre 0.0 by model_info)"
+    },
+    {
+      "check": "lods",
+      "pass": true,
+      "detail": "triangles LOD0/1/2 = 47040 / 23520 / 7056 (50% / 15%); objects 1 / 1 / 1"
+    },
+    {
+      "check": "collision",
+      "pass": true,
+      "detail": "none, as model_info says (does not block the way)"
+    },
+    {
+      "check": "scale",
+      "pass": true,
+      "detail": "all scales 1"
+    },
+    {
+      "check": "textures",
+      "pass": true,
+      "detail": "1 material(s) ['M_QN04c_Stack_C2'], 4 maps each at the model_info size"
+    }
+  ],
+  "mesh_qa_warnings": []
+}

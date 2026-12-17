@@ -1,0 +1,99 @@
+{
+  "asset": "QN04g_StrawBundle",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "QN04g_StrawBundle_Detail_Parts_LOD0"
+  ],
+  "name_zh": "一捆稻草",
+  "note": "0.23 x 0.23 x 1.0 m。90 cm 長的稻草捆直立：表面一條條稻稈的稜、兩道草繩勒出腰，腳微微散開，頂上一叢參差的切口往外散，外面還有幾十根散稈。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    0.236,
+    0.2301,
+    0.9833
+  ],
+  "bounds_min_m": [
+    -0.1198,
+    -0.1181,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.1162,
+    0.112,
+    0.9833
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 11328,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 5659,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1672,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 11328,
+    "LOD1": 5659,
+    "LOD2": 1672
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN04g_StrawBundle"
+  ],
+  "textures": [
+    "QN04g_StrawBundle_Albedo.png",
+    "QN04g_StrawBundle_MaskURP.png",
+    "QN04g_StrawBundle_Normal.png",
+    "QN04g_StrawBundle_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN04g_StrawBundle_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN04g_StrawBundle_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN04g_StrawBundle_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN04g_StrawBundle_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN04g_StrawBundle.glb",
+  "fbx": "QN04g_StrawBundle.fbx",
+  "blend": "QN04g_StrawBundle.blend",
+  "reference": "art/references/QN04g/prompt.txt (straw-three-view-cand-1.png)",
+  "collision_note": "a small piece on a table or shelf, never in the way",
+  "origin_x_centre_m": -0.0018,
+  "origin_note": "origin on the bundle axis; the spray of cut ends leans one way, so x is not the bounds centre"
+}

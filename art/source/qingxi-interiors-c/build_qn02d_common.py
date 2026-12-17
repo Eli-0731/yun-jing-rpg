@@ -4,6 +4,9 @@ import json
 import math
 import os
 import bpy
+import os as _qos, sys as _qsys
+_qsys.path.insert(0, _qos.path.dirname(_qos.path.abspath(__file__)))
+import qn_gpu   # 12-15：Cycles 用顯示卡
 import bmesh
 import numpy as np
 from mathutils import Vector
@@ -22,12 +25,12 @@ for _d in (PREVIEW_ROOT, TEXTURE_ROOT, EXPORT_ROOT, BLEND_DIR):
 
 
 def enable_cycles_gpu(scene, samples=64):
-    """Configure Cycles fast CPU rendering/baking (avoids RTX 5070 Ti sandbox OptiX/CUDA JIT stalls)."""
+    """Cycles 烘焙／渲染：12-15 起用顯示卡（qn_gpu），找不到才用 CPU。"""
     scene.render.engine = 'CYCLES'
+    qn_gpu.use_gpu(scene)
     scene.cycles.samples = samples
     scene.cycles.use_denoising = True
-    scene.cycles.device = 'CPU'
-    return 'CPU'
+    return scene.cycles.device
 
 
 def ensure_uv_non_overlapping(objs, angle_deg=58.0, island_margin=0.018):

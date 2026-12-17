@@ -14,7 +14,7 @@
   "dimensions_m": [
     2.0,
     2.0,
-    0.162
+    0.1595
   ],
   "bounds_min_m": [
     -1.0,
@@ -24,32 +24,32 @@
   "bounds_max_m": [
     1.0,
     1.0,
-    0.162
+    0.1595
   ],
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 1598,
+      "triangles": 1238,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 798,
+      "triangles": 616,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 218,
+      "triangles": 176,
       "objects": 2,
       "objects_without_detail": 1,
       "materials": 1
     }
   },
   "lod_totals": {
-    "LOD0": 1598,
-    "LOD1": 798,
-    "LOD2": 218
+    "LOD0": 1238,
+    "LOD1": 616,
+    "LOD2": 176
   },
   "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
   "materials": [

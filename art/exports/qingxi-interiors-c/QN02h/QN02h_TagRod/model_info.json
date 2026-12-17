@@ -1,0 +1,87 @@
+{
+  "asset": "QN02h_TagRod",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "藥籤吊桿（褪色紅紙籤）",
+  "workpack": "docs/execution/2026-12-07/C-150h-shop-interiors.md",
+  "reference": "art/references/QN02h/prompt.txt (tagrod-three-view-cand-2.png)",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center on ground (0, 0, 0), front facing -Y",
+  "carcass_dimensions_m": [
+    2.5,
+    0.04,
+    0.0
+  ],
+  "dimensions_m": [
+    2.5002,
+    0.1376,
+    1.2241
+  ],
+  "bounds_min_m": [
+    -1.2501,
+    -0.0842,
+    0.0
+  ],
+  "bounds_max_m": [
+    1.2501,
+    0.0534,
+    1.2241
+  ],
+  "open_drawer_objects": [],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 18368,
+      "triangles_without_detail": 18368,
+      "objects": 2,
+      "materials": 2
+    },
+    "LOD1": {
+      "triangles": 8930,
+      "ratio_pct": 48.6,
+      "objects": 2,
+      "materials": 2
+    },
+    "LOD2": {
+      "triangles": 2530,
+      "ratio_pct": 13.8,
+      "objects": 2,
+      "materials": 2
+    }
+  },
+  "collision": false,
+  "collision_object": null,
+  "materials": [
+    "M_QN02h_TagRod_Wood",
+    "M_QN02h_TagRod_Hardware"
+  ],
+  "texture_size_px": {
+    "Wood": 1024,
+    "Hardware": 1024
+  },
+  "textures": [
+    "QN02h_TagRod_Wood_Albedo.png",
+    "QN02h_TagRod_Wood_Normal.png",
+    "QN02h_TagRod_Wood_ORM.png",
+    "QN02h_TagRod_Wood_MaskURP.png",
+    "QN02h_TagRod_Hardware_Albedo.png",
+    "QN02h_TagRod_Hardware_Normal.png",
+    "QN02h_TagRod_Hardware_ORM.png",
+    "QN02h_TagRod_Hardware_MaskURP.png"
+  ],
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "ORM": "R=AO, G=Roughness, B=Metallic",
+    "MaskURP": "R=Metallic, G=AO, A=Smoothness (1-Roughness)",
+    "lod_group": "objects end in _LOD0 / _LOD1 / _LOD2 under QN02h_TagRod",
+    "collision": "none (hangs above head height, out of reach)"
+  },
+  "files": {
+    "blend": "QN02h_TagRod_v001.blend",
+    "glb": "QN02h_TagRod_v001.glb",
+    "fbx": "QN02h_TagRod_v001.fbx"
+  }
+}

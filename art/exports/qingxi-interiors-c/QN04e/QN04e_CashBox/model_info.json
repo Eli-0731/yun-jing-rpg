@@ -1,0 +1,95 @@
+{
+  "asset": "QN04e_CashBox",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "錢箱",
+  "note": "0.31 x 0.21 x 0.13 m。小木錢箱：板拼箱身，蓋子中間一道投錢縫（看得到裡面暗），後面兩條鐵鉸鏈、前面鐵扣搭。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    0.306,
+    0.2159,
+    0.1355
+  ],
+  "bounds_min_m": [
+    -0.153,
+    -0.1109,
+    -0.0003
+  ],
+  "bounds_max_m": [
+    0.153,
+    0.105,
+    0.1352
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 1924,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 962,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 288,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 1924,
+    "LOD1": 962,
+    "LOD2": 288
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN04e_CashBox"
+  ],
+  "textures": [
+    "QN04e_CashBox_Albedo.png",
+    "QN04e_CashBox_MaskURP.png",
+    "QN04e_CashBox_Normal.png",
+    "QN04e_CashBox_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN04e_CashBox_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN04e_CashBox_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN04e_CashBox_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN04e_CashBox_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN04e_CashBox.glb",
+  "fbx": "QN04e_CashBox.fbx",
+  "blend": "QN04e_CashBox.blend",
+  "reference": "art/references/QN04e/prompt.txt (counterthings-three-view-cand-1.png)",
+  "collision_note": "a small piece on a table or shelf, never in the way"
+}

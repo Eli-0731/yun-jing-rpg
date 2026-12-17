@@ -1,0 +1,99 @@
+{
+  "asset": "QN03a_FloorGrit",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "茶屋地面砂土（牆腳、門口、桌凳腳、爐前灰）",
+  "note": "QN03a_TeaHouse 地面上的散砂土，照這間房的牆、門、家具和走道放：牆腳一條往外變薄的砂土帶（牆角多），門口內側一片帶進來的砂土（兩邊多、正中被踩開），桌凳腳和架腳邊小堆，爐口前的草木灰和炭渣，走道上幾乎沒有。顆粒多半 3–7 mm，約三分之一 6–16 mm 小石、幾顆 16–32 mm 卵石；每粒都落在地面模組的實際起伏上、半埋。各區顆粒數 {1: 1141, 2: 1250, 3: 1311, 4: 58, 0: 240}。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "the QN03a_TeaHouse room origin (floor centre, z = 0 on the floor surface); place at 0, 0, 0 with no turn",
+  "dimensions_m": [
+    8.336,
+    5.3529,
+    0.0457
+  ],
+  "bounds_min_m": [
+    -4.1733,
+    -2.6758,
+    -0.0301
+  ],
+  "bounds_max_m": [
+    4.1627,
+    2.6771,
+    0.0156
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 60046,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 30014,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 9000,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 60046,
+    "LOD1": 30014,
+    "LOD2": 9000
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN03a_FloorGrit"
+  ],
+  "textures": [
+    "QN03a_FloorGrit_Albedo.png",
+    "QN03a_FloorGrit_MaskURP.png",
+    "QN03a_FloorGrit_Normal.png",
+    "QN03a_FloorGrit_ORM.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_resolution_px": {
+    "QN03a_FloorGrit_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN03a_FloorGrit_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN03a_FloorGrit_ORM.png": [
+      2048,
+      2048
+    ],
+    "QN03a_FloorGrit_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN03a_FloorGrit.glb",
+  "fbx": "QN03a_FloorGrit.fbx",
+  "blend": "QN03a_FloorGrit.blend",
+  "reference": "procedural from QN03a_TeaHouse_Layout.json (loose grit, not an object: no three-view)",
+  "floor_dressing": {
+    "note": "loose grit lying on the room floor: grains are sunk a third to half into the earth and the dust film runs out under it, so the lowest point is a few cm below z = 0 by design",
+    "z_min_m": -0.04,
+    "z_max_m": 0.06
+  }
+}

@@ -64,6 +64,27 @@ def glaze(name, key, seed, flow=None):
         out = F._mix(N, L, F._mth(N, L, 'MULTIPLY', fl, 0.92), base, fc)
         L.remove(link_)
         L.new(out, B.inputs['Base Color'])
+    # Keep the kiln colours; the CC0 ceramic surface contributes variation,
+    # gloss and shallow relief, never the red hue of the original tile.
+    N,L = mat.node_tree.nodes,mat.node_tree.links
+    B = next(n for n in N if n.type=='BSDF_PRINCIPLED')
+    tile = .38 if 'QN04c' in name else .18
+    pbr = S.pbr(N,L,'GlazedTerracotta001',S.box_vec(N,L,tile,(seed*.31,seed*.19,seed*.07)),box=True)
+    bw = N.new('ShaderNodeRGBToBW')
+    L.new(pbr['Color'],bw.inputs[0])
+    lum = bw.outputs[0]
+    factor = F._ramp(N,L,lum,[(.036,(.55,.49,.43)),(.112,(.91,.90,.86)),(.245,(1.33,1.29,1.21))])
+    col = B.inputs['Base Color'].links[0].from_socket
+    toned = F._mix(N,L,.69,col,factor,'MULTIPLY')
+    if key in ('green','celadon','greyg'):
+        toned = F._mix(N,L,1.,toned,(.62,.81,.68),'MULTIPLY')
+    elif key not in ('cream',):
+        toned = F._mix(N,L,1.,toned,(.79,.74,.73),'MULTIPLY')
+    L.new(toned,B.inputs['Base Color'])
+    rough = B.inputs['Roughness'].links[0].from_socket
+    L.new(F._mix(N,L,.12,rough,pbr['Roughness']),B.inputs['Roughness'])
+    normal = B.inputs['Normal'].links[0].from_socket
+    L.new(F._bump(N,L,pbr['Displacement'],.32,.00065,normal=normal),B.inputs['Normal'])
     return mat
 
 

@@ -5,9 +5,9 @@ upperfloor-three-view-cand-3.png 與 prompt.txt。
   blender -b --factory-startup -P art/source/qingxi-interiors-c/build_qn04a.py -- Stair UpperFloor
   build(<件>) 在目前場景建好，回傳 (root, main_objs, detail_objs, meta)。
 
-Stair：原點在樓梯腳的底部中心，往 +Y 爬升 3.2 m（樓板面），寬 0.8 m；兩根梯梁夾 13 階踏板（不封踢面、每階中間踩凹），
-+X 那側扶手和三支立柱。UpperFloor：原點在房間地面中心的正上方、z = 0 是牆頂（3.2 m）；擱柵 12 × 18 cm 沿 Y 向每 0.6 m
-一根，兩端伸到牆中線；上面沿 X 鋪 3 cm 木地板；後左角 1.0 × 2.2 m 樓梯口、四周托梁框。
+Stair：原點在樓梯投影的底部中心，往 +Y 爬升 3.411 m（樓板面），寬 0.8 m；兩根梯梁夾 14 階踏板（不封踢面、每階中間踩凹），
++X 那側扶手和三支立柱。UpperFloor：原點在房間地面中心的正上方、z = 0 在橫梁下緣（安裝高度 3.17 m）；擱柵 12 × 18 cm 沿 Y 向每 0.6 m
+一根，兩端伸到牆中線；上面沿 X 鋪 3 cm 木地板；後左角 1.0 × 2.25 m 樓梯口、四周托梁框。
 """
 from pathlib import Path
 import math
@@ -65,9 +65,9 @@ def build_stair():
     p0 = Vector((xr, -RUN / 2 + RUN * 0.07, (RISE - 0.02) * 0.07 + 0.92))
     p1 = Vector((xr, -RUN / 2 + RUN * 0.93, (RISE - 0.02) * 0.93 + 0.92))
     parts.append(qb.leg_between('Handrail', root, m, p1, p0, (0.045, 0.055), seed=1050, cut_z=-1.0))
-    meta = {'origin_axis': 'origin on the stair centre line; the handrail and its posts stand out to +X', 'name_zh': '陶器店木樓梯（上到樓板口）', 'size': '0.80 m wide, 2.20 m run, 3.435 m rise to the upper floor surface, 14 treads',
+    meta = {'origin_axis': 'origin on the stair centre line; the handrail and its posts stand out to +X', 'name_zh': '陶器店木樓梯（上到樓板口）', 'size': f'{WIDTH:.2f} m wide, {RUN:.2f} m run, {RISE:.3f} m rise to the upper floor surface, {STEPS} treads',
             'note': '兩根梯梁夾 14 階踏板、不封踢面，每階中間踩凹 7 mm；開放的 +X 側三支立柱和扶手；頂端搭在樓板口的托梁框上。',
-            'origin': 'bottom centre of the stair foot; it climbs toward +Y to the upper floor surface (3.435 m)',
+            'origin': f'bottom centre of the stair run; it climbs toward +Y to the upper floor surface ({RISE:.3f} m)',
             'collision': True}
     return root, parts, [], meta
 
@@ -105,7 +105,14 @@ def build_upper_floor():
         parts.append(F.hewn_timber(root, f'Trimmer_{i}', (x, (oy0 - 0.10 + ylen / 2) / 2, Z0 + (-0.015 + 0.181) / 2),   # top meets the boards beside the opening
                                    (tw, ylen / 2 - oy0 + 0.10, 0.196), m, grain_axis='Y', bevel=0.010, wobble=0.003, seed=1150 + i))
     parts.append(F.hewn_timber(root, 'Header', ((ox0 + ox1) / 2, oy0 - 0.065, Z0 + (-0.030 + 0.155) / 2),
-                               (ox1 - ox0 + 2 * tw + 0.10, 0.13, 0.185), m, grain_axis='X', bevel=0.010, wobble=0.003, seed=1160))
+                               (ox1 - ox0 + tw, 0.13, 0.185), m, grain_axis='X', bevel=0.010, wobble=0.003, seed=1160))
+    # Continuous rim beams close the daylight slit between wall and floor.
+    # They bear near the outside of the joist ends, clear of the stair opening.
+    for i,sign in enumerate((-1,1)):
+        parts.append(F.hewn_timber(root,f'WallPlateX_{i}',(0,sign*2.765,.113),
+            (7.63,.082,.224),m,grain_axis='X',bevel=.005,wobble=.001,seed=1180+i))
+        parts.append(F.hewn_timber(root,f'WallPlateY_{i}',(sign*3.781,0,.116),
+            (.064,5.49,.207),m,grain_axis='Y',bevel=.005,wobble=.001,seed=1190+i))
     # boards on top, along X, 25 cm wide with 3 mm gaps; boards over the opening are cut back to its edges
     bt, bwid = 0.030, 0.25
     y = -ROOM_Y - 0.175
@@ -123,8 +130,8 @@ def build_upper_floor():
                 i += 1
         y += w
     meta = {'name_zh': '陶器店一樓頂上的木樓板（含樓梯口）', 'size': '7.65 x 5.65 m (to the wall centre lines), 0.24 m deep',
-            'note': '取代一樓的屋架：擱柵 12 × 18 cm 沿 Y 每 0.6 m 一根、伸到牆中線；上面沿 X 鋪 3 cm 木地板；後左角 1.0 × 2.2 m 樓梯口，'
-                    '兩根托梁和一根橫梁圍著；被樓梯口截斷的擱柵頂在橫梁上。只做到樓板面，二樓不做。',
+            'note': '取代一樓的屋架：擱柵 12 × 18 cm 沿 Y 每 0.6 m 一根、伸到牆中線；上面沿 X 鋪 3 cm 木地板；後左角 1.0 × 2.25 m 樓梯口，'
+                    '兩根托梁和一根橫梁圍著，四周增設封邊木樑；被樓梯口截斷的擱柵頂在橫梁上。只做到樓板面，二樓不做。',
             'origin': 'room centre; z = 0 is the underside of the deep header round the stair opening; mount at z = 3.17 m so the joists bear on the wall tops (3.2 m)',
             'mountOffsetZ': 3.17,
             'collision': False, 'collision_note': 'overhead, never in the way'}

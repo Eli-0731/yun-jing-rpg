@@ -26,14 +26,7 @@
       "check": "textures",
       "pass": true,
       "detail": "1 material(s) ['M_QN03b_Table_C'], 4 maps each at the model_info size"
-    },
-    {
-      "check": "mesh_qa",
-      "pass": true,
-      "detail": "qa_check game profile over LOD0 (Detail_* z-fighting at 0.2 mm): 0 error(s): []"
     }
   ],
-  "mesh_qa_warnings": [
-    "hidden back-to-back faces: QN03b_Table_C_LOD0 (192 pairs) - delete to save tris"
-  ]
+  "mesh_qa_warnings": []
 }

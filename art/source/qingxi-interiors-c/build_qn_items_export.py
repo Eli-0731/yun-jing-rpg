@@ -66,8 +66,10 @@ def bbox_box(name, objs):
 
 
 def run(mod_name, item):
-    prefix, size, want_col, ref = MODULES[mod_name]
     mod = importlib.import_module(mod_name)
+    # a module may hold items of several IDs (build_qn03e: the r4 tea-house dressing QN03e-QN03n); its ITEM_SPEC gives
+    # each item its own (prefix, atlas px, collision, reference)
+    prefix, size, want_col, ref = getattr(mod, 'ITEM_SPEC', {}).get(item) or MODULES[mod_name]
     bpy.ops.wm.read_factory_settings(use_empty=True)
     asset = f'{prefix}_{item}'
     root0, parts, dets, meta = mod.build(item)
@@ -136,12 +138,68 @@ def run(mod_name, item):
     for o in bake_objs:
         o.select_set(True)
     bpy.context.view_layer.objects.active = main
-    bpy.ops.object.mode_set(mode='EDIT')
-    bpy.ops.mesh.select_all(action='SELECT')
+    # faces tagged 'uv_strip' (the sides of thin swept tubes such as straw stalks) keep their GrainUV as one long strip per
+    # tube instead of one sliver island per face, which leaves hundreds of tubes under a texel each after packing
+    strip = [o for o in bake_objs if o.data.attributes.get('uv_strip') is not None]
+    if strip:
+        for o in bake_objs:
+            at = o.data.attributes.get('uv_strip')
+            flags = [at.data[i].value < 0.5 if at is not None else True for i in range(len(o.data.polygons))]
+            o.data.polygons.foreach_set('select', flags)
+        bpy.ops.object.mode_set(mode='EDIT')
+    else:
+        bpy.ops.object.mode_set(mode='EDIT')
+        bpy.ops.mesh.select_all(action='SELECT')
     bpy.ops.uv.smart_project(angle_limit=math.radians(60.0), island_margin=0.004, area_weight=0.0, correct_aspect=True,
                              scale_to_bounds=False)
-    bpy.ops.uv.pack_islands(udim_source='CLOSEST_UDIM', rotate=True, scale=True, margin_method='SCALED', margin=0.004)
+    if strip:
+        bpy.ops.object.mode_set(mode='OBJECT')
+        ratios = []
+        for o in bake_objs:
+            at = o.data.attributes.get('uv_strip')
+            uv = o.data.uv_layers['BakeUV'].data
+            for i, poly in enumerate(o.data.polygons):
+                if (at is None or at.data[i].value < 0.5) and poly.area > 1e-8:
+                    us = [uv[li].uv for li in poly.loop_indices]
+                    a2 = sum(abs((us[k].x - us[0].x) * (us[k + 1].y - us[0].y) - (us[k + 1].x - us[0].x) * (us[k].y - us[0].y))
+                             for k in range(1, len(us) - 1)) / 2
+                    ratios.append(a2 / poly.area)
+        ratios.sort()
+        k_uv = ratios[len(ratios) // 2] if ratios else 1.0
+        sc = math.sqrt(k_uv) * 0.8     # GrainUV is metres / 0.8
+        for o in strip:
+            at = o.data.attributes['uv_strip']
+            g = o.data.uv_layers.get('GrainUV')
+            uv = o.data.uv_layers['BakeUV'].data
+            for i, poly in enumerate(o.data.polygons):
+                if at.data[i].value >= 0.5 and g is not None:
+                    for li in poly.loop_indices:
+                        uv[li].uv = g.data[li].uv * sc
+        bpy.ops.object.mode_set(mode='EDIT')
+    # faces tagged with a 'uv_small' factor (a big, repetitive part such as a coir cape's tufts) get that much of their
+    # share of the atlas: their islands are shrunk before packing, so the rest of the piece keeps its texel density
     bpy.ops.object.mode_set(mode='OBJECT')
+    for o in bake_objs:
+        at = o.data.attributes.get('uv_small')
+        if at is None or at.domain != 'FACE':
+            continue
+        uv = o.data.uv_layers['BakeUV'].data
+        for poly, val in zip(o.data.polygons, at.data):
+            if 0.0 < val.value < 1.0:
+                for li in poly.loop_indices:
+                    uv[li].uv = uv[li].uv * val.value
+    bpy.ops.object.mode_set(mode='EDIT')
+    ts = bpy.context.scene.tool_settings
+    sync = ts.use_uv_select_sync
+    ts.use_uv_select_sync = True   # every face's UVs selected with the mesh, the shrunk ones included: pack them all
+    bpy.ops.mesh.select_all(action='SELECT')
+    bpy.ops.uv.pack_islands(udim_source='CLOSEST_UDIM', rotate=True, scale=True, margin_method='SCALED', margin=0.004)
+    ts.use_uv_select_sync = sync
+    bpy.ops.object.mode_set(mode='OBJECT')
+    for o in bake_objs:   # the tag has done its job: keep it out of the exported meshes
+        for an in ('uv_small', 'uv_strip'):
+            if an in o.data.attributes:
+                o.data.attributes.remove(o.data.attributes[an])
     for o in bake_objs:
         uv = o.data.uv_layers['BakeUV'].data
         c = np.empty(len(uv) * 2, np.float32); uv.foreach_get('uv', c)

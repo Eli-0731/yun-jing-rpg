@@ -13,6 +13,9 @@ import os
 import sys
 import numpy as np
 import bpy
+import os as _qos, sys as _qsys
+_qsys.path.insert(0, _qos.path.dirname(_qos.path.abspath(__file__)))
+import qn_gpu   # 12-15：Cycles 用顯示卡
 import bmesh
 from mathutils import Vector, Matrix
 
@@ -34,24 +37,11 @@ def _tri_count(obj):
 def _setup_cycles_bake(samples=16):
     sc = bpy.context.scene
     sc.render.engine = 'CYCLES'
+    qn_gpu.use_gpu(sc)
     sc.cycles.samples = samples
     sc.cycles.use_denoising = False
     sc.cycles.max_bounces = 2
     sc.cycles.diffuse_bounces = 1
-    try:
-        pr = bpy.context.preferences.addons['cycles'].preferences
-        for t in ('OPTIX', 'CUDA', 'HIP', 'METAL'):
-            try:
-                pr.compute_device_type = t
-                break
-            except TypeError:
-                pass
-        pr.get_devices()
-        for d in pr.devices:
-            d.use = True
-        sc.cycles.device = 'GPU'
-    except Exception as e:
-        print('[Bake] fallback CPU:', e)
 
 
 def _pack_shared_bake_uv(objs, uv_name='BakeUV', island_margin=0.0045, angle_deg=54.0, downweight_hidden=False):
@@ -488,13 +478,25 @@ VARIANTS = {   # 12-09: one pipeline for both cabinets
     'full': ('QN02b_Full', build_qn02b_full, '百子櫃（整面藥櫃）', 'art/references/QN02b/prompt.txt (three-view-04.png, pharmacy-02.png)'),
     'half': ('QN02b_Half', build_qn02b_half, '百子櫃（半面抽屜加開放層板）', 'art/references/QN02b/prompt.txt (half-three-view, pharmacy-02.png)'),
 }
+# 12-13: the pieces added for the reference-2 layout (QN02f–QN02h) reuse this pipeline; their builders live in build_qn02fgh.py
+VARIANT_META = {
+    'QN02b_Full': {'carcass_dimensions_m': [2.4, 0.45, 2.2], 'minTier': 'standard', 'collision': True, 'wood_size': 2048},
+    'QN02b_Half': {'carcass_dimensions_m': [2.4, 0.45, 2.2], 'minTier': 'standard', 'collision': True, 'wood_size': 2048},
+}
+
+
+def register_variant(key, asset_id, builder, name_zh, reference, meta):
+    VARIANTS[key] = (asset_id, builder, name_zh, reference)
+    VARIANT_META[asset_id] = meta
 
 
 def run_full_pipeline(mode='full'):
     asset_id, builder, name_zh, reference = VARIANTS[mode]
-    export_dir = ROOT / f'art/exports/qingxi-interiors-c/QN02b/{asset_id}'
+    meta = VARIANT_META[asset_id]
+    grp = asset_id.split('_')[0]
+    export_dir = ROOT / f'art/exports/qingxi-interiors-c/{grp}/{asset_id}'
     tex_dir = export_dir / 'Textures'
-    prev_dir = ROOT / 'art/previews/qingxi-interiors-c/QN02b'
+    prev_dir = ROOT / f'art/previews/qingxi-interiors-c/{grp}'
     export_dir.mkdir(parents=True, exist_ok=True)
     tex_dir.mkdir(parents=True, exist_ok=True)
     prev_dir.mkdir(parents=True, exist_ok=True)
@@ -517,8 +519,8 @@ def run_full_pipeline(mode='full'):
         open_wood_objs.append(ow)
         open_hw_objs.append(oh)
 
-    wood_objs = [o_body_wood] + open_wood_objs + [o_detail_pins]
-    hw_objs = [o_body_hw] + open_hw_objs + [o_detail_herbs]
+    wood_objs = [o for o in [o_body_wood] + open_wood_objs + [o_detail_pins] if o is not None]
+    hw_objs = [o for o in [o_body_hw] + open_hw_objs + [o_detail_herbs] if o is not None]
     lod0_all = wood_objs + hw_objs
 
     # 3. 展開並打包非重疊 0..1 BakeUV（angle 74° 保持 0 UV 重疊與 >8px 間距，退化面在 pack 前修復）
@@ -527,7 +529,7 @@ def run_full_pipeline(mode='full'):
 
     # 4. 烘焙 PBR 貼圖（Wood 2048，Hardware 1024；可透過 --reuse-hardware 重用已烘好且 0 重疊的 Hardware 圖集）
     _setup_cycles_bake(samples=8)
-    wood_tex = bake_atlas_set(wood_objs, tex_dir / f'{asset_id}_Wood', size=2048, has_metallic=False)
+    wood_tex = bake_atlas_set(wood_objs, tex_dir / f'{asset_id}_Wood', size=meta['wood_size'], has_metallic=False)
     reuse_hw = '--reuse-hardware' in sys.argv
     hw_prefix = tex_dir / f'{asset_id}_Hardware'
     if reuse_hw and all(Path(f'{hw_prefix}_{s}.png').exists() for s in ('Albedo', 'Normal', 'ORM', 'MaskURP')):
@@ -585,14 +587,14 @@ def run_full_pipeline(mode='full'):
     # 碰撞網格（完整櫃身外包 2.40 × 0.45 × 2.20 m，貼齊地面 z=0）
     bpy.context.view_layer.update()   # 12-09: collision box from the LOD0 bounds (the half cabinet's ledge sticks out in front)
     _cp = [o.matrix_world @ Vector(c) for o in lod0_all if 'Detail_' not in o.name and 'DrawerOpen' not in o.name for c in o.bound_box]
-    o_col = _build_collision_box(f'{asset_id}_Collision', tuple(min(p[i] for p in _cp) for i in range(2)) + (0.0,), tuple(max(p[i] for p in _cp) for i in range(3)))
+    o_col = None if not meta['collision'] else _build_collision_box(f'{asset_id}_Collision', tuple(min(p[i] for p in _cp) for i in range(2)) + (0.0,), tuple(max(p[i] for p in _cp) for i in range(3)))
 
     # 8. 統整於單一根空物件 QN02b_Full（位於原點 0,0,0）
     root_empty = bpy.data.objects.new(asset_id, None)
     root_empty.empty_display_type = 'PLAIN_AXES'
     root_empty.location = (0.0, 0.0, 0.0)
     bpy.context.scene.collection.objects.link(root_empty)
-    for o in lod0_all + lod1_objs + lod2_objs + [o_col]:
+    for o in lod0_all + lod1_objs + lod2_objs + ([o_col] if o_col else []):
         o.parent = root_empty
 
     # 計算 LOD0 外包邊界
@@ -607,6 +609,8 @@ def run_full_pipeline(mode='full'):
     out_glb = export_dir / f'{asset_id}_v001.glb'
     out_fbx = export_dir / f'{asset_id}_v001.fbx'
 
+    # 清掉烘焙後已無引用的來源材質與掃描圖，只保留模型使用的圖集。
+    bpy.data.orphans_purge(do_recursive=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(out_blend))
     bpy.ops.export_scene.gltf(
         filepath=str(out_glb),
@@ -636,7 +640,7 @@ def run_full_pipeline(mode='full'):
     info = {
         'asset': asset_id,
         'version': 'v001',
-        'minTier': 'standard',
+        'minTier': meta['minTier'],
         'detailObjects': detail_names,
         'name_zh': name_zh,
         'workpack': 'docs/execution/2026-12-07/C-150h-shop-interiors.md',
@@ -645,7 +649,7 @@ def run_full_pipeline(mode='full'):
         'front': '-Y (Blender)',
         'up': '+Z (Blender); FBX exported Y-up, -Z forward, transforms baked',
         'origin': 'bottom-center on ground (0, 0, 0), front facing -Y',
-        'carcass_dimensions_m': [2.4, 0.45, 2.2],
+        'carcass_dimensions_m': meta['carcass_dimensions_m'],
         'dimensions_m': dims,
         'bounds_min_m': bmin,
         'bounds_max_m': bmax,
@@ -670,10 +674,10 @@ def run_full_pipeline(mode='full'):
                 'materials': 2,
             },
         },
-        'collision': True,
-        'collision_object': o_col.name,
+        'collision': o_col is not None,
+        'collision_object': o_col.name if o_col else None,
         'materials': [f'M_{asset_id}_Wood', f'M_{asset_id}_Hardware'],
-        'texture_size_px': {'Wood': 2048, 'Hardware': 1024},
+        'texture_size_px': {'Wood': meta['wood_size'], 'Hardware': 1024},
         'textures': [
             f'{asset_id}_Wood_Albedo.png',
             f'{asset_id}_Wood_Normal.png',
@@ -690,7 +694,7 @@ def run_full_pipeline(mode='full'):
             'ORM': 'R=AO, G=Roughness, B=Metallic',
             'MaskURP': 'R=Metallic, G=AO, A=Smoothness (1-Roughness)',
             'lod_group': f'objects end in _LOD0 / _LOD1 / _LOD2 under {asset_id}',
-            'collision': f'{o_col.name}: MeshCollider (convex off), renderer hidden',
+            'collision': f'{o_col.name}: MeshCollider (convex off), renderer hidden' if o_col else 'none (hangs above head height, out of reach)',
         },
         'files': {
             'blend': out_blend.name,

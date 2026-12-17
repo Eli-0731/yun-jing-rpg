@@ -1,0 +1,95 @@
+{
+  "asset": "QN03f_Jar_Cloth",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "青釉矮罐（布蒙口、麻線綁）",
+  "note": "0.24 x 0.24 x 0.22 m。矮胖青灰釉罐，口上蒙一塊粗布、麻線綁兩圈，布邊垂到肩上一褶一褶，線頭垂下來。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    0.259,
+    0.2588,
+    0.216
+  ],
+  "bounds_min_m": [
+    -0.1277,
+    -0.1319,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.1313,
+    0.1269,
+    0.216
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 18506,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 9252,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 2774,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 18506,
+    "LOD1": 9252,
+    "LOD2": 2774
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN03f_Jar_Cloth"
+  ],
+  "textures": [
+    "QN03f_Jar_Cloth_Albedo.png",
+    "QN03f_Jar_Cloth_MaskURP.png",
+    "QN03f_Jar_Cloth_Normal.png",
+    "QN03f_Jar_Cloth_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN03f_Jar_Cloth_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN03f_Jar_Cloth_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN03f_Jar_Cloth_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN03f_Jar_Cloth_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN03f_Jar_Cloth.glb",
+  "fbx": "QN03f_Jar_Cloth.fbx",
+  "blend": "QN03f_Jar_Cloth.blend",
+  "reference": "art/references/QN03f/prompt.txt (canisters-three-view-cand-1.png)",
+  "collision_note": "a small piece on a table or shelf, never in the way"
+}

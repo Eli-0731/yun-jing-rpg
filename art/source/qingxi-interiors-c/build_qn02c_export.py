@@ -1,7 +1,6 @@
 """QN02c 藥鋪櫃檯：每件一張 PBR 圖集（直段 2048、轉角段 1024）烘焙、LOD0/1/2、碰撞體、model_info.json 與 .blend/.fbx/.glb 匯出。
 
 用法（須先由 build_qn02c.py 產生 blend/QN02c_Counter.blend）：
-  $env:CUDA_VISIBLE_DEVICES = "-1"
   blender -b --factory-startup -P art/source/qingxi-interiors-c/build_qn02c_export.py
 """
 from pathlib import Path
@@ -9,6 +8,9 @@ import math
 import json
 import shutil
 import bpy
+import os as _qos, sys as _qsys
+_qsys.path.insert(0, _qos.path.dirname(_qos.path.abspath(__file__)))
+import qn_gpu   # 12-15：Cycles 用顯示卡
 import bmesh
 import numpy as np
 from mathutils import Vector, Matrix
@@ -28,7 +30,7 @@ PREV_OUT.mkdir(parents=True, exist_ok=True)
 def set_cpu_cycles(samples=16):
     sc = bpy.context.scene
     sc.render.engine = 'CYCLES'
-    sc.cycles.device = 'CPU'
+    qn_gpu.use_gpu(sc)
     sc.cycles.samples = samples
     sc.cycles.use_denoising = False
     sc.view_settings.view_transform = 'AgX'

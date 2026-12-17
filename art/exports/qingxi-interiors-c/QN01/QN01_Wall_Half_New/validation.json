@@ -5,12 +5,12 @@
     {
       "check": "origin",
       "pass": true,
-      "detail": "LOD0 z from 0.0000 to 3.2001 m, x centre 0.0003 m (floor at z = 0, x centre 0.0 by model_info)"
+      "detail": "LOD0 z from 0.0000 to 3.2001 m, x centre 0.0002 m (floor at z = 0, x centre 0.0 by model_info)"
     },
     {
       "check": "lods",
       "pass": true,
-      "detail": "triangles LOD0/1/2 = 6280 / 3140 / 942 (50% / 15%); objects 1 / 1 / 1"
+      "detail": "triangles LOD0/1/2 = 8994 / 4496 / 1348 (50% / 15%); objects 1 / 1 / 1"
     },
     {
       "check": "collision",
@@ -34,6 +34,6 @@
     }
   ],
   "mesh_qa_warnings": [
-    "hidden back-to-back faces: QN01_Wall_Half_New_LOD0 (1 pairs) - delete to save tris"
+    "QN01_Wall_Half_New_LOD0: 21 n-gons"
   ]
 }

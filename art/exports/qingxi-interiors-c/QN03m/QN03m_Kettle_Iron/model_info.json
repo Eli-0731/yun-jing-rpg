@@ -1,0 +1,97 @@
+{
+  "asset": "QN03m_Kettle_Iron",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "矮胖鑄鐵燒水壺",
+  "note": "0.34 x 0.30 x 0.28 m。寬扁的鑄鐵壺，粗砂面、短嘴，肩上兩個耳環掛一根鐵環提樑；全身燻黑、下半更黑，耳和提樑被手磨出鐵色。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    0.3497,
+    0.301,
+    0.2807
+  ],
+  "bounds_min_m": [
+    -0.1976,
+    -0.1514,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.1521,
+    0.1496,
+    0.2807
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 18560,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 9280,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 2784,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 18560,
+    "LOD1": 9280,
+    "LOD2": 2784
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN03m_Kettle_Iron"
+  ],
+  "textures": [
+    "QN03m_Kettle_Iron_Albedo.png",
+    "QN03m_Kettle_Iron_MaskURP.png",
+    "QN03m_Kettle_Iron_Normal.png",
+    "QN03m_Kettle_Iron_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN03m_Kettle_Iron_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN03m_Kettle_Iron_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN03m_Kettle_Iron_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN03m_Kettle_Iron_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN03m_Kettle_Iron.glb",
+  "fbx": "QN03m_Kettle_Iron.fbx",
+  "blend": "QN03m_Kettle_Iron.blend",
+  "reference": "art/references/QN03m/prompt.txt (kettles-three-view-cand-2.png)",
+  "collision_note": "a small piece on a table or shelf, never in the way",
+  "origin_x_centre_m": -0.0227,
+  "origin_note": "origin on the body axis (bottom centre); the spout reaches out to -X"
+}

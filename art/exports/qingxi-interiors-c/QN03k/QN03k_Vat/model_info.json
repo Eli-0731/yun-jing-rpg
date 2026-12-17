@@ -1,0 +1,94 @@
+{
+  "asset": "QN03k_Vat",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "大水缸（木蓋、葫蘆瓢）",
+  "note": "0.66 x 0.66 x 0.79 m。高約 0.70 m 的黑褐釉粗陶缸，口沿捲邊、釉被磨掉；缸身三四道白色水垢圈、下半一層灰白水漬，腳邊潮黑。四塊木板拼的圓蓋、兩根橫檔、中間一道提把；蓋上擱一把葫蘆瓢（半個葫蘆、竹柄）。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    0.7381,
+    0.7337,
+    0.8165
+  ],
+  "bounds_min_m": [
+    -0.3674,
+    -0.3688,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.3707,
+    0.3649,
+    0.8165
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 30100,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 15050,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 4514,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 30100,
+    "LOD1": 15050,
+    "LOD2": 4514
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN03k_Vat"
+  ],
+  "textures": [
+    "QN03k_Vat_Albedo.png",
+    "QN03k_Vat_MaskURP.png",
+    "QN03k_Vat_Normal.png",
+    "QN03k_Vat_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN03k_Vat_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN03k_Vat_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN03k_Vat_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN03k_Vat_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN03k_Vat_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN03k_Vat.glb",
+  "fbx": "QN03k_Vat.fbx",
+  "blend": "QN03k_Vat.blend",
+  "reference": "art/references/QN03k/prompt.txt (watervat-three-view-cand-2.png)"
+}
