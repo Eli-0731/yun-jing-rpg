@@ -41,6 +41,8 @@ NAME_ZH = {
     'QN01_Door_A': '雙扇木門 A（拼板鐵箍）', 'QN01_Door_B': '雙扇木門 B（框板通氣格）',
     'QN01_Window_A': '木格窗 A（步步錦）', 'QN01_Window_B': '木格窗 B（直欞）',
     'QN01_Roof_8x6': '屋架與瓦底（8 × 6 m）', 'QN01_Roof_9x6': '屋架與瓦底（9 × 6 m）',
+    'QN01_Wall_Solid_SootR': '灶後實牆（較新，燻黑，茶屋 x 3.0）', 'QN01_Wall_Solid_SootL': '灶後實牆（較新，燻黑，茶屋 x 2.0）',
+    'QN01_Wall_Corner_Soot': '灶旁牆角（較新，燻黑，茶屋右後角）',
 }
 REF = {'Door': 'door-three-view-cand-3.png', 'Window': 'window-three-view-cand-3.png', 'Roof': 'truss-three-view-cand-2.png',
        'Wall': 'wall-three-view-cand-1.png', 'Floor': 'QN02a/shell-scene-01.png'}

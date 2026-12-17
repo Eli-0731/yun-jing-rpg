@@ -12,6 +12,7 @@ the window), a waiting bench on the left wall; the small things drop
 onto the tables, trays and stove top.
 """
 from pathlib import Path
+import math
 import sys
 
 HERE = Path(__file__).resolve().parent
@@ -27,13 +28,15 @@ put, drop = room.put, room.drop
 yf, yb, xl, xr = -2.825, 2.825, -4.325, 4.325
 put('QN01_Wall_Corner_Old', -4.0, -2.5, 0, 0)
 put('QN01_Wall_Corner_Old', 4.0, -2.5, 0, 90)
-put('QN01_Wall_Corner_New', 4.0, 2.5, 0, 180)
+put('QN01_Wall_Corner_Soot', 4.0, 2.5, 0, 180)          # r5: soot from the stove below
 put('QN01_Wall_Corner_New', -4.0, 2.5, 0, 270)
 for x, a in ((-3.0, 'QN01_Wall_Solid_Old'), (-2.0, 'QN01_Wall_Window_Old'), (0.0, 'QN03a_PlankBay'),
              (2.0, 'QN01_Wall_Window_Old'), (3.0, 'QN01_Wall_Solid_Old')):
     put(a, x, yf, 0, 0)
 for x in (-3.0, -2.0, -1.0, 1.0, 2.0, 3.0):
-    put('QN01_Wall_Solid_New', x, yb, 0, 180 if int(x+3.5)%2 else 0)
+    turn = 180 if int(x+3.5)%2 else 0
+    soot = {2.0: 'QN01_Wall_Solid_SootL', 3.0: 'QN01_Wall_Solid_SootR'}.get(x)   # r5 (12-18): the two bays behind the stove
+    put(soot or 'QN01_Wall_Solid_New', x, yb, 0, turn)
 put('QN01_Wall_Window_New', 0.0, yb, 0, 180)
 for y in (-1.5, -0.5, 0.5, 1.5):
     turn = 90 if y in (-1.5,.5) else 270
@@ -54,9 +57,14 @@ put('QN03d_Stove', 3.10, 2.26, 0, 0)                 # back-right corner, firewo
 # r3 (12-16): the three tables were too alike - same grid, same angle, all with benches both sides.
 # Table B now stands against the back wall under the window with seats on one side only (the window seat),
 # table A and C sit at their own angles, and the fourth bench waits along the left wall by the door.
-put('QN03b_Table_A', -2.12, 0.85, 0, -10)
-put('QN03b_Bench_A', -2.24, 0.17, 0, -10)
-put('QN03b_Bench_B', -2.0, 1.53, 0, 170)
+# r5 (12-18): the user, "the round table you meant to add": table A and its two benches give way to the QN03o round
+# tea table and four round stools, one on each side between the table's legs
+RT = (-2.08, 0.85)   # 4 cm right of table A's spot, so the way past its left end stays 0.9 m
+put('QN03o_RoundTable', RT[0], RT[1], 0, -10)
+STOOLS = [(round(RT[0] + 0.56 * math.cos(math.radians(a)), 2), round(RT[1] + 0.56 * math.sin(math.radians(a)), 2), r)
+          for a, r in ((-10, 20), (80, 75), (170, 160), (260, 250))]
+for sx, sy, r in STOOLS:
+    put('QN03o_Stool', sx, sy, 0, r)
 put('QN03b_Table_B', 0.00, 2.17, 0, 0)               # against the back wall, under the window
 put('QN03b_Bench_C', 0.00, 1.47, 0, 2)
 put('QN03b_Bench_A', -3.99, -1.25, 0, 90)            # waiting bench along the left wall
@@ -127,19 +135,22 @@ for lv, dy, a, r in SHELF:
 for dy, a, r in ((0.95, 'QN03f_Tube', 0), (0.80, 'QN03f_Tube', 40), (0.20, 'QN03f_Jar_B', 120), (-0.75, 'QN03f_Jar_A', 30)):
     drop(a, SX - 0.01, SY + dy, r, z_from=2.6)
 # the two paper lanterns over tables A and C go in last, so nothing dropped onto those tables lands on them
-put('QN03i_HangLamp', -2.12, 0.85, 1.85, 0)
+put('QN03i_HangLamp', RT[0], RT[1], 1.85, 0)          # r5: over the round table
 put('QN03i_HangLamp', 2.30, -1.78, 1.85, 30)
 
 LIGHTS = {
     'Light_Window_FrontL': (-2.0, -3.0, 1.45), 'Light_Window_FrontR': (2.0, -3.0, 1.45), 'Light_Window_Back': (0.0, 3.0, 1.45),
-    'Light_Door_Front': (0.0, -3.3, 1.3), 'Light_Lamp_TableA': (-2.12, 0.85, 2.0), 'Light_Lamp_TableC': (2.30, -1.78, 2.0),
+    'Light_Door_Front': (0.0, -3.3, 1.3), 'Light_Lamp_TableA': (-2.08, 0.85, 2.0), 'Light_Lamp_TableC': (2.30, -1.78, 2.0),
     'Light_Fire_Stove': (3.10 - 0.33, 2.26 - 0.30, 0.20),
 }
 
 
 def walkways(fps):
-    tA, tB, tC = fps['QN03b_Table_A@-2.12,0.85'], fps['QN03b_Table_B@0.0,2.17'], fps['QN03b_Table_C@2.3,-1.78']
-    bA, bC, bD = fps['QN03b_Bench_A@-2.24,0.17'], fps['QN03b_Bench_C@0.0,1.47'], fps['QN03b_Bench_D@2.231,-2.436']
+    tB, tC = fps['QN03b_Table_B@0.0,2.17'], fps['QN03b_Table_C@2.3,-1.78']
+    bC, bD = fps['QN03b_Bench_C@0.0,1.47'], fps['QN03b_Bench_D@2.231,-2.436']
+    # the round table with its stools, as one block (it stands where table A and benches A, B stood)
+    rt = [fps[f'QN03o_RoundTable@{RT[0]},{RT[1]}']] + [fps[f'QN03o_Stool@{x},{y}'] for x, y, _ in STOOLS]
+    tA = [min(f[0] for f in rt), min(f[1] for f in rt), max(f[2] for f in rt), max(f[3] for f in rt)]
     rear = fps['QN03b_Bench_B@2.369,-1.124']
     wait = fps['QN03b_Bench_A@-3.99,-1.25']
     aisle_x = max(tB[2], bC[2]) + .01
@@ -149,8 +160,8 @@ def walkways(fps):
     return {
         'front_in_from_the_plank_front': {'rect_m': [-0.45, -2.65, 0.45, bC[1] - 0.01], 'width_axis': 'x',
                                           'note': 'from the open plank front straight in to the window table'},
-        'to_table_A': {'rect_m': [bA[2] + 0.01, tA[1] - 0.93, -0.45, tA[1] - 0.01], 'width_axis': 'y',
-                       'note': 'across from the front aisle to bench A, under the turned table'},
+        'to_the_round_table': {'rect_m': [tA[2] + 0.01, tA[1], -0.45, bC[1] - 0.01], 'width_axis': 'y',
+                               'note': 'across from the front aisle to the round table and its stools'},
         'to_the_counter_front': {'rect_m': [0.45, rear[3] + 0.01, ct[2], ct[1] - 0.01],
                                  'width_axis': 'y', 'note': 'customers in front of the counter, between it and table C'},
         'to_table_C': {'rect_m': [0.45, -2.40, min(tC[0], bD[0], rear[0]) - 0.02, -0.95], 'width_axis': 'x', 'note': 'from the front aisle to table C and its benches'},
@@ -158,8 +169,9 @@ def walkways(fps):
                                    'note': 'past the counter\'s left end, between it and the back table, to the server\'s side'},
         'serving_aisle_to_the_stove': {'rect_m': [ct[0], ct[3] + 0.01, sh[0] - 0.01, min(st[1], vat[1]) - 0.01], 'width_axis': 'y',
                                        'note': 'behind the counter, from its left end to the tea shelf, back to the stove front'},
-        'behind_table_A': {'rect_m': [wait[2] + 0.01, bA[1], bA[0] - 0.01, tA[3]], 'width_axis': 'x', 'note': 'past the left end of table A to the back'},
-        'past_the_waiting_bench': {'rect_m': [wait[2] + 0.01, -2.40, -1.60, bA[1] - 0.01], 'width_axis': 'y',
+        'behind_the_round_table': {'rect_m': [wait[2] + 0.01, tA[1], tA[0] - 0.01, tA[3]], 'width_axis': 'x',
+                                   'note': 'past the left end of the round table to the back'},
+        'past_the_waiting_bench': {'rect_m': [wait[2] + 0.01, -2.40, -1.60, tA[1] - 0.01], 'width_axis': 'y',
                                    'note': 'from the front left in front of the waiting bench'},
     }
 

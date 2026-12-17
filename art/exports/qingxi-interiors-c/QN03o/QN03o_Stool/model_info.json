@@ -1,0 +1,94 @@
+{
+  "asset": "QN03o_Stool",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "圓凳",
+  "note": "0.38 x 0.38 x 0.42 m。配圓茶桌的舊木圓凳：兩塊板拼的厚凳面（外緣倒圓），四支圓腿外張，兩層一圈的圓橫棖（前後比左右低一點，互不相碰）。凳面中間磨淡；配 QN03o_RoundTable。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    0.3809,
+    0.38,
+    0.42
+  ],
+  "bounds_min_m": [
+    -0.19,
+    -0.19,
+    -0.0
+  ],
+  "bounds_max_m": [
+    0.1909,
+    0.19,
+    0.42
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 4136,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 2068,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 620,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 4136,
+    "LOD1": 2068,
+    "LOD2": 620
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN03o_Stool"
+  ],
+  "textures": [
+    "QN03o_Stool_Albedo.png",
+    "QN03o_Stool_MaskURP.png",
+    "QN03o_Stool_Normal.png",
+    "QN03o_Stool_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN03o_Stool_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN03o_Stool_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN03o_Stool_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN03o_Stool_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN03o_Stool_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN03o_Stool.glb",
+  "fbx": "QN03o_Stool.fbx",
+  "blend": "QN03o_Stool.blend",
+  "reference": "art/references/QN03o/prompt.txt (stool-three-view-cand-1.png)"
+}

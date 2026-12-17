@@ -107,6 +107,17 @@ def build_module_to_scene(item_id, col=None):
     elif item_id == 'QN01_Wall_Corner_Old':
         main_objs = lib.build_wall_corner(item_id, 1.0, 3.20, 0.35, 'old', seed=107, col=col)
         meta['desc'] = 'Modular 90-degree L-corner wall (old wear), 1.0 x 1.0 x 3.2 m, 0.35 m thick'
+    elif item_id in SOOT:   # r5 (12-18): the tea-house walls behind the stove, soot worked out in room coordinates
+        kind, plume = SOOT[item_id]
+        suite = lib.get_material_suite('new', suffix='_' + item_id[-6:], plume=plume)
+        if kind == 'corner':
+            main_objs = lib.build_wall_corner(item_id, 1.0, 3.20, 0.35, 'new', seed=108, suite=suite, col=col)
+        else:
+            main_objs = lib.build_wall_segment(item_id, 1.0, 3.20, 0.35, None, 'new', seed=102, suite=suite, col=col)
+        meta['desc'] = {'QN01_Wall_Solid_SootR': 'Solid wall (newer wear) for behind a stove: its centre 0.10 m left of the stove centre (room x 3.0)',
+                        'QN01_Wall_Solid_SootL': 'Solid wall (newer wear, turned 180) one bay left of SootR (room x 2.0)',
+                        'QN01_Wall_Corner_Soot': 'Corner (newer wear, turned 180) at the stove end (room x 4.0, y 2.5)'}[item_id] + \
+            '; soot on the inner face: blackest just above the 0.82 m stove top, a column that widens and pales as it rises, pooled under the roof; the three run on across their seams as laid out in QN03a'
     elif item_id == 'QN01_Wall_Corner_New':
         main_objs = lib.build_wall_corner(item_id, 1.0, 3.20, 0.35, 'new', seed=108, col=col)
         meta['desc'] = 'Modular 90-degree L-corner wall (newer wear), 1.0 x 1.0 x 3.2 m, 0.35 m thick'
@@ -173,6 +184,12 @@ def write_wear_attrs(objs, item_id, meta):
                 'value', np.full(len(z), (zlib.crc32(o.name.encode()) % 1000) / 999.0, np.float32))
 
 
+SOOT = {   # (kind, (a, b, cx, d, e, cy)): room_x = a*x + b*y + cx, room_y = d*x + e*y + cy, as placed in QN03a
+    'QN01_Wall_Solid_SootR': ('solid', (1.0, 0.0, 3.0, 0.0, 1.0, 2.825)),
+    'QN01_Wall_Solid_SootL': ('solid', (-1.0, 0.0, 2.0, 0.0, -1.0, 2.825)),
+    'QN01_Wall_Corner_Soot': ('corner', (-1.0, 0.0, 4.0, 0.0, -1.0, 2.5)),
+}
+
 ALL_ITEMS = [
     'QN01_Wall_Solid_Old',
     'QN01_Wall_Solid_New',
@@ -194,6 +211,9 @@ ALL_ITEMS = [
     'QN01_Window_B',
     'QN01_Roof_8x6',
     'QN01_Roof_9x6',
+    'QN01_Wall_Solid_SootR',
+    'QN01_Wall_Solid_SootL',
+    'QN01_Wall_Corner_Soot',
 ]
 
 

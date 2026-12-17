@@ -40,6 +40,8 @@ namespace YunJing.Editor
             // r4 tea-house dressing: the counter, the tea shelf and the 1.6 m peg rail 2048; the kettles, jars, lantern, blind,
             // price board, vat, bucket, sieve and gongfu set are smaller than a person (or thin), 1024
             { "QN03e_TeaShelf", 2048 }, { "QN03l_Counter", 2048 }, { "QN03g_PegRail", 2048 }, { "QN03g_Sieve", 1024 }, { "QN04d_Counter", 2048 },
+            // r5 (12-18): the round tea table 2048 like the square ones; its stool (0.38 m) 1024
+            { "QN03o_RoundTable", 2048 }, { "QN03o_Stool", 1024 },
         };
         static readonly string[] R4Small = { "QN03f_", "QN03h_", "QN03i_", "QN03j_", "QN03k_", "QN03m_", "QN03n_",
                                                     "QN04e_", "QN04f_", "QN04g_", "QN04h_", "QN04i_" };

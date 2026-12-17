@@ -77,6 +77,14 @@ PASS QN01_Wall_Corner_Old: 1 URP Lit materials (QN01_Wall_Corner_Old), every one
 PASS QN01_Wall_Corner_Old: baked atlases QN01_Wall_Corner_Old 2048 (2048 for pieces larger than a person, 1024 for the rest)
 PASS QN01_Wall_Corner_Old: QN01_Wall_Corner_Old_Collision imported as a MeshCollider (24 triangles)
 PASS QN01_Wall_Corner_Old: a ray from behind (+Z) at x = 0.00, y = 0.30 m stops on the collider at z = -0.15
+PASS QN01_Wall_Corner_Soot: imported size 1.050 x 1.051 x 3.200 m matches model_info 1.0499 x 1.0509 x 3.2003 within 2 cm
+PASS QN01_Wall_Corner_Soot: lowest point at y = 0.000 (model_info 0.000; origin on the floor)
+PASS QN01_Wall_Corner_Soot: triangles LOD0/1/2 = 30374 / 15186 / 4556 (50% / 15%), model_info 30374 / 15186 / 4556
+PASS QN01_Wall_Corner_Soot: objects per LOD 1 / 1 / 1 (model_info 1 / 1 / 1)
+PASS QN01_Wall_Corner_Soot: 1 URP Lit materials (QN01_Wall_Corner_Soot), every one with base, normal and mask maps
+PASS QN01_Wall_Corner_Soot: baked atlases QN01_Wall_Corner_Soot 2048 (2048 for pieces larger than a person, 1024 for the rest)
+PASS QN01_Wall_Corner_Soot: QN01_Wall_Corner_Soot_Collision imported as a MeshCollider (24 triangles)
+PASS QN01_Wall_Corner_Soot: a ray from behind (+Z) at x = 0.00, y = 0.30 m stops on the collider at z = -0.15
 PASS QN01_Wall_Door_New: imported size 2.002 x 0.450 x 3.201 m matches model_info 2.0018 x 0.4497 x 3.2004 within 2 cm
 PASS QN01_Wall_Door_New: lowest point at y = 0.000 (model_info 0.000; origin on the floor)
 PASS QN01_Wall_Door_New: triangles LOD0/1/2 = 24572 / 12286 / 3684 (50% / 15%), model_info 24572 / 12286 / 3684
@@ -125,6 +133,22 @@ PASS QN01_Wall_Solid_Old: 1 URP Lit materials (QN01_Wall_Solid_Old), every one w
 PASS QN01_Wall_Solid_Old: baked atlases QN01_Wall_Solid_Old 2048 (2048 for pieces larger than a person, 1024 for the rest)
 PASS QN01_Wall_Solid_Old: QN01_Wall_Solid_Old_Collision imported as a MeshCollider (12 triangles)
 PASS QN01_Wall_Solid_Old: a ray from behind (+Z) at x = 0.00, y = 0.30 m stops on the collider at z = 0.18
+PASS QN01_Wall_Solid_SootL: imported size 1.002 x 0.447 x 3.200 m matches model_info 1.0018 x 0.4474 x 3.2003 within 2 cm
+PASS QN01_Wall_Solid_SootL: lowest point at y = 0.000 (model_info 0.000; origin on the floor)
+PASS QN01_Wall_Solid_SootL: triangles LOD0/1/2 = 17390 / 8694 / 2608 (50% / 15%), model_info 17390 / 8694 / 2608
+PASS QN01_Wall_Solid_SootL: objects per LOD 1 / 1 / 1 (model_info 1 / 1 / 1)
+PASS QN01_Wall_Solid_SootL: 1 URP Lit materials (QN01_Wall_Solid_SootL), every one with base, normal and mask maps
+PASS QN01_Wall_Solid_SootL: baked atlases QN01_Wall_Solid_SootL 2048 (2048 for pieces larger than a person, 1024 for the rest)
+PASS QN01_Wall_Solid_SootL: QN01_Wall_Solid_SootL_Collision imported as a MeshCollider (12 triangles)
+PASS QN01_Wall_Solid_SootL: a ray from behind (+Z) at x = 0.00, y = 0.30 m stops on the collider at z = 0.18
+PASS QN01_Wall_Solid_SootR: imported size 1.002 x 0.447 x 3.200 m matches model_info 1.0018 x 0.4474 x 3.2003 within 2 cm
+PASS QN01_Wall_Solid_SootR: lowest point at y = 0.000 (model_info 0.000; origin on the floor)
+PASS QN01_Wall_Solid_SootR: triangles LOD0/1/2 = 17390 / 8694 / 2608 (50% / 15%), model_info 17390 / 8694 / 2608
+PASS QN01_Wall_Solid_SootR: objects per LOD 1 / 1 / 1 (model_info 1 / 1 / 1)
+PASS QN01_Wall_Solid_SootR: 1 URP Lit materials (QN01_Wall_Solid_SootR), every one with base, normal and mask maps
+PASS QN01_Wall_Solid_SootR: baked atlases QN01_Wall_Solid_SootR 2048 (2048 for pieces larger than a person, 1024 for the rest)
+PASS QN01_Wall_Solid_SootR: QN01_Wall_Solid_SootR_Collision imported as a MeshCollider (12 triangles)
+PASS QN01_Wall_Solid_SootR: a ray from behind (+Z) at x = 0.00, y = 0.30 m stops on the collider at z = 0.18
 PASS QN01_Wall_Window_New: imported size 1.002 x 0.452 x 3.201 m matches model_info 1.0021 x 0.4517 x 3.2004 within 2 cm
 PASS QN01_Wall_Window_New: lowest point at y = 0.000 (model_info 0.000; origin on the floor)
 PASS QN01_Wall_Window_New: triangles LOD0/1/2 = 14994 / 7496 / 2248 (50% / 15%), model_info 14994 / 7496 / 2248
@@ -603,6 +627,22 @@ PASS QN03n_Gongfu: objects per LOD 1 / 1 / 1 (model_info 1 / 1 / 1)
 PASS QN03n_Gongfu: 1 URP Lit materials (QN03n_Gongfu), every one with base, normal and mask maps
 PASS QN03n_Gongfu: baked atlases QN03n_Gongfu 1024 (2048 for pieces larger than a person, 1024 for the rest)
 PASS QN03n_Gongfu: no collision, as model_info says (never in the way)
+PASS QN03o_RoundTable: imported size 0.900 x 0.900 x 0.760 m matches model_info 0.9 x 0.9 x 0.76 within 2 cm
+PASS QN03o_RoundTable: lowest point at y = 0.000 (model_info 0.000; origin on the floor)
+PASS QN03o_RoundTable: triangles LOD0/1/2 = 7000 / 3500 / 1050 (50% / 15%), model_info 7000 / 3500 / 1050
+PASS QN03o_RoundTable: objects per LOD 1 / 1 / 1 (model_info 1 / 1 / 1)
+PASS QN03o_RoundTable: 1 URP Lit materials (QN03o_RoundTable), every one with base, normal and mask maps
+PASS QN03o_RoundTable: baked atlases QN03o_RoundTable 2048 (2048 for pieces larger than a person, 1024 for the rest)
+PASS QN03o_RoundTable: QN03o_RoundTable_Collision imported as a MeshCollider (12 triangles)
+PASS QN03o_RoundTable: a ray from behind (+Z) at x = 0.00, y = 0.30 m stops on the collider at z = 0.45
+PASS QN03o_Stool: imported size 0.381 x 0.380 x 0.420 m matches model_info 0.3809 x 0.38 x 0.42 within 2 cm
+PASS QN03o_Stool: lowest point at y = 0.000 (model_info 0.000; origin on the floor)
+PASS QN03o_Stool: triangles LOD0/1/2 = 4136 / 2068 / 620 (50% / 15%), model_info 4136 / 2068 / 620
+PASS QN03o_Stool: objects per LOD 1 / 1 / 1 (model_info 1 / 1 / 1)
+PASS QN03o_Stool: 1 URP Lit materials (QN03o_Stool), every one with base, normal and mask maps
+PASS QN03o_Stool: baked atlases QN03o_Stool 1024 (2048 for pieces larger than a person, 1024 for the rest)
+PASS QN03o_Stool: QN03o_Stool_Collision imported as a MeshCollider (12 triangles)
+PASS QN03o_Stool: a ray from behind (+Z) at x = 0.00, y = 0.21 m stops on the collider at z = 0.19
 PASS QN04a_FloorGrit: imported size 7.347 x 5.335 x 0.050 m matches model_info 7.3472 x 5.3347 x 0.0497 within 2 cm
 PASS QN04a_FloorGrit: lowest point at y = -0.034 (model_info -0.034; origin on the floor)
 PASS QN04a_FloorGrit: triangles LOD0/1/2 = 50348 / 25172 / 7540 (50% / 15%), model_info 50348 / 25172 / 7540

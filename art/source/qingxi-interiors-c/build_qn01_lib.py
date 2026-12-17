@@ -392,7 +392,47 @@ def flagstone_mat(name, dust_sides=()):
     return m
 
 
-def get_material_suite(wear='old', suffix=''):
+STOVE_X, STOVE_TOP, FACE_Y, INNER_X = 3.10, 0.82, 2.65, 4.15   # the tea house (QN03a): the stove under the back wall, right
+
+
+def _stove_soot(N, L, pos, c, plume):
+    """Soot from a stove standing against the wall, on the plaster's inner face (r5, 12-18, the tea house).
+    plume = (a, b, cx, d, e, cy): this piece's place in the room, room_x = a*x + b*y + cx, room_y = d*x + e*y + cy, so the
+    stain runs on across the seams between pieces (it is worked out in room coordinates, noise included).
+    Where it comes from decides its shape: blackest just above the stove top (nearest the fire), a column that widens
+    and pales as it rises, ragged tongues where the smoke licked up, and a second band where it pooled under the roof;
+    only on faces inside the room."""
+    a, b, cx, d, e, cy = plume
+    sep = N.new('ShaderNodeSeparateXYZ'); L.new(pos, sep.inputs[0])
+    x, y, z = sep.outputs[0], sep.outputs[1], sep.outputs[2]
+    wx = ct.mth(N, L, 'ADD', ct.mth(N, L, 'ADD', ct.mth(N, L, 'MULTIPLY', x, a), ct.mth(N, L, 'MULTIPLY', y, b)), cx)
+    wy = ct.mth(N, L, 'ADD', ct.mth(N, L, 'ADD', ct.mth(N, L, 'MULTIPLY', x, d), ct.mth(N, L, 'MULTIPLY', y, e)), cy)
+    wp = N.new('ShaderNodeCombineXYZ'); L.new(wx, wp.inputs[0]); L.new(wy, wp.inputs[1]); L.new(z, wp.inputs[2])
+    h = ct.mth(N, L, 'MULTIPLY', ct.mth(N, L, 'SUBTRACT', z, STOVE_TOP), 1.0 / (3.2 - STOVE_TOP), clamp=True)
+    w = ct.mth(N, L, 'ADD', 1.00, ct.mth(N, L, 'MULTIPLY', h, 0.60))                       # half width 1.0 -> 1.6 m
+    # distance from the stove's column along the wall; round the corner onto the side wall it counts the run away from
+    # the back wall too, so the stain is gone before that wall's next (ordinary) piece
+    off = ct.mth(N, L, 'MULTIPLY', ct.mth(N, L, 'MAXIMUM', ct.mth(N, L, 'SUBTRACT', FACE_Y, wy), 0.0), 1.6)
+    dx = ct.mth(N, L, 'ADD', ct.mth(N, L, 'ABSOLUTE', ct.mth(N, L, 'SUBTRACT', wx, STOVE_X)), off)
+    tongue = ct.nz(N, L, 2.2, 5, 0.6, (3.0, 3.0, 0.45), wp.outputs[0])                       # licks stretched upward
+    dxj = ct.mth(N, L, 'SUBTRACT', dx, ct.mth(N, L, 'MULTIPLY', ct.mth(N, L, 'SUBTRACT', tongue, 0.5), 0.75))
+    lat = ct.mth(N, L, 'SUBTRACT', 1.0, ct.mask(N, L, ct.mth(N, L, 'DIVIDE', dxj, w), -0.15, 1.05))   # fades from the middle out, no flat top
+    rise = ct.mask(N, L, z, STOVE_TOP - 0.02, STOVE_TOP + 0.16)
+    near = ct.mth(N, L, 'SUBTRACT', 1.0, ct.mth(N, L, 'MULTIPLY', h, 0.35))                   # paler as it rises
+    lat = ct.mth(N, L, 'MULTIPLY', lat, ct.mth(N, L, 'SUBTRACT', 1.0, ct.mask(N, L, dx, 1.30, 1.56)))   # gone by the next piece's seam
+    col = ct.mth(N, L, 'MULTIPLY', ct.mth(N, L, 'MULTIPLY', lat, rise), near)
+    pool = ct.mth(N, L, 'MULTIPLY', ct.mask(N, L, z, 2.45, 3.12),
+                  ct.mth(N, L, 'SUBTRACT', 1.0, ct.mask(N, L, ct.mth(N, L, 'ADD', dx, ct.mth(N, L, 'MULTIPLY', tongue, 0.15)), 1.05, 1.50)))
+    tot = ct.mth(N, L, 'MAXIMUM', col, ct.mth(N, L, 'MULTIPLY', pool, 0.62))
+    inside = ct.mth(N, L, 'MULTIPLY', ct.mth(N, L, 'SUBTRACT', 1.0, ct.mask(N, L, wy, FACE_Y + 0.03, FACE_Y + 0.05)),
+                    ct.mth(N, L, 'SUBTRACT', 1.0, ct.mask(N, L, wx, INNER_X + 0.01, INNER_X + 0.03)))
+    grain = ct.nz(N, L, 14.0, 4, 0.6, None, wp.outputs[0])                                    # soot sits unevenly on lime
+    tot = ct.mth(N, L, 'MULTIPLY', ct.mth(N, L, 'MULTIPLY', tot, inside), ct.mth(N, L, 'ADD', 0.62, ct.mth(N, L, 'MULTIPLY', grain, 0.55)))
+    tot = ct.mth(N, L, 'MULTIPLY', tot, 1.20, clamp=True)
+    return ct.mix(N, L, tot, c, ct.mix(N, L, 1.0, c, (0.10, 0.085, 0.07), 'MULTIPLY'))
+
+
+def get_material_suite(wear='old', suffix='', plume=None):
     """建立並快取一套完整材質（白灰泥、亂石牆腳、內砌石心、舊木 XYZ、青石板、夯土、瓦底、熟鐵、花崗石礎）。"""
     tag = f'{wear}{suffix}'
     suite = {}
@@ -475,6 +515,8 @@ def get_material_suite(wear='old', suffix=''):
         c = ct.mix(N, L, ct.mth(N, L, 'MULTIPLY', damp, 0.72 if old else 0.32), c, (0.24, 0.225, 0.19))
         rain = ct.mth(N, L, 'MULTIPLY', ct.mask(N, L, ct.nz(N, L, 1.0, 5, 0.6, (9.0, 9.0, 0.5), pos), 0.56, 0.74), ct.mask(N, L, gz, 1.9, 3.1))
         c = ct.mix(N, L, ct.mth(N, L, 'MULTIPLY', rain, 0.6 if old else 0.25), c, (0.30, 0.28, 0.24))
+        if plume is not None:
+            c = _stove_soot(N, L, pos, c, plume)
         pt = N.new('ShaderNodeNewGeometry').outputs['Pointiness']
         c = ct.mix(N, L, 0.8, c, ct.ramp(N, L, pt, [(0.45, (0.62, 0.58, 0.52)), (0.50, (1, 1, 1)), (0.57, (1.12, 1.10, 1.06))]), 'MULTIPLY')
         L.new(c, B.inputs['Base Color'])
