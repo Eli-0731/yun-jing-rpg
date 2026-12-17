@@ -895,6 +895,78 @@ if 'islet' in AV:
             e.location = (x, y, ground_z(x, y) - .05); e.rotation_euler.z += 2.1 + j
     print('ISL DONE', flush=True)
 # ---------------- 12/17 三根燈柱拆開（藍圖：前兩盞在路兩側離路中 2.5 m，第三盞再往裡）----------------
+if 'forest' in AV:
+    # 12/17 使用者圈出 TR03 樟樹近看很糟（紙板大葉、粗短幹）→ 整片樹林換成掃描葉的 W1/W2/W3 三種野樹，空隙補種
+    import random as _r; from mathutils import noise; FR = _r.Random(517)
+    SETS = []
+    for f in ('wa1', 'wb1', 'wc1'):
+        with bpy.data.libraries.load('D:/chengtian/4-素材與快取/bark-sample/broadleaf_J_%s.blend' % f, link=False) as (s_, d_):
+            d_.objects = [n for n in s_.objects if n.startswith(('Leaves', 'Limb', 'Twigs', 'Root'))]
+        obs = [o for o in d_.objects if o is not None]; lv = [o for o in obs if o.name.startswith('Leaves')]; wd = [o for o in obs if o not in lv]
+        tmp = bpy.data.collections.new('TMPW_' + f); sc.collection.children.link(tmp)
+        for o in wd: tmp.objects.link(o)
+        bpy.context.view_layer.update(); bpy.ops.object.select_all(action='DESELECT')
+        for o in wd: o.select_set(True)
+        bpy.context.view_layer.objects.active = wd[0]; bpy.ops.object.convert(target='MESH'); bpy.ops.object.join(); w = bpy.context.view_layer.objects.active   # 幹枝併成一件，416 棵才不會爆物件數
+        w.data.name = 'FW_%s_Wood' % f; lv[0].data.name = 'FW_%s_Leaves' % f; SETS.append((w.data, lv[0].data, w.matrix_world.copy(), lv[0].matrix_world.copy()))
+        bpy.data.objects.remove(w, do_unlink=True); bpy.data.objects.remove(lv[0], do_unlink=True); bpy.data.collections.remove(tmp)
+        print('FOREST set', f, len(SETS[-1][0].polygons), len(SETS[-1][1].polygons), flush=True)
+    def put_w(k, x, y, z, sz, nm):
+        e = bpy.data.objects.new(nm, None); sc.collection.objects.link(e); e.location = (x, y, z); e.scale = (sz,) * 3; e.rotation_euler = (0, 0, FR.uniform(0, 6.283))
+        for me, mw, t in ((SETS[k][0], SETS[k][2], 'W'), (SETS[k][1], SETS[k][3], 'L')):
+            c = bpy.data.objects.new(nm + '_' + t, me); sc.collection.objects.link(c); c.parent = e; c.matrix_basis = mw
+    OLD = [o for o in bpy.data.objects if o.name.startswith('V_FOREST') and o.parent is None]; POS = []; dead = []
+    def kind(x, y): 
+        v = noise.noise(Vector((x * .03, y * .03, 4.2))) + FR.uniform(-.45, .45)      # 同種的樹會一小群一小群
+        return 0 if v < -.12 else 1 if v < .22 else 2
+    for i, o in enumerate(OLD):
+        l = o.matrix_world.translation; near = math.hypot(l.x, l.y + 40) < 95
+        put_w(kind(l.x, l.y), l.x, l.y, ground_z(l.x, l.y) - .05, FR.uniform(.85, 1.15) if near else FR.uniform(1.05, 1.4), 'FOREST_%03d' % i); POS.append((l.x, l.y)); dead += [o] + list(o.children_recursive)
+    for o in dead: bpy.data.objects.remove(o, do_unlink=True)
+    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); n2 = 0
+    BAM = [o.matrix_world.translation.copy() for o in bpy.data.objects if o.parent is None and o.name.startswith(('V_Bamboo', 'V_Grove'))]
+    for _ in range(6000):      # 補種：只補在既有樹林旁的空隙，村子、田、東側規劃區、溪岸都不碰
+        if n2 >= 260: break
+        a = FR.choice(POS[:len(OLD)]); an = FR.uniform(0, 6.283); d_ = FR.uniform(8, 12); x, y = a[0] + d_ * math.cos(an), a[1] + d_ * math.sin(an)
+        if math.hypot(x, y + 40) < 92 or (36 < x < 122 and -100 < y < 12) or (-8 < x < 92 and y < -90 and y > -170): continue
+        if any((x - b[0]) ** 2 + (y - b[1]) ** 2 < 58 for b in POS) or any((x - b.x) ** 2 + (y - b.y) ** 2 < 16 for b in BAM): continue
+        ok_ = True
+        for dx, dy in ((0, 0), (3.5, 0), (-3.5, 0), (0, 3.5), (0, -3.5)):
+            h, loc, nn, _, ob, _ = sc.ray_cast(dg, Vector((x + dx, y + dy, ground_z(x + dx, y + dy) + 2.2)), Vector((0, 0, -1)), distance=6)
+            if not h or not ob.name.startswith('Ground'): ok_ = False; break
+        if not ok_: continue
+        put_w(kind(x, y), x, y, ground_z(x, y) - .05, FR.uniform(.9, 1.35), 'FOREST_X%03d' % n2); POS.append((x, y)); n2 += 1
+    for g_ in list(bpy.data.meshes):
+        if g_.users == 0 and g_.name.startswith('TR03'): bpy.data.meshes.remove(g_)
+    print('FOREST swapped', len(OLD), 'added', n2, flush=True)
+if 'foresttint' in AV:
+    # 12/17 新樹太螢光綠、遠處沒有空氣感：葉色往橄欖黃綠收、每棵深淺不同；後來加進來的材質全部補接 AirFog
+    AF = bpy.data.node_groups['AirFog']; nt_n = 0
+    leafm = {}
+    for o in bpy.data.objects:
+        if o.type != 'MESH': continue
+        if o.name.startswith('FOREST_') and o.name.endswith('_L'): leafm[o.data.materials[0]] = (.435, .480, .66, .80, 1.10)
+        elif o.parent and o.parent.name.startswith('ZONE_MULBERRY') and o.material_slots and o.material_slots[0].material and 'Leaf' in o.material_slots[0].material.name: leafm[o.data.materials[0]] = (.450, .485, .72, .85, 1.10)
+    for m, (h0, h1, sat, v0, v1) in leafm.items():
+        if m.get('olive'): continue
+        m['olive'] = 1; N, L = m.node_tree.nodes, m.node_tree.links; mu = next(n for n in N if n.type == 'MIX' and n.data_type == 'RGBA'); out = next(q for q in mu.outputs if q.type == 'RGBA')
+        tgt = [l.to_socket for l in out.links]; hs = N.new('ShaderNodeHueSaturation'); oi = N.new('ShaderNodeObjectInfo'); hs.inputs['Saturation'].default_value = sat
+        for nm, a, b, k in (('Hue', h0, h1, 1), ('Value', v0, v1, 7.31)):
+            fr = N.new('ShaderNodeMath'); fr.operation = 'MULTIPLY'; fr.inputs[1].default_value = k; L.new(oi.outputs['Random'], fr.inputs[0]); f2 = N.new('ShaderNodeMath'); f2.operation = 'FRACT'; L.new(fr.outputs[0], f2.inputs[0])
+            mp = N.new('ShaderNodeMapRange'); mp.inputs['To Min'].default_value = a; mp.inputs['To Max'].default_value = b; L.new(f2.outputs[0], mp.inputs['Value']); L.new(mp.outputs[0], hs.inputs[nm])
+        L.new(out, hs.inputs['Color'])
+        for t in tgt: L.new(hs.outputs['Color'], t)
+        for n in N:
+            if n.type == 'HUE_SAT' and n is not hs: n.inputs['Value'].default_value = 1.45; n.inputs['Saturation'].default_value = 1.05
+    used = {sl.material for o in bpy.data.objects if o.type == 'MESH' and (o.name.startswith('FOREST_') or (o.parent and o.parent.name.startswith('ZONE_MULBERRY'))) for sl in o.material_slots if sl.material}   # 全部材質都加會爆顯存，只加樹
+    for m in used:
+        if not m.node_tree or m.get('air') or m.name.startswith(('Smoke', 'SM01', 'Haze')) or any(n.type in ('VOLUME_PRINCIPLED', 'PRINCIPLED_VOLUME') for n in m.node_tree.nodes): continue
+        ot = next((q for q in m.node_tree.nodes if q.type == 'OUTPUT_MATERIAL' and q.is_active_output), None)
+        if not ot or not ot.inputs['Surface'].is_linked: continue
+        m['air'] = 1; tgt = ot.inputs['Surface']; mxn = tgt.links[0].from_node
+        if mxn.type == 'MIX_SHADER' and mxn.inputs[1].is_linked and mxn.inputs[1].links[0].from_node.type == 'BSDF_TRANSPARENT': tgt = mxn.inputs[2]      # 葉片卡：只霧化葉子，透明處不能加，不然疊成藍色
+        s_ = tgt.links[0].from_socket; q = m.node_tree.nodes.new('ShaderNodeGroup'); q.node_tree = AF; m.node_tree.links.new(s_, q.inputs[0]); m.node_tree.links.new(q.outputs[0], tgt); nt_n += 1
+    print('TINT leaf mats', len(leafm), 'air added', nt_n, flush=True)
 if 'lamps3' in AV:
     bpy.context.view_layer.update(); root = next(o for o in bpy.data.objects if o.name.startswith('STORY_ST03')); T_ = [(.1, -100.9), (5.55, -100.9), (2.3, -76.9)]; OLDY = (-99.2, -96.6, -94.0); nl = [0, 0, 0]
     z_old = root.matrix_world.translation.z
@@ -1999,6 +2071,21 @@ if 'upwin' in AV:
     print('UPWIN placed', NW, flush=True)
 bpy.context.view_layer.update()
 SAVEAS = next((a[7:] for a in AV if a.startswith('saveas=')), 'A1_village_zones')
+SHOTS.update({'ES0': ((30, -135, 52), (80, -42, 0), 26), 'ES1': ((47, -73.6, 2.9), (72, -76, 2.2), 24), 'ES2': ((74.6, -69, 3.1), (76, -50, 3.6), 24), 'ES3': ((68.2, -15.6, 3.2), (90, -10, 3.8), 22), 'ES4': ((112, -12, 10.6), (58, -38, 1), 24), 'ES5': ((63.6, -41.2, 3.1), (56.5, -33, 2.5), 20), 'ES6': ((66.2, -11.5, 3.1), (77, -20, 3.2), 24), 'OV1B': ((0, -190, 85), (0, -40, 0), 26)})
+if 'east' in AV: exec(compile(open(ZD + 'east_side.py', encoding='utf-8').read(), 'east_side.py', 'exec'))
+SHOTS.update({'H1': ((40, -64, 2.9), (20, -32, 4), 24), 'H2': ((22, -33, 1.8), (36, -56, 1.6), 24), 'H3': ((40, -40, 4.5), (28, -52, 0), 24)})
+if 'lane' in AV: exec(compile(open(ZD + 'lane.py', encoding='utf-8').read(), 'lane.py', 'exec'))
+SHOTS['TOP'] = ((-5, -28, 120), (-5, -27.99, 0), 24)
+if 'verge' in AV: exec(compile(open(ZD + 'verge.py', encoding='utf-8').read(), 'verge.py', 'exec'))
+SHOTS.update({'GL1': ((1.5, -56, 1.8), (6, -38, 2), 24), 'GL2': ((28.5, -2.5, 1.9), (37, -18, 1.8), 24), 'GL3': ((-25, -3, 1.9), (-38, -5, 2), 24), 'GL4': ((-3, -84, 2.2), (-17, -70, 1.5), 24)})
+SHOTS.update({'D_OV1': ((0, -190, 85), (0, -40, 0), 26), 'D_OV2': ((110, 55, 70), (-5, -35, 0), 24), 'D_OV3': ((-125, -45, 55), (0, -35, 0), 24), 'D_E1': ((1, -100, 1.7), (0, -40, 5), 24), 'D_E2': ((15, -106, 1.7), (-3, -80, 2.5), 24), 'D_E3': ((-22, -98, 6), (4, -80, 1), 24), 'D_P1': ((-1.5, -31, 2.9), (0, 0, 8.0), 17), 'D_P2': ((1.5, 22, 2.2), (0, 0, 6.0), 17), 'D_P3': ((21, -4, 2.2), (0, 0, 6.0), 17), 'D_P4': ((-20, 4, 2.2), (0, 0, 6.0), 17), 'D_K1': ((-58, -47, 2.0), (-25, -8, 6), 22), 'D_K2': ((-44.6, -16, 4.0), (-34, -58, -1), 24), 'D_K3': ((-30, -15.5, 1.7), (-46, -19, 1.5), 24), 'D_K4': ((-72, 86, 3.0), (-46, 0, 3), 24), 'D_K5': ((-27, -72, 2.0), (-40, -58, -0.5), 24), 'D_X1': ((0, -74, 1.7), (-3, -140, 3), 22), 'D_X2': ((-6, -178, 3), (0, -60, 8), 24), 'D_X3': ((22, -132, 1.7), (6, -142, 1.5), 24), 'D_H1': ((40, -64, 1.7), (20, -32, 4), 24), 'D_H2': ((22, -33, 1.7), (36, -56, 1.5), 24), 'D_H3': ((40, -40, 4.5), (28, -52, 0), 24), 'D_T1': ((34, -6, 2.0), (55, 3, 1.5), 22), 'D_T2': ((68, 14, 3.0), (45, -2, 1), 24), 'D_A1': ((-5, -60, 1.8), (-25, -70, 1.5), 24), 'D_A2': ((-38, -60, 2.5), (-18, -70, 1), 24), 'D_N1': ((5, 66, 6), (0, -25, 4), 24)})
+if 'lawns' in AV: import re; exec(compile(open(ZD + 'lawns.py', encoding='utf-8').read(), 'lawns.py', 'exec'))
+if 'plaza2' in AV: exec(compile(open(ZD + 'plaza.py', encoding='utf-8').read(), 'plaza.py', 'exec'))
+if 'banks' in AV: import re; exec(compile(open(ZD + 'banks.py', encoding='utf-8').read(), 'banks.py', 'exec'))
+if 'market' in AV: import re; exec(compile(open(ZD + 'market_ring.py', encoding='utf-8').read(), 'market_ring.py', 'exec'))
+SHOTS.update({'MR1': ((.6, -31.5, 1.8), (0, 0, 4.2), 26), 'MR2': ((8.2, -9.2, 1.7), (14.5, 6, 1.5), 24), 'MR3': ((0, -40, 17), (0, -7, 0), 26), 'MR4': ((1.6, 10.8, 1.75), (-9.5, 11.5, 1.3), 24), 'MR5': ((-1.2, -24.5, 1.7), (3.2, -14, 1.7), 24)})      # 市集鏡頭
+if 'creek' in AV: import re, numpy as np; exec(compile(open(ZD + 'creekside.py', encoding='utf-8').read(), 'creekside.py', 'exec'))
+if 'entrance' in AV: import re, numpy as np; exec(compile(open(ZD + 'entrance.py', encoding='utf-8').read(), 'entrance.py', 'exec'))
 if 'save' in AV: bpy.ops.wm.save_as_mainfile(filepath=A1 + 'village/' + SAVEAS + '.blend', compress=True)
 if 'render' in AV:
     cam = bpy.data.objects.new('zone_cam', bpy.data.cameras.new('zone_cam')); sc.collection.objects.link(cam); sc.camera = cam
@@ -2009,7 +2096,21 @@ if 'render' in AV:
         sc.cycles.device = 'GPU'
     except Exception as e: print(e)
     only = next((a[5:].split(',') for a in AV if a.startswith('only=')), list(SHOTS))
+    if 'half' in AV: sc.cycles.samples = 40; sc.render.resolution_x, sc.render.resolution_y = 1120, 630
+    if 'tex1k' in AV:      # 大遠景：貼圖最大 1024，只影響算圖
+        sc.render.use_simplify = True; sc.render.simplify_subdivision_render = 6; print('TEX options', [i.identifier for i in sc.cycles.bl_rna.properties['texture_limit_render'].enum_items], flush=True); sc.cycles.texture_limit_render = '1024'
+    # 省記憶體：每個鏡頭只算看得到的 + 30 m 內的（影子），太小看不見的也不算；只影響算圖，不存檔
+    bpy.context.view_layer.update(); CU = []
+    for o in bpy.data.objects:
+        if o.type == 'MESH' and not o.hide_render: bb = [o.matrix_world @ Vector(c) for c in o.bound_box]; c_ = sum(bb, Vector()) / 8; CU.append((o, c_, max((b - c_).length for b in bb)))
+    def cull(loc, tg, ln):
+        L_ = Vector(loc); f_ = (Vector(tg) - L_).normalized(); half = math.atan(18 / ln * 1.15) + .10; n_ = 0
+        for o, c_, r_ in CU:
+            d = (c_ - L_).length; keep = r_ > 60 or (d - r_ < 30 and (r_ > .25 or d < 45)) or (f_.angle(c_ - L_, 0) - math.asin(min(1, r_ / max(d, .01))) < half and r_ / d > (.0012 if d < 40 else .0035)); o.hide_render = not keep; n_ += not keep
+        print('CULL', n_, '/', len(CU), flush=True)
     for k in only:
         loc, tg, ln = SHOTS[k]; cam.location = loc; cam.data.lens = ln; cam.rotation_euler = (Vector(tg) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
+        cam.data.type = 'ORTHO' if k == 'TOP' else 'PERSP'; cam.data.ortho_scale = 150; cam.data.clip_end = 3000
+        if k != 'TOP' and 'nocull' not in AV: cull(loc, tg, ln)
         sc.render.filepath = ZD + f'vz_{TAG}_{k}.png'; bpy.ops.render.render(write_still=True); print('SHOT', k, flush=True)
 print('ZONES DONE')
