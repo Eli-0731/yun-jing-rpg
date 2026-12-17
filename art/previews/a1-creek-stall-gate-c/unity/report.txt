@@ -26,9 +26,9 @@ PASS GT01_01_YardGate: a ray from behind (+Z) at x = -1.2, y = 0.2 m stops on th
 PASS GT01_01_YardGate: two leaves on their hinges: GT01_01_YardGate_DoorL_LOD0 at (-0.764, 0.000, 0.050), rest angle 0 deg about Y; GT01_01_YardGate_DoorR_LOD0 at (0.764, 0.000, 0.050), rest angle 62 deg about Y
 PASS GT01_01_YardGate: GT01_01_YardGate_DoorL_LOD0 swings about its hinge: shut 0.78 x 0.10 m, opened 90 deg into the yard 0.10 x 0.78 m (reaches z = 0.81)
 PASS GT01_01_YardGate: GT01_01_YardGate_DoorR_LOD0 swings about its hinge: shut 0.78 x 0.10 m, opened 90 deg into the yard 0.10 x 0.78 m (reaches z = 0.81)
-PASS GT01_02_YardGateShut: imported size 2.900 x 1.622 x 2.597 m matches model_info 2.9 x 1.622 x 2.5973 within 2 cm
+PASS GT01_02_YardGateShut: imported size 2.900 x 1.631 x 2.597 m matches model_info 2.9 x 1.6306 x 2.5973 within 2 cm
 PASS GT01_02_YardGateShut: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
-PASS GT01_02_YardGateShut: triangles LOD0/1/2 = 28802 / 14402 / 4276 (50% / 15%), model_info 28802 / 14402 / 4276
+PASS GT01_02_YardGateShut: triangles LOD0/1/2 = 36392 / 18197 / 5415 (50% / 15%), model_info 36392 / 18197 / 5415
 PASS GT01_02_YardGateShut: objects per LOD 4 / 4 / 4 (model_info 4 / 4 / 4)
 PASS GT01_02_YardGateShut: 2 URP Lit materials (GT01_02_YardGateShut_Main, GT01_02_YardGateShut_RoofTiles), every one with base, normal and mask maps
 PASS GT01_02_YardGateShut: baked atlases GT01_02_YardGateShut_Albedo 2048 (imported 1024) (model_info 2048: 1024 for a prop, 2048 for the gate, larger than a person)
@@ -37,9 +37,9 @@ PASS GT01_02_YardGateShut: a ray from behind (+Z) at x = -1.2, y = 0.2 m stops o
 PASS GT01_02_YardGateShut: two leaves on their hinges: GT01_02_YardGateShut_DoorL_LOD0 at (-0.764, 0.000, 0.050), rest angle 0 deg about Y; GT01_02_YardGateShut_DoorR_LOD0 at (0.764, 0.000, 0.050), rest angle 0 deg about Y
 PASS GT01_02_YardGateShut: GT01_02_YardGateShut_DoorL_LOD0 swings about its hinge: shut 0.78 x 0.10 m, opened 90 deg into the yard 0.10 x 0.78 m (reaches z = 0.81)
 PASS GT01_02_YardGateShut: GT01_02_YardGateShut_DoorR_LOD0 swings about its hinge: shut 0.78 x 0.10 m, opened 90 deg into the yard 0.10 x 0.78 m (reaches z = 0.81)
-PASS GT01_03_YardGateOld: imported size 2.900 x 1.622 x 2.640 m matches model_info 2.9 x 1.622 x 2.6398 within 2 cm
+PASS GT01_03_YardGateOld: imported size 2.900 x 1.631 x 2.640 m matches model_info 2.9 x 1.6306 x 2.6398 within 2 cm
 PASS GT01_03_YardGateOld: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
-PASS GT01_03_YardGateOld: triangles LOD0/1/2 = 28806 / 14404 / 4276 (50% / 15%), model_info 28806 / 14404 / 4276
+PASS GT01_03_YardGateOld: triangles LOD0/1/2 = 36348 / 18175 / 5407 (50% / 15%), model_info 36348 / 18175 / 5407
 PASS GT01_03_YardGateOld: objects per LOD 4 / 4 / 4 (model_info 4 / 4 / 4)
 PASS GT01_03_YardGateOld: 2 URP Lit materials (GT01_03_YardGateOld_Main, GT01_03_YardGateOld_RoofTiles), every one with base, normal and mask maps
 PASS GT01_03_YardGateOld: baked atlases GT01_03_YardGateOld_Albedo 2048 (imported 1024) (model_info 2048: 1024 for a prop, 2048 for the gate, larger than a person)
@@ -48,9 +48,9 @@ PASS GT01_03_YardGateOld: a ray from behind (+Z) at x = -1.2, y = 0.2 m stops on
 PASS GT01_03_YardGateOld: two leaves on their hinges: GT01_03_YardGateOld_DoorL_LOD0 at (-0.764, 0.000, 0.050), rest angle -12 deg about Y; GT01_03_YardGateOld_DoorR_LOD0 at (0.764, 0.000, 0.050), rest angle 24 deg about Y
 PASS GT01_03_YardGateOld: GT01_03_YardGateOld_DoorL_LOD0 swings about its hinge: shut 0.78 x 0.10 m, opened 90 deg into the yard 0.10 x 0.78 m (reaches z = 0.81)
 PASS GT01_03_YardGateOld: GT01_03_YardGateOld_DoorR_LOD0 swings about its hinge: shut 0.78 x 0.10 m, opened 90 deg into the yard 0.10 x 0.78 m (reaches z = 0.81)
-PASS GT01_04_YardGateHung: imported size 2.900 x 1.622 x 2.597 m matches model_info 2.9 x 1.622 x 2.5973 within 2 cm
+PASS GT01_04_YardGateHung: imported size 2.900 x 1.631 x 2.597 m matches model_info 2.9 x 1.6306 x 2.5973 within 2 cm
 PASS GT01_04_YardGateHung: lowest point at y = 0.000 (model_info 0.000; 0 = origin on the ground)
-PASS GT01_04_YardGateHung: triangles LOD0/1/2 = 42462 / 21232 / 6326 (50% / 15%), model_info 42462 / 21232 / 6326
+PASS GT01_04_YardGateHung: triangles LOD0/1/2 = 49616 / 24808 / 7398 (50% / 15%), model_info 49616 / 24808 / 7398
 PASS GT01_04_YardGateHung: objects per LOD 4 / 4 / 4 (model_info 4 / 4 / 4)
 PASS GT01_04_YardGateHung: 2 URP Lit materials (GT01_04_YardGateHung_Main, GT01_04_YardGateHung_RoofTiles), every one with base, normal and mask maps
 PASS GT01_04_YardGateHung: baked atlases GT01_04_YardGateHung_Albedo 2048 (imported 1024) (model_info 2048: 1024 for a prop, 2048 for the gate, larger than a person)

@@ -4,7 +4,7 @@
 | 工作包 | docs/execution/2026-11-28/C-150h-A1-pavilion-cottage-and-yard.md B 批（共同標準：00-150h-A1-共同標準.md） |
 | ID | DK01（兩件：DK01_01–02）、MS04（四件：MS04_01–04）、GT01（四件：GT01_01–04） |
 | 分支／PR | art/c-1128-dk-ms-gt-creek-stall-gate ／ #165 |
-| 版本 | GT01_01 為 v004、MS04_01 為 v003（#165 複審），GT01_01 保留 `v001/`–`v003/`、MS04_01 保留 `v001/`、`v002/`。其他八件維持 v001 |
+| 版本 | GT01_01 為 v004、MS04_01 為 v003（#165 複審），GT01_01 保留 `v001/`–`v003/`、MS04_01 保留 `v001/`、`v002/`。GT01_02–04 為 v002（12-18，保留 `v001/`）；其他五件維持 v001 |
 | 狀態 | Exported ／ Imported（Unity 6000.3.28f1 獨立匯入檢查，見下）／ Visually Verified（Blender 與 Unity 審圖、和概念圖同方向並排）／ In-game Verified：未驗（沒放進正式場景） |
 | 素材來源 | 原創；三視圖參考在 `art/references/DK01/`、`art/references/MS04/`、`art/references/GT01/`；材質、瓦片貼圖與零件函式沿用 Josh 的 `art/source/village-houses-b/`，烘焙與貼圖輸出沿用 A 批的 `art/source/a1-pavilion-cottage-c/build_a1.py`（同一個專案內，都未複製、未修改）；木頭和石頭疊了 ambientCG 的照片掃描材質（CC0：Wood062、Wood060、Wood059、Rock020、Rock001），圖檔不放進 repo |
 | 實際工時 | 約 1.6 小時（2026-12-01 22:15–23:55，三件三視圖、建模、烘焙與三輪修正、Unity 檢查與對圖）；12-07 木頭、竹子、石頭改疊照片掃描材質，再重建 10 件；工作包估 36 小時 |
@@ -25,6 +25,22 @@
 - 重建：`blender -b --factory-startup -P art/source/a1-creek-stall-gate-c/build_b.py -- <ID> --force`；概念圖對照：`art/source/a1-pavilion-cottage-c/render_concept.py`；Unity：`UNITY=<Unity.exe 6000.3.28f1> sh art/source/a1-creek-stall-gate-c/unity/run_unity_check.sh`。
 
 **GT01 的門扇**：每扇門是自己的物件（`<ID>_DoorL_LOD0–2`、`<ID>_DoorR_LOD0–2`），原點在門軸上（Blender x = ±0.764、y = 0.05、z = 0；Unity 是 x = ±0.764、y = 0、z = 0.05），繞 Blender Z（Unity Y）轉就能開關：0° 是關，往院內（+Y）開，左扇角度為正、右扇為負。各件的靜止角度寫在 model_info 的 `parts.leaves`。門扇沒有碰撞（框、牆和屋簷有），遊戲裡要擋人的話在門扇物件上加 BoxCollider 跟著轉。兩側石牆斷面和 R01_DryStoneWall_Straight 一樣（0.62 m 厚、0.95 m 高），端面在 x = ±1.45 m（`Socket_Wall_L`／`_R`），R01 直段從那裡接出去；GT01_01 自 v002 起的石牆延長到 x = ±2.0 m（端面插座跟著移）。
+
+## 第五輪（GT01_02–04 v002，12-18）
+
+使用者要求把 GT01_01 的新做法套到另外三款院門：GT01_02（兩扇關）、GT01_03（舊）、GT01_04（掛辣椒玉米）。
+
+- **套上的：**
+  - 霧面深灰陶土瓦（細孔取自 Bricks058），瓦溝中線和搭接邊上方有小塊苔墊和落葉；
+  - 屋脊、脊頭、瓦當用同一種陶土，瓦當有壓邊；
+  - 柱樑和門板是沿紋開裂、灰化的舊木；
+  - 牆石換成較深、帶苔的石頭；
+  - 右側石墩是大小亂石錯縫。
+- **沒套的（只有 GT01_01 有）：** 石牆延長到 1 m、左牆抹石灰。三款的石牆維持 0.45 m，端面仍在 x = ±1.45 m，和 R01 接的位置不變。
+- **程式：** `gt01.py` 把原本只看 `r2` 的地方分成兩種。材質用 `mat_v4()`，四款都會套；牆長和石灰還是只看 `r2`。
+- **對照（左 v001、右 v002，同一個鏡頭）：** [GT01_02](../../previews/a1-creek-stall-gate-c/GT01_02_YardGateShut/compare/GT01_02_YardGateShut-v001-vs-v002.jpg) · [GT01_03](../../previews/a1-creek-stall-gate-c/GT01_03_YardGateOld/compare/GT01_03_YardGateOld-v001-vs-v002.jpg) · [GT01_04](../../previews/a1-creek-stall-gate-c/GT01_04_YardGateHung/compare/GT01_04_YardGateHung-v001-vs-v002.jpg)
+- **檢查：** 三款驗收全部通過；Unity 6000.3.28f1 匯入檢查 92 項全部通過（三款佔 33 項）。
+- **還不夠好：** GT01_03（舊）原本瓦上的苔比其他款多，換成新瓦面後和另外兩款差不多，只剩正脊上的草和缺板看得出舊。
 
 ## 第四輪（GT01_01 v004，12-16，#165 複審）
 
@@ -190,59 +206,59 @@
 
 ### GT01_02_YardGateShut 院門（兩扇關）
 
-院門（兩扇都關）：同 GT01_01。
+院門（兩扇都關）：同 GT01_01。 v002（12-18，照 GT01_01 的 v003／v004）：霧面深灰陶土瓦、瓦溝中線和搭接邊上方的小塊苔墊和落葉，屋脊、脊頭、瓦當用同一種陶土，柱樑沿紋開裂的舊木，右側石墩大小亂石錯縫；石牆維持 0.45 m（R01 接口不變）、不抹石灰。
 
 | 項目 | 數字 |
 |---|---|
 | 擺放 | A1 民居巷 |
 | 三視圖 | `art/references/GT01/`，選用 cand-2（92） |
-| 尺寸（x × y × 高） | 2.90 × 1.62 × 2.60 m |
-| 三角面 LOD0／1／2 | 28,802／14,402／4,276（50%／15%） |
+| 尺寸（x × y × 高） | 2.90 × 1.63 × 2.60 m |
+| 三角面 LOD0／1／2 | 36,392／18,197／5,415（50%／15%） |
 | 物件／材質（每個 LOD） | 4 個物件（本體 1、門扇 2、Detail_Small 1）／2 個材質 |
 | 圖集 | Albedo 2048；共用瓦片 1024 |
-| 貼圖密度（看得到的面，中位數 px/m） | Main 252 |
+| 貼圖密度（看得到的面，中位數 px/m） | Main 225 |
 | 碰撞 | 有（GT01_02_YardGateShut_Collision） |
-| 檔案 | `art/exports/a1-creek-stall-gate-c/GT01_02_YardGateShut/GT01_02_YardGateShut_v001.fbx`、`.glb`、`Textures/`、`model_info.json`、`validation.json`；`art/source/a1-creek-stall-gate-c/blend/GT01_02_YardGateShut_v001.blend` |
+| 檔案 | `art/exports/a1-creek-stall-gate-c/GT01_02_YardGateShut/GT01_02_YardGateShut_v002.fbx`、`.glb`、`Textures/`、`model_info.json`、`validation.json`；`art/source/a1-creek-stall-gate-c/blend/GT01_02_YardGateShut_v002.blend`；v001 在 `GT01_02_YardGateShut/v001/` |
 | 預覽 | `art/previews/a1-creek-stall-gate-c/GT01_02_YardGateShut/`（hero、線框、LOD 對照、十視圖） |
-| 概念圖對照 | （同 GT01_04 的造型，見 GT01_04） |
+| 概念圖對照 | `art/previews/a1-creek-stall-gate-c/GT01_02_YardGateShut/compare/GT01_02_YardGateShut-v001-vs-v002.jpg`（概念圖／v001／v002 同方向並排） |
 | Blender 驗收 | 全部通過（13 項） |
 
 ### GT01_03_YardGateOld 院門（舊）
 
-院門（舊一點）：左扇缺一片門板，正脊上長草，瓦上苔多，兩扇都微開。
+院門（舊一點）：左扇缺一片門板，正脊上長草，瓦上苔多，兩扇都微開。 v002（12-18，照 GT01_01 的 v003／v004）：霧面深灰陶土瓦、瓦溝中線和搭接邊上方的小塊苔墊和落葉，屋脊、脊頭、瓦當用同一種陶土，柱樑沿紋開裂的舊木，右側石墩大小亂石錯縫；石牆維持 0.45 m（R01 接口不變）、不抹石灰。
 
 | 項目 | 數字 |
 |---|---|
 | 擺放 | A1 民居巷 |
 | 三視圖 | `art/references/GT01/`，選用 cand-2（92） |
-| 尺寸（x × y × 高） | 2.90 × 1.62 × 2.64 m |
-| 三角面 LOD0／1／2 | 28,806／14,404／4,276（50%／15%） |
+| 尺寸（x × y × 高） | 2.90 × 1.63 × 2.64 m |
+| 三角面 LOD0／1／2 | 36,348／18,175／5,407（50%／15%） |
 | 物件／材質（每個 LOD） | 4 個物件（本體 1、門扇 2、Detail_Small 1）／2 個材質 |
 | 圖集 | Albedo 2048；共用瓦片 1024 |
-| 貼圖密度（看得到的面，中位數 px/m） | Main 257 |
+| 貼圖密度（看得到的面，中位數 px/m） | Main 225 |
 | 碰撞 | 有（GT01_03_YardGateOld_Collision） |
-| 檔案 | `art/exports/a1-creek-stall-gate-c/GT01_03_YardGateOld/GT01_03_YardGateOld_v001.fbx`、`.glb`、`Textures/`、`model_info.json`、`validation.json`；`art/source/a1-creek-stall-gate-c/blend/GT01_03_YardGateOld_v001.blend` |
+| 檔案 | `art/exports/a1-creek-stall-gate-c/GT01_03_YardGateOld/GT01_03_YardGateOld_v002.fbx`、`.glb`、`Textures/`、`model_info.json`、`validation.json`；`art/source/a1-creek-stall-gate-c/blend/GT01_03_YardGateOld_v002.blend`；v001 在 `GT01_03_YardGateOld/v001/` |
 | 預覽 | `art/previews/a1-creek-stall-gate-c/GT01_03_YardGateOld/`（hero、線框、LOD 對照、十視圖） |
-| 概念圖對照 | （同 GT01_04 的造型，見 GT01_04） |
+| 概念圖對照 | `art/previews/a1-creek-stall-gate-c/GT01_03_YardGateOld/compare/GT01_03_YardGateOld-v001-vs-v002.jpg`（概念圖／v001／v002 同方向並排） |
 | Blender 驗收 | 全部通過（13 項） |
 
 ### GT01_04_YardGateHung 院門（掛辣椒玉米，照概念圖 6）
 
-院門（照概念圖 6）：門楣臨巷那面、柱子外側釘子上掛兩串乾辣椒和一束五根的玉米，兩扇都開往院內。
+院門（照概念圖 6）：門楣臨巷那面、柱子外側釘子上掛兩串乾辣椒和一束五根的玉米，兩扇都開往院內。 v002（12-18，照 GT01_01 的 v003／v004）：霧面深灰陶土瓦、瓦溝中線和搭接邊上方的小塊苔墊和落葉，屋脊、脊頭、瓦當用同一種陶土，柱樑沿紋開裂的舊木，右側石墩大小亂石錯縫；石牆維持 0.45 m（R01 接口不變）、不抹石灰。
 
 | 項目 | 數字 |
 |---|---|
 | 擺放 | A1 民居巷 |
 | 三視圖 | `art/references/GT01/`，選用 cand-2（92） |
-| 尺寸（x × y × 高） | 2.90 × 1.62 × 2.60 m |
-| 三角面 LOD0／1／2 | 42,462／21,232／6,326（50%／15%） |
+| 尺寸（x × y × 高） | 2.90 × 1.63 × 2.60 m |
+| 三角面 LOD0／1／2 | 49,616／24,808／7,398（50%／15%） |
 | 物件／材質（每個 LOD） | 4 個物件（本體 1、門扇 2、Detail_Small 1）／2 個材質 |
 | 圖集 | Albedo 2048；共用瓦片 1024 |
-| 貼圖密度（看得到的面，中位數 px/m） | Main 242 |
+| 貼圖密度（看得到的面，中位數 px/m） | Main 214 |
 | 碰撞 | 有（GT01_04_YardGateHung_Collision） |
-| 檔案 | `art/exports/a1-creek-stall-gate-c/GT01_04_YardGateHung/GT01_04_YardGateHung_v001.fbx`、`.glb`、`Textures/`、`model_info.json`、`validation.json`；`art/source/a1-creek-stall-gate-c/blend/GT01_04_YardGateHung_v001.blend` |
+| 檔案 | `art/exports/a1-creek-stall-gate-c/GT01_04_YardGateHung/GT01_04_YardGateHung_v002.fbx`、`.glb`、`Textures/`、`model_info.json`、`validation.json`；`art/source/a1-creek-stall-gate-c/blend/GT01_04_YardGateHung_v002.blend`；v001 在 `GT01_04_YardGateHung/v001/` |
 | 預覽 | `art/previews/a1-creek-stall-gate-c/GT01_04_YardGateHung/`（hero、線框、LOD 對照、十視圖） |
-| 概念圖對照 | `art/previews/a1-creek-stall-gate-c/GT01_04_YardGateHung/compare/GT01_04_YardGateHung-vs-concept6.jpg` |
+| 概念圖對照 | `art/previews/a1-creek-stall-gate-c/GT01_04_YardGateHung/compare/GT01_04_YardGateHung-v001-vs-v002.jpg`（概念圖／v001／v002 同方向並排） |
 | Blender 驗收 | 全部通過（13 項） |
 
 

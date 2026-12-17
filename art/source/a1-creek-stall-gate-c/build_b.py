@@ -52,7 +52,7 @@ def tidy_info(aid):
     d = json.loads(f.read_text(encoding='utf-8'))
     d['textures_note'] = 'baked atlas: Albedo (sRGB), Normal (OpenGL +Y), ORM (R AO, G roughness, B metallic), MaskURP (R metallic, G AO, A smoothness)' + \
         ('; roof tiles: shared VL_RoofTiles_* (Josh)' if any('RoofTiles' in m for m in d.get('materials', [])) else '')
-    if aid == 'GT01_01_YardGate' and d.get('version') in ('v003', 'v004'):
+    if (aid == 'GT01_01_YardGate' and d.get('version') in ('v003', 'v004')) or (aid.startswith('GT01_') and d.get('version') == 'v002' and aid != 'GT01_01_YardGate'):
         d['textures_note'] = d['textures_note'].replace('shared VL_RoofTiles_* (Josh)', 'local matte grey clay VL_RoofTiles_* variant (pores from Bricks058), moss cushions in the channels')
         d['modeling_method'] = bvh.ASSETS[aid]['method']
         d['unity']['materials']['M_' + aid + '_RoofTiles']['uv'] = 'own (tile cells, local dark variant)'
