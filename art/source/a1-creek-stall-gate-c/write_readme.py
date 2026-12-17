@@ -28,7 +28,7 @@ HEAD = f"""| 項目 | 內容 |
 | 工作包 | docs/execution/2026-11-28/C-150h-A1-pavilion-cottage-and-yard.md B 批（共同標準：00-150h-A1-共同標準.md） |
 | ID | DK01（兩件：DK01_01–02）、MS04（四件：MS04_01–04）、GT01（四件：GT01_01–04） |
 | 分支／PR | {BRANCH} ／ #165 |
-| 版本 | MS04_01、GT01_01 為 v003（#165 複審），保留 `v001/` 和 `v002/`。其他八件維持 v001 |
+| 版本 | GT01_01 為 v004、MS04_01 為 v003（#165 複審），GT01_01 保留 `v001/`–`v003/`、MS04_01 保留 `v001/`、`v002/`。其他八件維持 v001 |
 | 狀態 | Exported ／ Imported（Unity 6000.3.28f1 獨立匯入檢查，見下）／ Visually Verified（Blender 與 Unity 審圖、和概念圖同方向並排）／ In-game Verified：未驗（沒放進正式場景） |
 | 素材來源 | 原創；三視圖參考在 `art/references/DK01/`、`art/references/MS04/`、`art/references/GT01/`；材質、瓦片貼圖與零件函式沿用 Josh 的 `art/source/village-houses-b/`，烘焙與貼圖輸出沿用 A 批的 `art/source/a1-pavilion-cottage-c/build_a1.py`（同一個專案內，都未複製、未修改）；木頭和石頭疊了 ambientCG 的照片掃描材質（CC0：Wood062、Wood060、Wood059、Rock020、Rock001），圖檔不放進 repo |
 | 實際工時 | 約 1.6 小時（2026-12-01 22:15–23:55，三件三視圖、建模、烘焙與三輪修正、Unity 檢查與對圖）；12-07 木頭、竹子、石頭改疊照片掃描材質，再重建 10 件；工作包估 36 小時 |
@@ -50,6 +50,15 @@ HEAD = f"""| 項目 | 內容 |
 
 **GT01 的門扇**：每扇門是自己的物件（`<ID>_DoorL_LOD0–2`、`<ID>_DoorR_LOD0–2`），原點在門軸上（Blender x = ±0.764、y = 0.05、z = 0；Unity 是 x = ±0.764、y = 0、z = 0.05），繞 Blender Z（Unity Y）轉就能開關：0° 是關，往院內（+Y）開，左扇角度為正、右扇為負。各件的靜止角度寫在 model_info 的 `parts.leaves`。門扇沒有碰撞（框、牆和屋簷有），遊戲裡要擋人的話在門扇物件上加 BoxCollider 跟著轉。兩側石牆斷面和 R01_DryStoneWall_Straight 一樣（0.62 m 厚、0.95 m 高），端面在 x = ±1.45 m（`Socket_Wall_L`／`_R`），R01 直段從那裡接出去；GT01_01 自 v002 起的石牆延長到 x = ±2.0 m（端面插座跟著移）。
 
+## 第四輪（GT01_01 v004，12-16，#165 複審）
+
+只改 GT01_01 的瓦面和屋脊，其他沒動。每次只改一項、同一個鏡頭前後比。
+
+- **瓦面**：v003 的瓦像深色大理石。原因是取 RoofingTiles001（石板魚鱗瓦）時把它的瓦片輪廓和斜向刮痕也帶進來，法線貼圖把這些輪廓畫成一道道白色 V 紋；搭接邊又加了一條淺色磨亮帶，變成白色橫條。v004 拿掉這張石板照片，改從 [ambientCG Bricks058](https://ambientcg.com/view?id=Bricks058)（CC0，青磚，和小青瓦是同一種窯燒灰陶）只取磚面內的細孔和砂粒：每個取樣窗都落在一塊磚面裡、不碰灰縫，只取高頻細節，瓦保留自己的深灰。白色斑點和淺色搭接帶拿掉，搭接邊只少一點煙灰；粗糙度提高到 0.74–0.98，霧面、幾乎不反光。
+- **苔**：v003 的苔是瓦溝裡一條條黃色橫線。v004 改成橄欖綠、一小塊一小塊（約 2–4 cm）的苔墊，只長在積水和積砂的地方：板瓦瓦溝中線、下一片瓦的搭接邊上方；筒瓦上不長。瓦溝的 UV 橫向壓縮，所以苔墊的雜訊在 x 方向縮小，放回屋頂上才是圓的。
+- **屋脊、脊頭、瓦當**：v003 用村屋共用的陶瓦材質，在這個尺度看起來是一條平滑的灰帶，苔是模糊大塊。v004 換成和瓦面同一套陶土：三層深淺（大塊窯色、中尺度斑、細砂）各自拉開對比、細孔、少量淺色砂粒；苔墊小而邊緣清楚，長在朝上的面和接縫裡。
+- 對照（左 v003、右 v004，同一個鏡頭）：[院門眼高](../../previews/a1-creek-stall-gate-c/GT01_01_YardGate/compare/GT01_01_YardGate-v003-vs-v004.jpg) · [屋瓦近景](../../previews/a1-creek-stall-gate-c/GT01_01_YardGate/compare/GT01_01_YardGate-detail-v004.jpg) · [15 m](../../previews/a1-creek-stall-gate-c/GT01_01_YardGate/compare/GT01_01_YardGate-15m-v004.jpg)
+
 ## 第三輪（v003，#165 複審）
 
 - MS04_01 保留兩串辣椒和上下層貨物，將 11 束乾藥草改為 7 大束。每束有 23 枝乾葉、21 枝黃花或 29 枝紫穗，吊結以下約 55–61 cm，最寬處約 21–29 cm。增加葉片寬度、下垂長度和花穗厚度。
@@ -57,8 +66,8 @@ HEAD = f"""| 項目 | 內容 |
 - MS04_01 乾葉與花穗沿用同一張 2048 圖集，右側 128 像素分成 3 款乾葉和 5 款花苞共用。葉片沿主脈對齊，邊緣枯黃。紫穗每枝有四層花苞與頂芽，共 13 顆。辣椒沿用原來的造型和材質。[掛束近景對照](../../previews/a1-creek-stall-gate-c/MS04_01_HerbRack/compare/MS04_01_HerbRack-herbs-v003.jpg)
 - 重建掛束需要兩份 CC0 素材。[ambientCG Leaf001](https://ambientcg.com/view?id=Leaf001) 的 2K-JPG Color 放在材質目錄的 Leaf001 子目錄。[Lavender Flower Closeup 2.jpg](https://commons.wikimedia.org/wiki/File:Lavender_Flower_Closeup_2.jpg) 原圖以 `Lavender_Flower_Closeup_2.jpg` 存在材質目錄根層。由 `herb_cells.py` 取樣並寫入圖集，法線與粗糙度由表面明暗推算。原圖不隨模型交付。
 - MS04_01 三盤保留原位置和傾角。紅豆與小米依堆面分布立體顆粒，豆皮略亮，穀粒偏霧。右盤放了 72 片乾藥根，切面分出外皮和根芯。
-- v003 局部調整前後對照：[三盤近景](../../previews/a1-creek-stall-gate-c/MS04_01_HerbRack/compare/MS04_01_HerbRack-detail-v003.jpg) · [屋瓦近景](../../previews/a1-creek-stall-gate-c/GT01_01_YardGate/compare/GT01_01_YardGate-detail-v003.jpg)
-- 匯出模型同角度對照：[乾藥草](../../previews/a1-creek-stall-gate-c/MS04_01_HerbRack/compare/MS04_01_HerbRack-v002-vs-v003.jpg) · [院門](../../previews/a1-creek-stall-gate-c/GT01_01_YardGate/compare/GT01_01_YardGate-v002-vs-v003.jpg)
+- v003 局部調整前後對照：[三盤近景](../../previews/a1-creek-stall-gate-c/MS04_01_HerbRack/compare/MS04_01_HerbRack-detail-v003.jpg) · [屋瓦近景](../../previews/a1-creek-stall-gate-c/GT01_01_YardGate/v003/compare/GT01_01_YardGate-detail-v003.jpg)
+- 匯出模型同角度對照：[乾藥草](../../previews/a1-creek-stall-gate-c/MS04_01_HerbRack/compare/MS04_01_HerbRack-v002-vs-v003.jpg) · [院門](../../previews/a1-creek-stall-gate-c/GT01_01_YardGate/v003/compare/GT01_01_YardGate-v002-vs-v003.jpg)
 
 ## 第二輪（v002，2026-12-13，#165 審查）
 
@@ -87,7 +96,9 @@ def section(aid, ref, zh, where, pick, compares):
     fails = [c['check'] for c in v['checks'] if not c['pass']]
     cmp_ = '；'.join(f'`{PRE}/{aid}/compare/{aid}-vs-{c}.jpg`' for c in compares) or f'（同 {SAME[ref]} 的造型，見 {SAME[ref]}）'
     objs = b['LOD0']['objects']; ver = i.get('version', 'v001')
-    if ver == 'v003':
+    if ver == 'v004':
+        cmp_ = f'`{PRE}/{aid}/compare/{aid}-v003-vs-v004.jpg`（v003／v004 同角度）'
+    elif ver == 'v003':
         cmp_ = f'`{PRE}/{aid}/compare/{aid}-v002-vs-v003.jpg`（v002／v003 同角度）'
     elif ver != 'v001':
         cmp_ = f'`{PRE}/{aid}/compare/{aid}-v001-vs-v002.jpg`（概念圖／v001／v002 同方向並排）'
@@ -103,7 +114,7 @@ def section(aid, ref, zh, where, pick, compares):
 | 尺寸（x × y × 高） | {d[0]:.2f} × {d[1]:.2f} × {d[2]:.2f} m{'（含水面下的木樁 0.72 m）' if ref == 'DK01' else ''} |
 | 三角面 LOD0／1／2 | {tri(b, 'LOD0'):,}／{tri(b, 'LOD1'):,}／{tri(b, 'LOD2'):,}（{tri(b, 'LOD1') / tri(b, 'LOD0'):.0%}／{tri(b, 'LOD2') / tri(b, 'LOD0'):.0%}） |
 | 物件／材質（每個 LOD） | {objs} 個物件（{parts}）／{b['LOD0']['materials']} 個材質 |
-| 圖集 | {atl}{'；專用深灰瓦 1024' if roof and ver == 'v003' else '；共用瓦片 1024' if roof else ''} |
+| 圖集 | {atl}{'；專用深灰瓦 1024' if roof and ver in ('v003', 'v004') else '；共用瓦片 1024' if roof else ''} |
 | 貼圖密度（看得到的面，中位數 px/m） | {dens} |
 | 碰撞 | {'有（' + aid + '_Collision）' if i.get('collision') else '無'} |
 | 檔案 | `art/exports/a1-creek-stall-gate-c/{aid}/{aid}_{ver}.fbx`、`.glb`、`Textures/`、`model_info.json`、`validation.json`；`art/source/a1-creek-stall-gate-c/blend/{aid}_{ver}.blend`{'；v001 在 `' + aid + '/v001/`' if ver != 'v001' else ''} |
@@ -126,9 +137,9 @@ TAIL = """
 
 - 沒有放進正式場景，也沒有在遊戲裡走過；FPS 與手機效能沒有測。
 - DK01 的水、岸邊泥地由核心組做；平台的岸端擱在一塊扁石上，擺的時候石頭要半埋進岸。
-- GT01_01 v003 的 VL_RoofTiles_* 四張貼圖為專用深灰版，匯入時須從該件 Textures 載入。重建時將 RoofingTiles001_2K-JPG 的 Color、NormalGL、Roughness 放在 YC_PHOTO_TEX 指向的目錄下的 RoofingTiles001 子目錄。GT01_02–04 沿用原共用瓦。
+- GT01_01 v004 的 VL_RoofTiles_* 四張貼圖為專用深灰版，匯入時須從該件 Textures 載入。重建時將 Bricks058_2K-JPG 的 Color 放在 YC_PHOTO_TEX 指向的目錄下的 Bricks058 子目錄（v003 用的 RoofingTiles001 已不需要）。GT01_02–04 沿用原共用瓦。
 - MS04 的藥草束是一枝一枝的葉片（沒有葉片卡），面數較多；LOD1／LOD2 照比例減。MS04_01 v003 的 LOD0 共 209,018 個三角面（v001 約 11 萬）。近看 2048 圖集中的細編紋比原材質柔和，提把和補強篾條保留立體輪廓。
-- GT01_01 v003 左牆的石灰只抹正反兩面，沒有包到牆的外端面；近看斷口邊比真的石灰略厚（8 mm），表面的粗砂顆粒在 hero 距離看不太出來。
+- GT01_01 左牆的石灰（v003 起，v004 沒動）只抹正反兩面，沒有包到牆的外端面；近看斷口邊比真的石灰略厚（8 mm），表面的粗砂顆粒在 hero 距離看不太出來。
 """
 
 

@@ -59,7 +59,7 @@ def gate_tiles():
     # Private tile cells; never write to the shared house material.
     import numpy as np
     from pathlib import Path
-    out = Path(__file__).resolve().parents[4] / 'tooling/bake-cache/gt01_01_v003_clay/Textures'
+    out = Path(__file__).resolve().parents[4] / 'tooling/bake-cache/gt01_01_v004_clay/Textures'
     out.mkdir(parents=True,exist_ok=True)
     name = 'VL_RoofTiles_BaseColor.png'
     im = bpy.data.images.load(str(SHARED_TILES/name),check_existing=False)
@@ -78,34 +78,49 @@ def gate_tiles():
         return (a[iy,ix]*(1-tx)+a[iy,ix+1]*tx)*(1-ty)+(a[iy+1,ix]*(1-tx)+a[iy+1,ix+1]*tx)*ty
     coarse,grain,dust = noise(49),noise(11),noise(2)
     grey = np.clip(.119+.36*(lum-np.median(lum))+.041*(coarse-.5)+.023*(grain-.5)+.022*(dust-.5),.065,.195)
-    # Sample 24 interiors from ambientCG RoofingTiles001. Leave the
-    # shingle edges out: each cell belongs to one curved clay tile.
     import os
     textures = Path(os.environ.get('YC_PHOTO_TEX') or Path(__file__).resolve().parents[4]/'tooling/textures')
-    row = (y*3//h)
-    sx = ((x*8//w+.5+(u-.5)*.52)/8)
-    sy = ((row*5+.37+((y*3/h)%1-.5)*.64)/16)
-    sx += (row%2)*.0625
-    def sample(label):
-        path = textures/'RoofingTiles001'/('RoofingTiles001_2K-JPG_'+label+'.jpg')
-        source = bpy.data.images.load(str(path),check_existing=False)
-        source.colorspace_settings.name='Non-Color'
-        sw,sh = source.size
-        data = np.empty((sh,sw,4),np.float32)
-        source.pixels.foreach_get(data.ravel())
-        bpy.data.images.remove(source)
-        return data[sh-1-(sy*sh).astype(int),(sx*sw).astype(int)%sw,:3]
-    def contrast(a):
-        return np.clip((a-np.median(a))/max(.01,a.std()),-2.4,2.4)
-    weather = contrast(sample('Color').mean(axis=2))
-    clay_rough = contrast(sample('Roughness')[:,:,0])
-    clay_normal = sample('NormalGL')[:,:,:2]*2-1
-    grey = np.clip(grey + .026*weather,.05,.245)
+    # v004: pores from ambientCG Bricks058 (dark grey kiln-fired brick, the same fired clay as these
+    # tiles). Only the brick faces are read - windows inside each face, never the mortar - and only
+    # the high-passed detail, so the tile keeps its own tone and gets the scan's pits and grit.
+    bsrc = bpy.data.images.load(str(textures/'Bricks058'/'Bricks058_2K-JPG_Color.jpg'),check_existing=False)
+    bw,bh = bsrc.size
+    bpx = np.empty((bh,bw,4),np.float32); bsrc.pixels.foreach_get(bpx.ravel()); bpy.data.images.remove(bsrc)
+    bl = bpx[::-1,:,:3].mean(axis=2)                # top row first; courses every 128 px
+    def blur(a,r):
+        c = np.cumsum(np.cumsum(np.pad(a,((r+1,r),(r+1,r)),mode='edge'),0),1)
+        return (c[2*r+1:,2*r+1:]-c[:-2*r-1,2*r+1:]-c[2*r+1:,:-2*r-1]+c[:-2*r-1,:-2*r-1])/(2*r+1)**2
+    bhp = bl-blur(bl,6)
+    SW,SH = 100,53                                   # one window: 400 x 80 brick px, 4 and 1.5 brick px per tile px
+    tbl = np.random.default_rng(1650).integers(0,1<<30,(h//SH+2,w//SW+2))[y//SH,x//SW]
+    course = 1+tbl%14
+    starts = np.array([[24,534,1054,1566],[152,672,1182,1694]])
+    bx = (starts[course%2,(tbl>>5)%4]+(tbl>>8)%60+(x%SW)*4)%bw
+    by = course*128+28+((y%SH)*1.5).astype(int)
+    pores = bhp[by,bx]
+    pores = np.clip(pores/max(.005,pores.std()),-3,3)
+    # v004: the slate photo colour is not added (its shingle outlines read as white marble veins);
+    # the brick pores darken the pits and lift the grit a little
+    grey = np.clip(grey*(1+.075*pores-.10*np.clip(-pores-1.2,0,2)),.05,.21)
     # Water runs down the centres of pan tiles, collecting behind overlapping lips.
     wet = (x<w/2)*np.exp(-((u-.5)/.285)**2)
     band = (y*3/h)%1
-    moss = np.clip((.55*coarse+.27*grain+.18*dust+.295*wet+.10*(band<.18)-.879)*7,0,1)
-    rgb[:] = grey[:,:,None]*np.array([1.035,1.015,.98])*(1-moss[:,:,None])+moss[:,:,None]*(.52+.55*grain[:,:,None])*np.array([.305,.308,.123])
+    # v004: moss only where water and grit sit - the centre of each pan channel and just above
+    # the next lip, in small separate cushions; olive, not yellow, darker at the core.
+    def noise2(kx,ky):
+        # pan cells are squeezed across x in UV: narrower cells in x keep the cushions round on the roof
+        a = rng.random((h//ky+2,w//kx+2))
+        ix,iy = x//kx,y//ky
+        tx,ty = (x%kx)/kx,(y%ky)/ky
+        return (a[iy,ix]*(1-tx)+a[iy,ix+1]*tx)*(1-ty)+(a[iy+1,ix]*(1-tx)+a[iy+1,ix+1]*tx)*ty
+    cush = .72*noise2(6,16)+.28*noise2(2,5)
+    behind = np.exp(-((band-.86)/.07)**2)
+    where = .62*wet**1.6 + .34*behind*(x<w/2) + .38*(coarse-.5)
+    moss = np.clip((where-.26)*4,0,1)*np.clip((cush-.585)*14,0,1)
+    moss = np.clip(moss*(.7+.6*grain),0,1)
+    core = np.clip((cush-.70)*6,0,1)
+    mcol = np.array([.26,.285,.115])*(.66+.5*grain[:,:,None])*(1-.3*core[:,:,None])
+    rgb[:] = grey[:,:,None]*np.array([1.035,1.015,.98])*(1-moss[:,:,None])+moss[:,:,None]*mcol
     # Each of eight columns holds three clay courses. The first .06 is
     # the vertical return of a lip; its raised edge catches the light.
     clip = lambda v: np.clip(v,0.,1.)
@@ -119,15 +134,15 @@ def gate_tiles():
     shade *= np.where(band<.047,.56,1.)
     shade *= 1-.22*wet
     rgb[:] *= shade[:,:,None]
-    rgb[:] += (worn*(.052+.157*grain))[:,:,None]*np.array([1.,.94,.82])
-    rgb[:] += (clip((flint-.72)*5)*clip((grain-.5)*6)*.096)[:,:,None]
+    # v004: no pale lip band and no white flecks; the lip only loses a little soot where it is rubbed
+    rgb[:] += (worn*(.012+.02*grain))[:,:,None]*np.array([1.,.97,.92])
     rgb[:] = np.clip(rgb,.026,.44)
     im.pixels.foreach_set(rgba)
     im.filepath_raw=str(out/name); im.file_format='PNG'; im.save()
     bpy.data.images.remove(im)
     # Use the same weathering for relief and reflectance. The eave lip
     # is abraded, moss stays matte and retained rain darkens the trough.
-    relief = .34*grain+.20*flint+.15*dust-.39*pitting+.42*worn+.68*moss
+    relief = .34*grain+.20*flint+.15*dust-.39*pitting+.42*worn+.68*moss+.05*pores
     dy,dx = np.gradient(relief)
     for kind in ('Normal','Roughness','MetallicSmoothness'):
         path = 'VL_RoofTiles_'+kind+'.png'
@@ -136,11 +151,13 @@ def gate_tiles():
         tex.pixels.foreach_get(rgba)
         if kind=='Normal':
             vec = rgb*2.-1.
-            vec[:,:,0] -= dx*.94 - .85*clay_normal[:,:,0]
-            vec[:,:,1] -= dy*1.21 + .85*clay_normal[:,:,1]
+            # v004: no RoofingTiles001 normal; its fish-scale shingle edges read as white veins on the rolls
+            vec[:,:,0] -= dx*.94
+            vec[:,:,1] -= dy*1.21
             rgb[:] = .5+.5*vec/np.maximum(np.linalg.norm(vec,axis=2,keepdims=True),.001)
         elif kind=='Roughness':
-            rough = np.clip(.75+.087*clay_rough+.15*(kiln-.5)+.18*(flint-.5)+.17*pitting-.17*worn-.16*wet+.23*moss,.44,.97)
+            # v004: matte fired clay; only the rubbed lip and the wet trough are a little less rough
+            rough = np.clip(.88+.06*(kiln-.5)+.08*(flint-.5)+.06*pitting-.07*worn-.08*wet+.06*moss,.74,.98)
             rgb[:] = rough[:,:,None]
         else:
             rgba.reshape(h,w,4)[:,:,3] = 1-rough
@@ -148,6 +165,36 @@ def gate_tiles():
         tex.filepath_raw=str(out/path);tex.file_format='PNG';tex.save()
         bpy.data.images.remove(tex)
     return out
+
+
+def ridge_clay(name):
+    # v004 (#165): the ridge, end caps and eave caps in the same fired clay as the tiles - matte dark grey,
+    # pores at three sizes, moss only as small separate cushions on the up faces and in the joints.
+    m, g = tm._new(name, 'Main')
+    P, Z, up = cm._p(g)
+    mul = lambda a, b: g.math('MULTIPLY', a, b)
+    add = lambda a, b: g.math('ADD', a, b)
+    # each noise is stretched to 0-1 first: raw noise sits near .5 and left the ridge an even plastic grey
+    coarse = g.maprange(g.noise(P, 3.5, 3, .5), .38, .62)
+    grain = g.maprange(g.noise(P, 34., 3, .55), .36, .64)
+    dust = g.maprange(g.noise(P, 220., 2, .5), .3, .7)
+    t = add(add(mul(coarse, .42), mul(grain, .40)), mul(dust, .18))
+    col = g.ramp(t, [(0., (.0062, .0061, .0058)), (.5, (.0112, .0109, .0103)), (1., (.0205, .02, .0186))])
+    pits = g.maprange(g.noise(P, 170., 3, .6), .60, .68)
+    col = g.mix(mul(pits, .8), col, (.003, .0029, .0028))
+    fleck = g.maprange(g.noise(P, 330., 2, .5), .66, .72)
+    col = g.mix(mul(fleck, .45), col, (.03, .029, .027))
+    ao = g.ao(.05)
+    col = g.mul(1.0, col, g.ramp(ao, [(0, (.5, .5, .52)), (1, (1, 1, 1))]))
+    cush = g.maprange(add(mul(g.noise(P, 40., 3, .6), .72), mul(g.noise(P, 140., 2, .6), .28)), .38, .62)
+    where = add(add(mul(g.maprange(up, .55, .95), .6), mul(g.math('SUBTRACT', 1.0, ao), .9)), mul(coarse, .3))
+    moss = mul(g.maprange(cush, .64, .74), g.maprange(where, .45, .7))
+    mcol = g.ramp(grain, [(.2, (.032, .039, .011)), (.8, (.066, .079, .02))])
+    col = g.mix(moss, col, mcol)
+    rough = add(.84, mul(grain, .1))
+    bump = g.bump(add(add(mul(pits, -1.), mul(grain, .6)), mul(moss, 1.1)), .5, .002)
+    tm._finish(g, col, rough, 0.0, bump, spec=.28)
+    return m
 
 
 def checked_timber():
@@ -218,7 +265,7 @@ def palette():
     P['roof'] = RF.roof_material()
     P['tile'] = cm.tile('Ridge_Tile', base=(.06, .058, .054), light=(.13, .125, .115), moss=1.)
     if V.get('r2'):
-        P['tile'] = cm.tile('Soot_Grey_Ridge',base=(.009,.009,.008),light=(.024,.023,.021),moss=1.6)
+        P['tile'] = ridge_clay('Soot_Grey_Ridge')
     P['iron'] = vl_mats.iron('Nail_Iron')
     P['moss'] = cm.moss_tuft('Roof_Moss', soft=True)
     P['grass'] = cm.weed_leaf('Eave_Grass', (.03, .06, .02), (.1, .17, .045), (.2, .24, .07))
@@ -818,6 +865,6 @@ def register(ASSETS):
     for k, aid in names.items():
         ASSETS[aid] = dict(common, zh=zh[k], build=build_for(k), palette=palette_for(k), note=NOTES[k])
     # r2 (12-13, #165): GT01_01 first, a new version; the stub walls run 1 m out (to x = +-2.0)
-    ASSETS['GT01_01_YardGate'].update(ver='v003', method=common['method'].replace('shared 1024 VL tile texture (VL_Shared)','local 1024 dark clay variant (GT01_01 only, ambientCG RoofingTiles001 surface detail)'), limit=(4.1, 1.6, 2.7), box=((-2.03, -.9, 0.), (2.03, .95, 2.68)),
+    ASSETS['GT01_01_YardGate'].update(ver='v004', method=common['method'].replace('shared 1024 VL tile texture (VL_Shared)','local 1024 matte grey clay variant (GT01_01 only, pores from ambientCG Bricks058 brick faces)'), limit=(4.1, 1.6, 2.7), box=((-2.03, -.9, 0.), (2.03, .95, 2.68)),
                                       note=NOTES[1].replace('兩側各一段 0.45 m 乾砌石牆', '兩側各一段 1 m 石牆（v003，#165 複審）') +
-                                      ' v003：深灰舊瓦有陶土細孔、磨亮的搭接邊和瓦當凸圈，瓦溝有青苔與落葉，門柱和橫樑沿紋開裂，右側大小亂石錯縫。左牆灰泥厚 8 mm，石縫填土，殘灰沿裂面留在左牆；兩側石牆延長到 1 m（0.62 m 厚，和 R01 一樣）；照概念圖 6，左牆兩面抹一層有厚度的石灰，掉在牆腳一條參差的帶子、外端一條和幾個手掌大的小崩點，右牆是乾砌石；牆頭苔加多。')
+                                      ' v003：深灰舊瓦有陶土細孔、磨亮的搭接邊和瓦當凸圈，瓦溝有青苔與落葉，門柱和橫樑沿紋開裂，右側大小亂石錯縫。左牆灰泥厚 8 mm，石縫填土，殘灰沿裂面留在左牆；兩側石牆延長到 1 m（0.62 m 厚，和 R01 一樣）；照概念圖 6，左牆兩面抹一層有厚度的石灰，掉在牆腳一條參差的帶子、外端一條和幾個手掌大的小崩點，右牆是乾砌石；牆頭苔加多。 v004（#165 複審）：瓦面改成霧面深灰陶土，拿掉白色石紋和白色搭接橫條，細孔取自 Bricks058 青磚磚面；苔只在瓦溝中線和搭接邊上方，一小塊一小塊；屋脊、脊頭和瓦當改用同一種陶土，苔斑小而清楚。')

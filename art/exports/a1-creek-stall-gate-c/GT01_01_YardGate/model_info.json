@@ -1,13 +1,13 @@
 {
   "asset": "GT01_01_YardGate",
-  "version": "v003",
+  "version": "v004",
   "minTier": "standard",
   "detailObjects": [
     "GT01_01_YardGate_Detail_Small"
   ],
   "name_zh": "院門",
   "slot": "A1_QingxiVillage_YardGate",
-  "note": "院門（照三視圖 GT01-cand-2）：淨寬 1.6 m、總高約 2.6 m。兩根 0.2 m 方木柱立在石礎上，門楣下兩個雀替，柱頂挑頭托前後簷檁，短瓜柱托脊檁；上面一道小雙坡瓦簷（VL 筒瓦板瓦、望板、椽頭、博風板、瓦當、低正脊加圓脊瓦、兩端微翹）。兩扇直拼舊木門（四片板、兩道橫帶、斜撐、鐵門環），左扇關、右扇半開往院內；石門檻。兩側各一段 1 m 石牆（v003，#165 複審）（0.62 m 厚、0.95 m 高，和 R01 一樣），端面接 R01。 v003：深灰舊瓦有陶土細孔、磨亮的搭接邊和瓦當凸圈，瓦溝有青苔與落葉，門柱和橫樑沿紋開裂，右側大小亂石錯縫。左牆灰泥厚 8 mm，石縫填土，殘灰沿裂面留在左牆；兩側石牆延長到 1 m（0.62 m 厚，和 R01 一樣）；照概念圖 6，左牆兩面抹一層有厚度的石灰，掉在牆腳一條參差的帶子、外端一條和幾個手掌大的小崩點，右牆是乾砌石；牆頭苔加多。",
+  "note": "院門（照三視圖 GT01-cand-2）：淨寬 1.6 m、總高約 2.6 m。兩根 0.2 m 方木柱立在石礎上，門楣下兩個雀替，柱頂挑頭托前後簷檁，短瓜柱托脊檁；上面一道小雙坡瓦簷（VL 筒瓦板瓦、望板、椽頭、博風板、瓦當、低正脊加圓脊瓦、兩端微翹）。兩扇直拼舊木門（四片板、兩道橫帶、斜撐、鐵門環），左扇關、右扇半開往院內；石門檻。兩側各一段 1 m 石牆（v003，#165 複審）（0.62 m 厚、0.95 m 高，和 R01 一樣），端面接 R01。 v003：深灰舊瓦有陶土細孔、磨亮的搭接邊和瓦當凸圈，瓦溝有青苔與落葉，門柱和橫樑沿紋開裂，右側大小亂石錯縫。左牆灰泥厚 8 mm，石縫填土，殘灰沿裂面留在左牆；兩側石牆延長到 1 m（0.62 m 厚，和 R01 一樣）；照概念圖 6，左牆兩面抹一層有厚度的石灰，掉在牆腳一條參差的帶子、外端一條和幾個手掌大的小崩點，右牆是乾砌石；牆頭苔加多。 v004（#165 複審）：瓦面改成霧面深灰陶土，拿掉白色石紋和白色搭接橫條，細孔取自 Bricks058 青磚磚面；苔只在瓦溝中線和搭接邊上方，一小塊一小塊；屋脊、脊頭和瓦當改用同一種陶土，苔斑小而清楚。",
   "budget_per_lod": {
     "LOD0": {
       "triangles": 62160,
@@ -321,7 +321,7 @@
     "Socket_Wall_R.001",
     "Socket_Yard.001"
   ],
-  "glb": "GT01_01_YardGate_v003.glb",
+  "glb": "GT01_01_YardGate_v004.glb",
   "interface": {
     "opening_m": 1.6,
     "wall_end_x_m": 2.0,
@@ -330,7 +330,7 @@
       0.95
     ]
   },
-  "modeling_method": "procedural mesh construction (art/source/a1-creek-stall-gate-c/gt01.py on the village-houses-b kit: vl_roof tile strips on a small two-slope roof, vh_wood timber, cr_parts stones); procedural shaders baked to one 2048 atlas; roof tiles on the local 1024 dark clay variant (GT01_01 only, ambientCG RoofingTiles001 surface detail)",
+  "modeling_method": "procedural mesh construction (art/source/a1-creek-stall-gate-c/gt01.py on the village-houses-b kit: vl_roof tile strips on a small two-slope roof, vh_wood timber, cr_parts stones); procedural shaders baked to one 2048 atlas; roof tiles on the local 1024 matte grey clay variant (GT01_01 only, pores from ambientCG Bricks058 brick faces)",
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
@@ -353,5 +353,5 @@
   "reference": "art/references/GT01/prompt.txt (three-view GT01-cand-2; sizes from the work pack)",
   "unity_import_verified": "see art/previews/a1-creek-stall-gate-c/unity/report.txt",
   "based_on": "concept 6 (left, the yard gate with a small tiled eave) and the GT01 sizes; R01 wall section; materials, tile cells and part builders from art/source/village-houses-b/ (Josh)",
-  "textures_note": "baked atlas: Albedo (sRGB), Normal (OpenGL +Y), ORM (R AO, G roughness, B metallic), MaskURP (R metallic, G AO, A smoothness); roof tiles: local dark VL_RoofTiles_* variant with moss in the channels"
+  "textures_note": "baked atlas: Albedo (sRGB), Normal (OpenGL +Y), ORM (R AO, G roughness, B metallic), MaskURP (R metallic, G AO, A smoothness); roof tiles: local matte grey clay VL_RoofTiles_* variant (pores from Bricks058), moss cushions in the channels"
 }
