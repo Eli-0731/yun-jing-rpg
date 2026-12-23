@@ -1,0 +1,237 @@
+{
+  "asset": "GD23_TerraceFarmhouse",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "GD23_TerraceFarmhouse_Detail_Grass_LOD0"
+  ],
+  "name_zh": "梯田農舍",
+  "note": "夯土牆、稻草四坡頂、一門一窗，都關著，沒有室內；前簷下三個竹曬架；右前屋角的圓石墊放水缸（缸沿用 QN 的，掛在 Socket_WaterVat）",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "屋頂投影中心，z=0 貼地；正面 -Y（門、窗和竹曬架那面）",
+  "dimensions_m": [
+    7.9155,
+    4.9415,
+    4.3894
+  ],
+  "bounds_min_m": [
+    -3.9494,
+    -2.5112,
+    0.0
+  ],
+  "bounds_max_m": [
+    3.9661,
+    2.4303,
+    4.3894
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 184227,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 7
+    },
+    "LOD1": {
+      "triangles": 99831,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 7
+    },
+    "LOD2": {
+      "triangles": 33595,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 7
+    }
+  },
+  "lod_totals": {
+    "LOD0": 184227,
+    "LOD1": 99831,
+    "LOD2": 33595
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_GD23_TerraceFarmhouse_Bamboo",
+    "M_GD23_TerraceFarmhouse_Stone",
+    "M_GD23_TerraceFarmhouse_Thatch",
+    "M_GD23_TerraceFarmhouse_Timber",
+    "M_GD23_TerraceFarmhouse_WallBack",
+    "M_GD23_TerraceFarmhouse_WallFront",
+    "M_GD23_TerraceFarmhouse_WallSides"
+  ],
+  "textures": [
+    "GD23_TerraceFarmhouse_Bamboo_Albedo.png",
+    "GD23_TerraceFarmhouse_Bamboo_MaskURP.png",
+    "GD23_TerraceFarmhouse_Bamboo_Normal.png",
+    "GD23_TerraceFarmhouse_Bamboo_ORM.png",
+    "GD23_TerraceFarmhouse_Stone_Albedo.png",
+    "GD23_TerraceFarmhouse_Stone_MaskURP.png",
+    "GD23_TerraceFarmhouse_Stone_Normal.png",
+    "GD23_TerraceFarmhouse_Stone_ORM.png",
+    "GD23_TerraceFarmhouse_Thatch_Albedo.png",
+    "GD23_TerraceFarmhouse_Thatch_MaskURP.png",
+    "GD23_TerraceFarmhouse_Thatch_Normal.png",
+    "GD23_TerraceFarmhouse_Thatch_ORM.png",
+    "GD23_TerraceFarmhouse_Timber_Albedo.png",
+    "GD23_TerraceFarmhouse_Timber_MaskURP.png",
+    "GD23_TerraceFarmhouse_Timber_Normal.png",
+    "GD23_TerraceFarmhouse_Timber_ORM.png",
+    "GD23_TerraceFarmhouse_WallBack_Albedo.png",
+    "GD23_TerraceFarmhouse_WallBack_MaskURP.png",
+    "GD23_TerraceFarmhouse_WallBack_Normal.png",
+    "GD23_TerraceFarmhouse_WallBack_ORM.png",
+    "GD23_TerraceFarmhouse_WallFront_Albedo.png",
+    "GD23_TerraceFarmhouse_WallFront_MaskURP.png",
+    "GD23_TerraceFarmhouse_WallFront_Normal.png",
+    "GD23_TerraceFarmhouse_WallFront_ORM.png",
+    "GD23_TerraceFarmhouse_WallSides_Albedo.png",
+    "GD23_TerraceFarmhouse_WallSides_MaskURP.png",
+    "GD23_TerraceFarmhouse_WallSides_Normal.png",
+    "GD23_TerraceFarmhouse_WallSides_ORM.png"
+  ],
+  "texture_size_px": {
+    "WallFront": 2048,
+    "WallSides": 2048,
+    "WallBack": 2048,
+    "Stone": 2048,
+    "Timber": 2048,
+    "Bamboo": 2048,
+    "Thatch": 2048
+  },
+  "texture_resolution_px": {
+    "GD23_TerraceFarmhouse_Bamboo_Albedo.png": [
+      2048,
+      2048
+    ],
+    "GD23_TerraceFarmhouse_Bamboo_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "GD23_TerraceFarmhouse_Bamboo_Normal.png": [
+      2048,
+      2048
+    ],
+    "GD23_TerraceFarmhouse_Bamboo_ORM.png": [
+      2048,
+      2048
+    ],
+    "GD23_TerraceFarmhouse_Stone_Albedo.png": [
+      2048,
+      2048
+    ],
+    "GD23_TerraceFarmhouse_Stone_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "GD23_TerraceFarmhouse_Stone_Normal.png": [
+      2048,
+      2048
+    ],
+    "GD23_TerraceFarmhouse_Stone_ORM.png": [
+      2048,
+      2048
+    ],
+    "GD23_TerraceFarmhouse_Thatch_Albedo.png": [
+      2048,
+      2048
+    ],
+    "GD23_TerraceFarmhouse_Thatch_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "GD23_TerraceFarmhouse_Thatch_Normal.png": [
+      2048,
+      2048
+    ],
+    "GD23_TerraceFarmhouse_Thatch_ORM.png": [
+      2048,
+      2048
+    ],
+    "GD23_TerraceFarmhouse_Timber_Albedo.png": [
+      2048,
+      2048
+    ],
+    "GD23_TerraceFarmhouse_Timber_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "GD23_TerraceFarmhouse_Timber_Normal.png": [
+      2048,
+      2048
+    ],
+    "GD23_TerraceFarmhouse_Timber_ORM.png": [
+      2048,
+      2048
+    ],
+    "GD23_TerraceFarmhouse_WallBack_Albedo.png": [
+      2048,
+      2048
+    ],
+    "GD23_TerraceFarmhouse_WallBack_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "GD23_TerraceFarmhouse_WallBack_Normal.png": [
+      2048,
+      2048
+    ],
+    "GD23_TerraceFarmhouse_WallBack_ORM.png": [
+      2048,
+      2048
+    ],
+    "GD23_TerraceFarmhouse_WallFront_Albedo.png": [
+      2048,
+      2048
+    ],
+    "GD23_TerraceFarmhouse_WallFront_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "GD23_TerraceFarmhouse_WallFront_Normal.png": [
+      2048,
+      2048
+    ],
+    "GD23_TerraceFarmhouse_WallFront_ORM.png": [
+      2048,
+      2048
+    ],
+    "GD23_TerraceFarmhouse_WallSides_Albedo.png": [
+      2048,
+      2048
+    ],
+    "GD23_TerraceFarmhouse_WallSides_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "GD23_TerraceFarmhouse_WallSides_Normal.png": [
+      2048,
+      2048
+    ],
+    "GD23_TerraceFarmhouse_WallSides_ORM.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "GD23_TerraceFarmhouse_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "GD23_TerraceFarmhouse.glb",
+  "fbx": "GD23_TerraceFarmhouse.fbx",
+  "blend": "GD23_TerraceFarmhouse.blend",
+  "reference": "art/references/GD23/farmhouse-three-view-cand-3.png, farmhouse-details-cand-2.png; docs/execution/2026-12-21 F1, OV2",
+  "sockets": {
+    "Socket_WaterVat": [
+      3.57,
+      -1.6,
+      0.13
+    ]
+  }
+}

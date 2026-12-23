@@ -194,3 +194,105 @@ UNITY=<Unity.exe 6000.3.28f1> sh art/source/a2-official-road-c/unity/run_unity_c
 ```
 
 用 Blender 4.5.3。
+
+---
+
+# A2 村外官道：GD23 梯田農舍（大）
+
+| 項目 | 內容 |
+|---|---|
+| 誰做的 | C（Eli-0731） |
+| 工作包 | docs/execution/2026-12-21/C-94h-eli.md（A2 村外官道） |
+| ID | GD23 |
+| 分支／PR | 還沒開 PR |
+| 版本 | v001 |
+| 狀態 | Exported ／ Imported（Unity 6000.3.28f1 獨立匯入檢查，18 項全部通過）／ Visually Verified（Blender、Unity 自己看過，還沒送審）／ In-game Verified：未驗（沒放進 A2 場景） |
+| 素材來源 | 原創模型；三視圖和細部圖在 `art/references/GD23/`，選圖和取捨寫在 `prompt.txt`；材質用 ambientCG、Poly Haven 的 CC0 掃描（見下） |
+| 實際工時 | 約 2.7 小時（12-24 03:30 到 05:35、06:35 到 07:15，時鐘時間）；工作包估 16 小時 |
+
+夯土牆、稻草四坡頂的小田舍：一扇板門、一扇直欄小窗，前簷用三根圓木柱撐成前廊，廊下一排三個竹曬架，右前屋角一塊圓石墊放水缸。
+
+工作包寫茶亭樣品先過審才做其他件。這件是在 GD22 送審前先做的，木料和石頭沿用 GD22 的材質；GD22 審查時如果改風格，這件要跟著改。
+
+**和工作包對照**
+- **尺寸：** 7.916 × 4.942 × 4.389 m，在上限 8 × 5 × 4.5 以內。
+- **設計圖和文字不一樣：** F1 那一戶畫的是瓦頂和淺色石灰牆，工作包文字寫夯土牆、茅草頂。材質照文字；外形、小窗、板門、斜的曬架照 F1，牆上留了幾塊剝落的舊白灰。
+- **前廊是我加的：** 工作包只寫「前簷下一排竹曬架」。屋簷要遮得住曬架，所以前坡伸長，加了三根柱子。
+- **門、窗都關著，屋裡是空的。** 不能進去。
+- **水缸不含在內。** 掛點是 `Socket_WaterVat`，Unity 位置 (3.57, 0.13, −1.60)，在簷口滴水的正下方。預覽圖裡放的是 QN 的 `QN04c_Vat_A`，只是示意。
+- F1 裡的稻草堆、雞籠、柴堆、曬衣架沒有做，工作包寫沿用別件。
+
+**怎麼做的**
+- 稻草頂約 2,800 束稻草，一排一排從簷口往上疊，轉角跟著坡面轉。每束的草尖都是分開的。所有稻草共用 36 束烘焙好的，分成舊灰、半新、金黃、長青苔、簷口潮濕五種。
+- 簷下看得到圓椽、竹條和稻草底面。
+- 牆是一層 37 公分的夯層，層縫上方有剝落；有插竿洞、土裡的石子和碎草、窗角一道裂縫、牆腳潮痕和青苔。
+- 七張 2048 圖集：前牆、側牆、背牆、石頭和地、木料、竹、稻草。每張有 Albedo、Normal（OpenGL +Y）、ORM、MaskURP。光沒有烘進貼圖。
+- 烘焙密度（px/m）：前牆 483、側牆 508、背牆 475、石頭和地 280、木料 422、竹 944、稻草 690。
+- 草是 `Detail_Grass`，標準畫質可以關。
+
+**用到的掃描（CC0，2K JPG）**
+
+| 掃描 | 來源 | 用在哪 |
+|---|---|---|
+| clay_plaster | Poly Haven | 夯土牆的凹凸和明暗 |
+| thatch_roof_angled | Poly Haven | 稻草 |
+| Ground103 | ambientCG | 牆裡的石子和土、前廊的泥地、石縫 |
+| Plaster007 | ambientCG | 剝落的白灰 |
+| Wood062、TreeEnd002 | ambientCG | 柱、樑、椽、門窗；木料端面 |
+| Granite002B、Rock001 | ambientCG | 石腳、柱腳石、踏石、水缸墊石 |
+| Bamboo002C、Rope001 | ambientCG | 竹竿、竹簾；草繩 |
+| Moss001 | ambientCG | 牆腳、石頭、稻草上的青苔 |
+
+掃描照片不進版本庫，放 `workspaces/tooling/textures/<名稱>/`。
+
+**面數**（只供參考）
+
+| | 三角面 | 物件 |
+|---|---:|---:|
+| LOD0 | 184,227 | 2 |
+| LOD1 | 99,831（54%） | 2 |
+| LOD2 | 33,595（18%） | 2 |
+| 碰撞 | 156 | 1 |
+
+LOD1、LOD2 的稻草是另外做的，不是自動減面。面數比茶亭多約 8%，約一半是稻草。
+
+**檢查結果**
+- Blender 驗收（含網格檢查）通過，結果在 `GD23_TerraceFarmhouse/validation.json`。
+- Unity 18 項全部通過：尺寸、原點、面數、物件數、材質、圖集、碰撞；牆、門、柱子、曬架擋得住人；前廊從門前走得過去；簷下淨高 2.30 m；踏石高 0.14 m；屋頂是實心的；`Socket_WaterVat` 的位置、方向、比例正確。結果在 `art/previews/a2-official-road-c/unity/report.txt`。
+- 沒有測手機效能，也沒有放進 A2 場景。
+
+**改了幾輪**
+- 第一輪：稻草像木片、屋脊像一根木頭、牆太平。稻草改成一根根收尖的草梢，屋脊改成真的草捲，牆加了夯層的剝落和凹凸。
+- 第二、三輪：簷角補滿稻草；白灰改成從屋簷往下、邊緣破碎的剝落；石子不再像圓點。
+- 第四、五輪：土色調亮，牆腳加潮痕和青苔；曬架分開，不再互相穿插；深度縮到 5 公尺以內。
+- 稻草之間有上千處貼得太近、會閃爍，現在產生模型時會自動錯開，檢查結果是 0 處。
+- 在 Unity 裡，門縫和窗邊會透出後面的天空：補了深色擋板。背光的屋頂幾乎全黑：減輕了稻草貼圖的 AO。
+- 定稿後又修一輪：側牆和背牆原本擠在一張圖集（303 px/m），拆成兩張；補上從屋簷往下掛的舊白灰；前廊裡淋不到雨的土調淺，AO 減輕；屋脊草繩從 2.5 公分加粗到 3.7 公分；插竿洞的邊緣改成崩碎的；稻草每束從 10 根草梢減為 8 根，少約兩萬面。
+
+**已知不夠好的地方**
+- 石腳和前廊泥地的密度只有 280 px/m，貼到 1–2 公尺看會軟。
+- 前廊裡的牆調亮過，但大半仍在屋簷的影子裡，比 F1 暗，要靠場景打光。
+- LOD2 的簷口草梢比較粗，近看像鋸齒；正常的切換距離下看不出來，場景裡還沒驗。
+- 屋頂底下沒有內部屋架，只有前廊和屋簷下看得到的部分。
+
+**放進場景時**
+- 原點在屋頂投影的中心，z = 0 是地面，正面朝 −Y（Unity −Z）。
+- 前廊的泥地比地面高約 5 公分，邊緣貼到地面；地形不平時要先整平。
+
+**預覽圖**（`art/previews/a2-official-road-c/GD23_TerraceFarmhouse/`）
+- `GD23-vs-F1.jpg`：設計圖和模型並排。
+- `GD23-vs-three-view.jpg`、`GD23-vs-details.jpg`：三視圖、細部圖和模型。
+- `GD23-views.jpg`：各角度近照。
+- `GD23-first-vs-final.jpg`：第一輪和定稿。
+- `GD23-lod0-lod1-lod2-nodetail.jpg`：三層 LOD。
+- Unity 眼高畫面在 `unity/GD23_TerraceFarmhouse/`，合圖是 `GD23-unity.jpg`。
+
+**重建**
+
+```
+blender -b --factory-startup -P art/source/a2-official-road-c/gd_export.py -- gd23
+blender -b art/exports/a2-official-road-c/GD23_TerraceFarmhouse/GD23_TerraceFarmhouse.blend -P art/source/qingxi-interiors-c/validate_qn.py -- --qa <blender-asset-qa scripts>
+UNITY=<Unity.exe 6000.3.28f1> sh art/source/a2-official-road-c/unity/run_unity_check.sh
+```
+
+用 Blender 4.5.3。

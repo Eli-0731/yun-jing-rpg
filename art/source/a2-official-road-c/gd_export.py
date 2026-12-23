@@ -17,6 +17,7 @@ The module's build() returns a dict:
   uv_plan     {group: metres}                   the builder laid the whole atlas out itself, on a square this wide: nothing is packed
   sharpen     {group: 0-1}                      light unsharp mask on the baked albedo
   ao_floor    {group: value}                    the darkest its AO may get (0-1)
+  ao_lift     {group: value}                    the same, but the shades above it are kept apart (straw under straw)
   sockets     {name: (x, y, z)}                 empties under the root: where something else is hung (a lamp post's lantern)
 A part that repeats (a rafter, a board) can share the atlas space of another: o['uv_master'] = the name of a part made by the same
 function with the same segment counts; only the master is baked.
@@ -238,7 +239,7 @@ def ao_boxes(objs):
     return out
 
 
-def open_ao(tex, boxes):
+def open_ao(tex, boxes, lift=False):
     for k, ch in (('ORM', 0), ('MaskURP', 1)):
         im = bpy.data.images.load(str(tex[k]), check_existing=False)
         im.colorspace_settings.name = 'Non-Color'; im.alpha_mode = 'CHANNEL_PACKED'
@@ -246,7 +247,10 @@ def open_ao(tex, boxes):
         a = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(a); a = a.reshape(h, w, 4)
         for u0, v0, u1, v1, ao in boxes:
             q = a[max(0, int(v0 * h) - 2):int(v1 * h) + 3, max(0, int(u0 * w) - 2):int(u1 * w) + 3, ch]
-            np.maximum(q, ao, out=q)
+            if lift:
+                q[:] = ao + (1 - ao) * q
+            else:
+                np.maximum(q, ao, out=q)
         im.pixels.foreach_set(a.ravel()); im.filepath_raw = str(tex[k]); im.file_format = 'PNG'; im.save()
         bpy.data.images.remove(im)
 
@@ -403,6 +407,8 @@ def run(mod_name):
             boxes.append((0, 0, 1, 1, d['ao_floor'][g]))
         if boxes:
             open_ao(tex, boxes)
+        if g in d.get('ao_lift', {}):
+            open_ao(tex, [(0, 0, 1, 1, d['ao_lift'][g])], lift=True)
         baked[g] = tex
     bpy.data.objects.remove(ground, do_unlink=True)
     root = bpy.data.objects.new(asset, None)

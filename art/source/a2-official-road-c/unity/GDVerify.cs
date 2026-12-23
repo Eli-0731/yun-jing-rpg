@@ -43,13 +43,18 @@ namespace YunJing.Editor
                 R("the roof is solid from above", 1.5f, 8f, 1.5f, Vector3.down, 3.55f) } },
             { "GD02_ForkSignpost", new[] { R("the post stops the player", 0, 1f, -3, Vector3.forward, -.085f), R("one walks past under the boards", .45f, 1f, -3, Vector3.forward, float.NaN, 6), R("the stones are no step: 0.10 high", .15f, 1f, .13f, Vector3.down, .10f) } },
             { "GD08_NoticeBoard", new[] { R("a post stops the player", -.72f, .5f, -3, Vector3.forward, -.075f), R("the board stops the player", 0, 1.4f, -3, Vector3.forward, -.05f), R("the roof is solid from above", 0, 4f, .2f, Vector3.down, 2.40f), R("nothing below the board", 0, .4f, -3, Vector3.forward, float.NaN, 6) } },
+            { "GD23_TerraceFarmhouse", new[] {
+                R("the front wall stops the player", -2.4f, 1.3f, -6, Vector3.forward, -1.0f), R("the door is shut (y = 1.0)", 1.4f, 1f, -6, Vector3.forward, -1.0f), R("the back wall stops the player", 0, 1f, 6, Vector3.back, 2.2f),
+                R("a porch post stops the player", .1f, 1f, -6, Vector3.forward, -2.2f), R("a drying rack stops the player", -1.46f, .4f, -6, Vector3.forward, -1.94f),
+                R("one walks along the porch past the door", .3f, 1f, -1.75f, Vector3.right, float.NaN, 6), R("the step at the door is 0.14 high", 1.4f, 1f, -1.3f, Vector3.down, .14f),
+                R("the vat's stone is 0.13 high", 3.57f, 1f, -1.6f, Vector3.down, .13f), R("the eave is 2.30 up, over anyone's head", 1.4f, .3f, -1.7f, Vector3.up, 2.30f), R("the roof is solid from above", 0, 8f, .15f, Vector3.down, 4.20f) } },
             { "GD34a_LampPost_Straight", new[] { R("the post stops the player", 0, 1f, -3, Vector3.forward, -.085f), R("one walks under the arm (left)", -.45f, 1f, -3, Vector3.forward, float.NaN, 6), R("one walks past (right)", .45f, 1f, -3, Vector3.forward, float.NaN, 6) } },
             { "GD34b_LampPost_Leaning", new[] { R("the trunk stops the player", 0, 1.5f, -3, Vector3.forward, -.095f), R("one walks under the arm (left)", -.5f, 1f, -3, Vector3.forward, float.NaN, 6), R("one walks past (right)", .45f, 1f, -3, Vector3.forward, float.NaN, 6) } },
         };
 
         [Serializable] class Budget { public int triangles, objects, materials; }
         [Serializable] class Budgets { public Budget LOD0, LOD1, LOD2; public Budget[] All => new[] { LOD0, LOD1, LOD2 }; }
-        [Serializable] class Sockets { public float[] Socket_Lantern; }   // Blender metres: x, y, z
+        [Serializable] class Sockets { public float[] Socket_Lantern, Socket_WaterVat; }   // Blender metres: x, y, z
         [Serializable] class Info { public string asset, version; public float[] dimensions_m, bounds_min_m; public Budgets budget_per_lod; public Sockets sockets; public bool collision, double_sided; }
 
         static string[] Dirs => Directory.GetFiles(Exports, "model_info.json", SearchOption.AllDirectories).Select(Path.GetDirectoryName).OrderBy(d => d).ToArray();
@@ -203,12 +208,12 @@ namespace YunJing.Editor
                     }
                 }
             }
-            var at = info.sockets != null ? info.sockets.Socket_Lantern : null;
-            if (at != null && at.Length == 3)
+            foreach (var (socket, at) in new[] { ("Socket_Lantern", info.sockets?.Socket_Lantern), ("Socket_WaterVat", info.sockets?.Socket_WaterVat) })
             {
-                var s = go.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "Socket_Lantern");
+                if (at == null || at.Length != 3) continue;
+                var s = go.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == socket);
                 Check(s != null && (s.position - new Vector3(at[0], at[2], at[1])).magnitude < .005f && Quaternion.Angle(s.rotation, Quaternion.identity) < .5f && (s.lossyScale - Vector3.one).magnitude < .01f,
-                    $"{id}: Socket_Lantern at {(s ? s.position.ToString("0.000") : "nowhere")}, turned {(s ? Quaternion.Angle(s.rotation, Quaternion.identity) : -1):0.0} degrees, scale {(s ? s.lossyScale.ToString("0.00") : "-")} (model_info x {at[0]}, height {at[2]})");
+                    $"{id}: {socket} at {(s ? s.position.ToString("0.000") : "nowhere")}, turned {(s ? Quaternion.Angle(s.rotation, Quaternion.identity) : -1):0.0} degrees, scale {(s ? s.lossyScale.ToString("0.00") : "-")} (model_info x {at[0]}, height {at[2]})");
             }
             UnityEngine.Object.DestroyImmediate(go);
         }
@@ -221,6 +226,10 @@ namespace YunJing.Editor
                 ("eye-foot", new Vector3(-3.6f, 1.45f, -3.7f), new Vector3(-2.4f, .4f, -1.9f), 34f), ("eye-under", new Vector3(.6f, 1.65f, -1.7f), new Vector3(-.5f, 3.7f, .9f), 60f) } },
             { "GD02_ForkSignpost", new[] { ("eye-road", new Vector3(-1.9f, 1.62f, -3.4f), new Vector3(.02f, 1.35f, 0), 48f), ("eye-boards", new Vector3(-.55f, 1.72f, -1.75f), new Vector3(0, 2.12f, 0), 34f), ("eye-foot", new Vector3(-.75f, .85f, -1.05f), new Vector3(0, .13f, 0), 38f) } },
             { "GD08_NoticeBoard", new[] { ("eye-road", new Vector3(-1.7f, 1.62f, -2.9f), new Vector3(.02f, 1.3f, 0), 50f), ("eye-papers", new Vector3(-.35f, 1.62f, -1.55f), new Vector3(-.03f, 1.4f, 0), 42f), ("eye-eave", new Vector3(-1.35f, 1.62f, -1.05f), new Vector3(-.62f, 2.03f, 0), 38f), ("eye-foot", new Vector3(-1.45f, .8f, -1.05f), new Vector3(-.72f, .12f, 0), 38f) } },
+            { "GD23_TerraceFarmhouse", new[] {
+                ("eye-road", new Vector3(-6.6f, 1.6f, -8.4f), new Vector3(-.1f, 1.95f, 0), 44f), ("eye-front", new Vector3(1.6f, 1.6f, -9.6f), new Vector3(0, 1.95f, 0), 46f), ("eye-back", new Vector3(5.6f, 1.6f, 7.6f), new Vector3(0, 1.95f, .4f), 46f),
+                ("eye-porch", new Vector3(2.7f, 1.6f, -3.9f), new Vector3(-.2f, 1.35f, -1.1f), 56f), ("eye-wall", new Vector3(-1.0f, 1.55f, -3.3f), new Vector3(-1.7f, 1.2f, -1f), 50f), ("eye-eave", new Vector3(-5.0f, 1.62f, -4.0f), new Vector3(-3.2f, 2.45f, -2f), 40f),
+                ("eye-under", new Vector3(-.6f, 1.6f, -2.0f), new Vector3(1.3f, 2.5f, -1.4f), 62f), ("eye-corner", new Vector3(5.4f, 1.6f, -3.6f), new Vector3(3.4f, .75f, -1.2f), 42f) } },
             { "GD34a_LampPost_Straight", new[] { ("eye-road", new Vector3(-2f, 1.62f, -3.7f), new Vector3(-.15f, 1.55f, 0), 50f), ("eye-arm", new Vector3(-.95f, 1.75f, -1.55f), new Vector3(-.2f, 2.6f, 0), 36f), ("eye-foot", new Vector3(-.75f, .85f, -1.05f), new Vector3(0, .13f, 0), 38f) } },
             { "GD34b_LampPost_Leaning", new[] { ("eye-road", new Vector3(-2f, 1.62f, -3.7f), new Vector3(-.15f, 1.55f, 0), 50f), ("eye-arm", new Vector3(-.95f, 1.75f, -1.55f), new Vector3(-.15f, 2.58f, 0), 36f), ("eye-foot", new Vector3(-.85f, .95f, -1.15f), new Vector3(-.07f, .16f, 0), 38f) } },
         };

@@ -3,7 +3,8 @@
 Photographs give the fine structure (light and dark only, taken round their mean), the colours are ours, and every stain has a place:
 rain and moss at the foot of the posts, silver-grey where the weather reaches, soot over the tea stove, moss where the roof stays wet,
 paler and smoother where people walk and sit. Scans (ambientCG CC0, 2K, read from workspaces/tooling/textures by qn_scan):
-Wood062, TreeEnd002, Granite002B, Rock001, RoofingTiles001, Moss001, Bamboo002C, Rope001, Ground103, Paper001, Metal052C.
+Wood062, TreeEnd002, Granite002B, Rock001, RoofingTiles001, Moss001, Bamboo002C, Rope001, Ground103, Paper001, Metal052C, Plaster007;
+Poly Haven CC0, 2K: ClayPlaster (clay_plaster), ThatchAngled (thatch_roof_angled).
 
 Mesh data the materials read: UV 'GrainUV' (metres, u along the piece), UV 'CapUV' (end grain, -9 elsewhere), POINT attributes
 tv (shade of the piece), wear (0-1), edge (metres to the slab's edge), moss (0-1, tiles).
@@ -112,7 +113,7 @@ def age_marks(N, L, uv, k):
     return bent, inn, rim, split.outputs[0]
 
 
-def timber(name, base=(0.170, 0.108, 0.062), foot=None, smoke=0.0, weather=0.5, checks=0.9, across=0.55, moss=1.0, open_air=False, top_moss=0.0, carved=False, old=0.0, climb=0.50):
+def timber(name, base=(0.170, 0.108, 0.062), foot=None, smoke=0.0, weather=0.5, checks=0.9, across=0.55, moss=1.0, open_air=False, top_moss=0.0, carved=False, old=0.0, climb=0.50, ends=1.15):
     """Old squared timber. foot = height (m) of its lower end: rain splash, rot-dark and moss up to about 0.4 m above it.
     open_air: it stands in the open (a signpost, not a shelter's post): every side weathers, the top and the sunny front most; top_moss: 0-1,
     moss in the grain of faces that look up; old: 0-1, long drying cracks and knots the grain runs round; climb: how high (m) moss gets."""
@@ -168,7 +169,7 @@ def timber(name, base=(0.170, 0.108, 0.062), foot=None, smoke=0.0, weather=0.5, 
     mp = N.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (cr * 0.96, cr * 0.96, 1); mp.inputs['Location'].default_value = (cu, cv, 0)
     L.new(cap.outputs['UV'], mp.inputs['Vector'])
     e = S.pbr(N, L, 'TreeEnd002', mp.outputs['Vector'], keys=('Color', 'Displacement'))
-    ek = tuple(1.15 * b for b in base)
+    ek = tuple(ends * b for b in base)
     if open_air:   # an old cut in the weather: grey and dirty, not fresh wood
         g = sum(base) / 3
         ek = tuple(0.66 * (0.45 * b + 0.55 * g * w) for b, w in zip(base, (1.12, 1.0, 0.86)))
@@ -415,4 +416,189 @@ def iron(name, base=(0.050, 0.045, 0.041)):
     L.new(F._mth(N, L, 'MULTIPLY', F._mth(N, L, 'SUBTRACT', 1.0, r), 0.75), B.inputs['Metallic'])
     L.new(F._mth(N, L, 'ADD', 0.55, F._mth(N, L, 'MULTIPLY', r, 0.35)), B.inputs['Roughness'])
     L.new(F._bump(N, L, F._mth(N, L, 'ADD', F._nz(N, L, 90.0, detail=3), F._mth(N, L, 'MULTIPLY', r, 0.4)), strength=0.6, dist=0.0015), B.inputs['Normal'])
+    return m
+
+
+# ------------------------------------------------------------------ the terrace farmhouse (GD23): rammed earth, straw, whole bamboo
+LIFT_H, BLOCK = 0.37, 1.55                                            # one tamping (m high) and one length of the formwork
+
+
+def rammed_earth(name, base=(0.440, 0.312, 0.184), lime=(0.760, 0.645, 0.475), footing=0.34, holes=1.74):
+    """Tamped earth. GrainUV = metres (along the wall, up). POINT attributes: edge = height counted in tampings (whole numbers are the joints),
+    cut = metres sideways from the crack, tv = how much of the old lime wash is left here (0-1), wear = shelter (1 under the porch), moss = damp."""
+    m = bpy.data.materials.new(name)
+    N, L, B = F._nodes(m)
+    M = lambda op, *a: F._mth(N, L, op, *a)
+    uv = N.new('ShaderNodeUVMap'); uv.uv_map = 'GrainUV'; uvo = uv.outputs['UV']
+    q = N.new('ShaderNodeSeparateXYZ'); L.new(uvo, q.inputs[0]); u, z = q.outputs[0], q.outputs[1]
+    P, px, py, pz = pos(N, L)
+    nz = lambda s, d=5, r=0.6, st=None, v=None: F._nz(N, L, s, detail=d, rough=r, stretch=st, vec=v or P)
+    lz = M('ADD', attr(N, 'edge'), M('ADD', M('MULTIPLY', M('SUBTRACT', nz(11.0, 4), 0.5), 0.13), M('MULTIPLY', M('SUBTRACT', nz(45.0, 3), 0.5), 0.06)))       # no joint is a straight line
+    fl = M('FLOOR', lz); fr = M('SUBTRACT', lz, fl)
+    bu = M('ADD', M('DIVIDE', u, BLOCK), M('MULTIPLY', fl, 0.381))
+    bf = M('FLOOR', bu); bfr = M('SUBTRACT', bu, bf)
+    cb = N.new('ShaderNodeCombineXYZ'); L.new(fl, cb.inputs[0]); L.new(bf, cb.inputs[1])
+    wn = N.new('ShaderNodeTexWhiteNoise'); wn.noise_dimensions = '2D'; L.new(cb.outputs[0], wn.inputs['Vector'])
+    t = S.pbr(N, L, 'ClayPlaster', S.box_vec(N, L, 1.3), box=True, blend=0.3, keys=('Color', 'Displacement'))
+    g = S.pbr(N, L, 'Ground103', S.box_vec(N, L, 0.95), box=True, blend=0.3, keys=('Color', 'Displacement'))
+    td = S.to_fac(N, L, t['Displacement'])
+    c = times(N, L, base, grey(N, L, t['Color'], 'ClayPlaster', 0.5, 1.6, 1.6))
+    c = times(N, L, c, grey(N, L, g['Color'], 'Ground103', 0.30, 2.0, 1.15))
+    c = F._mix(N, L, 1.0, c, F._ramp(N, L, td, [(0.22, (0.64, 0.61, 0.57)), (0.44, (0.97, 0.96, 0.95)), (0.60, (1.06, 1.05, 1.03)), (0.82, (1.26, 1.22, 1.15))]), 'MULTIPLY')      # hollows and ridges the ramming left
+    c = F._mix(N, L, 1.0, c, F._ramp(N, L, wn.outputs['Value'], [(0.0, (0.80, 0.78, 0.76)), (0.5, (1, 1, 1)), (1.0, (1.17, 1.13, 1.04))]), 'MULTIPLY')      # each tamping its own soil
+    c = F._mix(N, L, 1.0, c, F._ramp(N, L, nz(1.4, 6), [(0.30, (0.74, 0.73, 0.72)), (0.52, (1, 1, 1)), (0.72, (1.20, 1.17, 1.10))]), 'MULTIPLY')
+    lam = nz(1.0, 5, 0.62, (1.6, 34.0, 1.0), uvo)                                                                   # thin layers inside a tamping
+    c = F._mix(N, L, 1.0, c, F._ramp(N, L, lam, [(0.32, (0.84, 0.83, 0.81)), (0.52, (1, 1, 1)), (0.70, (1.10, 1.09, 1.06))]), 'MULTIPLY')
+    fine = nz(60.0, 5, 0.7)
+    c = F._mix(N, L, 1.0, c, F._ramp(N, L, fine, [(0.32, (0.84, 0.83, 0.81)), (0.52, (1, 1, 1)), (0.70, (1.12, 1.10, 1.07))]), 'MULTIPLY')
+    c = F._mix(N, L, attr(N, 'wear'), c, F._mix(N, L, 1.0, c, (1.30, 1.24, 1.13), 'MULTIPLY'))                         # where no rain gets the earth stays dry and pale
+    # gravel in the soil, most of it low in each tamping
+    vo = N.new('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value = 15.0; L.new(P, vo.inputs['Vector'])
+    vc = N.new('ShaderNodeSeparateColor'); L.new(vo.outputs['Color'], vc.inputs[0])
+    size = M('MULTIPLY', M('GREATER_THAN', M('SUBTRACT', vc.outputs[0], M('MULTIPLY', fr, 0.22)), 0.60), M('ADD', 0.10, M('MULTIPLY', M('MULTIPLY', vc.outputs[1], vc.outputs[1]), 0.34)))
+    pd = M('SUBTRACT', M('ADD', vo.outputs['Distance'], M('ADD', M('MULTIPLY', M('SUBTRACT', nz(38.0, 3), 0.5), 0.30), M('MULTIPLY', M('SUBTRACT', nz(13.0, 2), 0.5), 0.45))), size)
+    peb = M('MULTIPLY', M('SUBTRACT', 1.0, F._mask(N, L, pd, -0.05, 0.015)), M('GREATER_THAN', size, 0.05))
+    seat = M('MULTIPLY', M('SUBTRACT', 1.0, F._mask(N, L, pd, 0.0, 0.10)), M('GREATER_THAN', size, 0.05))
+    c = F._mix(N, L, M('MULTIPLY', seat, 0.55), c, F._mix(N, L, 1.0, c, (0.40, 0.36, 0.31), 'MULTIPLY'))                # the shade each one sits in
+    c = F._mix(N, L, M('MULTIPLY', peb, 0.85), c, times(N, L, F._ramp(N, L, vc.outputs[2], [(0.0, (0.150, 0.115, 0.078)), (0.5, (0.290, 0.228, 0.155)), (1.0, (0.440, 0.350, 0.235))]), grey(N, L, g['Color'], 'Ground103', 0.5, 1.6)))
+    # chopped straw
+    st = None
+    for ang, off in ((0.35, 0.0), (-0.6, 3.0), (1.2, 7.0)):
+        mp = N.new('ShaderNodeMapping'); mp.inputs['Rotation'].default_value = (0, 0, ang); mp.inputs['Location'].default_value = (off, off, 0); L.new(uvo, mp.inputs['Vector'])
+        k = F._mask(N, L, F._nz(N, L, 1.0, detail=2, rough=0.4, stretch=(16.0, 190.0, 1.0), vec=mp.outputs[0]), 0.735, 0.775)
+        st = M('MAXIMUM', st, k) if st else k
+    c = F._mix(N, L, M('MULTIPLY', st, 0.65), c, (0.480, 0.375, 0.215))
+    # joints: the edge between two tampings, open here and pressed shut there, and the upright ends of the formwork
+    wob = M('MULTIPLY', M('SUBTRACT', nz(14.0, 5), 0.5), 0.030)
+    up = M('ADD', M('MULTIPLY', fr, LIFT_H), wob)                                                                   # above a joint the earth has crumbled back, here a hand high, there hardly
+    wd = M('MULTIPLY', M('MAXIMUM', M('SUBTRACT', M('ADD', M('MULTIPLY', nz(1.7, 4), 0.65), M('MULTIPLY', nz(9.0, 4), 0.45)), 0.42), 0.0), 0.26)
+    jl = M('MULTIPLY', M('SUBTRACT', 1.0, F._mask(N, L, M('SUBTRACT', up, wd), -0.010, 0.012)), F._mask(N, L, wd, 0.002, 0.014))
+    lip = M('SUBTRACT', 1.0, F._mask(N, L, M('SUBTRACT', M('MULTIPLY', M('SUBTRACT', 1.0, fr), LIFT_H), wob), 0.004, 0.024))
+    c = F._mix(N, L, M('MULTIPLY', lip, 0.55), c, F._mix(N, L, 1.0, c, (1.42, 1.38, 1.28), 'MULTIPLY'))             # and dust lies on the edge below
+    dv = M('ADD', M('MULTIPLY', M('MINIMUM', bfr, M('SUBTRACT', 1.0, bfr)), BLOCK), wob)
+    jv = M('MULTIPLY', M('SUBTRACT', 1.0, F._mask(N, L, dv, 0.0, 0.010)), F._mask(N, L, nz(3.1, 4), 0.46, 0.60))
+    jt = M('MAXIMUM', jl, M('MULTIPLY', jv, 0.75))
+    c = F._mix(N, L, M('MULTIPLY', jt, 0.70), c, F._mix(N, L, 1.0, c, (0.42, 0.37, 0.31), 'MULTIPLY'))
+    hol = F._mask(N, L, nz(7.0, 6, 0.68), 0.62, 0.70)                                                               # crumbled spots
+    c = F._mix(N, L, M('MULTIPLY', hol, 0.45), c, F._mix(N, L, 1.0, c, (0.62, 0.58, 0.53), 'MULTIPLY'))
+    # what is left of an old lime wash
+    lw = attr(N, 'tv')
+    ln = M('ADD', M('ADD', M('MULTIPLY', F._nz(N, L, 1.0, detail=7, rough=0.66, stretch=(2.9, 1.7, 1.0), vec=uvo), 0.75), M('MULTIPLY', nz(16.0, 5, 0.7), 0.25)), M('MULTIPLY', lw, 0.47))
+    lm = F._mask(N, L, ln, 0.735, 0.747)
+    pl = S.pbr(N, L, 'Plaster007', S.box_vec(N, L, 0.9), box=True, blend=0.3, keys=('Color', 'Displacement'))
+    lc = times(N, L, lime, grey(N, L, pl['Color'], 'Plaster007', 0.55, 1.25, 1.3))
+    lc = F._mix(N, L, 1.0, lc, F._ramp(N, L, nz(5.0, 6), [(0.34, (0.72, 0.68, 0.60)), (0.60, (1.04, 1.03, 1.00))]), 'MULTIPLY')
+    c = F._mix(N, L, M('MULTIPLY', M('SUBTRACT', F._mask(N, L, ln, 0.712, 0.735), lm), 0.5), c, F._mix(N, L, 1.0, c, (0.50, 0.46, 0.41), 'MULTIPLY'))      # shade under its broken edge
+    c = F._mix(N, L, M('MULTIPLY', lm, 0.93), c, lc)
+    # rain: streaks where no porch keeps it off, splash and damp from the footing up
+    open_ = M('SUBTRACT', 1.0, attr(N, 'wear'))
+    run = M('MULTIPLY', F._mask(N, L, nz(1.0, 5, 0.6, (10, 10, 0.75)), 0.50, 0.68), open_)
+    c = F._mix(N, L, M('MULTIPLY', run, 0.50), c, F._mix(N, L, 1.0, c, (0.52, 0.49, 0.44), 'MULTIPLY'))
+    hh = M('SUBTRACT', pz, footing)
+    damp = M('SUBTRACT', 1.0, F._mask(N, L, M('SUBTRACT', hh, M('MULTIPLY', M('SUBTRACT', nz(2.6, 6, 0.64), 0.28), M('ADD', 0.95, M('MULTIPLY', open_, 0.60)))), 0.0, 0.24))
+    c = F._mix(N, L, M('MULTIPLY', damp, 0.80), c, F._mix(N, L, 1.0, c, (0.40, 0.375, 0.32), 'MULTIPLY'))
+    mk = M('ADD', M('MULTIPLY', nz(5.5, 6, 0.68), 0.7), M('MULTIPLY', nz(24.0, 4, 0.7), 0.3))
+    mk = F._mask(N, L, M('SUBTRACT', M('ADD', mk, M('MULTIPLY', open_, 0.06)), M('MULTIPLY', M('MAXIMUM', hh, 0.0), 0.36)), 0.455, 0.535)
+    mc, mh = moss_col(N, L, 0.22)
+    c = F._mix(N, L, M('MULTIPLY', mk, 0.80), c, mc)
+    # the crack from the window's corner
+    cr = M('ABSOLUTE', M('ADD', attr(N, 'cut'), M('ADD', M('MULTIPLY', M('SUBTRACT', nz(24.0, 5, 0.7), 0.5), 0.045), M('MULTIPLY', M('SUBTRACT', nz(5.0, 3), 0.5), 0.16))))
+    ck = M('SUBTRACT', 1.0, F._mask(N, L, M('SUBTRACT', cr, M('MULTIPLY', M('MAXIMUM', M('SUBTRACT', nz(4.0, 4), 0.34), 0.0), 0.017)), -0.0008, 0.0016))
+    c = F._mix(N, L, M('MULTIPLY', ck, 0.95), c, (0.020, 0.014, 0.009))
+    # holes the scaffold poles left, one row right round
+    sp = 1.21
+    hu = M('MULTIPLY', M('SUBTRACT', M('FRACT', M('ADD', M('DIVIDE', u, sp), 0.41)), 0.5), sp)
+    hv = M('SUBTRACT', z, holes)
+    hr = M('ADD', M('SQRT', M('ADD', M('MULTIPLY', hu, hu), M('MULTIPLY', hv, hv))), M('MULTIPLY', M('SUBTRACT', nz(22.0, 4), 0.5), 0.026))
+    hk = M('SUBTRACT', 1.0, F._mask(N, L, hr, 0.027, 0.034))
+    rim = M('MULTIPLY', M('SUBTRACT', 1.0, F._mask(N, L, M('SUBTRACT', hr, M('MULTIPLY', M('SUBTRACT', nz(9.0, 4), 0.35), 0.075)), 0.030, 0.042)), M('SUBTRACT', 1.0, hk))      # the edge has crumbled
+    c = F._mix(N, L, M('MULTIPLY', rim, 0.65), c, F._mix(N, L, 1.0, c, (0.52, 0.47, 0.41), 'MULTIPLY'))
+    deep = F._mask(N, L, M('ADD', hv, M('MULTIPLY', M('SUBTRACT', nz(30.0, 3), 0.5), 0.02)), -0.004, 0.026)                                                     # its roof still catches a little light
+    c = F._mix(N, L, hk, c, F._mix(N, L, deep, (0.010, 0.007, 0.005), F._mix(N, L, 1.0, c, (0.26, 0.21, 0.16), 'MULTIPLY')))
+    pt = N.new('ShaderNodeNewGeometry').outputs['Pointiness']
+    c = F._mix(N, L, 1.0, c, F._ramp(N, L, pt, [(0.42, (0.50, 0.47, 0.43)), (0.490, (1, 1, 1)), (0.52, (1, 1, 1)), (0.58, (1.24, 1.20, 1.13))]), 'MULTIPLY')
+    L.new(c, B.inputs['Base Color'])
+    L.new(M('SUBTRACT', 0.95, M('MULTIPLY', lm, 0.06)), B.inputs['Roughness'])
+    h = M('ADD', M('MULTIPLY', td, 1.5), M('MULTIPLY', S.to_fac(N, L, g['Displacement']), 1.3))
+    h = M('ADD', h, M('ADD', M('MULTIPLY', lam, 0.6), M('MULTIPLY', fine, 0.25)))
+    h = M('ADD', h, M('SUBTRACT', M('ADD', M('MULTIPLY', peb, 0.65), M('MULTIPLY', lip, 0.4)), M('ADD', M('MULTIPLY', jt, 1.6), M('MULTIPLY', hol, 1.0))))
+    h = F._mix(N, L, lm, h, M('ADD', 2.1, M('MULTIPLY', S.to_fac(N, L, pl['Displacement']), 0.35)))
+    nrm = F._bump(N, L, h, strength=1.0, dist=0.011)
+    nrm = F._bump(N, L, M('SUBTRACT', M('MULTIPLY', mk, mh), M('ADD', ck, M('ADD', M('MULTIPLY', hk, 2.0), M('MULTIPLY', rim, 0.8)))), strength=0.9, dist=0.008, normal=nrm)
+    L.new(nrm, B.inputs['Normal'])
+    return m
+
+
+def beaten_earth(name, base=(0.185, 0.132, 0.080)):
+    """The porch floor: trodden hard and paler where people walk (wear), dark and mossy at its rim (edge, metres)."""
+    m = bpy.data.materials.new(name)
+    N, L, B = F._nodes(m)
+    M = lambda op, *a: F._mth(N, L, op, *a)
+    t = S.pbr(N, L, 'Ground103', S.box_vec(N, L, 0.8), box=True, blend=0.3, keys=('Color', 'Displacement'))
+    c = times(N, L, base, grey(N, L, t['Color'], 'Ground103', 0.4, 1.8))
+    c = F._mix(N, L, 1.0, c, F._ramp(N, L, F._nz(N, L, 2.2, detail=6), [(0.32, (0.68, 0.67, 0.66)), (0.66, (1.20, 1.18, 1.14))]), 'MULTIPLY')
+    c = F._mix(N, L, M('MULTIPLY', attr(N, 'wear'), 0.7), c, F._mix(N, L, 1.0, c, (1.45, 1.40, 1.32), 'MULTIPLY'))
+    mk = F._mask(N, L, M('SUBTRACT', F._nz(N, L, 6.0, detail=6, rough=0.68), M('MULTIPLY', attr(N, 'edge'), 0.95)), 0.33, 0.42)
+    mc, mh = moss_col(N, L, 0.22)
+    c = F._mix(N, L, M('MULTIPLY', mk, 0.85), c, mc)
+    L.new(c, B.inputs['Base Color'])
+    B.inputs['Roughness'].default_value = 0.95
+    L.new(F._bump(N, L, M('ADD', S.to_fac(N, L, t['Displacement']), M('MULTIPLY', mk, mh)), strength=0.7, dist=0.007), B.inputs['Normal'])
+    return m
+
+
+def thatch(name, moss=1.0, val=1.0):
+    """Rice straw on a roof, from the scan of a real one (single straws, light and dark), in our colours. GrainUV = metres (along the straw,
+    across). POINT attributes: tv 0 old and grey .. 1 new and golden, wear = 0 where the bundle lies under others .. 1 at its cut end,
+    edge = metres to the bundle's side, moss 0-1."""
+    m = bpy.data.materials.new(name)
+    N, L, B = F._nodes(m)
+    M = lambda op, *a: F._mth(N, L, op, *a)
+    uv = N.new('ShaderNodeUVMap'); uv.uv_map = 'GrainUV'; uvo = uv.outputs['UV']
+    t = S.pbr(N, L, 'ThatchAngled', S.uv_vec(N, L, 'GrainUV', scale=(1 / 0.54, 1 / 0.54), swap=True), keys=('Color', 'Displacement'))
+    c = F._ramp(N, L, attr(N, 'tv'), [(0.0, tuple(val * v for v in (0.195, 0.157, 0.112))), (0.40, tuple(val * v for v in (0.325, 0.261, 0.182))), (0.72, tuple(val * v for v in (0.390, 0.296, 0.172))), (1.0, tuple(val * v for v in (0.520, 0.365, 0.165)))])
+    c = times(N, L, c, grey(N, L, t['Color'], 'ThatchAngled', 0.14, 2.3, 1.15))
+    one = F._nz(N, L, 1.0, detail=4, rough=0.55, stretch=(2.4, 230.0, 1.0), vec=uvo)                                 # straw by straw
+    c = F._mix(N, L, 1.0, c, F._ramp(N, L, one, [(0.30, (0.80, 0.79, 0.77)), (0.50, (1, 1, 1)), (0.68, (1.18, 1.15, 1.09))]), 'MULTIPLY')
+    c = F._mix(N, L, 1.0, c, F._ramp(N, L, S.to_fac(N, L, t['Displacement']), [(0.40, (0.16, 0.14, 0.12)), (0.54, (0.62, 0.60, 0.57)), (0.64, (1.0, 1.0, 1.0)), (0.80, (1.30, 1.27, 1.20))]), 'MULTIPLY')
+    c = F._mix(N, L, 1.0, c, F._ramp(N, L, F._nz(N, L, 1.0, detail=5, stretch=(3.0, 26.0, 1.0), vec=uvo), [(0.32, (0.68, 0.67, 0.66)), (0.62, (1.16, 1.14, 1.10))]), 'MULTIPLY')
+    w = attr(N, 'wear')
+    c = F._mix(N, L, 1.0, c, F._ramp(N, L, w, [(0.0, (0.30, 0.27, 0.24)), (0.48, (0.46, 0.43, 0.40)), (0.72, (0.92, 0.91, 0.90)), (0.90, (1.10, 1.09, 1.07)), (1.0, (1.28, 1.22, 1.12))]), 'MULTIPLY')
+    c = F._mix(N, L, 1.0, c, F._ramp(N, L, M('MULTIPLY', attr(N, 'edge'), 50.0), [(0.0, (0.60, 0.58, 0.56)), (0.7, (1, 1, 1))]), 'MULTIPLY')
+    mk = M('ADD', M('MULTIPLY', F._nz(N, L, 20.0, detail=5, rough=0.7), 0.6), M('MULTIPLY', S.to_fac(N, L, t['Displacement']), 0.25))
+    mk = F._mask(N, L, M('ADD', mk, M('MULTIPLY', attr(N, 'moss'), 0.26 * moss)), 0.605, 0.70)
+    mc, mh = moss_col(N, L, 0.18, lo=(0.036, 0.038, 0.010), hi=(0.170, 0.165, 0.036))
+    c = F._mix(N, L, M('MULTIPLY', mk, 0.88), c, mc)
+    L.new(c, B.inputs['Base Color'])
+    L.new(M('ADD', 0.80, M('MULTIPLY', mk, 0.15)), B.inputs['Roughness'])
+    h = M('ADD', S.to_fac(N, L, t['Displacement']), M('MULTIPLY', one, 0.45))
+    nrm = F._bump(N, L, h, strength=1.0, dist=0.012)
+    L.new(F._bump(N, L, M('MULTIPLY', mk, M('ADD', mh, 0.4)), strength=0.7, dist=0.005, normal=nrm), B.inputs['Normal'])
+    return m
+
+
+def culm(name, base=(0.300, 0.222, 0.118)):
+    """Whole bamboo poles, dry for years: tan gone grey on top, fine streaks along, a dark line and a pale bloom at every node ('cut' 0-1)."""
+    m = bpy.data.materials.new(name)
+    N, L, B = F._nodes(m)
+    M = lambda op, *a: F._mth(N, L, op, *a)
+    uv = N.new('ShaderNodeUVMap'); uv.uv_map = 'GrainUV'; uvo = uv.outputs['UV']
+    b = S.pbr(N, L, 'Bamboo002C', S.uv_vec(N, L, 'GrainUV', scale=(0.35, 5.0), swap=True), keys=('Color',))
+    c = times(N, L, base, grey(N, L, b['Color'], 'Bamboo002C', 0.6, 1.4, 0.7))
+    c = F._mix(N, L, 1.0, c, F._ramp(N, L, attr(N, 'tv'), [(0.0, (0.60, 0.58, 0.56)), (0.5, (1, 1, 1)), (1.0, (1.30, 1.24, 1.10))]), 'MULTIPLY')
+    fib = F._nz(N, L, 1.0, detail=5, stretch=(2.5, 300.0, 1.0), vec=uvo)
+    c = F._mix(N, L, 1.0, c, F._ramp(N, L, fib, [(0.32, (0.74, 0.71, 0.66)), (0.52, (1, 1, 1)), (0.70, (1.18, 1.16, 1.11))]), 'MULTIPLY')
+    c = F._mix(N, L, 1.0, c, F._ramp(N, L, F._nz(N, L, 9.0, detail=6, rough=0.66), [(0.34, (0.62, 0.60, 0.57)), (0.58, (1.04, 1.03, 1.01))]), 'MULTIPLY')
+    _, nx, ny, nu = normal(N, L)
+    bw = N.new('ShaderNodeRGBToBW'); L.new(c, bw.inputs[0])
+    up = M('MULTIPLY', F._mask(N, L, M('ADD', nu, M('MULTIPLY', M('SUBTRACT', F._nz(N, L, 6.0, detail=5), 0.5), 1.2)), 0.1, 0.9), 0.60)
+    c = F._mix(N, L, up, c, times(N, L, (1.22, 1.12, 0.98), bw.outputs[0]))
+    nd = attr(N, 'cut')
+    c = F._mix(N, L, M('MULTIPLY', F._mask(N, L, nd, 0.02, 0.45), 0.35), c, F._mix(N, L, 1.0, c, (1.45, 1.42, 1.32), 'MULTIPLY'))
+    c = F._mix(N, L, M('MULTIPLY', F._mask(N, L, nd, 0.72, 0.95), 0.80), c, F._mix(N, L, 1.0, c, (0.24, 0.19, 0.14), 'MULTIPLY'))
+    mould = F._mask(N, L, F._nz(N, L, 38.0, detail=5, rough=0.7), 0.60, 0.70)
+    c = F._mix(N, L, M('MULTIPLY', mould, 0.45), c, (0.060, 0.050, 0.038))
+    L.new(c, B.inputs['Base Color'])
+    B.inputs['Roughness'].default_value = 0.62
+    L.new(F._bump(N, L, fib, strength=0.35, dist=0.0012), B.inputs['Normal'])
     return m

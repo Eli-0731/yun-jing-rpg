@@ -102,8 +102,9 @@ if __name__ == '__main__':
         old = set(bpy.data.objects)
         bpy.ops.import_scene.gltf(filepath=str(ROOT.parent / 'tooling' / 'refs' / f))
         for o in set(bpy.data.objects) - old:
-            o.location = Vector(o.location) + Vector(at)
-            o.hide_render = 'LOD1' in o.name or 'LOD2' in o.name
+            if o.parent is None:
+                o.location = Vector(o.location) + Vector(at)
+            o.hide_render = any(k in o.name for k in ('LOD1', 'LOD2', '_Collision'))
     qn_gpu.use_gpu(sc)
     sc.cycles.use_denoising = True
     sc.view_settings.view_transform = 'AgX'
