@@ -1,0 +1,43 @@
+{
+  "asset": "GD34b_LampPost_Leaning",
+  "pass": true,
+  "checks": [
+    {
+      "check": "origin",
+      "pass": true,
+      "detail": "LOD0 z from 0.0000 to 2.9972 m, x centre -0.1766 m (floor at z = 0, x centre -0.1766 by model_info)"
+    },
+    {
+      "check": "lods",
+      "pass": true,
+      "detail": "triangles LOD0/1/2 = 18628 / 9314 / 2793 (50% / 15%); objects 2 / 2 / 2"
+    },
+    {
+      "check": "collision",
+      "pass": true,
+      "detail": "['GD34b_LampPost_Leaning_Collision']"
+    },
+    {
+      "check": "scale",
+      "pass": true,
+      "detail": "all scales 1"
+    },
+    {
+      "check": "textures",
+      "pass": true,
+      "detail": "1 material(s) ['M_GD34b_LampPost_Leaning_Main'], 4 maps each at the model_info size"
+    },
+    {
+      "check": "mesh_qa",
+      "pass": true,
+      "detail": "qa_check game profile over LOD0 (Detail_* z-fighting at 0.2 mm): 0 error(s): []"
+    }
+  ],
+  "mesh_qa_warnings": [
+    "GD34b_LampPost_Leaning_Detail_Grass_LOD0: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+    "GD34b_LampPost_Leaning_LOD0: duplicate verts=116 loose verts=0",
+    "GD34b_LampPost_Leaning_LOD0: 4 n-gons",
+    "hidden back-to-back faces: GD34b_LampPost_Leaning_Detail_Grass_LOD0 (1464 pairs) - delete to save tris",
+    "hidden back-to-back faces: GD34b_LampPost_Leaning_LOD0 (118 pairs) - delete to save tris"
+  ]
+}

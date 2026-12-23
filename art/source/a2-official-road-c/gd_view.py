@@ -1,6 +1,6 @@
 """Look at a piece before it is baked, or at the exported .blend: always the same daylight, cameras given by the piece.
 
-  blender -b --factory-startup -P gd_view.py -- <module> <out dir> [clay|mat|<exported .blend>] [view,view...|all] [LOD0|LOD1|LOD2] [nodetail]
+  blender -b --factory-startup -P gd_view.py -- <module> <out dir> [clay|mat|<exported .blend>] [view,view...|all] [LOD0|LOD1|LOD2] [nodetail] [standin]
 A view with warm=True gets the concept picture's low morning sun instead of the midday light. The module has VIEWS = {name: dict(loc, look | (yaw, pitch), lens, res, border=None)}.
 """
 from pathlib import Path
@@ -62,7 +62,7 @@ def shoot(sc, name, v, out, samples):
     sc.cycles.samples = samples
     sc.view_settings.exposure = v.get('exposure', 0.0)
     s = bpy.data.objects['Sun']
-    s.rotation_euler = [math.radians(q) for q in ((66, 0, -62) if v.get('warm') else (52, 0, -38))]
+    s.rotation_euler = [math.radians(q) for q in ((66, 0, v.get('sun', -62)) if v.get('warm') else (52, 0, v.get('sun', -38)))]
     s.data.color, s.data.energy = ((1.0, 0.72, 0.42), 5.2) if v.get('warm') else ((1.0, 0.94, 0.84), 4.2)
     r.filepath = str(Path(out) / f'{name}.png')
     bpy.ops.render.render(write_still=True)
@@ -87,7 +87,7 @@ if __name__ == '__main__':
         bpy.ops.wm.read_factory_settings(use_empty=True)
         d = m.build()
         tri = {}
-        for g, objs in list(d['groups'].items()) + [('Tiles', list(d['explicit'].values())), ('Tiles_L1', [d['explicit_lod']['Roof'][0]]), ('Tiles_L2', [d['explicit_lod']['Roof'][1]])] + [('Detail_' + k, v) for k, v in d['detail'].items()]:
+        for g, objs in list(d['groups'].items()) + [('Tiles' + s, [d['explicit_lod'][g][i]] if s else [o]) for g, o in d.get('explicit', {}).items() for i, s in ((0, ''), (0, '_L1'), (1, '_L2'))] + [('Detail_' + k, v) for k, v in d.get('detail', {}).items()]:
             tri[g] = sum(len(p.vertices) - 2 for o in objs for p in o.data.polygons)
         print('TRIS', tri, 'LOD0', sum(v for k, v in tri.items() if k not in ('Tiles_L1', 'Tiles_L2')))
         if mode == 'clay':
@@ -97,6 +97,13 @@ if __name__ == '__main__':
                 if o.type == 'MESH':
                     o.data.materials.clear(); o.data.materials.append(c)
     sc = bpy.context.scene
+    if 'standin' in a and hasattr(m, 'STANDIN'):   # a lamp post is looked at with the lantern it will carry (m.STANDIN: file in workspaces/tooling/refs, where its loop hangs)
+        f, at = m.STANDIN
+        old = set(bpy.data.objects)
+        bpy.ops.import_scene.gltf(filepath=str(ROOT.parent / 'tooling' / 'refs' / f))
+        for o in set(bpy.data.objects) - old:
+            o.location = Vector(o.location) + Vector(at)
+            o.hide_render = 'LOD1' in o.name or 'LOD2' in o.name
     qn_gpu.use_gpu(sc)
     sc.cycles.use_denoising = True
     sc.view_settings.view_transform = 'AgX'

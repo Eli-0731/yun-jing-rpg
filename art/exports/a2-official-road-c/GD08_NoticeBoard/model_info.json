@@ -1,0 +1,121 @@
+{
+  "asset": "GD08_NoticeBoard",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "GD08_NoticeBoard_Detail_Grass_LOD0"
+  ],
+  "name_zh": "路邊告示板",
+  "note": "五張舊紙都是空白的，沒有文字；設計圖沒有畫到告示板，外形照工作包文字和三視圖",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "兩柱中間，z=0 貼地；正面 -Y（貼紙的那面）",
+  "dimensions_m": [
+    2.0194,
+    0.7217,
+    2.4
+  ],
+  "bounds_min_m": [
+    -0.9918,
+    -0.3604,
+    0.0
+  ],
+  "bounds_max_m": [
+    1.0276,
+    0.3613,
+    2.4
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 37776,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 2
+    },
+    "LOD1": {
+      "triangles": 18888,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 2
+    },
+    "LOD2": {
+      "triangles": 6348,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 2
+    }
+  },
+  "lod_totals": {
+    "LOD0": 37776,
+    "LOD1": 18888,
+    "LOD2": 6348
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_GD08_NoticeBoard_Board",
+    "M_GD08_NoticeBoard_Frame"
+  ],
+  "textures": [
+    "GD08_NoticeBoard_Board_Albedo.png",
+    "GD08_NoticeBoard_Board_MaskURP.png",
+    "GD08_NoticeBoard_Board_Normal.png",
+    "GD08_NoticeBoard_Board_ORM.png",
+    "GD08_NoticeBoard_Frame_Albedo.png",
+    "GD08_NoticeBoard_Frame_MaskURP.png",
+    "GD08_NoticeBoard_Frame_Normal.png",
+    "GD08_NoticeBoard_Frame_ORM.png"
+  ],
+  "texture_size_px": {
+    "Board": 2048,
+    "Frame": 2048
+  },
+  "texture_resolution_px": {
+    "GD08_NoticeBoard_Board_Albedo.png": [
+      2048,
+      2048
+    ],
+    "GD08_NoticeBoard_Board_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "GD08_NoticeBoard_Board_Normal.png": [
+      2048,
+      2048
+    ],
+    "GD08_NoticeBoard_Board_ORM.png": [
+      2048,
+      2048
+    ],
+    "GD08_NoticeBoard_Frame_Albedo.png": [
+      2048,
+      2048
+    ],
+    "GD08_NoticeBoard_Frame_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "GD08_NoticeBoard_Frame_Normal.png": [
+      2048,
+      2048
+    ],
+    "GD08_NoticeBoard_Frame_ORM.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "GD08_NoticeBoard_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "GD08_NoticeBoard.glb",
+  "fbx": "GD08_NoticeBoard.fbx",
+  "blend": "GD08_NoticeBoard.blend",
+  "reference": "art/references/GD08/board-three-view-cand-3.png",
+  "origin_x_centre_m": 0.0179
+}
