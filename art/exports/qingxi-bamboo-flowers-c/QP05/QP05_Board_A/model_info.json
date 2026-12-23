@@ -1,0 +1,417 @@
+{
+  "asset": "QP05_Board_A",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "QP05_Board_A_Detail_Fallen_LOD0"
+  ],
+  "name_zh": "木板頂柴棚",
+  "note": "棚體 2.028 × 0.706 × 1.501 m（寬×深×高，含屋頂）；門前掉落的三根柴和碎屑另成 Detail_Fallen，往前多佔一段，可在低畫質隱藏。屋頂上下兩層舊木板搭接，前後各一根壓木壓住，端頭用麻繩束到長樑。棚內 130 根劈柴，十二種劈法，柴縫後半段另塞 412 根細木條。背面靠牆放，屋頂由背面往正面降。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (ground), front facing -Y",
+  "dimensions_m": [
+    2.0277,
+    1.0412,
+    1.5008
+  ],
+  "bounds_min_m": [
+    -1.0137,
+    -0.6916,
+    0.0
+  ],
+  "bounds_max_m": [
+    1.014,
+    0.3496,
+    1.5008
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 164242,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 3
+    },
+    "LOD1": {
+      "triangles": 82117,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 3
+    },
+    "LOD2": {
+      "triangles": 24533,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 3
+    }
+  },
+  "lod_totals": {
+    "LOD0": 164242,
+    "LOD1": 82117,
+    "LOD2": 24533
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QP05_Board_A_Frame",
+    "M_QP05_Board_A_Roof",
+    "M_QP05_Board_A_Stack"
+  ],
+  "textures": [
+    "QP05_Board_A_Frame_Albedo.png",
+    "QP05_Board_A_Frame_MaskURP.png",
+    "QP05_Board_A_Frame_Normal.png",
+    "QP05_Board_A_Frame_ORM.png",
+    "QP05_Board_A_Roof_Albedo.png",
+    "QP05_Board_A_Roof_MaskURP.png",
+    "QP05_Board_A_Roof_Normal.png",
+    "QP05_Board_A_Roof_ORM.png",
+    "QP05_Board_A_Stack_Albedo.png",
+    "QP05_Board_A_Stack_MaskURP.png",
+    "QP05_Board_A_Stack_Normal.png",
+    "QP05_Board_A_Stack_ORM.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_resolution_px": {
+    "QP05_Board_A_Stack_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QP05_Board_A_Stack_Normal.png": [
+      2048,
+      2048
+    ],
+    "QP05_Board_A_Stack_ORM.png": [
+      2048,
+      2048
+    ],
+    "QP05_Board_A_Stack_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "QP05_Board_A_Frame_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QP05_Board_A_Frame_Normal.png": [
+      2048,
+      2048
+    ],
+    "QP05_Board_A_Frame_ORM.png": [
+      2048,
+      2048
+    ],
+    "QP05_Board_A_Frame_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "QP05_Board_A_Roof_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QP05_Board_A_Roof_Normal.png": [
+      2048,
+      2048
+    ],
+    "QP05_Board_A_Roof_ORM.png": [
+      2048,
+      2048
+    ],
+    "QP05_Board_A_Roof_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QP05_Board_A_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QP05_Board_A.glb",
+  "fbx": "QP05_Board_A.fbx",
+  "blend": "QP05_Board_A.blend",
+  "reference": "art/references/QP05/prompt.txt (woodshed-three-view-cand-7.png); docs/execution/2026-12-04/refs/QP05 (H1-H3, N1)",
+  "body_dimensions_m": [
+    2.028,
+    0.706,
+    1.501
+  ],
+  "logs_in_stack": 130,
+  "kindling_in_gaps": 412,
+  "roof": {
+    "boards_lower": 7,
+    "boards_upper": 6,
+    "press_poles": 2,
+    "gap_pole_to_upper_boards_mm": {
+      "front": [
+        -0.3,
+        -0.1,
+        0.1,
+        -0.7,
+        -1.0,
+        -0.1
+      ],
+      "back": [
+        0.3,
+        0.2,
+        -0.9,
+        -1.0,
+        -0.6,
+        0.1
+      ]
+    }
+  },
+  "buried_faces_removed": {
+    "lod0_tris_before": 165894,
+    "tris_removed": 1652,
+    "view_check": {
+      "rays": 2000000,
+      "first_hit_changed": 11,
+      "back_of_a_face_hit": 173
+    }
+  },
+  "texel_density_px_per_m": {
+    "beam": {
+      "open": {
+        "px_per_m": 993,
+        "area_m2": 0.46
+      },
+      "hidden": {
+        "px_per_m": 808,
+        "area_m2": 0.22
+      },
+      "partly": {
+        "px_per_m": 985,
+        "area_m2": 0.21
+      }
+    },
+    "board": {
+      "open": {
+        "px_per_m": 918,
+        "area_m2": 2.21
+      },
+      "partly": {
+        "px_per_m": 907,
+        "area_m2": 0.24
+      },
+      "hidden": {
+        "px_per_m": 470,
+        "area_m2": 1.81
+      }
+    },
+    "fallen_bark": {
+      "partly": {
+        "px_per_m": 627,
+        "area_m2": 0.03
+      },
+      "hidden": {
+        "px_per_m": 356,
+        "area_m2": 0.03
+      },
+      "open": {
+        "px_per_m": 670,
+        "area_m2": 0.22
+      }
+    },
+    "fallen_end": {
+      "open": {
+        "px_per_m": 906,
+        "area_m2": 0.05
+      },
+      "hidden": {
+        "px_per_m": 278,
+        "area_m2": 0.01
+      },
+      "partly": {
+        "px_per_m": 795,
+        "area_m2": 0.01
+      }
+    },
+    "fallen_split": {
+      "partly": {
+        "px_per_m": 667,
+        "area_m2": 0.09
+      },
+      "hidden": {
+        "px_per_m": 91,
+        "area_m2": 0.2
+      },
+      "open": {
+        "px_per_m": 682,
+        "area_m2": 0.03
+      }
+    },
+    "kindling": {
+      "hidden": {
+        "px_per_m": 46,
+        "area_m2": 5.57
+      },
+      "open": {
+        "px_per_m": 329,
+        "area_m2": 0.08
+      },
+      "partly": {
+        "px_per_m": 294,
+        "area_m2": 0.07
+      }
+    },
+    "log_bark": {
+      "partly": {
+        "px_per_m": 501,
+        "area_m2": 1.81
+      },
+      "open": {
+        "px_per_m": 527,
+        "area_m2": 1.16
+      },
+      "hidden": {
+        "px_per_m": 134,
+        "area_m2": 12.84
+      }
+    },
+    "log_end": {
+      "open": {
+        "px_per_m": 653,
+        "area_m2": 2.65
+      },
+      "hidden": {
+        "px_per_m": 505,
+        "area_m2": 0.07
+      },
+      "partly": {
+        "px_per_m": 460,
+        "area_m2": 0.06
+      }
+    },
+    "log_split": {
+      "partly": {
+        "px_per_m": 521,
+        "area_m2": 1.28
+      },
+      "open": {
+        "px_per_m": 530,
+        "area_m2": 1.35
+      },
+      "hidden": {
+        "px_per_m": 128,
+        "area_m2": 13.17
+      }
+    },
+    "peg": {
+      "open": {
+        "px_per_m": 1000,
+        "area_m2": 0.01
+      },
+      "partly": {
+        "px_per_m": 965,
+        "area_m2": 0.0
+      },
+      "hidden": {
+        "px_per_m": 983,
+        "area_m2": 0.02
+      }
+    },
+    "post": {
+      "open": {
+        "px_per_m": 989,
+        "area_m2": 1.03
+      },
+      "partly": {
+        "px_per_m": 981,
+        "area_m2": 0.23
+      },
+      "hidden": {
+        "px_per_m": 846,
+        "area_m2": 0.13
+      }
+    },
+    "press": {
+      "open": {
+        "px_per_m": 988,
+        "area_m2": 0.42
+      },
+      "hidden": {
+        "px_per_m": 999,
+        "area_m2": 0.03
+      },
+      "partly": {
+        "px_per_m": 978,
+        "area_m2": 0.01
+      }
+    },
+    "rope": {
+      "open": {
+        "px_per_m": 983,
+        "area_m2": 0.34
+      },
+      "hidden": {
+        "px_per_m": 1038,
+        "area_m2": 0.25
+      },
+      "partly": {
+        "px_per_m": 1015,
+        "area_m2": 0.22
+      }
+    },
+    "sleeper": {
+      "open": {
+        "px_per_m": 966,
+        "area_m2": 0.14
+      },
+      "partly": {
+        "px_per_m": 909,
+        "area_m2": 0.2
+      },
+      "hidden": {
+        "px_per_m": 631,
+        "area_m2": 0.35
+      }
+    },
+    "tie": {
+      "open": {
+        "px_per_m": 989,
+        "area_m2": 0.12
+      },
+      "hidden": {
+        "px_per_m": 985,
+        "area_m2": 0.08
+      },
+      "partly": {
+        "px_per_m": 992,
+        "area_m2": 0.07
+      }
+    }
+  },
+  "atlas_use": {
+    "Stack": {
+      "Stack": {
+        "islands": 3554,
+        "atlas_used": 0.748
+      },
+      "overlapping_texels": 10
+    },
+    "Frame": {
+      "Frame": {
+        "islands": 59,
+        "atlas_used": 0.792
+      },
+      "QP05_Board_A_Detail_Fallen_LOD0": {
+        "islands": 67,
+        "atlas_used": 0.051
+      },
+      "overlapping_texels": 0
+    },
+    "Roof": {
+      "Roof": {
+        "islands": 267,
+        "atlas_used": 0.782
+      },
+      "overlapping_texels": 0
+    }
+  },
+  "scans": "ambientCG CC0: TreeEnd002, Wood059, Wood062, Bark012, Rope001 (read only while baking, not in the repo)"
+}
