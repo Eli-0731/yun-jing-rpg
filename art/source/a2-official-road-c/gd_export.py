@@ -9,6 +9,7 @@ The module's build() returns a dict:
   explicit    {group: object}                   a mesh whose 'BakeUV' the builder wrote itself (thousands of tiles sharing a few baked
                                                 ones); FACE attribute 'master' = 1 marks the faces that are baked
   explicit_lod {group: (lod1 object, lod2 object)}   hand-made LODs of it, on the same UVs
+  lod_make    {group: function(baked LOD0 object) -> (lod1 object, lod2 object)}   instead of the decimator
   region      {group: (x0, y0, size)}           the square of the atlas left for the group's other parts
   detail      {tag: [objects]}                  small extras, own objects <asset>_Detail_<tag>_LOD0..2, first group in 'detail_group'
   boxes       [(lo, hi)]                        collision boxes
@@ -426,7 +427,9 @@ def run(mod_name):
             o.data.materials.clear(); o.data.materials.append(mats[g])
         m = join(objs, f'{asset}_{g}_LOD0')
         r1, r2 = d.get('lod_ratio', {}).get(g, (0.5, 0.15))
-        if thin[g]:   # the merged tiles count towards LOD2's share, the rest is collapsed a little further
+        if g in d.get('lod_make', {}):
+            l1, l2 = d['lod_make'][g](m)
+        elif thin[g]:   # the merged tiles count towards LOD2's share, the rest is collapsed a little further
             tri = lambda o, on=None: sum(len(p.vertices) - 2 for i, p in enumerate(o.data.polygons) if on is None or on[i])
             flag = [v.value > 0.5 for v in m.data.attributes['thinned'].data]
             m.data.attributes.remove(m.data.attributes['thinned'])

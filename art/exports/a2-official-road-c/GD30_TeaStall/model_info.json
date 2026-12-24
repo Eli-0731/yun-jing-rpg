@@ -1,0 +1,171 @@
+{
+  "asset": "GD30_TeaStall",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "GD30_TeaStall_Detail_Grass_LOD0"
+  ],
+  "name_zh": "茶攤",
+  "note": "布幌和布棚都沒有文字；櫃台上留空，Socket_TeaStove 放 GD31 茶爐組；茶碗、陶甕、竹簍不含在內",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "整件外框中間，z=0 貼地；正面 -Y（櫃台、扇形布邊那面，對著路）",
+  "dimensions_m": [
+    2.9924,
+    1.9926,
+    2.7802
+  ],
+  "bounds_min_m": [
+    -1.5048,
+    -1.0337,
+    -0.0001
+  ],
+  "bounds_max_m": [
+    1.4876,
+    0.9589,
+    2.7801
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 130638,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 4
+    },
+    "LOD1": {
+      "triangles": 64469,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 4
+    },
+    "LOD2": {
+      "triangles": 18003,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 4
+    }
+  },
+  "lod_totals": {
+    "LOD0": 130638,
+    "LOD1": 64469,
+    "LOD2": 18003
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_GD30_TeaStall_Cloth",
+    "M_GD30_TeaStall_Counter",
+    "M_GD30_TeaStall_Poles",
+    "M_GD30_TeaStall_Rack"
+  ],
+  "textures": [
+    "GD30_TeaStall_Cloth_Albedo.png",
+    "GD30_TeaStall_Cloth_MaskURP.png",
+    "GD30_TeaStall_Cloth_Normal.png",
+    "GD30_TeaStall_Cloth_ORM.png",
+    "GD30_TeaStall_Counter_Albedo.png",
+    "GD30_TeaStall_Counter_MaskURP.png",
+    "GD30_TeaStall_Counter_Normal.png",
+    "GD30_TeaStall_Counter_ORM.png",
+    "GD30_TeaStall_Poles_Albedo.png",
+    "GD30_TeaStall_Poles_MaskURP.png",
+    "GD30_TeaStall_Poles_Normal.png",
+    "GD30_TeaStall_Poles_ORM.png",
+    "GD30_TeaStall_Rack_Albedo.png",
+    "GD30_TeaStall_Rack_MaskURP.png",
+    "GD30_TeaStall_Rack_Normal.png",
+    "GD30_TeaStall_Rack_ORM.png"
+  ],
+  "texture_size_px": {
+    "Counter": 2048,
+    "Rack": 2048,
+    "Poles": 2048,
+    "Cloth": 2048
+  },
+  "texture_resolution_px": {
+    "GD30_TeaStall_Cloth_Albedo.png": [
+      2048,
+      2048
+    ],
+    "GD30_TeaStall_Cloth_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "GD30_TeaStall_Cloth_Normal.png": [
+      2048,
+      2048
+    ],
+    "GD30_TeaStall_Cloth_ORM.png": [
+      2048,
+      2048
+    ],
+    "GD30_TeaStall_Counter_Albedo.png": [
+      2048,
+      2048
+    ],
+    "GD30_TeaStall_Counter_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "GD30_TeaStall_Counter_Normal.png": [
+      2048,
+      2048
+    ],
+    "GD30_TeaStall_Counter_ORM.png": [
+      2048,
+      2048
+    ],
+    "GD30_TeaStall_Poles_Albedo.png": [
+      2048,
+      2048
+    ],
+    "GD30_TeaStall_Poles_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "GD30_TeaStall_Poles_Normal.png": [
+      2048,
+      2048
+    ],
+    "GD30_TeaStall_Poles_ORM.png": [
+      2048,
+      2048
+    ],
+    "GD30_TeaStall_Rack_Albedo.png": [
+      2048,
+      2048
+    ],
+    "GD30_TeaStall_Rack_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "GD30_TeaStall_Rack_Normal.png": [
+      2048,
+      2048
+    ],
+    "GD30_TeaStall_Rack_ORM.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "GD30_TeaStall_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "GD30_TeaStall.glb",
+  "fbx": "GD30_TeaStall.fbx",
+  "blend": "GD30_TeaStall.blend",
+  "reference": "art/references/GD30/tea-stall-three-view-cand-2.png",
+  "sockets": {
+    "Socket_TeaStove": [
+      0.082,
+      -0.564,
+      0.92
+    ]
+  }
+}

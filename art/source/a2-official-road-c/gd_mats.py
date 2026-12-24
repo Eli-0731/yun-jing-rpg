@@ -4,7 +4,7 @@ Photographs give the fine structure (light and dark only, taken round their mean
 rain and moss at the foot of the posts, silver-grey where the weather reaches, soot over the tea stove, moss where the roof stays wet,
 paler and smoother where people walk and sit. Scans (ambientCG CC0, 2K, read from workspaces/tooling/textures by qn_scan):
 Wood062, TreeEnd002, Granite002B, Rock001, RoofingTiles001, Moss001, Bamboo002C, Rope001, Ground103, Paper001, Metal052C, Plaster007;
-Poly Haven CC0, 2K: ClayPlaster (clay_plaster), ThatchAngled (thatch_roof_angled).
+Poly Haven CC0, 2K: ClayPlaster (clay_plaster), ThatchAngled (thatch_roof_angled), RoughLinen (rough_linen).
 
 Mesh data the materials read: UV 'GrainUV' (metres, u along the piece), UV 'CapUV' (end grain, -9 elsewhere), POINT attributes
 tv (shade of the piece), wear (0-1), edge (metres to the slab's edge), moss (0-1, tiles).
@@ -71,7 +71,7 @@ def moss_col(N, L, tile=0.26, lo=(0.030, 0.034, 0.008), hi=(0.150, 0.145, 0.030)
     return F._ramp(N, L, f, [(0.12, lo), (0.80, hi)]), S.to_fac(N, L, t['Displacement'])
 
 
-def age_marks(N, L, uv, k):
+def age_marks(N, L, uv, k, few=0.52):
     """What years outdoors do to a timber, in its own metres (u along, v round it): knots, and drying cracks a metre long that open and
     close. Returns the UV bent so the grain runs round the knots, and three masks: knot, its dark rim, crack."""
     m = lambda op, *a: F._mth(N, L, op, *a)
@@ -87,7 +87,7 @@ def age_marks(N, L, uv, k):
     du = m('SUBTRACT', u, m('DIVIDE', ps.outputs[0], su))
     wob = m('MULTIPLY', m('SUBTRACT', F._nz(N, L, 45.0, detail=3, vec=uv), 0.5), 0.008)
     rr = m('ADD', m('SQRT', m('ADD', m('POWER', m('MULTIPLY', du, 0.62), 2.0), m('POWER', dv, 2.0))), wob)
-    on = m('GREATER_THAN', rgb.outputs[1], 0.52)
+    on = m('GREATER_THAN', rgb.outputs[1], few)
     size = m('MULTIPLY', m('ADD', 0.009, m('MULTIPLY', rgb.outputs[0], 0.011)), on)
     inn = m('SUBTRACT', 1.0, F._mask(N, L, m('SUBTRACT', rr, size), -0.0015, 0.0015))
     inn = m('MULTIPLY', inn, on)
@@ -113,16 +113,18 @@ def age_marks(N, L, uv, k):
     return bent, inn, rim, split.outputs[0]
 
 
-def timber(name, base=(0.170, 0.108, 0.062), foot=None, smoke=0.0, weather=0.5, checks=0.9, across=0.55, moss=1.0, open_air=False, top_moss=0.0, carved=False, old=0.0, climb=0.50, ends=1.15):
+def timber(name, base=(0.170, 0.108, 0.062), foot=None, smoke=0.0, weather=0.5, checks=0.9, across=0.55, moss=1.0, open_air=False, top_moss=0.0, carved=False, old=0.0, climb=0.50, ends=1.15, few=0.52, bowls=0.0, rings=0.0):
     """Old squared timber. foot = height (m) of its lower end: rain splash, rot-dark and moss up to about 0.4 m above it.
     open_air: it stands in the open (a signpost, not a shelter's post): every side weathers, the top and the sunny front most; top_moss: 0-1,
-    moss in the grain of faces that look up; old: 0-1, long drying cracks and knots the grain runs round; climb: how high (m) moss gets."""
+    moss in the grain of faces that look up; old: 0-1, long drying cracks and knots the grain runs round; climb: how high (m) moss gets;
+    few: 0-1, the share of places without a knot; bowls: 0-1, rings and spills that tea bowls left on faces that look up;
+    rings: 0-1, how plainly growth rings and drying cracks show on the sawn ends."""
     m = bpy.data.materials.new(name)
     N, L, B = F._nodes(m)
     uv = N.new('ShaderNodeUVMap'); uv.uv_map = 'GrainUV'
     uvo = uv.outputs['UV']
     if old:
-        uvo, knot, rim, split = age_marks(N, L, uvo, old)
+        uvo, knot, rim, split = age_marks(N, L, uvo, old, few)
         mp0 = N.new('ShaderNodeMapping'); mp0.inputs['Scale'].default_value = (1 / 1.5, 1 / across, 1)
         L.new(uvo, mp0.inputs['Vector']); vec = mp0.outputs['Vector']
     else:
@@ -161,6 +163,23 @@ def timber(name, base=(0.170, 0.108, 0.062), foot=None, smoke=0.0, weather=0.5, 
         c = F._mix(N, L, F._mth(N, L, 'MULTIPLY', knot, 0.80), c, F._mix(N, L, 1.0, c, (0.52, 0.42, 0.34), 'MULTIPLY'))
         c = F._mix(N, L, F._mth(N, L, 'MULTIPLY', rim, 0.85), c, (0.030, 0.020, 0.014))
         c = F._mix(N, L, F._mth(N, L, 'MULTIPLY', split, 0.96), c, (0.010, 0.007, 0.005))
+    if bowls:
+        cq = N.new('ShaderNodeCombineXYZ'); L.new(px, cq.inputs[0]); L.new(py, cq.inputs[1])
+        r_ = 0.0
+        for k_, (sc, off) in enumerate(((4.6, 0.0), (3.7, 5.3))):
+            mv = N.new('ShaderNodeVectorMath'); mv.operation = 'ADD'; L.new(cq.outputs[0], mv.inputs[0]); mv.inputs[1].default_value = (off, off * .7, 0)
+            vo = N.new('ShaderNodeTexVoronoi'); vo.voronoi_dimensions = '2D'; vo.inputs['Scale'].default_value = sc; L.new(mv.outputs[0], vo.inputs['Vector'])
+            cc = N.new('ShaderNodeSeparateColor'); L.new(vo.outputs['Color'], cc.inputs[0])
+            dd = F._mth(N, L, 'DIVIDE', vo.outputs['Distance'], sc)
+            dd = F._mth(N, L, 'SUBTRACT', dd, F._mth(N, L, 'ADD', 0.027, F._mth(N, L, 'MULTIPLY', cc.outputs[1], 0.012)))
+            rg = F._mth(N, L, 'SUBTRACT', 1.0, F._mask(N, L, F._mth(N, L, 'ABSOLUTE', dd), 0.0006, 0.0026))
+            ins = F._mth(N, L, 'MULTIPLY', F._mth(N, L, 'SUBTRACT', 1.0, F._mask(N, L, dd, -0.004, 0.001)), 0.28)
+            rg = F._mth(N, L, 'MULTIPLY', F._mth(N, L, 'MAXIMUM', rg, ins), F._mth(N, L, 'GREATER_THAN', cc.outputs[0], 0.52))
+            r_ = F._mth(N, L, 'MAXIMUM', rg, r_)
+        r_ = F._mth(N, L, 'MULTIPLY', F._mth(N, L, 'MULTIPLY', r_, F._mask(N, L, F._nz(N, L, 21.0, detail=4, vec=P), 0.36, 0.58)), F._mask(N, L, nz_, 0.7, 0.95))
+        spill = F._mth(N, L, 'MULTIPLY', F._mask(N, L, F._nz(N, L, 3.3, detail=5, vec=P), 0.56, 0.64), F._mask(N, L, nz_, 0.7, 0.95))
+        c = F._mix(N, L, F._mth(N, L, 'MULTIPLY', spill, 0.34 * bowls), c, F._mix(N, L, 1.0, c, (0.52, 0.45, 0.38), 'MULTIPLY'))
+        c = F._mix(N, L, F._mth(N, L, 'MULTIPLY', r_, 0.62 * bowls), c, F._mix(N, L, 1.0, c, (0.40, 0.31, 0.23), 'MULTIPLY'))
     # end grain
     cap = N.new('ShaderNodeUVMap'); cap.uv_map = 'CapUV'
     cs = N.new('ShaderNodeSeparateXYZ'); L.new(cap.outputs['UV'], cs.inputs[0])
@@ -173,9 +192,18 @@ def timber(name, base=(0.170, 0.108, 0.062), foot=None, smoke=0.0, weather=0.5, 
     if open_air:   # an old cut in the weather: grey and dirty, not fresh wood
         g = sum(base) / 3
         ek = tuple(0.66 * (0.45 * b + 0.55 * g * w) for b, w in zip(base, (1.12, 1.0, 0.86)))
-    ec = times(N, L, ek, grey(N, L, e['Color'], 'TreeEnd002', 0.15, 2.0, 1.5 if open_air else 1.1))
+    ec = times(N, L, ek, grey(N, L, e['Color'], 'TreeEnd002', 0.15 - 0.03 * rings, 2.0 - 0.75 * rings, (1.5 if open_air else 1.1) + 1.7 * rings))
     if open_air:
         ec = F._mix(N, L, 1.0, ec, F._ramp(N, L, F._nz(N, L, 22.0, detail=5, vec=P), [(0.35, (0.55, 0.53, 0.50)), (0.62, (1.12, 1.12, 1.12))]), 'MULTIPLY')
+    if rings:
+        ec = F._mix(N, L, rings, ec, F._mix(N, L, 1.0, ec, (0.86, 0.72, 0.56), 'MULTIPLY'))
+        # cracks run out from the heart, some open, some not
+        nm = N.new('ShaderNodeVectorMath'); nm.operation = 'NORMALIZE'; L.new(cap.outputs['UV'], nm.inputs[0])
+        ln_ = N.new('ShaderNodeVectorMath'); ln_.operation = 'LENGTH'; L.new(cap.outputs['UV'], ln_.inputs[0])
+        k1 = F._mth(N, L, 'ABSOLUTE', F._mth(N, L, 'SUBTRACT', F._nz(N, L, 5.0, detail=3, rough=0.55, vec=nm.outputs[0]), 0.5))
+        gate = F._mask(N, L, F._nz(N, L, 9.0, detail=2, vec=P), 0.40, 0.58)
+        k1 = F._mth(N, L, 'MULTIPLY', F._mth(N, L, 'SUBTRACT', 1.0, F._mask(N, L, k1, 0.004, 0.018)), F._mth(N, L, 'MULTIPLY', gate, F._mask(N, L, ln_.outputs['Value'], 0.06, 0.22)))
+        ec = F._mix(N, L, F._mth(N, L, 'MULTIPLY', k1, 0.80 * rings), ec, F._mix(N, L, 1.0, ec, (0.22, 0.19, 0.16), 'MULTIPLY'))
     c = F._mix(N, L, is_cap, c, ec)
     rough = F._mth(N, L, 'SUBTRACT', 0.88, F._mth(N, L, 'MULTIPLY', wear, 0.28))
     h = F._mth(N, L, 'ADD', F._mth(N, L, 'MULTIPLY', S.to_fac(N, L, t['Displacement']), 0.7), F._mth(N, L, 'MULTIPLY', fib, 0.55))
@@ -601,4 +629,241 @@ def culm(name, base=(0.300, 0.222, 0.118)):
     L.new(c, B.inputs['Base Color'])
     B.inputs['Roughness'].default_value = 0.62
     L.new(F._bump(N, L, fib, strength=0.35, dist=0.0012), B.inputs['Normal'])
+    return m
+
+
+# ------------------------------------------------------------------ the tea stall (GD30): dyed coarse cloth
+def flag_sewing(w, h, foot, seam, band, tabs, name='FlagSewing', res=2000, seed=5):
+    """Where the banner's other cloth and its stitches are: red = the border, the sleeve and the tabs, green = stitches, blue = the shadow along
+    an edge. u across, v down in metres: the lower hem at foot, tabs = [(u from, u to)] below it, seam = v of the sleeve's seam at u = 0 and w."""
+    nx, ny = round(w * res), round(h * res)
+    u, v = np.meshgrid((np.arange(nx) + .5) / res, h - (np.arange(ny) + .5) / res)
+    px, rng = 1 / res, np.random.default_rng(seed)
+    wob = lambda t, k: 0.0009 * np.sin(t * 31 + k) + 0.0006 * np.sin(t * 77 + 2.3 * k)               # cut and sewn by hand
+    vs = lambda u: seam[0] + (seam[1] - seam[0]) * u / w
+    inn = np.minimum.reduce([u - band + wob(v, 1), w - band - u + wob(v, 4), foot - band - v + wob(u, 2), v - vs(u) - 0.004 + wob(u, 6)])      # metres into the pale field
+    red = np.clip(.5 - inn / px, 0, 1)
+    line = lambda d, r: np.clip(1 - np.abs(d) / r, 0, 1)
+    dark = np.maximum(line(inn - .0012, .0035), .55 * line(v - (foot - band) + wob(u, 2), .0022))     # the lower strip is sewn on over the two at the sides
+    dark = np.maximum(dark, .8 * line(v - vs(u) - .001, .0030)) * (v < foot)
+    st = np.zeros_like(u)
+
+    def stitches(p, q, ln=0.0135, gap=0.0095, r=0.00115):
+        p, q = np.array(p, float), np.array(q, float)
+        L = np.hypot(*(q - p)); d = (q - p) / L; n = np.array((-d[1], d[0]))
+        a = rng.uniform(0, gap)
+        while a + ln * .6 < L:
+            e = min(L, a + ln * rng.uniform(.75, 1.2))
+            f, g = p + d * a + n * rng.normal(0, .0007), p + d * e + n * rng.normal(0, .0007)
+            i0, i1 = sorted((int(f[0] * res), int(g[0] * res))); j0, j1 = sorted((int((h - f[1]) * res), int((h - g[1]) * res)))
+            w_ = np.s_[max(0, j0 - 6):j1 + 7, max(0, i0 - 6):i1 + 7]
+            t = np.clip(((u[w_] - f[0]) * (g - f)[0] + (v[w_] - f[1]) * (g - f)[1]) / ((g - f) @ (g - f)), 0, 1)
+            o = np.hypot(u[w_] - f[0] - (g - f)[0] * t, v[w_] - f[1] - (g - f)[1] * t)
+            st[w_] = np.maximum(st[w_], np.clip((r * (1 - .35 * (2 * t - 1) ** 4) - o) / px + .5, 0, 1))
+            a = e + gap * rng.uniform(.7, 1.35)
+    b = band - 0.0065
+    for x in (b, w - b):
+        stitches((x, vs(x) + .008), (x, foot - band - .003))
+    for x in (.0075, w - .0075):
+        stitches((x, vs(x) + .008), (x, foot - .010))
+    stitches((.010, foot - b), (w - .010, foot - b))
+    stitches((.012, foot - .0075), (w - .012, foot - .0075))
+    stitches((.006, vs(.006) - .0045), (w - .006, vs(w - .006) - .0045))
+    for a, c in tabs:
+        for x in (a + .0060, c - .0060):
+            stitches((x, foot + .006), (x, h - .012), ln=.0115, gap=.0100)
+    im = bpy.data.images.new(name, nx, ny, alpha=False, float_buffer=False, is_data=True)
+    a = np.ones((ny, nx, 4), np.float32)
+    a[..., 0], a[..., 1], a[..., 2] = red, st, dark
+    im.pixels.foreach_set(a.ravel())
+    im.update()
+    im.pack()
+    return im
+
+
+def sprig_mask(name='SprigMask', w=0.42, h=0.75, res=2000, k=1.0, at=(0.0, 0.0)):
+    """The tea sprig painted on the banner, two leaves and one bud: red = paint, green = the lines left open in it (veins). No writing.
+    k: its size (1 = 0.41 m high), at: metres from the middle of the cloth, right and up."""
+    nx, ny = round(w * res), round(h * res)
+    x, y = np.meshgrid((np.arange(nx) + .5) / res - w / 2, (np.arange(ny) + .5) / res - h / 2)
+    x, y = (x - at[0]) / k, (y - at[1]) / k
+    px = 1 / res / k
+    paint, vein = np.zeros_like(x), np.zeros_like(x)
+
+    def leaf(p, q, half, bend, side=True, fat=0.42):
+        """from p to its tip q; half = half its greatest width; bend: how far its middle line bows out"""
+        nonlocal paint, vein
+        d = np.array(q) - np.array(p)
+        ln = np.hypot(*d); d = d / ln
+        a = ((x - p[0]) * d[0] + (y - p[1]) * d[1]) / ln
+        u = np.clip(a, 0, 1)
+        c = -(x - p[0]) * d[1] + (y - p[1]) * d[0] - bend * 4 * u * (1 - u)
+        r = half * np.where(u < fat, np.sin(np.pi / 2 * u / fat) ** 0.85, np.cos(np.pi / 2 * (u - fat) / (1 - fat)) ** 1.25)
+        r *= 1 + 0.05 * np.sin(u * 23 + p[0] * 90)
+        m = np.clip((r - np.abs(c)) / px * .5 + .5, 0, 1) * ((a > 0) & (a < 1))
+        paint = np.maximum(paint, m)
+        k = np.clip((0.0014 * (1.15 - u) - np.abs(c)) / px + .5, 0, 1) * (a > .04) * (a < .93)
+        if side:
+            t = (a * ln - np.abs(c) * 1.35) / 0.0225 + np.where(c > 0, .5, 0)
+            k = np.maximum(k, 0.6 * np.clip((0.045 - np.abs(t - np.round(t))) * 22, 0, 1) * (np.abs(c) < r * .84) * (a > .12) * (a < .90))
+        vein = np.maximum(vein, k * m)
+
+    def stem(pts, r0, r1):
+        nonlocal paint
+        for i in range(len(pts) - 1):
+            p, q = np.array(pts[i]), np.array(pts[i + 1])
+            d = q - p
+            t = np.clip(((x - p[0]) * d[0] + (y - p[1]) * d[1]) / d.dot(d), 0, 1)
+            e = np.hypot(x - p[0] - d[0] * t, y - p[1] - d[1] * t)
+            f = (i + t) / (len(pts) - 1)
+            paint = np.maximum(paint, np.clip((r0 + (r1 - r0) * f - e) / px * .5 + .5, 0, 1))
+    stem([(-0.010 + 0.011 * t - 0.003 * np.sin(3 * t), -0.205 + 0.150 * t) for t in np.linspace(0, 1, 9)], 0.0060, 0.0046)
+    stem([(0.001, -0.060), (0.002, 0.000), (0.005, 0.066)], 0.0040, 0.0022)
+    stem([(0.000, -0.060), (-0.013, -0.036)], 0.0040, 0.0034)
+    stem([(0.001, -0.056), (0.014, -0.030)], 0.0040, 0.0034)
+    leaf((-0.010, -0.041), (-0.142, 0.104), 0.0345, -0.012)
+    leaf((0.011, -0.035), (0.143, 0.112), 0.0355, 0.013)
+    leaf((0.004, 0.054), (0.017, 0.205), 0.0180, 0.003, side=False, fat=0.40)
+    im = bpy.data.images.new(name, nx, ny, alpha=False, float_buffer=False, is_data=True)
+    a = np.ones((ny, nx, 4), np.float32)
+    a[..., 0], a[..., 1], a[..., 2] = paint, vein, 0
+    im.pixels.foreach_set(a.ravel())
+    im.update()
+    im.pack()
+    return im
+
+
+def cloth(name, base=(0.325, 0.078, 0.057), faded=(0.690, 0.232, 0.122), size=(2.26, 1.94), seams=0.452, fade=1.0, patch=None, motif=None, front_t=None, through=(1.0, 1.0, 1.0),
+          ink=(0.640, 0.500, 0.290), thread=(0.420, 0.235, 0.140), sewn=None, trim=None, crest=None):
+    """Old coarse cloth, dyed red long ago. GrainUV = metres in the flat cloth: u across, v down from its upper hem; 'edge' = metres to the
+    hem, 'cut' = metres along it, 'moss' = 1 on its back. The dye went where the sun lies on it, rain ran down and left rims, dust and mould keep to the lower hem.
+    seams: the width of one loom length, sewn side by side; patch = (u, v, half w, half h, turn); motif: painted picture over the whole cloth;
+    front_t: v where the cloth lies over the front pole; through: the colour of the light that comes
+    through, painted on its back (gd_drape.lit_through does the rest); ink, thread: the colours of the picture and of the stitches;
+    sewn: flag_sewing's picture, whose red part is cloth of another dye, trim = (base, faded);
+    crest = (v at u = 0, its rise per metre): the line along the top of the sleeve; what lies above it, the top and the back, is bleached most."""
+    m = bpy.data.materials.new(name)
+    N, L, B = F._nodes(m)
+    M = lambda op, *a: F._mth(N, L, op, *a)
+    mask = lambda x, lo, hi: F._mask(N, L, x, lo, hi)
+    mul = lambda c, k: F._mix(N, L, 1.0, c, k, 'MULTIPLY')
+    uv = N.new('ShaderNodeUVMap'); uv.uv_map = 'GrainUV'; uvo = uv.outputs['UV']
+    sp = N.new('ShaderNodeSeparateXYZ'); L.new(uvo, sp.inputs[0])
+    u, v = sp.outputs[0], sp.outputs[1]
+    back, edge = attr(N, 'moss'), attr(N, 'edge')
+    _, nx, ny, nu = normal(N, L)
+    w = S.pbr(N, L, 'RoughLinen', S.uv_vec(N, L, 'GrainUV', scale=(1 / 1.50, 1 / 1.50)))           # threads of 3 to 4 mm: finer ones are smaller than the atlas' pixels and leave a moire
+    weave = grey(N, L, w['Color'], 'RoughLinen', 0.55, 1.5, 1.7)
+    # ---- the dye: deep where it is covered, pale and dusty where sun and rain get at it
+    n0 = F._nz(N, L, 1.7, detail=6, rough=0.62, vec=uvo)
+    n1 = F._nz(N, L, 6.5, detail=6, rough=0.66, vec=uvo)
+    n2 = F._nz(N, L, 1.0, detail=6, rough=0.62, stretch=(11.0, 1.3, 1.0), vec=uvo)              # streaks down the cloth
+    sun = M('ADD', M('MULTIPLY', nu, 0.75), M('MULTIPLY', M('SUBTRACT', M('ADD', M('MULTIPLY', n0, 0.5), M('MULTIPLY', n1, 0.5)), 0.5), 2.4))
+    sun = mask(sun, 0.10, 1.05)
+    sun = M('MULTIPLY', M('MULTIPLY', sun, M('SUBTRACT', 1.0, M('MULTIPLY', back, 0.80))), fade)
+    c = F._mix(N, L, sun, base, faded)
+    if sewn:
+        im = N.new('ShaderNodeTexImage'); im.image = sewn; im.extension = 'EXTEND'
+        L.new(S.uv_vec(N, L, 'GrainUV', scale=(1 / size[0], -1 / size[1]), offset=(0.0, 1.0)), im.inputs['Vector'])
+        sw = N.new('ShaderNodeSeparateColor'); L.new(im.outputs['Color'], sw.inputs[0])
+        rub = F._nz(N, L, 24.0, detail=6, rough=0.70, vec=uvo)                                     # the border is rubbed pale in small patches, and darker where it stayed damp
+        tr = F._mix(N, L, M('MULTIPLY', M('MULTIPLY', mask(rub, 0.50, 0.66), mask(n1, 0.36, 0.58)), 0.60), F._mix(N, L, sun, *trim), tuple(q * 1.32 + .030 for q in trim[1]))
+        tr = F._mix(N, L, M('MULTIPLY', M('SUBTRACT', 1.0, mask(rub, 0.32, 0.46)), 0.55), tr, mul(tr, (0.62, 0.56, 0.54)))
+        c = F._mix(N, L, sw.outputs[0], c, tr)
+        above = M('SUBTRACT', 1.0, mask(M('SUBTRACT', v, M('ADD', crest[0], M('MULTIPLY', u, crest[1]))), -0.012, 0.012))
+        c = F._mix(N, L, above, c, mul(c, (1.70, 1.85, 1.80)))
+        run = F._nz(N, L, 1.0, detail=5, rough=0.60, stretch=(30.0, 1.7, 1.0), vec=uvo)            # rain ran down it and left rust-brown lines
+        spot = F._nz(N, L, 4.2, detail=5, rough=0.60, vec=uvo)
+        c = F._mix(N, L, M('MULTIPLY', M('MULTIPLY', mask(run, 0.50, 0.66), mask(spot, 0.40, 0.62)), 0.75), c, mul(c, (0.66, 0.50, 0.33)))
+        c = F._mix(N, L, M('MULTIPLY', mask(spot, 0.56, 0.72), 0.45), c, mul(c, (0.76, 0.66, 0.53)))
+    if seams:                                                                                     # every loom length took the dye its own way
+        pu = M('DIVIDE', M('ADD', u, 0.07), seams)
+        wn = N.new('ShaderNodeTexWhiteNoise'); wn.noise_dimensions = '1D'; L.new(M('FLOOR', pu), wn.inputs['W'])
+        c = mul(c, F._ramp(N, L, wn.outputs['Value'], [(0.0, (0.84, 0.80, 0.78)), (0.5, (1, 1, 1)), (1.0, (1.13, 1.12, 1.12))]))
+    c = times(N, L, c, weave)
+    slub = F._nz(N, L, 1.0, detail=1, rough=0.5, stretch=(7.0, 210.0, 1.0), vec=uvo)               # thick and thin threads
+    slub2 = F._nz(N, L, 1.0, detail=1, rough=0.5, stretch=(210.0, 7.0, 1.0), vec=uvo)
+    thr = M('MULTIPLY', M('ADD', slub, slub2), 0.5)
+    c = mul(c, F._ramp(N, L, thr, [(0.38, (0.80, 0.78, 0.76)), (0.50, (1, 1, 1)), (0.62, (1.17, 1.17, 1.16))]))
+    c = mul(c, F._ramp(N, L, n2, [(0.30, (0.76, 0.72, 0.70)), (0.52, (1, 1, 1)), (0.74, (1.12, 1.13, 1.13))]))
+    c = mul(c, F._ramp(N, L, n1, [(0.32, (0.82, 0.79, 0.77)), (0.55, (1.0, 1.0, 1.0)), (0.75, (1.08, 1.09, 1.09))]))
+    # ---- water that stood in the sag dried from the rim inwards
+    tide = F._nz(N, L, 1.55, detail=5, rough=0.52, vec=uvo)
+    band = M('SUBTRACT', 1.0, mask(M('ABSOLUTE', M('SUBTRACT', tide, 0.555)), 0.0015, 0.0100))
+    lying = M('MULTIPLY', mask(nu, 0.45, 0.85), 1.0)
+    c = F._mix(N, L, M('MULTIPLY', M('MULTIPLY', band, lying), 0.42), c, mul(c, (0.62, 0.52, 0.45)))
+    c = F._mix(N, L, M('MULTIPLY', M('MULTIPLY', mask(tide, 0.553, 0.575), lying), 0.30), c, mul(c, (0.74, 0.66, 0.60)))
+    # ---- dust and mould gather towards the lower hem and the ropes, hems are handled and dark
+    if front_t:
+        low = M('ADD', mask(v, front_t - 0.30, front_t), M('MULTIPLY', M('SUBTRACT', n1, 0.5), 1.4))
+        c = F._mix(N, L, M('MULTIPLY', mask(low, 0.55, 1.35), 0.55), c, mul(c, (0.62, 0.55, 0.50)))
+    dirt = M('SUBTRACT', 1.0, mask(M('ADD', M('SUBTRACT', size[1], v), M('MULTIPLY', M('SUBTRACT', n1, 0.5), 0.30)), 0.0, 0.17))
+    c = F._mix(N, L, M('MULTIPLY', dirt, 0.62), c, mul(c, (0.50, 0.43, 0.38)))
+    mould = M('MULTIPLY', mask(F._nz(N, L, 85.0, detail=4, rough=0.6, vec=uvo), 0.635, 0.69), mask(M('ADD', M('MULTIPLY', dirt, 0.45), F._nz(N, L, 3.1, detail=5, vec=uvo)), 0.56, 0.72))
+    c = F._mix(N, L, M('MULTIPLY', mould, 0.62), c, (0.040, 0.026, 0.020))
+    pt = N.new('ShaderNodeNewGeometry').outputs['Pointiness']                                      # creases: rubbed pale on top, dirt in the bottom
+    c = mul(c, F._ramp(N, L, pt, [(0.44, (0.66, 0.62, 0.60)), (0.495, (1, 1, 1)), (0.505, (1, 1, 1)), (0.56, (1.22, 1.23, 1.22))]))
+    h = M('ADD', M('MULTIPLY', S.to_fac(N, L, w['Displacement']), 0.55), M('MULTIPLY', thr, 0.9))
+    # ---- sewing: the seams, the turned hem with its two rows of stitches
+    hemz = M('MULTIPLY', M('SUBTRACT', 1.0, mask(edge, 0.020, 0.024)), 0.0 if sewn else 1.0)
+    c = F._mix(N, L, M('MULTIPLY', hemz, 0.40), c, mul(c, (0.62, 0.57, 0.54)))
+    sew = lambda along, off, at, half, step, share: M('MULTIPLY', M('SUBTRACT', 1.0, mask(M('ABSOLUTE', M('SUBTRACT', off, at)), half * 0.55, half * 1.25)),
+                                                      M('LESS_THAN', M('FRACT', M('DIVIDE', along, step)), share))
+    run_ = attr(N, 'cut')                                                                         # metres along the hem
+    st = M('MAXIMUM', sew(run_, edge, 0.0175, 0.0013, 0.0150, 0.58), M('MULTIPLY', sew(M('ADD', run_, 0.006), edge, 0.0060, 0.0011, 0.0170, 0.50), 0.55))
+    relief = M('MULTIPLY', hemz, 0.9)
+    if sewn:                                                                                      # all its sewing is in the picture
+        st, relief = sw.outputs[1], M('MULTIPLY', sw.outputs[0], 0.9)
+        c = F._mix(N, L, M('MULTIPLY', sw.outputs[2], 0.62), c, mul(c, (0.42, 0.35, 0.31)))
+    if seams:
+        off = M('MULTIPLY', M('SUBTRACT', M('FRACT', pu), 0.5), seams)                             # 0 in the middle of a width
+        gap = M('SUBTRACT', seams / 2, M('ABSOLUTE', off))                                         # metres to the seam
+        fell = M('SUBTRACT', 1.0, mask(gap, 0.0085, 0.0105))
+        c = F._mix(N, L, M('MULTIPLY', fell, 0.42), c, mul(c, (0.70, 0.64, 0.61)))
+        c = F._mix(N, L, M('MULTIPLY', M('SUBTRACT', 1.0, mask(gap, 0.0008, 0.0026)), 0.85), c, mul(c, (0.30, 0.25, 0.23)))
+        st = M('MAXIMUM', st, M('MULTIPLY', sew(v, gap, 0.0065, 0.0010, 0.0160, 0.55), 0.55))
+        relief = M('MAXIMUM', relief, M('MULTIPLY', fell, 0.8))
+        c = F._mix(N, L, M('MULTIPLY', M('MAXIMUM', fell, hemz), M('MULTIPLY', back, 0.55)), c, mul(c, (0.55, 0.48, 0.45)))
+    if patch:
+        pu0, pv0, hw, hh, turn = patch
+        ca, sa = float(np.cos(turn)), float(np.sin(turn))
+        du, dv = M('SUBTRACT', u, pu0), M('SUBTRACT', v, pv0)
+        wob = M('MULTIPLY', M('SUBTRACT', F._nz(N, L, 14.0, detail=4, vec=uvo), 0.5), 0.016)
+        a_, b_ = M('ADD', M('MULTIPLY', du, ca), M('MULTIPLY', dv, sa)), M('SUBTRACT', M('MULTIPLY', dv, ca), M('MULTIPLY', du, sa))
+        ea, eb = M('SUBTRACT', hw, M('ABSOLUTE', a_)), M('SUBTRACT', hh, M('ABSOLUTE', b_))
+        inn = M('ADD', M('MINIMUM', ea, eb), wob)                                                 # metres in from the patch's own edge
+        on = mask(inn, -0.0006, 0.0008)
+        w2 = S.pbr(N, L, 'RoughLinen', S.uv_vec(N, L, 'GrainUV', scale=(1 / 0.30, 1 / 0.30), offset=(0.3, 0.1), swap=True), keys=('Color',))
+        pc = times(N, L, (0.330, 0.190, 0.100), grey(N, L, w2['Color'], 'RoughLinen', 0.5, 1.6, 2.6))
+        pc = mul(pc, F._ramp(N, L, n1, [(0.32, (0.66, 0.62, 0.58)), (0.55, (1, 1, 1)), (0.75, (1.15, 1.15, 1.14))]))
+        pc = F._mix(N, L, M('MULTIPLY', M('SUBTRACT', 1.0, mask(inn, 0.002, 0.016)), 0.55), pc, mul(pc, (0.55, 0.48, 0.42)))
+        front = M('SUBTRACT', 1.0, back)
+        c = F._mix(N, L, M('MULTIPLY', M('SUBTRACT', 1.0, mask(M('ABSOLUTE', inn), 0.0, 0.005)), 0.45), c, mul(c, (0.40, 0.34, 0.30)))
+        c = F._mix(N, L, M('MULTIPLY', on, front), c, pc)
+        c = F._mix(N, L, M('MULTIPLY', on, back), c, mul(c, (0.50, 0.47, 0.40)))                  # two layers: less light comes through
+        along = M('ADD', M('MULTIPLY', M('LESS_THAN', ea, eb), b_), M('MULTIPLY', M('SUBTRACT', 1.0, M('LESS_THAN', ea, eb)), a_))
+        big = M('MULTIPLY', M('SUBTRACT', 1.0, mask(M('ABSOLUTE', inn), 0.0075, 0.0095)),
+                M('SUBTRACT', 1.0, mask(M('ABSOLUTE', M('SUBTRACT', M('FRACT', M('DIVIDE', along, 0.0235)), 0.5)), 0.045, 0.085)))      # big stitches across its edge
+        st = M('MAXIMUM', st, big)
+        relief = M('MAXIMUM', relief, M('MULTIPLY', on, front))
+    if motif:
+        im = N.new('ShaderNodeTexImage'); im.image = motif; im.extension = 'CLIP'
+        L.new(S.uv_vec(N, L, 'GrainUV', scale=(1 / size[0], -1 / size[1]), offset=(0.0, 1.0)), im.inputs['Vector'])
+        s2 = N.new('ShaderNodeSeparateColor'); L.new(im.outputs['Color'], s2.inputs[0])
+        brush = F._nz(N, L, 1.0, detail=5, rough=0.62, stretch=(60.0, 22.0, 1.0), vec=uvo)
+        cov = M('MULTIPLY', M('MULTIPLY', s2.outputs[0], M('SUBTRACT', 1.0, M('MULTIPLY', s2.outputs[1], 0.80))), mask(M('ADD', M('MULTIPLY', brush, 0.6), M('MULTIPLY', n1, 0.4)), 0.34, 0.50))
+        cov = M('MULTIPLY', cov, M('SUBTRACT', 1.0, M('MULTIPLY', back, 0.72)))                   # some of it went through
+        ink = times(N, L, times(N, L, ink, weave), F._mth(N, L, 'ADD', 0.62, M('MULTIPLY', brush, 0.72)))
+        c = F._mix(N, L, M('MULTIPLY', cov, 0.92), c, ink)
+    worn = mask(F._nz(N, L, 9.0, detail=4, vec=uvo), 0.36, 0.52)                                   # here and there the thread is gone
+    st = M('MULTIPLY', st, M('ADD', 0.25, M('MULTIPLY', worn, 0.75)))
+    c = F._mix(N, L, M('MULTIPLY', st, M('SUBTRACT', 0.85, M('MULTIPLY', back, 0.35))), c, times(N, L, thread, weave))
+    c = F._mix(N, L, back, c, times(N, L, mul(c, through), M('ADD', 0.45, M('MULTIPLY', weave, 0.55))))       # the light that comes through, most of it between the threads
+    L.new(c, B.inputs['Base Color'])
+    B.inputs['Roughness'].default_value = 0.93
+    crs = F._nz(N, L, 1.0, detail=2, rough=0.45, stretch=(4.2, 2.1, 1.0), vec=uvo)                 # small creases, too fine for the mesh
+    crs = M('ABSOLUTE', M('SUBTRACT', crs, 0.5))
+    nrm = F._bump(N, L, mask(crs, 0.0, 0.11), strength=0.45, dist=0.0080)
+    nrm = F._bump(N, L, M('ADD', relief, M('MULTIPLY', st, 0.55)), strength=0.8, dist=0.0020, normal=nrm)
+    L.new(F._bump(N, L, h, strength=0.55, dist=0.0014, normal=nrm), B.inputs['Normal'])
     return m

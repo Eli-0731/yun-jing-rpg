@@ -48,13 +48,18 @@ namespace YunJing.Editor
                 R("a porch post stops the player", .1f, 1f, -6, Vector3.forward, -2.2f), R("a drying rack stops the player", -1.46f, .4f, -6, Vector3.forward, -1.94f),
                 R("one walks along the porch past the door", .3f, 1f, -1.75f, Vector3.right, float.NaN, 6), R("the step at the door is 0.14 high", 1.4f, 1f, -1.3f, Vector3.down, .14f),
                 R("the vat's stone is 0.13 high", 3.57f, 1f, -1.6f, Vector3.down, .13f), R("the eave is 2.30 up, over anyone's head", 1.4f, .3f, -1.7f, Vector3.up, 2.30f), R("the roof is solid from above", 0, 8f, .15f, Vector3.down, 4.20f) } },
+            { "GD30_TeaStall", new[] {
+                R("the counter stops the player", -.2f, .5f, -4, Vector3.forward, -.902f), R("bowls stand on the counter at y = 0.92", -.2f, 1.7f, -.55f, Vector3.down, .92f),
+                R("the shelves behind it are solid", -.2f, 1.2f, -4, Vector3.forward, .406f), R("the keeper walks between counter and shelves", -4, 1f, .1f, Vector3.right, float.NaN, 8),
+                R("a bamboo pole stops the player (left)", -1.374f, 1.2f, -4, Vector3.forward, -.908f), R("the banner pole stops the player", .9465f, 1.6f, -.15f, Vector3.back, -.274f),
+                R("the cloth is no ceiling for the player", -.2f, 1.0f, .1f, Vector3.up, float.NaN, 3), R("one walks past on the right", 1.25f, 1f, -4, Vector3.forward, float.NaN, 8) } },
             { "GD34a_LampPost_Straight", new[] { R("the post stops the player", 0, 1f, -3, Vector3.forward, -.085f), R("one walks under the arm (left)", -.45f, 1f, -3, Vector3.forward, float.NaN, 6), R("one walks past (right)", .45f, 1f, -3, Vector3.forward, float.NaN, 6) } },
             { "GD34b_LampPost_Leaning", new[] { R("the trunk stops the player", 0, 1.5f, -3, Vector3.forward, -.095f), R("one walks under the arm (left)", -.5f, 1f, -3, Vector3.forward, float.NaN, 6), R("one walks past (right)", .45f, 1f, -3, Vector3.forward, float.NaN, 6) } },
         };
 
         [Serializable] class Budget { public int triangles, objects, materials; }
         [Serializable] class Budgets { public Budget LOD0, LOD1, LOD2; public Budget[] All => new[] { LOD0, LOD1, LOD2 }; }
-        [Serializable] class Sockets { public float[] Socket_Lantern, Socket_WaterVat; }   // Blender metres: x, y, z
+        [Serializable] class Sockets { public float[] Socket_Lantern, Socket_WaterVat, Socket_TeaStove; }   // Blender metres: x, y, z
         [Serializable] class Info { public string asset, version; public float[] dimensions_m, bounds_min_m; public Budgets budget_per_lod; public Sockets sockets; public bool collision, double_sided; }
 
         static string[] Dirs => Directory.GetFiles(Exports, "model_info.json", SearchOption.AllDirectories).Select(Path.GetDirectoryName).OrderBy(d => d).ToArray();
@@ -208,7 +213,7 @@ namespace YunJing.Editor
                     }
                 }
             }
-            foreach (var (socket, at) in new[] { ("Socket_Lantern", info.sockets?.Socket_Lantern), ("Socket_WaterVat", info.sockets?.Socket_WaterVat) })
+            foreach (var (socket, at) in new[] { ("Socket_Lantern", info.sockets?.Socket_Lantern), ("Socket_WaterVat", info.sockets?.Socket_WaterVat), ("Socket_TeaStove", info.sockets?.Socket_TeaStove) })
             {
                 if (at == null || at.Length != 3) continue;
                 var s = go.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == socket);
@@ -230,6 +235,10 @@ namespace YunJing.Editor
                 ("eye-road", new Vector3(-6.6f, 1.6f, -8.4f), new Vector3(-.1f, 1.95f, 0), 44f), ("eye-front", new Vector3(1.6f, 1.6f, -9.6f), new Vector3(0, 1.95f, 0), 46f), ("eye-back", new Vector3(5.6f, 1.6f, 7.6f), new Vector3(0, 1.95f, .4f), 46f),
                 ("eye-porch", new Vector3(2.7f, 1.6f, -3.9f), new Vector3(-.2f, 1.35f, -1.1f), 56f), ("eye-wall", new Vector3(-1.0f, 1.55f, -3.3f), new Vector3(-1.7f, 1.2f, -1f), 50f), ("eye-eave", new Vector3(-5.0f, 1.62f, -4.0f), new Vector3(-3.2f, 2.45f, -2f), 40f),
                 ("eye-under", new Vector3(-.6f, 1.6f, -2.0f), new Vector3(1.3f, 2.5f, -1.4f), 62f), ("eye-corner", new Vector3(5.4f, 1.6f, -3.6f), new Vector3(3.4f, .75f, -1.2f), 42f) } },
+            { "GD30_TeaStall", new[] {
+                ("eye-road", new Vector3(-3.0f, 1.6f, -4.6f), new Vector3(.02f, 1.3f, 0), 42f), ("eye-guest", new Vector3(-.25f, 1.6f, -2.3f), new Vector3(-.2f, 1.35f, 0), 62f), ("eye-valance", new Vector3(-1.0f, 1.62f, -2.0f), new Vector3(-.6f, 1.93f, -.88f), 40f),
+                ("eye-under", new Vector3(.1f, 1.6f, .1f), new Vector3(-.7f, 2.12f, -.5f), 62f), ("eye-counter", new Vector3(-2.1f, 1.5f, -1.9f), new Vector3(-1.2f, .8f, -.75f), 40f), ("eye-foot", new Vector3(-1.2f, 1.0f, -2.3f), new Vector3(-1.0f, .18f, -.85f), 36f),
+                ("eye-flag", new Vector3(.9f, 1.62f, -2.4f), new Vector3(1.1f, 2.25f, -.33f), 40f), ("eye-flagnear", new Vector3(1.12f, 1.68f, -1.60f), new Vector3(1.22f, 2.18f, -.34f), 44f), ("eye-flagback", new Vector3(1.95f, 1.62f, 1.75f), new Vector3(1.16f, 2.20f, -.34f), 34f), ("eye-back", new Vector3(2.6f, 1.6f, 3.9f), new Vector3(0, 1.35f, 0), 46f), ("eye-rack", new Vector3(-.7f, 1.6f, -.75f), new Vector3(-1.1f, 1.3f, .7f), 56f) } },
             { "GD34a_LampPost_Straight", new[] { ("eye-road", new Vector3(-2f, 1.62f, -3.7f), new Vector3(-.15f, 1.55f, 0), 50f), ("eye-arm", new Vector3(-.95f, 1.75f, -1.55f), new Vector3(-.2f, 2.6f, 0), 36f), ("eye-foot", new Vector3(-.75f, .85f, -1.05f), new Vector3(0, .13f, 0), 38f) } },
             { "GD34b_LampPost_Leaning", new[] { ("eye-road", new Vector3(-2f, 1.62f, -3.7f), new Vector3(-.15f, 1.55f, 0), 50f), ("eye-arm", new Vector3(-.95f, 1.75f, -1.55f), new Vector3(-.15f, 2.58f, 0), 36f), ("eye-foot", new Vector3(-.85f, .95f, -1.15f), new Vector3(-.07f, .16f, 0), 38f) } },
         };

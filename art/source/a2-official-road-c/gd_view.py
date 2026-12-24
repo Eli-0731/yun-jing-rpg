@@ -80,8 +80,8 @@ if __name__ == '__main__':
         for o in bpy.context.scene.objects:
             if o.type == 'MESH' and (not o.name.endswith('_' + lod) or ('nodetail' in a and '_Detail_' in o.name)):
                 o.hide_render = True
-            cn = o.data.attributes.get('custom_normal') if o.type == 'MESH' and '_Detail_Grass' in o.name else None
-            if cn:   # the blades' upward normals are for the engine; Cycles paints such faces black
+            cn = o.data.attributes.get('custom_normal') if o.type == 'MESH' and ('_Detail_Grass' in o.name or hasattr(m, 'LIT_THROUGH')) else None
+            if cn:   # the blades' upward normals (and a thin cloth's, lit through) are for the engine; Cycles paints such faces black
                 o.data.attributes.remove(cn)
     else:
         bpy.ops.wm.read_factory_settings(use_empty=True)
