@@ -1,0 +1,136 @@
+{
+  "asset": "GD06c_Paving_Crushed",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "GD06c_Paving_Crushed_Detail_Grass_LOD0"
+  ],
+  "name_zh": "舊石板路面（被車輪壓碎）",
+  "note": "縫裡的土和草另成一個材質（Soil），土色要和路面一致時換這一個；兩道車轍沿 Y，在 x=±0.445，和 VG05 板車的輪距一樣",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "拼塊中心，z=0 是路面；石板往下埋 0.10 m",
+  "dimensions_m": [
+    1.9884,
+    2.9513,
+    0.2196
+  ],
+  "bounds_min_m": [
+    -0.9786,
+    -1.4752,
+    -0.1
+  ],
+  "bounds_max_m": [
+    1.0098,
+    1.4761,
+    0.1196
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 46123,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 2
+    },
+    "LOD1": {
+      "triangles": 23059,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 2
+    },
+    "LOD2": {
+      "triangles": 6916,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 2
+    }
+  },
+  "lod_totals": {
+    "LOD0": 46123,
+    "LOD1": 23059,
+    "LOD2": 6916
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_GD06c_Paving_Crushed_Soil",
+    "M_GD06c_Paving_Crushed_Stone"
+  ],
+  "textures": [
+    "GD06c_Paving_Crushed_Soil_Albedo.png",
+    "GD06c_Paving_Crushed_Soil_MaskURP.png",
+    "GD06c_Paving_Crushed_Soil_Normal.png",
+    "GD06c_Paving_Crushed_Soil_ORM.png",
+    "GD06c_Paving_Crushed_Stone_Albedo.png",
+    "GD06c_Paving_Crushed_Stone_MaskURP.png",
+    "GD06c_Paving_Crushed_Stone_Normal.png",
+    "GD06c_Paving_Crushed_Stone_ORM.png"
+  ],
+  "texture_size_px": {
+    "Stone": 2048,
+    "Soil": 2048
+  },
+  "texture_resolution_px": {
+    "GD06c_Paving_Crushed_Soil_Albedo.png": [
+      2048,
+      2048
+    ],
+    "GD06c_Paving_Crushed_Soil_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "GD06c_Paving_Crushed_Soil_Normal.png": [
+      2048,
+      2048
+    ],
+    "GD06c_Paving_Crushed_Soil_ORM.png": [
+      2048,
+      2048
+    ],
+    "GD06c_Paving_Crushed_Stone_Albedo.png": [
+      2048,
+      2048
+    ],
+    "GD06c_Paving_Crushed_Stone_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "GD06c_Paving_Crushed_Stone_Normal.png": [
+      2048,
+      2048
+    ],
+    "GD06c_Paving_Crushed_Stone_ORM.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "GD06c_Paving_Crushed_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "GD06c_Paving_Crushed.glb",
+  "fbx": "GD06c_Paving_Crushed.fbx",
+  "blend": "GD06c_Paving_Crushed.blend",
+  "reference": "art/references/GD06/slabs-c-cand-1.png; docs/execution/2026-12-21 S1, S2, V2",
+  "origin_x_centre_m": 0.0156,
+  "category": "structure: a stretch of paving (10-29 grounding rules)",
+  "design_bury_m": 0.1,
+  "floor_dressing": {
+    "z_min_m": -0.2,
+    "z_max_m": 0.13,
+    "note": "z = 0 is the road surface; the slabs go 0.10 m into it"
+  },
+  "wheel_tracks": {
+    "x_m": [
+      -0.445,
+      0.445
+    ],
+    "width_m": 0.11,
+    "depth_m": 0.025
+  }
+}

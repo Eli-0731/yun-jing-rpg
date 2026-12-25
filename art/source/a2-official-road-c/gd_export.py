@@ -17,8 +17,10 @@ The module's build() returns a dict:
   lod_ratio   {group: (LOD1, LOD2)}             (0.5, 0.15) unless given;  lod_sharp {group: degrees}: hard edges for its LODs
   uv_plan     {group: metres}                   the builder laid the whole atlas out itself, on a square this wide: nothing is packed
   sharpen     {group: 0-1}                      light unsharp mask on the baked albedo
+  sharpen_normal {group: 0-1}                   the same on the slopes of the baked normal map
   ao_floor    {group: value}                    the darkest its AO may get (0-1)
   ao_lift     {group: value}                    the same, but the shades above it are kept apart (straw under straw)
+  ao_ground   z                                 the ground's height while AO is baked (-0.002; lower for a piece sunk into it)
   sockets     {name: (x, y, z)}                 empties under the root: where something else is hung (a lamp post's lantern)
 A part that repeats (a rafter, a board) can share the atlas space of another: o['uv_master'] = the name of a part made by the same
 function with the same segment counts; only the master is baked.
@@ -271,6 +273,25 @@ def sharpen(path, k):
     bpy.data.images.remove(im)
 
 
+def sharpen_normal(path, k):
+    """The bake levels relief that is only a few texels wide; its slopes are brought out again and every normal made unit length."""
+    im = bpy.data.images.load(str(path), check_existing=False)
+    im.colorspace_settings.name = 'Non-Color'; im.alpha_mode = 'CHANNEL_PACKED'
+    w, h = im.size
+    a = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(a); a = a.reshape(h, w, 4)
+    c = a[..., :2] * 2 - 1
+    b = c
+    for r in (1, 2):
+        for ax in (0, 1):
+            b = 0.25 * np.roll(b, r, ax) + 0.5 * b + 0.25 * np.roll(b, -r, ax)
+    c = c + k * (c - b)
+    c *= np.minimum(1.0, 0.92 / np.maximum(np.linalg.norm(c, axis=2), 1e-6))[..., None]
+    a[..., :2] = c * 0.5 + 0.5
+    a[..., 2] = np.sqrt(1 - (c * c).sum(2)) * 0.5 + 0.5
+    im.pixels.foreach_set(a.ravel()); im.filepath_raw = str(path); im.file_format = 'PNG'; im.save()
+    bpy.data.images.remove(im)
+
+
 def ground_normals(o, up=0.75):
     me = o.data
     me.normals_split_custom_set([tuple((p.normal * (1 - up) + Vector((0, 0, up))).normalized()) for p in me.polygons for _ in p.loop_indices])
@@ -344,10 +365,10 @@ def boxes_mesh(name, boxes):
     return o
 
 
-def ao_ground():
+def ao_ground(z=-0.002):
     """The ground the piece will stand on, only there while the AO is baked."""
     me = bpy.data.meshes.new('AOGround')
-    me.from_pydata([(-20, -20, -0.002), (20, -20, -0.002), (20, 20, -0.002), (-20, 20, -0.002)], [], [(0, 1, 2, 3)])
+    me.from_pydata([(-20, -20, z), (20, -20, z), (20, 20, z), (-20, 20, z)], [], [(0, 1, 2, 3)])
     o = bpy.data.objects.new('AOGround', me)
     bpy.context.scene.collection.objects.link(o)
     return o
@@ -372,7 +393,7 @@ def run(mod_name):
     out.mkdir(parents=True, exist_ok=True); prev.mkdir(parents=True, exist_ok=True)
     for o in hand:
         o.hide_render = True
-    ground = ao_ground()
+    ground = ao_ground(d.get('ao_ground', -0.002))
     sc.world = sc.world or bpy.data.worlds.new('W')
     sc.world.light_settings.distance = d.get('ao_distance', 0.6)
     texs, lod0, lod1, lod2, det, res = {}, [], [], [], [], {}
@@ -403,6 +424,8 @@ def run(mod_name):
         fill_unbaked(tex)
         if g in d.get('sharpen', {}):
             sharpen(tex['Albedo'], d['sharpen'][g])
+        if g in d.get('sharpen_normal', {}):
+            sharpen_normal(tex['Normal'], d['sharpen_normal'][g])
         shift_copies(mine, -2.0)
         if g in d.get('ao_floor', {}):
             boxes.append((0, 0, 1, 1, d['ao_floor'][g]))

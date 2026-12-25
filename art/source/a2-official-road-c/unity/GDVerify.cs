@@ -42,6 +42,9 @@ namespace YunJing.Editor
                 R("a post stops the player (x = -2.5)", -2.5f, 1.2f, -6, Vector3.forward, -2.12f), R("the bench can be sat on at y = 0.705", 2.24f, 2f, 0, Vector3.down, .705f),
                 R("the roof is solid from above", 1.5f, 8f, 1.5f, Vector3.down, 3.55f) } },
             { "GD02_ForkSignpost", new[] { R("the post stops the player", 0, 1f, -3, Vector3.forward, -.085f), R("one walks past under the boards", .45f, 1f, -3, Vector3.forward, float.NaN, 6), R("the stones are no step: 0.10 high", .15f, 1f, .13f, Vector3.down, .10f) } },
+            { "GD06a_Paving_Whole", new[] { R("the slabs carry the player at y = 0.03", 0, 1f, 0, Vector3.down, .030f), R("nothing to trip over above 0.06", 0, .06f, -4, Vector3.forward, float.NaN, 8), R("the road beside it is free", 1.2f, 1f, 0, Vector3.down, float.NaN, 3) } },
+            { "GD06b_Paving_Remains", new[] { R("a slab that is left carries the player at y = 0.034", -.44f, 1f, -.59f, Vector3.down, .034f), R("between the slabs one stands on the road itself", 0, 1f, .15f, Vector3.down, float.NaN, 3), R("nothing to trip over above 0.06", -.44f, .06f, -4, Vector3.forward, float.NaN, 8) } },
+            { "GD06c_Paving_Crushed", new[] { R("the slabs carry the player at y = 0.02", 0, 1f, 0, Vector3.down, .020f), R("so do the wheel tracks", .445f, 1f, .3f, Vector3.down, .020f), R("nothing to trip over above 0.06", 0, .06f, -4, Vector3.forward, float.NaN, 8) } },
             { "GD08_NoticeBoard", new[] { R("a post stops the player", -.72f, .5f, -3, Vector3.forward, -.075f), R("the board stops the player", 0, 1.4f, -3, Vector3.forward, -.05f), R("the roof is solid from above", 0, 4f, .2f, Vector3.down, 2.40f), R("nothing below the board", 0, .4f, -3, Vector3.forward, float.NaN, 6) } },
             { "GD23_TerraceFarmhouse", new[] {
                 R("the front wall stops the player", -2.4f, 1.3f, -6, Vector3.forward, -1.0f), R("the door is shut (y = 1.0)", 1.4f, 1f, -6, Vector3.forward, -1.0f), R("the back wall stops the player", 0, 1f, 6, Vector3.back, 2.2f),
@@ -230,6 +233,9 @@ namespace YunJing.Editor
                 ("eye-road", new Vector3(-6.2f, 1.6f, -8.2f), new Vector3(-.2f, 1.9f, 0), 42f), ("eye-inside", new Vector3(0, 1.65f, -2.3f), new Vector3(.1f, 1.55f, 2f), 62f),
                 ("eye-foot", new Vector3(-3.6f, 1.45f, -3.7f), new Vector3(-2.4f, .4f, -1.9f), 34f), ("eye-under", new Vector3(.6f, 1.65f, -1.7f), new Vector3(-.5f, 3.7f, .9f), 60f) } },
             { "GD02_ForkSignpost", new[] { ("eye-road", new Vector3(-1.9f, 1.62f, -3.4f), new Vector3(.02f, 1.35f, 0), 48f), ("eye-boards", new Vector3(-.55f, 1.72f, -1.75f), new Vector3(0, 2.12f, 0), 34f), ("eye-foot", new Vector3(-.75f, .85f, -1.05f), new Vector3(0, .13f, 0), 38f) } },
+            { "GD06a_Paving_Whole", new[] { ("eye-road", new Vector3(.2f, 1.6f, -4.1f), new Vector3(0, 0, .15f), 46f), ("eye-walk", new Vector3(0, 1.6f, -2.2f), new Vector3(0, 0, -.35f), 52f), ("eye-side", new Vector3(2.7f, 1.2f, -1.4f), new Vector3(0, 0, .05f), 44f), ("eye-near", new Vector3(.42f, .55f, -.98f), new Vector3(.1f, .01f, -.4f), 42f) } },
+            { "GD06b_Paving_Remains", new[] { ("eye-road", new Vector3(.2f, 1.6f, -4.1f), new Vector3(0, 0, .15f), 46f), ("eye-walk", new Vector3(0, 1.6f, -2.2f), new Vector3(0, 0, -.35f), 52f), ("eye-side", new Vector3(2.7f, 1.2f, -1.4f), new Vector3(0, 0, .05f), 44f), ("eye-near", new Vector3(.36f, .62f, -1.66f), new Vector3(.3f, .01f, -.88f), 42f) } },
+            { "GD06c_Paving_Crushed", new[] { ("eye-road", new Vector3(.2f, 1.6f, -4.1f), new Vector3(0, 0, .15f), 46f), ("eye-walk", new Vector3(0, 1.6f, -2.2f), new Vector3(0, 0, -.35f), 52f), ("eye-side", new Vector3(2.7f, 1.2f, -1.4f), new Vector3(0, 0, .05f), 44f), ("eye-near", new Vector3(-.44f, .45f, -1.98f), new Vector3(-.44f, 0, -.35f), 42f) } },
             { "GD08_NoticeBoard", new[] { ("eye-road", new Vector3(-1.7f, 1.62f, -2.9f), new Vector3(.02f, 1.3f, 0), 50f), ("eye-papers", new Vector3(-.35f, 1.62f, -1.55f), new Vector3(-.03f, 1.4f, 0), 42f), ("eye-eave", new Vector3(-1.35f, 1.62f, -1.05f), new Vector3(-.62f, 2.03f, 0), 38f), ("eye-foot", new Vector3(-1.45f, .8f, -1.05f), new Vector3(-.72f, .12f, 0), 38f) } },
             { "GD23_TerraceFarmhouse", new[] {
                 ("eye-road", new Vector3(-6.6f, 1.6f, -8.4f), new Vector3(-.1f, 1.95f, 0), 44f), ("eye-front", new Vector3(1.6f, 1.6f, -9.6f), new Vector3(0, 1.95f, 0), 46f), ("eye-back", new Vector3(5.6f, 1.6f, 7.6f), new Vector3(0, 1.95f, .4f), 46f),
@@ -244,6 +250,7 @@ namespace YunJing.Editor
         };
 
         static Camera cam; static RenderTexture target; static Material groundMat, rulerMat;
+        static readonly Color Grey = new Color(.40f, .38f, .33f), RoadSoil = new Color(.45f, .375f, .28f);   // RoadSoil: the mean of the paving's own soil texture
 
         static void Shots()
         {
@@ -253,7 +260,7 @@ namespace YunJing.Editor
             RenderSettings.ambientMode = AmbientMode.Trilight;
             RenderSettings.ambientSkyColor = new Color(.52f, .60f, .74f); RenderSettings.ambientEquatorColor = new Color(.50f, .50f, .48f); RenderSettings.ambientGroundColor = new Color(.30f, .27f, .22f);
             var ground = GameObject.CreatePrimitive(PrimitiveType.Plane); ground.transform.localScale = Vector3.one * 8;
-            groundMat = Flat("ground", new Color(.40f, .38f, .33f)); ground.GetComponent<Renderer>().sharedMaterial = groundMat;
+            groundMat = Flat("ground", Grey); ground.GetComponent<Renderer>().sharedMaterial = groundMat;
             rulerMat = Flat("ruler", new Color(.30f, .42f, .55f));
             cam = new GameObject("Review Camera").AddComponent<Camera>(); cam.nearClipPlane = .02f; cam.farClipPlane = 300;
             UnityEngine.Rendering.Universal.CameraExtensions.GetUniversalAdditionalCameraData(cam).renderPostProcessing = true;
@@ -265,8 +272,10 @@ namespace YunJing.Editor
                 var id = Id(dir); var go = Place(dir, Vector3.zero); var b = Box(Level(go, 0));
                 var ruler = Ruler(new Vector3(b.max.x + .5f, 0, b.min.z + .2f));
                 var all = b; all.Encapsulate(ruler.GetComponent<Renderer>().bounds);
+                var flat = b.max.y < .3f;                                    // paving: seen from above, lying in soil instead of on grey
+                groundMat.color = flat ? RoadSoil : Grey;
                 foreach (var (view, v) in new[] { ("front", front), ("side", side), ("back", -front), ("threequarter", tq) })
-                    Frame($"{id}/{id}-{view}", all, v);
+                    Frame($"{id}/{id}-{view}", all, flat && view != "threequarter" ? v + Vector3.up * .55f : v);
                 UnityEngine.Object.DestroyImmediate(ruler);
                 Frame($"{id}/{id}-closeup", new Bounds(b.center + Vector3.up * b.extents.y * .5f, b.size * .35f), tq);
                 for (int i = 0; i < 3; i++) { go.GetComponent<LODGroup>().ForceLOD(i); Frame($"{id}/{id}-lod{i}", b, tq); }

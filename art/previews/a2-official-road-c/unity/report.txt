@@ -9,6 +9,36 @@ PASS GD02_ForkSignpost: GD02_ForkSignpost_Collision imported as a MeshCollider (
 PASS GD02_ForkSignpost: the post stops the player (ray hit -0.085)
 PASS GD02_ForkSignpost: one walks past under the boards (ray hit nothing)
 PASS GD02_ForkSignpost: the stones are no step: 0.10 high (ray hit 0.100)
+PASS GD06a_Paving_Whole: imported size 1.901 x 2.931 x 0.217 m matches model_info 1.9009 x 2.9314 x 0.2173 within 2 cm
+PASS GD06a_Paving_Whole: lowest point at y = -0.100 (model_info -0.100; origin on the floor)
+PASS GD06a_Paving_Whole: triangles LOD0/1/2 = 42477 / 21238 / 6369 (50% / 15%), model_info 42477 / 21238 / 6369
+PASS GD06a_Paving_Whole: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS GD06a_Paving_Whole: 2 URP Lit materials (GD06a_Paving_Whole_Soil, GD06a_Paving_Whole_Stone), every one with base, normal and mask maps
+PASS GD06a_Paving_Whole: baked atlases GD06a_Paving_Whole_Soil 2048, GD06a_Paving_Whole_Stone 2048 (2048 for pieces larger than a person, 1024 for the rest)
+PASS GD06a_Paving_Whole: GD06a_Paving_Whole_Collision imported as a MeshCollider (12 triangles)
+PASS GD06a_Paving_Whole: the slabs carry the player at y = 0.03 (ray hit 0.030)
+PASS GD06a_Paving_Whole: nothing to trip over above 0.06 (ray hit nothing)
+PASS GD06a_Paving_Whole: the road beside it is free (ray hit nothing)
+PASS GD06b_Paving_Remains: imported size 1.838 x 2.979 x 0.233 m matches model_info 1.8379 x 2.9788 x 0.2332 within 2 cm
+PASS GD06b_Paving_Remains: lowest point at y = -0.100 (model_info -0.100; origin on the floor)
+PASS GD06b_Paving_Remains: triangles LOD0/1/2 = 24979 / 12488 / 3746 (50% / 15%), model_info 24979 / 12488 / 3746
+PASS GD06b_Paving_Remains: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS GD06b_Paving_Remains: 2 URP Lit materials (GD06b_Paving_Remains_Soil, GD06b_Paving_Remains_Stone), every one with base, normal and mask maps
+PASS GD06b_Paving_Remains: baked atlases GD06b_Paving_Remains_Soil 2048, GD06b_Paving_Remains_Stone 2048 (2048 for pieces larger than a person, 1024 for the rest)
+PASS GD06b_Paving_Remains: GD06b_Paving_Remains_Collision imported as a MeshCollider (96 triangles)
+PASS GD06b_Paving_Remains: a slab that is left carries the player at y = 0.034 (ray hit 0.034)
+PASS GD06b_Paving_Remains: between the slabs one stands on the road itself (ray hit nothing)
+PASS GD06b_Paving_Remains: nothing to trip over above 0.06 (ray hit nothing)
+PASS GD06c_Paving_Crushed: imported size 1.988 x 2.951 x 0.220 m matches model_info 1.9884 x 2.9513 x 0.2196 within 2 cm
+PASS GD06c_Paving_Crushed: lowest point at y = -0.100 (model_info -0.100; origin on the floor)
+PASS GD06c_Paving_Crushed: triangles LOD0/1/2 = 46123 / 23059 / 6916 (50% / 15%), model_info 46123 / 23059 / 6916
+PASS GD06c_Paving_Crushed: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS GD06c_Paving_Crushed: 2 URP Lit materials (GD06c_Paving_Crushed_Soil, GD06c_Paving_Crushed_Stone), every one with base, normal and mask maps
+PASS GD06c_Paving_Crushed: baked atlases GD06c_Paving_Crushed_Soil 2048, GD06c_Paving_Crushed_Stone 2048 (2048 for pieces larger than a person, 1024 for the rest)
+PASS GD06c_Paving_Crushed: GD06c_Paving_Crushed_Collision imported as a MeshCollider (12 triangles)
+PASS GD06c_Paving_Crushed: the slabs carry the player at y = 0.02 (ray hit 0.020)
+PASS GD06c_Paving_Crushed: so do the wheel tracks (ray hit 0.020)
+PASS GD06c_Paving_Crushed: nothing to trip over above 0.06 (ray hit nothing)
 PASS GD08_NoticeBoard: imported size 2.020 x 0.722 x 2.400 m matches model_info 2.0194 x 0.7217 x 2.4 within 2 cm
 PASS GD08_NoticeBoard: lowest point at y = 0.000 (model_info 0.000; origin on the floor)
 PASS GD08_NoticeBoard: triangles LOD0/1/2 = 37776 / 18888 / 6348 (50% / 17%), model_info 37776 / 18888 / 6348

@@ -1,0 +1,127 @@
+{
+  "asset": "GD06b_Paving_Remains",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "GD06b_Paving_Remains_Detail_Grass_LOD0"
+  ],
+  "name_zh": "舊石板路面（只剩幾塊）",
+  "note": "縫裡的土和草另成一個材質（Soil），土色要和路面一致時換這一個；沒有土的地方直接露出路面",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "拼塊中心，z=0 是路面；石板往下埋 0.10 m",
+  "dimensions_m": [
+    1.8379,
+    2.9788,
+    0.2332
+  ],
+  "bounds_min_m": [
+    -0.9329,
+    -1.4935,
+    -0.1
+  ],
+  "bounds_max_m": [
+    0.905,
+    1.4853,
+    0.1332
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 24979,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 2
+    },
+    "LOD1": {
+      "triangles": 12488,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 2
+    },
+    "LOD2": {
+      "triangles": 3746,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 2
+    }
+  },
+  "lod_totals": {
+    "LOD0": 24979,
+    "LOD1": 12488,
+    "LOD2": 3746
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_GD06b_Paving_Remains_Soil",
+    "M_GD06b_Paving_Remains_Stone"
+  ],
+  "textures": [
+    "GD06b_Paving_Remains_Soil_Albedo.png",
+    "GD06b_Paving_Remains_Soil_MaskURP.png",
+    "GD06b_Paving_Remains_Soil_Normal.png",
+    "GD06b_Paving_Remains_Soil_ORM.png",
+    "GD06b_Paving_Remains_Stone_Albedo.png",
+    "GD06b_Paving_Remains_Stone_MaskURP.png",
+    "GD06b_Paving_Remains_Stone_Normal.png",
+    "GD06b_Paving_Remains_Stone_ORM.png"
+  ],
+  "texture_size_px": {
+    "Stone": 2048,
+    "Soil": 2048
+  },
+  "texture_resolution_px": {
+    "GD06b_Paving_Remains_Soil_Albedo.png": [
+      2048,
+      2048
+    ],
+    "GD06b_Paving_Remains_Soil_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "GD06b_Paving_Remains_Soil_Normal.png": [
+      2048,
+      2048
+    ],
+    "GD06b_Paving_Remains_Soil_ORM.png": [
+      2048,
+      2048
+    ],
+    "GD06b_Paving_Remains_Stone_Albedo.png": [
+      2048,
+      2048
+    ],
+    "GD06b_Paving_Remains_Stone_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "GD06b_Paving_Remains_Stone_Normal.png": [
+      2048,
+      2048
+    ],
+    "GD06b_Paving_Remains_Stone_ORM.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "GD06b_Paving_Remains_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "GD06b_Paving_Remains.glb",
+  "fbx": "GD06b_Paving_Remains.fbx",
+  "blend": "GD06b_Paving_Remains.blend",
+  "reference": "art/references/GD06/slabs-b-cand-1.png; docs/execution/2026-12-21 S1, S2, V2",
+  "category": "structure: a stretch of paving (10-29 grounding rules)",
+  "design_bury_m": 0.1,
+  "floor_dressing": {
+    "z_min_m": -0.2,
+    "z_max_m": 0.15,
+    "note": "z = 0 is the road surface; the slabs go 0.10 m into it"
+  }
+}

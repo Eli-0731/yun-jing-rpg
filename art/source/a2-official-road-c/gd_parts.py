@@ -146,7 +146,7 @@ def mound(name, mat, x, y, r, h, seed, ry=None, hole=None):
     return b.obj(name, mat, 0)
 
 
-def grass(name, mat, places, seed=3, units=24):
+def grass(name, mat, places, seed=3, units=24, width=0.0024, splay=(0.25, 0.75)):
     """places: (x, y, z, blades, height, spread, (lean x, lean y)). Same blades as the tea pavilion's joints."""
     rng = random.Random(seed)
     b = Buf()
@@ -154,9 +154,9 @@ def grass(name, mat, places, seed=3, units=24):
         for _ in range(n):
             a = rng.uniform(0, 2 * pi)
             hh = h * rng.uniform(0.45, 1.15)
-            w = 0.0024 * rng.uniform(0.8, 1.6)
+            w = width * rng.uniform(0.8, 1.6)
             c = V((x + rng.gauss(0, spread), y + rng.gauss(0, spread), z))
-            d = V((cos(a) + out[0], sin(a) + out[1], 0)) * hh * rng.uniform(0.25, 0.75)
+            d = V((cos(a) + out[0], sin(a) + out[1], 0)) * hh * rng.uniform(*splay)
             sd = V((-d.y, d.x, 0)).normalized() * w
             tv = rng.random()
             nb = d.normalized() * 0.0003

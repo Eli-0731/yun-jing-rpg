@@ -4,7 +4,8 @@ Photographs give the fine structure (light and dark only, taken round their mean
 rain and moss at the foot of the posts, silver-grey where the weather reaches, soot over the tea stove, moss where the roof stays wet,
 paler and smoother where people walk and sit. Scans (ambientCG CC0, 2K, read from workspaces/tooling/textures by qn_scan):
 Wood062, TreeEnd002, Granite002B, Rock001, RoofingTiles001, Moss001, Bamboo002C, Rope001, Ground103, Paper001, Metal052C, Plaster007;
-Poly Haven CC0, 2K: ClayPlaster (clay_plaster), ThatchAngled (thatch_roof_angled), RoughLinen (rough_linen).
+Poly Haven CC0, 2K: ClayPlaster (clay_plaster), ThatchAngled (thatch_roof_angled), RoughLinen (rough_linen),
+WornRock (worn_rock_natural_01), BrownMud (brown_mud_02).
 
 Mesh data the materials read: UV 'GrainUV' (metres, u along the piece), UV 'CapUV' (end grain, -9 elsewhere), POINT attributes
 tv (shade of the piece), wear (0-1), edge (metres to the slab's edge), moss (0-1, tiles).
@@ -295,6 +296,149 @@ def granite(name, cols=((0.082, 0.068, 0.050), (0.232, 0.192, 0.142)), moss=0.8,
     return m
 
 
+def worn_slab(name, cols=((0.172, 0.128, 0.084), (0.388, 0.293, 0.193))):
+    """An old road slab: the weathered face of the scan (WornRock) with granite crystals, bleached and smoothed where people tread (wear),
+    dark at the rim, soil washed on from the joints, moss on the rim, a few rosettes of lichen; in a wheel groove (cut) rubbed smooth and muddy.
+    GrainUV is each slab's own turn and offset on the scans."""
+    m = bpy.data.materials.new(name)
+    N, L, B = F._nodes(m)
+    P, px, py, pz = pos(N, L)
+    mth = lambda op, a, b=None: F._mth(N, L, op, a, b)
+    mul = lambda c, f: F._mix(N, L, 1.0, c, f, 'MULTIPLY')
+    c = F._ramp(N, L, F._nz(N, L, 2.3, detail=7, rough=0.62), [(0.30, cols[0]), (0.70, cols[1])])
+    c = mul(c, F._ramp(N, L, attr(N, 'tv'), [(0.0, (0.80, 0.82, 0.86)), (0.5, (1, 1, 1)), (1.0, (1.20, 1.12, 1.00))]))                   # each stone its own shade
+    w = S.pbr(N, L, 'WornRock', S.uv_vec(N, L, scale=(0.95, 0.95)))
+    c = times(N, L, c, grey(N, L, w['Color'], 'WornRock', 0.45, 1.7, 1.35))                                                             # weathered face (scan, light and dark)
+    warm = F._mask(N, L, F._nz(N, L, 5.0, detail=7, rough=0.74), 0.50, 0.66)
+    c = F._mix(N, L, mth('MULTIPLY', warm, 0.65), c, mul(c, (1.48, 1.14, 0.64)))                                                         # rusty patches
+    g = S.pbr(N, L, 'Granite002B', S.uv_vec(N, L, scale=(2.6, 2.6)), keys=('Color',))
+    c = times(N, L, c, grey(N, L, g['Color'], 'Granite002B', 0.45, 1.4, 0.55))                                                          # crystals (scan)
+    c = mul(c, F._ramp(N, L, F._nz(N, L, 21.0, detail=7, rough=0.72), [(0.33, (0.86, 0.85, 0.83)), (0.50, (1, 1, 1)), (0.68, (1.10, 1.09, 1.06))]))
+    # grains 3-6 mm across with clean edges, dark mica and pale quartz: fine enough to look like stone, big enough to survive the atlas
+    gr = F._nz(N, L, 115.0, detail=1.5, rough=0.5)
+    c = F._mix(N, L, mth('MULTIPLY', mth('SUBTRACT', 1.0, F._mask(N, L, gr, 0.335, 0.365)), 0.62), c, mul(c, (0.48, 0.46, 0.44)))
+    c = F._mix(N, L, mth('MULTIPLY', F._mask(N, L, gr, 0.640, 0.670), 0.60), c, mul(c, (1.42, 1.38, 1.30)))
+    wear, ed, cut = attr(N, 'wear'), attr(N, 'edge'), attr(N, 'cut')
+    tread = mth('MULTIPLY', wear, F._mask(N, L, F._nz(N, L, 3.4, detail=5), 0.28, 0.62))
+    c = F._mix(N, L, mth('MULTIPLY', tread, 0.75), c, mul(c, (1.50, 1.37, 1.18)))
+    n1 = F._nz(N, L, 6.0, detail=7, rough=0.68)
+    n2 = F._nz(N, L, 24.0, detail=5, rough=0.7)
+    shade = mth('SUBTRACT', 1.0, F._mask(N, L, mth('ADD', ed, mth('MULTIPLY', mth('SUBTRACT', n1, 0.5), 0.09)), 0.0, 0.085))
+    c = F._mix(N, L, mth('MULTIPLY', shade, 0.72), c, mul(c, (0.56, 0.54, 0.51)))                                                       # the rim never dries, nobody steps on it
+    pit = mth('SUBTRACT', 1.0, F._mask(N, L, F._nz(N, L, 44.0, detail=3, rough=0.6), 0.315, 0.350))
+    c = F._mix(N, L, mth('MULTIPLY', pit, 0.72), c, (0.050, 0.041, 0.030))
+    # flakes have come off the face in thin layers: ledges a millimetre high, dirt under each
+    ly = F._nz(N, L, 5.0, detail=3.2, rough=0.55)
+    steps = [F._mask(N, L, ly, a, a + 0.007) for a in (0.40, 0.505, 0.60)]
+    layer = mth('ADD', mth('ADD', steps[0], steps[1]), steps[2])
+    under = mth('MAXIMUM', mth('MAXIMUM', *[mth('SUBTRACT', F._mask(N, L, ly, a - 0.012, a), s) for a, s in zip((0.40, 0.505), steps)]), mth('SUBTRACT', F._mask(N, L, ly, 0.588, 0.60), steps[2]))
+    under = mth('MULTIPLY', under, F._mask(N, L, F._nz(N, L, 3.1, detail=4), 0.42, 0.56))                                               # worn away again in places
+    c = F._mix(N, L, mth('MULTIPLY', under, 0.66), c, mul(c, (0.42, 0.39, 0.35)))
+    # and a few hairline cracks run across it
+    wob = N.new('ShaderNodeVectorMath'); wob.operation = 'ADD'
+    wn = N.new('ShaderNodeTexNoise'); wn.inputs['Scale'].default_value = 7.0; wn.inputs['Detail'].default_value = 5
+    sc = N.new('ShaderNodeVectorMath'); sc.operation = 'SCALE'; sc.inputs['Scale'].default_value = 0.16
+    gv = S.uv_vec(N, L)
+    L.new(gv, wn.inputs['Vector']); L.new(wn.outputs['Color'], sc.inputs[0]); L.new(gv, wob.inputs[0]); L.new(sc.outputs[0], wob.inputs[1])
+    cv = N.new('ShaderNodeTexVoronoi'); cv.feature = 'DISTANCE_TO_EDGE'; cv.inputs['Scale'].default_value = 0.95
+    L.new(wob.outputs[0], cv.inputs['Vector'])
+    hair = mth('MULTIPLY', mth('SUBTRACT', 1.0, F._mask(N, L, cv.outputs['Distance'], 0.0008, 0.0026)), F._mask(N, L, F._nz(N, L, 1.6, detail=2), 0.52, 0.58))
+    c = F._mix(N, L, mth('MULTIPLY', hair, 0.85), c, (0.040, 0.032, 0.023))
+    dirt = mth('SUBTRACT', 1.0, F._mask(N, L, mth('ADD', ed, mth('MULTIPLY', mth('SUBTRACT', n1, 0.46), 0.085)), 0.000, 0.018))
+    dirt = mth('MAXIMUM', dirt, mth('MULTIPLY', cut, F._mask(N, L, n1, 0.44, 0.62)))
+    c = F._mix(N, L, mth('MULTIPLY', dirt, 0.70), c, times(N, L, (0.150, 0.105, 0.066), mth('ADD', 0.55, mth('MULTIPLY', n2, 0.9))))     # soil washed on
+    # lichen: round rosettes, pale grey-green, on few slabs
+    v = N.new('ShaderNodeTexVoronoi'); v.inputs['Scale'].default_value = 10.5; v.inputs['Randomness'].default_value = 1.0
+    L.new(N.new('ShaderNodeTexCoord').outputs['Object'], v.inputs['Vector'])
+    rnd = N.new('ShaderNodeSeparateColor'); L.new(v.outputs['Color'], rnd.inputs['Color'])
+    rad = mth('SUBTRACT', mth('MULTIPLY', rnd.outputs[1], 0.30), mth('MULTIPLY', mth('SUBTRACT', n2, 0.35), 0.30))
+    inr = mth('SUBTRACT', rad, v.outputs['Distance'])
+    li = mth('MULTIPLY', F._mask(N, L, inr, 0.0, 0.02), F._mask(N, L, rnd.outputs[0], 0.66, 0.68))
+    li = mth('MULTIPLY', li, F._mask(N, L, F._nz(N, L, 1.5, detail=3), 0.36, 0.44))                                                    # they keep together: some stones have several, most none
+    li = mth('MULTIPLY', li, mth('MAXIMUM', F._mask(N, L, F._nz(N, L, 85.0, detail=3, rough=0.6), 0.44, 0.52), mth('SUBTRACT', 1.0, F._mask(N, L, inr, 0.02, 0.05))))
+    li = mth('MULTIPLY', li, mth('SUBTRACT', 1.0, F._mask(N, L, wear, 0.60, 0.95)))
+    c = F._mix(N, L, mth('MULTIPLY', li, 0.72), c, F._mix(N, L, F._mask(N, L, inr, 0.0, 0.07), (0.540, 0.490, 0.345), (0.400, 0.366, 0.250)))
+    # moss creeps in from the joints
+    reach = mth('ADD', mth('MULTIPLY', mth('SUBTRACT', F._nz(N, L, 2.6, detail=5, rough=0.62), 0.50), 0.26), mth('MULTIPLY', mth('SUBTRACT', attr(N, 'moss'), 0.44), 0.055))
+    reach = mth('ADD', reach, mth('MULTIPLY', mth('SUBTRACT', n2, 0.5), 0.045))
+    mk = mth('MULTIPLY', mth('SUBTRACT', 1.0, F._mask(N, L, mth('SUBTRACT', ed, reach), -0.004, 0.008)), mth('SUBTRACT', 1.0, F._mask(N, L, mth('MAXIMUM', wear, cut), 0.30, 0.60)))
+    mc, mh = moss_col(N, L, 0.22, (0.026, 0.029, 0.008), (0.108, 0.106, 0.026))
+    mk = mth('MULTIPLY', mk, F._mask(N, L, F._nz(N, L, 13.0, detail=6, rough=0.7), 0.36, 0.56))                                            # thin, broken by bare stone
+    c = F._mix(N, L, mth('MULTIPLY', mk, 0.92), c, mc)
+    L.new(c, B.inputs['Base Color'])
+    r = mth('ADD', mth('SUBTRACT', 0.88, mth('MULTIPLY', mth('MAXIMUM', tread, mth('MULTIPLY', cut, 0.9)), 0.24)), mth('MULTIPLY', mth('MAXIMUM', mk, dirt), 0.10))
+    L.new(F._mth(N, L, 'MINIMUM', r, 0.97), B.inputs['Roughness'])
+    h = mth('ADD', mth('MULTIPLY', S.to_fac(N, L, w['Displacement']), 2.2), mth('MULTIPLY', grey(N, L, w['Color'], 'WornRock', 0.4, 1.7), 0.42))
+    h = mth('ADD', h, mth('MULTIPLY', F._nz(N, L, 38.0, detail=2.5, rough=0.55), 0.80))                                                 # nothing finer than the atlas can hold
+    h = mth('ADD', h, mth('MULTIPLY', layer, 0.24))
+    rough_rim = mth('SUBTRACT', 1.0, F._mask(N, L, mth('ADD', ed, mth('MULTIPLY', mth('SUBTRACT', n1, 0.5), 0.05)), 0.008, 0.030))      # broken, not rubbed
+    h = mth('ADD', h, mth('MULTIPLY', rough_rim, mth('MULTIPLY', F._nz(N, L, 19.0, detail=4, rough=0.6), 1.6)))
+    h = mth('SUBTRACT', h, mth('ADD', mth('MULTIPLY', pit, 0.35), mth('MULTIPLY', hair, 0.60)))
+    nrm = F._bump(N, L, mth('MULTIPLY', h, mth('SUBTRACT', 1.0, mth('MULTIPLY', mth('MAXIMUM', tread, cut), 0.35))), strength=0.90, dist=0.0065)
+    L.new(F._bump(N, L, mth('MULTIPLY', mk, mth('ADD', mh, 0.6)), strength=0.8, dist=0.006, normal=nrm), B.inputs['Normal'])
+    return m
+
+
+def road_soil(name, base=(0.214, 0.143, 0.084), open_road=False):
+    """The road's own soil, trodden into the joints: the mud scan the scene's roads are made of (brown_mud_02), damp and darker close to the
+    stones, thin moss where nobody treads, pressed smooth and damp in a wheel track (wear)."""
+    m = bpy.data.materials.new(name)
+    N, L, B = F._nodes(m)
+    mth = lambda op, a, b=None: F._mth(N, L, op, a, b)
+    mul = lambda c, f: F._mix(N, L, 1.0, c, f, 'MULTIPLY')
+    t = S.pbr(N, L, 'BrownMud', S.box_vec(N, L, 1.3), box=True, blend=0.2)
+    if open_road:                                                 # a whole plain of it: a second, turned copy hides the repeat
+        mp = N.new('ShaderNodeMapping'); mp.inputs['Rotation'].default_value = (0, 0, 0.9); mp.inputs['Scale'].default_value = (0.61, 0.61, 0.61)
+        L.new(N.new('ShaderNodeTexCoord').outputs['Object'], mp.inputs['Vector'])
+        t2, k2 = S.pbr(N, L, 'BrownMud', mp.outputs['Vector']), F._mask(N, L, F._nz(N, L, 1.1, detail=5), 0.42, 0.56)
+        t = {k: F._mix(N, L, k2, t[k], t2[k]) for k in t}
+    c = times(N, L, base, grey(N, L, t['Color'], 'BrownMud', 0.45, 2.0, 0.85))
+    c = mul(c, F._ramp(N, L, F._nz(N, L, 3.2, detail=6, rough=0.65), [(0.32, (0.80, 0.77, 0.74)), (0.50, (1, 1, 1)), (0.70, (1.16, 1.14, 1.10))]))
+    grit = F._mask(N, L, F._nz(N, L, 105.0, detail=3, rough=0.6), 0.60, 0.68)
+    c = F._mix(N, L, mth('MULTIPLY', grit, 0.55), c, (0.330, 0.275, 0.205))
+    h = mth('ADD', mth('MULTIPLY', S.to_fac(N, L, t['Displacement']), 1.2), mth('ADD', mth('MULTIPLY', grit, 0.28), mth('MULTIPLY', grey(N, L, t['Color'], 'BrownMud', 0.4, 1.8), 0.25)))
+    if not open_road:
+        n1 = F._nz(N, L, 9.0, detail=6, rough=0.66)
+        damp = mth('SUBTRACT', 1.0, F._mask(N, L, mth('ADD', attr(N, 'edge'), mth('MULTIPLY', mth('SUBTRACT', n1, 0.5), 0.05)), 0.004, 0.034))
+        c = F._mix(N, L, mth('MULTIPLY', damp, 0.75), c, mul(c, (0.56, 0.54, 0.52)))
+        c = F._mix(N, L, mth('MULTIPLY', attr(N, 'wear'), 0.85), c, mul(c, (0.66, 0.63, 0.60)))
+        mk = F._mask(N, L, mth('ADD', mth('SUBTRACT', attr(N, 'moss'), 0.62), mth('MULTIPLY', mth('SUBTRACT', n1, 0.5), 0.9)), 0.0, 0.10)
+        mk = mth('MULTIPLY', mk, mth('SUBTRACT', 1.0, attr(N, 'wear')))
+        mc, mh = moss_col(N, L, 0.22, (0.026, 0.029, 0.008), (0.108, 0.106, 0.026))
+        c = F._mix(N, L, mth('MULTIPLY', mk, 0.80), c, mc)
+        h = mth('ADD', h, mth('MULTIPLY', mk, mh))
+        # gravel swept into the joints, 5-15 mm: thick close to the stones, thinning out to nothing where the soil runs into the road
+        close = mth('SUBTRACT', 1.0, F._mask(N, L, mth('ADD', attr(N, 'edge'), mth('MULTIPLY', mth('SUBTRACT', n1, 0.5), 0.06)), 0.035, 0.115))
+        for size, many in ((62.0, 0.40), (120.0, 0.46)):
+            v = N.new('ShaderNodeTexVoronoi'); v.inputs['Scale'].default_value = size
+            v.distance = 'MINKOWSKI'; v.inputs['Exponent'].default_value = 1.35                                                       # squarish, not round
+            L.new(N.new('ShaderNodeTexCoord').outputs['Object'], v.inputs['Vector'])
+            rnd = N.new('ShaderNodeSeparateColor'); L.new(v.outputs['Color'], rnd.inputs['Color'])
+            dome = mth('SUBTRACT', mth('ADD', 0.34, mth('MULTIPLY', rnd.outputs[1], 0.22)), v.outputs['Distance'])
+            on = mth('MULTIPLY', F._mask(N, L, dome, 0.0, 0.05), F._mask(N, L, mth('SUBTRACT', mth('MULTIPLY', close, many), rnd.outputs[0]), 0.0, 0.02))
+            foot = mth('MULTIPLY', mth('SUBTRACT', F._mask(N, L, dome, -0.10, 0.0), F._mask(N, L, dome, 0.0, 0.05)), F._mask(N, L, mth('SUBTRACT', mth('MULTIPLY', close, many), rnd.outputs[0]), 0.0, 0.02))
+            c = F._mix(N, L, mth('MULTIPLY', foot, 0.55), c, mul(c, (0.45, 0.42, 0.40)))
+            c = F._mix(N, L, mth('MULTIPLY', on, 0.88), c, F._ramp(N, L, rnd.outputs[2], [(0.0, (0.112, 0.082, 0.052)), (0.55, (0.225, 0.165, 0.103)), (1.0, (0.350, 0.272, 0.180))]))
+            h = mth('ADD', h, mth('MULTIPLY', on, mth('ADD', 0.45, mth('MULTIPLY', F._mask(N, L, dome, 0.0, 0.25), 0.50))))
+    L.new(c, B.inputs['Base Color'])
+    B.inputs['Roughness'].default_value = 0.95
+    if not open_road:
+        h = mth('MULTIPLY', h, mth('SUBTRACT', 1.0, mth('MULTIPLY', attr(N, 'wear'), 0.45)))
+    L.new(F._bump(N, L, h, strength=0.85, dist=0.008), B.inputs['Normal'])
+    return m
+
+
+def weed_leaf(name):
+    """Round leaves of small roadside weeds: fresher than the grass, paler at the rim, a few turning yellow (tv). wear: 0 root, 1 rim."""
+    m = bpy.data.materials.new(name)
+    N, L, B = F._nodes(m)
+    c = F._ramp(N, L, attr(N, 'wear'), [(0.0, (0.085, 0.090, 0.030)), (0.60, (0.066, 0.118, 0.026)), (1.0, (0.128, 0.190, 0.050))])
+    c = F._mix(N, L, 1.0, c, F._ramp(N, L, attr(N, 'tv'), [(0.0, (0.72, 0.80, 0.76)), (0.6, (1.05, 1.0, 0.95)), (1.0, (1.8, 1.25, 0.9))]), 'MULTIPLY')
+    L.new(c, B.inputs['Base Color'])
+    B.inputs['Roughness'].default_value = 0.62
+    return m
+
+
 def joint_earth(name):
     """What fills the joints and the core of the base: dark earth, half of it under moss."""
     m = bpy.data.materials.new(name)
@@ -389,11 +533,11 @@ def hemp(name, base=(0.215, 0.155, 0.085)):
     return m
 
 
-def blade(name):
+def blade(name, fresh=False):
     """Grass and small weeds in the joints: dark at the root, yellowing tips; 'wear' runs 0 at the root to 1 at the tip."""
     m = bpy.data.materials.new(name)
     N, L, B = F._nodes(m)
-    c = F._ramp(N, L, attr(N, 'wear'), [(0.0, (0.050, 0.055, 0.018)), (0.45, (0.125, 0.160, 0.038)), (1.0, (0.270, 0.260, 0.090))])
+    c = F._ramp(N, L, attr(N, 'wear'), [(0.0, (0.050, 0.055, 0.018)), (0.45, (0.125, 0.160, 0.038)), (1.0, (0.270, 0.260, 0.090))] if not fresh else [(0.0, (0.090, 0.098, 0.030)), (0.45, (0.150, 0.205, 0.050)), (1.0, (0.300, 0.320, 0.105))])
     c = F._mix(N, L, 1.0, c, F._ramp(N, L, attr(N, 'tv'), [(0.0, (0.70, 0.78, 0.7)), (0.75, (1.05, 1.0, 0.95)), (1.0, (1.9, 1.3, 1.0))]), 'MULTIPLY')
     L.new(c, B.inputs['Base Color'])
     B.inputs['Roughness'].default_value = 0.7

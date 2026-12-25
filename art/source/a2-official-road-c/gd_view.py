@@ -8,7 +8,7 @@ import importlib
 import math
 import sys
 import bpy
-from mathutils import Vector, Euler
+from mathutils import Vector, Euler, Matrix
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -98,18 +98,21 @@ if __name__ == '__main__':
                     o.data.materials.clear(); o.data.materials.append(c)
     sc = bpy.context.scene
     if 'standin' in a and hasattr(m, 'STANDIN'):   # a lamp post is looked at with the lantern it will carry (m.STANDIN: file in workspaces/tooling/refs, where its loop hangs)
-        f, at = m.STANDIN
+        f, at, *turn = m.STANDIN                    # (file, where, degrees about the vertical)
         old = set(bpy.data.objects)
         bpy.ops.import_scene.gltf(filepath=str(ROOT.parent / 'tooling' / 'refs' / f))
         for o in set(bpy.data.objects) - old:
             if o.parent is None:
-                o.location = Vector(o.location) + Vector(at)
+                o.matrix_world = Matrix.Translation(at) @ Matrix.Rotation(math.radians(turn[0] if turn else 0), 4, 'Z') @ o.matrix_world
             o.hide_render = any(k in o.name for k in ('LOD1', 'LOD2', '_Collision'))
     qn_gpu.use_gpu(sc)
     sc.cycles.use_denoising = True
     sc.view_settings.view_transform = 'AgX'
     sc.view_settings.look = 'AgX - Medium High Contrast'
     daylight(sc)
+    if hasattr(m, 'VIEW_GROUND'):   # a piece that lies in the road is looked at on the road
+        g = bpy.data.objects['ViewGround']
+        g.data.materials.clear(); g.data.materials.append(m.VIEW_GROUND(sc))
     Path(out).mkdir(parents=True, exist_ok=True)
     for n, v in m.VIEWS.items():
         if names is None or n in names:
