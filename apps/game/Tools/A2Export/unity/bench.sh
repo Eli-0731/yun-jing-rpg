@@ -1,0 +1,1 @@
+Q="D:/chengtian/4-素材與快取/a2-plan/unity"; [ "$1" = run ] || bash "$Q/ub.sh" BuildGame | grep "game\|error CS"; "/d/chengtian/1-進行中/a2-play/A2Play.exe" -screen-width 2560 -screen-height 1440 -screen-fullscreen 0 -popupwindow -a2bench "$Q/bench.txt" -logFile "$Q/bench.log"; cat "$Q/bench.txt"

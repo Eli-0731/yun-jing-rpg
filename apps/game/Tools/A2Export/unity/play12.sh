@@ -1,0 +1,5 @@
+# play12.sh all|build|walk [film]：官道＋村子
+Q="D:/chengtian/4-素材與快取/a2-plan/unity"; P="D:/chengtian/1-進行中/player-trial"; G="D:/chengtian/1-進行中/unity63-main/apps/game"; UE="/c/Program Files/Unity/Hub/Editor/6000.3.28f1/Editor/Unity.exe"
+if [ "$1" = all ]; then bash "$Q/ub.sh" Rebuild S2 | grep "error\|UNITY"; bash "$Q/join.sh" Build | grep -v "look sun"; bash "$Q/av.sh"; fi
+if [ "$1" != walk ]; then cp "$P/B_F.cs.txt" "$G/Assets/YunJing/Editor/HeroineTrialBuilder.cs"; cd "$G"; "$UE" -batchmode -projectPath "$G" -executeMethod YunJing.Editor.HeroineTrialBuilder.A12Trial -quit -logFile "$Q/hero12.log"; echo HERO $?; grep -a "error CS\|Exception\|HERO_A12\|^A12\|colliders" "$Q/hero12.log" | sort -u | cut -c1-900 | head -8; bash "$Q/join.sh" BuildGame | grep "game\|error"; fi
+W="D:/chengtian/1-進行中/a12-play/walk"; mkdir -p "$W"; R="2560 -screen-height 1440"; timeout 500 "/d/chengtian/1-進行中/a12-play/A12Play.exe" -screen-width $R -screen-fullscreen 0 -popupwindow -a2walk "$W" -logFile "$Q/walk12.log" >/dev/null; cat "$W/walk.txt"; grep -a "Exception" "$Q/walk12.log" | sort | uniq -c | head -4

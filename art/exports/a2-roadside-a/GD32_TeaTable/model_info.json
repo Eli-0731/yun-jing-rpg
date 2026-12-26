@@ -1,0 +1,64 @@
+{
+  "name_zh": "茶桌茶碗（舊方桌、木茶盤、四個粗陶茶碗兩個倒扣）",
+  "package": "docs/execution/2026-12-21/A-96h-john.md",
+  "slot": "A2_RoadOutsideVillage",
+  "materials": [
+    "Wood",
+    "Pottery",
+    "Tea"
+  ],
+  "texture_files": [
+    "GD32_TeaTable_Pottery_Albedo.png",
+    "GD32_TeaTable_Pottery_MaskURP.png",
+    "GD32_TeaTable_Pottery_Normal.png",
+    "GD32_TeaTable_Pottery_ORM.png",
+    "GD32_TeaTable_Tea_Albedo.png",
+    "GD32_TeaTable_Tea_MaskURP.png",
+    "GD32_TeaTable_Tea_Normal.png",
+    "GD32_TeaTable_Tea_ORM.png",
+    "GD32_TeaTable_Wood_Albedo.png",
+    "GD32_TeaTable_Wood_MaskURP.png",
+    "GD32_TeaTable_Wood_Normal.png",
+    "GD32_TeaTable_Wood_ORM.png"
+  ],
+  "size_m": [
+    0.9,
+    0.9,
+    0.85
+  ],
+  "table_top_z_m": 0.78,
+  "bowls": "2 with tea on the tray, 2 upside down",
+  "asset": "GD32_TeaTable",
+  "version": "v001",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 6524,
+      "materials": 3
+    },
+    "LOD1": {
+      "triangles": 3262,
+      "materials": 3
+    },
+    "LOD2": {
+      "triangles": 977,
+      "materials": 3
+    }
+  },
+  "collision": {
+    "objects": [
+      "GD32_TeaTable_Collision_Top",
+      "GD32_TeaTable_Collision_Leg0",
+      "GD32_TeaTable_Collision_Leg1",
+      "GD32_TeaTable_Collision_Leg2",
+      "GD32_TeaTable_Collision_Leg3"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 60
+  },
+  "sockets": [
+    "GD32_TeaTable_Socket_TableTop"
+  ],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}

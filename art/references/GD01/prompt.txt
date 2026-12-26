@@ -1,0 +1,9 @@
+Tool: Codex CLI image generation (no negative-prompt field, so the negative prompt follows 'Avoid:').
+Aspect: landscape 3:2 (at least 1536 px wide)
+
+中國南方山村場景物件三視圖（正面、側面、背面，正交，白底，同比例並排），寫實遊戲美術風格，白天柔和日光。舊、有使用痕跡、材質紋理清楚：木頭看得到順向木紋和裂縫，石頭看得到顆粒和崩角，植物看得到葉脈。不要文字、不要人物、不要日式。官道路邊的暖色花崗岩里程石，長方石柱頂上微圓，正面淺刻一圈簡單的線框花紋（不刻字），三款並排：新的一塊、舊的往後傾斜長苔、斷剩半截埋在草裡。高約 1.2 公尺。  Avoid: text, people, Japanese style, sunset, orange light, cartoon, plastic
+
+選用：option2（三款各自三視圖：a 新、b 往後傾長苔、c 斷剩半截；正面線框四角內缺、頂兩肩圓）。
+自評：option2 三款差異最清楚；顏色偏粉，建模改用 QS01 暖色花崗岩。
+
+輪次：r1 線框太淺、b 傾斜不夠；r2 線框加深加髒、b 後傾 15 度；r3 a 崩角減少、c 斷口調暗變平。

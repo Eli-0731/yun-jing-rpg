@@ -18,6 +18,8 @@ namespace YunJing
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Install()
         {
+            // 12/23: made for the old web/phone scene. In A1 it cut the resolution to 60 % and shadows to 14 m, so the village lost its shadows.
+            if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.StartsWith("A1_") || UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.StartsWith("A2_")) return;
             if (FindAnyObjectByType<QingxiAdaptiveQuality>() != null) return;
             var go = new GameObject("Qingxi Adaptive Quality (K9)");
             DontDestroyOnLoad(go);
