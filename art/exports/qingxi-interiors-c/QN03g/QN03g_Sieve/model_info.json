@@ -1,0 +1,95 @@
+{
+  "asset": "QN03g_Sieve",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "大竹匾（掛牆）",
+  "note": "0.82 x 0.10 x 0.91 m。直徑 0.8 m 的淺竹匾，盤面是 Wicker013 編紋，口沿兩道竹圈用藤條綁十處，背面一個十字竹撐；掛在一根鐵釘上。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom centre of the tray at z=0 against the wall (its back on y ~ 0); hung from its rim on a nail",
+  "dimensions_m": [
+    0.8213,
+    0.1207,
+    0.8221
+  ],
+  "bounds_min_m": [
+    -0.4105,
+    -0.1207,
+    -0.0005
+  ],
+  "bounds_max_m": [
+    0.4108,
+    0.0,
+    0.8216
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 6788,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 3394,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1018,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 6788,
+    "LOD1": 3394,
+    "LOD2": 1018
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN03g_Sieve"
+  ],
+  "textures": [
+    "QN03g_Sieve_Albedo.png",
+    "QN03g_Sieve_MaskURP.png",
+    "QN03g_Sieve_Normal.png",
+    "QN03g_Sieve_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN03g_Sieve_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN03g_Sieve_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN03g_Sieve_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN03g_Sieve_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN03g_Sieve.glb",
+  "fbx": "QN03g_Sieve.fbx",
+  "blend": "QN03g_Sieve.blend",
+  "reference": "art/references/QN03g/prompt.txt (wallhang-three-view-cand-1.png)",
+  "collision_note": "a small piece on a table or shelf, never in the way"
+}

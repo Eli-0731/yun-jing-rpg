@@ -1,0 +1,32 @@
+{
+  "asset": "QN03a_FloorGrit",
+  "pass": true,
+  "checks": [
+    {
+      "check": "origin",
+      "pass": true,
+      "detail": "floor dressing at the room origin: LOD0 z from -0.0301 to 0.0156 m (allowed -0.04 to 0.06), x centre -0.0053 m"
+    },
+    {
+      "check": "lods",
+      "pass": true,
+      "detail": "triangles LOD0/1/2 = 60046 / 30014 / 9000 (50% / 15%); objects 1 / 1 / 1"
+    },
+    {
+      "check": "collision",
+      "pass": true,
+      "detail": "none, as model_info says (does not block the way)"
+    },
+    {
+      "check": "scale",
+      "pass": true,
+      "detail": "all scales 1"
+    },
+    {
+      "check": "textures",
+      "pass": true,
+      "detail": "1 material(s) ['M_QN03a_FloorGrit'], 4 maps each at the model_info size"
+    }
+  ],
+  "mesh_qa_warnings": []
+}

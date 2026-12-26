@@ -1,0 +1,95 @@
+{
+  "asset": "QN04e_Abacus",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "算盤",
+  "note": "0.32 x 0.17 x 0.024 m。十三檔木算盤平放：深色框、上二下五珠，幾檔撥了珠。茶屋和陶器店櫃檯都用。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    0.32,
+    0.17,
+    0.024
+  ],
+  "bounds_min_m": [
+    -0.16,
+    -0.085,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.16,
+    0.085,
+    0.024
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 7992,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 3992,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1183,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 7992,
+    "LOD1": 3992,
+    "LOD2": 1183
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN04e_Abacus"
+  ],
+  "textures": [
+    "QN04e_Abacus_Albedo.png",
+    "QN04e_Abacus_MaskURP.png",
+    "QN04e_Abacus_Normal.png",
+    "QN04e_Abacus_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN04e_Abacus_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN04e_Abacus_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN04e_Abacus_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN04e_Abacus_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN04e_Abacus.glb",
+  "fbx": "QN04e_Abacus.fbx",
+  "blend": "QN04e_Abacus.blend",
+  "reference": "art/references/QN04e/prompt.txt (counterthings-three-view-cand-1.png)",
+  "collision_note": "a small piece on a table or shelf, never in the way"
+}

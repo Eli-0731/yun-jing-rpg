@@ -14,6 +14,9 @@ import json
 import random
 import shutil
 import bpy
+import os as _qos, sys as _qsys
+_qsys.path.insert(0, _qos.path.dirname(_qos.path.abspath(__file__)))
+import qn_gpu   # 12-15：Cycles 用顯示卡
 import bmesh
 import numpy as np
 from mathutils import Vector, Matrix, Euler, noise
@@ -1434,6 +1437,7 @@ assert gap == 0.0 and rt[1][2] == st[1][2] == 1.0, f'Join mismatch: gap={gap}, t
 
 # 保存生產源檔（不含燈光相機，方便 render_item.py 直接讀取）
 scene.render.engine = 'CYCLES'
+qn_gpu.use_gpu(scene)
 scene.cycles.samples = 64
 scene.cycles.use_denoising = True
 scene.view_settings.view_transform = 'AgX'

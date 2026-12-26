@@ -1,0 +1,94 @@
+{
+  "asset": "QN04c_Vat_B",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "大水缸 B（褐釉、口沿缺一角）",
+  "note": "高約 0.9 m，深褐釉、垂流明顯；口沿前右缺一角，缺口露出胎。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    0.7127,
+    0.7166,
+    0.8725
+  ],
+  "bounds_min_m": [
+    -0.3545,
+    -0.3566,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.3582,
+    0.36,
+    0.8725
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 44960,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 22480,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 6744,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 44960,
+    "LOD1": 22480,
+    "LOD2": 6744
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN04c_Vat_B"
+  ],
+  "textures": [
+    "QN04c_Vat_B_Albedo.png",
+    "QN04c_Vat_B_MaskURP.png",
+    "QN04c_Vat_B_Normal.png",
+    "QN04c_Vat_B_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN04c_Vat_B_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN04c_Vat_B_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN04c_Vat_B_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN04c_Vat_B_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN04c_Vat_B_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN04c_Vat_B.glb",
+  "fbx": "QN04c_Vat_B.fbx",
+  "blend": "QN04c_Vat_B.blend",
+  "reference": "art/references/QN04c/prompt.txt (pottery-three-view-cand-4.png)"
+}

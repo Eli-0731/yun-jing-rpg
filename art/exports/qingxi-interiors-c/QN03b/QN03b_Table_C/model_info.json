@@ -1,0 +1,94 @@
+{
+  "asset": "QN03b_Table_C",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "茶屋方桌 C（桌面裂縫上兩個蝴蝶榫、換過一根橫棖）",
+  "note": "top 0.90 x 0.90 m, 0.78 m high。五塊窄桌面板，中間一塊裂了一道（材質裡的深縫），兩個蝴蝶榫跨縫拉住、比桌面高 1.5 mm；左邊低橫棖是後來換的淺色新木；寬牙板加角牙，顏色最深最舊。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor), front facing -Y",
+  "dimensions_m": [
+    0.9017,
+    0.9,
+    0.7815
+  ],
+  "bounds_min_m": [
+    -0.451,
+    -0.45,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.4507,
+    0.45,
+    0.7815
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 15504,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 7752,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 2324,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 15504,
+    "LOD1": 7752,
+    "LOD2": 2324
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN03b_Table_C"
+  ],
+  "textures": [
+    "QN03b_Table_C_Albedo.png",
+    "QN03b_Table_C_MaskURP.png",
+    "QN03b_Table_C_Normal.png",
+    "QN03b_Table_C_ORM.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_resolution_px": {
+    "QN03b_Table_C_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN03b_Table_C_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN03b_Table_C_ORM.png": [
+      2048,
+      2048
+    ],
+    "QN03b_Table_C_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN03b_Table_C_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN03b_Table_C.glb",
+  "fbx": "QN03b_Table_C.fbx",
+  "blend": "QN03b_Table_C.blend",
+  "reference": "art/references/QN03b/prompt.txt (table-bench-three-view-cand-1.png)"
+}

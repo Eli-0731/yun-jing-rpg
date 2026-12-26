@@ -1,0 +1,95 @@
+{
+  "asset": "QN03k_Bucket",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "木水桶（鐵箍、麻繩提把）",
+  "note": "0.31 x 0.31 x 0.42 m。十八片桶板、兩道鐵箍，兩片桶板高出當耳、麻繩提把穿過；下半和裡面被水泡得深。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    0.324,
+    0.3129,
+    0.5065
+  ],
+  "bounds_min_m": [
+    -0.162,
+    -0.1565,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.162,
+    0.1564,
+    0.5065
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 1938,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 968,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 262,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 1938,
+    "LOD1": 968,
+    "LOD2": 262
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN03k_Bucket"
+  ],
+  "textures": [
+    "QN03k_Bucket_Albedo.png",
+    "QN03k_Bucket_MaskURP.png",
+    "QN03k_Bucket_Normal.png",
+    "QN03k_Bucket_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN03k_Bucket_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN03k_Bucket_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN03k_Bucket_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN03k_Bucket_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN03k_Bucket.glb",
+  "fbx": "QN03k_Bucket.fbx",
+  "blend": "QN03k_Bucket.blend",
+  "reference": "art/references/QN03k/prompt.txt (watervat-three-view-cand-2.png)",
+  "collision_note": "a small bucket beside the vat; the vat carries the collision"
+}

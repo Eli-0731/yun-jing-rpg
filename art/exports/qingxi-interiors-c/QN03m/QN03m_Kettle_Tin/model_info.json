@@ -1,0 +1,97 @@
+{
+  "asset": "QN03m_Kettle_Tin",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "圓肚錫燒水壺（竹提樑）",
+  "note": "0.36 x 0.26 x 0.37 m。圓肚錫壺，鵝頸長嘴從腹下伸出、身上兩處凹痕；木鈕蓋；竹提樑纏九道藤；下半截燻黑往上漸淡，錫面灰暗有手摸的亮處。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    0.3679,
+    0.2593,
+    0.3709
+  ],
+  "bounds_min_m": [
+    -0.2369,
+    -0.1302,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.131,
+    0.1291,
+    0.3709
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 21192,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 10596,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 3178,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 21192,
+    "LOD1": 10596,
+    "LOD2": 3178
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN03m_Kettle_Tin"
+  ],
+  "textures": [
+    "QN03m_Kettle_Tin_Albedo.png",
+    "QN03m_Kettle_Tin_MaskURP.png",
+    "QN03m_Kettle_Tin_Normal.png",
+    "QN03m_Kettle_Tin_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN03m_Kettle_Tin_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN03m_Kettle_Tin_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN03m_Kettle_Tin_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN03m_Kettle_Tin_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN03m_Kettle_Tin.glb",
+  "fbx": "QN03m_Kettle_Tin.fbx",
+  "blend": "QN03m_Kettle_Tin.blend",
+  "reference": "art/references/QN03m/prompt.txt (kettles-three-view-cand-2.png)",
+  "collision_note": "a small piece on a table or shelf, never in the way",
+  "origin_x_centre_m": -0.0529,
+  "origin_note": "origin on the body axis (bottom centre); the gooseneck spout reaches out to -X"
+}

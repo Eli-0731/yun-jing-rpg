@@ -1,6 +1,6 @@
 {
   "asset": "GT01_03_YardGateOld",
-  "source": "art/source/a1-creek-stall-gate-c/blend/GT01_03_YardGateOld_v001.blend",
+  "source": "art/source/a1-creek-stall-gate-c/blend/GT01_03_YardGateOld_v002.blend",
   "same_geometry": true,
   "render_of": "exported LOD0 with baked textures",
   "views": [
@@ -13,7 +13,7 @@
       ],
       "camera_location": [
         -0.0,
-        -10.5415,
+        -10.5496,
         1.3199
       ],
       "projection": "orthographic",
@@ -27,7 +27,7 @@
         0
       ],
       "camera_location": [
-        10.5415,
+        10.5496,
         0.0,
         1.3199
       ],
@@ -43,7 +43,7 @@
       ],
       "camera_location": [
         -0.0,
-        10.5415,
+        10.5496,
         1.3199
       ],
       "projection": "orthographic",
@@ -57,7 +57,7 @@
         0
       ],
       "camera_location": [
-        -10.5415,
+        -10.5496,
         0.0,
         1.3199
       ],
@@ -72,9 +72,9 @@
         0.45
       ],
       "camera_location": [
-        7.103,
-        -7.103,
-        4.5163
+        7.1085,
+        -7.1085,
+        4.5187
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -87,9 +87,9 @@
         0.45
       ],
       "camera_location": [
-        7.103,
-        7.103,
-        4.5163
+        7.1085,
+        7.1085,
+        4.5187
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -102,9 +102,9 @@
         0.45
       ],
       "camera_location": [
-        -7.103,
-        7.103,
-        4.5163
+        -7.1085,
+        7.1085,
+        4.5187
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -117,9 +117,9 @@
         0.45
       ],
       "camera_location": [
-        -7.103,
-        -7.103,
-        4.5163
+        -7.1085,
+        -7.1085,
+        4.5187
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -134,7 +134,7 @@
       "camera_location": [
         -0.0,
         0.0,
-        11.8614
+        11.8695
       ],
       "projection": "orthographic",
       "framing_checked": true
@@ -148,8 +148,8 @@
       ],
       "camera_location": [
         -0.0,
-        -7.454,
-        8.7739
+        -7.4597,
+        8.7796
       ],
       "projection": "orthographic",
       "framing_checked": true

@@ -1,0 +1,94 @@
+{
+  "asset": "QN03a_PlankBay",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "茶屋正面可拆板門（3 m 開間）",
+  "note": "3.00 m bay, 3.20 m to the wall top。取代正面 3 公尺牆：兩支方柱、帶槽門檻（中段踩凹）、帶槽門楣、門楣上木板壁和頂梁；左端三塊插板在槽裡，五塊拆下的板斜靠在它們的室內側。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom centre of the 3 m bay on the wall centre line (like a QN01 wall segment); -Y the street, +Y the room",
+  "dimensions_m": [
+    2.9999,
+    0.9417,
+    3.2
+  ],
+  "bounds_min_m": [
+    -1.5,
+    -0.15,
+    0.0
+  ],
+  "bounds_max_m": [
+    1.4999,
+    0.7917,
+    3.2
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 26396,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 13198,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 3958,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 26396,
+    "LOD1": 13198,
+    "LOD2": 3958
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN03a_PlankBay"
+  ],
+  "textures": [
+    "QN03a_PlankBay_Albedo.png",
+    "QN03a_PlankBay_MaskURP.png",
+    "QN03a_PlankBay_Normal.png",
+    "QN03a_PlankBay_ORM.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_resolution_px": {
+    "QN03a_PlankBay_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN03a_PlankBay_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN03a_PlankBay_ORM.png": [
+      2048,
+      2048
+    ],
+    "QN03a_PlankBay_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN03a_PlankBay_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN03a_PlankBay.glb",
+  "fbx": "QN03a_PlankBay.fbx",
+  "blend": "QN03a_PlankBay.blend",
+  "reference": "art/references/QN03a/prompt.txt (plankbay-three-view-cand-1.png)"
+}

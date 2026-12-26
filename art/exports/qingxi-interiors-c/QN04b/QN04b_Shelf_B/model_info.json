@@ -1,0 +1,94 @@
+{
+  "asset": "QN04b_Shelf_B",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "陶器層架 B（四層、較深、底層離地高）",
+  "note": "2.00 x 0.52 x 2.00 m。較粗的立柱、較深的厚板，四層（0.25／0.70／1.22／1.93 m），最底下留空放大缸；背面一根長斜撐。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    2.0,
+    0.5605,
+    2.0
+  ],
+  "bounds_min_m": [
+    -1.0,
+    -0.28,
+    0.0
+  ],
+  "bounds_max_m": [
+    1.0,
+    0.2805,
+    2.0
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 14516,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 7258,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 2176,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 14516,
+    "LOD1": 7258,
+    "LOD2": 2176
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN04b_Shelf_B"
+  ],
+  "textures": [
+    "QN04b_Shelf_B_Albedo.png",
+    "QN04b_Shelf_B_MaskURP.png",
+    "QN04b_Shelf_B_Normal.png",
+    "QN04b_Shelf_B_ORM.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_resolution_px": {
+    "QN04b_Shelf_B_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN04b_Shelf_B_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN04b_Shelf_B_ORM.png": [
+      2048,
+      2048
+    ],
+    "QN04b_Shelf_B_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN04b_Shelf_B_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN04b_Shelf_B.glb",
+  "fbx": "QN04b_Shelf_B.fbx",
+  "blend": "QN04b_Shelf_B.blend",
+  "reference": "art/references/QN04b/prompt.txt (shelf-three-view-cand-1.png)"
+}

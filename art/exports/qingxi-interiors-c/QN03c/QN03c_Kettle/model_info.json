@@ -1,0 +1,97 @@
+{
+  "asset": "QN03c_Kettle",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "大銅水壺",
+  "note": "高約 0.32 m（含提樑），鎚打紋銅身、深色氧化斑，下半被灶火燻黑；長嘴、兩個肩耳掛提樑。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    0.3145,
+    0.2052,
+    0.3271
+  ],
+  "bounds_min_m": [
+    -0.1034,
+    -0.1033,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.2111,
+    0.1019,
+    0.3271
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 19748,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 9874,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 2962,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 19748,
+    "LOD1": 9874,
+    "LOD2": 2962
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN03c_Kettle"
+  ],
+  "textures": [
+    "QN03c_Kettle_Albedo.png",
+    "QN03c_Kettle_MaskURP.png",
+    "QN03c_Kettle_Normal.png",
+    "QN03c_Kettle_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN03c_Kettle_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN03c_Kettle_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN03c_Kettle_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN03c_Kettle_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN03c_Kettle.glb",
+  "fbx": "QN03c_Kettle.fbx",
+  "blend": "QN03c_Kettle.blend",
+  "reference": "art/references/QN03c/prompt.txt (teaset-three-view-cand-3.png)",
+  "collision_note": "a small piece on a table or shelf, never in the way",
+  "origin_x_centre_m": 0.0539,
+  "origin_note": "origin on the body axis (bottom centre of the kettle); the spout reaches out to +X"
+}

@@ -1,0 +1,95 @@
+{
+  "asset": "QN03n_Gongfu",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "功夫茶具（舊木茶盤）",
+  "note": "0.60 x 0.35 x 0.13 m。一塊 0.60 × 0.35 m 的厚舊木茶盤，盤面微凹、五道排水淺槽、幾圈茶漬，沒有銅格；後排小紫砂壺、米白開片蓋碗、紫砂公道杯，前排六個小杯（兩個米白、四個紫砂，第四個缺口），右邊一支竹茶則。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom centre of the tea board at z=0 (on a counter or a table top)",
+  "dimensions_m": [
+    0.6,
+    0.352,
+    0.1457
+  ],
+  "bounds_min_m": [
+    -0.3,
+    -0.176,
+    -0.0004
+  ],
+  "bounds_max_m": [
+    0.3,
+    0.176,
+    0.1453
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 74090,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 37044,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 11112,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 74090,
+    "LOD1": 37044,
+    "LOD2": 11112
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN03n_Gongfu"
+  ],
+  "textures": [
+    "QN03n_Gongfu_Albedo.png",
+    "QN03n_Gongfu_MaskURP.png",
+    "QN03n_Gongfu_Normal.png",
+    "QN03n_Gongfu_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN03n_Gongfu_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN03n_Gongfu_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN03n_Gongfu_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN03n_Gongfu_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN03n_Gongfu.glb",
+  "fbx": "QN03n_Gongfu.fbx",
+  "blend": "QN03n_Gongfu.blend",
+  "reference": "art/references/QN03n/prompt.txt (gongfu-three-view-cand-3.png)",
+  "collision_note": "a small piece on a table or shelf, never in the way"
+}

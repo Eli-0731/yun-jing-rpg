@@ -1,28 +1,28 @@
 {
   "asset": "GT01_03_YardGateOld",
-  "version": "v001",
+  "version": "v002",
   "minTier": "standard",
   "detailObjects": [
     "GT01_03_YardGateOld_Detail_Small"
   ],
   "name_zh": "院門（舊）",
   "slot": "A1_QingxiVillage_YardGate",
-  "note": "院門（舊一點）：左扇缺一片門板，正脊上長草，瓦上苔多，兩扇都微開。",
+  "note": "院門（舊一點）：左扇缺一片門板，正脊上長草，瓦上苔多，兩扇都微開。 v002（12-18，照 GT01_01 的 v003／v004）：霧面深灰陶土瓦、瓦溝中線和搭接邊上方的小塊苔墊和落葉，屋脊、脊頭、瓦當用同一種陶土，柱樑沿紋開裂的舊木，右側石墩大小亂石錯縫；石牆維持 0.45 m（R01 接口不變）、不抹石灰。",
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 28806,
+      "triangles": 36348,
       "objects": 4,
       "objects_without_detail": 3,
       "materials": 2
     },
     "LOD1": {
-      "triangles": 14404,
+      "triangles": 18175,
       "objects": 4,
       "objects_without_detail": 3,
       "materials": 2
     },
     "LOD2": {
-      "triangles": 4276,
+      "triangles": 5407,
       "objects": 4,
       "objects_without_detail": 3,
       "materials": 2
@@ -68,17 +68,17 @@
   "origin": "threshold centre at ground level; the lane side faces -Y; the leaves (DoorL / DoorR objects) have their own origins on the hinge lines",
   "dimensions_m": [
     2.9,
-    1.622,
+    1.6306,
     2.6398
   ],
   "bounds_min_m": [
     -1.45,
-    -0.811,
+    -0.8153,
     0.0
   ],
   "bounds_max_m": [
     1.45,
-    0.811,
+    0.8153,
     2.6398
   ],
   "size_limit_m": [
@@ -90,34 +90,34 @@
     "Main": {
       "dims_m": [
         2.9,
-        1.622,
+        1.6306,
         2.5973
       ],
       "min": [
         -1.45,
-        -0.811,
+        -0.8153,
         0.0
       ],
       "max": [
         1.45,
-        0.811,
+        0.8153,
         2.5973
       ]
     },
     "Detail_Small": {
       "dims_m": [
-        2.6955,
-        0.7901,
+        2.7139,
+        0.7982,
         2.6398
       ],
       "min": [
         -1.3472,
-        -0.3934,
+        -0.3972,
         0.0
       ],
       "max": [
-        1.3483,
-        0.3967,
+        1.3667,
+        0.401,
         2.6398
       ]
     },
@@ -158,9 +158,9 @@
   },
   "lods": {
     "Stone": {
-      "LOD0": 13864,
-      "LOD1": 6932,
-      "LOD2": 2078
+      "LOD0": 21412,
+      "LOD1": 10706,
+      "LOD2": 3210
     },
     "Wood": {
       "LOD0": 5058,
@@ -168,9 +168,9 @@
       "LOD2": 760
     },
     "Detail_Small": {
-      "LOD0": 1284,
-      "LOD1": 642,
-      "LOD2": 192
+      "LOD0": 1278,
+      "LOD1": 639,
+      "LOD2": 191
     },
     "DoorL": {
       "LOD0": 3236,
@@ -189,9 +189,9 @@
     }
   },
   "lod_totals": {
-    "LOD0": 28806,
-    "LOD1": 14404,
-    "LOD2": 4276
+    "LOD0": 36348,
+    "LOD1": 18175,
+    "LOD2": 5407
   },
   "lod_rule": "LOD1 about 50%, LOD2 about 15% of LOD0 (detail parts dropped first, then collapse decimate)",
   "materials": [
@@ -226,7 +226,7 @@
         "BaseColor": "VL_RoofTiles_BaseColor.png",
         "Normal": "VL_RoofTiles_Normal.png",
         "MetallicSmoothness": "VL_RoofTiles_MetallicSmoothness.png",
-        "uv": "own (tile cells, shared VL texture)"
+        "uv": "own (tile cells, local dark variant)"
       }
     },
     "normal_maps": "OpenGL +Y",
@@ -321,7 +321,7 @@
     "Socket_Wall_R.001",
     "Socket_Yard.001"
   ],
-  "glb": "GT01_03_YardGateOld_v001.glb",
+  "glb": "GT01_03_YardGateOld_v002.glb",
   "interface": {
     "opening_m": 1.6,
     "wall_end_x_m": 1.45,
@@ -330,19 +330,19 @@
       0.95
     ]
   },
-  "modeling_method": "procedural mesh construction (art/source/a1-creek-stall-gate-c/gt01.py on the village-houses-b kit: vl_roof tile strips on a small two-slope roof, vh_wood timber, cr_parts stones); procedural shaders baked to one 2048 atlas; roof tiles on the shared 1024 VL tile texture (VL_Shared)",
+  "modeling_method": "procedural mesh construction (art/source/a1-creek-stall-gate-c/gt01.py on the village-houses-b kit: vl_roof tile strips on a small two-slope roof, vh_wood timber, cr_parts stones); procedural shaders baked to one 2048 atlas; roof tiles on the local 1024 matte grey clay variant (as GT01_01 v004, pores from ambientCG Bricks058 brick faces)",
   "texel_density_px_per_m": {
     "Main": {
       "visible": {
-        "p10": 254.9,
-        "median": 257.2,
-        "p90": 261.6,
-        "area_m2": 33.4
+        "p10": 223.2,
+        "median": 225.3,
+        "p90": 326.2,
+        "area_m2": 34.5
       },
       "inside_or_covered": {
-        "p10": 44.3,
-        "median": 115.0,
-        "p90": 200.6,
+        "p10": 38.7,
+        "median": 100.5,
+        "p90": 175.4,
         "area_m2": 13.8
       },
       "atlas_px": 2048,
@@ -353,5 +353,5 @@
   "reference": "art/references/GT01/prompt.txt (three-view GT01-cand-2; sizes from the work pack)",
   "unity_import_verified": "see art/previews/a1-creek-stall-gate-c/unity/report.txt",
   "based_on": "concept 6 (left, the yard gate with a small tiled eave) and the GT01 sizes; R01 wall section; materials, tile cells and part builders from art/source/village-houses-b/ (Josh)",
-  "textures_note": "baked atlas: Albedo (sRGB), Normal (OpenGL +Y), ORM (R AO, G roughness, B metallic), MaskURP (R metallic, G AO, A smoothness); roof tiles: shared VL_RoofTiles_* (Josh)"
+  "textures_note": "baked atlas: Albedo (sRGB), Normal (OpenGL +Y), ORM (R AO, G roughness, B metallic), MaskURP (R metallic, G AO, A smoothness); roof tiles: local matte grey clay VL_RoofTiles_* variant (pores from Bricks058), moss cushions in the channels"
 }

@@ -1,0 +1,95 @@
+{
+  "asset": "QN03h_PriceBoard",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "木價目牌（九塊空白木牌）",
+  "note": "1.40 x 0.04 x 0.47 m。一塊 1.4 m 深色木橫板、兩片鐵掛耳；下面九個小鐵鉤掛九塊空白淺色木牌（6 × 28 公分），牌頭一段褪色紅漆、底下紅流蘇，牌面不寫字，掛的角度各差一點。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom of the lowest tassel at z=0, under the board centre; the board back is on +Y (y = 0) against the wall",
+  "dimensions_m": [
+    1.4,
+    0.0502,
+    0.5996
+  ],
+  "bounds_min_m": [
+    -0.7,
+    -0.0453,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.7,
+    0.0049,
+    0.5996
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 9900,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 4950,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1430,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 9900,
+    "LOD1": 4950,
+    "LOD2": 1430
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN03h_PriceBoard"
+  ],
+  "textures": [
+    "QN03h_PriceBoard_Albedo.png",
+    "QN03h_PriceBoard_MaskURP.png",
+    "QN03h_PriceBoard_Normal.png",
+    "QN03h_PriceBoard_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN03h_PriceBoard_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN03h_PriceBoard_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN03h_PriceBoard_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN03h_PriceBoard_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN03h_PriceBoard.glb",
+  "fbx": "QN03h_PriceBoard.fbx",
+  "blend": "QN03h_PriceBoard.blend",
+  "reference": "art/references/QN03h/prompt.txt (priceboard-three-view-cand-1.png)",
+  "collision_note": "a small piece on a table or shelf, never in the way"
+}

@@ -1,0 +1,94 @@
+{
+  "asset": "QN01_Wall_Solid_SootL",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "灶後實牆（較新，燻黑，茶屋 x 2.0）",
+  "note": "Solid wall (newer wear, turned 180) one bay left of SootR (room x 2.0); soot on the inner face: blackest just above the 0.82 m stove top, a column that widens and pales as it rises, pooled under the roof; the three run on across their seams as laid out in QN03a",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom centre of the segment; front -Y; ends cut flat on the grid (1 m segments, 0.5 m half segments)",
+  "dimensions_m": [
+    1.0018,
+    0.4474,
+    3.2003
+  ],
+  "bounds_min_m": [
+    -0.5008,
+    -0.2244,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.501,
+    0.223,
+    3.2003
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 17390,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 8694,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 2608,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 17390,
+    "LOD1": 8694,
+    "LOD2": 2608
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN01_Wall_Solid_SootL"
+  ],
+  "textures": [
+    "QN01_Wall_Solid_SootL_Albedo.png",
+    "QN01_Wall_Solid_SootL_MaskURP.png",
+    "QN01_Wall_Solid_SootL_Normal.png",
+    "QN01_Wall_Solid_SootL_ORM.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_resolution_px": {
+    "QN01_Wall_Solid_SootL_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN01_Wall_Solid_SootL_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN01_Wall_Solid_SootL_ORM.png": [
+      2048,
+      2048
+    ],
+    "QN01_Wall_Solid_SootL_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN01_Wall_Solid_SootL_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN01_Wall_Solid_SootL.glb",
+  "fbx": "QN01_Wall_Solid_SootL.fbx",
+  "blend": "QN01_Wall_Solid_SootL.blend",
+  "reference": "art/references/QN01/prompt.txt (wall-three-view-cand-1.png)"
+}

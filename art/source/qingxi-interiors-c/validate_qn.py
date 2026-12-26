@@ -28,8 +28,13 @@ lod = {i: [o for o in meshes if o.name.endswith(f'_LOD{i}')] for i in range(3)}
 pts = [o.matrix_world @ Vector(c) for o in lod[0] for c in o.bound_box]
 lo = [min(p[i] for p in pts) for i in range(3)]; hi = [max(p[i] for p in pts) for i in range(3)]
 xc = info.get('origin_x_centre_m', 0.0)   # 12-09: a corner piece's origin is on its grid, not the bbox centre (model_info says where)
-check(abs(lo[2]) < 1e-3 and abs((lo[0] + hi[0]) / 2 - xc) < .02, 'origin',
-      f'LOD0 z from {lo[2]:.4f} to {hi[2]:.4f} m, x centre {(lo[0] + hi[0]) / 2:.4f} m (floor at z = 0, x centre {xc} by model_info)')
+fd = info.get('floor_dressing')   # 12-16: a room's loose grit lies on the floor half-buried, so its lowest point is below z = 0
+if fd:
+    check(fd['z_min_m'] <= lo[2] <= 0 and hi[2] <= fd['z_max_m'] and abs((lo[0] + hi[0]) / 2 - xc) < .02, 'origin',
+          f"floor dressing at the room origin: LOD0 z from {lo[2]:.4f} to {hi[2]:.4f} m (allowed {fd['z_min_m']} to {fd['z_max_m']}), x centre {(lo[0] + hi[0]) / 2:.4f} m")
+else:
+    check(abs(lo[2]) < 1e-3 and abs((lo[0] + hi[0]) / 2 - xc) < .02, 'origin',
+          f'LOD0 z from {lo[2]:.4f} to {hi[2]:.4f} m, x centre {(lo[0] + hi[0]) / 2:.4f} m (floor at z = 0, x centre {xc} by model_info)')
 
 
 def tris(objs):

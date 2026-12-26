@@ -9,7 +9,7 @@ using UnityEngine.Rendering;
 
 namespace YunJing.Editor
 {
-    // Unity check of C's 12/07 QN pharmacy pieces (art/exports/qingxi-interiors-c/<QN01|QN02x>/<asset>/, Eli-0731), made from the A1 batch-B check
+    // Unity check of C's 12/07 QN pieces (batch one: the pharmacy; batch two: tea house and pottery shop) (art/exports/qingxi-interiors-c/<QN01|QN02x>/<asset>/, Eli-0731), made from the A1 batch-B check
     // (a1-creek-stall-gate-c/unity/A1CBVerify.cs). It does not change apps/game: run_unity_check.sh copies this file in for one batch run and
     // removes it with the temporary model copies.
     // Per asset: imports the FBX and its baked textures, builds one URP Lit per material slot (slot M_<prefix> -> <prefix>_Albedo / _Normal /
@@ -37,9 +37,22 @@ namespace YunJing.Editor
             // and paper strips, so its two sheets stay 1024 (about 900 px/m on the tags)
             { "QN02f_Shelf_Wood", 2048 }, { "QN02f_Shelf_Hardware", 1024 }, { "QN02g_Plaque_Wood", 1024 }, { "QN02g_Plaque_Hardware", 1024 },
             { "QN02h_TagRod_Wood", 1024 }, { "QN02h_TagRod_Hardware", 1024 },
+            // r4 tea-house dressing: the counter, the tea shelf and the 1.6 m peg rail 2048; the kettles, jars, lantern, blind,
+            // price board, vat, bucket, sieve and gongfu set are smaller than a person (or thin), 1024
+            { "QN03e_TeaShelf", 2048 }, { "QN03l_Counter", 2048 }, { "QN03g_PegRail", 2048 }, { "QN03g_Sieve", 1024 }, { "QN04d_Counter", 2048 },
+            // r5 (12-18): the round tea table 2048 like the square ones; its stool (0.38 m) 1024
+            { "QN03o_RoundTable", 2048 }, { "QN03o_Stool", 1024 },
         };
+        static readonly string[] R4Small = { "QN03f_", "QN03h_", "QN03i_", "QN03j_", "QN03k_", "QN03m_", "QN03n_",
+                                                    "QN04e_", "QN04f_", "QN04g_", "QN04h_", "QN04i_" };
+        // batch two: tables and benches 2048 (1024 blurred the tea rings and knife cuts at table distance), the stove,
+        // shelves, plank front, stair and upper floor 2048; tea things and pottery 1024; the stove's glowing embers have their
+        // own 512 atlas
         static int ExpectedSize(string prefix) =>
-            Expected.TryGetValue(prefix, out var e) ? e : prefix.StartsWith("QN01_Window") ? 1024 : prefix.StartsWith("QN01_") ? 2048 : prefix.StartsWith("QN02d_") ? 1024 : -1;
+            Expected.TryGetValue(prefix, out var e) ? e : prefix.EndsWith("_Embers") ? 512 : prefix.StartsWith("QN01_Window") ? 1024
+            : prefix.StartsWith("QN01_") ? 2048 : prefix.StartsWith("QN02d_") || prefix.StartsWith("QN03c_") || prefix.StartsWith("QN04c_") ? 1024
+            : R4Small.Any(r => prefix.StartsWith(r)) ? 1024
+            : prefix.StartsWith("QN03") || prefix.StartsWith("QN04") ? 2048 : -1;
 
         [Serializable] class Budget { public int triangles, objects, materials; }
         [Serializable] class Budgets { public Budget LOD0, LOD1, LOD2; public Budget[] All => new[] { LOD0, LOD1, LOD2 }; }
@@ -118,6 +131,11 @@ namespace YunJing.Editor
             mat.SetTexture("_BaseMap", Tex(id, p + "_Albedo.png")); mat.SetTexture("_BumpMap", Tex(id, p + "_Normal.png"));
             mat.SetTexture("_MetallicGlossMap", mask); mat.SetTexture("_OcclusionMap", mask); mat.EnableKeyword("_OCCLUSIONMAP");
             mat.SetColor("_BaseColor", Color.white); mat.EnableKeyword("_NORMALMAP"); mat.EnableKeyword("_METALLICSPECGLOSSMAP"); mat.SetFloat("_Smoothness", 1);
+            if (p.EndsWith("_Embers"))   // the stove's fire: its own material, the albedo doubles as the emission map (model_info "emissive")
+            {
+                mat.SetTexture("_EmissionMap", Tex(id, p + "_Albedo.png")); mat.SetColor("_EmissionColor", Color.white * 4f);
+                mat.EnableKeyword("_EMISSION"); mat.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
+            }
             mat.name = p; EditorUtility.SetDirty(mat); Mats[key] = mat; return mat;
         }
 
@@ -150,7 +168,9 @@ namespace YunJing.Editor
             var b = Box(Level(go, 0)); var d = info.dimensions_m;
             Check(Mathf.Abs(b.size.x - d[0]) <= .02f && Mathf.Abs(b.size.z - d[1]) <= .02f && Mathf.Abs(b.size.y - d[2]) <= .02f,
                 $"{id}: imported size {b.size.x:0.000} x {b.size.z:0.000} x {b.size.y:0.000} m matches model_info {d[0]} x {d[1]} x {d[2]} within 2 cm");
-            Check(Mathf.Abs(b.min.y) < .005f, $"{id}: lowest point at y = {b.min.y:0.000} (origin on the floor)");
+            // 12-16: compare with model_info's own lowest point - 0 for every piece except a room's half-buried floor grit
+            var z0 = info.bounds_min_m != null && info.bounds_min_m.Length > 2 ? info.bounds_min_m[2] : 0f;
+            Check(Mathf.Abs(b.min.y - z0) < .005f, $"{id}: lowest point at y = {b.min.y:0.000} (model_info {z0:0.000}; origin on the floor)");
             var lv = info.budget_per_lod.All; var tris = Enumerable.Range(0, 3).Select(i => Tris(Level(go, i))).ToArray();
             Check(Enumerable.Range(0, 3).All(i => Mathf.Abs(tris[i] - lv[i].triangles) <= lv[i].triangles * .01f),
                 $"{id}: triangles LOD0/1/2 = {tris[0]} / {tris[1]} / {tris[2]} ({100f * tris[1] / tris[0]:0}% / {100f * tris[2] / tris[0]:0}%), model_info {lv[0].triangles} / {lv[1].triangles} / {lv[2].triangles}");
@@ -163,6 +183,10 @@ namespace YunJing.Editor
             Check(mats.All(m => Src(m.GetTexture("_BaseMap")) == ExpectedSize(m.name)),
                 $"{id}: baked atlases {string.Join(", ", mats.Select(m => $"{m.name} {Src(m.GetTexture("_BaseMap"))}"))} (2048 for pieces larger than a person, 1024 for the rest)");
             var col = go.GetComponentsInChildren<MeshCollider>(true).FirstOrDefault();
+            var glow = mats.Where(m => m.name.EndsWith("_Embers")).ToArray();
+            if (glow.Length > 0)
+                Check(glow.All(m => m.IsKeywordEnabled("_EMISSION") && m.GetTexture("_EmissionMap") != null),
+                    $"{id}: separate emissive material {string.Join(", ", glow.Select(m => m.name))} with its emission map");
             if (!info.collision)   // hung herbs and the roof frame: model_info says they never block the way
                 Check(col == null, $"{id}: no collision, as model_info says (never in the way)");
             else

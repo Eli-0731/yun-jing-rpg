@@ -8,6 +8,9 @@ from random import Random
 import math
 import sys
 import bpy
+import os as _qos, sys as _qsys
+_qsys.path.insert(0, _qos.path.dirname(_qos.path.abspath(__file__)))
+import qn_gpu   # 12-15：Cycles 用顯示卡
 from mathutils import Vector
 
 HERE = Path(__file__).resolve().parent
@@ -560,6 +563,7 @@ def build_qn02b_full(save_blend=True):
     # =========================================================================
     if save_blend:
         scene.render.engine = 'CYCLES'
+        qn_gpu.use_gpu(scene)
         scene.cycles.samples = 64
         scene.cycles.use_denoising = True
         scene.view_settings.view_transform = 'AgX'

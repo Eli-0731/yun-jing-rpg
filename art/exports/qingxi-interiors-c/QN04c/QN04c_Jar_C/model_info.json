@@ -1,0 +1,94 @@
+{
+  "asset": "QN04c_Jar_C",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "甕 C（灰青釉）",
+  "note": "高約 0.43 m，灰青釉開片明顯，帶蓋。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    0.3292,
+    0.3311,
+    0.433
+  ],
+  "bounds_min_m": [
+    -0.1654,
+    -0.1647,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.1638,
+    0.1664,
+    0.433
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 31840,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 15920,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 4776,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 31840,
+    "LOD1": 15920,
+    "LOD2": 4776
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN04c_Jar_C"
+  ],
+  "textures": [
+    "QN04c_Jar_C_Albedo.png",
+    "QN04c_Jar_C_MaskURP.png",
+    "QN04c_Jar_C_Normal.png",
+    "QN04c_Jar_C_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN04c_Jar_C_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN04c_Jar_C_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN04c_Jar_C_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN04c_Jar_C_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN04c_Jar_C_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN04c_Jar_C.glb",
+  "fbx": "QN04c_Jar_C.fbx",
+  "blend": "QN04c_Jar_C.blend",
+  "reference": "art/references/QN04c/prompt.txt (pottery-three-view-cand-4.png)"
+}

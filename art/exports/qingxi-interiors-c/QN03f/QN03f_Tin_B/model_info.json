@@ -1,0 +1,95 @@
+{
+  "asset": "QN03f_Tin_B",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "錫茶葉罐 B（較細高）",
+  "note": "0.11 x 0.11 x 0.22 m。比 A 細高，一處深一點的凹痕。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    0.104,
+    0.1042,
+    0.2172
+  ],
+  "bounds_min_m": [
+    -0.0521,
+    -0.0523,
+    -0.0001
+  ],
+  "bounds_max_m": [
+    0.0519,
+    0.0519,
+    0.2171
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 7168,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 3584,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1074,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 7168,
+    "LOD1": 3584,
+    "LOD2": 1074
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN03f_Tin_B"
+  ],
+  "textures": [
+    "QN03f_Tin_B_Albedo.png",
+    "QN03f_Tin_B_MaskURP.png",
+    "QN03f_Tin_B_Normal.png",
+    "QN03f_Tin_B_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN03f_Tin_B_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN03f_Tin_B_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN03f_Tin_B_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN03f_Tin_B_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN03f_Tin_B.glb",
+  "fbx": "QN03f_Tin_B.fbx",
+  "blend": "QN03f_Tin_B.blend",
+  "reference": "art/references/QN03f/prompt.txt (canisters-three-view-cand-1.png)",
+  "collision_note": "a small piece on a table or shelf, never in the way"
+}

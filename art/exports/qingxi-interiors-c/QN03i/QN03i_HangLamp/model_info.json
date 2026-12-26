@@ -1,0 +1,95 @@
+{
+  "asset": "QN03i_HangLamp",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "方紙燈籠（油紙、竹木框、錫油盞）",
+  "note": "0.34 x 0.34 x 1.36 m。四根木角柱、上下兩圈竹條用麻繩綁；四面泛黃油紙有皺、兩處破角、幾塊補丁；木頂蓋燻黑、鐵環；0.8 m 麻繩打一個結接鐵 S 鉤；底下兩根交叉竹條托著錫油盞和燈芯。白天不點，不做發光。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom centre of the lantern at z=0; the S-hook on top (z = 1.36 m) goes on a beam nail",
+  "dimensions_m": [
+    0.344,
+    0.344,
+    1.3589
+  ],
+  "bounds_min_m": [
+    -0.172,
+    -0.172,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.172,
+    0.172,
+    1.3589
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 7048,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 3524,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1051,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 7048,
+    "LOD1": 3524,
+    "LOD2": 1051
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN03i_HangLamp"
+  ],
+  "textures": [
+    "QN03i_HangLamp_Albedo.png",
+    "QN03i_HangLamp_MaskURP.png",
+    "QN03i_HangLamp_Normal.png",
+    "QN03i_HangLamp_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN03i_HangLamp_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN03i_HangLamp_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN03i_HangLamp_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN03i_HangLamp_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN03i_HangLamp.glb",
+  "fbx": "QN03i_HangLamp.fbx",
+  "blend": "QN03i_HangLamp.blend",
+  "reference": "art/references/QN03i/prompt.txt (hanglamp-three-view-cand-2.png)",
+  "collision_note": "a small piece on a table or shelf, never in the way"
+}

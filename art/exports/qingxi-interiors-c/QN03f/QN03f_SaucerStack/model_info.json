@@ -1,0 +1,95 @@
+{
+  "asset": "QN03f_SaucerStack",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "小碟疊（七只）",
+  "note": "0.13 x 0.13 x 0.07 m。七只淺碟疊起來，米白和青釉相間。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    0.1283,
+    0.1275,
+    0.0635
+  ],
+  "bounds_min_m": [
+    -0.0641,
+    -0.0639,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.0642,
+    0.0636,
+    0.0635
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 36960,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 18480,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 5544,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 36960,
+    "LOD1": 18480,
+    "LOD2": 5544
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN03f_SaucerStack"
+  ],
+  "textures": [
+    "QN03f_SaucerStack_Albedo.png",
+    "QN03f_SaucerStack_MaskURP.png",
+    "QN03f_SaucerStack_Normal.png",
+    "QN03f_SaucerStack_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN03f_SaucerStack_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN03f_SaucerStack_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN03f_SaucerStack_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN03f_SaucerStack_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN03f_SaucerStack.glb",
+  "fbx": "QN03f_SaucerStack.fbx",
+  "blend": "QN03f_SaucerStack.blend",
+  "reference": "art/references/QN03f/prompt.txt (canisters-three-view-cand-1.png)",
+  "collision_note": "a small piece on a table or shelf, never in the way"
+}

@@ -3,7 +3,6 @@ Blender 4.5 LTS 正式生產腳本：對齊 art/references/QN02e/sickbed-three-v
 原點於整組底部中心 z=0、正面朝 -Y。
 
 用法：
-  $env:CUDA_VISIBLE_DEVICES = "-1"
   blender -b --factory-startup -P art/source/qingxi-interiors-c/build_qn02e.py -- --round v1
 """
 from pathlib import Path
@@ -13,6 +12,9 @@ import sys
 import json
 import random
 import bpy
+import os as _qos, sys as _qsys
+_qsys.path.insert(0, _qos.path.dirname(_qos.path.abspath(__file__)))
+import qn_gpu   # 12-15：Cycles 用顯示卡
 import bmesh
 import numpy as np
 from mathutils import Vector, Matrix, Euler, noise
@@ -927,6 +929,7 @@ bed_dims = [round(max(p[i] for p in bed_pts) - min(p[i] for p in bed_pts), 4) fo
 print('CHECK QN02e:', json.dumps(dict(total_dims=dims, min=bmin, max=bmax, bed_dims=bed_dims), ensure_ascii=False))
 
 scene.render.engine = 'CYCLES'
+qn_gpu.use_gpu(scene)
 scene.cycles.samples = 64
 scene.cycles.use_denoising = True
 scene.view_settings.view_transform = 'AgX'

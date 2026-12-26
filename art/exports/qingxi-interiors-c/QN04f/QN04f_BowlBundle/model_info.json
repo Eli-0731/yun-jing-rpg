@@ -1,0 +1,97 @@
+{
+  "asset": "QN04f_BowlBundle",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "QN04f_BowlBundle_Detail_Parts_LOD0"
+  ],
+  "name_zh": "草繩十字捆的一疊碗",
+  "note": "0.16 x 0.16 x 0.16 m。八只米白釉飯碗疊在一起，兩道草繩十字從碗底繞上來在頂上打結，碗沿之間塞稻草；整捆賣。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    0.1767,
+    0.1783,
+    0.2334
+  ],
+  "bounds_min_m": [
+    -0.0881,
+    -0.0891,
+    0.0008
+  ],
+  "bounds_max_m": [
+    0.0886,
+    0.0892,
+    0.2342
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 61128,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 30564,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 9168,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 61128,
+    "LOD1": 30564,
+    "LOD2": 9168
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN04f_BowlBundle"
+  ],
+  "textures": [
+    "QN04f_BowlBundle_Albedo.png",
+    "QN04f_BowlBundle_MaskURP.png",
+    "QN04f_BowlBundle_Normal.png",
+    "QN04f_BowlBundle_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN04f_BowlBundle_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN04f_BowlBundle_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN04f_BowlBundle_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN04f_BowlBundle_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN04f_BowlBundle.glb",
+  "fbx": "QN04f_BowlBundle.fbx",
+  "blend": "QN04f_BowlBundle.blend",
+  "reference": "art/references/QN04f/prompt.txt (strawjars-three-view-cand-1.png)",
+  "collision_note": "a small piece on a table or shelf, never in the way"
+}

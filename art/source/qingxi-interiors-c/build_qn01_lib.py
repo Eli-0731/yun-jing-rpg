@@ -392,7 +392,47 @@ def flagstone_mat(name, dust_sides=()):
     return m
 
 
-def get_material_suite(wear='old', suffix=''):
+STOVE_X, STOVE_TOP, FACE_Y, INNER_X = 3.10, 0.82, 2.65, 4.15   # the tea house (QN03a): the stove under the back wall, right
+
+
+def _stove_soot(N, L, pos, c, plume):
+    """Soot from a stove standing against the wall, on the plaster's inner face (r5, 12-18, the tea house).
+    plume = (a, b, cx, d, e, cy): this piece's place in the room, room_x = a*x + b*y + cx, room_y = d*x + e*y + cy, so the
+    stain runs on across the seams between pieces (it is worked out in room coordinates, noise included).
+    Where it comes from decides its shape: blackest just above the stove top (nearest the fire), a column that widens
+    and pales as it rises, ragged tongues where the smoke licked up, and a second band where it pooled under the roof;
+    only on faces inside the room."""
+    a, b, cx, d, e, cy = plume
+    sep = N.new('ShaderNodeSeparateXYZ'); L.new(pos, sep.inputs[0])
+    x, y, z = sep.outputs[0], sep.outputs[1], sep.outputs[2]
+    wx = ct.mth(N, L, 'ADD', ct.mth(N, L, 'ADD', ct.mth(N, L, 'MULTIPLY', x, a), ct.mth(N, L, 'MULTIPLY', y, b)), cx)
+    wy = ct.mth(N, L, 'ADD', ct.mth(N, L, 'ADD', ct.mth(N, L, 'MULTIPLY', x, d), ct.mth(N, L, 'MULTIPLY', y, e)), cy)
+    wp = N.new('ShaderNodeCombineXYZ'); L.new(wx, wp.inputs[0]); L.new(wy, wp.inputs[1]); L.new(z, wp.inputs[2])
+    h = ct.mth(N, L, 'MULTIPLY', ct.mth(N, L, 'SUBTRACT', z, STOVE_TOP), 1.0 / (3.2 - STOVE_TOP), clamp=True)
+    w = ct.mth(N, L, 'ADD', 1.00, ct.mth(N, L, 'MULTIPLY', h, 0.60))                       # half width 1.0 -> 1.6 m
+    # distance from the stove's column along the wall; round the corner onto the side wall it counts the run away from
+    # the back wall too, so the stain is gone before that wall's next (ordinary) piece
+    off = ct.mth(N, L, 'MULTIPLY', ct.mth(N, L, 'MAXIMUM', ct.mth(N, L, 'SUBTRACT', FACE_Y, wy), 0.0), 1.6)
+    dx = ct.mth(N, L, 'ADD', ct.mth(N, L, 'ABSOLUTE', ct.mth(N, L, 'SUBTRACT', wx, STOVE_X)), off)
+    tongue = ct.nz(N, L, 2.2, 5, 0.6, (3.0, 3.0, 0.45), wp.outputs[0])                       # licks stretched upward
+    dxj = ct.mth(N, L, 'SUBTRACT', dx, ct.mth(N, L, 'MULTIPLY', ct.mth(N, L, 'SUBTRACT', tongue, 0.5), 0.75))
+    lat = ct.mth(N, L, 'SUBTRACT', 1.0, ct.mask(N, L, ct.mth(N, L, 'DIVIDE', dxj, w), -0.15, 1.05))   # fades from the middle out, no flat top
+    rise = ct.mask(N, L, z, STOVE_TOP - 0.02, STOVE_TOP + 0.16)
+    near = ct.mth(N, L, 'SUBTRACT', 1.0, ct.mth(N, L, 'MULTIPLY', h, 0.35))                   # paler as it rises
+    lat = ct.mth(N, L, 'MULTIPLY', lat, ct.mth(N, L, 'SUBTRACT', 1.0, ct.mask(N, L, dx, 1.30, 1.56)))   # gone by the next piece's seam
+    col = ct.mth(N, L, 'MULTIPLY', ct.mth(N, L, 'MULTIPLY', lat, rise), near)
+    pool = ct.mth(N, L, 'MULTIPLY', ct.mask(N, L, z, 2.45, 3.12),
+                  ct.mth(N, L, 'SUBTRACT', 1.0, ct.mask(N, L, ct.mth(N, L, 'ADD', dx, ct.mth(N, L, 'MULTIPLY', tongue, 0.15)), 1.05, 1.50)))
+    tot = ct.mth(N, L, 'MAXIMUM', col, ct.mth(N, L, 'MULTIPLY', pool, 0.62))
+    inside = ct.mth(N, L, 'MULTIPLY', ct.mth(N, L, 'SUBTRACT', 1.0, ct.mask(N, L, wy, FACE_Y + 0.03, FACE_Y + 0.05)),
+                    ct.mth(N, L, 'SUBTRACT', 1.0, ct.mask(N, L, wx, INNER_X + 0.01, INNER_X + 0.03)))
+    grain = ct.nz(N, L, 14.0, 4, 0.6, None, wp.outputs[0])                                    # soot sits unevenly on lime
+    tot = ct.mth(N, L, 'MULTIPLY', ct.mth(N, L, 'MULTIPLY', tot, inside), ct.mth(N, L, 'ADD', 0.62, ct.mth(N, L, 'MULTIPLY', grain, 0.55)))
+    tot = ct.mth(N, L, 'MULTIPLY', tot, 1.20, clamp=True)
+    return ct.mix(N, L, tot, c, ct.mix(N, L, 1.0, c, (0.10, 0.085, 0.07), 'MULTIPLY'))
+
+
+def get_material_suite(wear='old', suffix='', plume=None):
     """建立並快取一套完整材質（白灰泥、亂石牆腳、內砌石心、舊木 XYZ、青石板、夯土、瓦底、熟鐵、花崗石礎）。"""
     tag = f'{wear}{suffix}'
     suite = {}
@@ -475,6 +515,8 @@ def get_material_suite(wear='old', suffix=''):
         c = ct.mix(N, L, ct.mth(N, L, 'MULTIPLY', damp, 0.72 if old else 0.32), c, (0.24, 0.225, 0.19))
         rain = ct.mth(N, L, 'MULTIPLY', ct.mask(N, L, ct.nz(N, L, 1.0, 5, 0.6, (9.0, 9.0, 0.5), pos), 0.56, 0.74), ct.mask(N, L, gz, 1.9, 3.1))
         c = ct.mix(N, L, ct.mth(N, L, 'MULTIPLY', rain, 0.6 if old else 0.25), c, (0.30, 0.28, 0.24))
+        if plume is not None:
+            c = _stove_soot(N, L, pos, c, plume)
         pt = N.new('ShaderNodeNewGeometry').outputs['Pointiness']
         c = ct.mix(N, L, 0.8, c, ct.ramp(N, L, pt, [(0.45, (0.62, 0.58, 0.52)), (0.50, (1, 1, 1)), (0.57, (1.12, 1.10, 1.06))]), 'MULTIPLY')
         L.new(c, B.inputs['Base Color'])
@@ -597,37 +639,28 @@ def get_material_suite(wear='old', suffix=''):
         m_earth = bpy.data.materials.new(f'QN_PackedEarth_{tag}')
         N, L, B = ct.nodes(m_earth)
         pos = N.new('ShaderNodeNewGeometry').outputs['Position']
-        # 三尺度泥土：大塊乾濕深淺 + 中塊踏實斑 + 細砂礫
-        c = ct.ramp(N, L, ct.nz(N, L, 1.4, 7, 0.65, None, pos), [
-            (0.32, (0.115, 0.092, 0.068)),
-            (0.55, (0.185, 0.152, 0.114)),
-            (0.78, (0.255, 0.215, 0.165)),
-        ])
-        c = ct.mix(N, L, 0.85, c, ct.ramp(N, L, ct.nz(N, L, 9.0, 8, 0.72, None, pos), [
-            (0.34, (0.68, 0.65, 0.60)),
-            (0.52, (1.0, 1.0, 1.0)),
-            (0.72, (1.28, 1.24, 1.18)),
-        ]), 'MULTIPLY')
-        grit = ct._grains(N, L, pos, 140.0, -0.22, 0.22)
-        grit_v = ct.mth(N, L, 'ADD', grit, 1.0)
-        cb = N.new('ShaderNodeCombineXYZ')
-        for q in range(3):
-            L.new(grit_v, cb.inputs[q])
-        c = ct.mix(N, L, 0.85, c, cb.outputs[0], 'MULTIPLY')
-        # 細微乾裂紋
-        crk = ct.mask(N, L, ct.mth(N, L, 'ABSOLUTE', ct.mth(N, L, 'SUBTRACT', ct.nz(N, L, 7.5, 5, 0.6, None, pos), 0.5)), 0.0, 0.022)
-        crk_inv = ct.mth(N, L, 'SUBTRACT', 1.0, crk)
-        c = ct.mix(N, L, ct.mth(N, L, 'MULTIPLY', crk_inv, 0.55), c, (0.045, 0.036, 0.026))
-        L.new(c, B.inputs['Base Color'])
-        rm = N.new('ShaderNodeMapRange')
-        rm.inputs['To Min'].default_value = 0.72
-        rm.inputs['To Max'].default_value = 0.96
-        L.new(ct.nz(N, L, 2.2, 5, 0.6, None, pos), rm.inputs['Value'])
-        L.new(rm.outputs[0], B.inputs['Roughness'])
-        h = ct.mth(N, L, 'SUBTRACT',
-                   ct.mth(N, L, 'ADD', ct.nz(N, L, 18.0, 8, 0.72, None, pos), ct.mth(N, L, 'MULTIPLY', grit_v, 0.15)),
-                   ct.mth(N, L, 'MULTIPLY', crk_inv, 0.35))
-        L.new(ct.bump(N, L, h, 0.75, 0.010), B.inputs['Normal'])
+        # Ground103 stays continuous at the 2 m module boundary. Fade only
+        # non-periodic marks into the scan, never the underlying earth colour.
+        axes = N.new('ShaderNodeSeparateXYZ')
+        L.new(pos, axes.inputs[0])
+        reach = ct.mth(N, L, 'MAXIMUM', *[ct.mth(N,L,'ABSOLUTE',axes.outputs[k]) for k in ('X','Y')])
+        inner = ct.mth(N,L,'SUBTRACT',1.,ct.mask(N,L,reach,.80,.998))
+        uv = box_vec(N,L,2.)
+        photo = photo_lum(N,L,'Ground103',uv,.57,lo=.49,hi=1.55)
+        grain = photo_map(N,L,'Ground103','Displacement',uv)
+        c = ct.mix(N,L,1.,(.095,.063,.039),photo,'MULTIPLY')
+        pressed = ct.nz(N,L,1.65,5,.58,None,pos)
+        fine = ct.nz(N,L,12.,6,.64,None,pos)
+        var = ct.ramp(N,L,pressed,[(.29,(.66,.601,.55)),(.52,(1.,1.,1.)),(.73,(1.25,1.18,1.13))])
+        c = ct.mix(N,L,inner,c,var,'MULTIPLY')
+        c = ct.mix(N,L,inner,c,ct.ramp(N,L,fine,[(.30,(.71,.63,.53)),(.68,(1.24,1.21,1.18))]),'MULTIPLY')
+        sand = ct._grains(N,L,pos,160.,-.135,.135)
+        c = ct.mix(N,L,inner,c,ct.mth(N,L,'ADD',sand,1.),'MULTIPLY')
+        L.new(c,B.inputs['Base Color'])
+        polished = ct.mth(N,L,'MULTIPLY',inner,ct.mask(N,L,pressed,.53,.69))
+        L.new(ct.mth(N,L,'SUBTRACT',.89,ct.mth(N,L,'MULTIPLY',polished,.20)),B.inputs['Roughness'])
+        h = ct.mth(N,L,'ADD',grain,ct.mth(N,L,'MULTIPLY',inner,ct.mth(N,L,'ADD',fine,sand)))
+        L.new(ct.bump(N,L,h,.53,.004),B.inputs['Normal'])
     suite['earth'] = m_earth
 
     # 2.8 小青瓦底面（從室內仰望：深青灰至褐灰窯變、每片色差、窯塵顆粒、無室內青苔）
@@ -1145,7 +1178,7 @@ def build_floor_packed_earth(prefix, width=2.0, depth=2.0, slab_h=0.15, z_top=0.
             # 邊界保持平齊以便拼接，中段微凹踏實與有機起伏
             edge_fade = min(1.0, min(abs(x + width * 0.5), abs(width * 0.5 - x),
                                      abs(y + depth * 0.5), abs(depth * 0.5 - y)) / 0.25)
-            z = z_top + edge_fade * (0.0055 * ct.fb(Vector((x, y, 0.0)) + sd, 1.8, 3)
+            z = z_top + edge_fade**2 * (0.0055 * ct.fb(Vector((x, y, 0.0)) + sd, 1.8, 3)
                                      + 0.0020 * noise.noise(Vector((x * 9.0, y * 9.0, seed))))
             row.append(bm.verts.new((x, y, z)))
         top_grid.append(row)
@@ -1174,23 +1207,38 @@ def build_floor_packed_earth(prefix, width=2.0, depth=2.0, slab_h=0.15, z_top=0.
 
     o_earth = make_mesh_obj(bm, f'{prefix}_EarthSlab', suite['earth'], smooth=True, col=col)
 
+    # Smooth the tread only. Averaging side normals into it lights every seam.
+    for polygon in o_earth.data.polygons:
+        polygon.use_smooth = polygon.normal.z > .95
+
     # 嵌入泥地的細小碎石顆粒（Detail_Pebbles，半埋入土不浮空）
     bm_peb = bmesh.new()
     tv_peb = []
-    n_peb = max(12, int(width * depth * 7))
-    for _ in range(n_peb):
-        px = rr.uniform(-width * 0.44, width * 0.44)
-        py = rr.uniform(-depth * 0.44, depth * 0.44)
-        rx = rr.uniform(0.012, 0.032)
-        ry = rr.uniform(0.010, 0.026)
-        rz = rr.uniform(0.008, 0.016)
+    # r3 (12-16, QN03/QN04 review): 28 same-size pebbles spread evenly read as sprinkled sesame. The module only
+    # keeps one or two small mixed clusters and a lone stone; the grit that collects at wall feet, inside the
+    # door and round table legs is laid per room by qn_grit.py, where the room's walls and furniture are known.
+    picks = []
+    for _c in range(rr.choice((1, 2))):
+        cx, cy = rr.uniform(-width * 0.38, width * 0.38), rr.uniform(-depth * 0.38, depth * 0.38)
+        for _k in range(rr.randint(4, 8)):
+            a, d = rr.uniform(0, math.tau), abs(rr.gauss(0, 0.06))
+            picks.append((cx + d * math.cos(a), cy + d * math.sin(a), rr.choice((0.003, 0.004, 0.005, 0.007, 0.010))))
+    picks.append((rr.uniform(-width * 0.4, width * 0.4), rr.uniform(-depth * 0.4, depth * 0.4), rr.uniform(0.016, 0.026)))
+    def surf_z(x, y):   # the same relief as the tread above, so a 3 mm grain neither floats nor vanishes
+        edge_fade = min(1.0, min(abs(x + width * 0.5), abs(width * 0.5 - x), abs(y + depth * 0.5), abs(depth * 0.5 - y)) / 0.25)
+        return z_top + edge_fade**2 * (0.0055 * ct.fb(Vector((x, y, 0.0)) + sd, 1.8, 3) + 0.0020 * noise.noise(Vector((x * 9.0, y * 9.0, seed))))
+    for px, py, r0 in picks:
+        rx = r0 * rr.uniform(0.9, 1.25)
+        ry = r0 * rr.uniform(0.75, 1.0)
+        rz = r0 * rr.uniform(0.5, 0.7)
         res = bmesh.ops.create_icosphere(bm_peb, subdivisions=1, radius=1.0)
         k = rr.random()
         ang = rr.uniform(0, math.tau)
         ca, sa = math.cos(ang), math.sin(ang)
+        zs = surf_z(px, py)
         for v in res['verts']:
             lx, ly, lz = v.co.x * rx, v.co.y * ry, v.co.z * rz
-            v.co = Vector((px + lx * ca - ly * sa, py + lx * sa + ly * ca, z_top - rz * 0.25 + lz))
+            v.co = Vector((px + lx * ca - ly * sa, py + lx * sa + ly * ca, zs - rz * 0.25 + lz))
             tv_peb.append(k)
     o_peb = make_mesh_obj(bm_peb, f'Detail_{prefix}_Pebbles', suite['rubble'], smooth=True, col=col, tv_vals=tv_peb)
     return [o_earth, o_peb]

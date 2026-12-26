@@ -7,6 +7,9 @@ import json
 import math
 import sys
 import bpy
+import os as _qos, sys as _qsys
+_qsys.path.insert(0, _qos.path.dirname(_qos.path.abspath(__file__)))
+import qn_gpu   # 12-15：Cycles 用顯示卡
 from mathutils import Vector
 
 args = sys.argv[sys.argv.index('--') + 1:]
@@ -70,22 +73,9 @@ def render_lod_compare(glb_file):
 
     sc = bpy.context.scene
     sc.render.engine = 'CYCLES'
+    qn_gpu.use_gpu(sc)
     sc.cycles.samples = 64
     sc.cycles.use_denoising = True
-    try:
-        pr = bpy.context.preferences.addons['cycles'].preferences
-        for t in ('OPTIX', 'CUDA', 'HIP', 'METAL'):
-            try:
-                pr.compute_device_type = t
-                break
-            except TypeError:
-                pass
-        pr.get_devices()
-        for d in pr.devices:
-            d.use = True
-        sc.cycles.device = 'GPU'
-    except Exception:
-        pass
     sc.view_settings.view_transform = 'AgX'
 
     # 白天統一光線（同 render_item.py）

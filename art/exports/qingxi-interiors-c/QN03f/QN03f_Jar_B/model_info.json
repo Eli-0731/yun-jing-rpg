@@ -1,0 +1,95 @@
+{
+  "asset": "QN03f_Jar_B",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "褐釉茶葉罐 B（較矮胖）",
+  "note": "0.21 x 0.21 x 0.31 m。比 A 矮胖、肩較寬，垂流拉得更長、顏色較深；蓋鈕高一點。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    0.2091,
+    0.2084,
+    0.312
+  ],
+  "bounds_min_m": [
+    -0.1052,
+    -0.1045,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.1039,
+    0.1039,
+    0.312
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 23360,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 11680,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 3504,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 23360,
+    "LOD1": 11680,
+    "LOD2": 3504
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN03f_Jar_B"
+  ],
+  "textures": [
+    "QN03f_Jar_B_Albedo.png",
+    "QN03f_Jar_B_MaskURP.png",
+    "QN03f_Jar_B_Normal.png",
+    "QN03f_Jar_B_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN03f_Jar_B_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN03f_Jar_B_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN03f_Jar_B_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN03f_Jar_B_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN03f_Jar_B.glb",
+  "fbx": "QN03f_Jar_B.fbx",
+  "blend": "QN03f_Jar_B.blend",
+  "reference": "art/references/QN03f/prompt.txt (canisters-three-view-cand-1.png)",
+  "collision_note": "a small piece on a table or shelf, never in the way"
+}

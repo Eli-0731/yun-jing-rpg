@@ -1,0 +1,97 @@
+{
+  "asset": "QN03m_Kettle_Copper",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "錘紋銅燒水壺（高身直嘴）",
+  "note": "0.30 x 0.21 x 0.41 m。直身微收的錘紋銅壺，身上三處撞凹；直的錐形壺嘴從腰部斜上；鐵提樑掛在兩個肩耳上；下半截燻黑往上漸淡，蓋子和肩部是暗紅銅色。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    0.3029,
+    0.2072,
+    0.4127
+  ],
+  "bounds_min_m": [
+    -0.1983,
+    -0.1043,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.1046,
+    0.1029,
+    0.4127
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 22372,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 11186,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 3354,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 22372,
+    "LOD1": 11186,
+    "LOD2": 3354
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN03m_Kettle_Copper"
+  ],
+  "textures": [
+    "QN03m_Kettle_Copper_Albedo.png",
+    "QN03m_Kettle_Copper_MaskURP.png",
+    "QN03m_Kettle_Copper_Normal.png",
+    "QN03m_Kettle_Copper_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN03m_Kettle_Copper_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN03m_Kettle_Copper_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN03m_Kettle_Copper_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN03m_Kettle_Copper_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN03m_Kettle_Copper.glb",
+  "fbx": "QN03m_Kettle_Copper.fbx",
+  "blend": "QN03m_Kettle_Copper.blend",
+  "reference": "art/references/QN03m/prompt.txt (kettles-three-view-cand-2.png)",
+  "collision_note": "a small piece on a table or shelf, never in the way",
+  "origin_x_centre_m": -0.0469,
+  "origin_note": "origin on the body axis (bottom centre of the kettle); the spout reaches out to -X"
+}

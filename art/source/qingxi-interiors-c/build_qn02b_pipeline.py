@@ -13,6 +13,9 @@ import os
 import sys
 import numpy as np
 import bpy
+import os as _qos, sys as _qsys
+_qsys.path.insert(0, _qos.path.dirname(_qos.path.abspath(__file__)))
+import qn_gpu   # 12-15：Cycles 用顯示卡
 import bmesh
 from mathutils import Vector, Matrix
 
@@ -34,24 +37,11 @@ def _tri_count(obj):
 def _setup_cycles_bake(samples=16):
     sc = bpy.context.scene
     sc.render.engine = 'CYCLES'
+    qn_gpu.use_gpu(sc)
     sc.cycles.samples = samples
     sc.cycles.use_denoising = False
     sc.cycles.max_bounces = 2
     sc.cycles.diffuse_bounces = 1
-    try:
-        pr = bpy.context.preferences.addons['cycles'].preferences
-        for t in ('OPTIX', 'CUDA', 'HIP', 'METAL'):
-            try:
-                pr.compute_device_type = t
-                break
-            except TypeError:
-                pass
-        pr.get_devices()
-        for d in pr.devices:
-            d.use = True
-        sc.cycles.device = 'GPU'
-    except Exception as e:
-        print('[Bake] fallback CPU:', e)
 
 
 def _pack_shared_bake_uv(objs, uv_name='BakeUV', island_margin=0.0045, angle_deg=54.0, downweight_hidden=False):

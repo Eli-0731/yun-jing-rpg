@@ -1,0 +1,99 @@
+{
+  "asset": "QN04a_FloorGrit",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "陶器店地面砂土（牆腳、門口、架腳、缸底）",
+  "note": "QN04a_PotteryShop 地面上的散砂土，照這間房的牆、門、家具和走道放：牆腳一條往外變薄的砂土帶（牆角多），門口內側一片帶進來的砂土（兩邊多、正中被踩開），桌凳腳和架腳邊小堆，走道上幾乎沒有。顆粒多半 3–7 mm，約三分之一 6–16 mm 小石、幾顆 16–32 mm 卵石；每粒都落在地面模組的實際起伏上、半埋。各區顆粒數 {1: 1564, 2: 566, 3: 946, 4: 0, 0: 324}。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "the QN04a_PotteryShop room origin (floor centre, z = 0 on the floor surface); place at 0, 0, 0 with no turn",
+  "dimensions_m": [
+    7.3472,
+    5.3347,
+    0.0497
+  ],
+  "bounds_min_m": [
+    -3.6739,
+    -2.6651,
+    -0.0337
+  ],
+  "bounds_max_m": [
+    3.6733,
+    2.6696,
+    0.016
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 50348,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 25172,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 7540,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 50348,
+    "LOD1": 25172,
+    "LOD2": 7540
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN04a_FloorGrit"
+  ],
+  "textures": [
+    "QN04a_FloorGrit_Albedo.png",
+    "QN04a_FloorGrit_MaskURP.png",
+    "QN04a_FloorGrit_Normal.png",
+    "QN04a_FloorGrit_ORM.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_resolution_px": {
+    "QN04a_FloorGrit_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN04a_FloorGrit_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN04a_FloorGrit_ORM.png": [
+      2048,
+      2048
+    ],
+    "QN04a_FloorGrit_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN04a_FloorGrit.glb",
+  "fbx": "QN04a_FloorGrit.fbx",
+  "blend": "QN04a_FloorGrit.blend",
+  "reference": "procedural from QN04a_PotteryShop_Layout.json (loose grit, not an object: no three-view)",
+  "floor_dressing": {
+    "note": "loose grit lying on the room floor: grains are sunk a third to half into the earth and the dust film runs out under it, so the lowest point is a few cm below z = 0 by design",
+    "z_min_m": -0.04,
+    "z_max_m": 0.06
+  }
+}

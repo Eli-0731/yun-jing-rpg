@@ -1,0 +1,94 @@
+{
+  "asset": "QN03l_Counter",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "青磚櫃檯",
+  "note": "1.80 x 0.60 x 0.95 m。正面和兩端青磚砌、外抹灰泥，上半段灰泥還在、下半段剝落露磚，腳邊潮黑；三塊厚木板檯面，前緣被手磨亮、有幾圈茶漬；站人那一側（+Y）是木板襯裡、一層隔板和右上一個抽屜。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    1.85,
+    0.6474,
+    0.9509
+  ],
+  "bounds_min_m": [
+    -0.925,
+    -0.3244,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.925,
+    0.323,
+    0.9509
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 45888,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 22944,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 6882,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 45888,
+    "LOD1": 22944,
+    "LOD2": 6882
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN03l_Counter"
+  ],
+  "textures": [
+    "QN03l_Counter_Albedo.png",
+    "QN03l_Counter_MaskURP.png",
+    "QN03l_Counter_Normal.png",
+    "QN03l_Counter_ORM.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_resolution_px": {
+    "QN03l_Counter_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN03l_Counter_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN03l_Counter_ORM.png": [
+      2048,
+      2048
+    ],
+    "QN03l_Counter_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN03l_Counter_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN03l_Counter.glb",
+  "fbx": "QN03l_Counter.fbx",
+  "blend": "QN03l_Counter.blend",
+  "reference": "art/references/QN03l/prompt.txt (counter-three-view-cand-2.png)"
+}

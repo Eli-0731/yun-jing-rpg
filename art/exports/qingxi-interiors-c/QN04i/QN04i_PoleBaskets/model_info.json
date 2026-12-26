@@ -1,0 +1,97 @@
+{
+  "asset": "QN04i_PoleBaskets",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "扁擔和兩只竹筐",
+  "note": "1.22 x 0.52 x 1.55 m。兩只淺竹筐放在地上，筐裡墊稻草、放三只碗，三條繩收成一個結倒在碗上；竹扁擔靠在後面牆上。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    1.3583,
+    0.557,
+    1.5992
+  ],
+  "bounds_min_m": [
+    -0.6149,
+    -0.5548,
+    -0.0005
+  ],
+  "bounds_max_m": [
+    0.7434,
+    0.0022,
+    1.5987
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 49456,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 24728,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 7418,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 49456,
+    "LOD1": 24728,
+    "LOD2": 7418
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN04i_PoleBaskets"
+  ],
+  "textures": [
+    "QN04i_PoleBaskets_Albedo.png",
+    "QN04i_PoleBaskets_MaskURP.png",
+    "QN04i_PoleBaskets_Normal.png",
+    "QN04i_PoleBaskets_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN04i_PoleBaskets_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN04i_PoleBaskets_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN04i_PoleBaskets_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN04i_PoleBaskets_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN04i_PoleBaskets.glb",
+  "fbx": "QN04i_PoleBaskets.fbx",
+  "blend": "QN04i_PoleBaskets.blend",
+  "reference": "art/references/QN04i/prompt.txt (polebaskets-three-view-cand-1.png)",
+  "collision_note": "a small piece on a table or shelf, never in the way",
+  "origin_x_centre_m": 0.0642,
+  "origin_note": "origin on the floor between the baskets; the pole leans on the wall behind (y = 0)"
+}

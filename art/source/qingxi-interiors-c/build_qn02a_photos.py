@@ -13,6 +13,9 @@ import json
 import math
 import sys
 import bpy
+import os as _qos, sys as _qsys
+_qsys.path.insert(0, _qos.path.dirname(_qos.path.abspath(__file__)))
+import qn_gpu   # 12-15：Cycles 用顯示卡
 from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -20,7 +23,7 @@ PREV = ROOT / 'art/previews/qingxi-interiors-c/QN02a'
 lay = json.loads((Path(bpy.data.filepath).parent / 'QN02a_Pharmacy_Layout.json').read_text(encoding='utf-8'))
 sc = bpy.context.scene
 sc.render.engine = 'CYCLES'
-sc.cycles.device = 'CPU'
+qn_gpu.use_gpu(sc)
 sc.cycles.samples = 48
 sc.cycles.use_denoising = True
 sc.view_settings.view_transform = 'AgX'

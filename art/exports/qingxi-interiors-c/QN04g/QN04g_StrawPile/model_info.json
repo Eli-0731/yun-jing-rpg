@@ -1,0 +1,99 @@
+{
+  "asset": "QN04g_StrawPile",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "QN04g_StrawPile_Detail_Parts_LOD0"
+  ],
+  "name_zh": "墊貨的稻草堆",
+  "note": "0.75 x 0.65 x 0.21 m。地上一堆乾稻草：底下一個邊緣不規則的稻草矮丘，上面四百多根稻稈一根根落下來亂搭，每根硬硬地架在草堆或先落下的稈上，互相交疊、不穿過。包陶器用。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
+  "dimensions_m": [
+    0.8246,
+    0.8173,
+    0.2628
+  ],
+  "bounds_min_m": [
+    -0.3763,
+    -0.4231,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.4483,
+    0.3942,
+    0.2628
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 57912,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 28956,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 8660,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 57912,
+    "LOD1": 28956,
+    "LOD2": 8660
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN04g_StrawPile"
+  ],
+  "textures": [
+    "QN04g_StrawPile_Albedo.png",
+    "QN04g_StrawPile_MaskURP.png",
+    "QN04g_StrawPile_Normal.png",
+    "QN04g_StrawPile_ORM.png"
+  ],
+  "texture_size_px": 1024,
+  "texture_resolution_px": {
+    "QN04g_StrawPile_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN04g_StrawPile_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN04g_StrawPile_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN04g_StrawPile_MaskURP.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN04g_StrawPile.glb",
+  "fbx": "QN04g_StrawPile.fbx",
+  "blend": "QN04g_StrawPile.blend",
+  "reference": "art/references/QN04g/prompt.txt (straw-three-view-cand-1.png)",
+  "collision_note": "a small piece on a table or shelf, never in the way",
+  "origin_x_centre_m": 0.036,
+  "origin_note": "origin under the mound's middle; its edge is uneven, so x is not the bounds centre"
+}
