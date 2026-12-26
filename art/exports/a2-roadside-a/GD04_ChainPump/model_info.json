@@ -1,0 +1,151 @@
+{
+  "name_zh": "龍骨水車（腳踏翻車：石台、踩踏架、四組踏板、大小鏈輪、木槽與刮板鏈）",
+  "package": "docs/execution/2026-12-21/A-96h-john.md",
+  "slot": "A2_RoadOutsideVillage",
+  "materials": [
+    "Wood",
+    "Stone",
+    "Lash",
+    "Head",
+    "Tail",
+    "Treadle"
+  ],
+  "texture_files": [
+    "GD04_ChainPump_HeadSprocket_Albedo.png",
+    "GD04_ChainPump_HeadSprocket_MaskURP.png",
+    "GD04_ChainPump_HeadSprocket_Normal.png",
+    "GD04_ChainPump_HeadSprocket_ORM.png",
+    "GD04_ChainPump_Rope_Albedo.png",
+    "GD04_ChainPump_Rope_MaskURP.png",
+    "GD04_ChainPump_Rope_Normal.png",
+    "GD04_ChainPump_Rope_ORM.png",
+    "GD04_ChainPump_Stone_Albedo.png",
+    "GD04_ChainPump_Stone_MaskURP.png",
+    "GD04_ChainPump_Stone_Normal.png",
+    "GD04_ChainPump_Stone_ORM.png",
+    "GD04_ChainPump_TailSprocket_Albedo.png",
+    "GD04_ChainPump_TailSprocket_MaskURP.png",
+    "GD04_ChainPump_TailSprocket_Normal.png",
+    "GD04_ChainPump_TailSprocket_ORM.png",
+    "GD04_ChainPump_TreadleAxle_Albedo.png",
+    "GD04_ChainPump_TreadleAxle_MaskURP.png",
+    "GD04_ChainPump_TreadleAxle_Normal.png",
+    "GD04_ChainPump_TreadleAxle_ORM.png",
+    "GD04_ChainPump_Water_Albedo.png",
+    "GD04_ChainPump_Water_MaskURP.png",
+    "GD04_ChainPump_Water_Normal.png",
+    "GD04_ChainPump_Water_ORM.png",
+    "GD04_ChainPump_Wood_Albedo.png",
+    "GD04_ChainPump_Wood_MaskURP.png",
+    "GD04_ChainPump_Wood_Normal.png",
+    "GD04_ChainPump_Wood_ORM.png"
+  ],
+  "size_m": [
+    6.82,
+    1.57,
+    2.38
+  ],
+  "trough_angle_deg": 11.6,
+  "z0": "canal bed; the canal water (scene, not in this asset) should sit near z 0.3 round the tail sprocket; the frame stands on a 0.6 m stone platform",
+  "front": "-Y",
+  "rotation": {
+    "axis": "Y (Blender) for all three",
+    "head_and_treadle_turn_together": true,
+    "tail_turns_at": 1.43,
+    "chain": "static mesh (links + paddles); scroll or leave still"
+  },
+  "links": 72,
+  "greybox": false,
+  "movable": [
+    {
+      "object": "GD04_ChainPump_HeadSprocket",
+      "lods": [
+        "GD04_ChainPump_HeadSprocket",
+        "GD04_ChainPump_HeadSprocket_LOD1",
+        "GD04_ChainPump_HeadSprocket_LOD2"
+      ],
+      "pivot_blender_m": [
+        0.0,
+        0.0,
+        1.5
+      ],
+      "triangles_LOD0": 2376,
+      "materials": 1
+    },
+    {
+      "object": "GD04_ChainPump_TreadleAxle",
+      "lods": [
+        "GD04_ChainPump_TreadleAxle",
+        "GD04_ChainPump_TreadleAxle_LOD1",
+        "GD04_ChainPump_TreadleAxle_LOD2"
+      ],
+      "pivot_blender_m": [
+        0.0,
+        0.0,
+        1.5
+      ],
+      "triangles_LOD0": 692,
+      "materials": 1
+    },
+    {
+      "object": "GD04_ChainPump_TailSprocket",
+      "lods": [
+        "GD04_ChainPump_TailSprocket",
+        "GD04_ChainPump_TailSprocket_LOD1",
+        "GD04_ChainPump_TailSprocket_LOD2"
+      ],
+      "pivot_blender_m": [
+        -5.45,
+        0.0,
+        0.32
+      ],
+      "triangles_LOD0": 600,
+      "materials": 1
+    }
+  ],
+  "asset": "GD04_ChainPump",
+  "version": "v001",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 25743,
+      "materials": 3
+    },
+    "LOD1": {
+      "triangles": 12870,
+      "materials": 3
+    },
+    "LOD2": {
+      "triangles": 3717,
+      "materials": 3
+    }
+  },
+  "detailObjects": [
+    "GD04_ChainPump_HeadSprocket",
+    "GD04_ChainPump_HeadSprocket_LOD1",
+    "GD04_ChainPump_HeadSprocket_LOD2",
+    "GD04_ChainPump_TreadleAxle",
+    "GD04_ChainPump_TreadleAxle_LOD1",
+    "GD04_ChainPump_TreadleAxle_LOD2",
+    "GD04_ChainPump_TailSprocket",
+    "GD04_ChainPump_TailSprocket_LOD1",
+    "GD04_ChainPump_TailSprocket_LOD2"
+  ],
+  "detail_triangles": 5961,
+  "collision": {
+    "objects": [
+      "GD04_ChainPump_Collision_Platform",
+      "GD04_ChainPump_Collision_Trough"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 24
+  },
+  "sockets": [
+    "GD04_ChainPump_Socket_Tread0",
+    "GD04_ChainPump_Socket_Tread1",
+    "GD04_ChainPump_Socket_Spout"
+  ],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness",
+  "size_note": "measured from the exported glb (LOD0, all parts)"
+}

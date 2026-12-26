@@ -1,0 +1,66 @@
+{
+  "name_zh": "土地祠供品（褪色紅布、石香爐燒剩的香、三顆橘子、兩個小酒杯）",
+  "package": "docs/execution/2026-12-21/A-96h-john.md",
+  "slot": "A2_RoadOutsideVillage",
+  "materials": [
+    "Cloth",
+    "Stone",
+    "Pottery",
+    "Fruit"
+  ],
+  "texture_files": [
+    "GD36_Offerings_Cloth_Albedo.png",
+    "GD36_Offerings_Cloth_MaskURP.png",
+    "GD36_Offerings_Cloth_Normal.png",
+    "GD36_Offerings_Cloth_ORM.png",
+    "GD36_Offerings_Fruit_Albedo.png",
+    "GD36_Offerings_Fruit_MaskURP.png",
+    "GD36_Offerings_Fruit_Normal.png",
+    "GD36_Offerings_Fruit_ORM.png",
+    "GD36_Offerings_Pottery_Albedo.png",
+    "GD36_Offerings_Pottery_MaskURP.png",
+    "GD36_Offerings_Pottery_Normal.png",
+    "GD36_Offerings_Pottery_ORM.png",
+    "GD36_Offerings_Stone_Albedo.png",
+    "GD36_Offerings_Stone_MaskURP.png",
+    "GD36_Offerings_Stone_Normal.png",
+    "GD36_Offerings_Stone_ORM.png"
+  ],
+  "size_m": [
+    0.76,
+    0.24,
+    0.27
+  ],
+  "front": "-Y",
+  "place": "on the ground in front of FS01 (the shrine is not part of this set)",
+  "asset": "GD36_Offerings",
+  "version": "v001",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 12242,
+      "materials": 4
+    },
+    "LOD1": {
+      "triangles": 6120,
+      "materials": 4
+    },
+    "LOD2": {
+      "triangles": 1830,
+      "materials": 4
+    }
+  },
+  "collision": {
+    "objects": [
+      "GD36_Offerings_Collision_Censer",
+      "GD36_Offerings_Collision_Dish"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 24
+  },
+  "sockets": [
+    "GD36_Offerings_Socket_IncenseSmoke"
+  ],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}

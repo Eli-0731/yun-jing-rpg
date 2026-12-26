@@ -1,0 +1,54 @@
+{
+  "name_zh": "里程石 b 舊、往後傾、苔從頂上往下長",
+  "package": "docs/execution/2026-12-21/A-96h-john.md",
+  "slot": "A2_RoadOutsideVillage",
+  "materials": [
+    "Stone",
+    "Soil"
+  ],
+  "texture_files": [
+    "GD01_Milestone_B_Soil_Albedo.png",
+    "GD01_Milestone_B_Soil_MaskURP.png",
+    "GD01_Milestone_B_Soil_Normal.png",
+    "GD01_Milestone_B_Soil_ORM.png",
+    "GD01_Milestone_B_Stone_Albedo.png",
+    "GD01_Milestone_B_Stone_MaskURP.png",
+    "GD01_Milestone_B_Stone_Normal.png",
+    "GD01_Milestone_B_Stone_ORM.png"
+  ],
+  "size_m": [
+    0.42,
+    0.2,
+    1.0
+  ],
+  "buried_m": 0.22,
+  "front": "-Y (frame face, to the road)",
+  "variant": "old, leaning back",
+  "asset": "GD01_Milestone_B",
+  "version": "v001",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 15500,
+      "materials": 2
+    },
+    "LOD1": {
+      "triangles": 7750,
+      "materials": 2
+    },
+    "LOD2": {
+      "triangles": 2325,
+      "materials": 2
+    }
+  },
+  "collision": {
+    "objects": [
+      "GD01_Milestone_B_Collision_Stone"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 12
+  },
+  "sockets": [],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}
