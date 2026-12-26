@@ -1,0 +1,2 @@
+# hero.sh：主角放進 A2、拍照
+P="D:/chengtian/1-進行中/player-trial"; G="D:/chengtian/1-進行中/unity63-main/apps/game"; cp "$P/B_F.cs.txt" "$G/Assets/YunJing/Editor/HeroineTrialBuilder.cs"; cd "$G"; L="D:/chengtian/4-素材與快取/a2-plan/unity/hero.log"; "/c/Program Files/Unity/Hub/Editor/6000.3.28f1/Editor/Unity.exe" -batchmode -projectPath "$G" -executeMethod YunJing.Editor.HeroineTrialBuilder.A2Trial -quit -logFile "$L"; echo HERO $?; grep -a "error CS\|Exception\|HERO_A2\|A2B" "$L" | sort -u | cut -c1-220 | head -12

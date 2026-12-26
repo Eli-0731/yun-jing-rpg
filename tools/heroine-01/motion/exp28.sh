@@ -1,0 +1,1 @@
+D="D:/chengtian/1-進行中/player-trial/tripo_export_v1"; cd "/d/chengtian/4-素材與快取/a1-scene"; python bl.py "$D/ex28.log" -b --factory-startup -P "$D/export_fbx_v28.py" -- "$D/heroine01_anim_v28m.blend" ${1:-both} >/dev/null; grep -a "EXPORTED\|Error" "$D/ex28.log" | cut -c1-120; ls -la "$D/unity_v28/"*.fbx | awk '{print $5,$9}'

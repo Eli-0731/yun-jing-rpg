@@ -23,6 +23,20 @@ Shader "YunJing/A1Lit"
         _TriRow1 ("Unity world -> object row 1", Vector) = (0, 0, 1, 0)
         _TriRow2 ("Unity world -> object row 2", Vector) = (0, 1, 0, 0)
         [Toggle(_TILE)] _Tile ("Tiled bark on own UV (V6 arch)", Float) = 0
+        _ZOffF ("Depth offset factor (trial overlays)", Float) = 0
+        _ZOffU ("Depth offset units (trial overlays)", Float) = 0
+        [Toggle(_SCAN)] _Scan ("Box-projected scan (stone, planks, cap tile)", Float) = 0
+        _ScanScale ("Scan scale (1/m)", Float) = .625
+        _ScanTile ("Scan is roof tile", Float) = 0
+        _ObjSpace ("Use object space instead of mesh UVs", Float) = 0
+        _RockK ("Rock kind (1 plain, 2 bank) + moss*4", Float) = 0
+        _VMul ("Multiply by vertex tint (original-texture objects)", Float) = 0
+        _RockHi ("Rock light colour (linear)", Vector) = (.24,.2,.15,1)
+        [Toggle(_EARTH)] _Earth ("Procedural ground / dirt road", Float) = 0
+        [Toggle(_FIBRE)] _Fibre ("Procedural wood grain / thatch", Float) = 0
+        [Toggle(_ROOF)] _Roof ("Procedural roof tile (Blender QX_OldTile recipe)", Float) = 0
+        [Toggle(_WALL)] _Wall ("Procedural plaster wall (Blender H*_Plaster recipe)", Float) = 0
+        [Toggle(_PAVE)] _Pave ("Procedural paving (Blender PZ_Flag2 recipe)", Float) = 0
         _AOStr ("Baked AO strength", Range(0, 1)) = 1
         _VegAO ("Vertex alpha = sky visibility (crown)", Float) = 0
         _GroundSat ("Up-facing surface saturation", Float) = 1
@@ -51,10 +65,13 @@ Shader "YunJing/A1Lit"
         {
             Name "ForwardLit"
             Tags { "LightMode" = "UniversalForward" }
+            Offset [_ZOffF], [_ZOffU]
             HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
             #pragma multi_compile_instancing
+            #pragma multi_compile_local _ _A1BUF
+            #pragma multi_compile_local_fragment _ _CAMFADE
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile_fragment _ _SHADOWS_SOFT
             #pragma multi_compile_fragment _ _SCREEN_SPACE_OCCLUSION
@@ -64,10 +81,21 @@ Shader "YunJing/A1Lit"
             #pragma shader_feature_local _TRI
             #pragma shader_feature_local _TILE
             #pragma shader_feature_local _SCATTER
+            #pragma shader_feature_local _PAVE
+            #pragma shader_feature_local _WALL
+            #pragma shader_feature_local _ROOF
+            #pragma shader_feature_local _SCAN
+            #pragma shader_feature_local _FIBRE
+            #pragma shader_feature_local _EARTH
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "A1Inst.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "A1Pave.hlsl"
+            #include "A1Wall.hlsl"
+            #include "A1Roof.hlsl"
+            #include "A1Scan.hlsl"
             CBUFFER_START(UnityPerMaterial)
-                half4 _Tint; half _Wrap; half _Smooth; half _BumpScale; float4 _MainTex_ST; float4 _TriScale; half _TriBlend; float4 _BarkMean; half _BarkLift; float4 _TriRow0; float4 _TriRow1; float4 _TriRow2; float _Dbg; half _AOStr; half _Wet; half _Grade; half _GExp; half _GCon; half _GSat; half _GWarm; half _Cutoff; half _GAgx; half _VegAO; half _AOGain; float4 _GTint; half _HAO; half _HAOTop; half _HAOMin; half _AmbMul; half _Trans; half _GroundSat;
+                half4 _Tint; half _Wrap; half _Smooth; half _BumpScale; float4 _MainTex_ST; float4 _TriScale; half _TriBlend; float4 _BarkMean; half _BarkLift; float4 _TriRow0; float4 _TriRow1; float4 _TriRow2; float _Dbg; half _AOStr; half _Wet; half _Grade; half _GExp; half _GCon; half _GSat; half _GWarm; half _Cutoff; half _GAgx; half _VegAO; half _AOGain; float4 _GTint; half _HAO; half _HAOTop; half _HAOMin; half _AmbMul; half _Trans; half _GroundSat; float _ScanScale; half _ScanTile; half _ObjSpace; half _RockK; float4 _RockHi; half _VMul;
             CBUFFER_END
             TEXTURE2D(_MainTex); SAMPLER(sampler_MainTex);
             TEXTURE2D(_BumpMap); SAMPLER(sampler_BumpMap);
@@ -75,7 +103,7 @@ Shader "YunJing/A1Lit"
             #if defined(_SCATTER) && defined(UNITY_INSTANCING_ENABLED)
             UNITY_INSTANCING_BUFFER_START(A1Inst) UNITY_DEFINE_INSTANCED_PROP(float4, _InstTint) UNITY_INSTANCING_BUFFER_END(A1Inst)   // 12/20 地上撒的東西：每一個的顏色深淺
             #endif
-            struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; float4 tangentOS : TANGENT; float2 uv : TEXCOORD0; float2 uv1 : TEXCOORD1; float2 uv2 : TEXCOORD2; float4 colour : COLOR; UNITY_VERTEX_INPUT_INSTANCE_ID };
+            struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; float4 tangentOS : TANGENT; float2 uv : TEXCOORD0; float2 uv1 : TEXCOORD1; float2 uv2 : TEXCOORD2; float4 root : TEXCOORD3; float4 colour : COLOR; UNITY_VERTEX_INPUT_INSTANCE_ID };
             struct Varyings
             {
                 float4 positionCS : SV_POSITION;
@@ -88,22 +116,38 @@ Shader "YunJing/A1Lit"
                 float2 uv1 : TEXCOORD6;
                 float2 uv2 : TEXCOORD7;
                 float hOS : TEXCOORD8;
+                #if defined(_A1BUF)
+                float4 oP : TEXCOORD9;   // 物件座標 + 鏡像
+                #endif
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
-            Varyings vert(Attributes v)
+            Varyings vert(Attributes v
+                #if defined(_A1BUF)
+                , uint a1id : SV_InstanceID
+                #endif
+                )
             {
-                Varyings o;
+                Varyings o = (Varyings)0;
                 UNITY_SETUP_INSTANCE_ID(v); UNITY_TRANSFER_INSTANCE_ID(v, o);
-                o.positionWS = TransformObjectToWorld(v.positionOS.xyz);
-                o.positionCS = TransformWorldToHClip(o.positionWS);
-                o.normalWS = TransformObjectToWorldNormal(v.normalOS);
                 o.colour = v.colour;
+                #if defined(_A1BUF)
+                A1Setup(a1id); o.positionWS = A1Bury(A1ToWorld(v.positionOS.xyz), v.root); o.normalWS = A1NormalToWorld(v.normalOS);
+                o.colour.rgb *= a1i.tint.rgb; o.oP = float4(v.positionOS.xyz, a1i.tint.w);
+                #else
+                o.positionWS = TransformObjectToWorld(v.positionOS.xyz);
+                o.normalWS = TransformObjectToWorldNormal(v.normalOS);
+                #endif
+                o.positionCS = TransformWorldToHClip(o.positionWS);
                 #if defined(_SCATTER) && defined(UNITY_INSTANCING_ENABLED)
                 o.colour.rgb *= UNITY_ACCESS_INSTANCED_PROP(A1Inst, _InstTint).rgb;
                 #endif
                 o.uv = v.uv; o.uv1 = v.uv1; o.uv2 = v.uv2; o.hOS = v.positionOS.y;
+                #if defined(_A1BUF)
+                o.tangentWS = float4(A1DirToWorld(v.tangentOS.xyz), v.tangentOS.w * a1i.tint.w);
+                #else
                 o.tangentWS = float4(TransformObjectToWorldDir(v.tangentOS.xyz), v.tangentOS.w * GetOddNegativeScale());
+                #endif
                 o.fogCoord = ComputeFogFactor(o.positionCS.z);
                 return o;
             }
@@ -130,6 +174,15 @@ Shader "YunJing/A1Lit"
                 // 11/28 v5：減面版有退化三角形 → 法線長度 0 → normalize 出 NaN（V1 神木遠景整團黑）→ 安全版
                 float3 nWS = i.normalWS; nWS = dot(nWS, nWS) > 1e-12 ? nWS * rsqrt(dot(nWS, nWS)) : float3(0, 1, 0);
                 UNITY_SETUP_INSTANCE_ID(i);
+                #if defined(_CAMFADE) && defined(_A1BUF)
+                A1CamFade(i.positionCS);
+                #endif
+                #if defined(_A1BUF)
+                if (i.oP.w < 0) front = !front;
+                #define A1_OBJPOS i.oP.xyz
+                #else
+                #define A1_OBJPOS TransformWorldToObject(i.positionWS)
+                #endif
                 half ao = 1, rough = 1;
                 #if defined(_TRI) || defined(_TILE)
                     // 神木：跟 Blender 一樣用物件座標做盒投影（同一張掃描樹皮、同樣比例）。
@@ -186,10 +239,41 @@ Shader "YunJing/A1Lit"
                     nb = normalize(lerp(nObj, nb, barkAmt));
                     float3 n = normalize(mul(nb, R3)) * (front ? 1 : -1);
                   #endif
+                #elif defined(_SCAN)
+                    half3 albedo; float3 n;
+                    A1ScanSurface(_ObjSpace > .5 ? A1_OBJPOS.xzy : float3(i.uv.x, i.uv.y, i.uv1.x), _ObjSpace > .5 ? 0 : i.uv1.y, _ObjSpace > .5 ? half3(.9036, .9036, .9036) : i.colour.rgb, float3(i.positionWS.x, i.positionWS.z, i.positionWS.y), nWS * (front ? 1 : -1), i.positionWS, _ScanScale, _BumpScale, _ScanTile > .5, TEXTURE2D_ARGS(_MainTex, sampler_MainTex), TEXTURE2D_ARGS(_BumpMap, sampler_BumpMap), albedo, n);
+                    albedo *= _Tint.rgb; rough = .88;
+                #elif defined(_EARTH)
+                    half3 albedo; float3 n;
+                    A1EarthSurface(float3(i.positionWS.x, i.positionWS.z, i.positionWS.y), i.uv1.y, i.colour.rgb, nWS * (front ? 1 : -1), i.positionWS, TEXTURE2D_ARGS(_MainTex, sampler_MainTex), albedo, n);
+                    albedo *= _Tint.rgb; rough = .95;
+                #elif defined(_FIBRE)
+                    half3 albedo; float3 n;
+                    A1FibreSurface(float3(i.uv.x, i.uv.y, i.uv1.x), i.uv1.y, i.colour.rgb, nWS * (front ? 1 : -1), i.positionWS, albedo, n);
+                    albedo *= _Tint.rgb; rough = .85;
+                #elif defined(_ROOF)
+                    // 12/22 屋瓦：Blender 配方即時算；瓦片座標 UV0.xy + UV1.x，每片隨機值 UV1.y
+                    half3 albedo; float3 n;
+                    A1RoofSurface(float3(i.uv.x, i.uv.y, i.uv1.x), i.uv1.y, float3(i.positionWS.x, i.positionWS.z, i.positionWS.y), nWS, i.positionWS, albedo, n, rough);
+                    albedo *= _Tint.rgb; n *= (front ? 1 : -1);
+                #elif defined(_WALL)
+                    // 12/22 白牆：Blender 配方即時算，物件座標存在 UV0.xy + UV1.x
+                    half3 albedo; A1WallSurface(float3(i.uv.x, i.uv.y, i.uv1.x), TEXTURE2D_ARGS(_MainTex, sampler_MainTex), albedo);
+                    albedo *= _Tint.rgb; float3 n = nWS * (front ? 1 : -1); rough = .9;
+                #elif defined(_PAVE)
+                    // 12/22 石板路：Blender 配方即時算；Unity 世界 (x, y, z) → Blender (x, z, y)
+                    half3 albedo; float3 n;
+                    half3 pvc = sc_tint(i.colour.rgb);
+                    float3 Wb = float3(i.positionWS.x, i.positionWS.z, i.positionWS.y);
+                    if (_ObjSpace > .5) { float3 os = A1_OBJPOS; A1RockSurface(os.xzy, Wb, nWS * (front ? 1 : -1), i.positionWS, _RockHi.rgb, _RockK, albedo, n); n *= (front ? 1 : -1); }
+                    else if (i.uv1.y > .5) { A1RockSurface(float3(i.uv.x, i.uv.y, i.uv1.x), Wb, nWS * (front ? 1 : -1), i.positionWS, pvc, i.uv1.y, albedo, n); n *= (front ? 1 : -1); }
+                    else A1PaveSurface(Wb, nWS, nWS.y, pvc.r, pvc.g, albedo, n);
+                    albedo *= _Tint.rgb; n *= (front ? 1 : -1); rough = .88;
                 #elif defined(_HERO)
                     // 主角物件：Blender 烘的底色貼圖（sRGB 匯入，取樣已是線性）＋切線空間法線
                     half4 albAO = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, i.uv);
                     half3 albedo = albAO.rgb * _Tint.rgb; ao = albAO.a;
+                    if (_VMul > .5) albedo *= sc_tint(i.colour.rgb);   // 12/23 衣服染色、葉片深淺存在頂點色
                     #if defined(_CUT)
                         clip(albAO.a - _Cutoff); ao = 1;
                     #endif   // alpha = Blender 烘的 AO（舊圖沒有 alpha → 1）
@@ -227,6 +311,9 @@ Shader "YunJing/A1Lit"
                     ssD = aof.directAmbientOcclusion; ssI = aof.indirectAmbientOcclusion;
                 #endif
                 half3 lit = albedo * (sun.color * ndl * sun.shadowAttenuation * lerp(1, ao, .5) * ssD + SampleSH(n) * ao * ssI * _AmbMul) + sun.color * spec * sun.shadowAttenuation * ssD;
+                #if defined(_ROOF)
+                    lit += sun.color * (.05 * ndl * sun.shadowAttenuation * ssD);   // 12/23 受光瓦面反天光（Blender 遠屋瓦 126，原本只有 75）
+                #endif
                 // 12/21 葉子透光：太陽從葉子背後照 → 光穿過葉片變黃綠發亮（Blender 的葉子有透光，Unity 原本沒有）
                 if (_Trans > 0)
                 {
@@ -261,6 +348,7 @@ Shader "YunJing/A1Lit"
                     if (_GAgx > .5) col = A1AgX(col);    // 12/20：跟 Blender 一樣用 AgX 收亮部（白牆不再整片爆白，髒污看得到）
                     else col = col / (1 + max(0, col - .8) * .5);   // 亮部柔和收（避免天空、水面直接爆白）
                 }
+                { float dn = frac(52.9829189 * frac(dot(i.positionCS.xy + frac(_Time.y * 3.7) * 47, float2(.06711056, .00583715)))); col *= 1 + (dn - .5) * .036; }   // 12/26 遠山在霧裡一格一格：畫面緩衝區精度不夠，加一點雜訊打散
                 return half4(col, 1);
             }
             ENDHLSL
@@ -275,21 +363,31 @@ Shader "YunJing/A1Lit"
             #pragma vertex vert
             #pragma fragment frag
             #pragma multi_compile_instancing
+            #pragma multi_compile_local _ _A1BUF
             #pragma shader_feature_local _CUT
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "A1Inst.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Shadows.hlsl"
             float3 _LightDirection;
             struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; float2 uv : TEXCOORD0; UNITY_VERTEX_INPUT_INSTANCE_ID };
             struct Varyings { float4 positionCS : SV_POSITION; float2 uv : TEXCOORD0; };
             TEXTURE2D(_MainTex); SAMPLER(sampler_MainTex);
             CBUFFER_START(UnityPerMaterial)
-                half4 _Tint; half _Wrap; half _Smooth; half _BumpScale; float4 _MainTex_ST; float4 _TriScale; half _TriBlend; float4 _BarkMean; half _BarkLift; float4 _TriRow0; float4 _TriRow1; float4 _TriRow2; float _Dbg; half _AOStr; half _Wet; half _Grade; half _GExp; half _GCon; half _GSat; half _GWarm; half _Cutoff; half _GAgx; half _VegAO; half _AOGain; float4 _GTint; half _HAO; half _HAOTop; half _HAOMin; half _AmbMul; half _Trans; half _GroundSat;
+                half4 _Tint; half _Wrap; half _Smooth; half _BumpScale; float4 _MainTex_ST; float4 _TriScale; half _TriBlend; float4 _BarkMean; half _BarkLift; float4 _TriRow0; float4 _TriRow1; float4 _TriRow2; float _Dbg; half _AOStr; half _Wet; half _Grade; half _GExp; half _GCon; half _GSat; half _GWarm; half _Cutoff; half _GAgx; half _VegAO; half _AOGain; float4 _GTint; half _HAO; half _HAOTop; half _HAOMin; half _AmbMul; half _Trans; half _GroundSat; float _ScanScale; half _ScanTile; half _ObjSpace; half _RockK; float4 _RockHi; half _VMul;
             CBUFFER_END
-            Varyings vert(Attributes v)
+            Varyings vert(Attributes v
+                #if defined(_A1BUF)
+                , uint a1id : SV_InstanceID
+                #endif
+                )
             {
                 Varyings o; UNITY_SETUP_INSTANCE_ID(v); o.uv = v.uv;
+                #if defined(_A1BUF)
+                A1Setup(a1id); float3 ws = A1ToWorld(v.positionOS.xyz), n = A1NormalToWorld(v.normalOS);
+                #else
                 float3 ws = TransformObjectToWorld(v.positionOS.xyz);
                 float3 n = TransformObjectToWorldNormal(v.normalOS);
+                #endif
                 o.positionCS = TransformWorldToHClip(ApplyShadowBias(ws, n, _LightDirection));
                 #if UNITY_REVERSED_Z
                     o.positionCS.z = min(o.positionCS.z, UNITY_NEAR_CLIP_VALUE);
@@ -312,22 +410,42 @@ Shader "YunJing/A1Lit"
         {
             Name "DepthOnly"
             Tags { "LightMode" = "DepthOnly" }
+            Offset [_ZOffF], [_ZOffU]
             ZWrite On ColorMask R Cull Off
             HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
             #pragma multi_compile_instancing
+            #pragma multi_compile_local _ _A1BUF
+            #pragma multi_compile_local_fragment _ _CAMFADE
             #pragma shader_feature_local _CUT
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
-            struct Attributes { float4 positionOS : POSITION; float2 uv : TEXCOORD0; UNITY_VERTEX_INPUT_INSTANCE_ID };
+            #include "A1Inst.hlsl"
+            struct Attributes { float4 positionOS : POSITION; float2 uv : TEXCOORD0; float4 root : TEXCOORD3; UNITY_VERTEX_INPUT_INSTANCE_ID };
             struct Varyings { float4 positionCS : SV_POSITION; float2 uv : TEXCOORD0; };
             TEXTURE2D(_MainTex); SAMPLER(sampler_MainTex);
             CBUFFER_START(UnityPerMaterial)
-                half4 _Tint; half _Wrap; half _Smooth; half _BumpScale; float4 _MainTex_ST; float4 _TriScale; half _TriBlend; float4 _BarkMean; half _BarkLift; float4 _TriRow0; float4 _TriRow1; float4 _TriRow2; float _Dbg; half _AOStr; half _Wet; half _Grade; half _GExp; half _GCon; half _GSat; half _GWarm; half _Cutoff; half _GAgx; half _VegAO; half _AOGain; float4 _GTint; half _HAO; half _HAOTop; half _HAOMin; half _AmbMul; half _Trans; half _GroundSat;
+                half4 _Tint; half _Wrap; half _Smooth; half _BumpScale; float4 _MainTex_ST; float4 _TriScale; half _TriBlend; float4 _BarkMean; half _BarkLift; float4 _TriRow0; float4 _TriRow1; float4 _TriRow2; float _Dbg; half _AOStr; half _Wet; half _Grade; half _GExp; half _GCon; half _GSat; half _GWarm; half _Cutoff; half _GAgx; half _VegAO; half _AOGain; float4 _GTint; half _HAO; half _HAOTop; half _HAOMin; half _AmbMul; half _Trans; half _GroundSat; float _ScanScale; half _ScanTile; half _ObjSpace; half _RockK; float4 _RockHi; half _VMul;
             CBUFFER_END
-            Varyings vert(Attributes v) { Varyings o; UNITY_SETUP_INSTANCE_ID(v); o.uv = v.uv; o.positionCS = TransformObjectToHClip(v.positionOS.xyz); return o; }
+            Varyings vert(Attributes v
+                #if defined(_A1BUF)
+                , uint a1id : SV_InstanceID
+                #endif
+                )
+            {
+                Varyings o; UNITY_SETUP_INSTANCE_ID(v); o.uv = v.uv;
+                #if defined(_A1BUF)
+                A1Setup(a1id); o.positionCS = TransformWorldToHClip(A1Bury(A1ToWorld(v.positionOS.xyz), v.root));
+                #else
+                o.positionCS = TransformObjectToHClip(v.positionOS.xyz);
+                #endif
+                return o;
+            }
             half4 frag(Varyings i) : SV_Target
             {
+                #if defined(_CAMFADE) && defined(_A1BUF)
+                A1CamFade(i.positionCS);
+                #endif
                 #if defined(_CUT)
                     clip(SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, i.uv).a - _Cutoff);
                 #endif

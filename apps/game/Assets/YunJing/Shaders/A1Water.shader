@@ -110,7 +110,7 @@ Shader "YunJing/A1Water"
                 }   // 天空是藍的，Blender 映的是岸邊綠樹
                 colour = lerp(colour, refl, saturate(fresnel * .85 + .1));
                 float3 hv = normalize(sun.direction + view);
-                colour += sun.color * pow(saturate(dot(n, hv)), _Gloss) * .45;   // 12/21 原 1.4 太刺眼
+                colour += sun.color * pow(saturate(dot(n, hv)), _Gloss) * .12;   // 12/21 原 1.4 太刺眼
                 colour = MixFog(colour, i.fogCoord);
                 return half4(colour, 1);
             }

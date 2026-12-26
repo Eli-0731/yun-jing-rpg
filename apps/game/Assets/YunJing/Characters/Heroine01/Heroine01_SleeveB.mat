@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Heroine01_SleeveB
+  m_Shader: {fileID: 4800000, guid: b4ab13946a16ac64fb122d79912a093c, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 2708
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BumpMap:
+        m_Texture: {fileID: 2800000, guid: d87cd24dee8e8304a9e5bf0f89dc8de6, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MS:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: f03aa28abedcf904d856f39a729ba721, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Amb: 1
+    - _BumpScale: 0.9
+    - _Con: 1.28
+    - _Dens: 1
+    - _Emi: 0
+    - _Exp: -0.75
+    - _EyeOn: 0
+    - _HairDark: 0
+    - _HairSpec: 0.3
+    - _HairTight: 0
+    - _HairWide: 0
+    - _Metal: 0
+    - _Push: 0
+    - _Rim: 0.08
+    - _ShadowRecv: 0.6
+    - _Smooth: 0.42
+    - _Spec: 0.16
+    - _Thru: 0.55
+    - _True: 0
+    m_Colors:
+    - _ShadowTint: {r: 0.62, g: 0.56, b: 0.62, a: 1}
+    - _Tint: {r: 1, g: 1, b: 1, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

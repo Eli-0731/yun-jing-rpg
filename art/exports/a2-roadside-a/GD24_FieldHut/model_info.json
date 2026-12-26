@@ -1,0 +1,89 @@
+{
+  "name_zh": "看田寮（四根竹柱、三面竹編牆、單坡茅草頂、竹床和舊草蓆）",
+  "package": "docs/execution/2026-12-21/A-96h-john.md",
+  "slot": "A2_RoadOutsideVillage",
+  "materials": [
+    "Bamboo",
+    "Weave",
+    "Thatch",
+    "Straws",
+    "Mat",
+    "Lashing",
+    "Ground"
+  ],
+  "texture_files": [
+    "GD24_FieldHut_Bamboo_Albedo.png",
+    "GD24_FieldHut_Bamboo_MaskURP.png",
+    "GD24_FieldHut_Bamboo_Normal.png",
+    "GD24_FieldHut_Bamboo_ORM.png",
+    "GD24_FieldHut_Ground_Albedo.png",
+    "GD24_FieldHut_Ground_MaskURP.png",
+    "GD24_FieldHut_Ground_Normal.png",
+    "GD24_FieldHut_Ground_ORM.png",
+    "GD24_FieldHut_Mat_Albedo.png",
+    "GD24_FieldHut_Mat_MaskURP.png",
+    "GD24_FieldHut_Mat_Normal.png",
+    "GD24_FieldHut_Mat_ORM.png",
+    "GD24_FieldHut_Rope_Albedo.png",
+    "GD24_FieldHut_Rope_MaskURP.png",
+    "GD24_FieldHut_Rope_Normal.png",
+    "GD24_FieldHut_Rope_ORM.png",
+    "GD24_FieldHut_Straw_Albedo.png",
+    "GD24_FieldHut_Straw_MaskURP.png",
+    "GD24_FieldHut_Straw_Normal.png",
+    "GD24_FieldHut_Straw_ORM.png",
+    "GD24_FieldHut_Thatch_Albedo.png",
+    "GD24_FieldHut_Thatch_MaskURP.png",
+    "GD24_FieldHut_Thatch_Normal.png",
+    "GD24_FieldHut_Thatch_ORM.png",
+    "GD24_FieldHut_Weave_Albedo.png",
+    "GD24_FieldHut_Weave_MaskURP.png",
+    "GD24_FieldHut_Weave_Normal.png",
+    "GD24_FieldHut_Weave_ORM.png"
+  ],
+  "size_m": [
+    4.36,
+    3.67,
+    3.37
+  ],
+  "front": "-Y (open side)",
+  "bed_m": [
+    1.9,
+    0.95,
+    0.45
+  ],
+  "note": "posts set 25 cm into the ground; the ground skirt slopes to z=0 at its rim",
+  "asset": "GD24_FieldHut",
+  "version": "v001",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 48162,
+      "materials": 7
+    },
+    "LOD1": {
+      "triangles": 24081,
+      "materials": 7
+    },
+    "LOD2": {
+      "triangles": 7182,
+      "materials": 7
+    }
+  },
+  "collision": {
+    "objects": [
+      "GD24_FieldHut_Collision_Back",
+      "GD24_FieldHut_Collision_SideL",
+      "GD24_FieldHut_Collision_SideR",
+      "GD24_FieldHut_Collision_Bed",
+      "GD24_FieldHut_Collision_Roof"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 60
+  },
+  "sockets": [
+    "Socket_Bed"
+  ],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}
