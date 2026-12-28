@@ -58,11 +58,14 @@ namespace YunJing.Editor
                 R("the cloth is no ceiling for the player", -.2f, 1.0f, .1f, Vector3.up, float.NaN, 3), R("one walks past on the right", 1.25f, 1f, -4, Vector3.forward, float.NaN, 8) } },
             { "GD34a_LampPost_Straight", new[] { R("the post stops the player", 0, 1f, -3, Vector3.forward, -.085f), R("one walks under the arm (left)", -.45f, 1f, -3, Vector3.forward, float.NaN, 6), R("one walks past (right)", .45f, 1f, -3, Vector3.forward, float.NaN, 6) } },
             { "GD34b_LampPost_Leaning", new[] { R("the trunk stops the player", 0, 1.5f, -3, Vector3.forward, -.095f), R("one walks under the arm (left)", -.5f, 1f, -3, Vector3.forward, float.NaN, 6), R("one walks past (right)", .45f, 1f, -3, Vector3.forward, float.NaN, 6) } },
+            { "GD39_FishingGear", new[] {
+                R("the stool stops the player", -1.04f, .15f, -3, Vector3.forward, -.11f), R("one sits on the stool at y = 0.235", -1.04f, 1f, 0, Vector3.down, .235f), R("the creel stops the player", -.59f, .2f, -3, Vector3.forward, -.125f),
+                R("the wedge stones are 0.135 high", -.2f, 1f, .1f, Vector3.down, .135f), R("the rod is no wall: one walks under it", .6f, .5f, -3, Vector3.forward, float.NaN, 6), R("one walks past in front", -4, 1f, -.5f, Vector3.right, float.NaN, 8) } },
         };
 
         [Serializable] class Budget { public int triangles, objects, materials; }
         [Serializable] class Budgets { public Budget LOD0, LOD1, LOD2; public Budget[] All => new[] { LOD0, LOD1, LOD2 }; }
-        [Serializable] class Sockets { public float[] Socket_Lantern, Socket_WaterVat, Socket_TeaStove; }   // Blender metres: x, y, z
+        [Serializable] class Sockets { public float[] Socket_Lantern, Socket_WaterVat, Socket_TeaStove, Socket_LineTip; }   // Blender metres: x, y, z
         [Serializable] class Info { public string asset, version; public float[] dimensions_m, bounds_min_m; public Budgets budget_per_lod; public Sockets sockets; public bool collision, double_sided; }
 
         static string[] Dirs => Directory.GetFiles(Exports, "model_info.json", SearchOption.AllDirectories).Select(Path.GetDirectoryName).OrderBy(d => d).ToArray();
@@ -216,7 +219,7 @@ namespace YunJing.Editor
                     }
                 }
             }
-            foreach (var (socket, at) in new[] { ("Socket_Lantern", info.sockets?.Socket_Lantern), ("Socket_WaterVat", info.sockets?.Socket_WaterVat), ("Socket_TeaStove", info.sockets?.Socket_TeaStove) })
+            foreach (var (socket, at) in new[] { ("Socket_Lantern", info.sockets?.Socket_Lantern), ("Socket_WaterVat", info.sockets?.Socket_WaterVat), ("Socket_TeaStove", info.sockets?.Socket_TeaStove), ("Socket_LineTip", info.sockets?.Socket_LineTip) })
             {
                 if (at == null || at.Length != 3) continue;
                 var s = go.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == socket);
@@ -247,6 +250,7 @@ namespace YunJing.Editor
                 ("eye-flag", new Vector3(.9f, 1.62f, -2.4f), new Vector3(1.1f, 2.25f, -.33f), 40f), ("eye-flagnear", new Vector3(1.12f, 1.68f, -1.60f), new Vector3(1.22f, 2.18f, -.34f), 44f), ("eye-flagback", new Vector3(1.95f, 1.62f, 1.75f), new Vector3(1.16f, 2.20f, -.34f), 34f), ("eye-back", new Vector3(2.6f, 1.6f, 3.9f), new Vector3(0, 1.35f, 0), 46f), ("eye-rack", new Vector3(-.7f, 1.6f, -.75f), new Vector3(-1.1f, 1.3f, .7f), 56f) } },
             { "GD34a_LampPost_Straight", new[] { ("eye-road", new Vector3(-2f, 1.62f, -3.7f), new Vector3(-.15f, 1.55f, 0), 50f), ("eye-arm", new Vector3(-.95f, 1.75f, -1.55f), new Vector3(-.2f, 2.6f, 0), 36f), ("eye-foot", new Vector3(-.75f, .85f, -1.05f), new Vector3(0, .13f, 0), 38f) } },
             { "GD34b_LampPost_Leaning", new[] { ("eye-road", new Vector3(-2f, 1.62f, -3.7f), new Vector3(-.15f, 1.55f, 0), 50f), ("eye-arm", new Vector3(-.95f, 1.75f, -1.55f), new Vector3(-.15f, 2.58f, 0), 36f), ("eye-foot", new Vector3(-.85f, .95f, -1.15f), new Vector3(-.07f, .16f, 0), 38f) } },
+            { "GD39_FishingGear", new[] { ("eye-group", new Vector3(-1.35f, 1.62f, -2.75f), new Vector3(-.02f, .56f, 0), 50f), ("eye-creel", new Vector3(-.88f, .72f, -.98f), new Vector3(-.60f, .16f, 0), 36f), ("eye-wedge", new Vector3(-.05f, .72f, -1.05f), new Vector3(-.18f, .16f, 0), 40f) } },
         };
 
         static Camera cam; static RenderTexture target; static Material groundMat, rulerMat;

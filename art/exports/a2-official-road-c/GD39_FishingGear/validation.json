@@ -1,0 +1,42 @@
+{
+  "asset": "GD39_FishingGear",
+  "pass": true,
+  "checks": [
+    {
+      "check": "origin",
+      "pass": true,
+      "detail": "LOD0 z from 0.0000 to 1.4648 m, x centre -0.0002 m (floor at z = 0, x centre 0.0 by model_info)"
+    },
+    {
+      "check": "lods",
+      "pass": true,
+      "detail": "triangles LOD0/1/2 = 19458 / 9762 / 3482 (50% / 18%); objects 2 / 2 / 2"
+    },
+    {
+      "check": "collision",
+      "pass": true,
+      "detail": "['GD39_FishingGear_Collision']"
+    },
+    {
+      "check": "scale",
+      "pass": true,
+      "detail": "all scales 1"
+    },
+    {
+      "check": "textures",
+      "pass": true,
+      "detail": "2 material(s) ['M_GD39_FishingGear_Creel', 'M_GD39_FishingGear_Main'], 4 maps each at the model_info size"
+    },
+    {
+      "check": "mesh_qa",
+      "pass": true,
+      "detail": "qa_check game profile over LOD0 (Detail_* z-fighting at 0.2 mm): 0 error(s): []"
+    }
+  ],
+  "mesh_qa_warnings": [
+    "GD39_FishingGear_LOD0: ~68.11% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+    "GD39_FishingGear_LOD0: duplicate verts=521 loose verts=0",
+    "GD39_FishingGear_LOD0: 12 n-gons",
+    "hidden back-to-back faces: GD39_FishingGear_LOD0 (119 pairs) - delete to save tris"
+  ]
+}

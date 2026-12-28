@@ -12,6 +12,7 @@ The module's build() returns a dict:
   lod_make    {group: function(baked LOD0 object) -> (lod1 object, lod2 object)}   instead of the decimator
   region      {group: (x0, y0, size)}           the square of the atlas left for the group's other parts
   detail      {tag: [objects]}                  small extras, own objects <asset>_Detail_<tag>_LOD0..2, first group in 'detail_group'
+  detail_lod  {tag: function(LOD0 object) -> (lod1 object, lod2 object)}   instead of the decimator
   boxes       [(lo, hi)]                        collision boxes
   blades      (tag, ...)                        details made of grass blades: normals turned up like the ground's
   lod_ratio   {group: (LOD1, LOD2)}             (0.5, 0.15) unless given;  lod_sharp {group: degrees}: hard edges for its LODs
@@ -485,7 +486,12 @@ def run(mod_name):
             drop_attrs(o)
             o.data.materials.clear(); o.data.materials.append(mats[d['detail_group'][tag]])
         m = join(objs, f'{asset}_Detail_{tag}_LOD0')
-        det += [m, C.make_decimated_lod(m, f'{asset}_Detail_{tag}_LOD1', 0.5), C.make_decimated_lod(m, f'{asset}_Detail_{tag}_LOD2', 0.15)]
+        if tag in d.get('detail_lod', {}):
+            det += [m, *d['detail_lod'][tag](m)]
+            for k in (1, 2):
+                o = det[k - 3]; o.name = o.data.name = f'{asset}_Detail_{tag}_LOD{k}'
+        else:
+            det += [m, C.make_decimated_lod(m, f'{asset}_Detail_{tag}_LOD1', 0.5), C.make_decimated_lod(m, f'{asset}_Detail_{tag}_LOD2', 0.15)]
         if tag in d.get('blades', ()):
             for o in det[-3:]:
                 ground_normals(o)

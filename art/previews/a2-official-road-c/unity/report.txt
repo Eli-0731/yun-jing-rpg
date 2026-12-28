@@ -120,4 +120,18 @@ PASS GD34b_LampPost_Leaning: the trunk stops the player (ray hit -0.095)
 PASS GD34b_LampPost_Leaning: one walks under the arm (left) (ray hit nothing)
 PASS GD34b_LampPost_Leaning: one walks past (right) (ray hit nothing)
 PASS GD34b_LampPost_Leaning: Socket_Lantern at (-0.485, 2.485, -0.081), turned 0.0 degrees, scale (1.00, 1.00, 1.00) (model_info x -0.485, height 2.4847)
+PASS GD39_FishingGear: imported size 2.468 x 0.349 x 1.465 m matches model_info 2.4675 x 0.3485 x 1.4648 within 2 cm
+PASS GD39_FishingGear: lowest point at y = 0.000 (model_info 0.000; origin on the floor)
+PASS GD39_FishingGear: triangles LOD0/1/2 = 19458 / 9762 / 3482 (50% / 18%), model_info 19458 / 9762 / 3482
+PASS GD39_FishingGear: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS GD39_FishingGear: 2 URP Lit materials (GD39_FishingGear_Main, GD39_FishingGear_Creel), every one with base, normal and mask maps
+PASS GD39_FishingGear: baked atlases GD39_FishingGear_Main 2048, GD39_FishingGear_Creel 2048 (2048 for pieces larger than a person, 1024 for the rest)
+PASS GD39_FishingGear: GD39_FishingGear_Collision imported as a MeshCollider (36 triangles)
+PASS GD39_FishingGear: the stool stops the player (ray hit -0.110)
+PASS GD39_FishingGear: one sits on the stool at y = 0.235 (ray hit 0.235)
+PASS GD39_FishingGear: the creel stops the player (ray hit -0.125)
+PASS GD39_FishingGear: the wedge stones are 0.135 high (ray hit 0.135)
+PASS GD39_FishingGear: the rod is no wall: one walks under it (ray hit nothing)
+PASS GD39_FishingGear: one walks past in front (ray hit nothing)
+PASS GD39_FishingGear: Socket_LineTip at (1.232, 1.462, 0.057), turned 0.0 degrees, scale (1.00, 1.00, 1.00) (model_info x 1.232, height 1.462)
 INFO renders written to art/previews/a2-official-road-c/unity

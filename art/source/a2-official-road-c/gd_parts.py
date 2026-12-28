@@ -38,6 +38,116 @@ def outward(o):
     return o
 
 
+def grid_lods(m, spec, share):
+    """LOD1 and LOD2 of the finished, baked object m. Parts laid out as a grid of rows and columns (woven walls, tubes, bands) keep only some of
+    them, with the atlas corners those points had, so a pattern stays where it was; everything else goes to the decimator, which gets what is
+    left of share (LOD1, LOD2) of m's triangles. spec {(points, triangles) of a part: dict(cols: points in a row, rows: (kept in LOD1, in LOD2),
+    pairs: the same for the columns, as (from, to); closed: the last row joins the first; fan: one middle point and a ring), or dict(drop: (left out of LOD1, of LOD2))}. share None: spec
+    covers every part."""
+    import build_qn02d_common as C
+    me = m.data
+    layer = me.uv_layers.active
+    up = list(range(len(me.vertices)))
+
+    def find(i):
+        while up[i] != i:
+            up[i] = up[up[i]]; i = up[i]
+        return i
+    for p in me.polygons:
+        a = find(p.vertices[0])
+        for v in p.vertices[1:]:
+            up[find(v)] = a
+    parts, size, low = {}, {}, {}
+    for p in me.polygons:
+        parts.setdefault(find(p.vertices[0]), []).append(p.index)
+    for i in range(len(up)):
+        r = find(i); size[r] = size.get(r, 0) + 1; low.setdefault(r, i)
+    tri = lambda fs: sum(len(me.polygons[f].vertices) - 2 for f in fs)
+    grids = [(low[r], spec[size[r], tri(fs)], fs) for r, fs in parts.items() if (size[r], tri(fs)) in spec]
+    met = {(size[r], tri(fs)) for r, fs in parts.items()}
+    assert not set(spec) - met, ('no such part', set(spec) - met)
+    out = []
+    for lv in (0, 1):
+        gone = {f for _, s, fs in grids for f in fs if s.get('drop', (True, True))[lv]}
+        VS, FS, TS = [], [], []
+        for at, s, fs in grids:
+            if 'drop' in s:
+                continue
+            n, ids, uv, sense = s['cols'], {}, {}, 0.0
+            if s.get('fan'):
+                for f in fs:
+                    p = me.polygons[f]
+                    q = [v - at - 1 for v in p.vertices]             # -1: the middle
+                    k = min(x for x in q if x >= 0) if {0, n - 1} - set(q) else n - 1
+                    for x, li in zip(q, p.loop_indices):
+                        uv[k, -1 if x < 0 else (x - k) % n] = tuple(layer.data[li].uv)
+                    i = q.index(-1)
+                    sense += 1 if q[(i + 1) % 3] == k else -1
+                for a, b in s['pairs'][lv]:
+                    cell = [(-1, uv[a, -1]), (a, uv[a, 0]), (b, uv[(b - 1) % n, 1])]
+                    for x, _ in cell:
+                        if x not in ids:
+                            ids[x] = len(VS); VS.append(tuple(me.vertices[at + 1 + x].co))
+                    cell = cell if sense > 0 else cell[::-1]
+                    FS.append(tuple(ids[x] for x, _ in cell)); TS += [t for _, t in cell]
+                continue
+            total = 1 + max((v - at) // n for f in fs for v in me.polygons[f].vertices)
+            for f in fs:
+                p = me.polygons[f]
+                q = [divmod(v - at, n) for v in p.vertices]
+                R, K = {r for r, _ in q}, {k for _, k in q}
+                r0 = total - 1 if s.get('closed') and R == {0, total - 1} else min(R)
+                k0 = n - 1 if K == {0, n - 1} else min(K)
+                c = [((r - r0) % total, (k - k0) % n) for r, k in q]
+                assert max(x for t in c for x in t) == 1, ('not a grid', at, q)
+                for t, li in zip(c, p.loop_indices):
+                    uv[r0, k0, t] = tuple(layer.data[li].uv)
+                sense += sum(a[1] * b[0] - b[1] * a[0] for a, b in zip(c, c[1:] + c[:1]))
+            cut = [r for r in range(1, total - 1) if (V(uv[r - 1, 0, (1, 0)]) - V(uv[r, 0, (0, 0)])).length > 1e-4]   # a long cord's strip is cut there
+            rows = sorted({*s['rows'][lv], *cut})
+            steps = list(zip(rows, rows[1:])) + ([(rows[-1], rows[0])] if s.get('closed') else [])
+            for r, r2 in steps:
+                for k, k2 in s['pairs'][lv]:
+                    rb, kb = (r2 - 1) % total, (k2 - 1) % n
+                    cell = [((r, k), uv[r, k, (0, 0)]), ((r, k2), uv[r, kb, (0, 1)]), ((r2, k2), uv[rb, kb, (1, 1)]), ((r2, k), uv[rb, k, (1, 0)])]
+                    for x, _ in cell:
+                        if x not in ids:
+                            ids[x] = len(VS); VS.append(tuple(me.vertices[at + x[0] * n + x[1]].co))
+                    cell = cell if sense > 0 else cell[::-1]
+                    if (V(VS[ids[cell[0][0]]]) - V(VS[ids[cell[2][0]]])).length > (V(VS[ids[cell[1][0]]]) - V(VS[ids[cell[3][0]]])).length:
+                        cell = cell[1:] + cell[:1]
+                    for w in ((0, 1, 2), (0, 2, 3)):
+                        FS.append(tuple(ids[cell[i][0]] for i in w)); TS += [cell[i][1] for i in w]
+        x = bpy.data.meshes.new(f'{m.name}_G{lv + 1}')
+        x.from_pydata(VS, [], FS)
+        x.uv_layers.new(name=layer.name).data.foreach_set('uv', np.array(TS, np.float32).ravel())
+        x.polygons.foreach_set('use_smooth', [True] * len(FS))
+        for q in me.materials:
+            x.materials.append(q)
+        x.update()
+        g = bpy.data.objects.new(x.name, x)
+        bpy.context.scene.collection.objects.link(g)
+        out.append(g)
+        if share is None:
+            assert len(gone) == len(me.polygons), 'some part is not in spec'
+            continue
+        rest = m.copy(); rest.data = me.copy()
+        bpy.context.scene.collection.objects.link(rest)
+        bm = bmesh.new(); bm.from_mesh(rest.data); bm.faces.ensure_lookup_table()
+        bmesh.ops.delete(bm, geom=[bm.faces[i] for i in gone], context='FACES')
+        bm.to_mesh(rest.data); bm.free()
+        k = (share[lv] * tri(range(len(me.polygons))) - len(FS)) / sum(len(p.vertices) - 2 for p in rest.data.polygons)
+        print(f'{m.name} LOD{lv + 1}: grids {len(FS)} tris, the rest at {k:.3f}')
+        assert k > 0.05, 'the grids alone are over their share'
+        l = C.make_decimated_lod(rest, f'{m.name}_L{lv + 1}', min(1.0, k))
+        bpy.data.objects.remove(rest, do_unlink=True)
+        bpy.ops.object.select_all(action='DESELECT')
+        g.select_set(True); l.select_set(True); bpy.context.view_layer.objects.active = l
+        bpy.ops.object.join()
+        out[-1] = l
+    return tuple(out)
+
+
 def split_uv(o, at, axis=2):
     """Cut a long timber's atlas strip at the given heights, so the longest piece does not set the scale of the whole atlas."""
     if 'BakeUV' not in o.data.uv_layers:
