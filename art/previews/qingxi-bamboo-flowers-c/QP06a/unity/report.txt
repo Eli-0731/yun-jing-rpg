@@ -1,0 +1,82 @@
+Unity 6000.3.28f1, pipeline URP
+PASS QP06a_Corner_A: imported size 0.577 x 0.544 x 1.103 m matches model_info 0.5768 x 0.5445 x 1.1028 within 2 cm
+PASS QP06a_Corner_A: lowest point at y = 0.000 (origin on the floor)
+PASS QP06a_Corner_A: the edge of its earth goes on to y = -0.055, 0.055 m below the ground as model_info says
+PASS QP06a_Corner_A: triangles LOD0/1/2 = 30441 / 14164 / 4534 (47% / 15%), model_info 30441 / 14164 / 4534
+PASS QP06a_Corner_A: objects per LOD 3 / 3 / 3 (model_info 3 / 3 / 3)
+PASS QP06a_Corner_A: 1 URP Lit materials (QP06a_RailCorner), every one with base, normal and mask maps
+PASS QP06a_Corner_A: baked atlases QP06a_RailCorner 2048 (shared 2048, every piece of the group uses the same material)
+PASS QP06a_Corner_A: QP06a_Corner_A_Collision imported as a MeshCollider (44 triangles)
+PASS QP06a_Corner_A: a ray from behind (+Z) at x = 0.00, y = 0.30 m stops on the collider at z = 0.14
+PASS QP06a_Gate_A: imported size 3.047 x 2.705 x 1.393 m matches model_info 3.0465 x 2.7045 x 1.3926 within 2 cm
+PASS QP06a_Gate_A: lowest point at y = 0.000 (origin on the floor)
+PASS QP06a_Gate_A: the edge of its earth goes on to y = -0.055, 0.055 m below the ground as model_info says
+PASS QP06a_Gate_A: triangles LOD0/1/2 = 64062 / 32394 / 10052 (51% / 16%), model_info 64062 / 32394 / 10052
+PASS QP06a_Gate_A: objects per LOD 4 / 4 / 4 (model_info 4 / 4 / 4)
+PASS QP06a_Gate_A: 1 URP Lit materials (QP06a_Gate), every one with base, normal and mask maps
+PASS QP06a_Gate_A: baked atlases QP06a_Gate 2048 (shared 2048, every piece of the group uses the same material)
+PASS QP06a_Gate_A: QP06a_Gate_A_Collision imported as a MeshCollider (108 triangles)
+PASS QP06a_Gate_A: a ray from behind (+Z) at x = -1.26, y = 0.30 m stops on the collider at z = 0.12
+PASS QP06a_Gate_A: the opening is free over 2.1 m of width, 1.85 m of height and 3 m to the front and the back
+PASS QP06a_Post_A: imported size 0.488 x 0.442 x 1.002 m matches model_info 0.4876 x 0.4422 x 1.0024 within 2 cm
+PASS QP06a_Post_A: lowest point at y = 0.000 (origin on the floor)
+PASS QP06a_Post_A: the edge of its earth goes on to y = -0.055, 0.055 m below the ground as model_info says
+PASS QP06a_Post_A: triangles LOD0/1/2 = 24054 / 11550 / 3661 (48% / 15%), model_info 24054 / 11550 / 3661
+PASS QP06a_Post_A: objects per LOD 3 / 3 / 3 (model_info 3 / 3 / 3)
+PASS QP06a_Post_A: 1 URP Lit materials (QP06a_PostsAB), every one with base, normal and mask maps
+PASS QP06a_Post_A: baked atlases QP06a_PostsAB 2048 (shared 2048, every piece of the group uses the same material)
+PASS QP06a_Post_A: QP06a_Post_A_Collision imported as a MeshCollider (44 triangles)
+PASS QP06a_Post_A: a ray from behind (+Z) at x = 0.00, y = 0.30 m stops on the collider at z = 0.11
+PASS QP06a_Post_B: imported size 0.550 x 0.490 x 0.956 m matches model_info 0.5501 x 0.4896 x 0.9557 within 2 cm
+PASS QP06a_Post_B: lowest point at y = 0.000 (origin on the floor)
+PASS QP06a_Post_B: the edge of its earth goes on to y = -0.055, 0.055 m below the ground as model_info says
+PASS QP06a_Post_B: triangles LOD0/1/2 = 28497 / 12677 / 4269 (44% / 15%), model_info 28497 / 12677 / 4269
+PASS QP06a_Post_B: objects per LOD 3 / 3 / 3 (model_info 3 / 3 / 3)
+PASS QP06a_Post_B: 1 URP Lit materials (QP06a_PostsAB), every one with base, normal and mask maps
+PASS QP06a_Post_B: baked atlases QP06a_PostsAB 2048 (shared 2048, every piece of the group uses the same material)
+PASS QP06a_Post_B: QP06a_Post_B_Collision imported as a MeshCollider (44 triangles)
+PASS QP06a_Post_B: a ray from behind (+Z) at x = 0.00, y = 0.30 m stops on the collider at z = 0.13
+PASS QP06a_Post_C: imported size 0.495 x 0.397 x 1.152 m matches model_info 0.4947 x 0.3968 x 1.1517 within 2 cm
+PASS QP06a_Post_C: lowest point at y = 0.000 (origin on the floor)
+PASS QP06a_Post_C: the edge of its earth goes on to y = -0.055, 0.055 m below the ground as model_info says
+PASS QP06a_Post_C: triangles LOD0/1/2 = 19047 / 10309 / 3004 (54% / 16%), model_info 19047 / 10309 / 3004
+PASS QP06a_Post_C: objects per LOD 3 / 3 / 3 (model_info 3 / 3 / 3)
+PASS QP06a_Post_C: 1 URP Lit materials (QP06a_PostsCD), every one with base, normal and mask maps
+PASS QP06a_Post_C: baked atlases QP06a_PostsCD 2048 (shared 2048, every piece of the group uses the same material)
+PASS QP06a_Post_C: QP06a_Post_C_Collision imported as a MeshCollider (44 triangles)
+PASS QP06a_Post_C: a ray from behind (+Z) at x = 0.00, y = 0.30 m stops on the collider at z = 0.10
+PASS QP06a_Post_D: imported size 0.504 x 0.506 x 1.002 m matches model_info 0.5036 x 0.5059 x 1.0015 within 2 cm
+PASS QP06a_Post_D: lowest point at y = 0.000 (origin on the floor)
+PASS QP06a_Post_D: the edge of its earth goes on to y = -0.055, 0.055 m below the ground as model_info says
+PASS QP06a_Post_D: triangles LOD0/1/2 = 26136 / 12576 / 4073 (48% / 16%), model_info 26136 / 12576 / 4073
+PASS QP06a_Post_D: objects per LOD 3 / 3 / 3 (model_info 3 / 3 / 3)
+PASS QP06a_Post_D: 1 URP Lit materials (QP06a_PostsCD), every one with base, normal and mask maps
+PASS QP06a_Post_D: baked atlases QP06a_PostsCD 2048 (shared 2048, every piece of the group uses the same material)
+PASS QP06a_Post_D: QP06a_Post_D_Collision imported as a MeshCollider (44 triangles)
+PASS QP06a_Post_D: a ray from behind (+Z) at x = 0.00, y = 0.30 m stops on the collider at z = 0.12
+PASS QP06a_Rail_A: imported size 2.442 x 0.121 x 0.514 m matches model_info 2.4416 x 0.1207 x 0.5141 within 2 cm
+PASS QP06a_Rail_A: lowest point at y = 0.253, off the ground as model_info says (0.2531); the origin is on the floor
+PASS QP06a_Rail_A: triangles LOD0/1/2 = 12794 / 7068 / 2161 (55% / 17%), model_info 12794 / 7068 / 2161
+PASS QP06a_Rail_A: objects per LOD 1 / 1 / 1 (model_info 1 / 1 / 1)
+PASS QP06a_Rail_A: 1 URP Lit materials (QP06a_RailsAB), every one with base, normal and mask maps
+PASS QP06a_Rail_A: baked atlases QP06a_RailsAB 2048 (shared 2048, every piece of the group uses the same material)
+PASS QP06a_Rail_A: QP06a_Rail_A_Collision imported as a MeshCollider (24 triangles)
+PASS QP06a_Rail_A: a ray from behind (+Z) at x = 0.00, y = 0.30 m stops on the collider at z = 0.05
+PASS QP06a_Rail_B: imported size 2.442 x 0.389 x 0.778 m matches model_info 2.4422 x 0.3889 x 0.7776 within 2 cm
+PASS QP06a_Rail_B: lowest point at y = -0.001 (origin on the floor)
+PASS QP06a_Rail_B: the edge of its earth goes on to y = -0.055, 0.055 m below the ground as model_info says
+PASS QP06a_Rail_B: triangles LOD0/1/2 = 16645 / 9691 / 3006 (58% / 18%), model_info 16645 / 9691 / 3006
+PASS QP06a_Rail_B: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS QP06a_Rail_B: 1 URP Lit materials (QP06a_RailsAB), every one with base, normal and mask maps
+PASS QP06a_Rail_B: baked atlases QP06a_RailsAB 2048 (shared 2048, every piece of the group uses the same material)
+PASS QP06a_Rail_B: QP06a_Rail_B_Collision imported as a MeshCollider (44 triangles)
+PASS QP06a_Rail_B: a ray from behind (+Z) at x = 0.00, y = 0.30 m stops on the collider at z = 0.05
+PASS QP06a_Rail_C: imported size 2.442 x 0.221 x 0.608 m matches model_info 2.4417 x 0.2215 x 0.6077 within 2 cm
+PASS QP06a_Rail_C: lowest point at y = 0.188, off the ground as model_info says (0.1883); the origin is on the floor
+PASS QP06a_Rail_C: triangles LOD0/1/2 = 23816 / 11408 / 3761 (48% / 16%), model_info 23816 / 11408 / 3761
+PASS QP06a_Rail_C: objects per LOD 1 / 1 / 1 (model_info 1 / 1 / 1)
+PASS QP06a_Rail_C: 1 URP Lit materials (QP06a_RailCorner), every one with base, normal and mask maps
+PASS QP06a_Rail_C: baked atlases QP06a_RailCorner 2048 (shared 2048, every piece of the group uses the same material)
+PASS QP06a_Rail_C: QP06a_Rail_C_Collision imported as a MeshCollider (24 triangles)
+PASS QP06a_Rail_C: a ray from behind (+Z) at x = 0.00, y = 0.30 m stops on the collider at z = 0.05
+INFO renders written to art/previews/qingxi-bamboo-flowers-c/QP06a/unity

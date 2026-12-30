@@ -12,6 +12,7 @@ import sys
 
 out = Path(sys.argv[1]).resolve()
 name = re.escape(out.name.encode())
+SHARED = rb'Textures'                                                              # QP06a: maps shared by several pieces, ..\Textures\x.png
 
 
 def dots(m):
@@ -24,6 +25,7 @@ for f in sorted(out.glob('*.fbx')) + sorted(out.glob('*.blend')):
     assert not a.startswith(b'\x28\xb5\x2f\xfd'), f'{f.name} is a compressed .blend: save it uncompressed first'
     if f.suffix == '.fbx':
         b = re.sub(rb'[A-Za-z]:[\\/][^\x00-\x1f"]{0,300}?[\\/]' + name + rb'[\\/](?=' + name + rb'\.)', dots, a)
+        b = re.sub(rb'[A-Za-z]:[\\/][^\x00-\x1f"]{0,300}?[\\/](?=' + SHARED + rb'[\\/])', dots, b)
     else:
         b = re.sub(rb'[A-Za-z]:[\\/](?:Users|[^\x00-\x1f"]{0,200}?workspaces)[\\/][^\x00]{0,600}', lambda m: bytes(len(m.group())), a)
         b = re.sub(rb'(?<=\x00)[^\x00-\x1f]{0,40}eli-0731[^\x00-\x1f]{0,300}(?=\x00)', lambda m: bytes(len(m.group())), b)

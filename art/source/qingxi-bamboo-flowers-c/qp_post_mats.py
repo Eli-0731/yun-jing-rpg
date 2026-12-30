@@ -132,14 +132,22 @@ def bend_round_knots(t, uv, knots):
     return c.outputs[0], far, at
 
 
-def log(name, base=(0.182, 0.116, 0.069), silver=0.38, moss=0.8, climb=0.34, polish=(0.158, 0.088, 0.046), raw=(0.345, 0.222, 0.128), fresh=0.0, wet=0.6, top_moss=0.0, knots=(), turn=0.0):
+def log(name, base=(0.182, 0.116, 0.069), silver=0.38, moss=0.8, climb=0.34, polish=(0.158, 0.088, 0.046), raw=(0.345, 0.222, 0.128), fresh=0.0, wet=0.6, top_moss=0.0, knots=(), turn=0.0, patches=(), rings=0.0, stains=0.50, kgrey=0.0, perch=(), flake=0.0, under=(0.335, 0.215, 0.122), fork=False):
     """The skin of an old log. silver: how grey the weather has made it; climb: how high moss gets (m); polish, raw: the beaten wood and the torn
-    fibres round it; fresh: 0-1, a post put in lately (pale, few stains)."""
+    fibres round it; fresh: 0-1, a post put in lately (pale, few stains); patches: where else moss sits, (x, z, half width, half height);
+    rings: how clearly the growth rings show on the sawn top; stains: dark runs down the side; kgrey: how far the knots have gone grey like the wood;
+    perch: cushions of moss along the top of a lying pole, (x, half length, how much); flake: how much of the grey outer skin has come off in long
+    thin scales, under: the warm wood that shows there; fork: near the joint
+    of two limbs the grain follows the joint, the same on both (attributes seam, sv, pit)"""
     t = T(name)
     M = t.M
     uv, kd, kxy = bend_round_knots(t, t.uv('GrainUV'), knots)
     P = t.geo('Position'); px, py, pz = t.xyz(P)
     nx, ny, nup = t.xyz(t.geo('Normal'))
+    if fork:
+        cm = t.N.new('ShaderNodeCombineXYZ'); t.L.new(M('ADD', pz, 3.7), cm.inputs[0]); t.L.new(M('MULTIPLY', t.attr('sv'), 1.4), cm.inputs[1])
+        tg = t.nz(1.0, 4, 0.60, (2.6, 40.0, 1.0), cm.outputs[0])                                       # one grain goes over into the other in long tongues
+        uv = t.mix(t.mask(M('ADD', t.attr('seam'), M('MULTIPLY', M('SUBTRACT', tg, 0.5), 1.5)), 0.49, 0.51), uv, cm.outputs[0])
     hol, end, crack, bark, cleft = (t.attr(k) for k in ('hol', 'end', 'crack', 'bark', 'cleft'))
     # --- the wood itself
     q = S.pbr(t.N, t.L, 'Wood062', t.place(uv, 1 / 1.15, 1 / 0.46))
@@ -159,6 +167,20 @@ def log(name, base=(0.182, 0.116, 0.069), silver=0.38, moss=0.8, climb=0.34, pol
     c = t.mix(M('MULTIPLY', chk, 0.88 - 0.35 * fresh), c, (0.014, 0.010, 0.007))
     h = M('ADD', M('MULTIPLY', S.to_fac(t.N, t.L, q['Displacement']), 0.9), M('MULTIPLY', fib, 0.65))
     h = M('SUBTRACT', M('ADD', h, M('MULTIPLY', broad, 0.8)), M('MULTIPLY', chk, 1.4))
+    if flake:                                                                                          # the weathered skin comes off in scales along the grain; their edges are sharp
+        s1 = t.nz(1.0, 6, 0.62, (5.0, 27.0, 1.0), M_off(t, uv, 7.1))
+        s2 = t.nz(1.0, 5, 0.60, (11.0, 70.0, 1.0), M_off(t, uv, 1.9))
+        more = M('MULTIPLY', M('SUBTRACT', t.nz(3.1, 4, 0.6, vec=P), 0.5), 0.34)                         # here and there, not all over
+        e1 = M('ADD', M('ADD', s1, more), 0.085 * (flake - 1.0))
+        off_ = M('MAXIMUM', t.mask(e1, 0.548, 0.562), M('MULTIPLY', t.mask(M('ADD', M('ADD', s2, more), 0.085 * (flake - 1.0)), 0.590, 0.606), 0.75))
+        off_ = M('MULTIPLY', off_, t.inv(M('MULTIPLY', chk, 0.9)))
+        lip = M('MULTIPLY', t.mask(e1, 0.526, 0.548), t.inv(t.mask(e1, 0.548, 0.562)))
+        uc = t.times(under, t.grey(q['Color'], 'Wood062', 0.35, 2.0, 1.1))
+        uc = t.mul(uc, t.ramp(fib, [(0.30, (0.58, 0.53, 0.48)), (0.52, (1, 1, 1)), (0.74, (1.30, 1.27, 1.20))]))
+        uc = t.mix(t.mask(t.nz(1.0, 4, 0.6, (2.5, 20.0, 1.0), uv), 0.40, 0.66), uc, t.mul(uc, (0.58, 0.60, 0.64)))      # the older scars have begun to grey
+        c = t.mix(M('MULTIPLY', lip, 0.45), c, t.mul(c, (0.52, 0.47, 0.43)))
+        c = t.mix(M('MULTIPLY', off_, 0.86), c, uc)
+        h = M('SUBTRACT', h, M('MULTIPLY', off_, 0.75))
     # --- knots: the end of a branch, hard and dark, ringed, loose at its edge; the grain close round it is darker too
     if kd:
         kd = M('ADD', kd, M('MULTIPLY', M('SUBTRACT', t.nz(75.0, 4, 0.6, vec=P), 0.5), 0.42))
@@ -171,6 +193,9 @@ def log(name, base=(0.182, 0.116, 0.069), silver=0.38, moss=0.8, climb=0.34, pol
         e = S.pbr(t.N, t.L, 'TreeEnd002', mp.outputs['Vector'], keys=('Color', 'Displacement'))
         kc = t.times((0.044, 0.027, 0.0165), t.grey(e['Color'], 'TreeEnd002', 0.08, 2.6, 2.6))
         kc = t.mul(kc, t.ramp(t.nz(140.0, 5, 0.7, vec=P), [(0.36, (0.45, 0.42, 0.40)), (0.52, (1, 1, 1)), (0.66, (1.55, 1.50, 1.42))]))
+        if kgrey:
+            kb = t.N.new('ShaderNodeRGBToBW'); t.L.new(kc, kb.inputs[0])
+            kc = t.mix(kgrey, kc, t.times((1.42, 1.24, 1.04), kb.outputs[0]))
         gap = M('MULTIPLY', t.mask(kd, 0.80, 0.92), t.inv(t.mask(kd, 1.00, 1.14)))                      # the dead bark round it
         pith = M('MULTIPLY', t.inv(t.mask(kd, 0.10, 0.34)), 0.75)
         kn = t.N.new('ShaderNodeVectorMath'); kn.operation = 'NORMALIZE'; t.L.new(kw.outputs[0], kn.inputs[0])       # checks running out from its heart
@@ -237,19 +262,26 @@ def log(name, base=(0.182, 0.116, 0.069), silver=0.38, moss=0.8, climb=0.34, pol
     ek = tuple((0.95 + 0.10 * fresh) * (0.68 * b + 0.32 * g * w) for b, w in zip(base, (1.15, 1.0, 0.82)))
     ec = t.times(ek, t.grey(e['Color'], 'TreeEnd002', 0.12, 1.6, 2.3))
     ec = t.mul(ec, t.ramp(t.nz(18.0, 6, 0.68, vec=P), [(0.34, (0.42, 0.40, 0.37)), (0.52, (1, 1, 1)), (0.68, (1.35, 1.34, 1.28))]))
+    if rings:
+        rv = t.N.new('ShaderNodeCombineXYZ'); t.L.new(M('ADD', M('MULTIPLY', ln.outputs['Value'], 15.0), M('MULTIPLY', t.nz(9.0, 3, 0.5, vec=P), 1.6)), rv.inputs[0])
+        yr = t.nz(1.0, 2, 0.45, vec=rv.outputs[0])
+        ec = t.mix(rings, ec, t.mul(ec, t.ramp(yr, [(0.36, (0.38, 0.33, 0.28)), (0.47, (0.92, 0.90, 0.87)), (0.60, (1.42, 1.38, 1.30))])))
     nm = t.N.new('ShaderNodeVectorMath'); nm.operation = 'NORMALIZE'; t.L.new(cap, nm.inputs[0])                      # hair cracks running out from the heart
     k1 = M('ABSOLUTE', M('SUBTRACT', t.nz(6.0, 3, 0.55, vec=nm.outputs[0]), 0.5))
     k1 = M('MULTIPLY', t.inv(t.mask(k1, 0.004, 0.020)), M('MULTIPLY', t.mask(t.nz(9.0, 2, vec=P), 0.38, 0.55), t.mask(ln.outputs['Value'], 0.08, 0.25)))
     ec = t.mix(M('MULTIPLY', k1, 0.88), ec, (0.012, 0.009, 0.006))
     c = t.mix(is_cap, c, ec)
     h = t.mix(is_cap, h, M('SUBTRACT', M('MULTIPLY', S.to_fac(t.N, t.L, e['Displacement']), 1.1), M('MULTIPLY', k1, 1.5)))
+    if fork:                                                                                           # the corner between two limbs: dirt and rot, always damp
+        pit = t.mask(M('ADD', t.attr('pit'), M('MULTIPLY', M('SUBTRACT', t.nz(60.0, 5, 0.65, vec=P), 0.5), 0.9)), 0.35, 0.80)
+        c = t.mix(M('MULTIPLY', pit, 0.80), c, t.mul(t.ramp(t.nz(160.0, 4, 0.7, vec=P), [(0.35, (0.030, 0.021, 0.014)), (0.65, (0.085, 0.062, 0.042))]), (1, 1, 1)))
     # --- inside the cracks it is dark, and rain has carried dirt out along their lips
     deep = t.mask(crack, 0.02, 0.24)
     c = t.mix(M('MULTIPLY', deep, 0.98), c, (0.011, 0.008, 0.006))
     # --- rain, damp and moss at the foot
     n1, n2 = t.nz(4.5, 6, 0.66, (1, 1, 0.45), P), t.nz(17.0, 5, 0.7, vec=P)
     run = M('MULTIPLY', t.mask(t.nz(1.0, 5, 0.6, (0.7, 15.0, 1.0), uv), 0.54, 0.70), t.inv(M('MAXIMUM', torn, inn)))
-    c = t.mix(M('MULTIPLY', run, 0.50), c, t.mul(c, (0.45, 0.42, 0.39)))
+    c = t.mix(M('MULTIPLY', run, stains), c, t.mul(c, (0.45, 0.42, 0.39)))
     damp = t.inv(t.mask(M('SUBTRACT', pz, M('MULTIPLY', n1, 0.50)), -0.08, 0.20))
     c = t.mix(M('MULTIPLY', damp, wet), c, t.mul(c, (0.36, 0.35, 0.31)))
     lvl = M('MULTIPLY', M('MAXIMUM', M('ADD', t.inv(M('DIVIDE', pz, climb)), M('MULTIPLY', ny, 0.18)), -1.0), 0.25)
@@ -259,6 +291,13 @@ def log(name, base=(0.182, 0.116, 0.069), silver=0.38, moss=0.8, climb=0.34, pol
         n3 = M('ADD', M('MULTIPLY', t.nz(9.0, 6, 0.68, vec=P), 0.7), M('MULTIPLY', t.nz(40.0, 4, vec=P), 0.3))
         up = M('MAXIMUM', t.mask(nup, 0.35, 0.8), M('MULTIPLY', t.mask(M('ADD', pz, M('MULTIPLY', n1, 0.3)), top_moss - 0.05, top_moss + 0.1), 0.75))
         mk = M('MAXIMUM', mk, M('MULTIPLY', t.mask(n3, 0.53, 0.60), up))
+    for x0, z0, rx, rz in patches:
+        d = M('SQRT', M('ADD', M('POWER', M('ABSOLUTE', M('DIVIDE', M('SUBTRACT', px, x0), rx)), 2.0), M('POWER', M('ABSOLUTE', M('DIVIDE', M('SUBTRACT', pz, z0), rz)), 2.0)))
+        mk = M('MAXIMUM', mk, t.mask(M('SUBTRACT', M('ADD', 0.72, M('MULTIPLY', M('SUBTRACT', M('ADD', M('MULTIPLY', n1, 0.55), M('MULTIPLY', n2, 0.45)), 0.5), 5.2)), d), 0.02, 0.22))
+    for x0, hw, k in perch:
+        d2 = M('POWER', M('ABSOLUTE', M('DIVIDE', M('SUBTRACT', px, x0), hw)), 2.0)
+        e = M('ADD', M('MULTIPLY', nup, 0.42), M('ADD', M('MULTIPLY', M('SUBTRACT', t.nz(26.0, 5, 0.62, vec=P), 0.5), 2.6), M('MULTIPLY', M('SUBTRACT', t.nz(85.0, 4, 0.65, vec=P), 0.5), 1.7)))
+        mk = M('MAXIMUM', mk, t.mask(M('SUBTRACT', M('ADD', e, k), M('MULTIPLY', d2, 0.55)), 0.62, 0.86))
     mc, mh = moss_col(t, 0.20)
     c = t.mix(M('MULTIPLY', mk, 0.93), c, mc)
     rough = t.mix(M('MAXIMUM', mk, t.mask(crack, 0.0, 0.3)), rough, (0.95, 0.95, 0.95))

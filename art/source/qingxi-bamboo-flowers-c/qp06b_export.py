@@ -268,6 +268,11 @@ def grid_levels(m, grids, share):
             if e.use_edge_sharp and soft[e.vertices[0]] and soft[e.vertices[1]]:
                 e.use_edge_sharp = False
         go = bpy.data.objects.new(x.name, x); bpy.context.scene.collection.objects.link(go)
+        if not n_loose:                                                            # a rail has no stones or earth
+            drop(go); go.name = f'L{lv}'
+            print(f'LOD{lv + 1}: grids {len(FS)}, {len(FS) / n_all:.0%}')
+            out.append(go)
+            continue
         rest = m.copy(); rest.data = me.copy(); bpy.context.scene.collection.objects.link(rest)
         bm = bmesh.new(); bm.from_mesh(rest.data); bm.faces.ensure_lookup_table()
         bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.index not in keep], context='FACES')

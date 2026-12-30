@@ -1,4 +1,116 @@
-QP06a 演武場圍籬（一段）／參考圖選稿（2026-12-23）
+QP06a 演武場圍籬／參考圖選稿（2026-12-30）
+尺寸：木樁高約 1.0 m、直徑約 20–26 cm，樁距 2.5 m；兩道橫木在離地 0.72 m 和 0.30 m，粗約 9 cm；出入口寬一格（2.5 m）、樹杈樁高約 1.36 m。
+
+12-23 的八張比例都不合（最高 78 分），而且只畫一段圍籬。這次先照規格畫一張平面的位置圖，再照位置圖出三視圖，並把木樁、橫木、出入口分開出，共 12 張，原尺寸存檔。
+
+選用：
+- 整段和接頭：fence-three-view-cand-9.png（90 分）。榫口、兩道繩、背面都清楚，正面、側面、背面對得起來。
+- 四根木樁和轉角樁：posts-cand-4.png（93 分）；D 款正面的鋸斷樹枝照 posts-cand-3.png（92 分）。
+- 出入口：entrance-three-view-cand-4.png（93 分）。左右樹杈長短不同，活動橫桿真的從樹杈中間穿過去。
+- 三種橫木：rails-cand-2.png（93 分）。
+
+其他候選：
+- fence cand-10，86 分：下面的接頭沒有繩子，撐木站在下橫木上。
+- posts cand-1，85 分；cand-2，88 分：上面的榫口位置不對，在繩子下面。
+- entrance cand-1、cand-2，75 分：正面和背面都只畫出一根樁。
+- entrance cand-3，90 分：側面圖的橫桿畫在樹杈前面，沒有穿過去。
+- rails cand-1，90 分：斷口的木刺比較少。
+
+不照做：
+- cand-9 的樁距只有樁高的 2.2 倍；照規格做 2.5 m。
+- 側面圖上麻繩蓋住橫木的端頭；實際上繩子只繞樁身，從橫木的上下兩邊過。
+- posts 圖下面的榫口是空的；實際上除了 C 款掉了繩子，其他都有綁。
+- rails 圖的撐木整根畫在橫木前面；做成站在圍籬後面、樹杈一前一後夾住上橫木，才撐得住。
+- entrance 圖的樹杈正對左右，橫桿橫放時會卡不進去；樹杈轉 45 度，橫桿開、關兩種放法都卡得住。
+- posts 圖的榫口像機器切的直角；做成一刀刀鑿出來的平面。
+
+建模前先看過老木圍籬、老木樁的實物照片（只看，照片沒有存進庫）。
+
+== 第三輪提示詞：整段（fence cand-9、10） ==
+ATTACHED PICTURES: picture 1 is a flat LAYOUT GUIDE drawn to scale: keep its positions, heights, thicknesses and spacing EXACTLY (trace it), but not its flat colours. Pictures 2 and 3 are crops of the scene concept (the old log fence round a village training ground in southern China): match their wood, their rope and how they are tied; the light there is sunset, use neutral daylight instead.
+COMMON RULES: realistic game-asset reference sheet, orthographic views, plain white background, even soft daylight, all views at one scale and on the same ground line, clearly separated. No text, no labels, no numbers, no arrows, no people, no ground, no stones, no plants. NOT Japanese, NOT new garden-centre timber, NOT milled round poles.
+THE POSTS: old peeled tree trunks standing upright, grey-brown and dry, a little irregular in outline and never perfectly straight, long vertical drying cracks that run up into the top; the top end is worn round, split and slightly uneven, with growth rings and radial cracks; darker and damp-stained near the ground; small patches of dull green moss on one side only.
+THE RAILS: peeled thin logs, 8 to 10 cm thick, gently and irregularly bent, one end a bit thicker than the other, small knots, fine lengthwise cracks, tops of the rails bleached greyer.
+THE JOINT: the end of each rail sits in a chiselled notch cut into the side of the post, the cut faces and the edge of the notch are visible just beside the rope.
+THE ROPE: thick old three-strand hemp rope, about 2.5 cm thick, dull straw brown, a few loose fibres, twist clearly visible; pulled tight on the post.
+
+ITEM 1. Save to: art/references/QP06a/fence-three-view-cand-9.png
+Subject: ONE BAY of the training-ground fence, exactly as laid out in the guide: two posts 1.0 m tall and 22 cm thick, 2.5 m between their centres (the clear gap between the posts is more than twice the post height), an upper rail at three quarters of the post height and a lower rail at less than a third. Top left: front view. Top right: side view, very narrow, one post with the round end grain of the two rails sitting in their notches. Bottom left: back view (left and right swapped). Bottom right: an enlarged close-up of the left upper joint. The upper joints are tied with four turns of rope that go round the post and cross over each other in a big X on the front of the post, passing above the rail on one side and below it on the other; the lower joints have only two or three plain turns. The two posts have clearly different tops and cracks.
+
+ITEM 2. Save to: art/references/QP06a/fence-three-view-cand-10.png
+Subject: the same bay, second design, same layout: the left post is tied with five straight turns lying side by side and one loose turn hanging lower; the right post is tied with a crossed X. The upper rail sags a little, the lower rail bows up a little and has one old scar where a branch was cut off. A short thin forked prop, 5 cm thick, stands under the middle of the upper rail.
+
+== 第三輪提示詞：木樁（posts cand-1、2） ==
+ATTACHED PICTURES: picture 1 is a flat LAYOUT GUIDE drawn to scale: keep its positions, heights, thicknesses and spacing EXACTLY (trace it), but not its flat colours. Pictures 2 and 3 are crops of the scene concept (the old log fence round a village training ground in southern China): match their wood, their rope and how they are tied; the light there is sunset, use neutral daylight instead.
+COMMON RULES: realistic game-asset reference sheet, orthographic views, plain white background, even soft daylight, all views at one scale and on the same ground line, clearly separated. No text, no labels, no numbers, no arrows, no people, no ground, no stones, no plants. NOT Japanese, NOT new garden-centre timber, NOT milled round poles.
+THE POSTS: old peeled tree trunks standing upright, grey-brown and dry, a little irregular in outline and never perfectly straight, long vertical drying cracks that run up into the top; the top end is worn round, split and slightly uneven, with growth rings and radial cracks; darker and damp-stained near the ground; small patches of dull green moss on one side only.
+THE RAILS: peeled thin logs, 8 to 10 cm thick, gently and irregularly bent, one end a bit thicker than the other, small knots, fine lengthwise cracks, tops of the rails bleached greyer.
+THE JOINT: the end of each rail sits in a chiselled notch cut into the side of the post, the cut faces and the edge of the notch are visible just beside the rope.
+THE ROPE: thick old three-strand hemp rope, about 2.5 cm thick, dull straw brown, a few loose fibres, twist clearly visible; pulled tight on the post.
+
+ITEM 1. Save to: art/references/QP06a/posts-cand-1.png
+Subject: FIVE DIFFERENT fence posts side by side in front view, exactly as laid out in the guide, each about 1 m tall, no rails, each with empty chiselled notches on its left and right side at three quarters of its height and at less than a third of its height; underneath each post the same post top seen from above at an angle. From left to right: (1) plain sturdy post, top worn round, rope of four turns crossing in a big X on the front; (2) shorter and thicker, top split right through by one wide V-shaped crack, five straight turns lying side by side and one loose turn hanging lower; (3) thinner, taller and slightly crooked, one side of the top broken away to a slope with splinters, rope old, grey and frayed, only two turns left; (4) knotty post with a stub of a cut branch and remains of bark on one side, double crossed rope; (5) the corner post, clearly the thickest, notches on the front face and on the right side instead of left and right, rope wound in both directions, more moss.
+
+ITEM 2. Save to: art/references/QP06a/posts-cand-2.png
+Subject: the same five posts again, second design, same layout, with other crack patterns and other wear.
+
+== 第三輪提示詞：出入口（entrance cand-1、2） ==
+ATTACHED PICTURES: picture 1 is a flat LAYOUT GUIDE drawn to scale: keep its positions, heights, thicknesses and spacing EXACTLY (trace it), but not its flat colours. Pictures 2 and 3 are crops of the scene concept (the old log fence round a village training ground in southern China): match their wood, their rope and how they are tied; the light there is sunset, use neutral daylight instead.
+COMMON RULES: realistic game-asset reference sheet, orthographic views, plain white background, even soft daylight, all views at one scale and on the same ground line, clearly separated. No text, no labels, no numbers, no arrows, no people, no ground, no stones, no plants. NOT Japanese, NOT new garden-centre timber, NOT milled round poles.
+THE POSTS: old peeled tree trunks standing upright, grey-brown and dry, a little irregular in outline and never perfectly straight, long vertical drying cracks that run up into the top; the top end is worn round, split and slightly uneven, with growth rings and radial cracks; darker and damp-stained near the ground; small patches of dull green moss on one side only.
+THE RAILS: peeled thin logs, 8 to 10 cm thick, gently and irregularly bent, one end a bit thicker than the other, small knots, fine lengthwise cracks, tops of the rails bleached greyer.
+THE JOINT: the end of each rail sits in a chiselled notch cut into the side of the post, the cut faces and the edge of the notch are visible just beside the rope.
+THE ROPE: thick old three-strand hemp rope, about 2.5 cm thick, dull straw brown, a few loose fibres, twist clearly visible; pulled tight on the post.
+
+ITEM 1. Save to: art/references/QP06a/entrance-three-view-cand-1.png
+Subject: the ENTRANCE of the fence: two forked tree-trunk posts, 2.5 m apart, trunk 24 cm thick, each one a natural forked trunk whose top divides into two short stubby arms (the fork is grown wood, thick and strong, the arms sawn off and worn round, one arm longer than the other), total height 1.35 m. When closed, a long pole rests in both forks and bars the way. Here the way is OPEN: the pole has been swung aside; one end still lies in the fork of the left post and the other end rests on the ground 2.4 m behind it, so the space between the posts is free. Each post has four turns of old hemp rope below the fork and empty chiselled notches on its outer side for the fence rails. Top left: front view (the pole is seen end-on in the left fork). Top right: side view (the pole slopes down from the fork to the ground). Bottom left: back view (left and right swapped). Bottom right: three-quarter view from the front at eye height.
+
+ITEM 2. Save to: art/references/QP06a/entrance-three-view-cand-2.png
+Subject: the same entrance, second design, same layout, other forks, other cracks, the pole a little more bent.
+
+== 第四輪提示詞：木樁（posts cand-3、4） ==
+ATTACHED PICTURES: picture 1 is a flat LAYOUT GUIDE drawn to scale: keep its positions, heights, thicknesses and spacing EXACTLY (trace it), but not its flat colours. Pictures 2 and 3 are crops of the scene concept (the old log fence round a village training ground in southern China): match their wood, their rope and how they are tied; the light there is sunset, use neutral daylight instead.
+COMMON RULES: realistic game-asset reference sheet, orthographic views, plain white background, even soft daylight, all views at one scale and on the same ground line, clearly separated. No text, no labels, no numbers, no arrows, no people, no ground, no stones, no plants. NOT Japanese, NOT new garden-centre timber, NOT milled round poles.
+THE POSTS: old peeled tree trunks standing upright, grey-brown and dry, a little irregular in outline and never perfectly straight, long vertical drying cracks that run up into the top; the top end is worn round, split and slightly uneven, with growth rings and radial cracks; darker and damp-stained near the ground; small patches of dull green moss on one side only.
+THE RAILS: peeled thin logs, 8 to 10 cm thick, gently and irregularly bent, one end a bit thicker than the other, small knots, fine lengthwise cracks, tops of the rails bleached greyer.
+THE JOINT: the end of each rail sits in a chiselled notch cut into the side of the post, the cut faces and the edge of the notch are visible just beside the rope.
+THE ROPE: thick old three-strand hemp rope, about 2.5 cm thick, dull straw brown, a few loose fibres, twist clearly visible; pulled tight on the post.
+
+ITEM 1. Save to: art/references/QP06a/posts-cand-3.png   (landscape 1536 x 1024)
+Subject: FIVE DIFFERENT fence posts side by side in front view, exactly as laid out in the guide, no rails; underneath each post the same post top seen from above at an angle. THE NOTCHES: posts 1 to 4 have four empty notches, one on the left and one on the right edge at three quarters of the height, one on the left and one on the right edge at three tenths of the height, exactly where the white bites are in the guide; each notch is a flat seat 10 cm tall chopped 3 cm deep across the side of the round trunk, with chisel marks, a rail end 9 cm thick must fit into it. The rope goes round the post AT THE HEIGHT OF THE UPPER NOTCHES, passing just above and just below them, as in the guide, not above both notches. From left to right: (1) plain sturdy post, top worn round, rope crossing in a big X on the front; (2) shorter and thicker, top split right through by one wide V-shaped crack, five straight turns lying side by side and one loose turn hanging lower; (3) thinner, taller and slightly crooked, one side of the top broken away to a slope with splinters, rope old, grey and frayed, only two turns left; (4) knotty post with a stub of a cut branch and remains of bark on one side, crossed rope; (5) the corner post, clearly the thickest: its notches are in the middle of the FRONT face and on the RIGHT edge, none on the left edge; crossed rope of three strands each way, more moss.
+
+ITEM 2. Save to: art/references/QP06a/posts-cand-4.png   (landscape 1536 x 1024)
+Subject: the same five posts again, second design, same layout, with other crack patterns and other wear.
+
+== 第四輪提示詞：出入口（entrance cand-3、4） ==
+ATTACHED PICTURES: picture 1 is a flat LAYOUT GUIDE drawn to scale: keep its positions, heights, thicknesses and spacing EXACTLY (trace it), but not its flat colours. Pictures 2 and 3 are crops of the scene concept (the old log fence round a village training ground in southern China): match their wood, their rope and how they are tied; the light there is sunset, use neutral daylight instead.
+COMMON RULES: realistic game-asset reference sheet, orthographic views, plain white background, even soft daylight, all views at one scale and on the same ground line, clearly separated. No text, no labels, no numbers, no arrows, no people, no ground, no stones, no plants. NOT Japanese, NOT new garden-centre timber, NOT milled round poles.
+THE POSTS: old peeled tree trunks standing upright, grey-brown and dry, a little irregular in outline and never perfectly straight, long vertical drying cracks that run up into the top; the top end is worn round, split and slightly uneven, with growth rings and radial cracks; darker and damp-stained near the ground; small patches of dull green moss on one side only.
+THE RAILS: peeled thin logs, 8 to 10 cm thick, gently and irregularly bent, one end a bit thicker than the other, small knots, fine lengthwise cracks, tops of the rails bleached greyer.
+THE JOINT: the end of each rail sits in a chiselled notch cut into the side of the post, the cut faces and the edge of the notch are visible just beside the rope.
+THE ROPE: thick old three-strand hemp rope, about 2.5 cm thick, dull straw brown, a few loose fibres, twist clearly visible; pulled tight on the post.
+
+ITEM 1. Save to: art/references/QP06a/entrance-three-view-cand-3.png   (PORTRAIT 1024 x 1536)
+Subject: the ENTRANCE of the fence, three views in three rows, exactly as in the guide. TOP ROW, front view: TWO posts 2.5 m apart standing on one ground line with a wide empty gap between them; both posts belong to this one view. MIDDLE ROW, side view: one post and the long pole sloping down to the right from its fork to the ground 2.4 m behind. BOTTOM ROW, back view: again BOTH posts, left and right swapped. The posts are natural forked tree trunks, trunk 24 cm thick, total height 1.35 m, whose top divides into two short stubby arms (the fork is grown wood, thick and strong, the arms sawn off and worn round, one arm longer than the other; the two posts have different forks). When closed, a long pole rests in both forks and bars the way; here the way is OPEN: one end of the pole still LIES IN THE FORK of the left post, between its two arms, seen end-on as a round cut end in the front view, and the other end rests on the ground far behind it. Below the fork each post has four turns of old hemp rope. Each post has two empty chiselled notches for the fence rails, one at 0.72 m and one at 0.30 m height, only on its OUTER side (away from the gap): on the left edge of the left post and on the right edge of the right post.
+
+ITEM 2. Save to: art/references/QP06a/entrance-three-view-cand-4.png   (PORTRAIT 1024 x 1536)
+Subject: the same entrance, second design, same layout, other forks, other cracks, the pole a little more bent.
+
+== 第四輪提示詞：橫木（rails cand-1、2） ==
+ATTACHED PICTURES: picture 1 is a flat LAYOUT GUIDE drawn to scale: keep its positions, heights, thicknesses and spacing EXACTLY (trace it), but not its flat colours. Pictures 2 and 3 are crops of the scene concept (the old log fence round a village training ground in southern China): match their wood, their rope and how they are tied; the light there is sunset, use neutral daylight instead.
+COMMON RULES: realistic game-asset reference sheet, orthographic views, plain white background, even soft daylight, all views at one scale and on the same ground line, clearly separated. No text, no labels, no numbers, no arrows, no people, no ground, no stones, no plants. NOT Japanese, NOT new garden-centre timber, NOT milled round poles.
+THE POSTS: old peeled tree trunks standing upright, grey-brown and dry, a little irregular in outline and never perfectly straight, long vertical drying cracks that run up into the top; the top end is worn round, split and slightly uneven, with growth rings and radial cracks; darker and damp-stained near the ground; small patches of dull green moss on one side only.
+THE RAILS: peeled thin logs, 8 to 10 cm thick, gently and irregularly bent, one end a bit thicker than the other, small knots, fine lengthwise cracks, tops of the rails bleached greyer.
+THE JOINT: the end of each rail sits in a chiselled notch cut into the side of the post, the cut faces and the edge of the notch are visible just beside the rope.
+THE ROPE: thick old three-strand hemp rope, about 2.5 cm thick, dull straw brown, a few loose fibres, twist clearly visible; pulled tight on the post.
+
+ITEM 1. Save to: art/references/QP06a/rails-cand-1.png   (PORTRAIT 1024 x 1536)
+Subject: THREE DIFFERENT pairs of fence rails, one pair in each row, front view, exactly as laid out in the guide; each pair is an upper and a lower rail of 2.3 m, 42 cm apart. The pale grey shapes only show where the posts stand: draw NO posts, leave them out. Every rail end is a plain round pole end, about 9 cm thick, cut off flat. TOP ROW: two plain old peeled poles, the upper one sagging a little, with two or three small knots, the lower one bowed up a little with one old round scar where a branch was cut off. MIDDLE ROW: the upper rail has begun to sag and is held up near its middle by a thin crooked prop, a forked branch 5 cm thick that stands on the ground behind the lower rail and carries the upper rail in its small fork. BOTTOM ROW: the lower rail has broken near its middle and has been mended: a second shorter piece of pole, 26 cm long, is laid alongside the long splintery break and the two are bound together with eight tight turns of old hemp rope; a patch of dull green moss on the upper rail.
+
+ITEM 2. Save to: art/references/QP06a/rails-cand-2.png   (PORTRAIT 1024 x 1536)
+Subject: the same three pairs again, second design, same layout, other bends, other knots and cracks.
+
+== 第一、二輪（2026-12-23，cand-1～8，已不用）==
 尺寸：樁高 1.0 m、直徑約 20 cm、樁距 2.5 m（樁高的 2.5 倍）。
 
 三視圖：兩輪各 4 張，共 8 張，原尺寸存檔。
@@ -7,7 +119,7 @@ QP06a 演武場圍籬（一段）／參考圖選稿（2026-12-23）
 - 第一輪 cand-1～4：1.39、1.51、1.43、1.48（太短）
 - 第二輪 cand-5～8：4.12、4.89、4.65、4.87（太長）
 
-選用：fence-three-view-cand-5.png（78 分，只當接頭、麻繩、木紋的參考）。接頭最清楚：樁側面看得到鑿痕，麻繩在樁上纏四圈再交叉綁到橫木，絞紋清楚，和設計圖 T2 最像；兩根樁頂的裂法不同，背面左右對調正確；兩道橫木彎的方向不同。扣分在比例：樁距是樁高的 4.12 倍。
+當時的首選：fence-three-view-cand-5.png（78 分，只當接頭、麻繩、木紋的參考）。接頭最清楚：樁側面看得到鑿痕，麻繩在樁上纏四圈再交叉綁到橫木，絞紋清楚，和設計圖 T2 最像；兩根樁頂的裂法不同，背面左右對調正確；兩道橫木彎的方向不同。扣分在比例：樁距是樁高的 4.12 倍。
 
 其他候選：
 - cand-7，74 分：麻繩交叉很自然，但看不到凹槽，樁距 4.65 倍，側面圖的地面線比正面低。
@@ -16,7 +128,7 @@ QP06a 演武場圍籬（一段）／參考圖選稿（2026-12-23）
 - cand-2，72 分：第一輪最好，麻繩和樁頂好；樁距 1.51 倍，看不到凹槽。
 - cand-4，71 分；cand-3，70 分；cand-1，69 分：問題相同，樁距太短，看不到凹槽。
 
-決定（2026-12-23）：圍籬沿用 cand-5，不再出圖。只參考它的接頭、麻繩和木紋；尺寸照規格，樁高 1.0 m、樁距 2.5 m，不照圖的比例。
+（這個決定已由 2026-12-30 的第三、四輪取代。）
 
 不照做：
 - 長度不照圖。樁高 1.0 m、樁徑 20 cm、樁距 2.5 m 照工作包做。

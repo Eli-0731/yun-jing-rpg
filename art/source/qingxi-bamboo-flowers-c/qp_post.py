@@ -4,18 +4,19 @@ trunk()     one log as a grid of rows and columns. Each drying crack owns three 
             sawn top, so a crack is a real wedge with sharp lips. Beaten hollows, knots, bark, a side split away: all in the same skin.
 splinters() fibres torn up round a hollow, slivers fixed at one end
 band()      a rope of three laid strands wound tight round the log (it bridges cracks and hollows), with its loose ends and stray hairs
+lash()      the same rope tied crosswise over the rails of a fence (QP06a)
 stones(), earth(), grass()   what holds the foot
 
 Metres; front is -Y, angle 0 = front, + towards +X; z = 0 is the ground and nothing goes below it. Points carry what the materials (qp_post_mats) read:
 tv shade of the piece, crack 0-1, hol (0 in the middle of a hollow, 1 at its rim, 3 far away), end (1 above and below a hollow, 0 beside it), bark 0-1, cleft 0-1, knot 0-1, and gid/row/col, from
 which qp_post_export builds the lower levels of detail.
 """
-from math import sin, cos, pi, sqrt, atan2, hypot, floor
+from math import sin, cos, pi, sqrt, atan2, asin, hypot, floor
 import random
 import bmesh
 import bpy
 import numpy as np
-from mathutils import geometry, Vector, noise
+from mathutils import geometry, Matrix, Vector, noise
 from mathutils.bvhtree import BVHTree
 
 V = Vector
@@ -96,7 +97,14 @@ class Log:
         bx, by = self.s.get('bend', (0, 0))
         k = z / self.H
         w = sin(pi * k)
-        return lx * z + bx * w, ly * z + by * w
+        x, y = lx * z + bx * w, ly * z + by * w
+        for n, wx, wy in self.s.get('waves', ()):                                # further bends, nought at both ends
+            x, y = x + wx * sin(n * pi * k), y + wy * sin(n * pi * k)
+        for z0, hook, wx, wy in self.s.get('veer', ()):                          # from z0 on it grows away to the side, within a length hook
+            t = max(0.0, z - z0)
+            t = t * t / (2 * hook) if t < hook else t - hook / 2
+            x, y = x + wx * t, y + wy * t
+        return x, y
 
     def hollow(self, a, z):
         """(how deep, u, end): u is 0 in the middle of the nearest beaten hollow and 1 at its rim; end is 1 above and below it, 0 beside it."""
@@ -123,11 +131,14 @@ class Log:
         """(radius, extras)"""
         s, k, sd = self.s, z / self.H, self.sd
         r = self.R * (1 + s.get('taper', 0.05) * (0.5 - k))
-        r *= 1 + 0.10 * max(0.0, 1 - z / 0.34) ** 2 * (1 + 0.8 * nz(cos(a) * 1.4, sin(a) * 1.4, sd))             # the butt swells a little
+        for z0, z1, f in s.get('thin', ()):                                      # from z0 to z1 it goes over into a thinner limb
+            r *= lerp(1, f, smooth(z, z0, z1))
+        am = s.get('am', 1.0)                                                    # how lumpy: 1 for a thick post
+        r *= 1 + s.get('swell', 0.10) * max(0.0, 1 - z / 0.34) ** 2 * (1 + 0.8 * nz(cos(a) * 1.4, sin(a) * 1.4, sd))             # the butt swells a little
         r *= 1 + s.get('oval', 0.03) * cos(2 * (a - s.get('oval_a', 0.6)) + 0.5 * z)
-        r += 0.0095 * nz(cos(a) * 1.5 + z * 0.35, sin(a) * 1.5, z * 1.5 + sd) + 0.0042 * nz(cos(a) * 2.6, sin(a) * 2.6, z * 5.5 + sd)
+        r += am * (0.0095 * nz(cos(a) * 1.5 + z * 0.35, sin(a) * 1.5, z * 1.5 + sd) + 0.0042 * nz(cos(a) * 2.6, sin(a) * 2.6, z * 5.5 + sd))
         tw = a - s.get('twist', 0.0) * z
-        r += s.get('flutes', 0.0050) * nz(cos(tw) * 5.0, sin(tw) * 5.0, z * 0.7 + sd) + 0.0026 * nz(cos(tw) * 14, sin(tw) * 14, z * 1.8 + sd)
+        r += s.get('flutes', 0.0050) * nz(cos(tw) * 5.0, sin(tw) * 5.0, z * 0.7 + sd) + am * 0.0026 * nz(cos(tw) * 14, sin(tw) * 14, z * 1.8 + sd)
         kn = 0.0
         for ka, kz, size, up in s.get('knots', ()):
             d = hypot(wrap(a - ka) * self.R, (z - kz) * 0.72) / size
@@ -149,11 +160,26 @@ class Log:
                 if on and p / w < r:
                     cl = max(cl, on * smooth(r - p / w, 0.0, 0.004))
                     r = lerp(r, p / w, on)
+        for q in s.get('notches', ()):                                         # a flat seat chopped into the side for the end of a rail
+            w = cos(wrap(a - q['a']))
+            if w > 0.2 and abs(z - q['z']) < q['hz'] + 0.03:
+                ax, ay = self.axis(z)
+                d = self.dir(q['a'])
+                cut = (z - q['z']) / 0.021 + 0.35 * nz(a * 3.0, z * 9, sd + q['z'])                  # one stroke of the chisel after the other
+                p = q['p'] - (ax * d[0] + ay * d[1]) + 0.0032 * (cut - floor(cut)) + 0.0016 * nz(a * 9, z * 30, sd)
+                p += 3.2 * max(0.0, abs(z - q['z']) - q['hz'] - 0.004 * nz(a * 6, q['z'] * 9, sd))
+                if p / w < r:
+                    cl = max(cl, smooth(r - p / w, 0.0, 0.003))
+                    r = p / w
         return r, dict(hol=u, end=end, bark=bk, cleft=cl, knot=kn)
 
     def top(self, x, y):
         s = self.s
         tx, ty = s.get('sawn', (0, 0))
+        if 'torn' in s:                                                          # not sawn but broken off: the fibres stand up in ragged steps
+            f = nz(x * 38, y * 38, self.sd + 3)
+            h = smooth(f, -0.12, 0.10) - 0.5 + 0.55 * nz(x * 95, y * 95, self.sd + 4) + 0.35 * nz(x * 190, y * 190, self.sd + 6)
+            return self.H + tx * x + ty * y + s['torn'] * h * (0.45 + 0.55 * smooth(x / self.R, -0.7, 0.5))
         return self.H + tx * x + ty * y + 0.0024 * nz(x * 26, y * 26, self.sd) - s.get('dome', 0.004) * (hypot(x, y) / self.R) ** 2.5
 
     def dir(self, a):
@@ -201,15 +227,20 @@ def trunk(name, mat, s, base=64):
         out = []
         for i in range(len(cr)):
             a, b = ce[i] + ha[i], ce[i + 1] - ha[i + 1]
+            if b < a:                                                            # two wide cracks meet: leave a sliver between them
+                a, b = (a + b) / 2 - 0.2 * nat, (a + b) / 2 + 0.2 * nat
             out += [ce[i], a] + [lerp(a, b, (k + 1) / (fill[i] + 1)) for k in range(fill[i])] + [b]
         return out
     # rows up the side: closer where the skin does more
     zs, z = [0.0], 0.0
     edges = [(h['z'] + q * h['hz'], 0.10) for h in s.get('hollows', ()) for q in (-1, 1)] + [(H, 0.14)] + [(q['z'], 0.12) for q in s.get('clefts', ())] + [(k[1], 0.05) for k in s.get('knots', ())]
+    edges += [(q['z'] + g * q['hz'], 0.045) for q in s.get('notches', ()) for g in (-1, 1)]
     while z < H - 0.030:
-        st = 0.024 - 0.0125 * max([0.0] + [1 - min(1.0, abs(z - q) / w) for q, w in edges])
+        st = s.get('step', 0.024) - s.get('step', 0.024) / 0.024 * 0.0125 * max([0.0] + [1 - min(1.0, abs(z - q) / w) for q, w in edges])
         z = min(z + st, H - 0.013)
         zs.append(z)
+    for q in (q['z'] + g * (q['hz'] + e) for q in s.get('notches', ()) for g in (-1, 1) for e in (0.0, 0.008)):
+        zs = sorted([z for z in zs if abs(z - q) > 0.005 or z in (0.0, H - 0.013)] + [q])
     wide = lambda c, z: c['w'] * (1 + 0.9 * (z / H) ** 5 * (c.get('z1') is None))
     b = Buf()
     rows, kind = [], []
@@ -242,7 +273,7 @@ def trunk(name, mat, s, base=64):
                 if not (c.get('z1') is None):
                     r2 -= inset; zz += drop + (L.top(r * d[0], r * d[1]) - H) * smooth(z, H - 0.30, H - 0.012)
                 p = (ax[0] + r2 * d[0], ax[1] + r2 * d[1], max(0.0, zz))
-                x = dict(x, crack=min(1.0, dd / 0.010))
+                x = dict(x, crack=min(1.0, dd / 0.010) * c.get('dark', 1.0))
             else:
                 r2 = r - inset * (1 + 0.6 * nz(aa * 6, 3.1, sd)) + (0.0009 if k in 'lr' and dep[i if k == 'r' else i] > 0.006 else 0)
                 x0, y0 = r * d[0], r * d[1]
@@ -253,6 +284,15 @@ def trunk(name, mat, s, base=64):
 
     rng = random.Random(s['seed'])
     gid = Buf.new_grid(kind='trunk')
+    butt = (0.02, 0.40, 0.74, 0.94) if s.get('butt') else ()                     # a pole shows its lower end too: from the heart out, then up the side
+    ax0 = L.axis(0.0)
+    for i, f in enumerate(butt):
+        an = angles([nat] * len(cr), 0.0)
+        ids = []
+        for a in an:
+            d, r = L.dir(wrap(a)), f * L.skin(wrap(a), 0.0)[0]
+            ids.append(b.vert((ax0[0] + r * d[0], ax0[1] + r * d[1], 0.0016 * nz(r * d[0] * 40, r * d[1] * 40, sd) * (1 - f) + 0.003 * (f > 0.9)), row=len(rows), col=len(ids), gid=gid, knot=0.45 * (f > 0.9)))
+        rows.append((ids, an, 0.0)); kind.append('butt')
     for z in zs:
         ring_side(z, 0.0, 0.0, 0.0)
     ring_side(H - 0.0125, 0.0030, 0.0065, 1.0)
@@ -285,7 +325,7 @@ def trunk(name, mat, s, base=64):
                 r1 = L.skin(aa, H - 0.004)[0] - c['d'] * max(0.0, env(c, H)) * 1.08
                 r1 = max(r1, inn + 0.004)
                 rr, zt, ck = lerp(r1, inn, t), lerp(H - dzr[i] * 0.80 - 0.0125, zt - 0.002, t), 1 - 0.7 * t
-            ids.append(b.vert((ax[0] + rr * d[0], ax[1] + rr * d[1], zt), row=len(rows), col=len(ids), gid=gid, crack=ck, cleft=0.0))
+            ids.append(b.vert((ax[0] + rr * d[0], ax[1] + rr * d[1], zt), row=len(rows), col=len(ids), gid=gid, crack=ck * cr[i].get('dark', 1.0) if k == 'v' else ck, cleft=0.85 * ('torn' in s)))
         rows.append((ids, an, H)); kind.append('cap')
     for i, r in enumerate(range(n_side - 3, len(rows))):                          # over the worn edge: 1 where the side ends, 0 on the top (attribute knot)
         for j in rows[r][0]:
@@ -294,10 +334,17 @@ def trunk(name, mat, s, base=64):
     big = max(rim)
     capuv = lambda i: ((b.v[i][0] - ax[0]) / big, (b.v[i][1] - ax[1]) / big)
     capb = lambda i: (b.v[i][0] - ax[0] + 9, b.v[i][1] - ax[1])
-    an0 = rows[0][1][0]
+    an0 = rows[len(butt)][1][0]
+    big0 = max(hypot(b.v[i][0] - ax0[0], b.v[i][1] - ax0[1]) for i in rows[len(butt)][0])
     room = [0.0]                                                                 # atlas: a crack's walls stand steep, give each half a centimetre
     for k in range(n):
-        room.append(room[-1] + 0.005 * ('v' in (cols[k][1], cols[(k + 1) % n][1])))
+        room.append(room[-1] + s.get('room', 0.005) * ('v' in (cols[k][1], cols[(k + 1) % n][1])))
+    fine = s.get('fine', 1.0)                                                    # the grain is drawn out: more texels across it, fewer along it, the same area
+    zones = list(s.get('zones', ())) or ([(s['cut'],)] if s.get('cut', H) < H else [])    # the skin lies in the atlas in several lengths: (up to height, texels across, along)
+    cuts = [len(butt) + min(range(len(zs)), key=lambda i: abs(zs[i] - q[0])) for q in zones]
+    share = [(*q[1:3],) if len(q) > 1 else (fine, 1 / fine) for q in zones] + [(fine, 1 / fine)]
+    vs = [k for k in range(1, n) if cols[k][1] == 'v']                           # and in several widths, parted at the bottom of a crack
+    part = sorted({min(vs, key=lambda k: abs(rows[len(butt)][1][k] - an0 - 2 * pi * j / s['segs'])) for j in range(1, s['segs'])}) if s.get('segs', 1) > 1 else []
     for r in range(len(rows) - 1):
         (A, aa, za), (B, ab, zb) = rows[r], rows[r + 1]
         cap = kind[r + 1] == 'cap'
@@ -312,11 +359,17 @@ def trunk(name, mat, s, base=64):
                 for v_, l_ in zip(*pr):
                     dd = (V(b.v[idx[v_]]) - V(b.v[idx[l_]])).length
                     g[v_] = (g[v_][0], g[l_][1] + (dd if cols[k2][1] == 'v' else -dd))
-            if cap:
+            if r < len(butt):
+                pl = [(b.v[i][0] - ax0[0], b.v[i][1] - ax0[1]) for i in idx]
+                b.face(idx, g, [(x / big0, y / big0) for x, y in pl], [(12 - x, y) for x, y in pl])
+            elif cap:
                 b.face(idx, g, [capuv(i) for i in idx], [capb(i) for i in idx])
             else:
                 zr = lambda q: (za, za, zb, zb)[q] + 0.006 * max(0, (r if q < 2 else r + 1) - (n_side - 3))
-                b.face(idx, g, [capuv(i) for i in idx] if r >= n_side - 3 else None, [((w - an0) * R + room[k + (q in (1, 2))], zr(q)) for q, w in enumerate((wa[0], wa[1], wb[1], wb[0]))])
+                zn = sum(r >= c for c in cuts)
+                fu, fv = share[zn]
+                off = 60 * zn + 12 * sum(k >= c for c in part)
+                b.face(idx, g, [capuv(i) for i in idx] if r >= n_side - 3 else None, [(fu * ((w - an0) * R + room[k + (q in (1, 2))]) + off, zr(q) * fv) for q, w in enumerate((wa[0], wa[1], wb[1], wb[0]))])
     x0, y0 = 0.0, 0.0
     m = b.vert((ax[0], ax[1], L.top(0, 0)), row=len(rows), col=-1, gid=gid)
     B = rows[-1][0]
@@ -337,9 +390,12 @@ def trunk(name, mat, s, base=64):
                 ks.add(j)
         return sorted(ks)
     nr = len(rows)
-    r1 = sorted({0, *[i for i in range(n_side) if i % 3 != 1 or i >= n_side - 3], *range(n_side, nr)})
-    r2 = sorted({0, *[i for i in range(0, n_side - 4, 3)], n_side - 3, n_side - 1, n_side, nr - 3})
-    Buf.grids[gid].update(cols=n, total=nr, apex=True, rows=(r1, r2), keep=(keep(max(4, len(cr) * 2 // 3), 1), keep(3, 2)))
+    few = bool(s.get('butt'))                                                    # a pole has few columns to spare, so it gives up more rows
+    r1 = sorted({0, *[i for i in range(n_side) if (i % 2 == 0 if few else i % 3 != 1) or i >= n_side - 3], *range(n_side, nr)})
+    r2 = sorted({0, *[i for i in range(0, n_side - 4, 4 if few else 3)], n_side - 3, n_side - 1, n_side, nr - 3})
+    seat = [i + len(butt) for i, z in enumerate(zs) if any(abs(abs(z - q['z']) - q['hz'] - e) < 1e-6 for q in s.get('notches', ()) for e in (0.0, 0.008))]
+    r1, r2 = (sorted({*r, *seat, *((len(butt) - 1, len(butt)) if butt else ()), *cuts}) for r in (r1, r2))
+    Buf.grids[gid].update(cols=n, total=nr, apex=True, rows=(r1, r2), keep=tuple(sorted({*q, *part}) for q in (keep(max(4, len(cr) * 2 // 3), 1), keep(3, 2))))
     o = b.obj(name, mat, 46)
     print(f'{name}: {nr} rows x {n} columns, {len(cr)} cracks, {2 * nr * n} tris')
     return o, L
@@ -414,6 +470,43 @@ def splinters(name, mat, L, s):
     if not done:
         return None
     print(f'{name}: {done}')
+    return b.obj(name, mat, 24)
+
+
+def bristle(name, mat, L, s):
+    """A post that broke off: its wood has parted along the grain, so the break is a brush of upright splits, longest where it tore last (+x). Flat side
+    along the growth rings, some blunt, some drawn out to a point. s['bristle'] = dict(n=, ln=(shortest, longest), w=(narrowest, widest))"""
+    q = s.get('bristle')
+    if not q:
+        return None
+    rng = random.Random(s['seed'] * 23 + 7)
+    b = Buf()
+    ax = L.axis(L.H)
+    laid = []
+    for k in range(q['n'] * 6):
+        if len(laid) >= q['n']:
+            break
+        a, f = rng.uniform(-pi, pi), sqrt(rng.random())
+        r = f * (L.skin(a, L.H - 0.01)[0] - 0.007)
+        d = L.dir(a)
+        x, y = r * d[0], r * d[1]
+        w = lerp(*q['w'], rng.random() ** 1.5)
+        if any(hypot(x - u, y - v) < 0.40 * (w + o) for u, v, o in laid):
+            continue
+        laid.append((x, y, w))
+        far = smooth(x / L.R, -0.8, 0.8)
+        up = lerp(*q['ln'], (rng.random() ** 1.5 + 0.7 * (rng.random() < 0.06)) * (0.35 + 0.65 * far))
+        z0 = L.top(x, y) - 0.026
+        ln, m = up + 0.026, 4
+        t = rng.gauss(0, 0.35)
+        n0 = V((d[0] * cos(t) - d[1] * sin(t), d[0] * sin(t) + d[1] * cos(t), 0))
+        lean = V((rng.gauss(0, 0.05), rng.gauss(0, 0.05), 0)) + V((d[0], d[1], 0)) * 0.05 * f
+        bow = rng.gauss(0, 0.05)
+        pts = [V((ax[0] + x, ax[1] + y, z0)) + V((0, 0, ln * i / (m - 1))) + lean * ln * i / (m - 1) + n0 * bow * ln * (i / (m - 1)) ** 2 for i in range(m)]
+        gid = Buf.new_grid(kind='sliver', cols=3, total=m, rows=((0, 2, m - 1), (0, m - 1)), keep=((0, 1, 2), (0, 1, 2)), drop=(rng.random() < 0.25, rng.random() < 0.60))
+        blunt = rng.random() < 0.68
+        sliver(b, pts, [n0] * m, w, w * rng.uniform(0.45, 0.75), gid, rng.random(), rng.uniform(0, 1.6), tip=rng.uniform(0.34, 0.66) if blunt else 0.24, pw=rng.uniform(3.0, 6.0) if blunt else rng.uniform(1.9, 3.2), hol=3.0, cleft=1.0)
+    print(f'{name}: {len(laid)} splits')
     return b.obj(name, mat, 24)
 
 
@@ -612,6 +705,145 @@ def rest_on(arr, r, R, laid):
     return k
 
 
+def spin(name, mat, L, W, key, laid, q, seed, rng):
+    """The rope along key = (angle, height, how far off the skin in r); its first `laid` points lie on the wood, the rest on whatever is there."""
+    r = q['r']
+    arr = np.array(key)
+    for _ in range(2):                                                             # take the corners out
+        arr[1:-1] = 0.25 * arr[:-2] + 0.5 * arr[1:-1] + 0.25 * arr[2:]
+    arr[:, 2] = rest_on(arr, r, L.R, laid)
+    for _ in range(1):
+        arr[1:-1] = 0.25 * arr[:-2] + 0.5 * arr[1:-1] + 0.25 * arr[2:]
+    pts, out = [], []
+    for a, z, k in arr:
+        rr = W(a, z) + k * r
+        x, y = L.axis(z)
+        d = L.dir(a)
+        pts.append(V((x + rr * d[0], y + rr * d[1], z))); out.append(V((d[0], d[1], 0)))
+    b = Buf()
+    X, O, T, at = cord_mesh(b, pts, out, r, q.get('tv', 0.5), seed)
+    frayed(b, V(X[0]), -V(T[0]), V(O[0]), r, rng, 14, 0.026)
+    frayed(b, V(X[-1]), V(T[-1]), V(O[-1]), r, rng, 18, 0.036)
+    for _ in range(q.get('hairs', 46)):                                            # stray hairs
+        i = rng.randrange(2, len(X) - 2)
+        a = rng.uniform(-1.25, 1.25)
+        o, s_, t = V(O[i]), V(np.cross(T[i], O[i])), V(T[i])
+        nn = (o * cos(a) + s_ * sin(a)).normalized()
+        ln = rng.uniform(0.010, 0.026)
+        way = t * rng.choice((-1, 1)) * rng.uniform(0.3, 1) + nn * rng.uniform(0.35, 0.9) + s_ * rng.uniform(-.4, .4)
+        p0 = V(X[i]) + nn * r * 0.86
+        pts2 = [p0 + way.normalized() * ln * k + V((0, 0, -0.2 * ln * k * k)) for k in (0, 0.5, 1)]
+        gid = Buf.new_grid(kind='sliver', cols=3, total=3, rows=((0, 2), None), keep=((0, 1, 2), None), drop=(rng.random() < 0.7, True))
+        sliver(b, pts2, [nn] * 3, rng.uniform(0.0007, 0.0013), 0.0006, gid, rng.random(), rng.uniform(0, 1), tip=0.35)
+    print(f'{name}: {at[-1]:.2f} m of rope, {len(b.f)} faces')
+    return b.obj(name, mat, 80)
+
+
+def crossed(n, r, hr, turns=0):
+    """Turns for lash(): n hoops that pass over the rail on the left and under it on the right, then n the other way round, so that they cross in an X in
+    front and behind and hold the rail in its seat from above and below; `turns` plain ones above it to finish."""
+    p = 2 * r * 1.06
+    A, o = hr + r + (n - 1) / 2 * p, [(i - (n - 1) / 2) * p for i in range(n)]
+    top = A + (n - 1) / 2 * p
+    return [(A + x, -A + x, None, None) for x in o] + [(-A + x, A + x, None, None) for x in o] + [(top + p * (i + 0.9), top + p * (i + 1.1), None, None) for i in range(turns)]
+
+
+def straight(up, low, r, hr, loose=0.0, gap=0.0022):
+    """Turns for lash(): `up` of them pass above the rails and `low` below, drawn together side by side in front and behind; loose: one more has slipped
+    down and hangs that much lower in front."""
+    p, n = 2 * r * 1.0, up + low
+    h = [hr + r + p * (up - 1 - i) for i in range(up)] + [-hr - r - p * i for i in range(low)]
+    m = [p * ((n - 1) / 2 - i) for i in range(n)]
+    m = [y * 0.96 + (-gap if i < up else gap) for i, y in enumerate(m)]    # (drawn tight; gap 0: all equally close)
+    t = [(x, x - 0.1 * p, y, y - 0.4 * p) for x, y in zip(h, m)]
+    if loose:
+        k = -hr - r - p * low - 0.004
+        t.append((k, k - 0.006, k - loose, k - 0.010))
+    return t
+
+
+def lash(name, mat, L, q, seed):
+    """The rope that holds two rails in the sides of a post. It lies on the post only, close above and below the rails, so a rail may come in at a slant.
+    q: rails = the two angles where the rails come in (seen the way the rope runs), z = height of the rails' axis, r = the rope's radius,
+    turns = [(height at the first rail, at the second, half-way between them, half-way back)] from z, None = straight across; first = turns of the first
+    layer; tail = length of the loose end"""
+    rng = random.Random(seed)
+    r, zr = q['r'], q['z']
+    a1, a2 = q['rails']
+    gap = (a2 - a1, 2 * pi - (a2 - a1))
+    st = 0.045
+    hug = min(abs(h) for t in q['turns'] for h in t[:2])                           # how far the innermost turn stays off the rail's axis
+    way = [zr + h for t in q['turns'] for h in t[:2]]                              # heights where the rope passes the rails: a1, a2, a1, ...
+    mid = [m for t in q['turns'] for m in t[2:4]]
+    first = 2 * q.get('first', len(q['turns']))
+    lowest = min([min(way)] + [zr + m for m in mid if m is not None])
+    tail = q.get('tail', 0.08)
+    W = Wrap(L, lowest - tail - 0.12, max(way) + 0.10, r)
+    z0 = way[0] - 0.030 * (1 if way[0] > zr else -1)
+    key = [(a1 - 1.35 * (1 - i / 24), lerp(z0, way[0], smooth(i / 24)), 0.90) for i in range(24)]            # the first end lies under the turns that follow
+    a, laid = a1, 0
+    jit = [rng.uniform(-0.0016, 0.0016) for _ in way]
+    for i in range(len(way) - 1):
+        if i == first - 1:
+            laid = len(key)
+        g = gap[i % 2]
+        m = max(4, round(g / st))
+        h0, h1 = way[i] + jit[i], way[i + 1] + jit[i + 1]
+        for j in range(m):
+            t = j / m
+            h = lerp(h0, h1, 0.5 - 0.5 * cos(pi * t))
+            if mid[i] is not None and q.get('hug'):                                # past the rail they come together at once and run side by side
+                n0, n1 = (min(q_ * g, asin(min(1.0, k_ * hug / (L.R + r)))) / g for q_, k_ in ((0.12, 0.30), (0.46, 1.42)))
+                h = lerp(h0 if t < 0.5 else h1, zr + mid[i], smooth(t, n0, n1) * (1 - smooth(t, 1 - n1, 1 - n0)))
+            elif mid[i] is not None:
+                h += (zr + mid[i] - (h0 + h1) / 2) * sin(pi * t) ** 2
+            key.append((a + g * t, h, 0.90))
+        a += g
+    laid = laid or len(key)
+    zN, low = way[-1], min(way) - 1.2 * r
+    fall = [(0.0, 0.0), (0.30, 0.0), (0.62, 0.5 * (low - zN)), (0.82, low - zN), (0.90, low - zN - 0.45 * tail), (0.93, low - zN - tail)]
+    k_ = min(1.0, (gap[1] - 0.35) / 1.3)                                            # (it hangs clear of the next rail)
+    for (u0, h0), (u1, h1) in zip(fall, fall[1:]):
+        m = max(3, int(hypot((u1 - u0) * k_ * L.R, h1 - h0) / 0.012))
+        key += [(a + k_ * lerp(u0, u1, i / m), zN + lerp(h0, h1, i / m), 0.9) for i in range(1, m + 1)]
+    return spin(name, mat, L, W, key, laid, q, seed, rng)
+
+
+class Pair:
+    """Two poles side by side, seen as one log: what a rope round both of them lies on. off: where the second one stands, (x, y, z)."""
+
+    def __init__(self, A, B, off):
+        self.A, self.B, self.off, self.H, self.R = A, B, off, max(A.H, B.H), max(A.R, B.R) * 1.5
+
+    def axis(self, z):
+        (ax, ay), (bx, by) = self.A.axis(z), self.B.axis(z - self.off[2])
+        return (ax + bx + self.off[0]) / 2, (ay + by + self.off[1]) / 2
+
+    def dir(self, a):
+        return sin(a), -cos(a)
+
+    def skin(self, a, z):
+        d, m, far = self.dir(a), self.axis(z), 0.0
+        for L, o in ((self.A, (0, 0, 0)), (self.B, self.off)):
+            zz = min(L.H, max(0.0, z - o[2]))
+            x, y = L.axis(zz)
+            x, y = x + o[0] - m[0], y + o[1] - m[1]
+            r = L.skin(wrap(a), zz)[0]
+            t = x * d[0] + y * d[1]
+            h = r * r - (x * x + y * y - t * t)
+            if h > 0:
+                far = max(far, t + sqrt(h))
+        return far, {}
+
+
+def lay(objs, x0, z0, y0=0.0):
+    """A pole made standing up, laid down along +X: its foot at x0, its axis at height z0. Its front stays in front, its angle -pi/2 comes on top."""
+    M = Matrix(((0, 0, 1, x0), (0, 1, 0, y0), (-1, 0, 0, z0), (0, 0, 0, 1)))
+    for o in objs:
+        o.data.transform(M)
+    return objs
+
+
 def band(name, mat, L, q, seed):
     """One rope: q = dict(z height of the lowest turn, turns, r, a where the ends are, cross: runs back over its own turns in front as an X,
     slack: the lowest turn has slipped (metres), ends: length of the two loose ends)."""
@@ -665,35 +897,7 @@ def band(name, mat, L, q, seed):
             t = i / k_n
             key.append((aN + lerp(pr[0], f[0], t), zN + lerp(pr[1], f[1], t), lerp(pr[2], f[2], smooth(t))))
         pr = f
-    arr = np.array(key)
-    for _ in range(2):                                                             # take the corners out
-        arr[1:-1] = 0.25 * arr[:-2] + 0.5 * arr[1:-1] + 0.25 * arr[2:]
-    arr[:, 2] = rest_on(arr, r, L.R, laid)
-    for _ in range(1):
-        arr[1:-1] = 0.25 * arr[:-2] + 0.5 * arr[1:-1] + 0.25 * arr[2:]
-    pts, out = [], []
-    for a, z, k in arr:
-        rr = W(a, z) + k * r
-        x, y = L.axis(z)
-        d = L.dir(a)
-        pts.append(V((x + rr * d[0], y + rr * d[1], z))); out.append(V((d[0], d[1], 0)))
-    b = Buf()
-    X, O, T, at = cord_mesh(b, pts, out, r, q.get('tv', 0.5), seed)
-    frayed(b, V(X[0]), -V(T[0]), V(O[0]), r, rng, 14, 0.026)
-    frayed(b, V(X[-1]), V(T[-1]), V(O[-1]), r, rng, 18, 0.036)
-    for _ in range(q.get('hairs', 46)):                                            # stray hairs
-        i = rng.randrange(2, len(X) - 2)
-        a = rng.uniform(-1.25, 1.25)
-        o, s_, t = V(O[i]), V(np.cross(T[i], O[i])), V(T[i])
-        nn = (o * cos(a) + s_ * sin(a)).normalized()
-        ln = rng.uniform(0.010, 0.026)
-        way = t * rng.choice((-1, 1)) * rng.uniform(0.3, 1) + nn * rng.uniform(0.35, 0.9) + s_ * rng.uniform(-.4, .4)
-        p0 = V(X[i]) + nn * r * 0.86
-        pts2 = [p0 + way.normalized() * ln * k + V((0, 0, -0.2 * ln * k * k)) for k in (0, 0.5, 1)]
-        gid = Buf.new_grid(kind='sliver', cols=3, total=3, rows=((0, 2), None), keep=((0, 1, 2), None), drop=(rng.random() < 0.7, True))
-        sliver(b, pts2, [nn] * 3, rng.uniform(0.0007, 0.0013), 0.0006, gid, rng.random(), rng.uniform(0, 1), tip=0.35)
-    print(f'{name}: {at[-1]:.2f} m of rope, {len(b.f)} faces')
-    return b.obj(name, mat, 80)
+    return spin(name, mat, L, W, key, laid, q, seed, rng)
 
 
 # ------------------------------------------------------------------ the foot
@@ -809,7 +1013,8 @@ def clods(name, mat, L, s):
 
 
 def earth(name, mat, L, s):
-    """The earth trodden in round the post: a low uneven heap that runs out to the ground."""
+    """The earth trodden in round the post: a low uneven heap that runs out to the ground. s['earth']['skirt']: so deep its edge goes on below z = 0, so
+    that it does not stand clear of ground that is not quite flat (slabs, a slope)."""
     b = Buf()
     e = s['earth']
     seg = HEAP_N
@@ -824,6 +1029,17 @@ def earth(name, mat, L, s):
                 f = (prev[k], ring[k], ring[k2], prev[k2])
                 b.face(f, None, None, [(b.v[i][0] + 6, b.v[i][1]) for i in f])
         prev = ring
+    if e.get('skirt'):                                                           # ... as a slope, its outline calmer further down
+        rr = [hypot(b.v[i][0], b.v[i][1]) for i in prev]
+        an = [atan2(b.v[i][1], b.v[i][0]) for i in prev]
+        for q, out in ((0.24, 0.018), (1.0, 0.066)):
+            rr = [max(r + 0.004, 0.5 * r + 0.25 * (rr[k - 1] + rr[(k + 1) % seg]) + out * (0.65 if q == 1.0 else 1.0)) for k, r in enumerate(rr)]
+            ring = [b.vert((cos(a) * r, sin(a) * r, -e['skirt'] * q + (0.004 * nz(cos(a) * 3, sin(a) * 3, L.sd) if q < 1 else 0)), hol=1.0) for r, a in zip(rr, an)]
+            for k in range(seg):
+                k2 = (k + 1) % seg
+                f = (prev[k], ring[k], ring[k2], prev[k2])
+                b.face(f, None, None, [(b.v[i][0] + 6, b.v[i][1]) for i in f])
+            prev = ring
     return b.obj(name, mat)
 
 
