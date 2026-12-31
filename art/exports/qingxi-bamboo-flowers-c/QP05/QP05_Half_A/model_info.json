@@ -1,0 +1,437 @@
+{
+  "asset": "QP05_Half_A",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "QP05_Half_A_Detail_Fallen_LOD0"
+  ],
+  "name_zh": "柴用掉一半的柴棚",
+  "note": "棚體 1.975 × 0.729 × 1.396 m（寬×深×高，含屋頂）；帶皮木柱，三層樹皮瓦用竹片壓住、麻繩縫牢。柴靠左邊堆，往右一階一階降下去，右邊三分之一用空了，露出底下兩根墊木；棚內 53 根柴，柴縫另塞 514 根細木條。左邊靠著一捆乾樹枝，所以左邊比右邊多凸出一點，原點仍在四根柱子的正中間。地上的柴和碎屑另成 Detail_Fallen，可在低畫質隱藏。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "middle of the four posts at z=0 (ground), front facing -Y",
+  "dimensions_m": [
+    1.9749,
+    1.0077,
+    1.3955
+  ],
+  "bounds_min_m": [
+    -1.0135,
+    -0.6367,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.9614,
+    0.371,
+    1.3955
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 107719,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 3
+    },
+    "LOD1": {
+      "triangles": 53834,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 3
+    },
+    "LOD2": {
+      "triangles": 15759,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 3
+    }
+  },
+  "lod_totals": {
+    "LOD0": 107719,
+    "LOD1": 53834,
+    "LOD2": 15759
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QP05_Half_A_Frame",
+    "M_QP05_Half_A_Roof",
+    "M_QP05_Half_A_Stack"
+  ],
+  "textures": [
+    "QP05_Half_A_Frame_Albedo.png",
+    "QP05_Half_A_Frame_MaskURP.png",
+    "QP05_Half_A_Frame_Normal.png",
+    "QP05_Half_A_Frame_ORM.png",
+    "QP05_Half_A_Roof_Albedo.png",
+    "QP05_Half_A_Roof_MaskURP.png",
+    "QP05_Half_A_Roof_Normal.png",
+    "QP05_Half_A_Roof_ORM.png",
+    "QP05_Half_A_Stack_Albedo.png",
+    "QP05_Half_A_Stack_MaskURP.png",
+    "QP05_Half_A_Stack_Normal.png",
+    "QP05_Half_A_Stack_ORM.png"
+  ],
+  "texture_size_px": 2048,
+  "texture_resolution_px": {
+    "QP05_Half_A_Stack_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QP05_Half_A_Stack_Normal.png": [
+      2048,
+      2048
+    ],
+    "QP05_Half_A_Stack_ORM.png": [
+      2048,
+      2048
+    ],
+    "QP05_Half_A_Stack_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "QP05_Half_A_Frame_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QP05_Half_A_Frame_Normal.png": [
+      2048,
+      2048
+    ],
+    "QP05_Half_A_Frame_ORM.png": [
+      2048,
+      2048
+    ],
+    "QP05_Half_A_Frame_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "QP05_Half_A_Roof_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QP05_Half_A_Roof_Normal.png": [
+      2048,
+      2048
+    ],
+    "QP05_Half_A_Roof_ORM.png": [
+      2048,
+      2048
+    ],
+    "QP05_Half_A_Roof_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QP05_Half_A_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QP05_Half_A.glb",
+  "fbx": "QP05_Half_A.fbx",
+  "blend": "QP05_Half_A.blend",
+  "reference": "art/references/QP05/prompt-tile-lean-half.txt (half-three-view-cand-2.png); docs/execution/2026-12-04/refs/QP05 (H1-H3, N1)",
+  "origin_x_centre_m": -0.0261,
+  "body_dimensions_m": [
+    1.975,
+    0.729,
+    1.396
+  ],
+  "logs_in_stack": 53,
+  "kindling_in_gaps": 514,
+  "buried_faces_removed": {
+    "lod0_tris_before": 108876,
+    "tris_removed": 1157,
+    "view_check": {
+      "rays": 2000000,
+      "first_hit_changed": 9,
+      "back_of_a_face_hit": 275
+    }
+  },
+  "texel_density_px_per_m": {
+    "batten": {
+      "hidden": {
+        "px_per_m": 279,
+        "area_m2": 0.41
+      },
+      "open": {
+        "px_per_m": 765,
+        "area_m2": 0.33
+      },
+      "partly": {
+        "px_per_m": 656,
+        "area_m2": 0.12
+      }
+    },
+    "beam": {
+      "open": {
+        "px_per_m": 947,
+        "area_m2": 0.45
+      },
+      "partly": {
+        "px_per_m": 948,
+        "area_m2": 0.18
+      },
+      "hidden": {
+        "px_per_m": 716,
+        "area_m2": 0.16
+      }
+    },
+    "fallen_bark": {
+      "open": {
+        "px_per_m": 645,
+        "area_m2": 0.16
+      },
+      "partly": {
+        "px_per_m": 625,
+        "area_m2": 0.05
+      },
+      "hidden": {
+        "px_per_m": 219,
+        "area_m2": 0.04
+      }
+    },
+    "fallen_end": {
+      "open": {
+        "px_per_m": 943,
+        "area_m2": 0.02
+      },
+      "hidden": {
+        "px_per_m": 458,
+        "area_m2": 0.0
+      },
+      "partly": {
+        "px_per_m": 481,
+        "area_m2": 0.01
+      }
+    },
+    "fallen_split": {
+      "open": {
+        "px_per_m": 632,
+        "area_m2": 0.03
+      },
+      "partly": {
+        "px_per_m": 562,
+        "area_m2": 0.0
+      },
+      "hidden": {
+        "px_per_m": 556,
+        "area_m2": 0.01
+      }
+    },
+    "kindling": {
+      "hidden": {
+        "px_per_m": 74,
+        "area_m2": 4.89
+      },
+      "partly": {
+        "px_per_m": 872,
+        "area_m2": 0.05
+      },
+      "open": {
+        "px_per_m": 723,
+        "area_m2": 0.06
+      }
+    },
+    "log_bark": {
+      "open": {
+        "px_per_m": 821,
+        "area_m2": 1.38
+      },
+      "partly": {
+        "px_per_m": 790,
+        "area_m2": 0.6
+      },
+      "hidden": {
+        "px_per_m": 209,
+        "area_m2": 3.43
+      }
+    },
+    "log_end": {
+      "open": {
+        "px_per_m": 1008,
+        "area_m2": 0.92
+      },
+      "hidden": {
+        "px_per_m": 750,
+        "area_m2": 0.02
+      },
+      "partly": {
+        "px_per_m": 625,
+        "area_m2": 0.03
+      }
+    },
+    "log_split": {
+      "hidden": {
+        "px_per_m": 194,
+        "area_m2": 4.64
+      },
+      "partly": {
+        "px_per_m": 842,
+        "area_m2": 0.34
+      },
+      "open": {
+        "px_per_m": 826,
+        "area_m2": 0.43
+      }
+    },
+    "peg": {
+      "open": {
+        "px_per_m": 953,
+        "area_m2": 0.01
+      },
+      "partly": {
+        "px_per_m": 930,
+        "area_m2": 0.0
+      },
+      "hidden": {
+        "px_per_m": 938,
+        "area_m2": 0.02
+      }
+    },
+    "post": {
+      "open": {
+        "px_per_m": 942,
+        "area_m2": 0.99
+      },
+      "partly": {
+        "px_per_m": 947,
+        "area_m2": 0.14
+      },
+      "hidden": {
+        "px_per_m": 675,
+        "area_m2": 0.07
+      }
+    },
+    "rafter": {
+      "open": {
+        "px_per_m": 941,
+        "area_m2": 0.09
+      },
+      "partly": {
+        "px_per_m": 945,
+        "area_m2": 0.16
+      },
+      "hidden": {
+        "px_per_m": 941,
+        "area_m2": 0.06
+      }
+    },
+    "rail": {
+      "open": {
+        "px_per_m": 943,
+        "area_m2": 0.14
+      },
+      "partly": {
+        "px_per_m": 946,
+        "area_m2": 0.03
+      },
+      "hidden": {
+        "px_per_m": 850,
+        "area_m2": 0.05
+      }
+    },
+    "rope": {
+      "open": {
+        "px_per_m": 824,
+        "area_m2": 0.17
+      },
+      "partly": {
+        "px_per_m": 848,
+        "area_m2": 0.1
+      },
+      "hidden": {
+        "px_per_m": 870,
+        "area_m2": 0.13
+      }
+    },
+    "sheet": {
+      "open": {
+        "px_per_m": 770,
+        "area_m2": 1.98
+      },
+      "hidden": {
+        "px_per_m": 498,
+        "area_m2": 2.12
+      },
+      "partly": {
+        "px_per_m": 758,
+        "area_m2": 0.47
+      }
+    },
+    "sleeper": {
+      "open": {
+        "px_per_m": 945,
+        "area_m2": 0.42
+      },
+      "partly": {
+        "px_per_m": 942,
+        "area_m2": 0.31
+      },
+      "hidden": {
+        "px_per_m": 806,
+        "area_m2": 0.23
+      }
+    },
+    "strip": {
+      "open": {
+        "px_per_m": 769,
+        "area_m2": 0.33
+      },
+      "hidden": {
+        "px_per_m": 348,
+        "area_m2": 0.12
+      },
+      "partly": {
+        "px_per_m": 643,
+        "area_m2": 0.05
+      }
+    },
+    "twig": {
+      "open": {
+        "px_per_m": 971,
+        "area_m2": 0.25
+      },
+      "partly": {
+        "px_per_m": 905,
+        "area_m2": 0.23
+      },
+      "hidden": {
+        "px_per_m": 869,
+        "area_m2": 0.09
+      }
+    }
+  },
+  "atlas_use": {
+    "Stack": {
+      "Stack": {
+        "islands": 2359,
+        "atlas_used": 0.768
+      },
+      "overlapping_texels": 2
+    },
+    "Frame": {
+      "Frame": {
+        "islands": 255,
+        "atlas_used": 0.828
+      },
+      "QP05_Half_A_Detail_Fallen_LOD0": {
+        "islands": 81,
+        "atlas_used": 0.029
+      },
+      "overlapping_texels": 0
+    },
+    "Roof": {
+      "Roof": {
+        "islands": 499,
+        "atlas_used": 0.658
+      },
+      "overlapping_texels": 0
+    }
+  },
+  "scans": "CC0, read only while baking, not in the repo: ambientCG Bamboo001C, Bark012, Moss001, Rope001, TreeEnd002, Wood059, Wood062; Poly Haven chinese_cedar_bark, pine_bark"
+}

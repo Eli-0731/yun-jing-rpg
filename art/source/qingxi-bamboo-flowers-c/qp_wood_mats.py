@@ -55,7 +55,9 @@ def species(N, L, c):
 
 
 def ground_damp(N, L, c, rough, reach_m=0.16, dark=(0.34, 0.31, 0.27), moss=0.0):
-    """Splash and damp near the ground: darkest at z = 0, a ragged upper edge; a little moss inside it."""
+    """Splash and damp near the ground: darkest at z = 0, a ragged upper edge; a little moss inside it. reach_m 0: dry."""
+    if not reach_m:
+        return c, rough
     o = obj(N)
     z = sep(N, L, o)['Z']
     e = mth(N, L, 'ADD', z, mth(N, L, 'MULTIPLY', mth(N, L, 'SUBTRACT', nz(N, L, o, 9.0, 4.0), 0.5), 0.22))
@@ -77,8 +79,9 @@ def finish(L, B, c, rough, normal):
     L.new(normal, B.inputs['Normal'])
 
 
-def end_mat(name='M_QP_WoodEnd'):
-    """Sawn end: the scan's rings and saw marks, wider growth rings that survive a 2048 atlas, radial checks, grey bloom."""
+def end_mat(name='M_QP_WoodEnd', damp=0.20):
+    """Sawn end: the scan's rings and saw marks, wider growth rings that survive a 2048 atlas, radial checks, grey bloom.
+    damp (here and below): how high the damp of the ground reaches; small for what fell down only lately."""
     m, N, L, B = new_mat(name)
     tone, age, crk = attr(N, 'tone'), attr(N, 'age'), attr(N, 'crk')
     sc = S.pbr(N, L, 'TreeEnd002', uvmap(N, 'GrainUV'))
@@ -114,7 +117,7 @@ def end_mat(name='M_QP_WoodEnd'):
     c = species(N, L, grade(N, L, c, (0.74, 0.72, 0.70), (1.14, 1.10, 1.02)))
     c = mix(N, L, fac_ramp(N, L, crk, 0.14, 0.50), c, (0.020, 0.015, 0.011))
     rough = mth(N, L, 'ADD', 0.80, mth(N, L, 'MULTIPLY', bl, 0.12))
-    c, rough = ground_damp(N, L, c, rough, 0.20)
+    c, rough = ground_damp(N, L, c, rough, damp)
     saw = nz(N, L, vec_scale(N, L, o, 34.0, 34.0, 260.0), 1.0, 2.0)
     h = mth(N, L, 'ADD', mth(N, L, 'MULTIPLY', S.to_fac(N, L, sc['Displacement']), 0.8), mth(N, L, 'MULTIPLY', saw, 0.35))
     h = mth(N, L, 'SUBTRACT', h, mth(N, L, 'ADD', mth(N, L, 'MULTIPLY', chk, 0.9), mth(N, L, 'MULTIPLY', late, 0.30)))
@@ -122,8 +125,9 @@ def end_mat(name='M_QP_WoodEnd'):
     return m
 
 
-def split_mat(name='M_QP_WoodSplit'):
-    """Split face: long torn fibres, paler where newly split, grey on the pieces that have lain longest."""
+def split_mat(name='M_QP_WoodSplit', torn=0.0, damp=0.20):
+    """Split face: long torn fibres, paler where newly split, grey on the pieces that have lain longest. torn: for faces seen
+    at at their full length, the wood has come away in long flakes: each layer has its own shade, a dark lip and a pale broken edge."""
     m, N, L, B = new_mat(name)
     uv = uvmap(N, 'GrainUV')
     sc = S.pbr(N, L, 'Wood059', vec_scale(N, L, uv, 1.6, 2.6))
@@ -135,14 +139,25 @@ def split_mat(name='M_QP_WoodSplit'):
     grey = ramp(N, L, t, [(0.06, (0.052, 0.045, 0.038)), (0.30, (0.158, 0.138, 0.116)), (0.66, (0.310, 0.284, 0.250))])
     b = mth(N, L, 'ADD', mth(N, L, 'MULTIPLY', age, 0.9), mth(N, L, 'MULTIPLY', mth(N, L, 'SUBTRACT', nz(N, L, o, 7.0, 4.0), 0.5), 0.9), clamp=True)
     c = species(N, L, grade(N, L, mix(N, L, b, warm, grey), (0.74, 0.72, 0.70), (1.12, 1.07, 1.00)))
+    if torn:
+        ly = mth(N, L, 'MULTIPLY', mth(N, L, 'ADD', nz(N, L, vec_scale(N, L, uv, 1.25, 19.0), 1.0, 5.0, 0.56), mth(N, L, 'MULTIPLY', fib, 0.045)), 12.0)
+        st, fr = mth(N, L, 'FLOOR', ly), mth(N, L, 'FRACT', ly)
+        shade = mth(N, L, 'FRACT', mth(N, L, 'MULTIPLY', mth(N, L, 'SINE', mth(N, L, 'ADD', mth(N, L, 'MULTIPLY', st, 12.9), mth(N, L, 'MULTIPLY', attr(N, 'tone'), 40.0))), 43.7))
+        c = mix(N, L, 1.0, c, ramp(N, L, shade, [(0.0, (0.82, 0.77, 0.70)), (0.5, (1.18, 1.13, 1.05)), (1.0, (1.46, 1.41, 1.30))]), 'MULTIPLY')
+        lip = mth(N, L, 'MULTIPLY', fac_ramp(N, L, fr, 0.62, 0.95), mth(N, L, 'LESS_THAN', fr, 0.992))
+        c = mix(N, L, mth(N, L, 'MULTIPLY', lip, 0.70 * torn), c, (0.040, 0.027, 0.018))
+        c = mix(N, L, mth(N, L, 'MULTIPLY', mth(N, L, 'SUBTRACT', 1.0, fac_ramp(N, L, fr, 0.02, 0.16)), 0.45 * torn), c, mix(N, L, 1.0, c, (1.42, 1.38, 1.30), 'MULTIPLY'))
     c = mix(N, L, fac_ramp(N, L, crk, 0.2, 0.8), c, (0.020, 0.015, 0.011))
-    c, rough = ground_damp(N, L, c, mth(N, L, 'ADD', 0.78, mth(N, L, 'MULTIPLY', fib, 0.14)), 0.20)
+    c, rough = ground_damp(N, L, c, mth(N, L, 'ADD', 0.78, mth(N, L, 'MULTIPLY', fib, 0.14)), damp)
     h = mth(N, L, 'ADD', mth(N, L, 'MULTIPLY', S.to_fac(N, L, sc['Displacement']), 0.6), mth(N, L, 'ADD', mth(N, L, 'MULTIPLY', fib, 0.7), mth(N, L, 'MULTIPLY', mid, 0.6)))
-    finish(L, B, c, rough, bump(N, L, h, 0.8, 0.0028))
+    nn = bump(N, L, h, 0.8, 0.0028)
+    if torn:
+        nn = bump(N, L, mth(N, L, 'ADD', mth(N, L, 'DIVIDE', st, 12.0), mth(N, L, 'MULTIPLY', lip, -0.05)), 0.9 * torn, 0.044, nn)
+    finish(L, B, c, rough, nn)
     return m
 
 
-def bark_mat(name='M_QP_Bark', tile=0.62, moss=0.25, light=1.0):
+def bark_mat(name='M_QP_Bark', tile=0.62, moss=0.25, light=1.0, damp=0.22):
     """Bark along the grain: scanned plates and furrows, grey-brown, pale lichen on the ridges, brown in the furrows."""
     m, N, L, B = new_mat(name)
     uv = uvmap(N, 'GrainUV')
@@ -159,7 +174,7 @@ def bark_mat(name='M_QP_Bark', tile=0.62, moss=0.25, light=1.0):
     c = mix(N, L, mth(N, L, 'MULTIPLY', lic, 0.50), c, (0.235, 0.232, 0.195))
     c = grade(N, L, c, tuple(x * light for x in (0.66, 0.64, 0.62)), tuple(x * light for x in (1.22, 1.16, 1.08)))
     c = mix(N, L, fac_ramp(N, L, attr(N, 'crk'), 0.3, 0.9), c, (0.018, 0.013, 0.010))
-    c, rough = ground_damp(N, L, c, 0.90, 0.22, moss=moss)
+    c, rough = ground_damp(N, L, c, 0.90, damp, moss=moss)
     h = mth(N, L, 'ADD', d, mth(N, L, 'MULTIPLY', furrow, 0.7))
     finish(L, B, c, rough, bump(N, L, h, 0.9, 0.0045))
     return m

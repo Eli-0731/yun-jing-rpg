@@ -208,10 +208,12 @@ def _arc(pts):
 WORN = []   # (log, end, factor) of every end outline that had to be worn less
 
 
-def log(name, poly, R, L, mats, seed, age=0.4, detail=1.0):
-    """One piece of firewood along y (centred), its section in the xz plane about the pith. mats: (split, bark, end)."""
+def log(name, poly, R, L, mats, seed, age=0.4, detail=1.0, crook=0.0, hew=0.0):
+    """One piece of firewood along y (centred), its section in the xz plane about the pith. mats: (split, bark, end).
+    For pieces that show their length: crook, metres the trunk wanders to the side; hew, how torn the split faces are."""
     rnd = random.Random(seed)
-    pts, lab = outline(poly, 0.0125 / detail, 0.017 / detail)
+    torn = hew and any(not q[2] for q in poly)                     # a split face seen along its length: finer mesh
+    pts, lab = outline(poly, 0.0125 / detail, (0.0085 if torn else 0.017) / detail)
     cx, cz = sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
     # the fan of each end starts next to the pith if the pith is inside the piece, else at its middle
     odd = False
@@ -262,7 +264,7 @@ def log(name, poly, R, L, mats, seed, age=0.4, detail=1.0):
         inn.append(v)
     room = {}   # how deep a crack may go before it meets the far side of a thin piece
     for i in range(n):
-        if CK[i]:
+        if CK[i] or hew:
             (px, pz), (dx, dz) = P[i], inn[i]
             t = [0.05]
             for j in range(n):
@@ -276,7 +278,12 @@ def log(name, poly, R, L, mats, seed, age=0.4, detail=1.0):
                     if u > 1e-5 and -0.05 <= w <= 1.05:
                         t.append(u)
             room[i] = 0.42 * min(t)
-    ys = [0.0, 0.007 / L, 0.075 / L, 0.33, 0.62, 1 - 0.075 / L, 1 - 0.007 / L, 1.0]
+    free = [1.0] * n   # torn faces: nothing comes off right at the edge to the bark
+    if hew:
+        rim = [arc[i] for i in range(n) if LB[i] or LB[i - 1]]
+        free = [min([1.0] + [min(abs(arc[i] - a), arc[n] - abs(arc[i] - a)) / 0.016 for a in rim]) for i in range(n)]
+    mid = [0.19 + 0.62 * q / 11 for q in range(12)] if torn else [0.21, 0.32, 0.43, 0.54, 0.65, 0.77] if crook or hew else [0.33, 0.62]
+    ys = [0.0, 0.007 / L, 0.075 / L] + mid + [1 - 0.075 / L, 1 - 0.007 / L, 1.0]
     sd = rnd.uniform(0, 200)
     clen = [rnd.uniform(0.5, 1.0), rnd.uniform(0.3, 1.0)]   # how strongly each crack shows at either end
     tilt = [(rnd.uniform(-0.09, 0.09), rnd.uniform(-0.09, 0.09)) for _ in range(2)]
@@ -294,15 +301,22 @@ def log(name, poly, R, L, mats, seed, age=0.4, detail=1.0):
                 d = 0.0042 * (0.5 + 0.5 * n3(s * 62 + sd, y * 9, sd)) ** 1.3 + 0.0012 * abs(n3(s * 160, y * 34, sd))
             elif not LB[i] and not LB[i - 1]:   # split face: long fibres and a shallow step now and then
                 d = 0.0030 * (0.5 + 0.5 * n3(s * 85 + sd, y * 3.0, 7)) + 0.0022 * max(0.0, n3(s * 21 + sd, y * 5.5, 3))
+                if hew:
+                    l3 = 3.0 * (0.62 * n3(s * 27 + sd, y * 3.2, 12) + 0.38 * n3(s * 66 + sd, y * 7.0, 15) + 0.45)   # layers that came away, each with a steep edge
+                    l3 = max(0.0, math.floor(l3) + max(0.0, (l3 - math.floor(l3) - 0.70) / 0.30))
+                    d = min(d + free[i] * hew * (0.0013 * l3 + 0.0022 * max(0.0, n3(s * 90 + sd, y * 12.0, 18))), 0.62 * room[i])
             else:
-                d = 0.0010
+                d = 0.0010 + (0.0060 * max(0.0, n3(y * 8.0 + sd, i * 3.0, 41) + 0.25) if torn else 0.0)   # the bark breaks off unevenly along the split
+            if crook and LB[i]:   # a bough is not turned on a lathe: swellings and hollows, all inwards
+                d += min(0.0050, 0.08 * R) * max(0.0, 0.5 + 0.9 * n3(s * 9 + sd, y * 7.0, 21))
             c = 0.0
             if CK[i]:
                 c = CK[i] * clen[e] * max(0.0, 1 - near / (0.20 + 0.12 * CK[i])) ** 0.7
                 d = min(d + 0.016 * c * min(1.0, R / 0.07), room[i])
             if near < 0.002:
                 d += 0.0016 + 0.0016 * abs(n3(s * 90, sd, e * 5.0))   # the saw takes the arris off
-            V.append((P[i][0] + inn[i][0] * d, y, P[i][1] + inn[i][1] * d)); A_crk.append(c)
+            bx_, bz_ = (crook * n3(y * 3.6 + sd, 2.0, 31), crook * n3(y * 3.6 + sd, 5.0, 37)) if crook else (0.0, 0.0)
+            V.append((P[i][0] + inn[i][0] * d + bx_, y, P[i][1] + inn[i][1] * d + bz_)); A_crk.append(c)
     F, MI, UV = [], [], []
     ou, ov = rnd.uniform(0, 9), rnd.uniform(0, 9)
     for k in range(len(ys) - 1):
@@ -317,8 +331,11 @@ def log(name, poly, R, L, mats, seed, age=0.4, detail=1.0):
     for e, k in ((0, 0), (1, len(ys) - 1)):   # sawn ends: rim, two rings towards the hub and the hub, triangulated flat (no folds at the cracks)
         rim = [k * n + i for i in range(n)]
         sgn = 1 if e == 0 else -1   # into the piece
+        ey = (ys[k] - 0.5) * L
+        ex, ez = (crook * n3(ey * 3.6 + sd, 2.0, 31), crook * n3(ey * 3.6 + sd, 5.0, 37)) if crook else (0.0, 0.0)
+        hb = (hub[0] + ex, hub[1] + ez)
         for f in (1.0, 0.6, 0.3, 0.0):   # at a knife-thin corner the worn arris may fold over: wear it less there
-            RP = [(P[i][0] + (V[r][0] - P[i][0]) * f, P[i][1] + (V[r][2] - P[i][1]) * f) for i, r in enumerate(rim)]
+            RP = [(P[i][0] + ex + (V[r][0] - P[i][0] - ex) * f, P[i][1] + ez + (V[r][2] - P[i][1] - ez) * f) for i, r in enumerate(rim)]
             got = delaunay_2d_cdt([Vector(q) for q in RP], [], [list(range(n))], 1, 1e-7)
             if len(got[0]) == n and all(len(o_) == 1 for o_ in got[3]):
                 break
@@ -350,7 +367,7 @@ def log(name, poly, R, L, mats, seed, age=0.4, detail=1.0):
             if not CK[i]:
                 continue
             ye = V[rim[i]][1]
-            dx, dz = hub[0] - RP[i][0], hub[1] - RP[i][1]
+            dx, dz = hb[0] - RP[i][0], hb[1] - RP[i][1]
             l = math.hypot(dx, dz) or 1.0
             last, side = i, [None, None]
             for u in (0.02, 0.30, 0.62):
@@ -370,9 +387,9 @@ def log(name, poly, R, L, mats, seed, age=0.4, detail=1.0):
             for i in range(n):
                 if i not in beside:
                     ye = V[rim[i]][1]
-                    inner(hub[0] + (RP[i][0] - hub[0]) * t, hub[1] + (RP[i][1] - hub[1]) * t, t, 0.0, 0.0034)
+                    inner(hb[0] + (RP[i][0] - hb[0]) * t, hb[1] + (RP[i][1] - hb[1]) * t, t, 0.0, 0.0034)
         ye = 0.0
-        inner(hub[0], hub[1], 0.0, 0.10, 0.0022)
+        inner(hb[0], hb[1], 0.0, 0.10, 0.0022)
         vv, _, tri, ov_, _, _ = delaunay_2d_cdt([Vector(q) for q in flat], cons, [list(range(n))], 1, 1e-7)
         assert len(vv) == len(flat) and all(len(o_) == 1 for o_ in ov_), f'{name}: end outline crosses itself'
         for f in tri:
@@ -424,23 +441,46 @@ def _profile(poly, th, res):
     return i0 - 1, lo, hi, com, comz, abs(A)
 
 
-def pack(x0, x1, z0, ztop, pool, seed, place, res=0.002, tries=12, lift=2.2, size=1.1, walls=False, big=None, share=0.0):
+def _bark(poly, th):
+    """How much of the left, right and upper outline of the rotated section is bark (0-1 each)."""
+    c, s = math.cos(th), math.sin(th)
+    a = np.array([(p[0] * c - p[1] * s, p[0] * s + p[1] * c, p[2]) for p in poly])
+    b = np.roll(a, -1, 0)
+    m, d = (a + b) / 2, b - a
+    lab = np.minimum(a[:, 2], b[:, 2])
+    out = []
+    for w, on in ((abs(d[:, 1]), m[:, 0] < a[:, 0].min() + 0.35 * np.ptp(a[:, 0])), (abs(d[:, 1]), m[:, 0] > a[:, 0].max() - 0.35 * np.ptp(a[:, 0])), (abs(d[:, 0]), m[:, 1] > a[:, 1].mean())):
+        out.append(float((w * lab)[on].sum() / max(w[on].sum(), 1e-9)))
+    return out
+
+
+def pack(x0, x1, z0, ztop, pool, seed, place, res=0.002, tries=12, lift=2.2, size=1.1, walls=False, big=None, share=0.0, quota=None, edge=0.0, barkup=0.0):
     """Lower split sections onto the pile one at a time. pool: weighted list of kind names. ztop(x): the height the pile
     may reach. place(i, poly, R, theta, x, z, kind) builds the piece, lets it down and returns how far it sank, so the next
     one is laid on the pile as it really is. big, share: every so often (share) only thick kinds from the list `big` may
-    come next, as long as one fits. Returns the number of pieces."""
+    come next, as long as one fits. walls: something to lean on beyond x0 and x1 (one bool, or one per side).
+    quota: {kind: share}; the kind that is furthest behind its share is laid next, whatever else would fit better, so the
+    mix is the one asked for (the pool only when none of them fits). edge: what a split face costs that looks out at
+    either end of the pile; barkup: what it costs when it looks up. Returns the number of pieces."""
     rnd = random.Random(seed)
     W = int(round((x1 - x0) / res))
     H, I = np.full(W, z0), np.arange(W) // 40 - 1000
     lim = np.array([ztop(x0 + (i + 0.5) * res) for i in range(W)])
     n, last, miss = 0, [], 0
+    wl, wr = walls if isinstance(walls, tuple) else (walls, walls)
     while miss < 14 and n < 200:
         best, thick = None, bool(big) and rnd.random() < share
-        for t_ in range(tries * 2 if thick else tries):
+        due = []
+        if quota:
+            tot = sum(quota.values())
+            due = sorted(quota, key=lambda k: last.count(k) - quota[k] / tot * (n + 1) + rnd.uniform(-0.6, 0.6))[:5]
+        for t_ in range(-6 * len(due), tries * 2 if thick else tries):
+            if due and best is not None and (t_ >= 0 or t_ % 6 == 0):
+                break
             if thick and t_ >= tries and best is not None:
                 break
-            kind = rnd.choice(big if thick and t_ < tries else pool)
-            if last[-2:].count(kind) and not thick:
+            kind = due[(t_ + 6 * len(due)) // 6] if t_ < 0 else rnd.choice(big if thick and t_ < tries else pool)
+            if t_ >= 0 and last[-2:].count(kind) and not thick:
                 continue
             poly, R = section(kind, rnd)
             for th in [rnd.uniform(0, TAU) + TAU * j / 22 for j in range(22)]:
@@ -456,7 +496,7 @@ def pack(x0, x1, z0, ztop, pool, seed, place, res=0.002, tries=12, lift=2.2, siz
                 left = (touch & (colx < -0.10 * w * res)).any(1)
                 right = (touch & (colx > 0.10 * w * res)).any(1)
                 # a piece may also lean on a neighbour that stands higher right beside it
-                P = np.pad(H, 3, constant_values=9.0 if walls else 0.0)
+                P = np.pad(H, 3, constant_values=(9.0 if wl else 0.0, 9.0 if wr else 0.0))
                 mid = z + comz
                 left |= P[2:2 + len(z)] > mid
                 right |= P[w + 3:w + 3 + len(z)] > mid
@@ -465,6 +505,10 @@ def pack(x0, x1, z0, ztop, pool, seed, place, res=0.002, tries=12, lift=2.2, siz
                     continue
                 void = gap.sum(1) * res
                 cost = lift * (z + comz) + 5.0 * void / math.sqrt(A) - size * math.sqrt(A)
+                if edge or barkup:
+                    bl, br, bu = _bark(poly, th)
+                    j_ = np.arange(len(cost)) * res
+                    cost = cost + barkup * (1 - bu) + edge * ((j_ < 0.016) * (1 - bl) + (j_ > j_[-1] - 0.016) * (1 - br))
                 cost = np.where(ok, cost, 9e9)
                 if best is not None and cost.min() - 0.03 > best[0]:
                     continue
@@ -490,9 +534,13 @@ def pack(x0, x1, z0, ztop, pool, seed, place, res=0.002, tries=12, lift=2.2, siz
         if best is None:
             miss += 1
             continue
-        miss = 0
         _, poly, R, th, j, z, i0, w, hi, kind = best
         sank = place(n, poly, R, th, x0 + (j - i0) * res, z, kind)
+        if sank is None:   # it does not go in there after all (a post, a beam): leave that height free from now on
+            lim[j:j + w] = np.minimum(lim[j:j + w], z + hi.max() - 0.004)
+            miss += 1
+            continue
+        miss = 0
         I[j:j + w] = np.where(z - sank + hi >= H[j:j + w], n, I[j:j + w])
         H[j:j + w] = np.maximum(H[j:j + w], z - sank + hi)
         n += 1; last.append(kind)
@@ -718,7 +766,7 @@ def pole(name, axis_pts, r0, r1, mats, seed, sides=18, seg=0.05, amp=0.0035, kno
         fn = ends[e]
         loops = [rim]
         ci = rnd.randrange(n)
-        for t in ((0.74, 0.48, 0.24) if fn else (0.62, 0.28)):
+        for t in (() if max(r0, r1) < 0.0095 else (0.74, 0.48, 0.24) if fn else (0.62, 0.28)):   # a twig: no rings, no crack
             ring = []
             for i in range(n):
                 p = c + (V[rim[i]] - c) * t
@@ -764,16 +812,37 @@ def pole(name, axis_pts, r0, r1, mats, seed, sides=18, seg=0.05, amp=0.0035, kno
 
 
 # ------------------------------------------------------------------------------------------------- boards
-def board(name, w, L, t, mats, seed, cracks=2, cup=0.004, bow=0.003, twist=0.0, bite=None, age=0.8, step=0.045, ragged=1.0, wear=0.0):
+def uncross(pts):
+    """Outline without the small loops where it runs across itself (torn bark: very wavy edges)."""
+    def side(a, b, c):
+        return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+    again = True
+    while again:
+        again, n = False, len(pts)
+        for i in range(n):
+            a, b = pts[i], pts[(i + 1) % n]
+            for j in range(i + 2, n - (i == 0)):
+                c, d = pts[j], pts[(j + 1) % n]
+                if min(a[0], b[0]) <= max(c[0], d[0]) and min(c[0], d[0]) <= max(a[0], b[0]) and side(a, b, c) * side(a, b, d) <= 0 and side(c, d, a) * side(c, d, b) <= 0:
+                    pts = pts[:i + 1] + pts[j + 1:] if j - i < n - (j - i) else pts[i + 1:j + 1]
+                    again = True
+                    break
+            if again:
+                break
+    return pts
+
+
+def board(name, w, L, t, mats, seed, cracks=2, cup=0.004, bow=0.003, twist=0.0, bite=None, age=0.8, step=0.045, ragged=1.0, wear=0.0, waney=1.0):
     """A sawn or riven board: length along y, width along x, centred, lying flat. Its outline carries the uneven ends,
     waney edges, `cracks` real splits running in from the ends, and optionally a broken corner bite = (sx, sy, dx, dy).
-    wear: weathered board ends, fibres rotted away between harder ones, up to about 20 mm * wear deep (inwards only)."""
+    wear: weathered board ends, fibres rotted away between harder ones, up to about 20 mm * wear deep (inwards only).
+    waney: how far the long edges wander (1: a riven board, 3: torn bark)."""
     rnd = random.Random(seed)
     sd = rnd.uniform(0, 200)
     hw, hl = w / 2, L / 2
 
     def side_x(s, y):
-        return s * (hw * (1 + 0.035 * n3(y * 3 + sd, s * 4, 0)) + 0.0022 * n3(y * 22 + sd, s * 9, 2))
+        return s * (hw * (1 + 0.035 * waney * n3(y * 3 + sd, s * 4, 0)) + 0.0022 * waney * n3(y * 22 + sd, s * 9, 2) + (0.030 * (waney - 1) * hw * n3(y * 9 + sd, s * 6, 3) if waney > 1 else 0.0))
 
     skew = [rnd.uniform(-0.035, 0.035) * ragged for _ in range(2)]
 
@@ -829,6 +898,8 @@ def board(name, w, L, t, mats, seed, cracks=2, cup=0.004, bow=0.003, twist=0.0, 
             pts.append(p)
     if math.hypot(pts[0][0] - pts[-1][0], pts[0][1] - pts[-1][1]) < 0.0012:
         pts.pop()
+    if waney > 1:
+        pts = uncross(pts)
     no = len(pts)
     inner = []
     gx, gy = max(3, round(w / 0.036)), max(5, round(L / step))

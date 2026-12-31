@@ -28,6 +28,8 @@ ASSET = 'QP05_Board_A'
 SIZE = 2048
 SHEETS = int(os.environ.get('QP05_SHEETS', 3))   # 2: Stack + Frame; 3: boards and ropes get a sheet of their own (Roof)
 CRISP = {'Stack': 0.75, 'Frame': 0.0, 'Roof': 0.0}   # a little unsharp mask on the sawn ends only
+AIM, CLEAR = (1.0, 0.34, 1.45), (1.37, 0.70, 1.85)   # half width, half depth, height rays aim at; and that no eye stands in
+SAWN_FRONT = True                                # the logs show their sawn ends to the front (False: they lie along the wall)
 OUT = C.REPO_ROOT / f'art/exports/qingxi-bamboo-flowers-c/QP05/{ASSET}'
 PREV = C.REPO_ROOT / 'art/previews/qingxi-bamboo-flowers-c/QP05'
 CACHE = C.TOOLING_ROOT / f'bake-cache/qingxi-bamboo-flowers-c/QP05/{ASSET}'
@@ -100,10 +102,10 @@ def outside_rays(n, seed):
         m = 200000
         a, z, d = rnd.uniform(0, 2 * math.pi, m), rnd.uniform(-0.45, 1.0, m), 0.5 + 5.5 * rnd.random(m) ** 2
         c = np.sqrt(1 - z * z)
-        aim = np.stack([rnd.uniform(-1.0, 1.0, m), rnd.uniform(-0.34, 0.34, m), rnd.uniform(0.0, 1.45, m)], 1)
+        aim = np.stack([rnd.uniform(-AIM[0], AIM[0], m), rnd.uniform(-AIM[1], AIM[1], m), rnd.uniform(0.0, AIM[2], m)], 1)
         dr = -np.stack([np.cos(a) * c, np.sin(a) * c, z], 1)
         eye = aim - dr * d[:, None]
-        ok = (np.abs(eye[:, 0]) > 1.37) | (np.abs(eye[:, 1]) > 0.70) | (eye[:, 2] > 1.85)
+        ok = (np.abs(eye[:, 0]) > CLEAR[0]) | (np.abs(eye[:, 1]) > CLEAR[1]) | (eye[:, 2] > CLEAR[2])
         for e, q in zip(eye[ok][:left].tolist(), dr[ok][:left].tolist()):
             yield e, q
         left -= int(ok.sum())
@@ -266,7 +268,7 @@ def density(objs, kinds):
             q = uv[p.loop_start:p.loop_start + p.loop_total]
             k = kinds[part[p.index]]
             if k in ('log', 'fallen'):
-                k += {'M_QP_WoodEnd': '_end', 'M_QP_Bark': '_bark'}.get(names[p.material_index], '_split')
+                k += {'M_QP_WoodEnd': '_end', 'M_QP_Bark': '_bark', 'M_QP_BarkPine': '_bark'}.get(names[p.material_index], '_split')
             how = 'open' if v[p.index] > 0.25 else 'partly' if v[p.index] > 0.02 else 'hidden'
             g = got.setdefault(k, {}).setdefault(how, [0.0, 0.0])
             g[0] += abs(np.dot(q[:, 0], np.roll(q[:, 1], -1)) - np.dot(q[:, 1], np.roll(q[:, 0], -1))) / 2
@@ -341,7 +343,7 @@ def unwrap(objs, vis):
         grp = np.empty(np_, np.int32); me.attributes['grp'].data.foreach_get('value', grp)
         end = np.isin(mi, [i for i, m in enumerate(names) if m == 'M_QP_WoodEnd'])
         logs = o.name == 'Stack' or '_Detail_' in o.name
-        front = (o.name == 'Stack') & (c[:, 1] < -0.205) & (np.abs(nr[:, 1]) < 0.6) & ~end   # the first 7 cm of the logs' sides
+        front = (o.name == 'Stack' and SAWN_FRONT) & (c[:, 1] < -0.205) & (np.abs(nr[:, 1]) < 0.6) & ~end   # the first 7 cm of the logs' sides
         on = shown(me, v, part.astype(np.int64) * 16 + grp * 4 + front * 2 + end, 0.012 if logs else 0.02, not logs)   # a log's side seen from one narrow angle still shows
         cls = grp.astype(np.int64) * 4 + front * 2 + on
         uv = np.empty(len(me.loops) * 2, np.float32); me.uv_layers['BakeUV'].data.foreach_get('uv', uv); uv = uv.reshape(-1, 2).astype(np.float64)
@@ -376,7 +378,13 @@ def unwrap(objs, vis):
         f = np.clip(w / 0.45, 0, 1) ** 0.7
         fy = np.bincount(lab, ar * nr[:, 1], k) / A
         rope = mostly(np.isin(mi, [i for i, n in enumerate(names) if n == 'M_QP_Rope']))
-        if logs:
+        if logs and not SAWN_FRONT:   # the long sides face the front, the sawn ends the two sides
+            s = np.where(mostly(on), 0.12 + 0.83 * f, 0.06)
+            s = np.where(mostly(on) & (fy > 0.45), 0.40 * s, s)          # the back stands against a wall
+            s = np.where(mostly(end), 0.10 + 0.86 * f, s)
+            torn = mostly(np.isin(mi, [i for i, n in enumerate(names) if n == 'M_QP_WoodSplitTorn']))
+            s = np.where(torn & mostly(on) & (fy < -0.30), 1.70, s)     # few faces, and the lips of their flakes are 1-2 mm wide
+        elif logs:
             s = np.where(mostly(on), 0.12 + 0.56 * f, 0.06)
             s = np.where(mostly(front), 0.42 + 0.38 * f, s)
             s = np.where(mostly(end), 0.10 + 0.80 * f, s)
