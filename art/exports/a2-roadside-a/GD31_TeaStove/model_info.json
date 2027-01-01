@@ -1,0 +1,73 @@
+{
+  "name_zh": "茶爐組（泥糊風爐、提梁陶壺、銅水壺、木炭竹簍）",
+  "package": "docs/execution/2026-12-21/A-96h-john.md",
+  "slot": "A2_RoadOutsideVillage",
+  "materials": [
+    "Stove",
+    "Pot",
+    "Copper",
+    "Basket"
+  ],
+  "texture_files": [
+    "GD31_TeaStove_Basket_Albedo.png",
+    "GD31_TeaStove_Basket_MaskURP.png",
+    "GD31_TeaStove_Basket_Normal.png",
+    "GD31_TeaStove_Basket_ORM.png",
+    "GD31_TeaStove_Copper_Albedo.png",
+    "GD31_TeaStove_Copper_MaskURP.png",
+    "GD31_TeaStove_Copper_Normal.png",
+    "GD31_TeaStove_Copper_ORM.png",
+    "GD31_TeaStove_Pot_Albedo.png",
+    "GD31_TeaStove_Pot_MaskURP.png",
+    "GD31_TeaStove_Pot_Normal.png",
+    "GD31_TeaStove_Pot_ORM.png",
+    "GD31_TeaStove_Stove_Albedo.png",
+    "GD31_TeaStove_Stove_MaskURP.png",
+    "GD31_TeaStove_Stove_Normal.png",
+    "GD31_TeaStove_Stove_ORM.png"
+  ],
+  "size_m": [
+    0.8,
+    0.42,
+    0.6
+  ],
+  "front": "-Y (fire mouth)",
+  "items": [
+    "mud stove",
+    "teapot with bail handle",
+    "copper kettle",
+    "charcoal basket"
+  ],
+  "asset": "GD31_TeaStove",
+  "version": "v001",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 18504,
+      "materials": 4
+    },
+    "LOD1": {
+      "triangles": 9252,
+      "materials": 4
+    },
+    "LOD2": {
+      "triangles": 2774,
+      "materials": 4
+    }
+  },
+  "collision": {
+    "objects": [
+      "GD31_TeaStove_Collision_Stove",
+      "GD31_TeaStove_Collision_Kettle",
+      "GD31_TeaStove_Collision_Basket"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 36
+  },
+  "sockets": [
+    "GD31_TeaStove_Socket_Fire",
+    "GD31_TeaStove_Socket_Steam"
+  ],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}

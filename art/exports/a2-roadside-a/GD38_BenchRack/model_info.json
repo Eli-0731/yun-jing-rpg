@@ -1,0 +1,72 @@
+{
+  "name_zh": "歇腳條凳＋扁擔架（粗木條凳、交叉木腳架、竹扁擔、斗笠）",
+  "package": "docs/execution/2026-12-21/A-96h-john.md",
+  "slot": "A2_RoadOutsideVillage",
+  "materials": [
+    "Bench",
+    "Rack",
+    "Pole",
+    "Hat",
+    "Rope"
+  ],
+  "texture_files": [
+    "GD38_BenchRack_Bench_Albedo.png",
+    "GD38_BenchRack_Bench_MaskURP.png",
+    "GD38_BenchRack_Bench_Normal.png",
+    "GD38_BenchRack_Bench_ORM.png",
+    "GD38_BenchRack_Hat_Albedo.png",
+    "GD38_BenchRack_Hat_MaskURP.png",
+    "GD38_BenchRack_Hat_Normal.png",
+    "GD38_BenchRack_Hat_ORM.png",
+    "GD38_BenchRack_Pole_Albedo.png",
+    "GD38_BenchRack_Pole_MaskURP.png",
+    "GD38_BenchRack_Pole_Normal.png",
+    "GD38_BenchRack_Pole_ORM.png",
+    "GD38_BenchRack_Rack_Albedo.png",
+    "GD38_BenchRack_Rack_MaskURP.png",
+    "GD38_BenchRack_Rack_Normal.png",
+    "GD38_BenchRack_Rack_ORM.png",
+    "GD38_BenchRack_Rope_Albedo.png",
+    "GD38_BenchRack_Rope_MaskURP.png",
+    "GD38_BenchRack_Rope_Normal.png",
+    "GD38_BenchRack_Rope_ORM.png"
+  ],
+  "size_m": [
+    2.05,
+    0.62,
+    1.42
+  ],
+  "seat_height_m": 0.46,
+  "front": "-Y",
+  "asset": "GD38_BenchRack",
+  "version": "v001",
+  "author": "A (Johnnnny0823)",
+  "origin": "bottom centre at ground z=0; front -Y (Blender) / -Z (FBX)",
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 5364,
+      "materials": 5
+    },
+    "LOD1": {
+      "triangles": 2681,
+      "materials": 5
+    },
+    "LOD2": {
+      "triangles": 804,
+      "materials": 5
+    }
+  },
+  "collision": {
+    "objects": [
+      "GD38_BenchRack_Collision_Bench",
+      "GD38_BenchRack_Collision_Rack"
+    ],
+    "type": "convex MeshCollider",
+    "triangles": 24
+  },
+  "sockets": [
+    "GD38_BenchRack_Socket_Sit0",
+    "GD38_BenchRack_Socket_Sit1"
+  ],
+  "textures": "Albedo sRGB; Normal OpenGL (Unity: Normal map); ORM = R AO, G roughness, B metallic; MaskURP = R metallic, G AO, A smoothness"
+}

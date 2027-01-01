@@ -1,0 +1,109 @@
+{
+  "name_zh": "村外官道 板車上的貨 GD35",
+  "work_pack": "docs/execution/2026-12-21/B-102h-josh.md",
+  "placement": "① 起點，VG05 板車上（原點放在車板面上）（擺放由核心組做）",
+  "note": "六個麻袋排三排，上面蓋一塊洗舊的紅布，角上折成一片，布邊扯破脫線、有破洞和兩塊補丁；兩直一橫的粗麻繩勒緊，右端打一個繩結、兩條散開的繩尾。底寬照 VG05 板車車斗。",
+  "reference": "art/references/GD35/（Codex image_gen 出的三視圖和放大圖 hi/；選用與理由見 prompt.txt）",
+  "method": "體素雕刻高模（art/source/a2-road-b/gd_cart.py＋cart_photo.py＋kit/clay_sdf.py），輪廓、布邊、皺摺、補丁照放大參考圖量；顏色用同一批自己出的圖投影（photo_proj.py）烘到低模；繩子照表面拉緊、共用一段樣本貼圖",
+  "double_sided": "不需要雙面",
+  "origin_note": "原點＝外框底部中心、z = 0 在最低點；正面朝 Blender −Y（Unity −Z）",
+  "textures": {
+    "files": {
+      "GD35_CartLoad_Cloth_Albedo.png": [
+        2048,
+        2048
+      ],
+      "GD35_CartLoad_Cloth_Normal.png": [
+        2048,
+        2048
+      ],
+      "GD35_CartLoad_Cloth_ORM.png": [
+        2048,
+        2048
+      ],
+      "GD35_CartLoad_Cloth_MaskURP.png": [
+        2048,
+        2048
+      ],
+      "GD35_CartLoad_Sack_Albedo.png": [
+        2048,
+        2048
+      ],
+      "GD35_CartLoad_Sack_Normal.png": [
+        2048,
+        2048
+      ],
+      "GD35_CartLoad_Sack_ORM.png": [
+        2048,
+        2048
+      ],
+      "GD35_CartLoad_Sack_MaskURP.png": [
+        2048,
+        2048
+      ]
+    },
+    "channels": "Albedo sRGB；Normal OpenGL（Unity 選 Normal map）；ORM = R AO、G 粗糙度、B 金屬；MaskURP = R 金屬、G AO、A 光滑度（URP Lit 的 Metallic/Smoothness 用）",
+    "folder": "Textures/（FBX 用相對路徑）"
+  },
+  "objects_and_materials": {
+    "objects_per_lod": 1,
+    "materials_per_lod": 2,
+    "material_names": [
+      "GD35_CartLoad_Cloth_Mat",
+      "GD35_CartLoad_Sack_Mat"
+    ]
+  },
+  "asset": "GD35_CartLoad",
+  "version": "v002",
+  "author": "joshsu54",
+  "unit": "1 Blender unit = 1 m",
+  "origin": "bottom centre, z = 0 on the ground; front faces -Y (Blender) / -Z (FBX)",
+  "bounds_m": {
+    "min": [
+      -0.649,
+      -0.315,
+      -0.0
+    ],
+    "max": [
+      0.649,
+      0.315,
+      0.825
+    ],
+    "size": [
+      1.298,
+      0.63,
+      0.825
+    ]
+  },
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 24680,
+      "materials": 2,
+      "objects": 1
+    },
+    "LOD1": {
+      "triangles": 11864,
+      "materials": 2,
+      "objects": 1
+    },
+    "LOD2": {
+      "triangles": 4097,
+      "materials": 2,
+      "objects": 1
+    }
+  },
+  "collision": {
+    "objects": [
+      "UCX_GD35_CartLoad_00",
+      "UCX_GD35_CartLoad_01"
+    ],
+    "type": "box colliders (Unity BoxCollider / MeshCollider convex)",
+    "triangles": 24
+  },
+  "sockets": [],
+  "files": {
+    "fbx": "GD35_CartLoad_v002.fbx",
+    "glb": "GD35_CartLoad_v002.glb",
+    "blend": "GD35_CartLoad_v002.blend"
+  }
+}

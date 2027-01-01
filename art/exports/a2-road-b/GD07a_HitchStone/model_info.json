@@ -1,0 +1,94 @@
+{
+  "name_zh": "村外官道 石拴馬樁 GD07a",
+  "work_pack": "docs/execution/2026-12-21/B-102h-josh.md",
+  "placement": "⑨ 客棧門口（擺放由核心組做）",
+  "note": "圓頂石拴馬樁：頂上一圈淺雕蓮花捲草，中間穿繩的孔被繩子磨成喇叭口，下半是削掉四角的方柱，斜斜的鑿痕、崩角，腳邊有紅土和一點青苔。",
+  "reference": "art/references/GD07/（Codex image_gen 出的三視圖和放大圖 hi/；選用與理由見 prompt.txt）",
+  "method": "體素雕刻高模（art/source/a2-road-b/gd_stone.py＋stone_photo.py＋kit/clay_sdf.py），輪廓、青苔、地衣、斷口照放大參考圖描；顏色用同一批自己出的圖投影（photo_proj.py），烘到低模",
+  "double_sided": "不需要雙面",
+  "origin_note": "原點＝外框底部中心、z = 0 在最低點；正面朝 Blender −Y（Unity −Z）",
+  "textures": {
+    "files": {
+      "GD07a_HitchStone_Stone_Albedo.png": [
+        2048,
+        2048
+      ],
+      "GD07a_HitchStone_Stone_Normal.png": [
+        2048,
+        2048
+      ],
+      "GD07a_HitchStone_Stone_ORM.png": [
+        2048,
+        2048
+      ],
+      "GD07a_HitchStone_Stone_MaskURP.png": [
+        2048,
+        2048
+      ]
+    },
+    "channels": "Albedo sRGB；Normal OpenGL（Unity 選 Normal map）；ORM = R AO、G 粗糙度、B 金屬；MaskURP = R 金屬、G AO、A 光滑度（URP Lit 的 Metallic/Smoothness 用）",
+    "folder": "Textures/（FBX 用相對路徑）"
+  },
+  "objects_and_materials": {
+    "objects_per_lod": 1,
+    "materials_per_lod": 1,
+    "material_names": [
+      "GD07a_HitchStone_Stone_Mat"
+    ]
+  },
+  "asset": "GD07a_HitchStone",
+  "version": "v002",
+  "author": "joshsu54",
+  "unit": "1 Blender unit = 1 m",
+  "origin": "bottom centre, z = 0 on the ground; front faces -Y (Blender) / -Z (FBX)",
+  "bounds_m": {
+    "min": [
+      -0.192,
+      -0.163,
+      0.0
+    ],
+    "max": [
+      0.192,
+      0.164,
+      1.302
+    ],
+    "size": [
+      0.383,
+      0.327,
+      1.302
+    ]
+  },
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 9000,
+      "materials": 1,
+      "objects": 1
+    },
+    "LOD1": {
+      "triangles": 4500,
+      "materials": 1,
+      "objects": 1
+    },
+    "LOD2": {
+      "triangles": 1800,
+      "materials": 1,
+      "objects": 1
+    }
+  },
+  "collision": {
+    "objects": [
+      "UCX_GD07a_HitchStone_00",
+      "UCX_GD07a_HitchStone_01"
+    ],
+    "type": "box colliders (Unity BoxCollider / MeshCollider convex)",
+    "triangles": 24
+  },
+  "sockets": [
+    "Socket_Rope"
+  ],
+  "files": {
+    "fbx": "GD07a_HitchStone_v002.fbx",
+    "glb": "GD07a_HitchStone_v002.glb",
+    "blend": "GD07a_HitchStone_v002.blend"
+  }
+}

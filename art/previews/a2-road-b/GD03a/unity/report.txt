@@ -1,0 +1,22 @@
+GD03a_SteleLower v002：全部通過
+PASS 版本: 6000.3.28f1，URP
+物件: GD03a_SteleLower, GD03a_SteleLower_LOD0, GD03a_SteleLower_LOD1, GD03a_SteleLower_LOD2, UCX_GD03a_SteleLower_00, UCX_GD03a_SteleLower_01
+軸向: Blender +X → Unity +X，正面 → Unity -Z
+PASS LOD0: 有
+PASS LOD0 面數: Unity 10000／匯出 10000，頂點 7326，材質 1
+PASS LOD0 縮放: (1.000, 1.000, 1.000)
+PASS LOD1: 有
+PASS LOD1 面數: Unity 5000／匯出 5000，頂點 4853，材質 1
+PASS LOD1 縮放: (1.000, 1.000, 1.000)
+PASS LOD2: 有
+PASS LOD2 面數: Unity 2000／匯出 2000，頂點 1943，材質 1
+PASS LOD2 縮放: (1.000, 1.000, 1.000)
+PASS 尺寸（公尺）: 0.879 × 0.428 × 1.327（匯出 0.879 × 0.428 × 1.327）
+PASS 底部在地面: 0.000
+PASS 水平置中: 0.000, 0.000
+PASS LODGroup 自動建立: 3 級
+PASS 碰撞盒: UCX_GD03a_SteleLower_00 0.86×0.40×0.26；UCX_GD03a_SteleLower_01 0.76×0.23×0.87
+PASS 碰撞擋得住: 從正面射線打到 UCX_GD03a_SteleLower_00
+Socket: 
+PASS 材質貼圖: GD03a_SteleLower_Stone_Mat
+遊戲設定（上限 1024、壓縮）下全部貼圖共 4.2 MB

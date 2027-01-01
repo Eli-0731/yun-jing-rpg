@@ -1,0 +1,93 @@
+{
+  "name_zh": "村外官道 木拴馬樁 GD07b",
+  "work_pack": "docs/execution/2026-12-21/B-102h-josh.md",
+  "placement": "⑨ 客棧門口（擺放由核心組做）",
+  "note": "一根爛了頭的舊木拴馬樁：頂端裂成一根根木刺、中間爛空，腰上一圈鐵箍、扣環和粗鐵環；鐵環底下一片橘色鏽水，正面被繩子磨凹，腳邊泥濕發黑。",
+  "reference": "art/references/GD07/（Codex image_gen 出的三視圖和放大圖 hi/；選用與理由見 prompt.txt）",
+  "method": "體素雕刻高模（art/source/a2-road-b/gd_wood.py＋wood_photo.py＋kit/clay_sdf.py），輪廓、裂縫、花紋照放大參考圖；顏色用同一批自己出的圖投影（photo_proj.py），烘到低模",
+  "double_sided": "不需要雙面",
+  "origin_note": "原點＝外框底部中心、z = 0 在最低點；正面朝 Blender −Y（Unity −Z）",
+  "textures": {
+    "files": {
+      "GD07b_HitchWood_Post_Albedo.png": [
+        2048,
+        2048
+      ],
+      "GD07b_HitchWood_Post_Normal.png": [
+        2048,
+        2048
+      ],
+      "GD07b_HitchWood_Post_ORM.png": [
+        2048,
+        2048
+      ],
+      "GD07b_HitchWood_Post_MaskURP.png": [
+        2048,
+        2048
+      ]
+    },
+    "channels": "Albedo sRGB；Normal OpenGL（Unity 選 Normal map）；ORM = R AO、G 粗糙度、B 金屬；MaskURP = R 金屬、G AO、A 光滑度（URP Lit 的 Metallic/Smoothness 用）",
+    "folder": "Textures/（FBX 用相對路徑）"
+  },
+  "objects_and_materials": {
+    "objects_per_lod": 1,
+    "materials_per_lod": 1,
+    "material_names": [
+      "GD07b_HitchWood_Post_Mat"
+    ]
+  },
+  "asset": "GD07b_HitchWood",
+  "version": "v002",
+  "author": "joshsu54",
+  "unit": "1 Blender unit = 1 m",
+  "origin": "bottom centre, z = 0 on the ground; front faces -Y (Blender) / -Z (FBX)",
+  "bounds_m": {
+    "min": [
+      -0.128,
+      -0.138,
+      0.001
+    ],
+    "max": [
+      0.128,
+      0.137,
+      1.299
+    ],
+    "size": [
+      0.256,
+      0.275,
+      1.298
+    ]
+  },
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 10802,
+      "materials": 1,
+      "objects": 1
+    },
+    "LOD1": {
+      "triangles": 5376,
+      "materials": 1,
+      "objects": 1
+    },
+    "LOD2": {
+      "triangles": 2017,
+      "materials": 1,
+      "objects": 1
+    }
+  },
+  "collision": {
+    "objects": [
+      "UCX_GD07b_HitchWood_00"
+    ],
+    "type": "box colliders (Unity BoxCollider / MeshCollider convex)",
+    "triangles": 12
+  },
+  "sockets": [
+    "Socket_Rope"
+  ],
+  "files": {
+    "fbx": "GD07b_HitchWood_v002.fbx",
+    "glb": "GD07b_HitchWood_v002.glb",
+    "blend": "GD07b_HitchWood_v002.blend"
+  }
+}

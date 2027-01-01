@@ -1,0 +1,131 @@
+{
+  "name_zh": "村外官道 酒罈堆 GD33",
+  "work_pack": "docs/execution/2026-12-21/B-102h-josh.md",
+  "placement": "⑥ 小客棧旁（擺放由核心組做）",
+  "note": "矮長凳上疊三個封泥大酒罈（兩下一上），旁邊一個小封泥罈、一個沒上釉的小罐；兩個空罈倒放在右前方。深褐流釉、下半露胎；黃泥封口、乾葉蓋、草繩打結。",
+  "reference": "art/references/GD33/（Codex image_gen 出的三視圖和放大圖 hi/；選用與理由見 prompt.txt）",
+  "method": "罈身照放大參考圖量輪廓轉出來，四面的圖攤平接成一整圈當顏色和高低（art/source/a2-road-b/gd_jars.py＋jar_photo.py）；泥封、葉子照拿掉繩子的局部圖攤平，葉緣一片一片照圖剪；木頭投影同一批圖；烘到低模；草繩共用一段樣本貼圖",
+  "double_sided": "葉子有厚度，不需要雙面",
+  "origin_note": "原點＝外框底部中心、z = 0 在最低點；正面朝 Blender −Y（Unity −Z）",
+  "textures": {
+    "files": {
+      "GD33_WineJars_Wood_Albedo.png": [
+        2048,
+        2048
+      ],
+      "GD33_WineJars_Wood_Normal.png": [
+        2048,
+        2048
+      ],
+      "GD33_WineJars_Wood_ORM.png": [
+        2048,
+        2048
+      ],
+      "GD33_WineJars_Wood_MaskURP.png": [
+        2048,
+        2048
+      ],
+      "GD33_WineJars_Jar_Albedo.png": [
+        2048,
+        2048
+      ],
+      "GD33_WineJars_Jar_Normal.png": [
+        2048,
+        2048
+      ],
+      "GD33_WineJars_Jar_ORM.png": [
+        2048,
+        2048
+      ],
+      "GD33_WineJars_Jar_MaskURP.png": [
+        2048,
+        2048
+      ],
+      "GD33_WineJars_Cover_Albedo.png": [
+        2048,
+        2048
+      ],
+      "GD33_WineJars_Cover_Normal.png": [
+        2048,
+        2048
+      ],
+      "GD33_WineJars_Cover_ORM.png": [
+        2048,
+        2048
+      ],
+      "GD33_WineJars_Cover_MaskURP.png": [
+        2048,
+        2048
+      ]
+    },
+    "channels": "Albedo sRGB；Normal OpenGL（Unity 選 Normal map）；ORM = R AO、G 粗糙度、B 金屬；MaskURP = R 金屬、G AO、A 光滑度（URP Lit 的 Metallic/Smoothness 用）",
+    "folder": "Textures/（FBX 用相對路徑）"
+  },
+  "objects_and_materials": {
+    "objects_per_lod": 1,
+    "materials_per_lod": 3,
+    "material_names": [
+      "GD33_WineJars_Wood_Mat",
+      "GD33_WineJars_Jar_Mat",
+      "GD33_WineJars_Cover_Mat"
+    ]
+  },
+  "asset": "GD33_WineJars",
+  "version": "v002",
+  "author": "joshsu54",
+  "unit": "1 Blender unit = 1 m",
+  "origin": "bottom centre, z = 0 on the ground; front faces -Y (Blender) / -Z (FBX)",
+  "bounds_m": {
+    "min": [
+      -0.779,
+      -0.445,
+      0.0
+    ],
+    "max": [
+      0.779,
+      0.445,
+      1.399
+    ],
+    "size": [
+      1.558,
+      0.889,
+      1.399
+    ]
+  },
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 33187,
+      "materials": 3,
+      "objects": 1
+    },
+    "LOD1": {
+      "triangles": 17584,
+      "materials": 3,
+      "objects": 1
+    },
+    "LOD2": {
+      "triangles": 7623,
+      "materials": 3,
+      "objects": 1
+    }
+  },
+  "collision": {
+    "objects": [
+      "UCX_GD33_WineJars_00",
+      "UCX_GD33_WineJars_01",
+      "UCX_GD33_WineJars_02",
+      "UCX_GD33_WineJars_03",
+      "UCX_GD33_WineJars_04"
+    ],
+    "type": "box colliders (Unity BoxCollider / MeshCollider convex)",
+    "triangles": 60
+  },
+  "sockets": [
+    "Socket_Top"
+  ],
+  "files": {
+    "fbx": "GD33_WineJars_v002.fbx",
+    "glb": "GD33_WineJars_v002.glb",
+    "blend": "GD33_WineJars_v002.blend"
+  }
+}

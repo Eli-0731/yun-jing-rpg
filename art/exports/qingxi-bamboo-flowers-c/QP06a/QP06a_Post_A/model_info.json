@@ -1,0 +1,109 @@
+{
+  "asset": "QP06a_Post_A",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "QP06a_Post_A_Detail_Grass_LOD0",
+    "QP06a_Post_A_Detail_Earth_LOD0"
+  ],
+  "name_zh": "演武場圍籬木樁 A（粗直、交叉綁）",
+  "note": "Rails end in the two seats on each side, axes 0.72 and 0.30 m up, at most 6 degrees askew. Detail_Grass may be hidden on low settings. Detail_Earth goes on 5.5 cm below z = 0, so it also closes with grass, slabs or a slope; hide it on a clean floor.",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "foot of the post, z = 0 on the ground; rails come in along -X and +X, the front is -Y",
+  "dimensions_m": [
+    0.4876,
+    0.4422,
+    1.0024
+  ],
+  "bounds_min_m": [
+    -0.259,
+    -0.1785,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.2286,
+    0.2637,
+    1.0024
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 24054,
+      "objects": 3,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 11550,
+      "objects": 3,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 3661,
+      "objects": 3,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 24054,
+    "LOD1": 11550,
+    "LOD2": 3661
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QP06a_PostsAB"
+  ],
+  "textures": [
+    "QP06a_PostsAB_Albedo.png",
+    "QP06a_PostsAB_MaskURP.png",
+    "QP06a_PostsAB_Normal.png",
+    "QP06a_PostsAB_ORM.png"
+  ],
+  "texture_folder": "../Textures",
+  "texture_size_px": 2048,
+  "texture_resolution_px": {
+    "QP06a_PostsAB_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QP06a_PostsAB_Normal.png": [
+      2048,
+      2048
+    ],
+    "QP06a_PostsAB_ORM.png": [
+      2048,
+      2048
+    ],
+    "QP06a_PostsAB_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QP06a_Post_A_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QP06a_Post_A.glb",
+  "fbx": "QP06a_Post_A.fbx",
+  "blend": "QP06a_Post_A.blend",
+  "reference": "art/references/QP06a/posts-cand-4.png",
+  "texel_density_px_per_m": 1219,
+  "texel_density_across_the_grain_px_per_m": 2194,
+  "post_height_m": 1.0,
+  "post_diameter_m": 0.216,
+  "rail_axis_heights_m": [
+    0.72,
+    0.3
+  ],
+  "grid_m": 2.5,
+  "earth_below_ground_m": 0.055,
+  "origin_x_centre_m": -0.0152
+}

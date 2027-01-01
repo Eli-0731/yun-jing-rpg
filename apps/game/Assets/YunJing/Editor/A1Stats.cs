@@ -1,0 +1,11 @@
+using System.Collections.Generic; using System.Linq; using UnityEditor.SceneManagement; using UnityEngine;
+namespace YunJing.Editor { public static class A1Stats {   // 找遠景版裡「比近景版長出去」或面積暴增的壞網格
+    static (Vector3 lo, Vector3 hi, float area, float maxEdge) M(IEnumerable<Renderer> rs) { var lo = Vector3.positiveInfinity; var hi = Vector3.negativeInfinity; float a = 0, me = 0;
+        foreach (var r in rs) { var m = r ? r.GetComponent<MeshFilter>()?.sharedMesh : null; if (!m) continue; var w = r.transform.localToWorldMatrix; var v = m.vertices.Select(q => w.MultiplyPoint3x4(q)).ToArray(); var t = m.triangles; foreach (var i in t) { lo = Vector3.Min(lo, v[i]); hi = Vector3.Max(hi, v[i]); }
+            for (int i = 0; i < t.Length; i += 3) { var A = v[t[i]]; var B = v[t[i + 1]]; var C = v[t[i + 2]]; a += Vector3.Cross(B - A, C - A).magnitude / 2; me = Mathf.Max(me, Mathf.Max((B - A).magnitude, Mathf.Max((C - B).magnitude, (A - C).magnitude))); } } return (lo, hi, a, me); }
+    public static void Run() {
+        EditorSceneManager.OpenScene("Assets/YunJing/Generated/A1_QingxiVillage.unity"); var cam = GameObject.FindObjectsByType<Camera>(FindObjectsInactive.Include, FindObjectsSortMode.None).First(c => c.name == "Cam_E1"); cam.aspect = 16f / 9;
+        foreach (var lg in GameObject.Find("Cells").GetComponentsInChildren<LODGroup>(true)) { var l = lg.GetLODs(); if (l.Length < 2) continue; var a = M(l[0].renderers.Where(r => r && r.shadowCastingMode != UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly)); float rel = lg.size / (2 * Vector3.Distance(cam.transform.position, lg.transform.TransformPoint(lg.localReferencePoint)) * Mathf.Tan(cam.fieldOfView * .5f * Mathf.Deg2Rad)) * 2; int use = 0; while (use < l.Length - 1 && rel < l[use].screenRelativeTransitionHeight) use++;
+            var p = cam.WorldToViewportPoint(lg.transform.TransformPoint(lg.localReferencePoint)); 
+            for (int i = 1; i < l.Length; i++) { var b = M(l[i].renderers.Where(r => r && r.shadowCastingMode != UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly)); if (b.maxEdge > a.maxEdge * 1.5f + .3f || b.area > a.area * 1.25f) Debug.Log($"A1_BAD {lg.transform.parent.name}/{lg.name} LOD{i} area {a.area:F0}->{b.area:F0} edge {a.maxEdge:F1}->{b.maxEdge:F1} E1use {use} at {p.x:F2},{p.y:F2},{p.z:F0}"); } }
+    } } }

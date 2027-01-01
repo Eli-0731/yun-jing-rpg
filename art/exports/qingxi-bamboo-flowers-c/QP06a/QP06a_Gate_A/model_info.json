@@ -1,0 +1,116 @@
+{
+  "asset": "QP06a_Gate_A",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "QP06a_Gate_A_Detail_Grass_LOD0",
+    "QP06a_Gate_A_Detail_Earth_LOD0"
+  ],
+  "name_zh": "演武場圍籬出入口（樹杈樁兩根、活動橫桿）",
+  "note": "The pole is an object of its own (QP06a_Gate_A_Pole_LODn), its pivot in the left fork: shown open. To close: rotation 0, height closed_pole_z_m. Rails come in from outside, axes 0.72 and 0.30 m up.",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "middle of the opening, z = 0 on the ground; the forked posts stand at x = -1.25 and +1.25, the yard lies behind (+Y)",
+  "dimensions_m": [
+    3.0465,
+    2.7045,
+    1.3926
+  ],
+  "bounds_min_m": [
+    -1.5217,
+    -0.2545,
+    0.0
+  ],
+  "bounds_max_m": [
+    1.5248,
+    2.45,
+    1.3926
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 64062,
+      "objects": 4,
+      "objects_without_detail": 2,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 32394,
+      "objects": 4,
+      "objects_without_detail": 2,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 10052,
+      "objects": 4,
+      "objects_without_detail": 2,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 64062,
+    "LOD1": 32394,
+    "LOD2": 10052
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QP06a_Gate"
+  ],
+  "textures": [
+    "QP06a_Gate_Albedo.png",
+    "QP06a_Gate_MaskURP.png",
+    "QP06a_Gate_Normal.png",
+    "QP06a_Gate_ORM.png"
+  ],
+  "texture_folder": "../Textures",
+  "texture_size_px": 2048,
+  "texture_resolution_px": {
+    "QP06a_Gate_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QP06a_Gate_Normal.png": [
+      2048,
+      2048
+    ],
+    "QP06a_Gate_ORM.png": [
+      2048,
+      2048
+    ],
+    "QP06a_Gate_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QP06a_Gate_A_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QP06a_Gate_A.glb",
+  "fbx": "QP06a_Gate_A.fbx",
+  "blend": "QP06a_Gate_A.blend",
+  "reference": "art/references/QP06a/entrance-three-view-cand-4.png",
+  "texel_density_px_per_m": 894,
+  "texel_density_across_the_grain_px_per_m": 1609,
+  "rail_axis_heights_m": [
+    0.72,
+    0.3
+  ],
+  "grid_m": 2.5,
+  "clear_width_m": 2.26,
+  "closed_pole_z_m": 1.165,
+  "open_pole": {
+    "location_m": [
+      -1.19,
+      0.0,
+      1.153
+    ],
+    "rotation_deg": "Z 94, then Y (its own) 24.68"
+  },
+  "earth_below_ground_m": 0.055
+}

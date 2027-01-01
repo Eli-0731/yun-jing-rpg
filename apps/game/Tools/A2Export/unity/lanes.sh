@@ -1,0 +1,2 @@
+# lanes.sh <路線檔> <名稱> [film]：照路線檔自動走，照片和記錄放 a12-play/<名稱>
+Q="D:/chengtian/4-素材與快取/a2-plan/unity"; W="D:/chengtian/1-進行中/a12-play/$2"; mkdir -p "$W"; rm -f "$W"/f_*.jpg; F=""; [ "$3" = film ] && F="-a2film"; timeout ${T:-560} "/d/chengtian/1-進行中/a12-play/A12Play.exe" -screen-width ${RW:-2560} -screen-height ${RH:-1440} -screen-fullscreen 0 -popupwindow -a2route "$1" -a2walk "$W" $F -logFile "$Q/lanes.log" >/dev/null; grep -a "Exception\|error" "$Q/lanes.log" | sort | uniq -c | head -4; grep -c . "$W/walk.txt"; grep "STUCK\|TIMEOUT\|FELL\|water-stop\|deep\|END" "$W/walk.txt"

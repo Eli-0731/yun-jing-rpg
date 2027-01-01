@@ -1,0 +1,7 @@
+Tool: Codex CLI image generation (no negative-prompt field, so the negative prompt follows 'Avoid:').
+Aspect: landscape 3:2 (at least 1536 px wide)
+
+中國南方山村場景物件三視圖（正面、側面、背面，正交，白底，同比例並排），寫實遊戲美術風格，白天柔和日光。舊、有使用痕跡、材質紋理清楚：木頭看得到順向木紋和裂縫，石頭看得到顆粒和崩角，植物看得到葉脈。不要文字、不要人物、不要日式。官道邊的排水石溝：兩側用小塊暖色花崗岩砌成矮邊，溝底鋪卵石，溝裡濕、長青苔；直段、彎段、出水口（接到田邊沖出一小片泥）三段並排。寬約 0.8 公尺。  Avoid: text, people, Japanese style, sunset, orange light, cartoon, plastic
+
+選用：option1（兩側兩層塊石矮牆、溝底卵石、直段／彎段／出水口）。
+輪次：r1 溝埋在地面下看不到、石頭太圓；r2 改成放在地面上、塊石砌兩層；r3 修掉減面造成的白色三角、出水口改在地面高度、出水口卵石改用不長苔的材質。

@@ -1,0 +1,113 @@
+{
+  "name_zh": "村外官道 馬具架 GD37",
+  "work_pack": "docs/execution/2026-12-21/B-102h-josh.md",
+  "placement": "⑨ 馬棚裡（擺放由核心組做）",
+  "note": "A 字木架，腳邊裹著乾泥；橫木上一副舊皮馬鞍、三層舊藍毯（垂下來有花帶和線穗）、皮帶、鐵馬鐙；左邊掛韁繩、右邊掛一捆麻繩，靠一把木草叉。",
+  "reference": "art/references/GD37/（Codex image_gen 出的三視圖和放大圖 hi/；選用與理由見 prompt.txt）",
+  "method": "零件照放大參考圖量尺寸、一圈一圈長出來（art/source/a2-road-b/gd_tack.py＋tack_photo.py）；顏色用同一批自己出的圖投影（photo_proj.py），正面、背面看得到的地方直接對正面圖、背面圖，烘到低模；繩子共用一段樣本貼圖",
+  "double_sided": "布、皮都有厚度，不需要雙面",
+  "origin_note": "原點＝外框底部中心、z = 0 在最低點；正面朝 Blender −Y（Unity −Z）",
+  "textures": {
+    "files": {
+      "GD37_TackRack_Wood_Albedo.png": [
+        2048,
+        2048
+      ],
+      "GD37_TackRack_Wood_Normal.png": [
+        2048,
+        2048
+      ],
+      "GD37_TackRack_Wood_ORM.png": [
+        2048,
+        2048
+      ],
+      "GD37_TackRack_Wood_MaskURP.png": [
+        2048,
+        2048
+      ],
+      "GD37_TackRack_Tack_Albedo.png": [
+        2048,
+        2048
+      ],
+      "GD37_TackRack_Tack_Normal.png": [
+        2048,
+        2048
+      ],
+      "GD37_TackRack_Tack_ORM.png": [
+        2048,
+        2048
+      ],
+      "GD37_TackRack_Tack_MaskURP.png": [
+        2048,
+        2048
+      ]
+    },
+    "channels": "Albedo sRGB；Normal OpenGL（Unity 選 Normal map）；ORM = R AO、G 粗糙度、B 金屬；MaskURP = R 金屬、G AO、A 光滑度（URP Lit 的 Metallic/Smoothness 用）",
+    "folder": "Textures/（FBX 用相對路徑）"
+  },
+  "objects_and_materials": {
+    "objects_per_lod": 1,
+    "materials_per_lod": 2,
+    "material_names": [
+      "GD37_TackRack_Wood_Mat",
+      "GD37_TackRack_Tack_Mat"
+    ]
+  },
+  "asset": "GD37_TackRack",
+  "version": "v002",
+  "author": "joshsu54",
+  "unit": "1 Blender unit = 1 m",
+  "origin": "bottom centre, z = 0 on the ground; front faces -Y (Blender) / -Z (FBX)",
+  "bounds_m": {
+    "min": [
+      -0.621,
+      -0.273,
+      0.0
+    ],
+    "max": [
+      0.621,
+      0.273,
+      1.243
+    ],
+    "size": [
+      1.243,
+      0.546,
+      1.243
+    ]
+  },
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 30938,
+      "materials": 2,
+      "objects": 1
+    },
+    "LOD1": {
+      "triangles": 16068,
+      "materials": 2,
+      "objects": 1
+    },
+    "LOD2": {
+      "triangles": 6129,
+      "materials": 2,
+      "objects": 1
+    }
+  },
+  "collision": {
+    "objects": [
+      "UCX_GD37_TackRack_00",
+      "UCX_GD37_TackRack_01",
+      "UCX_GD37_TackRack_02",
+      "UCX_GD37_TackRack_03"
+    ],
+    "type": "box colliders (Unity BoxCollider / MeshCollider convex)",
+    "triangles": 48
+  },
+  "sockets": [
+    "Socket_Saddle"
+  ],
+  "files": {
+    "fbx": "GD37_TackRack_v002.fbx",
+    "glb": "GD37_TackRack_v002.glb",
+    "blend": "GD37_TackRack_v002.blend"
+  }
+}

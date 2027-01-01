@@ -1,0 +1,22 @@
+GD07a_HitchStone v002：全部通過
+PASS 版本: 6000.3.28f1，URP
+物件: GD07a_HitchStone, GD07a_HitchStone_LOD0, GD07a_HitchStone_LOD1, GD07a_HitchStone_LOD2, Socket_Rope, UCX_GD07a_HitchStone_00, UCX_GD07a_HitchStone_01
+軸向: Blender +X → Unity +X，正面 → Unity -Z
+PASS LOD0: 有
+PASS LOD0 面數: Unity 9000／匯出 9000，頂點 6577，材質 1
+PASS LOD0 縮放: (1.000, 1.000, 1.000)
+PASS LOD1: 有
+PASS LOD1 面數: Unity 4500／匯出 4500，頂點 4384，材質 1
+PASS LOD1 縮放: (1.000, 1.000, 1.000)
+PASS LOD2: 有
+PASS LOD2 面數: Unity 1800／匯出 1800，頂點 1711，材質 1
+PASS LOD2 縮放: (1.000, 1.000, 1.000)
+PASS 尺寸（公尺）: 0.383 × 0.327 × 1.302（匯出 0.383 × 0.327 × 1.302）
+PASS 底部在地面: 0.000
+PASS 水平置中: 0.000, 0.000
+PASS LODGroup 自動建立: 3 級
+PASS 碰撞盒: UCX_GD07a_HitchStone_00 0.37×0.32×0.65；UCX_GD07a_HitchStone_01 0.34×0.30×0.62
+PASS 碰撞擋得住: 從正面射線打到 UCX_GD07a_HitchStone_00
+Socket: Socket_Rope (0.00, 0.84, 0.00)
+PASS 材質貼圖: GD07a_HitchStone_Stone_Mat
+遊戲設定（上限 1024、壓縮）下全部貼圖共 4.2 MB
