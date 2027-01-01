@@ -1,0 +1,2 @@
+# ub.sh <方法> [鏡頭,鏡頭]：跑 Unity 建置／拍照
+cd "D:/chengtian/1-進行中/unity63-main/apps/game"; L="D:/chengtian/4-素材與快取/a2-plan/unity/ub_$1.log"; "/c/Program Files/Unity/Hub/Editor/6000.3.28f1/Editor/Unity.exe" -batchmode -projectPath "D:/chengtian/1-進行中/unity63-main/apps/game" -executeMethod YunJing.EditorTools.A2Builder.$1 ${2:+-a2shots $2} -quit -logFile "$L"; echo UNITY $?; grep -a "^A2B\|error CS\|Exception\|Shader error\|^A2.*error" "$L" | sort -u | cut -c1-260 | head -${N:-60}

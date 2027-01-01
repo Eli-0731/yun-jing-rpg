@@ -1,0 +1,186 @@
+{
+  "asset": "GD22_TeaPavilion",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "GD22_TeaPavilion_Detail_Grass_LOD0"
+  ],
+  "name_zh": "四柱茶亭",
+  "note": "台基 6 x 5 m；屋簷各出台基約 0.35-0.45 m；中間留空給茶桌和茶爐；左右短邊掛捲起的竹簾並固定長凳",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "台基底面中心，z=0 貼地；正面 -Y",
+  "dimensions_m": [
+    7.131,
+    5.9696,
+    4.391
+  ],
+  "bounds_min_m": [
+    -3.5655,
+    -3.007,
+    0.0
+  ],
+  "bounds_max_m": [
+    3.5655,
+    2.9626,
+    4.391
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 170598,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 5
+    },
+    "LOD1": {
+      "triangles": 88259,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 5
+    },
+    "LOD2": {
+      "triangles": 26187,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 5
+    }
+  },
+  "lod_totals": {
+    "LOD0": 170598,
+    "LOD1": 88259,
+    "LOD2": 26187
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_GD22_TeaPavilion_Floor",
+    "M_GD22_TeaPavilion_Rafter",
+    "M_GD22_TeaPavilion_Roof",
+    "M_GD22_TeaPavilion_Stone",
+    "M_GD22_TeaPavilion_Timber"
+  ],
+  "textures": [
+    "GD22_TeaPavilion_Floor_Albedo.png",
+    "GD22_TeaPavilion_Floor_MaskURP.png",
+    "GD22_TeaPavilion_Floor_Normal.png",
+    "GD22_TeaPavilion_Floor_ORM.png",
+    "GD22_TeaPavilion_Rafter_Albedo.png",
+    "GD22_TeaPavilion_Rafter_MaskURP.png",
+    "GD22_TeaPavilion_Rafter_Normal.png",
+    "GD22_TeaPavilion_Rafter_ORM.png",
+    "GD22_TeaPavilion_Roof_Albedo.png",
+    "GD22_TeaPavilion_Roof_MaskURP.png",
+    "GD22_TeaPavilion_Roof_Normal.png",
+    "GD22_TeaPavilion_Roof_ORM.png",
+    "GD22_TeaPavilion_Stone_Albedo.png",
+    "GD22_TeaPavilion_Stone_MaskURP.png",
+    "GD22_TeaPavilion_Stone_Normal.png",
+    "GD22_TeaPavilion_Stone_ORM.png",
+    "GD22_TeaPavilion_Timber_Albedo.png",
+    "GD22_TeaPavilion_Timber_MaskURP.png",
+    "GD22_TeaPavilion_Timber_Normal.png",
+    "GD22_TeaPavilion_Timber_ORM.png"
+  ],
+  "texture_size_px": {
+    "Floor": 2048,
+    "Stone": 2048,
+    "Timber": 2048,
+    "Rafter": 2048,
+    "Roof": 2048
+  },
+  "texture_resolution_px": {
+    "GD22_TeaPavilion_Floor_Albedo.png": [
+      2048,
+      2048
+    ],
+    "GD22_TeaPavilion_Floor_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "GD22_TeaPavilion_Floor_Normal.png": [
+      2048,
+      2048
+    ],
+    "GD22_TeaPavilion_Floor_ORM.png": [
+      2048,
+      2048
+    ],
+    "GD22_TeaPavilion_Rafter_Albedo.png": [
+      2048,
+      2048
+    ],
+    "GD22_TeaPavilion_Rafter_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "GD22_TeaPavilion_Rafter_Normal.png": [
+      2048,
+      2048
+    ],
+    "GD22_TeaPavilion_Rafter_ORM.png": [
+      2048,
+      2048
+    ],
+    "GD22_TeaPavilion_Roof_Albedo.png": [
+      2048,
+      2048
+    ],
+    "GD22_TeaPavilion_Roof_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "GD22_TeaPavilion_Roof_Normal.png": [
+      2048,
+      2048
+    ],
+    "GD22_TeaPavilion_Roof_ORM.png": [
+      2048,
+      2048
+    ],
+    "GD22_TeaPavilion_Stone_Albedo.png": [
+      2048,
+      2048
+    ],
+    "GD22_TeaPavilion_Stone_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "GD22_TeaPavilion_Stone_Normal.png": [
+      2048,
+      2048
+    ],
+    "GD22_TeaPavilion_Stone_ORM.png": [
+      2048,
+      2048
+    ],
+    "GD22_TeaPavilion_Timber_Albedo.png": [
+      2048,
+      2048
+    ],
+    "GD22_TeaPavilion_Timber_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "GD22_TeaPavilion_Timber_Normal.png": [
+      2048,
+      2048
+    ],
+    "GD22_TeaPavilion_Timber_ORM.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "GD22_TeaPavilion_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "GD22_TeaPavilion.glb",
+  "fbx": "GD22_TeaPavilion.fbx",
+  "blend": "GD22_TeaPavilion.blend",
+  "reference": "art/references/GD22/pavilion-three-view-cand-3.png, pavilion-details-cand-2.png; docs/execution/2026-12-21 T1, T2"
+}

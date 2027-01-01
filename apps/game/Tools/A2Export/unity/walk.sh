@@ -1,0 +1,3 @@
+# walk.sh build|run [film]
+Q="D:/chengtian/4-素材與快取/a2-plan/unity"; if [ "$1" = build ]; then bash "$Q/ub.sh" ${LOOK:-Look} L1 | grep "error\|UNITY"; bash "$Q/hero.sh" | grep "HERO \|error"; bash "$Q/ub.sh" BuildGame | grep "game\|error"; fi; W="D:/chengtian/1-進行中/a2-play/walk"; mkdir -p "$W"; R="2560 -screen-height 1440"; [ "$2" = film ] && R="1920 -screen-height 1080" && F=-a2film
+"/d/chengtian/1-進行中/a2-play/A2Play.exe" -screen-width $R -screen-fullscreen 0 -popupwindow -a2walk "$W" $F -logFile "$Q/walk.log" >/dev/null; cat "$W/walk.txt"; grep -a "Exception" "$Q/walk.log" | sort | uniq -c | head -4

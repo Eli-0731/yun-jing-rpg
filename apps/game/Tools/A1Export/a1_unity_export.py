@@ -1,4 +1,4 @@
-import re
+import re, sys
 # 12/18 A1 青溪村 → Unity（改自 core-d2-v1/d2_unity_export.py）。village_zones.py 的 uexp 旗標在 SHOTS 定義好之後 exec。
 #   不存檔；只把模型、貼圖、A1_layout.json 寫到 exp_out（預設 a1-scene/unity_a1）。
 #   原型：同一個網格被 3 個以上物件用到（草、花、石頭、竹…）→ 匯出一次＋三級 LOD，位置寫進 JSON。
@@ -15,6 +15,8 @@ OUT = next((a[8:] for a in AV if a.startswith('exp_out=')), 'D:/chengtian/4-素�
 ONLY_ = next((a[9:].split(',') for a in AV if a.startswith('exp_only=')), None)
 os.makedirs(OUT, exist_ok=True)
 CELL = 50.0
+WIDE = 'wide' in AV        # 12/22 黑點：碎片間隔、烘焙留邊加大到 16 px（業界標準）
+PROCX = 'procx' in AV      # 12/22 牆（H*_Plaster）、屋瓦（QX_OldTile）改由 Unity 即時算 → 不烘
 CAP_UNIQUE = 250000        # 單一獨立物件最多面數
 CAP_PROTO = 60000          # 原型 LOD0 最多面數
 CAP_CELL = {'d': 1500000, 's': 1000000}   # 每格合併後最多面數（Decimate 依誤差減，平的地方先減）
@@ -31,6 +33,11 @@ sc.render.bake.use_selected_to_active = False; sc.render.bake.cage_extrusion = .
 
 C = Matrix(((1, 0, 0, 0), (0, 0, 1, 0), (0, 1, 0, 0), (0, 0, 0, 1)))   # Blender (x,y,z) → Unity (x,z,y)，跟 D2 一樣（bakeAxisConversion=true）
 Ci = C.inverted()
+# 12/23 布棚：共用模型、各自換材質（物件層級）→ 每個攤子獨立一份，材質寫回模型，不然會烘到原本的顏色
+for o_ in [o for o in bpy.data.objects if o.type == 'MESH' and o.name.startswith('MARKET_') and 'Canopy' in o.name]:
+    ms_ = [s.material for s in o_.material_slots]; o_.data = o_.data.copy()
+    for k_, s in enumerate(o_.material_slots): s.link = 'DATA'; o_.data.materials[k_] = ms_[k_]
+    print('UX canopy', o_.name, [m.name for m in o_.data.materials])
 
 
 def to_unity(mw):
@@ -213,19 +220,20 @@ def save_img(img, path, q=92):
     img.filepath_raw = path; img.save()
 
 
-def bake_tex(target, sources, size, path, npath=None):
+def bake_tex(target, sources, size, path, npath=None, keep_uv=False):
     """新 UV（Bake）攤平 → 原本的材質照舊用 UVMap 取色 → 烘到一張貼圖；最後只留 Bake 那組 UV。"""
     me = target.data
     if not me.uv_layers.get('UVMap'): me.uv_layers.new(name='UVMap')
     me.uv_layers['UVMap'].active_render = True
-    uv = me.uv_layers.new(name='Bake'); me.uv_layers.active = uv
     select_only([], target)
-    with bpy.context.temp_override(object=target, active_object=target, selected_objects=[target], selected_editable_objects=[target]):
-        bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT')
-        bpy.ops.uv.smart_project(angle_limit=math.radians(60), island_margin=.003, area_weight=0.0, scale_to_bounds=False)
-        try: bpy.ops.uv.pack_islands(rotate=True, margin=.002)
-        except Exception as e: print('UX pack fail', target.name, e, flush=True)
-        bpy.ops.object.mode_set(mode='OBJECT')
+    if not keep_uv:
+      uv = me.uv_layers.new(name='Bake'); me.uv_layers.active = uv
+      with bpy.context.temp_override(object=target, active_object=target, selected_objects=[target], selected_editable_objects=[target]):
+          bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT')
+          bpy.ops.uv.smart_project(angle_limit=math.radians(66 if WIDE else 60), island_margin=.006 if WIDE else .003, area_weight=0.0, scale_to_bounds=False)
+          try: bpy.ops.uv.pack_islands(rotate=True, margin=.006 if WIDE else .002)
+          except Exception as e: print('UX pack fail', target.name, e, flush=True)
+          bpy.ops.object.mode_set(mode='OBJECT')
     me.uv_layers.active = me.uv_layers['Bake']; me.uv_layers['UVMap'].active_render = True
     img = bpy.data.images.new(os.path.basename(path)[:-4], size, size, alpha=False)
     added = []
@@ -239,7 +247,7 @@ def bake_tex(target, sources, size, path, npath=None):
         for k, m in enumerate(me.materials):
             if m is None: me.materials[k] = dm
         if not me.materials: me.materials.append(dm)
-    try: bpy.ops.object.bake(type='DIFFUSE', pass_filter={'COLOR'}, target='IMAGE_TEXTURES', use_selected_to_active=False, margin=4)
+    try: bpy.ops.object.bake(type='DIFFUSE', pass_filter={'COLOR'}, target='IMAGE_TEXTURES', use_selected_to_active=False, margin=16 if (WIDE or keep_uv) else 4)
     except Exception as e: print('UX bake tex fail', target.name, e, flush=True)
     if path.lower().endswith('.png'): img.file_format = 'PNG'
     save_img(img, path)
@@ -248,7 +256,7 @@ def bake_tex(target, sources, size, path, npath=None):
         for m in {m for m in me.materials if m}:
             nd = m.node_tree.nodes.active
             if nd and nd.type == 'TEX_IMAGE': nd.image = img2
-        try: bpy.ops.object.bake(type='NORMAL', normal_space='TANGENT', target='IMAGE_TEXTURES', use_selected_to_active=False, margin=4)
+        try: bpy.ops.object.bake(type='NORMAL', normal_space='TANGENT', target='IMAGE_TEXTURES', use_selected_to_active=False, margin=16 if (WIDE or keep_uv) else 4)
         except Exception as e: print('UX bake nrm fail', target.name, e, flush=True)
         save_img(img2, npath, 95); bpy.data.images.remove(img2)
     for m, tn, un in added: m.node_tree.nodes.remove(tn); m.node_tree.nodes.remove(un)
@@ -377,7 +385,8 @@ def export_leafy(objs, base, ratios, base_inv=None):
     for k, (o2, m) in enumerate(split_by_material(ob)):
         nm = f'{base}_m{k}'; rec = {'tris': ntri(o2.data)}
         if leafy(m):
-            print('UX  leafy part', nm, ntri(o2.data), f'{time.time() - t0:.0f}s', flush=True); reduce_to(o2, CAP_PROTO * 4); print('UX  reduced', ntri(o2.data), f'{time.time() - t0:.0f}s', flush=True); fn = nm + '_Albedo.png'; bake_leaf(o2, 1024 if base_inv is not None and ntri(o2.data) < 4000 else 2048, os.path.join(OUT, fn)); rec['albedo'] = fn; rec['cut'] = 1
+            print('UX  leafy part', nm, ntri(o2.data), f'{time.time() - t0:.0f}s', flush=True); 0 if 'fullleaf' in AV else reduce_to(o2, CAP_PROTO * 4);   # 12/21 fullleaf：近處版葉片不簡化（Decimate 會把方形葉片壓成歪三角，樹冠變稀）
+            print('UX  reduced', ntri(o2.data), f'{time.time() - t0:.0f}s', flush=True); fn = nm + '_Albedo.png'; bake_leaf(o2, 1024 if base_inv is not None and ntri(o2.data) < 4000 else 2048, os.path.join(OUT, fn)); rec['albedo'] = fn; rec['cut'] = 1
         else:
             reduce_to(o2, CAP_PROTO * 4); bake_vcol(o2)
         rec['lods'] = lods_of(o2, nm, ratios); rec['fbx'] = rec['lods'][0]; rec['tris'] = ntri(o2.data); drop(o2); recs.append(rec)
@@ -466,6 +475,124 @@ def tex2_export(ob, nm, dens, ck, nobj, from_t):
     return recs
 
 
+
+# ---------------------------------------------------------------- 12/22 perobj：每樣東西自己的貼圖（取代整格擠一張的 tex2）
+#   有自己貼圖的物件（籃子、布、木紋照片…）→ 直接用原圖＋原本的 UV，不烘
+#   很密的物件（玉米、稻草束：面多又小）→ 頂點色（每個面只要一個顏色，自動 UV 會塞不下）
+#   其他 → 每個物件各自攤 UV、各自佔貼圖上一塊方格（之間留 16 px），整頁一次烘
+PEROBJ = 'perobj' in AV
+import shutil
+def img_direct_mat(m):
+    """材質底色直接接一張圖片（中間沒有程式紋理）→ 回傳 (底色圖, 法線圖或 None)，否則 None。"""
+    if not m or not m.use_nodes or not m.node_tree: return None
+    nt = m.node_tree
+    if any(n.type in ('TEX_NOISE', 'TEX_VORONOI', 'TEX_MUSGRAVE', 'TEX_WAVE', 'TEX_MAGIC', 'TEX_GRADIENT', 'TEX_BRICK', 'TEX_CHECKER') for n in nt.nodes): return None
+    p = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+    if not p or not p.inputs['Base Color'].is_linked: return None
+    tn = p.inputs['Base Color'].links[0].from_node
+    if tn.type != 'TEX_IMAGE' or not tn.image: return None
+    v = tn.inputs['Vector']
+    if v.is_linked and not (v.links[0].from_node.type == 'UVMAP' or (v.links[0].from_node.type == 'TEX_COORD' and v.links[0].from_socket.name == 'UV')): return None
+    if tn.image.source != 'FILE' or not os.path.exists(bpy.path.abspath(tn.image.filepath)): return None
+    if os.path.splitext(tn.image.filepath)[1].lower() not in ('.jpg', '.jpeg', '.png', '.tga'): return None
+    nimg = None
+    ni = p.inputs['Normal']
+    if ni.is_linked and ni.links[0].from_node.type == 'NORMAL_MAP':
+        nn = ni.links[0].from_node.inputs['Color']
+        if nn.is_linked and nn.links[0].from_node.type == 'TEX_IMAGE' and nn.links[0].from_node.image:
+            im2 = nn.links[0].from_node.image
+            if im2.source == 'FILE' and os.path.exists(bpy.path.abspath(im2.filepath)): nimg = im2
+    return tn.image, nimg
+
+def img_direct_obj(o):
+    ms = [s_.material for s_ in o.material_slots]
+    if not ms or any(m is None for m in ms): return False
+    return all(img_direct_mat(m) for m in ms)
+
+def copy_img(img, nrm=False):
+    src = bpy.path.abspath(img.filepath); fn = 'T_' + safe(os.path.splitext(os.path.basename(src))[0]) + ('_Normal' if nrm else '') + os.path.splitext(src)[1].lower()
+    dst = os.path.join(OUT, fn)
+    if not os.path.exists(dst): shutil.copyfile(src, dst)
+    return fn
+
+def imgdirect_export(objs, nm, ck):
+    """同一張圖的面合在一起，一張圖一塊，用原本的 UV。"""
+    groups = collections.defaultdict(list)
+    for o in objs:
+        ob = realize([o], '_i')
+        for o2, m in split_by_material(ob):
+            groups[img_direct_mat(m)[0].name].append((o2, m))
+    recs = []
+    for k, (iname, lst) in enumerate(sorted(groups.items())):
+        img, nimg = img_direct_mat(lst[0][1])
+        pn = f'{nm}{k}'
+        parts = [o2 for o2, _ in lst]
+        with bpy.context.temp_override(active_object=parts[0], selected_editable_objects=parts, object=parts[0]):
+            bpy.ops.object.join()
+        p = parts[0]; p.name = pn; p.data.name = pn
+        for u in list(p.data.uv_layers)[1:]: p.data.uv_layers.remove(u)
+        for c_ in list(p.data.color_attributes): p.data.color_attributes.remove(c_)
+        r_ = {'fbx': pn + '.fbx', 'albedo': copy_img(img), 'normal': copy_img(nimg, True) if nimg else None, 'objects': len(lst), 'tris': ntri(p.data), 'cell': ck, 'direct': 1}
+        r_['lods'] = lods_of(p, pn, (.25, .06)); drop(p); recs.append(r_)
+    print('UX imgdirect', nm, len(objs), 'objs', len(recs), 'images', f'{time.time() - t0:.0f}s', flush=True)
+    return recs
+
+def tiles_export(objs, nm, dens, ck, page=4096, pad=16):
+    """每個物件自己攤 UV、自己一塊方格；排滿一頁 4096 就烘一次。攤不好的物件改頂點色（另一塊 _v）。"""
+    tiles = []; fallback = []
+    for o in objs:
+        p = realize([o], '_t')
+        if not p.data.polygons: drop(p); continue
+        me = p.data
+        if not me.uv_layers.get('UVMap'): me.uv_layers.new(name='UVMap')
+        uv = me.uv_layers.new(name='Bake'); me.uv_layers.active = uv
+        select_only([], p)
+        with bpy.context.temp_override(object=p, active_object=p, selected_objects=[p], selected_editable_objects=[p]):
+            bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT')
+            bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=.02, area_weight=0.0, scale_to_bounds=False)
+            try: bpy.ops.uv.pack_islands(rotate=True, margin=.01)
+            except Exception as e: print('UX pack fail', o.name, e, flush=True)
+            bpy.ops.object.mode_set(mode='OBJECT')
+        a = sum(f.area for f in me.polygons)
+        me.calc_loop_triangles(); lt = np.zeros(len(me.loop_triangles) * 3, np.int32); me.loop_triangles.foreach_get('loops', lt)
+        u_ = np.zeros(len(me.uv_layers['Bake'].data) * 2); me.uv_layers['Bake'].data.foreach_get('uv', u_); u_ = u_.reshape(-1, 2)[lt].reshape(-1, 3, 2)
+        cov = float(np.abs(np.cross(u_[:, 1] - u_[:, 0], u_[:, 2] - u_[:, 0])).sum() / 2)
+        if cov < .12 and len(me.polygons) > 3000:      # 長條木料（簷板、欄杆）本來就排不滿方格，不算；12/22 碎片太多（碎石、石塊堆）→ 攤完 UV 每片不到 1 像素，烘出來全是黑白點 → 改頂點色
+            print('UX tile fallback vcol', o.name, len(me.polygons), round(cov, 4), flush=True); drop(p); fallback.append(o); continue
+        side = int(min(2048, max(32, math.sqrt(a / .55) * dens)))
+        side = 1 << max(5, round(math.log2(side)))
+        tiles.append([p, side, o.name])
+    tiles.sort(key=lambda t: -t[1])
+    pages = []; cur = []; x = y = rowh = 0
+    for t in tiles:
+        s_ = t[1]      # 留邊算在方格裡面（內縮 pad/2），2 的次方方格剛好排滿一頁
+        if x + s_ > page: x = 0; y += rowh; rowh = 0
+        if y + s_ > page: pages.append(cur); cur = []; x = y = rowh = 0
+        t.append((x, y)); cur.append(t); x += s_; rowh = max(rowh, s_)
+    if cur: pages.append(cur)
+    recs = []
+    for k, pg in enumerate(pages):
+        used = max(max(t[3][0] + t[1], t[3][1] + t[1]) for t in pg)
+        S = max(256, 1 << math.ceil(math.log2(used)))
+        for p, side, _, (ox, oy) in pg:
+            ul = p.data.uv_layers['Bake']; a_ = np.zeros(len(ul.data) * 2); ul.data.foreach_get('uv', a_); a_ = a_.reshape(-1, 2)
+            a_ = np.clip(a_, 0, 1) * (side - pad) + pad / 2; a_[:, 0] += ox; a_[:, 1] += oy; ul.data.foreach_set('uv', (a_ / S).ravel())
+        parts = [t[0] for t in pg]
+        with bpy.context.temp_override(active_object=parts[0], selected_editable_objects=parts, object=parts[0]):
+            bpy.ops.object.join()
+        p = parts[0]; pn = f'{nm}{k}'; p.name = pn; p.data.name = pn
+        t_ = ntri(p.data); reduce_to(p, 600000)
+        fa, fn_ = pn + '_Albedo.jpg', (pn + '_Normal.jpg' if dens >= 24 else None)
+        bake_tex(p, [], S, os.path.join(OUT, fa), os.path.join(OUT, fn_) if fn_ else None, keep_uv=True)
+        r_ = {'fbx': pn + '.fbx', 'albedo': fa, 'normal': fn_, 'objects': len(pg), 'tris': ntri(p.data), 'from': t_, 'cell': ck, 'tex': S}
+        r_['lods'] = lods_of(p, pn, (.25, .06)); drop(p); recs.append(r_)
+    if fallback:
+        vn = nm + 'v'; ob = realize(fallback, vn); t_ = ntri(ob.data); reduce_to(ob, CAP_CELL['d']); bake_vcol(ob, fallback)
+        r_ = {'fbx': vn + '.fbx', 'objects': len(fallback), 'tris': ntri(ob.data), 'from': t_, 'cell': ck}
+        r_['lods'] = lods_of(ob, vn, (.25, .06)); drop(ob); recs.append(r_)
+    print('UX tiles', nm, len(tiles), 'objs', len(pages), 'pages', len(fallback), 'vcol', [r_.get('tex') for r_ in recs], f'{time.time() - t0:.0f}s', flush=True)
+    return recs
+
 def tex_size(area, near):
     px = math.sqrt(max(area, 1)) * (90 if near else 45)      # 約每公尺 90 像素（近村）／45（外圍）
     return 4096 if px > 3000 else 2048 if px > 1400 else 1024 if px > 700 else 512
@@ -473,6 +600,43 @@ def tex_size(area, near):
 
 vis = [o for o in sc.objects if not o.hide_render and o.type in ('MESH', 'CURVE') and not o.name.startswith(SKIP)]
 vis = [o for o in vis if not is_volume(o) and not o.name.startswith(('ZONE_W2_Foam',)) and not any(s_.material and s_.material.name.startswith(('V_Foam', 'ZN03_Foam')) for s_ in o.material_slots)]
+def _is_proc(o):
+    ms = [s_.material for s_ in o.material_slots if s_.material]
+    if not ms: return False
+    m = ms[0]
+    if m.node_tree and (m.name.endswith('_Plaster') or '_Plaster.' in m.name) and len(m.node_tree.nodes) == 33: return True
+    return m.name.startswith('QX_OldTile')
+if PROCX:
+    _dg0 = bpy.context.evaluated_depsgraph_get(); _gnq = set()
+    for ins in _dg0.object_instances:
+        if ins.is_instance and ins.parent and ins.object.type == 'MESH' and ins.object.data.materials and ins.object.data.materials[0] and ins.object.data.materials[0].name.startswith('QX_OldTile'):
+            _gnq.add(ins.parent.original.name)
+    _n0 = len(vis); vis = [o for o in vis if not (_is_proc(o) or o.name in _gnq)]
+    print('UX procx removed', _n0 - len(vis), 'gn roofs', len(_gnq), flush=True)
+if 'fammat' in AV:   # 12/23 石頭、木頭、木板、牆頂瓦、茅草改由 Unity 即時算（pave-trial/m_export.py）→ 這裡把那些面拿掉
+    sys.path.insert(0, 'D:/chengtian/4-素材與快取/a1-scene/pave-trial')
+    from matfamlib import fam as _fam
+    import bmesh as _bm
+    _dg1 = bpy.context.evaluated_depsgraph_get(); _gi = collections.defaultdict(list)
+    for ins in _dg1.object_instances:
+        if ins.is_instance and ins.parent and ins.object.type == 'MESH': _gi[ins.parent.original.name].append(all(_fam(m) for m in ins.object.data.materials) and len(ins.object.data.materials) > 0)
+    _keep = []; _mix = []; _drop = 0
+    for o in vis:
+        if o.type != 'MESH': _keep.append(o); continue
+        ms = [s_.material for s_ in o.material_slots]; fl = [bool(_fam(m)) for m in ms]
+        if not any(fl) and not (_gi.get(o.name) and all(_gi[o.name])): _keep.append(o); continue
+        if o.name in _gi:
+            if all(_gi[o.name]) and (all(fl) or not len(o.data.polygons)): _drop += 1
+            else: _keep.append(o); print('UX fammat gn kept', o.name, flush=True)
+            continue
+        if all(fl): _drop += 1; continue
+        _mix.append((o, fl))
+    _new = [(o, fl, bpy.data.meshes.new_from_object(o.evaluated_get(_dg1), preserve_all_data_layers=True, depsgraph=_dg1)) for o, fl in _mix]
+    for o, fl, me_ in _new:
+        b_ = _bm.new(); b_.from_mesh(me_); _bm.ops.delete(b_, geom=[f for f in b_.faces if fl[min(f.material_index, len(fl) - 1)]], context='FACES'); n_ = len(b_.faces); b_.to_mesh(me_); b_.free()
+        if n_ == 0: _drop += 1; continue
+        o.modifiers.clear(); o.data = me_; _keep.append(o)
+    print('UX fammat dropped', _drop, 'mixed', len(_mix), 'vis', len(vis), '->', len(_keep), flush=True); vis = _keep
 print('UX visible', len(vis), flush=True)
 for o in sc.objects:
     if o.type not in ('LIGHT', 'CAMERA'): o.hide_viewport = True; o.hide_render = True
@@ -700,7 +864,7 @@ if 'scatter' in AV:
         print('UX scatter cell', nm, len(rows), rec['tris'], f'{time.time() - t0:.0f}s', flush=True)
 
 if 'nocell' not in AV:
-    cells = collections.defaultdict(lambda: {'d': [], 's': [], 't': [], 'a': [], 'big': [], 'w': []})
+    cells = collections.defaultdict(lambda: {'d': [], 's': [], 't': [], 'a': [], 'big': [], 'w': [], 'i': []})
     vis2 = []
     for o in vis:
         if o.name not in proto_objs and huge(o): vis2 += split_huge(o)
@@ -714,6 +878,8 @@ if 'nocell' not in AV:
         if o.type == 'MESH' and is_water_obj(o): cells[key]['w'].append(o)
         elif o.type == 'MESH' and is_leafy_obj(o): cells[key]['a'].append(o)
         elif t > lim: cells[key]['big'].append((o, lim))
+        elif PEROBJ and o.type == 'MESH' and img_direct_obj(o): cells[key]['i'].append(o)
+        elif PEROBJ: cells[key]['d' if (is_veg(o) or not (t and ar / t > SPARSE)) else 't'].append(o)
         elif TEX2: cells[key]['d' if is_veg(o) else 't'].append(o)
         else: cells[key]['s' if t and ar / t > SPARSE else 'd'].append(o)
     print('UX cells', len(cells), f'{time.time() - t0:.0f}s', flush=True)
@@ -736,6 +902,11 @@ if 'nocell' not in AV:
             else: bake_vcol(ob, objs)
             rec['lods'] = lods_of(ob, nm, (.25, .06)); drop(ob); layout['cells'].append(rec)
             print('UX cell', nm, len(objs), rec['tris'], f'{time.time() - t0:.0f}s', flush=True)
+        if PEROBJ and g['i']:
+            for r_ in imgdirect_export(g['i'], f'A1C_{ck}_i', ck): layout['cells'].append(r_)
+        if PEROBJ and g['t']:
+            for r_ in tiles_export(g['t'], f'A1C_{ck}_p', dens_of(key), ck): layout['cells'].append(r_)
+            g['t'] = []
         if g['t']:
             nm = f'A1C_{ck}_t'
             if os.path.exists(os.path.join(OUT, nm + '_0.fbx')) and 'redo' not in AV: layout['cells'].append({'fbx': nm + '_0.fbx', 'skip': 1, 'cell': ck})
@@ -760,7 +931,11 @@ if 'nocell' not in AV:
             nm = 'A1B_' + safe(o.name)
             if os.path.exists(os.path.join(OUT, nm + '.fbx')) and 'redo' not in AV: layout['cells'].append({'fbx': nm + '.fbx', 'skip': 1, 'cell': ck}); continue
             if 'skiphuge' in AV and o.dimensions.length > 300: print('UX skip huge', o.name, flush=True); continue   # 12/20 他說後面的山不用管：大地形留 Unity 舊版
-            if TEX2 and o.name not in GN_SET and not is_veg(o) and not o.name.startswith('CrownLeaves'):
+            if PEROBJ and o.type == 'MESH' and img_direct_obj(o):
+                for r_ in imgdirect_export([o], nm + '_i', ck): layout['cells'].append(r_)
+                continue
+            _ar, _t = area_tri(o); _dense = not (_t and _ar / _t > SPARSE) and _ar < 60   # 12/22：大片石板路雖然面多，但面積大 → 還是烘貼圖
+            if TEX2 and o.name not in GN_SET and not is_veg(o) and not o.name.startswith('CrownLeaves') and not (PEROBJ and _dense):
                 if os.path.exists(os.path.join(OUT, nm + '_0.fbx')) and 'redo' not in AV: layout['cells'].append({'fbx': nm + '_0.fbx', 'skip': 1, 'cell': ck}); continue
                 ob = realize([o], nm); t_ = ntri(ob.data); reduce_to(ob, max(lim, 400000))
                 dg_ = o.dimensions.length; d_ = dens_of(key) if dg_ < 120 else min(dens_of(key), 40 if dg_ < 300 else 16)   # 12/20：大物件（山、整片地）用它自己的大小決定密度

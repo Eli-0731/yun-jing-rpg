@@ -1,0 +1,16 @@
+Unity 6000.3.28f1, pipeline URP
+PASS GD22_TeaPavilion: imported size 7.131 x 5.970 x 4.391 m matches model_info 7.131 x 5.9696 x 4.391 within 2 cm
+PASS GD22_TeaPavilion: lowest point at y = 0.000 (model_info 0.000; origin on the floor)
+PASS GD22_TeaPavilion: triangles LOD0/1/2 = 170306 / 88259 / 26187 (52% / 15%), model_info 170598 / 88259 / 26187
+PASS GD22_TeaPavilion: objects per LOD 2 / 2 / 2 (model_info 2 / 2 / 2)
+PASS GD22_TeaPavilion: 5 URP Lit materials (GD22_TeaPavilion_Stone, GD22_TeaPavilion_Floor, GD22_TeaPavilion_Timber, GD22_TeaPavilion_Rafter, GD22_TeaPavilion_Roof), every one with base, normal and mask maps
+PASS GD22_TeaPavilion: baked atlases GD22_TeaPavilion_Stone 2048, GD22_TeaPavilion_Floor 2048, GD22_TeaPavilion_Timber 2048, GD22_TeaPavilion_Rafter 2048, GD22_TeaPavilion_Roof 2048 (2048 for pieces larger than a person, 1024 for the rest)
+PASS GD22_TeaPavilion: GD22_TeaPavilion_Collision imported as a MeshCollider (168 triangles)
+PASS GD22_TeaPavilion: the middle of the floor carries a player at y = 0.25 (ray hit 0.250)
+PASS GD22_TeaPavilion: the step in front is 0.125 high (ray hit 0.125)
+PASS GD22_TeaPavilion: one walks in at the front and out at the back (y = 1.0) (ray hit nothing)
+PASS GD22_TeaPavilion: nothing overhead up to 2.7 m (ray hit nothing)
+PASS GD22_TeaPavilion: a post stops the player (x = -2.5) (ray hit -2.122)
+PASS GD22_TeaPavilion: the bench can be sat on at y = 0.705 (ray hit 0.705)
+PASS GD22_TeaPavilion: the roof is solid from above (ray hit 3.550)
+INFO renders written to art/previews/a2-official-road-c/unity

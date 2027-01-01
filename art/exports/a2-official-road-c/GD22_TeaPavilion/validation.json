@@ -1,0 +1,45 @@
+{
+  "asset": "GD22_TeaPavilion",
+  "pass": true,
+  "checks": [
+    {
+      "check": "origin",
+      "pass": true,
+      "detail": "LOD0 z from 0.0000 to 4.3910 m, x centre 0.0000 m (floor at z = 0, x centre 0.0 by model_info)"
+    },
+    {
+      "check": "lods",
+      "pass": true,
+      "detail": "triangles LOD0/1/2 = 170598 / 88259 / 26187 (52% / 15%); objects 2 / 2 / 2"
+    },
+    {
+      "check": "collision",
+      "pass": true,
+      "detail": "['GD22_TeaPavilion_Collision']"
+    },
+    {
+      "check": "scale",
+      "pass": true,
+      "detail": "all scales 1"
+    },
+    {
+      "check": "textures",
+      "pass": true,
+      "detail": "5 material(s) ['M_GD22_TeaPavilion_Floor', 'M_GD22_TeaPavilion_Rafter', 'M_GD22_TeaPavilion_Roof', 'M_GD22_TeaPavilion_Stone', 'M_GD22_TeaPavilion_Timber'], 4 maps each at the model_info size"
+    },
+    {
+      "check": "mesh_qa",
+      "pass": true,
+      "detail": "qa_check game profile over LOD0 (Detail_* z-fighting at 0.2 mm): 0 error(s): []"
+    }
+  ],
+  "mesh_qa_warnings": [
+    "GD22_TeaPavilion_Detail_Grass_LOD0: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+    "GD22_TeaPavilion_LOD0: ~90.74% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+    "GD22_TeaPavilion_LOD0: duplicate verts=31738 loose verts=0",
+    "GD22_TeaPavilion_LOD0: 1316 n-gons",
+    "hidden back-to-back faces: GD22_TeaPavilion_Detail_Grass_LOD0 (8199 pairs) - delete to save tris",
+    "hidden back-to-back faces: GD22_TeaPavilion_LOD0 (144 pairs) - delete to save tris",
+    "5 parts fully enclosed, not touching (eyes/internals?): ['GD22_TeaPavilion_LOD0', 'GD22_TeaPavilion_LOD0', 'GD22_TeaPavilion_LOD0', 'GD22_TeaPavilion_LOD0', 'GD22_TeaPavilion_LOD0']"
+  ]
+}

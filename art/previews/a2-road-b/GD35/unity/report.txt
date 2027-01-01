@@ -1,0 +1,22 @@
+GD35_CartLoad v002：全部通過
+PASS 版本: 6000.3.28f1，URP
+物件: GD35_CartLoad, GD35_CartLoad_LOD0, GD35_CartLoad_LOD1, GD35_CartLoad_LOD2, UCX_GD35_CartLoad_00, UCX_GD35_CartLoad_01
+軸向: Blender +X → Unity +X，正面 → Unity -Z
+PASS LOD0: 有
+PASS LOD0 面數: Unity 24680／匯出 24680，頂點 18036，材質 2
+PASS LOD0 縮放: (1.000, 1.000, 1.000)
+PASS LOD1: 有
+PASS LOD1 面數: Unity 11864／匯出 11864，頂點 11604，材質 2
+PASS LOD1 縮放: (1.000, 1.000, 1.000)
+PASS LOD2: 有
+PASS LOD2 面數: Unity 4097／匯出 4097，頂點 4033，材質 2
+PASS LOD2 縮放: (1.000, 1.000, 1.000)
+PASS 尺寸（公尺）: 1.298 × 0.630 × 0.825（匯出 1.298 × 0.630 × 0.825）
+PASS 底部在地面: 0.000
+PASS 水平置中: 0.000, 0.000
+PASS LODGroup 自動建立: 3 級
+PASS 碰撞盒: UCX_GD35_CartLoad_00 1.21×0.57×0.35；UCX_GD35_CartLoad_01 1.22×0.60×0.42
+PASS 碰撞擋得住: 從正面射線打到 UCX_GD35_CartLoad_00
+Socket: 
+PASS 材質貼圖: GD35_CartLoad_Cloth_Mat, GD35_CartLoad_Sack_Mat
+遊戲設定（上限 1024、壓縮）下全部貼圖共 8.2 MB
