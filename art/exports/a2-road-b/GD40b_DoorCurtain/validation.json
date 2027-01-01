@@ -1,0 +1,70 @@
+{
+  "asset": "GD40b_DoorCurtain",
+  "version": "v002",
+  "fbx_reimport": {
+    "lod0_present": {
+      "pass": true,
+      "value": [
+        "GD40b_DoorCurtain_LOD0",
+        "GD40b_DoorCurtain_LOD1",
+        "GD40b_DoorCurtain_LOD2",
+        "Socket_PoleL",
+        "Socket_PoleR",
+        "UCX_GD40b_DoorCurtain_00"
+      ]
+    },
+    "size_m": {
+      "pass": true,
+      "value": [
+        1.24,
+        0.118,
+        0.832
+      ]
+    },
+    "origin_bottom_centre": {
+      "pass": true,
+      "value": {
+        "min_z": -0.0,
+        "centre_xy": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "lod_chain": {
+      "pass": true,
+      "value": {
+        "LOD0": 12695,
+        "LOD1": 4867,
+        "LOD2": 1792
+      }
+    },
+    "materials": {
+      "pass": true,
+      "value": [
+        "GD40b_DoorCurtain_Curtain_Mat.001"
+      ]
+    },
+    "textures_found": {
+      "pass": true,
+      "value": [
+        "GD40b_DoorCurtain_Curtain_Albedo.png",
+        "GD40b_DoorCurtain_Curtain_Normal.png"
+      ]
+    },
+    "fbx_relative_texture_paths": {
+      "pass": true,
+      "value": [
+        "Textures\\GD40b_DoorCurtain_Curtain_Albedo.png",
+        "Textures\\GD40b_DoorCurtain_Curtain_Normal.png"
+      ]
+    },
+    "collision_present": {
+      "pass": true,
+      "value": [
+        "UCX_GD40b_DoorCurtain_00"
+      ]
+    }
+  },
+  "all_pass": true
+}

@@ -1,0 +1,94 @@
+{
+  "name_zh": "村外官道 客棧門簾 GD40b",
+  "work_pack": "docs/execution/2026-12-21/B-102h-josh.md",
+  "placement": "⑨ 客棧門口（擺放由核心組做）",
+  "note": "三片藍布半截門簾，下半曬白、邊緣抽絲、破了幾個洞、一塊補丁，用麻繩綁在竹竿上。沒有字、沒有圖案。",
+  "reference": "art/references/GD40/（Codex image_gen 出的三視圖和放大圖 hi/；選用與理由見 prompt.txt）",
+  "method": "布邊、破洞、線頭從放大參考圖描出來（art/source/a2-road-b/gd_curtain.py），皺摺由圖上的明暗推算；顏色用同一批自己出的圖投影（photo_proj.py）烘到低模；線頭共用一小塊紗線樣本貼圖",
+  "double_sided": "布是有厚度的，不需要雙面",
+  "origin_note": "原點＝外框底部中心、z = 0 在最低點；正面朝 Blender −Y（Unity −Z）",
+  "textures": {
+    "files": {
+      "GD40b_DoorCurtain_Curtain_Albedo.png": [
+        2048,
+        2048
+      ],
+      "GD40b_DoorCurtain_Curtain_Normal.png": [
+        2048,
+        2048
+      ],
+      "GD40b_DoorCurtain_Curtain_ORM.png": [
+        2048,
+        2048
+      ],
+      "GD40b_DoorCurtain_Curtain_MaskURP.png": [
+        2048,
+        2048
+      ]
+    },
+    "channels": "Albedo sRGB；Normal OpenGL（Unity 選 Normal map）；ORM = R AO、G 粗糙度、B 金屬；MaskURP = R 金屬、G AO、A 光滑度（URP Lit 的 Metallic/Smoothness 用）",
+    "folder": "Textures/（FBX 用相對路徑）"
+  },
+  "objects_and_materials": {
+    "objects_per_lod": 1,
+    "materials_per_lod": 1,
+    "material_names": [
+      "GD40b_DoorCurtain_Curtain_Mat"
+    ]
+  },
+  "asset": "GD40b_DoorCurtain",
+  "version": "v002",
+  "author": "joshsu54",
+  "unit": "1 Blender unit = 1 m",
+  "origin": "bottom centre, z = 0 on the ground; front faces -Y (Blender) / -Z (FBX)",
+  "bounds_m": {
+    "min": [
+      -0.62,
+      -0.059,
+      0.0
+    ],
+    "max": [
+      0.62,
+      0.059,
+      0.832
+    ],
+    "size": [
+      1.24,
+      0.118,
+      0.832
+    ]
+  },
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 12695,
+      "materials": 1,
+      "objects": 1
+    },
+    "LOD1": {
+      "triangles": 4867,
+      "materials": 1,
+      "objects": 1
+    },
+    "LOD2": {
+      "triangles": 1792,
+      "materials": 1,
+      "objects": 1
+    }
+  },
+  "collision": {
+    "objects": [
+      "UCX_GD40b_DoorCurtain_00"
+    ],
+    "type": "box colliders (Unity BoxCollider / MeshCollider convex)",
+    "triangles": 12
+  },
+  "sockets": [
+    "Socket_PoleL",
+    "Socket_PoleR"
+  ],
+  "files": {
+    "fbx": "GD40b_DoorCurtain_v002.fbx",
+    "glb": "GD40b_DoorCurtain_v002.glb",
+    "blend": "GD40b_DoorCurtain_v002.blend"
+  }
+}

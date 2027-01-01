@@ -1,0 +1,70 @@
+{
+  "asset": "GD40a_InnSign",
+  "version": "v002",
+  "fbx_reimport": {
+    "lod0_present": {
+      "pass": true,
+      "value": [
+        "GD40a_InnSign_LOD0",
+        "GD40a_InnSign_LOD1",
+        "GD40a_InnSign_LOD2",
+        "Socket_HangL",
+        "Socket_HangR",
+        "UCX_GD40a_InnSign_00"
+      ]
+    },
+    "size_m": {
+      "pass": true,
+      "value": [
+        1.6,
+        0.16,
+        1.034
+      ]
+    },
+    "origin_bottom_centre": {
+      "pass": true,
+      "value": {
+        "min_z": 0.001,
+        "centre_xy": [
+          -0.0,
+          0.0
+        ]
+      }
+    },
+    "lod_chain": {
+      "pass": true,
+      "value": {
+        "LOD0": 12736,
+        "LOD1": 6140,
+        "LOD2": 1820
+      }
+    },
+    "materials": {
+      "pass": true,
+      "value": [
+        "GD40a_InnSign_Sign_Mat.001"
+      ]
+    },
+    "textures_found": {
+      "pass": true,
+      "value": [
+        "GD40a_InnSign_Sign_Albedo.png",
+        "GD40a_InnSign_Sign_Normal.png"
+      ]
+    },
+    "fbx_relative_texture_paths": {
+      "pass": true,
+      "value": [
+        "Textures\\GD40a_InnSign_Sign_Albedo.png",
+        "Textures\\GD40a_InnSign_Sign_Normal.png"
+      ]
+    },
+    "collision_present": {
+      "pass": true,
+      "value": [
+        "UCX_GD40a_InnSign_00"
+      ]
+    }
+  },
+  "all_pass": true
+}

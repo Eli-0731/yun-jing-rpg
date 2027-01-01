@@ -1,0 +1,101 @@
+{
+  "asset": "GD21_HorseStable",
+  "version": "v003",
+  "fbx_reimport": {
+    "lod0_present": {
+      "pass": true,
+      "value": [
+        "GD21_HorseStable_LOD0",
+        "GD21_HorseStable_LOD1",
+        "GD21_HorseStable_LOD2",
+        "Socket_StallL",
+        "Socket_StallR",
+        "Socket_Tack",
+        "Socket_Trough",
+        "UCX_GD21_HorseStable_00",
+        "UCX_GD21_HorseStable_01",
+        "UCX_GD21_HorseStable_02",
+        "UCX_GD21_HorseStable_03",
+        "UCX_GD21_HorseStable_04"
+      ]
+    },
+    "size_m": {
+      "pass": true,
+      "value": [
+        4.716,
+        3.915,
+        2.752
+      ]
+    },
+    "origin_bottom_centre": {
+      "pass": true,
+      "value": {
+        "min_z": -0.0,
+        "centre_xy": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "lod_chain": {
+      "pass": true,
+      "value": {
+        "LOD0": 80788,
+        "LOD1": 47598,
+        "LOD2": 12490
+      }
+    },
+    "materials": {
+      "pass": true,
+      "value": [
+        "GD21_HorseStable_Logs_Mat.001",
+        "GD21_HorseStable_Stall_Mat.001",
+        "GD21_HorseStable_Thatch_Mat.001",
+        "GD21_HorseStable_Ground_Mat.001"
+      ]
+    },
+    "textures_found": {
+      "pass": true,
+      "value": [
+        "GD21_HorseStable_Ground_Albedo.png",
+        "GD21_HorseStable_Ground_Normal.png",
+        "GD21_HorseStable_Logs_Albedo.png",
+        "GD21_HorseStable_Logs_Normal.png",
+        "GD21_HorseStable_Stall_Albedo.png",
+        "GD21_HorseStable_Stall_Normal.png",
+        "GD21_HorseStable_Thatch_Albedo.png",
+        "GD21_HorseStable_Thatch_Normal.png"
+      ]
+    },
+    "fbx_relative_texture_paths": {
+      "pass": true,
+      "value": [
+        "Textures\\GD21_HorseStable_Ground_Albedo.png",
+        "Textures\\GD21_HorseStable_Ground_Normal.png",
+        "Textures\\GD21_HorseStable_Logs_Albedo.png",
+        "Textures\\GD21_HorseStable_Logs_Normal.png",
+        "Textures\\GD21_HorseStable_Stall_Albedo.png",
+        "Textures\\GD21_HorseStable_Stall_Normal.png",
+        "Textures\\GD21_HorseStable_Thatch_Albedo.png",
+        "Textures\\GD21_HorseStable_Thatch_Normal.png"
+      ]
+    },
+    "collision_present": {
+      "pass": true,
+      "value": [
+        "UCX_GD21_HorseStable_00",
+        "UCX_GD21_HorseStable_01",
+        "UCX_GD21_HorseStable_02",
+        "UCX_GD21_HorseStable_03",
+        "UCX_GD21_HorseStable_04",
+        "UCX_GD21_HorseStable_05",
+        "UCX_GD21_HorseStable_06",
+        "UCX_GD21_HorseStable_07",
+        "UCX_GD21_HorseStable_08",
+        "UCX_GD21_HorseStable_09",
+        "UCX_GD21_HorseStable_10"
+      ]
+    }
+  },
+  "all_pass": true
+}

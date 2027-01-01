@@ -1,0 +1,94 @@
+{
+  "name_zh": "村外官道 客棧招牌 GD40a",
+  "work_pack": "docs/execution/2026-12-21/B-102h-josh.md",
+  "placement": "⑨ 客棧門口（擺放由核心組做）",
+  "note": "客棧掛的橫匾：三塊舊木板拼成，紅漆剝了一半、下緣發黑霉，外框一圈淺雕回紋，兩邊各一條鐵扣帶、吊環和一截鐵鍊。匾面沒有字，要不要題字由核心組決定。",
+  "reference": "art/references/GD40/（Codex image_gen 出的三視圖和放大圖 hi/；選用與理由見 prompt.txt）",
+  "method": "體素雕刻高模（art/source/a2-road-b/gd_wood.py＋wood_photo.py＋kit/clay_sdf.py），輪廓、裂縫、花紋照放大參考圖；顏色用同一批自己出的圖投影（photo_proj.py），烘到低模",
+  "double_sided": "不需要雙面",
+  "origin_note": "原點＝外框底部中心、z = 0 在最低點；正面朝 Blender −Y（Unity −Z）",
+  "textures": {
+    "files": {
+      "GD40a_InnSign_Sign_Albedo.png": [
+        2048,
+        2048
+      ],
+      "GD40a_InnSign_Sign_Normal.png": [
+        2048,
+        2048
+      ],
+      "GD40a_InnSign_Sign_ORM.png": [
+        2048,
+        2048
+      ],
+      "GD40a_InnSign_Sign_MaskURP.png": [
+        2048,
+        2048
+      ]
+    },
+    "channels": "Albedo sRGB；Normal OpenGL（Unity 選 Normal map）；ORM = R AO、G 粗糙度、B 金屬；MaskURP = R 金屬、G AO、A 光滑度（URP Lit 的 Metallic/Smoothness 用）",
+    "folder": "Textures/（FBX 用相對路徑）"
+  },
+  "objects_and_materials": {
+    "objects_per_lod": 1,
+    "materials_per_lod": 1,
+    "material_names": [
+      "GD40a_InnSign_Sign_Mat"
+    ]
+  },
+  "asset": "GD40a_InnSign",
+  "version": "v002",
+  "author": "joshsu54",
+  "unit": "1 Blender unit = 1 m",
+  "origin": "bottom centre, z = 0 on the ground; front faces -Y (Blender) / -Z (FBX)",
+  "bounds_m": {
+    "min": [
+      -0.8,
+      -0.08,
+      0.001
+    ],
+    "max": [
+      0.8,
+      0.08,
+      1.035
+    ],
+    "size": [
+      1.6,
+      0.16,
+      1.034
+    ]
+  },
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 12736,
+      "materials": 1,
+      "objects": 1
+    },
+    "LOD1": {
+      "triangles": 6140,
+      "materials": 1,
+      "objects": 1
+    },
+    "LOD2": {
+      "triangles": 1820,
+      "materials": 1,
+      "objects": 1
+    }
+  },
+  "collision": {
+    "objects": [
+      "UCX_GD40a_InnSign_00"
+    ],
+    "type": "box colliders (Unity BoxCollider / MeshCollider convex)",
+    "triangles": 12
+  },
+  "sockets": [
+    "Socket_HangL",
+    "Socket_HangR"
+  ],
+  "files": {
+    "fbx": "GD40a_InnSign_v002.fbx",
+    "glb": "GD40a_InnSign_v002.glb",
+    "blend": "GD40a_InnSign_v002.blend"
+  }
+}

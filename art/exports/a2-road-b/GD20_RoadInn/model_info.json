@@ -1,0 +1,189 @@
+{
+  "name_zh": "村外官道 路邊小客棧 GD20",
+  "work_pack": "docs/execution/2026-12-21/B-102h-josh.md",
+  "placement": "⑨ 路邊小客棧（擺放由核心組做；馬棚是另一件 GD21）",
+  "note": "兩層木構：一樓白灰牆剝落露出黃土、木格窗、對開板門可以走進去（櫃台、酒架、竹燈籠）；二樓木板牆、外挑走廊；兩層黑瓦屋簷、毛石臺基三級石階；前廊一條長凳，右邊竹竿掛酒旗（旗上是酒罈圖案，沒有字）。",
+  "reference": "art/references/GD20/（Codex image_gen 出的三視圖和放大圖 hi/；選用與理由見 prompt.txt）",
+  "method": "牆板、毛石、旗子照放大參考圖上每一塊的位置雕，同一張圖當顏色和高低（art/source/a2-road-b/gd_inn.py＋inn_photo.py）；梁柱、門窗、欄杆投影同一批圖；瓦片、椽頭、窗、直條這類重複零件只做幾種、共用貼圖，擺好以後照斜脊切齊；烘到低模",
+  "double_sided": "旗子兩面都有網格，不需要雙面材質",
+  "origin_note": "原點＝外框底部中心、z = 0 是門口外的地面；正面朝 Blender −Y（Unity −Z）",
+  "textures": {
+    "files": {
+      "GD20_RoadInn_Lime_Albedo.png": [
+        2048,
+        2048
+      ],
+      "GD20_RoadInn_Lime_Normal.png": [
+        2048,
+        2048
+      ],
+      "GD20_RoadInn_Lime_ORM.png": [
+        2048,
+        2048
+      ],
+      "GD20_RoadInn_Lime_MaskURP.png": [
+        2048,
+        2048
+      ],
+      "GD20_RoadInn_Plank_Albedo.png": [
+        2048,
+        2048
+      ],
+      "GD20_RoadInn_Plank_Normal.png": [
+        2048,
+        2048
+      ],
+      "GD20_RoadInn_Plank_ORM.png": [
+        2048,
+        2048
+      ],
+      "GD20_RoadInn_Plank_MaskURP.png": [
+        2048,
+        2048
+      ],
+      "GD20_RoadInn_Frame_Albedo.png": [
+        2048,
+        2048
+      ],
+      "GD20_RoadInn_Frame_Normal.png": [
+        2048,
+        2048
+      ],
+      "GD20_RoadInn_Frame_ORM.png": [
+        2048,
+        2048
+      ],
+      "GD20_RoadInn_Frame_MaskURP.png": [
+        2048,
+        2048
+      ],
+      "GD20_RoadInn_Joinery_Albedo.png": [
+        2048,
+        2048
+      ],
+      "GD20_RoadInn_Joinery_Normal.png": [
+        2048,
+        2048
+      ],
+      "GD20_RoadInn_Joinery_ORM.png": [
+        2048,
+        2048
+      ],
+      "GD20_RoadInn_Joinery_MaskURP.png": [
+        2048,
+        2048
+      ],
+      "GD20_RoadInn_Stone_Albedo.png": [
+        2048,
+        2048
+      ],
+      "GD20_RoadInn_Stone_Normal.png": [
+        2048,
+        2048
+      ],
+      "GD20_RoadInn_Stone_ORM.png": [
+        2048,
+        2048
+      ],
+      "GD20_RoadInn_Stone_MaskURP.png": [
+        2048,
+        2048
+      ],
+      "GD20_RoadInn_RoofProps_Albedo.png": [
+        2048,
+        2048
+      ],
+      "GD20_RoadInn_RoofProps_Normal.png": [
+        2048,
+        2048
+      ],
+      "GD20_RoadInn_RoofProps_ORM.png": [
+        2048,
+        2048
+      ],
+      "GD20_RoadInn_RoofProps_MaskURP.png": [
+        2048,
+        2048
+      ]
+    },
+    "channels": "Albedo sRGB；Normal OpenGL（Unity 選 Normal map）；ORM = R AO、G 粗糙度、B 金屬；MaskURP = R 金屬、G AO、A 光滑度（URP Lit 的 Metallic/Smoothness 用）",
+    "folder": "Textures/（FBX 用相對路徑）"
+  },
+  "objects_and_materials": {
+    "objects_per_lod": 1,
+    "materials_per_lod": 6,
+    "material_names": [
+      "GD20_RoadInn_Lime_Mat",
+      "GD20_RoadInn_Plank_Mat",
+      "GD20_RoadInn_Frame_Mat",
+      "GD20_RoadInn_Joinery_Mat",
+      "GD20_RoadInn_Stone_Mat",
+      "GD20_RoadInn_RoofProps_Mat"
+    ]
+  },
+  "asset": "GD20_RoadInn",
+  "version": "v002",
+  "author": "joshsu54",
+  "unit": "1 Blender unit = 1 m",
+  "origin": "bottom centre, z = 0 on the ground; front faces -Y (Blender) / -Z (FBX)",
+  "bounds_m": {
+    "min": [
+      -5.102,
+      -3.576,
+      -0.004
+    ],
+    "max": [
+      5.102,
+      3.577,
+      8.395
+    ],
+    "size": [
+      10.203,
+      7.153,
+      8.399
+    ]
+  },
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 185339,
+      "materials": 6,
+      "objects": 1
+    },
+    "LOD1": {
+      "triangles": 81206,
+      "materials": 6,
+      "objects": 1
+    },
+    "LOD2": {
+      "triangles": 32702,
+      "materials": 6,
+      "objects": 1
+    }
+  },
+  "collision": {
+    "objects": [
+      "UCX_GD20_RoadInn_00",
+      "UCX_GD20_RoadInn_01",
+      "UCX_GD20_RoadInn_02",
+      "UCX_GD20_RoadInn_03",
+      "UCX_GD20_RoadInn_04",
+      "UCX_GD20_RoadInn_05",
+      "UCX_GD20_RoadInn_06",
+      "UCX_GD20_RoadInn_07",
+      "UCX_GD20_RoadInn_08",
+      "UCX_GD20_RoadInn_09",
+      "UCX_GD20_RoadInn_10"
+    ],
+    "type": "box colliders (Unity BoxCollider / MeshCollider convex)",
+    "triangles": 132
+  },
+  "sockets": [
+    "Socket_Curtain",
+    "Socket_Sign"
+  ],
+  "files": {
+    "fbx": "GD20_RoadInn_v002.fbx",
+    "glb": "GD20_RoadInn_v002.glb",
+    "blend": "GD20_RoadInn_v002.blend"
+  }
+}

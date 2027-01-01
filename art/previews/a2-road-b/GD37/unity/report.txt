@@ -1,0 +1,22 @@
+GD37_TackRack v002：全部通過
+PASS 版本: 6000.3.28f1，URP
+物件: GD37_TackRack, GD37_TackRack_LOD0, GD37_TackRack_LOD1, GD37_TackRack_LOD2, Socket_Saddle, UCX_GD37_TackRack_00, UCX_GD37_TackRack_01, UCX_GD37_TackRack_02, UCX_GD37_TackRack_03
+軸向: Blender +X → Unity +X，正面 → Unity -Z
+PASS LOD0: 有
+PASS LOD0 面數: Unity 30938／匯出 30938，頂點 23284，材質 2
+PASS LOD0 縮放: (1.000, 1.000, 1.000)
+PASS LOD1: 有
+PASS LOD1 面數: Unity 16068／匯出 16068，頂點 14180，材質 2
+PASS LOD1 縮放: (1.000, 1.000, 1.000)
+PASS LOD2: 有
+PASS LOD2 面數: Unity 6129／匯出 6129，頂點 5726，材質 2
+PASS LOD2 縮放: (1.000, 1.000, 1.000)
+PASS 尺寸（公尺）: 1.243 × 0.546 × 1.243（匯出 1.243 × 0.546 × 1.243）
+PASS 底部在地面: 0.000
+PASS 水平置中: 0.000, 0.000
+PASS LODGroup 自動建立: 3 級
+PASS 碰撞盒: UCX_GD37_TackRack_00 0.19×0.54×1.06；UCX_GD37_TackRack_01 0.22×0.54×0.94；UCX_GD37_TackRack_02 1.10×0.11×0.11；UCX_GD37_TackRack_03 0.58×0.47×0.74
+PASS 碰撞擋得住: 從正面射線打到 UCX_GD37_TackRack_00
+Socket: Socket_Saddle (-0.04, 0.94, 0.00)
+PASS 材質貼圖: GD37_TackRack_Wood_Mat, GD37_TackRack_Tack_Mat
+遊戲設定（上限 1024、壓縮）下全部貼圖共 8.7 MB

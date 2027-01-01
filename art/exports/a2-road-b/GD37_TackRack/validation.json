@@ -1,0 +1,80 @@
+{
+  "asset": "GD37_TackRack",
+  "version": "v002",
+  "fbx_reimport": {
+    "lod0_present": {
+      "pass": true,
+      "value": [
+        "GD37_TackRack_LOD0",
+        "GD37_TackRack_LOD1",
+        "GD37_TackRack_LOD2",
+        "Socket_Saddle",
+        "UCX_GD37_TackRack_00",
+        "UCX_GD37_TackRack_01",
+        "UCX_GD37_TackRack_02",
+        "UCX_GD37_TackRack_03"
+      ]
+    },
+    "size_m": {
+      "pass": true,
+      "value": [
+        1.243,
+        0.546,
+        1.243
+      ]
+    },
+    "origin_bottom_centre": {
+      "pass": true,
+      "value": {
+        "min_z": -0.0,
+        "centre_xy": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "lod_chain": {
+      "pass": true,
+      "value": {
+        "LOD0": 30938,
+        "LOD1": 16068,
+        "LOD2": 6118
+      }
+    },
+    "materials": {
+      "pass": true,
+      "value": [
+        "GD37_TackRack_Wood_Mat.001",
+        "GD37_TackRack_Tack_Mat.001"
+      ]
+    },
+    "textures_found": {
+      "pass": true,
+      "value": [
+        "GD37_TackRack_Tack_Albedo.png",
+        "GD37_TackRack_Tack_Normal.png",
+        "GD37_TackRack_Wood_Albedo.png",
+        "GD37_TackRack_Wood_Normal.png"
+      ]
+    },
+    "fbx_relative_texture_paths": {
+      "pass": true,
+      "value": [
+        "Textures\\GD37_TackRack_Tack_Albedo.png",
+        "Textures\\GD37_TackRack_Tack_Normal.png",
+        "Textures\\GD37_TackRack_Wood_Albedo.png",
+        "Textures\\GD37_TackRack_Wood_Normal.png"
+      ]
+    },
+    "collision_present": {
+      "pass": true,
+      "value": [
+        "UCX_GD37_TackRack_00",
+        "UCX_GD37_TackRack_01",
+        "UCX_GD37_TackRack_02",
+        "UCX_GD37_TackRack_03"
+      ]
+    }
+  },
+  "all_pass": true
+}

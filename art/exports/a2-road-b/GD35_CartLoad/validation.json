@@ -1,0 +1,75 @@
+{
+  "asset": "GD35_CartLoad",
+  "version": "v002",
+  "fbx_reimport": {
+    "lod0_present": {
+      "pass": true,
+      "value": [
+        "GD35_CartLoad_LOD0",
+        "GD35_CartLoad_LOD1",
+        "GD35_CartLoad_LOD2",
+        "UCX_GD35_CartLoad_00",
+        "UCX_GD35_CartLoad_01"
+      ]
+    },
+    "size_m": {
+      "pass": true,
+      "value": [
+        1.298,
+        0.63,
+        0.825
+      ]
+    },
+    "origin_bottom_centre": {
+      "pass": true,
+      "value": {
+        "min_z": -0.0,
+        "centre_xy": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "lod_chain": {
+      "pass": true,
+      "value": {
+        "LOD0": 24680,
+        "LOD1": 11864,
+        "LOD2": 4097
+      }
+    },
+    "materials": {
+      "pass": true,
+      "value": [
+        "GD35_CartLoad_Cloth_Mat.001",
+        "GD35_CartLoad_Sack_Mat.001"
+      ]
+    },
+    "textures_found": {
+      "pass": true,
+      "value": [
+        "GD35_CartLoad_Cloth_Albedo.png",
+        "GD35_CartLoad_Cloth_Normal.png",
+        "GD35_CartLoad_Sack_Albedo.png",
+        "GD35_CartLoad_Sack_Normal.png"
+      ]
+    },
+    "fbx_relative_texture_paths": {
+      "pass": true,
+      "value": [
+        "Textures\\GD35_CartLoad_Cloth_Albedo.png",
+        "Textures\\GD35_CartLoad_Cloth_Normal.png",
+        "Textures\\GD35_CartLoad_Sack_Albedo.png",
+        "Textures\\GD35_CartLoad_Sack_Normal.png"
+      ]
+    },
+    "collision_present": {
+      "pass": true,
+      "value": [
+        "UCX_GD35_CartLoad_00",
+        "UCX_GD35_CartLoad_01"
+      ]
+    }
+  },
+  "all_pass": true
+}
