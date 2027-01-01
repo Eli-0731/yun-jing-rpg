@@ -956,11 +956,11 @@ def slab(b, x0, x1, w, z, t, tv):
 
 
 # ------------------------------------------------------------------ blinds
-def tube(b, pts, r, sides=6, tv=0.5, u0=0.0, close=False, caps=False):
+def tube(b, pts, r, sides=6, tv=0.5, u0=0.0, close=False, caps=False, ref=(0.31, 0.22, 0.93)):
     n = len(pts)
     pts = [V(p) for p in pts]
     prev = None
-    ref = V((0.31, 0.22, 0.93)).normalized()
+    ref = V(ref).normalized()                                   # one of its edges starts on this side
     u = u0
     first = None
     rad = r if callable(r) else (lambda t: r)

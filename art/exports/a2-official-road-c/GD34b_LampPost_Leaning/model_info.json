@@ -1,0 +1,106 @@
+{
+  "asset": "GD34b_LampPost_Leaning",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "GD34b_LampPost_Leaning_Detail_Grass_LOD0"
+  ],
+  "name_zh": "路燈柱（歪）",
+  "note": "燈籠不含在內：把 LF02a 紅紙燈籠的原點放在 Socket_Lantern",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "柱腳附近、整件左右的中間，z=0 貼地；正面 -Y，橫木伸向 -X",
+  "dimensions_m": [
+    0.8493,
+    0.5839,
+    2.9972
+  ],
+  "bounds_min_m": [
+    -0.6013,
+    -0.3019,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.248,
+    0.282,
+    2.9972
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 18628,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 9314,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 2793,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 18628,
+    "LOD1": 9314,
+    "LOD2": 2793
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_GD34b_LampPost_Leaning_Main"
+  ],
+  "textures": [
+    "GD34b_LampPost_Leaning_Main_Albedo.png",
+    "GD34b_LampPost_Leaning_Main_MaskURP.png",
+    "GD34b_LampPost_Leaning_Main_Normal.png",
+    "GD34b_LampPost_Leaning_Main_ORM.png"
+  ],
+  "texture_size_px": {
+    "Main": 2048
+  },
+  "texture_resolution_px": {
+    "GD34b_LampPost_Leaning_Main_Albedo.png": [
+      2048,
+      2048
+    ],
+    "GD34b_LampPost_Leaning_Main_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "GD34b_LampPost_Leaning_Main_Normal.png": [
+      2048,
+      2048
+    ],
+    "GD34b_LampPost_Leaning_Main_ORM.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "GD34b_LampPost_Leaning_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "GD34b_LampPost_Leaning.glb",
+  "fbx": "GD34b_LampPost_Leaning.fbx",
+  "blend": "GD34b_LampPost_Leaning.blend",
+  "reference": "art/references/GD34/lamp-b-three-view-cand-3.png; docs/execution/2026-12-21 V2",
+  "origin_x_centre_m": -0.1766,
+  "sockets": {
+    "Socket_Lantern": [
+      -0.485,
+      -0.0812,
+      2.4847
+    ]
+  }
+}
