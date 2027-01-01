@@ -1,0 +1,22 @@
+GD40a_InnSign v002：全部通過
+PASS 版本: 6000.3.28f1，URP
+物件: GD40a_InnSign, GD40a_InnSign_LOD0, GD40a_InnSign_LOD1, GD40a_InnSign_LOD2, Socket_HangL, Socket_HangR, UCX_GD40a_InnSign_00
+軸向: Blender +X → Unity +X，正面 → Unity -Z
+PASS LOD0: 有
+PASS LOD0 面數: Unity 12736／匯出 12736，頂點 12281，材質 1
+PASS LOD0 縮放: (1.000, 1.000, 1.000)
+PASS LOD1: 有
+PASS LOD1 面數: Unity 6140／匯出 6140，頂點 6027，材質 1
+PASS LOD1 縮放: (1.000, 1.000, 1.000)
+PASS LOD2: 有
+PASS LOD2 面數: Unity 1820／匯出 1820，頂點 2013，材質 1
+PASS LOD2 縮放: (1.000, 1.000, 1.000)
+PASS 尺寸（公尺）: 1.600 × 0.160 × 1.034（匯出 1.600 × 0.160 × 1.034）
+PASS 底部在地面: 0.001
+PASS 水平置中: 0.000, 0.000
+PASS LODGroup 自動建立: 3 級
+PASS 碰撞盒: UCX_GD40a_InnSign_00 1.60×0.12×0.67
+PASS 碰撞擋得住: 從正面射線打到 UCX_GD40a_InnSign_00
+Socket: Socket_HangL (-0.51, 1.02, 0.00)；Socket_HangR (0.51, 1.02, 0.00)
+PASS 材質貼圖: GD40a_InnSign_Sign_Mat
+遊戲設定（上限 1024、壓縮）下全部貼圖共 4.1 MB

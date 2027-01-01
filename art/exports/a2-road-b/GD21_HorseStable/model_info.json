@@ -1,0 +1,157 @@
+{
+  "name_zh": "路邊客棧馬棚 GD21",
+  "work_pack": "docs/execution/2026-12-21/B-102h-josh.md",
+  "placement": "⑨ 路邊小客棧西側（擺放由核心組做）",
+  "note": "開放木架馬棚：四根老圓木柱墊在扁石上，有縱溝、裂縫、樹節，柱腳被泥水泡黑；單坡厚茅草頂前高後低，前簷翻下來一大片，四邊草尖參差；五根曬灰的老竹竿橫壓、兩根順坡、前簷再兩根，草繩一結一結綁住；正面全開，中間一道隔欄分兩格，兩側各三根橫木，後面兩根；靠後兩段長木板草料槽堆滿乾草；地上鋪滿一層乾草，靠外緣才變薄、露出泥。沒有馬。",
+  "reference": "art/references/GD21/（設計圖 A2_I1 的客棧側棚＋Codex image_gen 的三視圖和放大圖 hi/；選用與理由見 prompt.txt）",
+  "method": "照放大參考圖做（art/source/a2-road-b/gd_stable.py＋stable_photo.py）：圓木、槽、石頭四面各投影一張圖，同一張圖當顏色和高低；草簷照圖上每一根草尖的輪廓剪成網格再彎到位；重複的零件只做幾種、共用貼圖；烘到低模（parts_bake.py）",
+  "double_sided": "茅草要雙面（Unity：Thatch 材質 Render Face = Both）",
+  "origin_note": "原點＝外框底部中心，z = 0 在地面；正面（馬進出）朝 Blender −Y（Unity −Z）",
+  "textures": {
+    "files": {
+      "GD21_HorseStable_Logs_Albedo.png": [
+        2048,
+        2048
+      ],
+      "GD21_HorseStable_Logs_Normal.png": [
+        2048,
+        2048
+      ],
+      "GD21_HorseStable_Logs_ORM.png": [
+        2048,
+        2048
+      ],
+      "GD21_HorseStable_Logs_MaskURP.png": [
+        2048,
+        2048
+      ],
+      "GD21_HorseStable_Stall_Albedo.png": [
+        2048,
+        2048
+      ],
+      "GD21_HorseStable_Stall_Normal.png": [
+        2048,
+        2048
+      ],
+      "GD21_HorseStable_Stall_ORM.png": [
+        2048,
+        2048
+      ],
+      "GD21_HorseStable_Stall_MaskURP.png": [
+        2048,
+        2048
+      ],
+      "GD21_HorseStable_Thatch_Albedo.png": [
+        2048,
+        2048
+      ],
+      "GD21_HorseStable_Thatch_Normal.png": [
+        2048,
+        2048
+      ],
+      "GD21_HorseStable_Thatch_ORM.png": [
+        2048,
+        2048
+      ],
+      "GD21_HorseStable_Thatch_MaskURP.png": [
+        2048,
+        2048
+      ],
+      "GD21_HorseStable_Ground_Albedo.png": [
+        2048,
+        2048
+      ],
+      "GD21_HorseStable_Ground_Normal.png": [
+        2048,
+        2048
+      ],
+      "GD21_HorseStable_Ground_ORM.png": [
+        2048,
+        2048
+      ],
+      "GD21_HorseStable_Ground_MaskURP.png": [
+        2048,
+        2048
+      ]
+    },
+    "channels": "Albedo sRGB；Normal OpenGL（Unity 選 Normal map）；ORM = R AO、G 粗糙度、B 金屬；MaskURP = R 金屬、G AO、A 光滑度（URP Lit 的 Metallic/Smoothness 用）",
+    "folder": "Textures/（FBX 用相對路徑）"
+  },
+  "objects_and_materials": {
+    "objects_per_lod": 1,
+    "materials_per_lod": 4,
+    "material_names": [
+      "GD21_HorseStable_Logs_Mat",
+      "GD21_HorseStable_Stall_Mat",
+      "GD21_HorseStable_Thatch_Mat",
+      "GD21_HorseStable_Ground_Mat"
+    ]
+  },
+  "asset": "GD21_HorseStable",
+  "version": "v003",
+  "author": "joshsu54",
+  "unit": "1 Blender unit = 1 m",
+  "origin": "bottom centre, z = 0 on the ground; front faces -Y (Blender) / -Z (FBX)",
+  "bounds_m": {
+    "min": [
+      -2.358,
+      -1.957,
+      -0.0
+    ],
+    "max": [
+      2.358,
+      1.957,
+      2.751
+    ],
+    "size": [
+      4.716,
+      3.915,
+      2.752
+    ]
+  },
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 80788,
+      "materials": 4,
+      "objects": 1
+    },
+    "LOD1": {
+      "triangles": 47598,
+      "materials": 4,
+      "objects": 1
+    },
+    "LOD2": {
+      "triangles": 12490,
+      "materials": 4,
+      "objects": 1
+    }
+  },
+  "collision": {
+    "objects": [
+      "UCX_GD21_HorseStable_00",
+      "UCX_GD21_HorseStable_01",
+      "UCX_GD21_HorseStable_02",
+      "UCX_GD21_HorseStable_03",
+      "UCX_GD21_HorseStable_04",
+      "UCX_GD21_HorseStable_05",
+      "UCX_GD21_HorseStable_06",
+      "UCX_GD21_HorseStable_07",
+      "UCX_GD21_HorseStable_08",
+      "UCX_GD21_HorseStable_09",
+      "UCX_GD21_HorseStable_10"
+    ],
+    "type": "box colliders (Unity BoxCollider / MeshCollider convex)",
+    "triangles": 132
+  },
+  "sockets": [
+    "Socket_StallL",
+    "Socket_StallR",
+    "Socket_Trough",
+    "Socket_Tack"
+  ],
+  "files": {
+    "fbx": "GD21_HorseStable_v003.fbx",
+    "glb": "GD21_HorseStable_v003.glb",
+    "blend": "GD21_HorseStable_v003.blend"
+  }
+}

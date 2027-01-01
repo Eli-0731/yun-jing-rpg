@@ -1,0 +1,22 @@
+GD21_HorseStable v003：全部通過
+PASS 版本: 6000.3.28f1，URP
+物件: GD21_HorseStable, GD21_HorseStable_LOD0, GD21_HorseStable_LOD1, GD21_HorseStable_LOD2, Socket_StallL, Socket_StallR, Socket_Tack, Socket_Trough, UCX_GD21_HorseStable_00, UCX_GD21_HorseStable_01, UCX_GD21_HorseStable_02, UCX_GD21_HorseStable_03, UCX_GD21_HorseStable_04, UCX_GD21_HorseStable_05, UCX_GD21_HorseStable_06, UCX_GD21_HorseStable_07, UCX_GD21_HorseStable_08, UCX_GD21_HorseStable_09, UCX_GD21_HorseStable_10
+軸向: Blender +X → Unity +X，正面 → Unity -Z
+PASS LOD0: 有
+PASS LOD0 面數: Unity 80788／匯出 80788，頂點 69062，材質 4
+PASS LOD0 縮放: (1.000, 1.000, 1.000)
+PASS LOD1: 有
+PASS LOD1 面數: Unity 47598／匯出 47598，頂點 45200，材質 4
+PASS LOD1 縮放: (1.000, 1.000, 1.000)
+PASS LOD2: 有
+PASS LOD2 面數: Unity 12490／匯出 12490，頂點 14315，材質 4
+PASS LOD2 縮放: (1.000, 1.000, 1.000)
+PASS 尺寸（公尺）: 4.716 × 3.915 × 2.752（匯出 4.716 × 3.915 × 2.752）
+PASS 底部在地面: 0.000
+PASS 水平置中: 0.000, 0.000
+PASS LODGroup 自動建立: 3 級
+PASS 碰撞盒: UCX_GD21_HorseStable_00 0.26×0.26×2.35；UCX_GD21_HorseStable_01 0.26×0.26×1.66；UCX_GD21_HorseStable_02 0.26×0.26×2.35；UCX_GD21_HorseStable_03 0.26×0.26×1.66；UCX_GD21_HorseStable_04 0.12×2.58×0.95；UCX_GD21_HorseStable_05 0.12×2.58×0.95；UCX_GD21_HorseStable_06 0.15×1.42×1.05；UCX_GD21_HorseStable_07 3.50×0.85×1.18；UCX_GD21_HorseStable_08 4.56×1.18×0.51；UCX_GD21_HorseStable_09 4.56×1.25×0.53；UCX_GD21_HorseStable_10 4.56×1.29×0.54
+PASS 碰撞擋得住: 從正面射線打到 UCX_GD21_HorseStable_00
+Socket: Socket_StallL (-0.96, 0.03, -0.23)；Socket_StallR (0.94, 0.03, -0.23)；Socket_Tack (1.87, 1.62, -1.51)；Socket_Trough (-0.01, 0.81, 1.05)
+PASS 材質貼圖: GD21_HorseStable_Logs_Mat, GD21_HorseStable_Stall_Mat, GD21_HorseStable_Thatch_Mat, GD21_HorseStable_Ground_Mat
+遊戲設定（上限 1024、壓縮）下全部貼圖共 28.9 MB

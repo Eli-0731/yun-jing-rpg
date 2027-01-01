@@ -1,0 +1,69 @@
+{
+  "asset": "GD07b_HitchWood",
+  "version": "v002",
+  "fbx_reimport": {
+    "lod0_present": {
+      "pass": true,
+      "value": [
+        "GD07b_HitchWood_LOD0",
+        "GD07b_HitchWood_LOD1",
+        "GD07b_HitchWood_LOD2",
+        "Socket_Rope",
+        "UCX_GD07b_HitchWood_00"
+      ]
+    },
+    "size_m": {
+      "pass": true,
+      "value": [
+        0.256,
+        0.275,
+        1.298
+      ]
+    },
+    "origin_bottom_centre": {
+      "pass": true,
+      "value": {
+        "min_z": 0.001,
+        "centre_xy": [
+          0.0,
+          -0.0
+        ]
+      }
+    },
+    "lod_chain": {
+      "pass": true,
+      "value": {
+        "LOD0": 10802,
+        "LOD1": 5376,
+        "LOD2": 2017
+      }
+    },
+    "materials": {
+      "pass": true,
+      "value": [
+        "GD07b_HitchWood_Post_Mat.001"
+      ]
+    },
+    "textures_found": {
+      "pass": true,
+      "value": [
+        "GD07b_HitchWood_Post_Albedo.png",
+        "GD07b_HitchWood_Post_Normal.png"
+      ]
+    },
+    "fbx_relative_texture_paths": {
+      "pass": true,
+      "value": [
+        "Textures\\GD07b_HitchWood_Post_Albedo.png",
+        "Textures\\GD07b_HitchWood_Post_Normal.png"
+      ]
+    },
+    "collision_present": {
+      "pass": true,
+      "value": [
+        "UCX_GD07b_HitchWood_00"
+      ]
+    }
+  },
+  "all_pass": true
+}

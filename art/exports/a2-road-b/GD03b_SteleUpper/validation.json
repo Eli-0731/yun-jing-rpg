@@ -1,0 +1,68 @@
+{
+  "asset": "GD03b_SteleUpper",
+  "version": "v002",
+  "fbx_reimport": {
+    "lod0_present": {
+      "pass": true,
+      "value": [
+        "GD03b_SteleUpper_LOD0",
+        "GD03b_SteleUpper_LOD1",
+        "GD03b_SteleUpper_LOD2",
+        "UCX_GD03b_SteleUpper_00"
+      ]
+    },
+    "size_m": {
+      "pass": true,
+      "value": [
+        0.798,
+        0.485,
+        0.224
+      ]
+    },
+    "origin_bottom_centre": {
+      "pass": true,
+      "value": {
+        "min_z": -0.0,
+        "centre_xy": [
+          -0.0,
+          0.0
+        ]
+      }
+    },
+    "lod_chain": {
+      "pass": true,
+      "value": {
+        "LOD0": 6000,
+        "LOD1": 2160,
+        "LOD2": 1200
+      }
+    },
+    "materials": {
+      "pass": true,
+      "value": [
+        "GD03b_SteleUpper_Stone_Mat.001"
+      ]
+    },
+    "textures_found": {
+      "pass": true,
+      "value": [
+        "GD03b_SteleUpper_Stone_Albedo.png",
+        "GD03b_SteleUpper_Stone_Normal.png"
+      ]
+    },
+    "fbx_relative_texture_paths": {
+      "pass": true,
+      "value": [
+        "Textures\\GD03b_SteleUpper_Stone_Albedo.png",
+        "Textures\\GD03b_SteleUpper_Stone_Normal.png"
+      ]
+    },
+    "collision_present": {
+      "pass": true,
+      "value": [
+        "UCX_GD03b_SteleUpper_00"
+      ]
+    }
+  },
+  "all_pass": true
+}
