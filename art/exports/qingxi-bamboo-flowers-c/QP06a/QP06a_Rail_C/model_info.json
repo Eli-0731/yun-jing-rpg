@@ -1,0 +1,104 @@
+{
+  "asset": "QP06a_Rail_C",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "演武場圍籬橫木段 C（斷過、夾木綁補）",
+  "note": "One bay, 2.5 m from post to post; its ends run 3 cm short of the posts' middle and are hidden in them. May be turned by 180 degrees.",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "middle of the bay, z = 0 on the ground; the posts stand at x = -1.25 and +1.25",
+  "dimensions_m": [
+    2.4417,
+    0.2215,
+    0.6077
+  ],
+  "bounds_min_m": [
+    -1.2206,
+    -0.1271,
+    0.1883
+  ],
+  "bounds_max_m": [
+    1.2211,
+    0.0944,
+    0.796
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 23816,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 11408,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 3761,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 23816,
+    "LOD1": 11408,
+    "LOD2": 3761
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QP06a_RailCorner"
+  ],
+  "textures": [
+    "QP06a_RailCorner_Albedo.png",
+    "QP06a_RailCorner_MaskURP.png",
+    "QP06a_RailCorner_Normal.png",
+    "QP06a_RailCorner_ORM.png"
+  ],
+  "texture_folder": "../Textures",
+  "texture_size_px": 2048,
+  "texture_resolution_px": {
+    "QP06a_RailCorner_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QP06a_RailCorner_Normal.png": [
+      2048,
+      2048
+    ],
+    "QP06a_RailCorner_ORM.png": [
+      2048,
+      2048
+    ],
+    "QP06a_RailCorner_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QP06a_Rail_C_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QP06a_Rail_C.glb",
+  "fbx": "QP06a_Rail_C.fbx",
+  "blend": "QP06a_Rail_C.blend",
+  "reference": "art/references/QP06a/rails-cand-2.png",
+  "texel_density_px_per_m": 1027,
+  "texel_density_across_the_grain_px_per_m": 1849,
+  "rail_axis_heights_m": [
+    0.72,
+    0.3
+  ],
+  "grid_m": 2.5,
+  "rail_end_x_m": 1.22,
+  "off_the_ground": true
+}

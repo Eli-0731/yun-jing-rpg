@@ -82,11 +82,14 @@ def ensure_uv_non_overlapping(objs, angle_deg=58.0, island_margin=0.018):
             uv_layer.foreach_set('uv', coords.ravel())
 
 
+MARGIN_TYPE = 'EXTEND'   # 'ADJACENT_FACES': an exporter whose islands are cut across the grain sets this, so that the cut does not show (never used for normals: islands may be turned)
+
+
 def _bake_pass(objs, img, bake_type, pass_filter=None, margin=12, samples=24):
     scene = bpy.context.scene
     scene.cycles.samples = samples
     scene.render.bake.margin = margin
-    scene.render.bake.margin_type = 'EXTEND'
+    scene.render.bake.margin_type = 'EXTEND' if bake_type == 'NORMAL' else MARGIN_TYPE
     scene.render.bake.use_clear = True
     scene.render.bake.use_selected_to_active = False
 
@@ -513,16 +516,19 @@ def export_asset_bundle(
     note: str,
     reference: str,
     export_dir: Path,
+    tex_dir: Path = None,
 ):
-    """Export .blend, .fbx, .glb, textures, and model_info.json into export_dir."""
+    """Export .blend, .fbx, .glb, textures, and model_info.json into export_dir. tex_dir: a folder beside it for maps that several pieces share."""
     export_dir.mkdir(parents=True, exist_ok=True)
 
     # Copy/ensure textures exist in export_dir too (so FBX/Unity find them side-by-side)
     import shutil
     exported_tex_names = []
     tex_res = {}
+    tex_dir = Path(tex_dir or export_dir)
+    tex_dir.mkdir(parents=True, exist_ok=True)
     for k, src_p in tex_paths.items():
-        dst_p = export_dir / src_p.name
+        dst_p = tex_dir / src_p.name
         if src_p.resolve() != dst_p.resolve():
             shutil.copy2(src_p, dst_p)
         exported_tex_names.append(dst_p.name)
@@ -532,14 +538,14 @@ def export_asset_bundle(
     for img in bpy.data.images:
         if img.filepath:
             p = Path(bpy.path.abspath(img.filepath))
-            cand = export_dir / p.name
+            cand = tex_dir / p.name
             if cand.exists():
                 img.filepath = str(cand)
 
     # Compute bounds from LOD0 (+ detail LOD0)
     bpy.context.view_layer.update()
     all_lod0 = list(lod0_objs) + [o for o in detail_objs if '_LOD0' in o.name or ('_LOD1' not in o.name and '_LOD2' not in o.name)]
-    pts = [o.matrix_world @ Vector(c) for o in all_lod0 if o.type == 'MESH' for c in o.bound_box]
+    pts = [o.matrix_world @ v.co for o in all_lod0 if o.type == 'MESH' for v in o.data.vertices]      # (a turned part's bound_box would reach too far)
     mn = [round(min(p[i] for p in pts), 4) for i in range(3)]
     mx = [round(max(p[i] for p in pts), 4) for i in range(3)]
     dims = [round(mx[i] - mn[i], 4) for i in range(3)]
@@ -561,6 +567,9 @@ def export_asset_bundle(
     glb_path = export_dir / f'{asset_id}.glb'
 
     bpy.ops.wm.save_as_mainfile(filepath=str(blend_path))
+    if tex_dir != export_dir:                                                    # the shared maps by their relative path
+        bpy.ops.file.make_paths_relative()
+        bpy.ops.wm.save_mainfile()
 
     bpy.ops.export_scene.fbx(
         filepath=str(fbx_path),
@@ -571,7 +580,7 @@ def export_asset_bundle(
         bake_space_transform=True,
         object_types={'EMPTY', 'MESH'},
         mesh_smooth_type='FACE',
-        path_mode='COPY',
+        path_mode='COPY' if tex_dir == export_dir else 'RELATIVE',
         embed_textures=False,
     )
 
@@ -582,6 +591,7 @@ def export_asset_bundle(
         export_apply=True,
         export_materials='EXPORT',
         export_yup=True,
+        **({} if tex_dir == export_dir else dict(export_image_format='JPEG', export_image_quality=92)),      # shared maps: every .glb carries its own copy, so a small one
     )
 
     t0 = sum(tri_count(o) for o in lod0_objs) + sum(tri_count(o) for o in detail_objs if '_LOD0' in o.name or ('_LOD1' not in o.name and '_LOD2' not in o.name))
@@ -614,6 +624,7 @@ def export_asset_bundle(
         'lod_rule': 'LOD1 ~50%, LOD2 ~15% of LOD0',
         'materials': mats,
         'textures': sorted(exported_tex_names),
+        **({} if tex_dir == export_dir else {'texture_folder': '../' + tex_dir.name}),
         'texture_size_px': tex_size,
         'texture_resolution_px': tex_res,
         'collision': col_obj is not None,
