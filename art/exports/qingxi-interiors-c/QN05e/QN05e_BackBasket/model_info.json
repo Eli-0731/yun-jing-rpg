@@ -1,0 +1,96 @@
+{
+  "asset": "QN05e_BackBasket",
+  "version": "v005",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "竹背簍",
+  "note": "底方口圓的竹背簍，背面兩根橫竹和直篾，兩條舊布背帶用麻繩綁著。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "底部中心，z=0；正面 -Y",
+  "dimensions_m": [
+    0.401,
+    0.4516,
+    0.5443
+  ],
+  "bounds_min_m": [
+    -0.2005,
+    -0.198,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.2005,
+    0.2536,
+    0.5443
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 9824,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 4912,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1473,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 9824,
+    "LOD1": 4912,
+    "LOD2": 1473
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN05e_BackBasket_Goods"
+  ],
+  "textures": [
+    "QN05e_BackBasket_Goods_Albedo.png",
+    "QN05e_BackBasket_Goods_MaskURP.png",
+    "QN05e_BackBasket_Goods_Normal.png",
+    "QN05e_BackBasket_Goods_ORM.png"
+  ],
+  "texture_size_px": {
+    "Goods": 1024
+  },
+  "texture_resolution_px": {
+    "QN05e_BackBasket_Goods_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN05e_BackBasket_Goods_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "QN05e_BackBasket_Goods_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN05e_BackBasket_Goods_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN05e_BackBasket_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN05e_BackBasket.glb",
+  "fbx": "QN05e_BackBasket.fbx",
+  "blend": "QN05e_BackBasket.blend",
+  "reference": "art/references/QN05e/baskets-three-view-cand-1.png"
+}

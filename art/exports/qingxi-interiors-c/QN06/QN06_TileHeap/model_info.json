@@ -1,0 +1,99 @@
+{
+  "asset": "QN06_TileHeap",
+  "version": "v005",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "破洞底下的碎瓦堆",
+  "note": "塌角的瓦連著牆土掉下來堆成的：一百五十多片整瓦、碎瓦、土坯塊和灰泥片用物理模擬落定，不是手擺的；上面落了枯葉、細枝，插著幾截斷椽。原點在堆的正下方。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "貼地的中心",
+  "dimensions_m": [
+    2.3608,
+    2.1862,
+    0.4792
+  ],
+  "bounds_min_m": [
+    -1.5038,
+    -1.3026,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.857,
+    0.8836,
+    0.4792
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 20252,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 10125,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 3035,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 20252,
+    "LOD1": 10125,
+    "LOD2": 3035
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN06_TileHeap_Main"
+  ],
+  "textures": [
+    "QN06_TileHeap_Main_Albedo.png",
+    "QN06_TileHeap_Main_MaskURP.png",
+    "QN06_TileHeap_Main_Normal.png",
+    "QN06_TileHeap_Main_ORM.png"
+  ],
+  "texture_size_px": {
+    "Main": 2048
+  },
+  "texture_resolution_px": {
+    "QN06_TileHeap_Main_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN06_TileHeap_Main_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "QN06_TileHeap_Main_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN06_TileHeap_Main_ORM.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN06_TileHeap_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN06_TileHeap.glb",
+  "fbx": "QN06_TileHeap.fbx",
+  "blend": "QN06_TileHeap.blend",
+  "reference": "art/references/QN06/ruin-r5-cand-2.png",
+  "origin_x_centre_m": -0.3234,
+  "double_sided": true,
+  "mountOffsetZ": -0.0418
+}

@@ -1,0 +1,119 @@
+{
+  "asset": "QN05a_Roof",
+  "version": "v005",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "雜貨鋪屋頂（9 × 6 m）",
+  "note": "三榀屋架（x = ±2.075、0，貨桿吊在上面）、三根桁、每 24 公分一根椽，瓦一片片仰放在椽子之間；木頭被煙燻黑。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "房間中心；往上抬 mountOffsetZ 就是房間裡的高度",
+  "dimensions_m": [
+    8.84,
+    6.8201,
+    1.7471
+  ],
+  "bounds_min_m": [
+    -4.42,
+    -3.4101,
+    0.0
+  ],
+  "bounds_max_m": [
+    4.42,
+    3.41,
+    1.7471
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 55020,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 2
+    },
+    "LOD1": {
+      "triangles": 27510,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 2
+    },
+    "LOD2": {
+      "triangles": 8252,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 2
+    }
+  },
+  "lod_totals": {
+    "LOD0": 55020,
+    "LOD1": 27510,
+    "LOD2": 8252
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN05a_Roof_Tiles",
+    "M_QN05a_Roof_Timber"
+  ],
+  "textures": [
+    "QN05a_Roof_Tiles_Albedo.png",
+    "QN05a_Roof_Tiles_MaskURP.png",
+    "QN05a_Roof_Tiles_Normal.png",
+    "QN05a_Roof_Tiles_ORM.png",
+    "QN05a_Roof_Timber_Albedo.png",
+    "QN05a_Roof_Timber_MaskURP.png",
+    "QN05a_Roof_Timber_Normal.png",
+    "QN05a_Roof_Timber_ORM.png"
+  ],
+  "texture_size_px": {
+    "Timber": 2048,
+    "Tiles": 2048
+  },
+  "texture_resolution_px": {
+    "QN05a_Roof_Tiles_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN05a_Roof_Tiles_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "QN05a_Roof_Tiles_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN05a_Roof_Tiles_ORM.png": [
+      2048,
+      2048
+    ],
+    "QN05a_Roof_Timber_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN05a_Roof_Timber_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "QN05a_Roof_Timber_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN05a_Roof_Timber_ORM.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN05a_Roof.glb",
+  "fbx": "QN05a_Roof.fbx",
+  "blend": "QN05a_Roof.blend",
+  "reference": "art/references/QN05a/shop-inside-r5-cand-2.png",
+  "mountOffsetZ": 3.1937
+}

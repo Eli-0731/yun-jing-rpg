@@ -1,0 +1,140 @@
+{
+  "asset": "QN05d_Sacks_B",
+  "version": "v005",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "開口麻袋（綠豆、米）",
+  "note": "兩個麻袋的形狀是裝滿豆子壓出來的：底角撐出兩隻耳朵、袋口往外捲。側邊粗線縫合，各補過一塊布。豆子自己排的，同一種大小一致。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "兩袋中間的地面，z=0；正面 -Y",
+  "dimensions_m": [
+    0.9301,
+    0.5225,
+    0.4888
+  ],
+  "bounds_min_m": [
+    -0.4565,
+    -0.2259,
+    -0.0006
+  ],
+  "bounds_max_m": [
+    0.4736,
+    0.2966,
+    0.4882
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 32271,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 3
+    },
+    "LOD1": {
+      "triangles": 13781,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 3
+    },
+    "LOD2": {
+      "triangles": 3951,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 3
+    }
+  },
+  "lod_totals": {
+    "LOD0": 32271,
+    "LOD1": 13781,
+    "LOD2": 3951
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN05d_Sacks_B_Cloth",
+    "M_QN05d_Sacks_B_Grain",
+    "M_QN05d_Sacks_B_Wood"
+  ],
+  "textures": [
+    "QN05d_Sacks_B_Cloth_Albedo.png",
+    "QN05d_Sacks_B_Cloth_MaskURP.png",
+    "QN05d_Sacks_B_Cloth_Normal.png",
+    "QN05d_Sacks_B_Cloth_ORM.png",
+    "QN05d_Sacks_B_Grain_Albedo.png",
+    "QN05d_Sacks_B_Grain_MaskURP.png",
+    "QN05d_Sacks_B_Grain_Normal.png",
+    "QN05d_Sacks_B_Grain_ORM.png",
+    "QN05d_Sacks_B_Wood_Albedo.png",
+    "QN05d_Sacks_B_Wood_MaskURP.png",
+    "QN05d_Sacks_B_Wood_Normal.png",
+    "QN05d_Sacks_B_Wood_ORM.png"
+  ],
+  "texture_size_px": {
+    "Cloth": 1024,
+    "Wood": 512,
+    "Grain": 1024
+  },
+  "texture_resolution_px": {
+    "QN05d_Sacks_B_Cloth_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN05d_Sacks_B_Cloth_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "QN05d_Sacks_B_Cloth_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN05d_Sacks_B_Cloth_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN05d_Sacks_B_Grain_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN05d_Sacks_B_Grain_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "QN05d_Sacks_B_Grain_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN05d_Sacks_B_Grain_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN05d_Sacks_B_Wood_Albedo.png": [
+      512,
+      512
+    ],
+    "QN05d_Sacks_B_Wood_MaskURP.png": [
+      512,
+      512
+    ],
+    "QN05d_Sacks_B_Wood_Normal.png": [
+      512,
+      512
+    ],
+    "QN05d_Sacks_B_Wood_ORM.png": [
+      512,
+      512
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN05d_Sacks_B_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN05d_Sacks_B.glb",
+  "fbx": "QN05d_Sacks_B.fbx",
+  "blend": "QN05d_Sacks_B.blend",
+  "reference": "art/references/QN05d/sacks-r5-cand-1.png"
+}

@@ -1,0 +1,118 @@
+{
+  "asset": "QN05a_Frontage",
+  "version": "v005",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "雜貨鋪店面（4 公尺）",
+  "note": "左半是一塊塊插在槽裡的門板，三塊還在、三塊拆下來斜靠在屋裡；右半是櫃檯窗口，檯面摸得發亮，外面有托架，上面的木板窗用麻繩掛著、一根木棍撐開。-Y 是街、+Y 是店裡。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "4 公尺開間的中心、牆的中線、地面高度",
+  "dimensions_m": [
+    4.121,
+    1.5825,
+    3.5903
+  ],
+  "bounds_min_m": [
+    -2.0605,
+    -1.0354,
+    0.0
+  ],
+  "bounds_max_m": [
+    2.0605,
+    0.5471,
+    3.5903
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 14122,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 2
+    },
+    "LOD1": {
+      "triangles": 7061,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 2
+    },
+    "LOD2": {
+      "triangles": 2117,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 2
+    }
+  },
+  "lod_totals": {
+    "LOD0": 14122,
+    "LOD1": 7061,
+    "LOD2": 2117
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN05a_Frontage_Boards",
+    "M_QN05a_Frontage_Frame"
+  ],
+  "textures": [
+    "QN05a_Frontage_Boards_Albedo.png",
+    "QN05a_Frontage_Boards_MaskURP.png",
+    "QN05a_Frontage_Boards_Normal.png",
+    "QN05a_Frontage_Boards_ORM.png",
+    "QN05a_Frontage_Frame_Albedo.png",
+    "QN05a_Frontage_Frame_MaskURP.png",
+    "QN05a_Frontage_Frame_Normal.png",
+    "QN05a_Frontage_Frame_ORM.png"
+  ],
+  "texture_size_px": {
+    "Frame": 2048,
+    "Boards": 2048
+  },
+  "texture_resolution_px": {
+    "QN05a_Frontage_Boards_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN05a_Frontage_Boards_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "QN05a_Frontage_Boards_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN05a_Frontage_Boards_ORM.png": [
+      2048,
+      2048
+    ],
+    "QN05a_Frontage_Frame_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN05a_Frontage_Frame_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "QN05a_Frontage_Frame_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN05a_Frontage_Frame_ORM.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN05a_Frontage_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN05a_Frontage.glb",
+  "fbx": "QN05a_Frontage.fbx",
+  "blend": "QN05a_Frontage.blend",
+  "reference": "art/references/QN05a/frontage-three-view-cand-3.png"
+}

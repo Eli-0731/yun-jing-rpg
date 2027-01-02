@@ -1,0 +1,103 @@
+{
+  "asset": "QN05b_Shelf_A",
+  "version": "v005",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "竹貨架（篾背板）",
+  "note": "四根粗竹當柱，橫竹用麻繩交叉綁；五層劈竹片，被貨壓得微彎；背後的竹篾編板破了兩處。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "底部中心，z=0 在地面；正面 -Y",
+  "dimensions_m": [
+    1.3816,
+    0.4303,
+    1.7871
+  ],
+  "bounds_min_m": [
+    -0.6914,
+    -0.2148,
+    -0.0002
+  ],
+  "bounds_max_m": [
+    0.6902,
+    0.2155,
+    1.7869
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 54866,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 27432,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 8228,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 54866,
+    "LOD1": 27432,
+    "LOD2": 8228
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN05b_Shelf_A_Bamboo"
+  ],
+  "textures": [
+    "QN05b_Shelf_A_Bamboo_Albedo.png",
+    "QN05b_Shelf_A_Bamboo_MaskURP.png",
+    "QN05b_Shelf_A_Bamboo_Normal.png",
+    "QN05b_Shelf_A_Bamboo_ORM.png"
+  ],
+  "texture_size_px": {
+    "Bamboo": 2048
+  },
+  "texture_resolution_px": {
+    "QN05b_Shelf_A_Bamboo_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN05b_Shelf_A_Bamboo_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "QN05b_Shelf_A_Bamboo_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN05b_Shelf_A_Bamboo_ORM.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN05b_Shelf_A_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN05b_Shelf_A.glb",
+  "fbx": "QN05b_Shelf_A.fbx",
+  "blend": "QN05b_Shelf_A.blend",
+  "reference": "art/references/QN05b/shelves-r5-cand-2.png",
+  "shelves_m": [
+    0.16,
+    0.495,
+    0.82,
+    1.14,
+    1.455
+  ]
+}

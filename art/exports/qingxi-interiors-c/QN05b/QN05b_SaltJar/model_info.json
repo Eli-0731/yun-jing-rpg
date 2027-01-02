@@ -1,0 +1,97 @@
+{
+  "asset": "QN05b_SaltJar",
+  "version": "v005",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "鹽甕",
+  "note": "矮胖的醬釉甕，釉流下來、底下露胎；三片木板拼的蓋子，鹽從口邊結出一圈白殼；木勺靠在旁邊。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "底部中心，z=0",
+  "dimensions_m": [
+    0.4389,
+    0.3619,
+    0.3586
+  ],
+  "bounds_min_m": [
+    -0.1787,
+    -0.1809,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.2602,
+    0.181,
+    0.3586
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 7368,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 3684,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1104,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 7368,
+    "LOD1": 3684,
+    "LOD2": 1104
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN05b_SaltJar_Goods"
+  ],
+  "textures": [
+    "QN05b_SaltJar_Goods_Albedo.png",
+    "QN05b_SaltJar_Goods_MaskURP.png",
+    "QN05b_SaltJar_Goods_Normal.png",
+    "QN05b_SaltJar_Goods_ORM.png"
+  ],
+  "texture_size_px": {
+    "Goods": 1024
+  },
+  "texture_resolution_px": {
+    "QN05b_SaltJar_Goods_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN05b_SaltJar_Goods_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "QN05b_SaltJar_Goods_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN05b_SaltJar_Goods_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN05b_SaltJar_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN05b_SaltJar.glb",
+  "fbx": "QN05b_SaltJar.fbx",
+  "blend": "QN05b_SaltJar.blend",
+  "reference": "art/references/QN05b/smallgoods-three-view-cand-3.png",
+  "origin_x_centre_m": 0.035
+}

@@ -23,12 +23,16 @@ class Room:
     def __init__(self, room_id):
         self.id = room_id
         self.P = []          # [asset, x, y, z, rot, drop_from or None]
+        self.G = []          # batch three: the group each piece belongs to (Shell / Debris_Ruined / Debris_Cleaned), or None
+        self.group = None
 
     def put(self, asset, x, y, z=0.0, rot=0.0):
         self.P.append([asset, round(x, 4), round(y, 4), round(z, 4), rot, None])
+        self.G.append(self.group)
 
     def drop(self, asset, x, y, rot=0.0, z_from=2.4):
         self.P.append([asset, round(x, 4), round(y, 4), None, rot, z_from])
+        self.G.append(self.group)
 
 
 def files(asset):
@@ -75,7 +79,7 @@ def _load(asset, i, root, sc, cache):
     return holder, objs
 
 
-def _settle(holder, pieces, support, trees):
+def _settle(holder, pieces, support, trees, most=.008):
     """A centre ray can land in a weave gap or below a bowed board's high point.
     Fit the actual foot against its support, to within a tenth of a millimetre.
     """
@@ -94,7 +98,7 @@ def _settle(holder, pieces, support, trees):
 
     if not overlaps(0):
         return
-    low, high = 0.0, .008
+    low, high = 0.0, most
     if overlaps(high):
         raise ValueError(f'Check placement of {holder.name} on {support.name} at {tuple(round(v, 3) for v in holder.location)}')
     while high - low > .0001:
@@ -106,8 +110,9 @@ def _settle(holder, pieces, support, trees):
     holder.location.z = round(holder.location.z + high + .0002, 4)
 
 
-def build(room, lights, walk_fn, out_dir, extra=None):
-    """Assemble, resolve the drops, check the walkways (walk_fn(fps) -> dict of named rects), write layout + blend."""
+def build(room, lights, walk_fn, out_dir, extra=None, walk_ignore=()):
+    """Assemble, resolve the drops, check the walkways (walk_fn(fps) -> dict of named rects), write layout + blend.
+    walk_ignore: asset prefixes that lie flat on the floor and never block a walkway (litter, low grass)."""
     out_dir.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
@@ -122,9 +127,14 @@ def build(room, lights, walk_fn, out_dir, extra=None):
             bpy.context.view_layer.update()
             dg = bpy.context.evaluated_depsgraph_get()
             hit, loc, _n, _i, ob, _m = sc.ray_cast(dg, Vector((x, y, z_from)), Vector((0, 0, -1)))
+            if not hit or loc.z < .03:   # down a gap between two slats: take the highest slat close by
+                near = [sc.ray_cast(dg, Vector((x + dx, y + dy, z_from)), Vector((0, 0, -1))) for dx in (-.03, 0, .03) for dy in (-.04, -.02, .02, .04)]
+                near = [h for h in near if h[0] and h[1].z > .03]
+                if near:
+                    hit, loc, _n, _i, ob, _m = max(near, key=lambda h: h[1].z)
             if not hit or loc.z < .03:
                 raise ValueError(f'{a} has no support at {x},{y}')
-            if a.startswith('QN04c_') and not ob.name.startswith(('QN04b_Shelf', 'QN04c_Stack')):   # r3: a pot may stand on a plate stack
+            if room.id.startswith('QN04a') and a.startswith('QN04c_') and not ob.name.startswith(('QN04b_Shelf', 'QN04c_Stack')):   # r3: a pot may stand on a plate stack
                 raise ValueError(f'{a} missed shelf at {x},{y}: {ob.name}')
             mi = model_info(a)
             z = round((loc.z if hit else 0.0) - mi['bounds_min_m'][2] + 0.0004, 4)   # 0.4 mm proud: resting, not sunk
@@ -134,8 +144,17 @@ def build(room, lights, walk_fn, out_dir, extra=None):
         holder.rotation_euler = (0,0,math.radians(r))
         holder.location = (x, y, z)
         if z_from is not None:
-            _settle(holder, objs, ob, trees)
+            _settle(holder, objs, ob, trees, getattr(room, 'settle', .008))
             p[3] = round(holder.location.z, 4)
+        g = room.G[i] if i < len(room.G) else None
+        if g:   # each group in its own collection, so the game (or a look in Blender) can switch one off
+            col = bpy.data.collections.get(g) or bpy.data.collections.new(g)
+            if col.name not in sc.collection.children:
+                sc.collection.children.link(col)
+            for o in [holder] + objs:
+                for c in list(o.users_collection):
+                    c.objects.unlink(o)
+                col.objects.link(o)
     for k, v in lights.items():
         e = bpy.data.objects.new(k, None)
         e.empty_display_type = 'SPHERE'
@@ -145,8 +164,9 @@ def build(room, lights, walk_fn, out_dir, extra=None):
         sc.collection.objects.link(e)
     bpy.ops.wm.save_as_mainfile(filepath=str(out_dir / f'{room.id}.blend'))
 
-    shell = ('QN01_', 'QN03a_PlankBay', 'QN04a_UpperFloor')   # the room itself, not furniture in the way (the stair is)
-    floor_items = [p for p in room.P if not p[0].startswith(shell) and not p[0].endswith('_FloorGrit') and p[3] < 0.5 and p[5] is None]
+    shell = ('QN01_', 'QN03a_PlankBay', 'QN04a_UpperFloor', 'QN05a_Frontage', 'QN06_RoofBroken', 'QN06_Wall_', 'QN05a_Wall_', 'QN05a_Roof', 'QN05a_Floor', 'QN06_FloorLitter', 'QN07_FloorSwept')   # the room itself, not furniture in the way (the stair is)
+    floor_items = [p for p in room.P if not p[0].startswith(shell) and not p[0].endswith('_FloorGrit') and p[3] < 0.5 and p[5] is None
+                   and not (walk_ignore and p[0].startswith(tuple(walk_ignore)))]
     fps = {f'{a}@{x},{y}': footprint(a, x, y, r) for a, x, y, z, r, *_ in floor_items}
     walk = walk_fn(fps)
     for v in walk.values():
@@ -164,10 +184,11 @@ def build(room, lights, walk_fn, out_dir, extra=None):
         'asset': room.id,
         'units': 'metres, Blender Z up; rotation is about Z in degrees, counter-clockwise seen from above',
         'pieces': [dict({'asset': a, 'files': f(a), 'location_m': [x, y, z], 'rotation_z_deg': r},
+                        **({'group': room.G[i]} if i < len(room.G) and room.G[i] else {}),
                         **({'rests_on': rest[0].rsplit('_LOD0', 1)[0] if rest and rest[0] else 'floor', 'dropped': True} if z_from is not None else {}))
-                   for a, x, y, z, r, z_from, *rest in room.P],
+                   for i, (a, x, y, z, r, z_from, *rest) in enumerate(room.P)],
         'lights': {k: {'location_m': [round(c, 3) for c in v], 'kind': 'window daylight' if ('Window' in k or 'Door' in k or 'Front' in k)
-                       else ('fire glow' if 'Fire' in k else 'oil lamp')} for k, v in lights.items()},
+                       else ('sun through the roof hole' if 'Hole' in k else ('fire glow' if 'Fire' in k else 'oil lamp'))} for k, v in lights.items()},
         'walkways': walk,
     }
     layout.update(extra or {})

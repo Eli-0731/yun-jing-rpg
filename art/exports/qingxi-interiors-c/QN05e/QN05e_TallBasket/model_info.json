@@ -1,0 +1,96 @@
+{
+  "asset": "QN05e_TallBasket",
+  "version": "v005",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "竹籮",
+  "note": "深的圓竹籮，兩邊各一個篾擰的提耳。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "底部中心，z=0；正面 -Y",
+  "dimensions_m": [
+    0.3883,
+    0.3528,
+    0.4524
+  ],
+  "bounds_min_m": [
+    -0.1956,
+    -0.1779,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.1927,
+    0.1749,
+    0.4524
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 5208,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 2604,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 781,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 5208,
+    "LOD1": 2604,
+    "LOD2": 781
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN05e_TallBasket_Goods"
+  ],
+  "textures": [
+    "QN05e_TallBasket_Goods_Albedo.png",
+    "QN05e_TallBasket_Goods_MaskURP.png",
+    "QN05e_TallBasket_Goods_Normal.png",
+    "QN05e_TallBasket_Goods_ORM.png"
+  ],
+  "texture_size_px": {
+    "Goods": 1024
+  },
+  "texture_resolution_px": {
+    "QN05e_TallBasket_Goods_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN05e_TallBasket_Goods_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "QN05e_TallBasket_Goods_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN05e_TallBasket_Goods_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN05e_TallBasket_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN05e_TallBasket.glb",
+  "fbx": "QN05e_TallBasket.fbx",
+  "blend": "QN05e_TallBasket.blend",
+  "reference": "art/references/QN05a/shop-inside-r5-cand-2.png"
+}

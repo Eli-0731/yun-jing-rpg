@@ -1,0 +1,97 @@
+{
+  "asset": "QN05d_SacksTied",
+  "version": "v005",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "綁口麻袋（一立一倒）",
+  "note": "一袋站著、一袋倒在前面，口用草繩紮緊，束口的皺褶是布真的收攏出來的。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "兩袋中間的地面，z=0；正面 -Y",
+  "dimensions_m": [
+    1.0009,
+    1.0574,
+    0.6318
+  ],
+  "bounds_min_m": [
+    -0.9342,
+    -0.6924,
+    -0.0006
+  ],
+  "bounds_max_m": [
+    0.0667,
+    0.365,
+    0.6312
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 39436,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 19718,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 5914,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 39436,
+    "LOD1": 19718,
+    "LOD2": 5914
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN05d_SacksTied_Cloth"
+  ],
+  "textures": [
+    "QN05d_SacksTied_Cloth_Albedo.png",
+    "QN05d_SacksTied_Cloth_MaskURP.png",
+    "QN05d_SacksTied_Cloth_Normal.png",
+    "QN05d_SacksTied_Cloth_ORM.png"
+  ],
+  "texture_size_px": {
+    "Cloth": 1024
+  },
+  "texture_resolution_px": {
+    "QN05d_SacksTied_Cloth_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN05d_SacksTied_Cloth_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "QN05d_SacksTied_Cloth_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN05d_SacksTied_Cloth_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN05d_SacksTied_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN05d_SacksTied.glb",
+  "fbx": "QN05d_SacksTied.fbx",
+  "blend": "QN05d_SacksTied.blend",
+  "reference": "art/references/QN05d/sacks-r5-cand-1.png",
+  "origin_x_centre_m": -0.4338
+}

@@ -1,0 +1,96 @@
+{
+  "asset": "QN05e_Brooms",
+  "version": "v005",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "三把掃帚",
+  "note": "高粱稈紮的掃帚三把靠在一起，竹柄，麻繩捆頭。柄靠著 y=0 的牆。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "牆面 y=0、地面 z=0；房間在 -Y 側",
+  "dimensions_m": [
+    0.6127,
+    0.3919,
+    1.407
+  ],
+  "bounds_min_m": [
+    -0.3126,
+    -0.3919,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.3001,
+    0.0,
+    1.407
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 43776,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 21887,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 6894,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 43776,
+    "LOD1": 21887,
+    "LOD2": 6894
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN05e_Brooms_Goods"
+  ],
+  "textures": [
+    "QN05e_Brooms_Goods_Albedo.png",
+    "QN05e_Brooms_Goods_MaskURP.png",
+    "QN05e_Brooms_Goods_Normal.png",
+    "QN05e_Brooms_Goods_ORM.png"
+  ],
+  "texture_size_px": {
+    "Goods": 2048
+  },
+  "texture_resolution_px": {
+    "QN05e_Brooms_Goods_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN05e_Brooms_Goods_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "QN05e_Brooms_Goods_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN05e_Brooms_Goods_ORM.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN05e_Brooms_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN05e_Brooms.glb",
+  "fbx": "QN05e_Brooms.fbx",
+  "blend": "QN05e_Brooms.blend",
+  "reference": "art/references/QN05e/baskets-three-view-cand-1.png"
+}

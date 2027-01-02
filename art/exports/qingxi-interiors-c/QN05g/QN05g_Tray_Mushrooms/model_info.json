@@ -1,0 +1,96 @@
+{
+  "asset": "QN05g_Tray_Mushrooms",
+  "version": "v005",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "一籃乾香菇",
+  "note": "淺竹籃裝滿乾香菇，一顆顆自己落下去堆成的，同一種大小差不多。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "底部中心，z=0；正面 -Y",
+  "dimensions_m": [
+    0.3818,
+    0.3979,
+    0.0936
+  ],
+  "bounds_min_m": [
+    -0.1909,
+    -0.1997,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.1909,
+    0.1982,
+    0.0936
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 38692,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 19346,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 5803,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 38692,
+    "LOD1": 19346,
+    "LOD2": 5803
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN05g_Tray_Mushrooms_Goods"
+  ],
+  "textures": [
+    "QN05g_Tray_Mushrooms_Goods_Albedo.png",
+    "QN05g_Tray_Mushrooms_Goods_MaskURP.png",
+    "QN05g_Tray_Mushrooms_Goods_Normal.png",
+    "QN05g_Tray_Mushrooms_Goods_ORM.png"
+  ],
+  "texture_size_px": {
+    "Goods": 1024
+  },
+  "texture_resolution_px": {
+    "QN05g_Tray_Mushrooms_Goods_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN05g_Tray_Mushrooms_Goods_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "QN05g_Tray_Mushrooms_Goods_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN05g_Tray_Mushrooms_Goods_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN05g_Tray_Mushrooms_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN05g_Tray_Mushrooms.glb",
+  "fbx": "QN05g_Tray_Mushrooms.fbx",
+  "blend": "QN05g_Tray_Mushrooms.blend",
+  "reference": "art/references/QN05g/goods-three-view-cand-2.png"
+}

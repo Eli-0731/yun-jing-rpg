@@ -1,0 +1,96 @@
+{
+  "asset": "QN05h_Trestle",
+  "version": "v005",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "矮長檯",
+  "note": "雜貨鋪中間擺乾貨的矮檯：四片厚薄不一的舊板，第三片是後來補的、顏色淺；外撇的四腳，橫檔穿過腳露出榫頭；左前腳裂過，用麻繩紮了兩道。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "底部中心，z=0；正面 -Y",
+  "dimensions_m": [
+    1.5611,
+    0.7248,
+    0.6206
+  ],
+  "bounds_min_m": [
+    -0.7801,
+    -0.3626,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.781,
+    0.3622,
+    0.6206
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 8298,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 4149,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1244,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 8298,
+    "LOD1": 4149,
+    "LOD2": 1244
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN05h_Trestle_Table"
+  ],
+  "textures": [
+    "QN05h_Trestle_Table_Albedo.png",
+    "QN05h_Trestle_Table_MaskURP.png",
+    "QN05h_Trestle_Table_Normal.png",
+    "QN05h_Trestle_Table_ORM.png"
+  ],
+  "texture_size_px": {
+    "Table": 2048
+  },
+  "texture_resolution_px": {
+    "QN05h_Trestle_Table_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN05h_Trestle_Table_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "QN05h_Trestle_Table_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN05h_Trestle_Table_ORM.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN05h_Trestle_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN05h_Trestle.glb",
+  "fbx": "QN05h_Trestle.fbx",
+  "blend": "QN05h_Trestle.blend",
+  "reference": "art/references/QN05h/trestle-r5-cand-2.png"
+}

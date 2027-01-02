@@ -1,0 +1,97 @@
+{
+  "asset": "QN05b_Chillies",
+  "version": "v005",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "一串乾辣椒",
+  "note": "一百六十多條曬皺的紅辣椒綁在繩上，蒂頭乾黃。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "最低點 z=0，左右置中；往上掛",
+  "dimensions_m": [
+    0.7508,
+    0.0512,
+    0.3217
+  ],
+  "bounds_min_m": [
+    -0.3754,
+    -0.0256,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.3754,
+    0.0256,
+    0.3217
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 16644,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 8322,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 2496,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 16644,
+    "LOD1": 8322,
+    "LOD2": 2496
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN05b_Chillies_Goods"
+  ],
+  "textures": [
+    "QN05b_Chillies_Goods_Albedo.png",
+    "QN05b_Chillies_Goods_MaskURP.png",
+    "QN05b_Chillies_Goods_Normal.png",
+    "QN05b_Chillies_Goods_ORM.png"
+  ],
+  "texture_size_px": {
+    "Goods": 1024
+  },
+  "texture_resolution_px": {
+    "QN05b_Chillies_Goods_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN05b_Chillies_Goods_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "QN05b_Chillies_Goods_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN05b_Chillies_Goods_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN05b_Chillies.glb",
+  "fbx": "QN05b_Chillies.fbx",
+  "blend": "QN05b_Chillies.blend",
+  "reference": "art/references/QN05b/hanging-incense-candles-r5-cand-1.png",
+  "hang_m": 0.2956
+}

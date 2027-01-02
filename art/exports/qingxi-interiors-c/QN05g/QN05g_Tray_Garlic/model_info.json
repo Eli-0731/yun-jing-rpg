@@ -1,0 +1,96 @@
+{
+  "asset": "QN05g_Tray_Garlic",
+  "version": "v005",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "一籃蒜頭",
+  "note": "淺竹籃裝滿蒜頭，一顆顆自己落下去堆成的，同一種大小差不多。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "底部中心，z=0；正面 -Y",
+  "dimensions_m": [
+    0.3692,
+    0.3546,
+    0.1312
+  ],
+  "bounds_min_m": [
+    -0.1846,
+    -0.1782,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.1846,
+    0.1764,
+    0.1312
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 26780,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 13389,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 4016,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 26780,
+    "LOD1": 13389,
+    "LOD2": 4016
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN05g_Tray_Garlic_Goods"
+  ],
+  "textures": [
+    "QN05g_Tray_Garlic_Goods_Albedo.png",
+    "QN05g_Tray_Garlic_Goods_MaskURP.png",
+    "QN05g_Tray_Garlic_Goods_Normal.png",
+    "QN05g_Tray_Garlic_Goods_ORM.png"
+  ],
+  "texture_size_px": {
+    "Goods": 1024
+  },
+  "texture_resolution_px": {
+    "QN05g_Tray_Garlic_Goods_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN05g_Tray_Garlic_Goods_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "QN05g_Tray_Garlic_Goods_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN05g_Tray_Garlic_Goods_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN05g_Tray_Garlic_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN05g_Tray_Garlic.glb",
+  "fbx": "QN05g_Tray_Garlic.fbx",
+  "blend": "QN05g_Tray_Garlic.blend",
+  "reference": "art/references/QN05a/shop-inside-r5-cand-2.png"
+}

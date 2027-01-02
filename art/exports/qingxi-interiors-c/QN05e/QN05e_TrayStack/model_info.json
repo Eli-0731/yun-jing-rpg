@@ -1,0 +1,96 @@
+{
+  "asset": "QN05e_TrayStack",
+  "version": "v005",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "一疊篩子",
+  "note": "大小四個竹篩子一個套一個，細篾編底、兩圈篾片夾邊。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "底部中心，z=0；正面 -Y",
+  "dimensions_m": [
+    0.6311,
+    0.6558,
+    0.097
+  ],
+  "bounds_min_m": [
+    -0.3168,
+    -0.3283,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.3143,
+    0.3275,
+    0.097
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 17630,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 8814,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 2642,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 17630,
+    "LOD1": 8814,
+    "LOD2": 2642
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN05e_TrayStack_Goods"
+  ],
+  "textures": [
+    "QN05e_TrayStack_Goods_Albedo.png",
+    "QN05e_TrayStack_Goods_MaskURP.png",
+    "QN05e_TrayStack_Goods_Normal.png",
+    "QN05e_TrayStack_Goods_ORM.png"
+  ],
+  "texture_size_px": {
+    "Goods": 1024
+  },
+  "texture_resolution_px": {
+    "QN05e_TrayStack_Goods_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN05e_TrayStack_Goods_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "QN05e_TrayStack_Goods_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN05e_TrayStack_Goods_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN05e_TrayStack_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN05e_TrayStack.glb",
+  "fbx": "QN05e_TrayStack.fbx",
+  "blend": "QN05e_TrayStack.blend",
+  "reference": "art/references/QN05e/baskets-three-view-cand-1.png"
+}

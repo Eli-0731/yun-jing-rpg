@@ -1,0 +1,96 @@
+{
+  "asset": "QN05b_WineJar",
+  "version": "v005",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "大酒甕",
+  "note": "半人高的醬釉大甕，口上蒙一塊粗布、用麻繩紮緊，布角垂下來。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "底部中心，z=0",
+  "dimensions_m": [
+    0.534,
+    0.529,
+    0.7004
+  ],
+  "bounds_min_m": [
+    -0.267,
+    -0.2643,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.267,
+    0.2647,
+    0.7004
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 10704,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 5352,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1605,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 10704,
+    "LOD1": 5352,
+    "LOD2": 1605
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN05b_WineJar_Goods"
+  ],
+  "textures": [
+    "QN05b_WineJar_Goods_Albedo.png",
+    "QN05b_WineJar_Goods_MaskURP.png",
+    "QN05b_WineJar_Goods_Normal.png",
+    "QN05b_WineJar_Goods_ORM.png"
+  ],
+  "texture_size_px": {
+    "Goods": 1024
+  },
+  "texture_resolution_px": {
+    "QN05b_WineJar_Goods_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN05b_WineJar_Goods_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "QN05b_WineJar_Goods_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN05b_WineJar_Goods_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN05b_WineJar_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN05b_WineJar.glb",
+  "fbx": "QN05b_WineJar.fbx",
+  "blend": "QN05b_WineJar.blend",
+  "reference": "art/references/QN05a/shop-inside-r5-cand-2.png"
+}

@@ -1,0 +1,98 @@
+{
+  "asset": "QN07_MatCover",
+  "version": "v005",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "蓋住破洞的草蓆",
+  "note": "從屋頂外面蓋上去：五根竹竿橫過破洞、草蓆鋪在上面用麻繩綁住，屋裡兩根竹竿從地上撐著。位置是照實際的破屋頂量出來的，草蓆擱在還在的瓦上；邊緣毛鬆，會漏一點光。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "破洞正下方的地面；跟 QN06_RoofBroken 對好，不能單獨移動",
+  "dimensions_m": [
+    2.8227,
+    2.9749,
+    4.8158
+  ],
+  "bounds_min_m": [
+    -1.356,
+    -1.4227,
+    0.0
+  ],
+  "bounds_max_m": [
+    1.4667,
+    1.5522,
+    4.8158
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 23242,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 11620,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 3484,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 23242,
+    "LOD1": 11620,
+    "LOD2": 3484
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN07_MatCover_Main"
+  ],
+  "textures": [
+    "QN07_MatCover_Main_Albedo.png",
+    "QN07_MatCover_Main_MaskURP.png",
+    "QN07_MatCover_Main_Normal.png",
+    "QN07_MatCover_Main_ORM.png"
+  ],
+  "texture_size_px": {
+    "Main": 2048
+  },
+  "texture_resolution_px": {
+    "QN07_MatCover_Main_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN07_MatCover_Main_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "QN07_MatCover_Main_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN07_MatCover_Main_ORM.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN07_MatCover_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN07_MatCover.glb",
+  "fbx": "QN07_MatCover.fbx",
+  "blend": "QN07_MatCover.blend",
+  "reference": "art/references/QN06/props-three-view-cand-1.png",
+  "origin_x_centre_m": 0.0553,
+  "double_sided": true
+}

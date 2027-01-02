@@ -1,0 +1,96 @@
+{
+  "asset": "QN05g_Jug_A",
+  "version": "v005",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "醬釉小罈",
+  "note": "口上蒙舊布、用細麻繩紮住的醬釉小罈，底下露胎。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "底部中心，z=0；正面 -Y",
+  "dimensions_m": [
+    0.1656,
+    0.1749,
+    0.2575
+  ],
+  "bounds_min_m": [
+    -0.0828,
+    -0.0893,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.0828,
+    0.0856,
+    0.2575
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 7276,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 3638,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1090,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 7276,
+    "LOD1": 3638,
+    "LOD2": 1090
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN05g_Jug_A_Goods"
+  ],
+  "textures": [
+    "QN05g_Jug_A_Goods_Albedo.png",
+    "QN05g_Jug_A_Goods_MaskURP.png",
+    "QN05g_Jug_A_Goods_Normal.png",
+    "QN05g_Jug_A_Goods_ORM.png"
+  ],
+  "texture_size_px": {
+    "Goods": 1024
+  },
+  "texture_resolution_px": {
+    "QN05g_Jug_A_Goods_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN05g_Jug_A_Goods_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "QN05g_Jug_A_Goods_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN05g_Jug_A_Goods_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN05g_Jug_A_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN05g_Jug_A.glb",
+  "fbx": "QN05g_Jug_A.fbx",
+  "blend": "QN05g_Jug_A.blend",
+  "reference": "art/references/QN05g/goods-three-view-cand-2.png"
+}

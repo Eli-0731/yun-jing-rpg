@@ -1,0 +1,141 @@
+{
+  "asset": "QN06_FloorLitter",
+  "version": "v005",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "荒廢的地面：泥地、落葉、碎瓦",
+  "note": "整片地面左右兩張：踩實的泥地，破洞下面又濕又綠；一千多片枯葉往牆腳和瓦堆邊聚，走道上比較少；牆下有掉下來的灰泥片和土塊。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "房間中心，貼地",
+  "dimensions_m": [
+    6.5024,
+    5.5,
+    0.0781
+  ],
+  "bounds_min_m": [
+    -3.25,
+    -2.75,
+    0.0
+  ],
+  "bounds_max_m": [
+    3.2524,
+    2.75,
+    0.0781
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 54806,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 3
+    },
+    "LOD1": {
+      "triangles": 27403,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 3
+    },
+    "LOD2": {
+      "triangles": 8219,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 3
+    }
+  },
+  "lod_totals": {
+    "LOD0": 54806,
+    "LOD1": 27403,
+    "LOD2": 8219
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN06_FloorLitter_GroundL",
+    "M_QN06_FloorLitter_GroundR",
+    "M_QN06_FloorLitter_Litter"
+  ],
+  "textures": [
+    "QN06_FloorLitter_GroundL_Albedo.png",
+    "QN06_FloorLitter_GroundL_MaskURP.png",
+    "QN06_FloorLitter_GroundL_Normal.png",
+    "QN06_FloorLitter_GroundL_ORM.png",
+    "QN06_FloorLitter_GroundR_Albedo.png",
+    "QN06_FloorLitter_GroundR_MaskURP.png",
+    "QN06_FloorLitter_GroundR_Normal.png",
+    "QN06_FloorLitter_GroundR_ORM.png",
+    "QN06_FloorLitter_Litter_Albedo.png",
+    "QN06_FloorLitter_Litter_MaskURP.png",
+    "QN06_FloorLitter_Litter_Normal.png",
+    "QN06_FloorLitter_Litter_ORM.png"
+  ],
+  "texture_size_px": {
+    "GroundL": 2048,
+    "GroundR": 2048,
+    "Litter": 2048
+  },
+  "texture_resolution_px": {
+    "QN06_FloorLitter_GroundL_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN06_FloorLitter_GroundL_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "QN06_FloorLitter_GroundL_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN06_FloorLitter_GroundL_ORM.png": [
+      2048,
+      2048
+    ],
+    "QN06_FloorLitter_GroundR_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN06_FloorLitter_GroundR_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "QN06_FloorLitter_GroundR_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN06_FloorLitter_GroundR_ORM.png": [
+      2048,
+      2048
+    ],
+    "QN06_FloorLitter_Litter_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN06_FloorLitter_Litter_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "QN06_FloorLitter_Litter_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN06_FloorLitter_Litter_ORM.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN06_FloorLitter.glb",
+  "fbx": "QN06_FloorLitter.fbx",
+  "blend": "QN06_FloorLitter.blend",
+  "reference": "art/references/QN06/ruin-r5-cand-2.png",
+  "double_sided": true
+}

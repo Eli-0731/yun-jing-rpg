@@ -1,0 +1,144 @@
+{
+  "asset": "QN06_Wall_Left",
+  "version": "v005",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "空屋左牆（整面）",
+  "note": "整面一件，到瓦底為止：灰泥一片片剝落，邊緣成圓瓣、翹離牆面；露出土坯磚和牆腳的卵石；靠塌角的一端最濕，有黑水痕和青苔。門窗洞位置大小同 QN01。QN06、QN07 共用。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "牆的中線、地面高度；房間在 -Y 側",
+  "dimensions_m": [
+    5.5011,
+    0.4209,
+    4.8353
+  ],
+  "bounds_min_m": [
+    -2.7459,
+    -0.2459,
+    0.0
+  ],
+  "bounds_max_m": [
+    2.7552,
+    0.175,
+    4.8353
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 47506,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 3
+    },
+    "LOD1": {
+      "triangles": 23751,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 3
+    },
+    "LOD2": {
+      "triangles": 7125,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 3
+    }
+  },
+  "lod_totals": {
+    "LOD0": 47506,
+    "LOD1": 23751,
+    "LOD2": 7125
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN06_Wall_Left_Base",
+    "M_QN06_Wall_Left_PlasterL",
+    "M_QN06_Wall_Left_PlasterR"
+  ],
+  "textures": [
+    "QN06_Wall_Left_Base_Albedo.png",
+    "QN06_Wall_Left_Base_MaskURP.png",
+    "QN06_Wall_Left_Base_Normal.png",
+    "QN06_Wall_Left_Base_ORM.png",
+    "QN06_Wall_Left_PlasterL_Albedo.png",
+    "QN06_Wall_Left_PlasterL_MaskURP.png",
+    "QN06_Wall_Left_PlasterL_Normal.png",
+    "QN06_Wall_Left_PlasterL_ORM.png",
+    "QN06_Wall_Left_PlasterR_Albedo.png",
+    "QN06_Wall_Left_PlasterR_MaskURP.png",
+    "QN06_Wall_Left_PlasterR_Normal.png",
+    "QN06_Wall_Left_PlasterR_ORM.png"
+  ],
+  "texture_size_px": {
+    "PlasterL": 2048,
+    "PlasterR": 2048,
+    "Base": 2048
+  },
+  "texture_resolution_px": {
+    "QN06_Wall_Left_Base_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN06_Wall_Left_Base_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "QN06_Wall_Left_Base_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN06_Wall_Left_Base_ORM.png": [
+      2048,
+      2048
+    ],
+    "QN06_Wall_Left_PlasterL_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN06_Wall_Left_PlasterL_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "QN06_Wall_Left_PlasterL_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN06_Wall_Left_PlasterL_ORM.png": [
+      2048,
+      2048
+    ],
+    "QN06_Wall_Left_PlasterR_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN06_Wall_Left_PlasterR_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "QN06_Wall_Left_PlasterR_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN06_Wall_Left_PlasterR_ORM.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN06_Wall_Left_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN06_Wall_Left.glb",
+  "fbx": "QN06_Wall_Left.fbx",
+  "blend": "QN06_Wall_Left.blend",
+  "reference": "art/references/QN06/walls-r5-cand-1.png",
+  "wall_top_m": {
+    "eave": 3.6,
+    "ridge": 4.815
+  }
+}

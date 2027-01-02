@@ -1,0 +1,97 @@
+{
+  "asset": "QN05b_OilPot",
+  "version": "v005",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "油罈",
+  "note": "高身小口的醬釉罈，口沿到肚子掛著一道黑亮的油漬；竹筒提子橫擱在口上。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "底部中心，z=0",
+  "dimensions_m": [
+    0.5498,
+    0.374,
+    0.6108
+  ],
+  "bounds_min_m": [
+    -0.2595,
+    -0.187,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.2903,
+    0.187,
+    0.6108
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 8236,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 4117,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1235,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 8236,
+    "LOD1": 4117,
+    "LOD2": 1235
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN05b_OilPot_Goods"
+  ],
+  "textures": [
+    "QN05b_OilPot_Goods_Albedo.png",
+    "QN05b_OilPot_Goods_MaskURP.png",
+    "QN05b_OilPot_Goods_Normal.png",
+    "QN05b_OilPot_Goods_ORM.png"
+  ],
+  "texture_size_px": {
+    "Goods": 1024
+  },
+  "texture_resolution_px": {
+    "QN05b_OilPot_Goods_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN05b_OilPot_Goods_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "QN05b_OilPot_Goods_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN05b_OilPot_Goods_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN05b_OilPot_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN05b_OilPot.glb",
+  "fbx": "QN05b_OilPot.fbx",
+  "blend": "QN05b_OilPot.blend",
+  "reference": "art/references/QN05b/smallgoods-three-view-cand-3.png",
+  "origin_x_centre_m": 0.016
+}

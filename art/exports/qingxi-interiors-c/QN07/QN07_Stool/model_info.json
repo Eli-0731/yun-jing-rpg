@@ -1,0 +1,96 @@
+{
+  "asset": "QN07_Stool",
+  "version": "v005",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "舊木凳",
+  "note": "外撇四腳的鄉下木凳，凳面一塊厚板，四腳橫檔榫接，一隻腳從下面裂開；灰白風化。扶正了，只在打掃版。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "貼地的中心",
+  "dimensions_m": [
+    0.5338,
+    0.2597,
+    0.4514
+  ],
+  "bounds_min_m": [
+    -0.2668,
+    -0.1298,
+    -0.0001
+  ],
+  "bounds_max_m": [
+    0.267,
+    0.1299,
+    0.4513
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 992,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 495,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 148,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 992,
+    "LOD1": 495,
+    "LOD2": 148
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN07_Stool_Main"
+  ],
+  "textures": [
+    "QN07_Stool_Main_Albedo.png",
+    "QN07_Stool_Main_MaskURP.png",
+    "QN07_Stool_Main_Normal.png",
+    "QN07_Stool_Main_ORM.png"
+  ],
+  "texture_size_px": {
+    "Main": 1024
+  },
+  "texture_resolution_px": {
+    "QN07_Stool_Main_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN07_Stool_Main_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "QN07_Stool_Main_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN07_Stool_Main_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN07_Stool_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN07_Stool.glb",
+  "fbx": "QN07_Stool.fbx",
+  "blend": "QN07_Stool.blend",
+  "reference": "art/references/QN06/props-three-view-cand-1.png"
+}

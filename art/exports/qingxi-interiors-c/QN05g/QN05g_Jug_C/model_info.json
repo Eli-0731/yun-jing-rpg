@@ -1,0 +1,96 @@
+{
+  "asset": "QN05g_Jug_C",
+  "version": "v005",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "青釉小罐",
+  "note": "灰青色的舊釉小罐，帶鈕的蓋子。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "底部中心，z=0；正面 -Y",
+  "dimensions_m": [
+    0.1454,
+    0.1449,
+    0.2205
+  ],
+  "bounds_min_m": [
+    -0.0727,
+    -0.0724,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.0727,
+    0.0725,
+    0.2205
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 4024,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 2012,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 603,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 4024,
+    "LOD1": 2012,
+    "LOD2": 603
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN05g_Jug_C_Goods"
+  ],
+  "textures": [
+    "QN05g_Jug_C_Goods_Albedo.png",
+    "QN05g_Jug_C_Goods_MaskURP.png",
+    "QN05g_Jug_C_Goods_Normal.png",
+    "QN05g_Jug_C_Goods_ORM.png"
+  ],
+  "texture_size_px": {
+    "Goods": 1024
+  },
+  "texture_resolution_px": {
+    "QN05g_Jug_C_Goods_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN05g_Jug_C_Goods_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "QN05g_Jug_C_Goods_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN05g_Jug_C_Goods_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN05g_Jug_C_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN05g_Jug_C.glb",
+  "fbx": "QN05g_Jug_C.fbx",
+  "blend": "QN05g_Jug_C.blend",
+  "reference": "art/references/QN05a/shop-inside-r5-cand-2.png"
+}

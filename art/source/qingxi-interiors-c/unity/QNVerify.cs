@@ -9,7 +9,7 @@ using UnityEngine.Rendering;
 
 namespace YunJing.Editor
 {
-    // Unity check of C's 12/07 QN pieces (batch one: the pharmacy; batch two: tea house and pottery shop) (art/exports/qingxi-interiors-c/<QN01|QN02x>/<asset>/, Eli-0731), made from the A1 batch-B check
+    // Unity check of C's 12/07 QN pieces (batch one: the pharmacy; batch two: tea house and pottery shop; batch three: grocery and the empty house) (art/exports/qingxi-interiors-c/<QN01|QN02x>/<asset>/, Eli-0731), made from the A1 batch-B check
     // (a1-creek-stall-gate-c/unity/A1CBVerify.cs). It does not change apps/game: run_unity_check.sh copies this file in for one batch run and
     // removes it with the temporary model copies.
     // Per asset: imports the FBX and its baked textures, builds one URP Lit per material slot (slot M_<prefix> -> <prefix>_Albedo / _Normal /
@@ -42,9 +42,17 @@ namespace YunJing.Editor
             { "QN03e_TeaShelf", 2048 }, { "QN03l_Counter", 2048 }, { "QN03g_PegRail", 2048 }, { "QN03g_Sieve", 1024 }, { "QN04d_Counter", 2048 },
             // r5 (12-18): the round tea table 2048 like the square ones; its stool (0.38 m) 1024
             { "QN03o_RoundTable", 2048 }, { "QN03o_Stool", 1024 },
+            // the redone grocery and empty house (27-01-02), a prefix per sheet: the small things on sheets of their own
+            { "QN05d_Sacks_Wood", 512 }, { "QN05d_Sacks_B_Wood", 512 }, { "QN06_Cobweb_A_Main", 512 }, { "QN06_Cobweb_B_Main", 512 }, { "QN07_FloorSwept_Crumbs", 512 },
         };
         static readonly string[] R4Small = { "QN03f_", "QN03h_", "QN03i_", "QN03j_", "QN03k_", "QN03m_", "QN03n_",
                                                     "QN04e_", "QN04f_", "QN04g_", "QN04h_", "QN04i_" };
+        // the redone grocery and empty house: what is as large as a person, 2048 a sheet - walls, floors and roofs (split left and right, never
+        // 4096), shelves, grain bin, mats, brooms, the fallen roof. The rice tubs too: 1024 would leave their staves 430 px/m, under the 512
+        // that things seen close up need. The other goods, the webs and the weeds stay 1024
+        static readonly string[] R5Big = { "QN05a_", "QN05b_Shelf_", "QN05b_RiceVat_A_Wood", "QN05b_RiceVat_B_Wood", "QN05e_Brooms_", "QN05e_MatRolls_", "QN05f_GrainBin_", "QN05h_Trestle_",
+                                           "QN06_Wall_", "QN06_RoofBroken_", "QN06_FloorLitter_", "QN06_FallenRafters_", "QN06_TileHeap_",
+                                           "QN07_FloorSwept_", "QN07_MatCover_", "QN07_TilePile_" };
         // batch two: tables and benches 2048 (1024 blurred the tea rings and knife cuts at table distance), the stove,
         // shelves, plank front, stair and upper floor 2048; tea things and pottery 1024; the stove's glowing embers have their
         // own 512 atlas
@@ -52,11 +60,12 @@ namespace YunJing.Editor
             Expected.TryGetValue(prefix, out var e) ? e : prefix.EndsWith("_Embers") ? 512 : prefix.StartsWith("QN01_Window") ? 1024
             : prefix.StartsWith("QN01_") ? 2048 : prefix.StartsWith("QN02d_") || prefix.StartsWith("QN03c_") || prefix.StartsWith("QN04c_") ? 1024
             : R4Small.Any(r => prefix.StartsWith(r)) ? 1024
-            : prefix.StartsWith("QN03") || prefix.StartsWith("QN04") ? 2048 : -1;
+            : prefix.StartsWith("QN03") || prefix.StartsWith("QN04") || R5Big.Any(r => prefix.StartsWith(r)) ? 2048
+            : prefix.StartsWith("QN05") || prefix.StartsWith("QN06") || prefix.StartsWith("QN07") ? 1024 : -1;
 
         [Serializable] class Budget { public int triangles, objects, materials; }
         [Serializable] class Budgets { public Budget LOD0, LOD1, LOD2; public Budget[] All => new[] { LOD0, LOD1, LOD2 }; }
-        [Serializable] class Info { public string asset, version; public float[] dimensions_m, bounds_min_m; public Budgets budget_per_lod; public bool collision; }
+        [Serializable] class Info { public string asset, version; public float[] dimensions_m, bounds_min_m; public Budgets budget_per_lod; public bool collision, double_sided; }
 
         static string[] Dirs => Directory.GetFiles(Exports, "model_info.json", SearchOption.AllDirectories).Select(Path.GetDirectoryName).OrderBy(d => d).ToArray();
         static string Id(string dir) => Path.GetFileName(dir);
@@ -150,6 +159,9 @@ namespace YunJing.Editor
                 if (r.name.EndsWith("_Collision")) { r.enabled = false; continue; }
                 r.sharedMaterials = r.sharedMaterials.Select(m => Mat(id, (m != null ? m.name : "").Split(' ')[0])).ToArray();
             }
+            if (InfoOf(dir).double_sided)   // single-sided leaves and blades (model_info "double_sided"): render both faces
+                foreach (var m in go.GetComponentsInChildren<Renderer>(true).SelectMany(r => r.sharedMaterials).Distinct())
+                { m.SetFloat("_Cull", (float)CullMode.Off); m.doubleSidedGI = true; EditorUtility.SetDirty(m); }
             var cut = new[] { .1f, .035f, .006f };
             var group = go.GetComponent<LODGroup>() ?? go.AddComponent<LODGroup>();
             group.SetLODs(Enumerable.Range(0, 3).Select(i => new LOD(cut[i], go.GetComponentsInChildren<Renderer>(true).Where(r => r.name.EndsWith("_LOD" + i)).ToArray())).ToArray());
@@ -182,6 +194,8 @@ namespace YunJing.Editor
             int Src(Texture t) { ((TextureImporter)AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(t))).GetSourceTextureWidthAndHeight(out var w, out var h); return Mathf.Min(w, h); }
             Check(mats.All(m => Src(m.GetTexture("_BaseMap")) == ExpectedSize(m.name)),
                 $"{id}: baked atlases {string.Join(", ", mats.Select(m => $"{m.name} {Src(m.GetTexture("_BaseMap"))}"))} (2048 for pieces larger than a person, 1024 for the rest)");
+            if (info.double_sided)
+                Check(mats.All(m => m.GetFloat("_Cull") == (float)CullMode.Off), $"{id}: material renders both faces (Cull Off), as model_info double_sided asks");
             var col = go.GetComponentsInChildren<MeshCollider>(true).FirstOrDefault();
             var glow = mats.Where(m => m.name.EndsWith("_Embers")).ToArray();
             if (glow.Length > 0)
@@ -196,11 +210,13 @@ namespace YunJing.Editor
                 {
                     Physics.SyncTransforms();   // several rays across the width: a door or window wall's collider is open in the middle
                     var c = col.bounds.center; var ex = col.bounds.extents.x; RaycastHit hit = default; Vector3 from = default; bool blocked = false;
-                    foreach (var k in new[] { 0f, -.8f, .8f, -.5f, .5f })
+                    foreach (var k in new[] { 0f, -.8f, .8f, -.5f, .5f, -.95f, .95f })
                     {
                         from = new Vector3(c.x + k * ex, Mathf.Min(c.y, .3f), 20);
                         if (Physics.Raycast(from, Vector3.back, out hit, 40) && hit.collider == col) { blocked = true; break; }
                     }
+                    if (id == "QN06_Wall_Front")   // a whole wall in one piece: its doorway has to stay open
+                        Check(!Physics.Raycast(new Vector3(0, 1f, 20), Vector3.back, out var h2, 40), $"{id}: the doorway is open (a ray through its middle at y = 1.00 m hits nothing)");
                     Check(blocked, $"{id}: a ray from behind (+Z) at x = {from.x:0.00}, y = {from.y:0.00} m stops on the collider at z = {(blocked ? hit.point.z : float.NaN):0.00}");
                 }
             }
@@ -224,7 +240,8 @@ namespace YunJing.Editor
             target = new RenderTexture(1280, 960, 24) { antiAliasing = 4 }; cam.targetTexture = target;
             cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = new Color(.62f, .72f, .86f);
             var front = Vector3.back; var side = Vector3.right; var tq = (front - side).normalized + Vector3.up * .45f;
-            foreach (var dir in Dirs)
+            var only = (Environment.GetEnvironmentVariable("QNC_SHOTS") ?? "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);   // e.g. QN05,QN06: pictures of these only (the checks always cover every piece)
+            foreach (var dir in Dirs.Where(x => only.Length == 0 || only.Any(o => Id(x).StartsWith(o))))
             {
                 var id = Id(dir); var go = Place(dir, Vector3.zero); var b = Box(Level(go, 0));
                 var ruler = Ruler(new Vector3(b.max.x + .5f, 0, b.min.z + .2f));

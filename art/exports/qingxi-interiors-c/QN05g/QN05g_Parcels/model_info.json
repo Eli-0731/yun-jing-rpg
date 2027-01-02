@@ -1,0 +1,96 @@
+{
+  "asset": "QN05g_Parcels",
+  "version": "v005",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "紙包（四包一疊）",
+  "note": "牛皮色舊紙包的貨，兩頭折成信封角，貼一條紅紙，麻繩十字捆四包。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "底部中心，z=0；正面 -Y",
+  "dimensions_m": [
+    0.2252,
+    0.174,
+    0.2962
+  ],
+  "bounds_min_m": [
+    -0.1131,
+    -0.0891,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.1121,
+    0.0849,
+    0.2962
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 5168,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 2584,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 775,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 5168,
+    "LOD1": 2584,
+    "LOD2": 775
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN05g_Parcels_Goods"
+  ],
+  "textures": [
+    "QN05g_Parcels_Goods_Albedo.png",
+    "QN05g_Parcels_Goods_MaskURP.png",
+    "QN05g_Parcels_Goods_Normal.png",
+    "QN05g_Parcels_Goods_ORM.png"
+  ],
+  "texture_size_px": {
+    "Goods": 1024
+  },
+  "texture_resolution_px": {
+    "QN05g_Parcels_Goods_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN05g_Parcels_Goods_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "QN05g_Parcels_Goods_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN05g_Parcels_Goods_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN05g_Parcels_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN05g_Parcels.glb",
+  "fbx": "QN05g_Parcels.fbx",
+  "blend": "QN05g_Parcels.blend",
+  "reference": "art/references/QN05g/goods-three-view-cand-2.png"
+}

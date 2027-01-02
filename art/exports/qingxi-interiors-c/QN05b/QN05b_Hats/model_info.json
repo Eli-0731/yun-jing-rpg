@@ -1,0 +1,97 @@
+{
+  "asset": "QN05b_Hats",
+  "version": "v005",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "一疊斗笠",
+  "note": "五頂竹斗笠套在一起掛著：六角孔的竹篾壓著乾竹葉，緣口用兩圈篾夾住綁緊，越下面歪得越多。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "最低點 z=0，左右置中；往上掛",
+  "dimensions_m": [
+    0.4974,
+    0.5002,
+    0.446
+  ],
+  "bounds_min_m": [
+    -0.2487,
+    -0.2501,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.2487,
+    0.2501,
+    0.446
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 10608,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 5304,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1590,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 10608,
+    "LOD1": 5304,
+    "LOD2": 1590
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN05b_Hats_Goods"
+  ],
+  "textures": [
+    "QN05b_Hats_Goods_Albedo.png",
+    "QN05b_Hats_Goods_MaskURP.png",
+    "QN05b_Hats_Goods_Normal.png",
+    "QN05b_Hats_Goods_ORM.png"
+  ],
+  "texture_size_px": {
+    "Goods": 1024
+  },
+  "texture_resolution_px": {
+    "QN05b_Hats_Goods_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN05b_Hats_Goods_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "QN05b_Hats_Goods_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN05b_Hats_Goods_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN05b_Hats.glb",
+  "fbx": "QN05b_Hats.fbx",
+  "blend": "QN05b_Hats.blend",
+  "reference": "art/references/QN05b/hanging-rope-sandals-hats-r5-cand-1.png",
+  "hang_m": 0.4466
+}

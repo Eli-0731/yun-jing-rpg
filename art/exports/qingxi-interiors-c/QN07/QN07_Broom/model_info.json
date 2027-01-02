@@ -1,0 +1,97 @@
+{
+  "asset": "QN07_Broom",
+  "version": "v005",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "竹掃帚",
+  "note": "竹竿柄、一把帶小枝的竹枝散成扇形，麻繩綁三道；往後斜靠，柄頂在原點後面（+Y）約 0.33 公尺，靠牆放。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "貼地的中心",
+  "dimensions_m": [
+    0.5984,
+    0.4375,
+    1.4836
+  ],
+  "bounds_min_m": [
+    -0.2808,
+    -0.1,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.3176,
+    0.3375,
+    1.4836
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 17046,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 8522,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 2682,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 17046,
+    "LOD1": 8522,
+    "LOD2": 2682
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN07_Broom_Main"
+  ],
+  "textures": [
+    "QN07_Broom_Main_Albedo.png",
+    "QN07_Broom_Main_MaskURP.png",
+    "QN07_Broom_Main_Normal.png",
+    "QN07_Broom_Main_ORM.png"
+  ],
+  "texture_size_px": {
+    "Main": 1024
+  },
+  "texture_resolution_px": {
+    "QN07_Broom_Main_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN07_Broom_Main_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "QN07_Broom_Main_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN07_Broom_Main_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN07_Broom_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN07_Broom.glb",
+  "fbx": "QN07_Broom.fbx",
+  "blend": "QN07_Broom.blend",
+  "reference": "art/references/QN07/clean-props-three-view-cand-1.png",
+  "origin_x_centre_m": 0.0184
+}

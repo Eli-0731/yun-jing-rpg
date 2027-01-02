@@ -1,0 +1,96 @@
+{
+  "asset": "QN05g_Cloth",
+  "version": "v005",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "一疊布料",
+  "note": "五塊摺好的粗布：灰褐、靛藍、土黃，一層層壓得不太齊。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "底部中心，z=0；正面 -Y",
+  "dimensions_m": [
+    0.3524,
+    0.2503,
+    0.1534
+  ],
+  "bounds_min_m": [
+    -0.1762,
+    -0.1249,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.1762,
+    0.1254,
+    0.1534
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 12580,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 6290,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1886,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 12580,
+    "LOD1": 6290,
+    "LOD2": 1886
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN05g_Cloth_Goods"
+  ],
+  "textures": [
+    "QN05g_Cloth_Goods_Albedo.png",
+    "QN05g_Cloth_Goods_MaskURP.png",
+    "QN05g_Cloth_Goods_Normal.png",
+    "QN05g_Cloth_Goods_ORM.png"
+  ],
+  "texture_size_px": {
+    "Goods": 1024
+  },
+  "texture_resolution_px": {
+    "QN05g_Cloth_Goods_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN05g_Cloth_Goods_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "QN05g_Cloth_Goods_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN05g_Cloth_Goods_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN05g_Cloth_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN05g_Cloth.glb",
+  "fbx": "QN05g_Cloth.fbx",
+  "blend": "QN05g_Cloth.blend",
+  "reference": "art/references/QN05a/shop-inside-r5-cand-2.png"
+}

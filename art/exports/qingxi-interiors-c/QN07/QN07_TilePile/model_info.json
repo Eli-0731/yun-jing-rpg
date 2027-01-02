@@ -1,0 +1,99 @@
+{
+  "asset": "QN07_TilePile",
+  "version": "v005",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "掃成一堆的碎瓦",
+  "note": "掃到左後角的碎瓦，靠著兩道牆堆成尖堆；一百多片瓦、碎片和土塊用物理模擬落定，堆腳是掃過來的土和枯葉。原點在堆的正下方，兩道牆在 −X 和 +Y 方向 0.4 公尺。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "貼地的中心",
+  "dimensions_m": [
+    1.4504,
+    1.3103,
+    0.3482
+  ],
+  "bounds_min_m": [
+    -0.6187,
+    -0.8703,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.8317,
+    0.44,
+    0.3482
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 7888,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 3944,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1181,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 7888,
+    "LOD1": 3944,
+    "LOD2": 1181
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN07_TilePile_Main"
+  ],
+  "textures": [
+    "QN07_TilePile_Main_Albedo.png",
+    "QN07_TilePile_Main_MaskURP.png",
+    "QN07_TilePile_Main_Normal.png",
+    "QN07_TilePile_Main_ORM.png"
+  ],
+  "texture_size_px": {
+    "Main": 2048
+  },
+  "texture_resolution_px": {
+    "QN07_TilePile_Main_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN07_TilePile_Main_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "QN07_TilePile_Main_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN07_TilePile_Main_ORM.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN07_TilePile_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN07_TilePile.glb",
+  "fbx": "QN07_TilePile.fbx",
+  "blend": "QN07_TilePile.blend",
+  "reference": "art/references/QN07/clean-props-three-view-cand-1.png",
+  "origin_x_centre_m": 0.1065,
+  "double_sided": true,
+  "mountOffsetZ": -0.026
+}

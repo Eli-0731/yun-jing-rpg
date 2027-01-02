@@ -1,0 +1,96 @@
+{
+  "asset": "QN05g_Sugar",
+  "version": "v005",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "紅糖片",
+  "note": "六片深褐色的片糖疊在舊紙上，邊角敲碎過。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "底部中心，z=0；正面 -Y",
+  "dimensions_m": [
+    0.271,
+    0.2016,
+    0.1095
+  ],
+  "bounds_min_m": [
+    -0.1355,
+    -0.1008,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.1355,
+    0.1008,
+    0.1095
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 10208,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 5104,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1529,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 10208,
+    "LOD1": 5104,
+    "LOD2": 1529
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN05g_Sugar_Goods"
+  ],
+  "textures": [
+    "QN05g_Sugar_Goods_Albedo.png",
+    "QN05g_Sugar_Goods_MaskURP.png",
+    "QN05g_Sugar_Goods_Normal.png",
+    "QN05g_Sugar_Goods_ORM.png"
+  ],
+  "texture_size_px": {
+    "Goods": 1024
+  },
+  "texture_resolution_px": {
+    "QN05g_Sugar_Goods_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN05g_Sugar_Goods_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "QN05g_Sugar_Goods_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN05g_Sugar_Goods_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN05g_Sugar_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN05g_Sugar.glb",
+  "fbx": "QN05g_Sugar.fbx",
+  "blend": "QN05g_Sugar.blend",
+  "reference": "art/references/QN05g/goods-three-view-cand-2.png"
+}

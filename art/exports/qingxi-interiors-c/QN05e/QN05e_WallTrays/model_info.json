@@ -1,0 +1,97 @@
+{
+  "asset": "QN05e_WallTrays",
+  "version": "v005",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "牆上的大篩子",
+  "note": "一大一小兩個竹篩子用繩子掛在木釘上，貼著牆、微微外傾。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "牆面 y=0、最低點 z=0；房間在 -Y 側",
+  "dimensions_m": [
+    1.1493,
+    0.1512,
+    0.9648
+  ],
+  "bounds_min_m": [
+    -0.557,
+    -0.1398,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.5923,
+    0.0114,
+    0.9648
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 9636,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 4818,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1444,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 9636,
+    "LOD1": 4818,
+    "LOD2": 1444
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN05e_WallTrays_Goods"
+  ],
+  "textures": [
+    "QN05e_WallTrays_Goods_Albedo.png",
+    "QN05e_WallTrays_Goods_MaskURP.png",
+    "QN05e_WallTrays_Goods_Normal.png",
+    "QN05e_WallTrays_Goods_ORM.png"
+  ],
+  "texture_size_px": {
+    "Goods": 1024
+  },
+  "texture_resolution_px": {
+    "QN05e_WallTrays_Goods_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN05e_WallTrays_Goods_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "QN05e_WallTrays_Goods_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN05e_WallTrays_Goods_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN05e_WallTrays_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN05e_WallTrays.glb",
+  "fbx": "QN05e_WallTrays.fbx",
+  "blend": "QN05e_WallTrays.blend",
+  "reference": "art/references/QN05a/shop-inside-r5-cand-2.png",
+  "origin_x_centre_m": 0.0176
+}

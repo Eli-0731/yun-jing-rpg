@@ -1,0 +1,120 @@
+{
+  "asset": "QN06_RoofBroken",
+  "version": "v005",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "塌了一角的屋頂（7 × 6 m）",
+  "note": "兩榀屋架、五根桁、每 24 公分一根椽，瓦一片片仰放在椽子之間；後面右角塌了：桁條折斷、斷口劈成長尖，瓦滑下來疊在兩道牆頭，斷椽垂在洞邊。從洞看得到天。QN06、QN07 共用。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "房間中心；往上抬 mountOffsetZ 就是房間裡的高度",
+  "dimensions_m": [
+    6.914,
+    6.8294,
+    2.9664
+  ],
+  "bounds_min_m": [
+    -3.42,
+    -3.4095,
+    0.0002
+  ],
+  "bounds_max_m": [
+    3.494,
+    3.4199,
+    2.9666
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 57264,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 2
+    },
+    "LOD1": {
+      "triangles": 28631,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 2
+    },
+    "LOD2": {
+      "triangles": 8587,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 2
+    }
+  },
+  "lod_totals": {
+    "LOD0": 57264,
+    "LOD1": 28631,
+    "LOD2": 8587
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN06_RoofBroken_Tiles",
+    "M_QN06_RoofBroken_Timber"
+  ],
+  "textures": [
+    "QN06_RoofBroken_Tiles_Albedo.png",
+    "QN06_RoofBroken_Tiles_MaskURP.png",
+    "QN06_RoofBroken_Tiles_Normal.png",
+    "QN06_RoofBroken_Tiles_ORM.png",
+    "QN06_RoofBroken_Timber_Albedo.png",
+    "QN06_RoofBroken_Timber_MaskURP.png",
+    "QN06_RoofBroken_Timber_Normal.png",
+    "QN06_RoofBroken_Timber_ORM.png"
+  ],
+  "texture_size_px": {
+    "Timber": 2048,
+    "Tiles": 2048
+  },
+  "texture_resolution_px": {
+    "QN06_RoofBroken_Tiles_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN06_RoofBroken_Tiles_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "QN06_RoofBroken_Tiles_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN06_RoofBroken_Tiles_ORM.png": [
+      2048,
+      2048
+    ],
+    "QN06_RoofBroken_Timber_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN06_RoofBroken_Timber_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "QN06_RoofBroken_Timber_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN06_RoofBroken_Timber_ORM.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN06_RoofBroken.glb",
+  "fbx": "QN06_RoofBroken.fbx",
+  "blend": "QN06_RoofBroken.blend",
+  "reference": "art/references/QN06/roofhole-r5-cand-2.png",
+  "origin_x_centre_m": 0.037,
+  "mountOffsetZ": 1.9743
+}

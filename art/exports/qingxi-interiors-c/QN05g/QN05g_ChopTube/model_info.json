@@ -1,0 +1,96 @@
+{
+  "asset": "QN05g_ChopTube",
+  "version": "v005",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "一筒竹筷",
+  "note": "竹節鋸成的筒子，插滿竹筷。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "底部中心，z=0；正面 -Y",
+  "dimensions_m": [
+    0.0984,
+    0.1003,
+    0.303
+  ],
+  "bounds_min_m": [
+    -0.0492,
+    -0.0511,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.0492,
+    0.0492,
+    0.303
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 3030,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 1514,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 454,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 3030,
+    "LOD1": 1514,
+    "LOD2": 454
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN05g_ChopTube_Goods"
+  ],
+  "textures": [
+    "QN05g_ChopTube_Goods_Albedo.png",
+    "QN05g_ChopTube_Goods_MaskURP.png",
+    "QN05g_ChopTube_Goods_Normal.png",
+    "QN05g_ChopTube_Goods_ORM.png"
+  ],
+  "texture_size_px": {
+    "Goods": 1024
+  },
+  "texture_resolution_px": {
+    "QN05g_ChopTube_Goods_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN05g_ChopTube_Goods_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "QN05g_ChopTube_Goods_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN05g_ChopTube_Goods_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN05g_ChopTube_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN05g_ChopTube.glb",
+  "fbx": "QN05g_ChopTube.fbx",
+  "blend": "QN05g_ChopTube.blend",
+  "reference": "art/references/QN05g/goods-three-view-cand-2.png"
+}

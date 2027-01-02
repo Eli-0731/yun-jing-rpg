@@ -1,7 +1,8 @@
 #!/bin/sh
-# Unity check of C's 12/07 QN pieces (pharmacy, tea house, pottery shop) without changing apps/game: copies QNVerify.cs into the project for one batch run, then
+# Unity check of C's 12/07 QN pieces (pharmacy, tea house, pottery shop, grocery, empty house) without changing apps/game: copies QNVerify.cs into the project for one batch run, then
 # removes it, the temporary model copies and the URP settings the run switches on.
 #   UNITY=<Unity.exe 6000.3.28f1> sh art/source/qingxi-interiors-c/unity/run_unity_check.sh   (from the repo root)
+# QNC_SHOTS=QN05,QN06,QN07 (optional): pictures of these pieces only; every piece is checked either way.
 # Results: art/previews/qingxi-interiors-c/unity/report.txt and renders; log in artifacts/unity-qnc.log.
 set -e
 U="${UNITY:?set UNITY to Unity.exe (6000.3.28f1, the version main uses since #92)}";HERE=art/source/qingxi-interiors-c/unity

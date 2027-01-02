@@ -1,0 +1,140 @@
+{
+  "asset": "QN07_FloorSwept",
+  "version": "v005",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "掃過的泥地",
+  "note": "整片地面左右兩張：竹掃帚一帚一帚掃出來的弧線，從門口往左後角的瓦堆掃，後一帚蓋掉前一帚，收帚的地方留一小道土；牆腳還有沒掃到的碎屑。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "房間中心，貼地",
+  "dimensions_m": [
+    6.5,
+    5.5,
+    0.038
+  ],
+  "bounds_min_m": [
+    -3.25,
+    -2.75,
+    0.0
+  ],
+  "bounds_max_m": [
+    3.25,
+    2.75,
+    0.038
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 8284,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 3
+    },
+    "LOD1": {
+      "triangles": 4140,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 3
+    },
+    "LOD2": {
+      "triangles": 1240,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 3
+    }
+  },
+  "lod_totals": {
+    "LOD0": 8284,
+    "LOD1": 4140,
+    "LOD2": 1240
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN07_FloorSwept_Crumbs",
+    "M_QN07_FloorSwept_GroundL",
+    "M_QN07_FloorSwept_GroundR"
+  ],
+  "textures": [
+    "QN07_FloorSwept_Crumbs_Albedo.png",
+    "QN07_FloorSwept_Crumbs_MaskURP.png",
+    "QN07_FloorSwept_Crumbs_Normal.png",
+    "QN07_FloorSwept_Crumbs_ORM.png",
+    "QN07_FloorSwept_GroundL_Albedo.png",
+    "QN07_FloorSwept_GroundL_MaskURP.png",
+    "QN07_FloorSwept_GroundL_Normal.png",
+    "QN07_FloorSwept_GroundL_ORM.png",
+    "QN07_FloorSwept_GroundR_Albedo.png",
+    "QN07_FloorSwept_GroundR_MaskURP.png",
+    "QN07_FloorSwept_GroundR_Normal.png",
+    "QN07_FloorSwept_GroundR_ORM.png"
+  ],
+  "texture_size_px": {
+    "GroundL": 2048,
+    "GroundR": 2048,
+    "Crumbs": 512
+  },
+  "texture_resolution_px": {
+    "QN07_FloorSwept_Crumbs_Albedo.png": [
+      512,
+      512
+    ],
+    "QN07_FloorSwept_Crumbs_MaskURP.png": [
+      512,
+      512
+    ],
+    "QN07_FloorSwept_Crumbs_Normal.png": [
+      512,
+      512
+    ],
+    "QN07_FloorSwept_Crumbs_ORM.png": [
+      512,
+      512
+    ],
+    "QN07_FloorSwept_GroundL_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN07_FloorSwept_GroundL_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "QN07_FloorSwept_GroundL_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN07_FloorSwept_GroundL_ORM.png": [
+      2048,
+      2048
+    ],
+    "QN07_FloorSwept_GroundR_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN07_FloorSwept_GroundR_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "QN07_FloorSwept_GroundR_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN07_FloorSwept_GroundR_ORM.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN07_FloorSwept.glb",
+  "fbx": "QN07_FloorSwept.fbx",
+  "blend": "QN07_FloorSwept.blend",
+  "reference": "art/references/QN07/swept-floor-views-cand-3.png"
+}

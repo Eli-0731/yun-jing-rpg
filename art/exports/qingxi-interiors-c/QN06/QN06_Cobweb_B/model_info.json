@@ -1,0 +1,98 @@
+{
+  "asset": "QN06_Cobweb_B",
+  "version": "v005",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "樑下的蜘蛛網",
+  "note": "沾滿灰的舊網：一條條垂下的絲、中間的短絲和吊著的灰串，是細線做的，不是貼片。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "最低的一條絲；info 的 hang_m 是最高的掛點",
+  "dimensions_m": [
+    1.0354,
+    0.8715,
+    0.7101
+  ],
+  "bounds_min_m": [
+    -0.0099,
+    -0.6215,
+    0.0
+  ],
+  "bounds_max_m": [
+    1.0255,
+    0.25,
+    0.7101
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 2616,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 1372,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 376,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 2616,
+    "LOD1": 1372,
+    "LOD2": 376
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN06_Cobweb_B_Main"
+  ],
+  "textures": [
+    "QN06_Cobweb_B_Main_Albedo.png",
+    "QN06_Cobweb_B_Main_MaskURP.png",
+    "QN06_Cobweb_B_Main_Normal.png",
+    "QN06_Cobweb_B_Main_ORM.png"
+  ],
+  "texture_size_px": {
+    "Main": 512
+  },
+  "texture_resolution_px": {
+    "QN06_Cobweb_B_Main_Albedo.png": [
+      512,
+      512
+    ],
+    "QN06_Cobweb_B_Main_MaskURP.png": [
+      512,
+      512
+    ],
+    "QN06_Cobweb_B_Main_Normal.png": [
+      512,
+      512
+    ],
+    "QN06_Cobweb_B_Main_ORM.png": [
+      512,
+      512
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN06_Cobweb_B.glb",
+  "fbx": "QN06_Cobweb_B.fbx",
+  "blend": "QN06_Cobweb_B.blend",
+  "reference": "art/references/QN06/ruin-r5-cand-2.png",
+  "origin_x_centre_m": 0.5078,
+  "hang_m": 0.7101
+}

@@ -1,0 +1,96 @@
+{
+  "asset": "QN05g_Paper",
+  "version": "v005",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "一疊手抄紙",
+  "note": "發黃的手抄紙，毛邊參差、翹角，麻繩十字捆著打活結。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "底部中心，z=0；正面 -Y",
+  "dimensions_m": [
+    0.366,
+    0.2674,
+    0.0994
+  ],
+  "bounds_min_m": [
+    -0.183,
+    -0.1342,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.183,
+    0.1332,
+    0.0994
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 5680,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 2839,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 849,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 5680,
+    "LOD1": 2839,
+    "LOD2": 849
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN05g_Paper_Goods"
+  ],
+  "textures": [
+    "QN05g_Paper_Goods_Albedo.png",
+    "QN05g_Paper_Goods_MaskURP.png",
+    "QN05g_Paper_Goods_Normal.png",
+    "QN05g_Paper_Goods_ORM.png"
+  ],
+  "texture_size_px": {
+    "Goods": 1024
+  },
+  "texture_resolution_px": {
+    "QN05g_Paper_Goods_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN05g_Paper_Goods_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "QN05g_Paper_Goods_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN05g_Paper_Goods_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN05g_Paper_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN05g_Paper.glb",
+  "fbx": "QN05g_Paper.fbx",
+  "blend": "QN05g_Paper.blend",
+  "reference": "art/references/QN05g/goods-three-view-cand-2.png"
+}

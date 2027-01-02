@@ -1,0 +1,96 @@
+{
+  "asset": "QN05g_RopeCoil",
+  "version": "v005",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "兩捲麻繩",
+  "note": "粗細兩捲麻繩平放，用繩頭紮了兩道。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "底部中心，z=0；正面 -Y",
+  "dimensions_m": [
+    0.2944,
+    0.1895,
+    0.0906
+  ],
+  "bounds_min_m": [
+    -0.1472,
+    -0.0928,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.1472,
+    0.0967,
+    0.0906
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 15568,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 7784,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 2334,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 15568,
+    "LOD1": 7784,
+    "LOD2": 2334
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN05g_RopeCoil_Goods"
+  ],
+  "textures": [
+    "QN05g_RopeCoil_Goods_Albedo.png",
+    "QN05g_RopeCoil_Goods_MaskURP.png",
+    "QN05g_RopeCoil_Goods_Normal.png",
+    "QN05g_RopeCoil_Goods_ORM.png"
+  ],
+  "texture_size_px": {
+    "Goods": 1024
+  },
+  "texture_resolution_px": {
+    "QN05g_RopeCoil_Goods_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN05g_RopeCoil_Goods_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "QN05g_RopeCoil_Goods_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN05g_RopeCoil_Goods_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN05g_RopeCoil_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN05g_RopeCoil.glb",
+  "fbx": "QN05g_RopeCoil.fbx",
+  "blend": "QN05g_RopeCoil.blend",
+  "reference": "art/references/QN05a/shop-inside-r5-cand-2.png"
+}

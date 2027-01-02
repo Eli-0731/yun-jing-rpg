@@ -1,0 +1,97 @@
+{
+  "asset": "QN05b_HangPole",
+  "version": "v005",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "掛貨的竹竿",
+  "note": "一根長竹竿，兩頭用粗麻繩吊在樑下，被貨壓得微彎。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "最低點 z=0，左右置中；往上掛",
+  "dimensions_m": [
+    2.55,
+    0.0828,
+    0.7471
+  ],
+  "bounds_min_m": [
+    -1.275,
+    -0.0413,
+    0.0
+  ],
+  "bounds_max_m": [
+    1.275,
+    0.0415,
+    0.7471
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 3292,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 1645,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 492,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 3292,
+    "LOD1": 1645,
+    "LOD2": 492
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN05b_HangPole_Goods"
+  ],
+  "textures": [
+    "QN05b_HangPole_Goods_Albedo.png",
+    "QN05b_HangPole_Goods_MaskURP.png",
+    "QN05b_HangPole_Goods_Normal.png",
+    "QN05b_HangPole_Goods_ORM.png"
+  ],
+  "texture_size_px": {
+    "Goods": 1024
+  },
+  "texture_resolution_px": {
+    "QN05b_HangPole_Goods_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN05b_HangPole_Goods_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "QN05b_HangPole_Goods_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN05b_HangPole_Goods_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN05b_HangPole.glb",
+  "fbx": "QN05b_HangPole.fbx",
+  "blend": "QN05b_HangPole.blend",
+  "reference": "art/references/QN05a/shop-inside-r5-cand-2.png",
+  "hang_m": 0.127
+}

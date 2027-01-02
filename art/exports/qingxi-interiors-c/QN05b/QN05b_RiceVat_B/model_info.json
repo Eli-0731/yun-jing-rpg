@@ -1,0 +1,119 @@
+{
+  "asset": "QN05b_RiceVat_B",
+  "version": "v005",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "小米桶（有蓋）",
+  "note": "十九片桶板、兩道竹篾箍；五片板拼的圓蓋拉開一半，看得到裡面的米。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "底部中心，z=0 在地面；正面 -Y",
+  "dimensions_m": [
+    0.6558,
+    0.6342,
+    0.6518
+  ],
+  "bounds_min_m": [
+    -0.3883,
+    -0.2674,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.2675,
+    0.3668,
+    0.6518
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 15962,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 2
+    },
+    "LOD1": {
+      "triangles": 6678,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 2
+    },
+    "LOD2": {
+      "triangles": 1939,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 2
+    }
+  },
+  "lod_totals": {
+    "LOD0": 15962,
+    "LOD1": 6678,
+    "LOD2": 1939
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN05b_RiceVat_B_Grain",
+    "M_QN05b_RiceVat_B_Wood"
+  ],
+  "textures": [
+    "QN05b_RiceVat_B_Grain_Albedo.png",
+    "QN05b_RiceVat_B_Grain_MaskURP.png",
+    "QN05b_RiceVat_B_Grain_Normal.png",
+    "QN05b_RiceVat_B_Grain_ORM.png",
+    "QN05b_RiceVat_B_Wood_Albedo.png",
+    "QN05b_RiceVat_B_Wood_MaskURP.png",
+    "QN05b_RiceVat_B_Wood_Normal.png",
+    "QN05b_RiceVat_B_Wood_ORM.png"
+  ],
+  "texture_size_px": {
+    "Wood": 2048,
+    "Grain": 1024
+  },
+  "texture_resolution_px": {
+    "QN05b_RiceVat_B_Grain_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN05b_RiceVat_B_Grain_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "QN05b_RiceVat_B_Grain_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN05b_RiceVat_B_Grain_ORM.png": [
+      1024,
+      1024
+    ],
+    "QN05b_RiceVat_B_Wood_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QN05b_RiceVat_B_Wood_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "QN05b_RiceVat_B_Wood_Normal.png": [
+      2048,
+      2048
+    ],
+    "QN05b_RiceVat_B_Wood_ORM.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QN05b_RiceVat_B_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN05b_RiceVat_B.glb",
+  "fbx": "QN05b_RiceVat_B.fbx",
+  "blend": "QN05b_RiceVat_B.blend",
+  "reference": "art/references/QN05b/ricetubs-r5-cand-2.png",
+  "origin_x_centre_m": -0.0604
+}

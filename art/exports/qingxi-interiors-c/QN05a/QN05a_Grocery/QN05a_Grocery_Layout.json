@@ -1,0 +1,1793 @@
+{
+  "asset": "QN05a_Grocery",
+  "units": "metres, Blender Z up; rotation is about Z in degrees, counter-clockwise seen from above",
+  "pieces": [
+    {
+      "asset": "QN05a_Floor",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05a/QN05a_Floor/QN05a_Floor.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05a/QN05a_Floor/QN05a_Floor.glb"
+      },
+      "location_m": [
+        0,
+        0,
+        -0.0599
+      ],
+      "rotation_z_deg": 0
+    },
+    {
+      "asset": "QN05a_Wall_Back",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05a/QN05a_Wall_Back/QN05a_Wall_Back.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05a/QN05a_Wall_Back/QN05a_Wall_Back.glb"
+      },
+      "location_m": [
+        0,
+        2.825,
+        0
+      ],
+      "rotation_z_deg": 0
+    },
+    {
+      "asset": "QN05a_Wall_Right",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05a/QN05a_Wall_Right/QN05a_Wall_Right.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05a/QN05a_Wall_Right/QN05a_Wall_Right.glb"
+      },
+      "location_m": [
+        4.325,
+        0,
+        0
+      ],
+      "rotation_z_deg": -90
+    },
+    {
+      "asset": "QN05a_Wall_Left",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05a/QN05a_Wall_Left/QN05a_Wall_Left.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05a/QN05a_Wall_Left/QN05a_Wall_Left.glb"
+      },
+      "location_m": [
+        -4.325,
+        0,
+        0
+      ],
+      "rotation_z_deg": 90
+    },
+    {
+      "asset": "QN05a_Wall_FrontL",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05a/QN05a_Wall_FrontL/QN05a_Wall_FrontL.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05a/QN05a_Wall_FrontL/QN05a_Wall_FrontL.glb"
+      },
+      "location_m": [
+        -3.075,
+        -2.825,
+        0
+      ],
+      "rotation_z_deg": 180
+    },
+    {
+      "asset": "QN05a_Wall_FrontR",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05a/QN05a_Wall_FrontR/QN05a_Wall_FrontR.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05a/QN05a_Wall_FrontR/QN05a_Wall_FrontR.glb"
+      },
+      "location_m": [
+        3.075,
+        -2.825,
+        0
+      ],
+      "rotation_z_deg": 180
+    },
+    {
+      "asset": "QN05a_Frontage",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05a/QN05a_Frontage/QN05a_Frontage.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05a/QN05a_Frontage/QN05a_Frontage.glb"
+      },
+      "location_m": [
+        0,
+        -2.825,
+        0
+      ],
+      "rotation_z_deg": 0
+    },
+    {
+      "asset": "QN05a_Roof",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05a/QN05a_Roof/QN05a_Roof.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05a/QN05a_Roof/QN05a_Roof.glb"
+      },
+      "location_m": [
+        0,
+        0,
+        3.1937
+      ],
+      "rotation_z_deg": 0
+    },
+    {
+      "asset": "QN01_Window_A",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN01/QN01_Window_A/QN01_Window_A.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN01/QN01_Window_A/QN01_Window_A.glb"
+      },
+      "location_m": [
+        -3.0,
+        -2.825,
+        1.0
+      ],
+      "rotation_z_deg": 0
+    },
+    {
+      "asset": "QN01_Window_A",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN01/QN01_Window_A/QN01_Window_A.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN01/QN01_Window_A/QN01_Window_A.glb"
+      },
+      "location_m": [
+        3.0,
+        -2.825,
+        1.0
+      ],
+      "rotation_z_deg": 0
+    },
+    {
+      "asset": "QN01_Window_B",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN01/QN01_Window_B/QN01_Window_B.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN01/QN01_Window_B/QN01_Window_B.glb"
+      },
+      "location_m": [
+        0.0,
+        2.825,
+        1.0
+      ],
+      "rotation_z_deg": 180
+    },
+    {
+      "asset": "QN05b_Shelf_A",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05b/QN05b_Shelf_A/QN05b_Shelf_A.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05b/QN05b_Shelf_A/QN05b_Shelf_A.glb"
+      },
+      "location_m": [
+        -3.2,
+        2.36,
+        0
+      ],
+      "rotation_z_deg": 0
+    },
+    {
+      "asset": "QN05b_Shelf_A",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05b/QN05b_Shelf_A/QN05b_Shelf_A.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05b/QN05b_Shelf_A/QN05b_Shelf_A.glb"
+      },
+      "location_m": [
+        -1.7,
+        2.38,
+        0
+      ],
+      "rotation_z_deg": 0
+    },
+    {
+      "asset": "QN05b_Shelf_B",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05b/QN05b_Shelf_B/QN05b_Shelf_B.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05b/QN05b_Shelf_B/QN05b_Shelf_B.glb"
+      },
+      "location_m": [
+        1.68,
+        2.36,
+        0
+      ],
+      "rotation_z_deg": 0
+    },
+    {
+      "asset": "QN05b_RiceVat_A",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05b/QN05b_RiceVat_A/QN05b_RiceVat_A.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05b/QN05b_RiceVat_A/QN05b_RiceVat_A.glb"
+      },
+      "location_m": [
+        -0.46,
+        2.22,
+        0
+      ],
+      "rotation_z_deg": 15
+    },
+    {
+      "asset": "QN05b_RiceVat_B",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05b/QN05b_RiceVat_B/QN05b_RiceVat_B.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05b/QN05b_RiceVat_B/QN05b_RiceVat_B.glb"
+      },
+      "location_m": [
+        0.4,
+        2.28,
+        0
+      ],
+      "rotation_z_deg": 0
+    },
+    {
+      "asset": "QN05f_GrainBin",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05f/QN05f_GrainBin/QN05f_GrainBin.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05f/QN05f_GrainBin/QN05f_GrainBin.glb"
+      },
+      "location_m": [
+        3.72,
+        0.62,
+        0
+      ],
+      "rotation_z_deg": -90
+    },
+    {
+      "asset": "QN05d_Sacks",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05d/QN05d_Sacks/QN05d_Sacks.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05d/QN05d_Sacks/QN05d_Sacks.glb"
+      },
+      "location_m": [
+        3.02,
+        0.98,
+        0
+      ],
+      "rotation_z_deg": -94
+    },
+    {
+      "asset": "QN05d_Sacks_B",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05d/QN05d_Sacks_B/QN05d_Sacks_B.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05d/QN05d_Sacks_B/QN05d_Sacks_B.glb"
+      },
+      "location_m": [
+        3.04,
+        0.08,
+        0
+      ],
+      "rotation_z_deg": -86
+    },
+    {
+      "asset": "QN05d_SacksTied",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05d/QN05d_SacksTied/QN05d_SacksTied.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05d/QN05d_SacksTied/QN05d_SacksTied.glb"
+      },
+      "location_m": [
+        3.5,
+        -1.35,
+        0
+      ],
+      "rotation_z_deg": -90
+    },
+    {
+      "asset": "QN05e_MatRolls",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05e/QN05e_MatRolls/QN05e_MatRolls.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05e/QN05e_MatRolls/QN05e_MatRolls.glb"
+      },
+      "location_m": [
+        2.72,
+        2.64,
+        0
+      ],
+      "rotation_z_deg": 0
+    },
+    {
+      "asset": "QN05b_WineJar",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05b/QN05b_WineJar/QN05b_WineJar.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05b/QN05b_WineJar/QN05b_WineJar.glb"
+      },
+      "location_m": [
+        3.34,
+        2.26,
+        0
+      ],
+      "rotation_z_deg": 150
+    },
+    {
+      "asset": "QN05b_WineJar",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05b/QN05b_WineJar/QN05b_WineJar.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05b/QN05b_WineJar/QN05b_WineJar.glb"
+      },
+      "location_m": [
+        3.84,
+        1.86,
+        0
+      ],
+      "rotation_z_deg": 40
+    },
+    {
+      "asset": "QN05e_MatRolls",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05e/QN05e_MatRolls/QN05e_MatRolls.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05e/QN05e_MatRolls/QN05e_MatRolls.glb"
+      },
+      "location_m": [
+        -4.145,
+        1.62,
+        0
+      ],
+      "rotation_z_deg": 90
+    },
+    {
+      "asset": "QN05e_Brooms",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05e/QN05e_Brooms/QN05e_Brooms.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05e/QN05e_Brooms/QN05e_Brooms.glb"
+      },
+      "location_m": [
+        -4.145,
+        0.92,
+        0
+      ],
+      "rotation_z_deg": 90
+    },
+    {
+      "asset": "QN05e_BackBasket",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05e/QN05e_BackBasket/QN05e_BackBasket.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05e/QN05e_BackBasket/QN05e_BackBasket.glb"
+      },
+      "location_m": [
+        -3.86,
+        0.2,
+        0
+      ],
+      "rotation_z_deg": 100
+    },
+    {
+      "asset": "QN05e_TrayStack",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05e/QN05e_TrayStack/QN05e_TrayStack.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05e/QN05e_TrayStack/QN05e_TrayStack.glb"
+      },
+      "location_m": [
+        -3.74,
+        -0.42,
+        0
+      ],
+      "rotation_z_deg": 30
+    },
+    {
+      "asset": "QN05e_WallTrays",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05e/QN05e_WallTrays/QN05e_WallTrays.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05e/QN05e_WallTrays/QN05e_WallTrays.glb"
+      },
+      "location_m": [
+        -4.112,
+        0.22,
+        1.3
+      ],
+      "rotation_z_deg": 90
+    },
+    {
+      "asset": "QN05b_WineJar",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05b/QN05b_WineJar/QN05b_WineJar.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05b/QN05b_WineJar/QN05b_WineJar.glb"
+      },
+      "location_m": [
+        -3.7,
+        -1.02,
+        0
+      ],
+      "rotation_z_deg": -60
+    },
+    {
+      "asset": "QN05b_OilPot",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05b/QN05b_OilPot/QN05b_OilPot.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05b/QN05b_OilPot/QN05b_OilPot.glb"
+      },
+      "location_m": [
+        -3.86,
+        -1.58,
+        0
+      ],
+      "rotation_z_deg": 60
+    },
+    {
+      "asset": "QN05b_SaltJar",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05b/QN05b_SaltJar/QN05b_SaltJar.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05b/QN05b_SaltJar/QN05b_SaltJar.glb"
+      },
+      "location_m": [
+        -3.42,
+        -1.62,
+        0
+      ],
+      "rotation_z_deg": 200
+    },
+    {
+      "asset": "QN05e_TallBasket",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05e/QN05e_TallBasket/QN05e_TallBasket.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05e/QN05e_TallBasket/QN05e_TallBasket.glb"
+      },
+      "location_m": [
+        -2.25,
+        -2.28,
+        0
+      ],
+      "rotation_z_deg": 20
+    },
+    {
+      "asset": "QN05h_Trestle",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05h/QN05h_Trestle/QN05h_Trestle.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05h/QN05h_Trestle/QN05h_Trestle.glb"
+      },
+      "location_m": [
+        1.02,
+        -0.42,
+        0
+      ],
+      "rotation_z_deg": 0
+    },
+    {
+      "asset": "QN05g_Tray_Mushrooms",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Tray_Mushrooms/QN05g_Tray_Mushrooms.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Tray_Mushrooms/QN05g_Tray_Mushrooms.glb"
+      },
+      "location_m": [
+        0.64,
+        -0.55,
+        0.616
+      ],
+      "rotation_z_deg": 10,
+      "rests_on": "QN05h_Trestle",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Tray_Peanuts",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Tray_Peanuts/QN05g_Tray_Peanuts.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Tray_Peanuts/QN05g_Tray_Peanuts.glb"
+      },
+      "location_m": [
+        0.89,
+        -0.27,
+        0.6152
+      ],
+      "rotation_z_deg": 70,
+      "rests_on": "QN05h_Trestle",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Tray_Dates",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Tray_Dates/QN05g_Tray_Dates.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Tray_Dates/QN05g_Tray_Dates.glb"
+      },
+      "location_m": [
+        1.14,
+        -0.56,
+        0.6173
+      ],
+      "rotation_z_deg": 200,
+      "rests_on": "QN05h_Trestle",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Tray_Garlic",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Tray_Garlic/QN05g_Tray_Garlic.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Tray_Garlic/QN05g_Tray_Garlic.glb"
+      },
+      "location_m": [
+        1.44,
+        -0.31,
+        0.6162
+      ],
+      "rotation_z_deg": 120,
+      "rests_on": "QN05h_Trestle",
+      "dropped": true
+    },
+    {
+      "asset": "QN05e_TallBasket",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05e/QN05e_TallBasket/QN05e_TallBasket.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05e/QN05e_TallBasket/QN05e_TallBasket.glb"
+      },
+      "location_m": [
+        0.86,
+        -0.4,
+        0
+      ],
+      "rotation_z_deg": 75
+    },
+    {
+      "asset": "QN05g_Parcels_B",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Parcels_B/QN05g_Parcels_B.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Parcels_B/QN05g_Parcels_B.glb"
+      },
+      "location_m": [
+        -3.512,
+        2.348,
+        0.1555
+      ],
+      "rotation_z_deg": 2,
+      "rests_on": "QN05b_Shelf_A",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Jug_C",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Jug_C/QN05g_Jug_C.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Jug_C/QN05g_Jug_C.glb"
+      },
+      "location_m": [
+        -3.1745,
+        2.3515,
+        0.1512
+      ],
+      "rotation_z_deg": 0,
+      "rests_on": "QN05b_Shelf_A",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Boxes",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Boxes/QN05g_Boxes.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Boxes/QN05g_Boxes.glb"
+      },
+      "location_m": [
+        -2.8625,
+        2.3488,
+        0.1578
+      ],
+      "rotation_z_deg": -2,
+      "rests_on": "QN05b_Shelf_A",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Tray_Mushrooms",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Tray_Mushrooms/QN05g_Tray_Mushrooms.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Tray_Mushrooms/QN05g_Tray_Mushrooms.glb"
+      },
+      "location_m": [
+        -3.5889,
+        2.312,
+        0.4918
+      ],
+      "rotation_z_deg": 0,
+      "rests_on": "QN05b_Shelf_A",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Tray_Peanuts",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Tray_Peanuts/QN05g_Tray_Peanuts.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Tray_Peanuts/QN05g_Tray_Peanuts.glb"
+      },
+      "location_m": [
+        -3.1846,
+        2.312,
+        0.4862
+      ],
+      "rotation_z_deg": 90,
+      "rests_on": "QN05b_Shelf_A",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Tray_Chillies",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Tray_Chillies/QN05g_Tray_Chillies.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Tray_Chillies/QN05g_Tray_Chillies.glb"
+      },
+      "location_m": [
+        -2.7957,
+        2.312,
+        0.492
+      ],
+      "rotation_z_deg": 20,
+      "rests_on": "QN05b_Shelf_A",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Cloth",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Cloth/QN05g_Cloth.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Cloth/QN05g_Cloth.glb"
+      },
+      "location_m": [
+        -3.5755,
+        2.3588,
+        0.8163
+      ],
+      "rotation_z_deg": 2,
+      "rests_on": "QN05b_Shelf_A",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Paper",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Paper/QN05g_Paper.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Paper/QN05g_Paper.glb"
+      },
+      "location_m": [
+        -3.1731,
+        2.3612,
+        0.8079
+      ],
+      "rotation_z_deg": -3,
+      "rests_on": "QN05b_Shelf_A",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_RopeCoil",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_RopeCoil/QN05g_RopeCoil.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_RopeCoil/QN05g_RopeCoil.glb"
+      },
+      "location_m": [
+        -2.7976,
+        2.3553,
+        0.8114
+      ],
+      "rotation_z_deg": 4,
+      "rests_on": "QN05b_Shelf_A",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Jug_A",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Jug_A/QN05g_Jug_A.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Jug_A/QN05g_Jug_A.glb"
+      },
+      "location_m": [
+        -3.6739,
+        2.3495,
+        1.1376
+      ],
+      "rotation_z_deg": 0,
+      "rests_on": "QN05b_Shelf_A",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Jug_A",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Jug_A/QN05g_Jug_A.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Jug_A/QN05g_Jug_A.glb"
+      },
+      "location_m": [
+        -3.4776,
+        2.3607,
+        1.1348
+      ],
+      "rotation_z_deg": 70,
+      "rests_on": "QN05b_Shelf_A",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Jug_B",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Jug_B/QN05g_Jug_B.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Jug_B/QN05g_Jug_B.glb"
+      },
+      "location_m": [
+        -3.2663,
+        2.3539,
+        1.1333
+      ],
+      "rotation_z_deg": 20,
+      "rests_on": "QN05b_Shelf_A",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Sugar",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Sugar/QN05g_Sugar.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Sugar/QN05g_Sugar.glb"
+      },
+      "location_m": [
+        -3.0037,
+        2.3616,
+        1.1341
+      ],
+      "rotation_z_deg": 3,
+      "rests_on": "QN05b_Shelf_A",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Jug_B",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Jug_B/QN05g_Jug_B.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Jug_B/QN05g_Jug_B.glb"
+      },
+      "location_m": [
+        -2.7411,
+        2.349,
+        1.1375
+      ],
+      "rotation_z_deg": 200,
+      "rests_on": "QN05b_Shelf_A",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Parcels",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Parcels/QN05g_Parcels.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Parcels/QN05g_Parcels.glb"
+      },
+      "location_m": [
+        -3.6391,
+        2.3547,
+        1.4507
+      ],
+      "rotation_z_deg": 5,
+      "rests_on": "QN05b_Shelf_A",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Boxes",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Boxes/QN05g_Boxes.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Boxes/QN05g_Boxes.glb"
+      },
+      "location_m": [
+        -3.2622,
+        2.3483,
+        1.4485
+      ],
+      "rotation_z_deg": 3,
+      "rests_on": "QN05b_Shelf_A",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_ChopTube",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_ChopTube/QN05g_ChopTube.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_ChopTube/QN05g_ChopTube.glb"
+      },
+      "location_m": [
+        -2.9546,
+        2.3553,
+        1.4481
+      ],
+      "rotation_z_deg": 0,
+      "rests_on": "QN05b_Shelf_A",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Parcels",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Parcels/QN05g_Parcels.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Parcels/QN05g_Parcels.glb"
+      },
+      "location_m": [
+        -2.7595,
+        2.3491,
+        1.4505
+      ],
+      "rotation_z_deg": -4,
+      "rests_on": "QN05b_Shelf_A",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Boxes",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Boxes/QN05g_Boxes.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Boxes/QN05g_Boxes.glb"
+      },
+      "location_m": [
+        -2.0364,
+        2.3751,
+        0.1568
+      ],
+      "rotation_z_deg": 2,
+      "rests_on": "QN05b_Shelf_A",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Cloth",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Cloth/QN05g_Cloth.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Cloth/QN05g_Cloth.glb"
+      },
+      "location_m": [
+        -1.6142,
+        2.3729,
+        0.1535
+      ],
+      "rotation_z_deg": -2,
+      "rests_on": "QN05b_Shelf_A",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Sugar",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Sugar/QN05g_Sugar.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Sugar/QN05g_Sugar.glb"
+      },
+      "location_m": [
+        -1.2778,
+        2.3752,
+        0.1575
+      ],
+      "rotation_z_deg": 5,
+      "rests_on": "QN05b_Shelf_A",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Tray_Dates",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Tray_Dates/QN05g_Tray_Dates.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Tray_Dates/QN05g_Tray_Dates.glb"
+      },
+      "location_m": [
+        -2.1027,
+        2.332,
+        0.4917
+      ],
+      "rotation_z_deg": 40,
+      "rests_on": "QN05b_Shelf_A",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Paper",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Paper/QN05g_Paper.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Paper/QN05g_Paper.glb"
+      },
+      "location_m": [
+        -1.7056,
+        2.3748,
+        0.4852
+      ],
+      "rotation_z_deg": 2,
+      "rests_on": "QN05b_Shelf_A",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Tray_Garlic",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Tray_Garlic/QN05g_Tray_Garlic.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Tray_Garlic/QN05g_Tray_Garlic.glb"
+      },
+      "location_m": [
+        -1.3029,
+        2.332,
+        0.4922
+      ],
+      "rotation_z_deg": 0,
+      "rests_on": "QN05b_Shelf_A",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Jug_C",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Jug_C/QN05g_Jug_C.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Jug_C/QN05g_Jug_C.glb"
+      },
+      "location_m": [
+        -2.1867,
+        2.371,
+        0.8165
+      ],
+      "rotation_z_deg": 90,
+      "rests_on": "QN05b_Shelf_A",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Jug_A",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Jug_A/QN05g_Jug_A.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Jug_A/QN05g_Jug_A.glb"
+      },
+      "location_m": [
+        -1.9994,
+        2.3769,
+        0.8119
+      ],
+      "rotation_z_deg": 30,
+      "rests_on": "QN05b_Shelf_A",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Jug_B",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Jug_B/QN05g_Jug_B.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Jug_B/QN05g_Jug_B.glb"
+      },
+      "location_m": [
+        -1.7805,
+        2.3801,
+        0.8092
+      ],
+      "rotation_z_deg": 300,
+      "rests_on": "QN05b_Shelf_A",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Parcels_B",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Parcels_B/QN05g_Parcels_B.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Parcels_B/QN05g_Parcels_B.glb"
+      },
+      "location_m": [
+        -1.3958,
+        2.3732,
+        0.8153
+      ],
+      "rotation_z_deg": -2,
+      "rests_on": "QN05b_Shelf_A",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Parcels_B",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Parcels_B/QN05g_Parcels_B.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Parcels_B/QN05g_Parcels_B.glb"
+      },
+      "location_m": [
+        -2.0019,
+        2.3793,
+        1.1369
+      ],
+      "rotation_z_deg": -2,
+      "rests_on": "QN05b_Shelf_A",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Jug_A",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Jug_A/QN05g_Jug_A.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Jug_A/QN05g_Jug_A.glb"
+      },
+      "location_m": [
+        -1.6274,
+        2.3772,
+        1.1329
+      ],
+      "rotation_z_deg": 0,
+      "rests_on": "QN05b_Shelf_A",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Cloth",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Cloth/QN05g_Cloth.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Cloth/QN05g_Cloth.glb"
+      },
+      "location_m": [
+        -1.3255,
+        2.3797,
+        1.1388
+      ],
+      "rotation_z_deg": 3,
+      "rests_on": "QN05b_Shelf_A",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Brushes",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Brushes/QN05g_Brushes.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Brushes/QN05g_Brushes.glb"
+      },
+      "location_m": [
+        -2.1475,
+        2.37,
+        1.3278
+      ],
+      "rotation_z_deg": 0,
+      "rests_on": "QN05g_Parcels_B",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Parcels",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Parcels/QN05g_Parcels.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Parcels/QN05g_Parcels.glb"
+      },
+      "location_m": [
+        -1.8962,
+        2.3725,
+        1.4457
+      ],
+      "rotation_z_deg": -3,
+      "rests_on": "QN05b_Shelf_A",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Jug_C",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Jug_C/QN05g_Jug_C.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Jug_C/QN05g_Jug_C.glb"
+      },
+      "location_m": [
+        -1.6875,
+        2.3687,
+        1.4472
+      ],
+      "rotation_z_deg": 0,
+      "rests_on": "QN05b_Shelf_A",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Boxes",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Boxes/QN05g_Boxes.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Boxes/QN05g_Boxes.glb"
+      },
+      "location_m": [
+        -1.3668,
+        2.3748,
+        1.452
+      ],
+      "rotation_z_deg": -2,
+      "rests_on": "QN05b_Shelf_A",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Parcels_B",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Parcels_B/QN05g_Parcels_B.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Parcels_B/QN05g_Parcels_B.glb"
+      },
+      "location_m": [
+        1.4639,
+        2.3478,
+        0.3165
+      ],
+      "rotation_z_deg": 2,
+      "rests_on": "QN05b_Shelf_B",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Jug_A",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Jug_A/QN05g_Jug_A.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Jug_A/QN05g_Jug_A.glb"
+      },
+      "location_m": [
+        1.8458,
+        2.3576,
+        0.3129
+      ],
+      "rotation_z_deg": 0,
+      "rests_on": "QN05b_Shelf_B",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Jug_A",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Jug_A/QN05g_Jug_A.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Jug_A/QN05g_Jug_A.glb"
+      },
+      "location_m": [
+        2.0619,
+        2.3601,
+        0.3171
+      ],
+      "rotation_z_deg": 120,
+      "rests_on": "QN05b_Shelf_B",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Tray_Peanuts",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Tray_Peanuts/QN05g_Tray_Peanuts.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Tray_Peanuts/QN05g_Tray_Peanuts.glb"
+      },
+      "location_m": [
+        1.3775,
+        2.312,
+        0.6424
+      ],
+      "rotation_z_deg": 0,
+      "rests_on": "QN05b_Shelf_B",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Cloth",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Cloth/QN05g_Cloth.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Cloth/QN05g_Cloth.glb"
+      },
+      "location_m": [
+        1.7952,
+        2.3603,
+        0.639
+      ],
+      "rotation_z_deg": 2,
+      "rests_on": "QN05b_Shelf_B",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Jug_C",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Jug_C/QN05g_Jug_C.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Jug_C/QN05g_Jug_C.glb"
+      },
+      "location_m": [
+        2.0977,
+        2.3463,
+        0.6429
+      ],
+      "rotation_z_deg": 200,
+      "rests_on": "QN05b_Shelf_B",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_ChopTube",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_ChopTube/QN05g_ChopTube.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_ChopTube/QN05g_ChopTube.glb"
+      },
+      "location_m": [
+        1.2539,
+        2.3525,
+        0.9619
+      ],
+      "rotation_z_deg": 40,
+      "rests_on": "QN05b_Shelf_B",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Jug_A",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Jug_A/QN05g_Jug_A.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Jug_A/QN05g_Jug_A.glb"
+      },
+      "location_m": [
+        1.4201,
+        2.3503,
+        0.957
+      ],
+      "rotation_z_deg": 0,
+      "rests_on": "QN05b_Shelf_B",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Jug_C",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Jug_C/QN05g_Jug_C.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Jug_C/QN05g_Jug_C.glb"
+      },
+      "location_m": [
+        1.6078,
+        2.361,
+        0.6375
+      ],
+      "rotation_z_deg": 90,
+      "rests_on": "QN05b_Shelf_B",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Boxes",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Boxes/QN05g_Boxes.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Boxes/QN05g_Boxes.glb"
+      },
+      "location_m": [
+        1.9316,
+        2.3485,
+        0.9604
+      ],
+      "rotation_z_deg": 0,
+      "rests_on": "QN05b_Shelf_B",
+      "dropped": true
+    },
+    {
+      "asset": "QN04e_Abacus",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN04e/QN04e_Abacus/QN04e_Abacus.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN04e/QN04e_Abacus/QN04e_Abacus.glb"
+      },
+      "location_m": [
+        0.5,
+        -2.73,
+        0.9979
+      ],
+      "rotation_z_deg": 2,
+      "rests_on": "QN05a_Frontage",
+      "dropped": true
+    },
+    {
+      "asset": "QN04e_Ledger",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN04e/QN04e_Ledger/QN04e_Ledger.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN04e/QN04e_Ledger/QN04e_Ledger.glb"
+      },
+      "location_m": [
+        0.98,
+        -2.73,
+        0.9972
+      ],
+      "rotation_z_deg": 86,
+      "rests_on": "QN05a_Frontage",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_ChopTube",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_ChopTube/QN05g_ChopTube.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_ChopTube/QN05g_ChopTube.glb"
+      },
+      "location_m": [
+        1.66,
+        -2.7,
+        0.9971
+      ],
+      "rotation_z_deg": 0,
+      "rests_on": "QN05a_Frontage",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Jug_A",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Jug_A/QN05g_Jug_A.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Jug_A/QN05g_Jug_A.glb"
+      },
+      "location_m": [
+        1.48,
+        -2.72,
+        0.9952
+      ],
+      "rotation_z_deg": 40,
+      "rests_on": "QN05a_Frontage",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Parcels",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Parcels/QN05g_Parcels.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Parcels/QN05g_Parcels.glb"
+      },
+      "location_m": [
+        0.32,
+        -3.1,
+        0.9962
+      ],
+      "rotation_z_deg": 4,
+      "rests_on": "QN05a_Frontage",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Tray_Dates",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Tray_Dates/QN05g_Tray_Dates.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Tray_Dates/QN05g_Tray_Dates.glb"
+      },
+      "location_m": [
+        0.72,
+        -3.08,
+        0.9964
+      ],
+      "rotation_z_deg": 0,
+      "rests_on": "QN05a_Frontage",
+      "dropped": true
+    },
+    {
+      "asset": "QN05g_Sugar",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05g/QN05g_Sugar/QN05g_Sugar.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05g/QN05g_Sugar/QN05g_Sugar.glb"
+      },
+      "location_m": [
+        1.16,
+        -3.08,
+        0.996
+      ],
+      "rotation_z_deg": -4,
+      "rests_on": "QN05a_Frontage",
+      "dropped": true
+    },
+    {
+      "asset": "QN04e_Steelyard",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN04e/QN04e_Steelyard/QN04e_Steelyard.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN04e/QN04e_Steelyard/QN04e_Steelyard.glb"
+      },
+      "location_m": [
+        3.8,
+        -2.49,
+        1.3
+      ],
+      "rotation_z_deg": 180
+    },
+    {
+      "asset": "QN05b_HangPole",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05b/QN05b_HangPole/QN05b_HangPole.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05b/QN05b_HangPole/QN05b_HangPole.glb"
+      },
+      "location_m": [
+        -1.0375,
+        0.42,
+        2.4679
+      ],
+      "rotation_z_deg": 0
+    },
+    {
+      "asset": "QN05b_RopeTrio",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05b/QN05b_RopeTrio/QN05b_RopeTrio.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05b/QN05b_RopeTrio/QN05b_RopeTrio.glb"
+      },
+      "location_m": [
+        -2.1175,
+        0.42,
+        1.9686
+      ],
+      "rotation_z_deg": 0
+    },
+    {
+      "asset": "QN05b_Sandals",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05b/QN05b_Sandals/QN05b_Sandals.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05b/QN05b_Sandals/QN05b_Sandals.glb"
+      },
+      "location_m": [
+        -1.7575,
+        0.42,
+        2.0179
+      ],
+      "rotation_z_deg": 0
+    },
+    {
+      "asset": "QN05b_Hats",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05b/QN05b_Hats/QN05b_Hats.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05b/QN05b_Hats/QN05b_Hats.glb"
+      },
+      "location_m": [
+        -1.3175,
+        0.42,
+        2.1605
+      ],
+      "rotation_z_deg": 0
+    },
+    {
+      "asset": "QN05b_Chillies",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05b/QN05b_Chillies/QN05b_Chillies.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05b/QN05b_Chillies/QN05b_Chillies.glb"
+      },
+      "location_m": [
+        -0.6775,
+        0.42,
+        2.3136
+      ],
+      "rotation_z_deg": 180
+    },
+    {
+      "asset": "QN05b_Garlic",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05b/QN05b_Garlic/QN05b_Garlic.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05b/QN05b_Garlic/QN05b_Garlic.glb"
+      },
+      "location_m": [
+        -0.1975,
+        0.42,
+        2.0296
+      ],
+      "rotation_z_deg": 180
+    },
+    {
+      "asset": "QN05b_Rope",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05b/QN05b_Rope/QN05b_Rope.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05b/QN05b_Rope/QN05b_Rope.glb"
+      },
+      "location_m": [
+        0.0625,
+        0.42,
+        1.995
+      ],
+      "rotation_z_deg": 180
+    },
+    {
+      "asset": "QN05b_HangPole",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05b/QN05b_HangPole/QN05b_HangPole.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05b/QN05b_HangPole/QN05b_HangPole.glb"
+      },
+      "location_m": [
+        1.0375,
+        0.3,
+        2.4679
+      ],
+      "rotation_z_deg": 0
+    },
+    {
+      "asset": "QN05b_Garlic",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05b/QN05b_Garlic/QN05b_Garlic.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05b/QN05b_Garlic/QN05b_Garlic.glb"
+      },
+      "location_m": [
+        -0.0925,
+        0.3,
+        2.0313
+      ],
+      "rotation_z_deg": 0
+    },
+    {
+      "asset": "QN05b_Incense",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05b/QN05b_Incense/QN05b_Incense.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05b/QN05b_Incense/QN05b_Incense.glb"
+      },
+      "location_m": [
+        0.5075,
+        0.3,
+        2.1901
+      ],
+      "rotation_z_deg": 0
+    },
+    {
+      "asset": "QN05b_Candles",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05b/QN05b_Candles/QN05b_Candles.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05b/QN05b_Candles/QN05b_Candles.glb"
+      },
+      "location_m": [
+        1.1075,
+        0.3,
+        2.2445
+      ],
+      "rotation_z_deg": 0
+    },
+    {
+      "asset": "QN05b_HangBaskets",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05b/QN05b_HangBaskets/QN05b_HangBaskets.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05b/QN05b_HangBaskets/QN05b_HangBaskets.glb"
+      },
+      "location_m": [
+        1.4975,
+        0.3,
+        1.7081
+      ],
+      "rotation_z_deg": 0
+    },
+    {
+      "asset": "QN05b_Garlic",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05b/QN05b_Garlic/QN05b_Garlic.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05b/QN05b_Garlic/QN05b_Garlic.glb"
+      },
+      "location_m": [
+        1.8175,
+        0.3,
+        2.0284
+      ],
+      "rotation_z_deg": 180
+    },
+    {
+      "asset": "QN05b_RopeTrio",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05b/QN05b_RopeTrio/QN05b_RopeTrio.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05b/QN05b_RopeTrio/QN05b_RopeTrio.glb"
+      },
+      "location_m": [
+        2.1675,
+        0.3,
+        1.975
+      ],
+      "rotation_z_deg": 180
+    },
+    {
+      "asset": "QN05b_HangPole",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05b/QN05b_HangPole/QN05b_HangPole.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05b/QN05b_HangPole/QN05b_HangPole.glb"
+      },
+      "location_m": [
+        -1.0375,
+        1.72,
+        2.4679
+      ],
+      "rotation_z_deg": 0
+    },
+    {
+      "asset": "QN05b_HangBaskets",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05b/QN05b_HangBaskets/QN05b_HangBaskets.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05b/QN05b_HangBaskets/QN05b_HangBaskets.glb"
+      },
+      "location_m": [
+        -2.1675,
+        1.72,
+        1.7162
+      ],
+      "rotation_z_deg": 180
+    },
+    {
+      "asset": "QN05b_HatOne",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05b/QN05b_HatOne/QN05b_HatOne.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05b/QN05b_HatOne/QN05b_HatOne.glb"
+      },
+      "location_m": [
+        -1.6975,
+        1.72,
+        2.0541
+      ],
+      "rotation_z_deg": 0
+    },
+    {
+      "asset": "QN05b_Sandals",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05b/QN05b_Sandals/QN05b_Sandals.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05b/QN05b_Sandals/QN05b_Sandals.glb"
+      },
+      "location_m": [
+        -1.2375,
+        1.72,
+        2.0139
+      ],
+      "rotation_z_deg": 0
+    },
+    {
+      "asset": "QN05b_RopeTrio",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05b/QN05b_RopeTrio/QN05b_RopeTrio.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05b/QN05b_RopeTrio/QN05b_RopeTrio.glb"
+      },
+      "location_m": [
+        -0.8675,
+        1.72,
+        1.9589
+      ],
+      "rotation_z_deg": 0
+    },
+    {
+      "asset": "QN05b_HangBaskets",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05b/QN05b_HangBaskets/QN05b_HangBaskets.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05b/QN05b_HangBaskets/QN05b_HangBaskets.glb"
+      },
+      "location_m": [
+        -0.4575,
+        1.72,
+        1.7098
+      ],
+      "rotation_z_deg": 0
+    },
+    {
+      "asset": "QN05b_Rope",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05b/QN05b_Rope/QN05b_Rope.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05b/QN05b_Rope/QN05b_Rope.glb"
+      },
+      "location_m": [
+        -0.0775,
+        1.72,
+        1.9915
+      ],
+      "rotation_z_deg": 0
+    },
+    {
+      "asset": "QN05b_HangPole",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05b/QN05b_HangPole/QN05b_HangPole.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05b/QN05b_HangPole/QN05b_HangPole.glb"
+      },
+      "location_m": [
+        1.0375,
+        1.62,
+        2.4679
+      ],
+      "rotation_z_deg": 0
+    },
+    {
+      "asset": "QN05b_Rope",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05b/QN05b_Rope/QN05b_Rope.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05b/QN05b_Rope/QN05b_Rope.glb"
+      },
+      "location_m": [
+        -0.0925,
+        1.62,
+        1.9905
+      ],
+      "rotation_z_deg": 0
+    },
+    {
+      "asset": "QN05b_Gourds",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05b/QN05b_Gourds/QN05b_Gourds.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05b/QN05b_Gourds/QN05b_Gourds.glb"
+      },
+      "location_m": [
+        0.5375,
+        1.62,
+        2.1903
+      ],
+      "rotation_z_deg": 0
+    },
+    {
+      "asset": "QN05b_Chillies",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05b/QN05b_Chillies/QN05b_Chillies.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05b/QN05b_Chillies/QN05b_Chillies.glb"
+      },
+      "location_m": [
+        1.3575,
+        1.62,
+        2.3132
+      ],
+      "rotation_z_deg": 180
+    },
+    {
+      "asset": "QN05b_Garlic",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05b/QN05b_Garlic/QN05b_Garlic.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05b/QN05b_Garlic/QN05b_Garlic.glb"
+      },
+      "location_m": [
+        1.8575,
+        1.62,
+        2.0292
+      ],
+      "rotation_z_deg": 0
+    },
+    {
+      "asset": "QN05b_HatOne",
+      "files": {
+        "fbx": "art/exports/qingxi-interiors-c/QN05b/QN05b_HatOne/QN05b_HatOne.fbx",
+        "glb": "art/exports/qingxi-interiors-c/QN05b/QN05b_HatOne/QN05b_HatOne.glb"
+      },
+      "location_m": [
+        2.2375,
+        1.62,
+        2.0696
+      ],
+      "rotation_z_deg": 180
+    }
+  ],
+  "lights": {
+    "Light_Window_FrontL": {
+      "location_m": [
+        -3.0,
+        -3.0,
+        1.45
+      ],
+      "kind": "window daylight"
+    },
+    "Light_Window_FrontR": {
+      "location_m": [
+        3.0,
+        -3.0,
+        1.45
+      ],
+      "kind": "window daylight"
+    },
+    "Light_Window_Back": {
+      "location_m": [
+        0.0,
+        3.0,
+        1.45
+      ],
+      "kind": "window daylight"
+    },
+    "Light_Door_Front": {
+      "location_m": [
+        -0.53,
+        -3.2,
+        1.05
+      ],
+      "kind": "window daylight"
+    },
+    "Light_Counter_Front": {
+      "location_m": [
+        1.0,
+        -3.2,
+        1.6
+      ],
+      "kind": "window daylight"
+    },
+    "Light_Lamp_Shop": {
+      "location_m": [
+        0.0,
+        -1.2,
+        2.35
+      ],
+      "kind": "oil lamp"
+    }
+  },
+  "walkways": {
+    "door_into_the_shop": {
+      "rect_m": [
+        -0.96,
+        -2.6,
+        -0.06,
+        0.8
+      ],
+      "width_axis": "x",
+      "note": "from the plank door to the middle of the shop",
+      "size_m": [
+        0.9,
+        3.4
+      ],
+      "blocked_by": [],
+      "width_m": 0.9,
+      "pass": true
+    },
+    "behind_the_counter": {
+      "rect_m": [
+        0.1,
+        -2.5,
+        1.85,
+        -1.55
+      ],
+      "width_axis": "y",
+      "note": "where the shopkeeper stands at the counter window",
+      "size_m": [
+        1.75,
+        0.95
+      ],
+      "blocked_by": [],
+      "width_m": 0.95,
+      "pass": true
+    },
+    "along_the_back": {
+      "rect_m": [
+        -3.4,
+        0.8,
+        2.55,
+        1.72
+      ],
+      "width_axis": "y",
+      "note": "in front of the shelves and the rice tubs, under the hanging goods",
+      "size_m": [
+        5.95,
+        0.92
+      ],
+      "blocked_by": [],
+      "width_m": 0.92,
+      "pass": true
+    },
+    "to_the_grain_bin": {
+      "rect_m": [
+        1.82,
+        -0.55,
+        2.72,
+        1.2
+      ],
+      "width_axis": "x",
+      "note": "in front of the sacks and the grain bin on the right wall",
+      "size_m": [
+        0.9,
+        1.75
+      ],
+      "blocked_by": [],
+      "width_m": 0.9,
+      "pass": true
+    },
+    "to_the_left_wall": {
+      "rect_m": [
+        -3.3,
+        -1.2,
+        -2.35,
+        0.84
+      ],
+      "width_axis": "x",
+      "note": "along the sieves, mats, brooms and the jars",
+      "size_m": [
+        0.95,
+        2.04
+      ],
+      "blocked_by": [],
+      "width_m": 0.95,
+      "pass": true
+    }
+  },
+  "name_zh": "雜貨鋪室內（H15）",
+  "house": "H15, outside 9 x 6 m, walls 0.35 m, inside 8.3 x 5.3 m",
+  "origin": "room floor centre, z = 0 on the floor surface, front -Y; floor 0.15 m above the street",
+  "note": "own walls, roof, flagstone floor and 4 m frontage (QN05a_Wall_*, QN05a_Roof, QN05a_Floor, QN05a_Frontage: plank door left, counter window right). Hung goods: pole axis + 0.027 m = hang_m of each piece. Shelf goods were dropped onto the boards (rests_on)."
+}

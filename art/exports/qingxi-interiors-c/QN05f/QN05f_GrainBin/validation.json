@@ -1,0 +1,42 @@
+{
+  "asset": "QN05f_GrainBin",
+  "pass": true,
+  "checks": [
+    {
+      "check": "origin",
+      "pass": true,
+      "detail": "LOD0 z from 0.0000 to 0.9654 m, x centre 0.0000 m (floor at z = 0, x centre 0.0 by model_info)"
+    },
+    {
+      "check": "lods",
+      "pass": true,
+      "detail": "triangles LOD0/1/2 = 22720 / 9291 / 2445 (41% / 11%); objects 1 / 1 / 1"
+    },
+    {
+      "check": "collision",
+      "pass": true,
+      "detail": "['QN05f_GrainBin_Collision']"
+    },
+    {
+      "check": "scale",
+      "pass": true,
+      "detail": "all scales 1"
+    },
+    {
+      "check": "textures",
+      "pass": true,
+      "detail": "2 material(s) ['M_QN05f_GrainBin_Grain', 'M_QN05f_GrainBin_Wood'], 4 maps each at the model_info size"
+    },
+    {
+      "check": "mesh_qa",
+      "pass": true,
+      "detail": "qa_check game profile over LOD0 (Detail_* z-fighting at 0.2 mm): 0 error(s): []"
+    }
+  ],
+  "mesh_qa_warnings": [
+    "QN05f_GrainBin_LOD0: ~56.15% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+    "QN05f_GrainBin_LOD0: duplicate verts=298 loose verts=0",
+    "QN05f_GrainBin_LOD0: 2 n-gons",
+    "hidden back-to-back faces: QN05f_GrainBin_LOD0 (182 pairs) - delete to save tris"
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "asset": "QN05b_Gourds",
+  "version": "v005",
+  "minTier": "standard",
+  "detailObjects": [],
+  "name_zh": "一串葫蘆",
+  "note": "大小五個老葫蘆，皮色深淺不一、有斑點。",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "最低點 z=0，左右置中；往上掛",
+  "dimensions_m": [
+    0.8026,
+    0.1524,
+    0.4435
+  ],
+  "bounds_min_m": [
+    -0.4013,
+    -0.0762,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.4013,
+    0.0762,
+    0.4435
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 6916,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 3457,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1035,
+      "objects": 1,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 6916,
+    "LOD1": 3457,
+    "LOD2": 1035
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QN05b_Gourds_Goods"
+  ],
+  "textures": [
+    "QN05b_Gourds_Goods_Albedo.png",
+    "QN05b_Gourds_Goods_MaskURP.png",
+    "QN05b_Gourds_Goods_Normal.png",
+    "QN05b_Gourds_Goods_ORM.png"
+  ],
+  "texture_size_px": {
+    "Goods": 1024
+  },
+  "texture_resolution_px": {
+    "QN05b_Gourds_Goods_Albedo.png": [
+      1024,
+      1024
+    ],
+    "QN05b_Gourds_Goods_MaskURP.png": [
+      1024,
+      1024
+    ],
+    "QN05b_Gourds_Goods_Normal.png": [
+      1024,
+      1024
+    ],
+    "QN05b_Gourds_Goods_ORM.png": [
+      1024,
+      1024
+    ]
+  },
+  "collision": false,
+  "collision_object": null,
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QN05b_Gourds.glb",
+  "fbx": "QN05b_Gourds.fbx",
+  "blend": "QN05b_Gourds.blend",
+  "reference": "art/references/QN05b/hanging-incense-candles-r5-cand-1.png",
+  "hang_m": 0.4182
+}
