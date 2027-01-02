@@ -1,10 +1,10 @@
 # 分支總帳
 
-> 由 `tools/registry/build-registry.mjs` 產生，**不要手改**；人工判斷寫在 `tools/registry/notes.json`。產生時間：2026-12-18 19:03 UTC。
+> 由 `tools/registry/build-registry.mjs` 產生，**不要手改**；人工判斷寫在 `tools/registry/notes.json`。產生時間：2027-01-02 08:22 UTC。
 > 「main 沒有的檔案」= 這條分支改過、而現在內容和 main 不一樣的檔案數（用內容比，不是比提交編號）。0 代表分支裡的東西都已在 main，刪掉也不會遺失，但先保留不刪。
 
 - 主線：1 條
-- 內容都在 main，可封存：128 條
+- 內容都在 main，可封存：160 條
 - 舊版或試驗，保留參考：28 條
 - 待審：1 條
 - 核心組進行中：1 條
@@ -12,7 +12,39 @@
 
 | 分支 | 分類 | 最後更新 | 最後提交者 | main 沒有的檔案 | PR | 做了什麼 | 備註 |
 |---|---|---|---|---:|---|---|---|
-| `main` | 主線 | 2026-12-18 | z1nnz | 0 | 沒有 PR | Merge pull request #190 from z1nnz/art/b-1207-qy-animal-pens |  |
+| `main` | 主線 | 2027-01-02 | z1nnz | 0 | 沒有 PR | Merge pull request #226 from Eli-0731/art/c-1221-gd-roadside-set |  |
+| `art/b-1221-gd-inn-and-props` | 內容都在 main，可封存 | 2027-01-01 | joshsu54 | 0 | [#227](https://github.com/z1nnz/chengtian/pull/227) 已合併 | 【B】12/21 GD03–GD40：路邊小客棧、馬棚、斷碑、拴馬樁、酒罈、板車貨物、馬具架、招牌門簾 |  |
+| `pr227` | 內容都在 main，可封存 | 2027-01-01 | joshsu54 | 0 | 沒有 PR | 【B】12/21 GD03–GD40：說明補上 PR 編號，加 11 件 Unity 總覽圖 |  |
+| `pr225` | 內容都在 main，可封存 | 2026-12-31 | Eli | 0 | 沒有 PR | 【C】12/15 QP05 柴棚：瓦頂、靠牆斜頂、空一半 |  |
+| `pr226` | 內容都在 main，可封存 | 2026-12-28 | Eli | 0 | 沒有 PR | GD39: creekside fishing gear, bamboo rod, creel and low stool (A2 official road) |  |
+| `art/a-1221-gd-field-hut` | 內容都在 main，可封存 | 2026-12-26 | z1nnz | 0 | [#223](https://github.com/z1nnz/chengtian/pull/223) 已合併 | 【A】12/21 GD24：看田寮（樣品） |  |
+| `art/a-1221-gd-roadside-props` | 內容都在 main，可封存 | 2026-12-26 | z1nnz | 0 | [#224](https://github.com/z1nnz/chengtian/pull/224) 已合併 | 【A】12/21 GD01–GD38：里程石、龍骨水車、石溝、閘板、茶爐、茶桌、供品、條凳 |  |
+| `game/core-1226-a1-materials-perf` | 內容都在 main，可封存 | 2026-12-26 | z1nnz | 0 | [#220](https://github.com/z1nnz/chengtian/pull/220) 已合併 | 【核心組】12/26 A1-UNITY：村子材質即時算、流暢度 6.5 → 59 幀 |  |
+| `game/core-1226-a2-road-unity` | 內容都在 main，可封存 | 2026-12-26 | z1nnz | 0 | [#221](https://github.com/z1nnz/chengtian/pull/221) 已合併 | 【核心組】1226 A2-ROAD：村外官道搬進 Unity，主角可走可打 |  |
+| `game/core-1225-heroine-01` | 內容都在 main，可封存 | 2026-12-25 | z1nnz | 0 | [#219](https://github.com/z1nnz/chengtian/pull/219) 已合併 | 【核心組】12/25 HEROINE-01：可操作的主角試做版 |  |
+| `pr222` | 內容都在 main，可封存 | 2026-12-24 | Eli | 0 | 沒有 PR | GD22: four-post tea pavilion sample (A2 official road) |  |
+| `docs/core-1221-a2-packs` | 內容都在 main，可封存 | 2026-12-21 | z1nnz | 0 | [#217](https://github.com/z1nnz/chengtian/pull/217) 已合併 | 【核心組】12/21 GD01–GD40：A2 村外官道工作包（三份） |  |
+| `fix/core-1221-a2-packs-mix` | 內容都在 main，可封存 | 2026-12-21 | z1nnz | 0 | [#218](https://github.com/z1nnz/chengtian/pull/218) 已合併 | 【核心組】12/21 GD01–GD40：A2 工作包改成每人都分到房子和石頭 |  |
+| `game/core-1221-a1-camphor-top` | 內容都在 main，可封存 | 2026-12-21 | z1nnz | 0 | [#213](https://github.com/z1nnz/chengtian/pull/213) 已合併 | 【核心組】12/21 A1-UNITY：大樟樹高空不再偏黃 |  |
+| `game/core-1221-a1-fog` | 內容都在 main，可封存 | 2026-12-21 | z1nnz | 0 | [#214](https://github.com/z1nnz/chengtian/pull/214) 已合併 | 【核心組】12/21 A1-UNITY：高空圖不再灰濛濛 |  |
+| `game/core-1221-a1-grass` | 內容都在 main，可封存 | 2026-12-21 | z1nnz | 0 | [#216](https://github.com/z1nnz/chengtian/pull/216) 已合併 | 【核心組】12/21 A1-UNITY：草色接近 Blender |  |
+| `game/core-1221-a1-ground` | 內容都在 main，可封存 | 2026-12-21 | z1nnz | 0 | [#215](https://github.com/z1nnz/chengtian/pull/215) 已合併 | 【核心組】12/21 A1-UNITY：路面不再偏橘黃 |  |
+| `game/core-1221-a1-leaves` | 內容都在 main，可封存 | 2026-12-21 | z1nnz | 0 | [#209](https://github.com/z1nnz/chengtian/pull/209) 已合併 | 【核心組】12/21 A1-UNITY：樹葉透光、遠處樹林不再變稀 |  |
+| `game/core-1221-a1-rice-canopy` | 內容都在 main，可封存 | 2026-12-21 | z1nnz | 0 | [#211](https://github.com/z1nnz/chengtian/pull/211) 已合併 | 【核心組】12/21 A1-UNITY：高空看稻田整片金黃 |  |
+| `game/core-1221-a1-rice-far` | 內容都在 main，可封存 | 2026-12-21 | z1nnz | 0 | [#210](https://github.com/z1nnz/chengtian/pull/210) 已合併 | 【核心組】12/21 A1-UNITY：稻子透光、高空也看得到稻田 |  |
+| `game/core-1221-a1-trees` | 內容都在 main，可封存 | 2026-12-21 | z1nnz | 0 | [#206](https://github.com/z1nnz/chengtian/pull/206) 已合併 | 【核心組】12/21 A1-UNITY：大樹樹幹樹葉、稻田顏色 |  |
+| `game/core-1221-a1-water` | 內容都在 main，可封存 | 2026-12-21 | z1nnz | 0 | [#207](https://github.com/z1nnz/chengtian/pull/207) 已合併 | 【核心組】12/21 A1-UNITY：溪水變清、稻子偏暖 |  |
+| `game/core-1221-a1-water-refl` | 內容都在 main，可封存 | 2026-12-21 | z1nnz | 0 | [#212](https://github.com/z1nnz/chengtian/pull/212) 已合併 | 【核心組】12/21 A1-UNITY：溪水倒影 |  |
+| `game/core-1221-a1-water2` | 內容都在 main，可封存 | 2026-12-21 | z1nnz | 0 | [#208](https://github.com/z1nnz/chengtian/pull/208) 已合併 | 【核心組】12/21 A1-UNITY：溪水看穿到溪底、偏綠 |  |
+| `game/core-1218-a1-unity` | 內容都在 main，可封存 | 2026-12-20 | z1nnz | 0 | [#198](https://github.com/z1nnz/chengtian/pull/198) 已合併 | 【核心組】12/20 A1-UNITY：青溪村搬進 Unity |  |
+| `game/core-1220-a1-bamboo` | 內容都在 main，可封存 | 2026-12-20 | z1nnz | 0 | [#201](https://github.com/z1nnz/chengtian/pull/201) 已合併 | 【核心組】12/20 A1-UNITY：竹林調色＋下半部遮光 |  |
+| `game/core-1220-a1-crown` | 內容都在 main，可封存 | 2026-12-20 | z1nnz | 0 | [#199](https://github.com/z1nnz/chengtian/pull/199) 已合併 | 【核心組】12/20 A1-UNITY：大樟樹樹冠和樹下的陰影 |  |
+| `game/core-1220-a1-crowncolour` | 內容都在 main，可封存 | 2026-12-20 | z1nnz | 0 | [#204](https://github.com/z1nnz/chengtian/pull/204) 已合併 | 【核心組】12/20 A1-UNITY：大樟樹葉色 |  |
+| `game/core-1220-a1-grass` | 內容都在 main，可封存 | 2026-12-20 | z1nnz | 0 | [#203](https://github.com/z1nnz/chengtian/pull/203) 已合併 | 【核心組】12/20 A1-UNITY：近處的草用完整網格 |  |
+| `game/core-1220-a1-light` | 內容都在 main，可封存 | 2026-12-20 | z1nnz | 0 | [#205](https://github.com/z1nnz/chengtian/pull/205) 已合併 | 【核心組】12/20 A1-UNITY：亮度和影子 |  |
+| `game/core-1220-a1-rice` | 內容都在 main，可封存 | 2026-12-20 | z1nnz | 0 | [#202](https://github.com/z1nnz/chengtian/pull/202) 已合併 | 【核心組】12/20 A1-UNITY：稻田近處用完整稻子 |  |
+| `game/core-1220-a1-scatter` | 內容都在 main，可封存 | 2026-12-20 | z1nnz | 0 | [#200](https://github.com/z1nnz/chengtian/pull/200) 已合併 | 【核心組】12/20 A1-UNITY：白平衡＋地上草石改 GPU instancing |  |
+| `art/core-1219-a1-plaza` | 內容都在 main，可封存 | 2026-12-19 | z1nnz | 0 | [#197](https://github.com/z1nnz/chengtian/pull/197) 已合併 | 【核心組】12/19 廣場、Unity 匯出：廣場擴大、攤子散開、A1 匯出程式 |  |
 | `art/b-1207-qy-animal-pens` | 內容都在 main，可封存 | 2026-12-18 | z1nnz | 0 | [#184](https://github.com/z1nnz/chengtian/pull/184) 已合併、[#190](https://github.com/z1nnz/chengtian/pull/190) 已合併 | 【B】12/15 QY01b：豬圈（木柵＋板瓦頂） |  |
 | `art/core-1218-a1-market-creek` | 內容都在 main，可封存 | 2026-12-18 | z1nnz | 0 | [#191](https://github.com/z1nnz/chengtian/pull/191) 已合併 | 【核心組】12/18 MS05–MS06、TR：市集攤子七種與道具、柚子和木芙蓉，廣場小街、溪岸、村口菜園 |  |
 | `art/core-1218-a1-mill-yard` | 內容都在 main，可封存 | 2026-12-18 | z1nnz | 0 | [#192](https://github.com/z1nnz/chengtian/pull/192) 已合併 | 【核心組】12/18 QB01、TS01：水磨坊、入村路、演武場圍欄、大路稻田 |  |
