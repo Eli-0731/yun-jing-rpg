@@ -1,0 +1,22 @@
+GD33_WineJars v002：全部通過
+PASS 版本: 6000.3.28f1，URP
+物件: GD33_WineJars, GD33_WineJars_LOD0, GD33_WineJars_LOD1, GD33_WineJars_LOD2, Socket_Top, UCX_GD33_WineJars_00, UCX_GD33_WineJars_01, UCX_GD33_WineJars_02, UCX_GD33_WineJars_03, UCX_GD33_WineJars_04
+軸向: Blender +X → Unity +X，正面 → Unity -Z
+PASS LOD0: 有
+PASS LOD0 面數: Unity 33187／匯出 33187，頂點 23368，材質 3
+PASS LOD0 縮放: (1.000, 1.000, 1.000)
+PASS LOD1: 有
+PASS LOD1 面數: Unity 17584／匯出 17584，頂點 14744，材質 3
+PASS LOD1 縮放: (1.000, 1.000, 1.000)
+PASS LOD2: 有
+PASS LOD2 面數: Unity 7623／匯出 7623，頂點 6790，材質 3
+PASS LOD2 縮放: (1.000, 1.000, 1.000)
+PASS 尺寸（公尺）: 1.558 × 0.889 × 1.399（匯出 1.558 × 0.889 × 1.399）
+PASS 底部在地面: 0.000
+PASS 水平置中: 0.000, 0.000
+PASS LODGroup 自動建立: 3 級
+PASS 碰撞盒: UCX_GD33_WineJars_00 1.52×0.52×0.34；UCX_GD33_WineJars_01 1.09×0.57×0.56；UCX_GD33_WineJars_02 0.55×0.56×0.59；UCX_GD33_WineJars_03 0.63×0.36×0.31；UCX_GD33_WineJars_04 0.32×0.35×0.20
+PASS 碰撞擋得住: 從正面射線打到 UCX_GD33_WineJars_00
+Socket: Socket_Top (-0.15, 1.40, 0.16)
+PASS 材質貼圖: GD33_WineJars_Wood_Mat, GD33_WineJars_Jar_Mat, GD33_WineJars_Cover_Mat
+遊戲設定（上限 1024、壓縮）下全部貼圖共 12.7 MB

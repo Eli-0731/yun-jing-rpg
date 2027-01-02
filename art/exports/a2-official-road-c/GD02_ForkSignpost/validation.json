@@ -1,0 +1,41 @@
+{
+  "asset": "GD02_ForkSignpost",
+  "pass": true,
+  "checks": [
+    {
+      "check": "origin",
+      "pass": true,
+      "detail": "LOD0 z from 0.0000 to 2.5798 m, x centre -0.0008 m (floor at z = 0, x centre 0.0 by model_info)"
+    },
+    {
+      "check": "lods",
+      "pass": true,
+      "detail": "triangles LOD0/1/2 = 10578 / 5288 / 1586 (50% / 15%); objects 2 / 2 / 2"
+    },
+    {
+      "check": "collision",
+      "pass": true,
+      "detail": "['GD02_ForkSignpost_Collision']"
+    },
+    {
+      "check": "scale",
+      "pass": true,
+      "detail": "all scales 1"
+    },
+    {
+      "check": "textures",
+      "pass": true,
+      "detail": "1 material(s) ['M_GD02_ForkSignpost_Main'], 4 maps each at the model_info size"
+    },
+    {
+      "check": "mesh_qa",
+      "pass": true,
+      "detail": "qa_check game profile over LOD0 (Detail_* z-fighting at 0.2 mm): 0 error(s): []"
+    }
+  ],
+  "mesh_qa_warnings": [
+    "GD02_ForkSignpost_Detail_Grass_LOD0: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+    "GD02_ForkSignpost_LOD0: duplicate verts=112 loose verts=0",
+    "hidden back-to-back faces: GD02_ForkSignpost_Detail_Grass_LOD0 (1334 pairs) - delete to save tris"
+  ]
+}

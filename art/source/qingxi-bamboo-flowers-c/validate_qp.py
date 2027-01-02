@@ -3,12 +3,12 @@
   blender -b art/exports/qingxi-bamboo-flowers-c/<QPxx>/<asset>/<asset>.blend -P art/source/qingxi-interiors-c/validate_qp.py [-- --qa <dir of qa_check.py>]
 
 Checks (all must pass): origin on the floor (lowest LOD0 point z = 0, centred in x), every LOD present with LOD1 about 50% and LOD2 about 15%
-of LOD0, the <asset>_Collision object, one material per atlas with its Albedo / Normal / ORM / MaskURP files at the size model_info lists,
+of LOD0 (model_info "off_the_ground": rails that hang between posts, nothing below z = 0), the <asset>_Collision object, one material per atlas with its Albedo / Normal / ORM / MaskURP files at the size model_info lists,
 normal and data maps not tagged sRGB, no unapplied or negative scale. With --qa, also the mesh QA (qa_check.py, game profile) over the LOD0
 objects: z-fighting (1 mm; 0.2 mm among the millimetre-scale Detail_* parts), floating parts, inverted normals, degenerate faces, UVs;
 its warnings are listed, not failed.
 """
-import bpy, json, sys
+import bpy, json, re, sys
 from pathlib import Path
 from mathutils import Vector
 
@@ -25,8 +25,12 @@ def check(ok, name, detail):
 
 meshes = [o for o in bpy.data.objects if o.type == 'MESH']
 lod = {i: [o for o in meshes if o.name.endswith(f'_LOD{i}')] for i in range(3)}
-pts = [o.matrix_world @ Vector(c) for o in lod[0] for c in o.bound_box]
-lo = [min(p[i] for p in pts) for i in range(3)]; hi = [max(p[i] for p in pts) for i in range(3)]
+pts = [o.matrix_world @ v.co for o in lod[0] for v in o.data.vertices]
+if 'earth_below_ground_m' in info:   # 12-30: the edge of the trodden earth goes on below the ground on purpose, by model_info; everything else stands on z = 0
+    low = min((o.matrix_world @ v.co).z for o in lod[0] if '_Detail_Earth' in o.name for v in o.data.vertices)
+    check(abs(low + info['earth_below_ground_m']) < 1e-3, 'earth', f'the edge of _Detail_Earth goes on to z = {low:.4f} m (model_info: {info["earth_below_ground_m"]} m below the ground)')
+    pts = [p for o in lod[0] for v in o.data.vertices for p in [o.matrix_world @ v.co] if '_Detail_Earth' not in o.name or p.z >= 0]
+lo = [min([p[i] for p in pts] + [0.0] * (i == 2 and bool(info.get('off_the_ground')))) for i in range(3)]; hi = [max(p[i] for p in pts) for i in range(3)]
 xc = info.get('origin_x_centre_m', 0.0)   # 12-09: a corner piece's origin is on its grid, not the bbox centre (model_info says where)
 check(abs(lo[2]) < 1e-3 and abs((lo[0] + hi[0]) / 2 - xc) < .02, 'origin',
       f'LOD0 z from {lo[2]:.4f} to {hi[2]:.4f} m, x centre {(lo[0] + hi[0]) / 2:.4f} m (floor at z = 0, x centre {xc} by model_info)')
@@ -53,7 +57,7 @@ problems = []
 for m in mats:
     p = m[2:] if m.startswith('M_') else m
     for suf in ('Albedo', 'Normal', 'ORM', 'MaskURP'):
-        f = next((x for x in d.rglob(f'{p}_{suf}.png') if '.fbm' not in str(x)), None)
+        f = next((x for x in (d / info.get('texture_folder', '.')).rglob(f'{p}_{suf}.png') if '.fbm' not in str(x)), None)
         if f is None:
             problems.append(f'{p}_{suf}.png missing'); continue
         im = bpy.data.images.load(str(f), check_existing=True); w, h = im.size
@@ -79,6 +83,13 @@ if '--qa' in a:
         fine = qa_check.run(objects=small, profile='game', eps=0.0002)
         qa['errors'] += [e for e in fine['errors'] if e.startswith('z-fighting')]
         qa['pass'] = not qa['errors']
+    if info.get('rail_end_x_m'):   # QP06a: a pair of rails has nothing between them, the posts hold both: one of the two may count as loose
+        def rail(e):
+            m = re.search(r'floating/detached part in \S+_LOD0 \((\d+) verts at \[(-?[\d.]+), (-?[\d.]+), (-?[\d.]+)\]', e)
+            return bool(m) and int(m[1]) > 1500 and abs(float(m[2])) < 0.05 and any(abs(float(m[4]) - z) < 0.07 for z in info['rail_axis_heights_m'])
+        loose = [e for e in qa['errors'] if rail(e)]
+        if len(loose) == 1:
+            qa['errors'].remove(loose[0]); qa['pass'] = not qa['errors']
     check(qa['pass'], 'mesh_qa', f"qa_check game profile over LOD0 (Detail_* z-fighting at 0.2 mm): {len(qa['errors'])} error(s): {qa['errors'][:6]}")
 
 out = {'asset': asset, 'pass': all(c['pass'] for c in checks), 'checks': checks,

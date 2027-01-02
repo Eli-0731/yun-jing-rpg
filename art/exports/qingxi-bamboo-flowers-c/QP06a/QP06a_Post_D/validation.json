@@ -1,0 +1,46 @@
+{
+  "asset": "QP06a_Post_D",
+  "pass": true,
+  "checks": [
+    {
+      "check": "earth",
+      "pass": true,
+      "detail": "the edge of _Detail_Earth goes on to z = -0.0550 m (model_info: 0.055 m below the ground)"
+    },
+    {
+      "check": "origin",
+      "pass": true,
+      "detail": "LOD0 z from 0.0000 to 1.0015 m, x centre 0.0112 m (floor at z = 0, x centre 0.0 by model_info)"
+    },
+    {
+      "check": "lods",
+      "pass": true,
+      "detail": "triangles LOD0/1/2 = 26136 / 12576 / 4073 (48% / 16%); objects 3 / 3 / 3"
+    },
+    {
+      "check": "collision",
+      "pass": true,
+      "detail": "['QP06a_Post_D_Collision']"
+    },
+    {
+      "check": "scale",
+      "pass": true,
+      "detail": "all scales 1"
+    },
+    {
+      "check": "textures",
+      "pass": true,
+      "detail": "1 material(s) ['M_QP06a_PostsCD'], 4 maps each at the model_info size"
+    },
+    {
+      "check": "mesh_qa",
+      "pass": true,
+      "detail": "qa_check game profile over LOD0 (Detail_* z-fighting at 0.2 mm): 0 error(s): []"
+    }
+  ],
+  "mesh_qa_warnings": [
+    "hidden back-to-back faces: QP06a_Post_D_Detail_Grass_LOD0 (318 pairs) - delete to save tris",
+    "hidden back-to-back faces: QP06a_Post_D_LOD0 (5 pairs) - delete to save tris",
+    "asset lowest point z=-0.055 (not resting on ground plane z=0)"
+  ]
+}

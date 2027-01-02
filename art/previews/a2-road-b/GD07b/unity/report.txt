@@ -1,0 +1,22 @@
+GD07b_HitchWood v002：全部通過
+PASS 版本: 6000.3.28f1，URP
+物件: GD07b_HitchWood, GD07b_HitchWood_LOD0, GD07b_HitchWood_LOD1, GD07b_HitchWood_LOD2, Socket_Rope, UCX_GD07b_HitchWood_00
+軸向: Blender +X → Unity +X，正面 → Unity -Z
+PASS LOD0: 有
+PASS LOD0 面數: Unity 10802／匯出 10802，頂點 10326，材質 1
+PASS LOD0 縮放: (1.000, 1.000, 1.000)
+PASS LOD1: 有
+PASS LOD1 面數: Unity 5376／匯出 5376，頂點 6023，材質 1
+PASS LOD1 縮放: (1.000, 1.000, 1.000)
+PASS LOD2: 有
+PASS LOD2 面數: Unity 2017／匯出 2017，頂點 2471，材質 1
+PASS LOD2 縮放: (1.000, 1.000, 1.000)
+PASS 尺寸（公尺）: 0.256 × 0.275 × 1.298（匯出 0.256 × 0.275 × 1.298）
+PASS 底部在地面: 0.001
+PASS 水平置中: 0.000, 0.000
+PASS LODGroup 自動建立: 3 級
+PASS 碰撞盒: UCX_GD07b_HitchWood_00 0.24×0.23×1.27
+PASS 碰撞擋得住: 從正面射線打到 UCX_GD07b_HitchWood_00
+Socket: Socket_Rope (0.01, 0.85, -0.10)
+PASS 材質貼圖: GD07b_HitchWood_Post_Mat
+遊戲設定（上限 1024、壓縮）下全部貼圖共 4.3 MB

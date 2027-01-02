@@ -1,0 +1,101 @@
+{
+  "asset": "QP06b_Post_B",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "QP06b_Post_B_Detail_Grass_LOD0"
+  ],
+  "name_zh": "練功木樁（高細微斜）",
+  "note": "Training post for the middle of the training ground. Detail_Grass may be hidden on low settings; the stones have no collision.",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "foot of the post, middle of the log, z = 0 on the ground; the beaten side faces -Y",
+  "dimensions_m": [
+    0.6246,
+    0.5874,
+    2.2137
+  ],
+  "bounds_min_m": [
+    -0.3154,
+    -0.2721,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.3092,
+    0.3153,
+    2.2137
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 37254,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 18626,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 5494,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 37254,
+    "LOD1": 18626,
+    "LOD2": 5494
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_QP06b_Post_B_Post"
+  ],
+  "textures": [
+    "QP06b_Post_B_Post_Albedo.png",
+    "QP06b_Post_B_Post_MaskURP.png",
+    "QP06b_Post_B_Post_Normal.png",
+    "QP06b_Post_B_Post_ORM.png"
+  ],
+  "texture_size_px": {
+    "Post": 2048
+  },
+  "texture_resolution_px": {
+    "QP06b_Post_B_Post_Albedo.png": [
+      2048,
+      2048
+    ],
+    "QP06b_Post_B_Post_Normal.png": [
+      2048,
+      2048
+    ],
+    "QP06b_Post_B_Post_ORM.png": [
+      2048,
+      2048
+    ],
+    "QP06b_Post_B_Post_MaskURP.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "QP06b_Post_B_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "QP06b_Post_B.glb",
+  "fbx": "QP06b_Post_B.fbx",
+  "blend": "QP06b_Post_B.blend",
+  "reference": "art/references/QP06b/trainingpost-three-view-cand-3.png",
+  "post_height_m": 2.2,
+  "post_diameter_m": 0.234,
+  "texel_density_px_per_m": 928
+}

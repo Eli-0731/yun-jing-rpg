@@ -1,0 +1,98 @@
+{
+  "asset": "GD02_ForkSignpost",
+  "version": "v001",
+  "minTier": "standard",
+  "detailObjects": [
+    "GD02_ForkSignpost_Detail_Grass_LOD0"
+  ],
+  "name_zh": "岔路路牌",
+  "note": "上牌刻水波、指右（+X），下牌刻山形、指左（-X）；沒有文字",
+  "units": "meters",
+  "front": "-Y (Blender)",
+  "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
+  "origin": "柱腳中心，z=0 貼地；正面 -Y",
+  "dimensions_m": [
+    1.2016,
+    0.4866,
+    2.5798
+  ],
+  "bounds_min_m": [
+    -0.6016,
+    -0.241,
+    0.0
+  ],
+  "bounds_max_m": [
+    0.6,
+    0.2456,
+    2.5798
+  ],
+  "budget_per_lod": {
+    "LOD0": {
+      "triangles": 10578,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD1": {
+      "triangles": 5288,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    },
+    "LOD2": {
+      "triangles": 1586,
+      "objects": 2,
+      "objects_without_detail": 1,
+      "materials": 1
+    }
+  },
+  "lod_totals": {
+    "LOD0": 10578,
+    "LOD1": 5288,
+    "LOD2": 1586
+  },
+  "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
+  "materials": [
+    "M_GD02_ForkSignpost_Main"
+  ],
+  "textures": [
+    "GD02_ForkSignpost_Main_Albedo.png",
+    "GD02_ForkSignpost_Main_MaskURP.png",
+    "GD02_ForkSignpost_Main_Normal.png",
+    "GD02_ForkSignpost_Main_ORM.png"
+  ],
+  "texture_size_px": {
+    "Main": 2048
+  },
+  "texture_resolution_px": {
+    "GD02_ForkSignpost_Main_Albedo.png": [
+      2048,
+      2048
+    ],
+    "GD02_ForkSignpost_Main_MaskURP.png": [
+      2048,
+      2048
+    ],
+    "GD02_ForkSignpost_Main_Normal.png": [
+      2048,
+      2048
+    ],
+    "GD02_ForkSignpost_Main_ORM.png": [
+      2048,
+      2048
+    ]
+  },
+  "collision": true,
+  "collision_object": "GD02_ForkSignpost_Collision",
+  "unity": {
+    "pipeline": "URP Lit",
+    "normal_maps": "OpenGL +Y",
+    "MetallicSmoothness": "R metallic, G AO, A smoothness (1 - roughness)",
+    "ORM": "R AO, G roughness, B metallic",
+    "lod_group": "objects end in _LOD0/_LOD1/_LOD2 under one root"
+  },
+  "glb": "GD02_ForkSignpost.glb",
+  "fbx": "GD02_ForkSignpost.fbx",
+  "blend": "GD02_ForkSignpost.blend",
+  "reference": "art/references/GD02/sign-three-view-cand-2.png; docs/execution/2026-12-21 S1"
+}
