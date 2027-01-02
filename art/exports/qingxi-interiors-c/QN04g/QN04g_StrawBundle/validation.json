@@ -5,12 +5,12 @@
     {
       "check": "origin",
       "pass": true,
-      "detail": "LOD0 z from 0.0000 to 0.9833 m, x centre -0.0018 m (floor at z = 0, x centre -0.0018 by model_info)"
+      "detail": "LOD0 z from 0.0000 to 0.9754 m, x centre -0.0046 m (floor at z = 0, x centre -0.0046 by model_info)"
     },
     {
       "check": "lods",
       "pass": true,
-      "detail": "triangles LOD0/1/2 = 11328 / 5659 / 1672 (50% / 15%); objects 2 / 2 / 2"
+      "detail": "triangles LOD0/1/2 = 29094 / 14515 / 3769 (50% / 13%); objects 1 / 1 / 1"
     },
     {
       "check": "collision",
@@ -34,6 +34,9 @@
     }
   ],
   "mesh_qa_warnings": [
-    "hidden back-to-back faces: QN04g_StrawBundle_Detail_Parts_LOD0<->QN04g_StrawBundle_LOD0 (11 pairs) - delete to save tris"
+    "QN04g_StrawBundle_LOD0: ~84.04% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+    "QN04g_StrawBundle_LOD0: duplicate verts=11 loose verts=0",
+    "hidden back-to-back faces: QN04g_StrawBundle_LOD0 (74 pairs) - delete to save tris",
+    "1 parts fully enclosed, not touching (eyes/internals?): ['QN04g_StrawBundle_LOD0']"
   ]
 }

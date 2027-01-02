@@ -50,9 +50,7 @@ ITEM_SPEC = {   # item: (ID prefix, atlas px, collision box, reference)
     'CashBox': ('QN04e', 1024, False, _ref('QN04e', 'counterthings-three-view-cand-1.png')),
     'Steelyard': ('QN04e', 1024, False, _ref('QN04e', 'counterthings-three-view-cand-1.png')),
     'StrawPile': ('QN04g', 1024, False, _ref('QN04g', 'straw-three-view-cand-1.png')),
-    'StrawBundle': ('QN04g', 1024, False, _ref('QN04g', 'straw-three-view-cand-1.png')),
     'BrokenJar': ('QN04h', 1024, True, _ref('QN04h', 'broken-three-view-cand-1.png')),
-    'ShardPile': ('QN04h', 1024, False, _ref('QN04h', 'broken-three-view-cand-1.png')),
     'PoleBaskets': ('QN04i', 1024, False, _ref('QN04i', 'polebaskets-three-view-cand-1.png')),
 }
 
@@ -662,30 +660,6 @@ def _straw_strand(name, a, b, lift, r, m, root, segs=5, n=Vector((0, 0, 1))):
     return qc.tube(name, pts, [r] * (segs + 1), m, root, sides=3)
 
 
-def _seg_dist(a0, a1, b0, b1):
-    """Shortest distance between segments a0-a1 and b0-b1 (sampled, good enough at straw scale)."""
-    best = 9.0
-    for i in range(9):
-        p = a0.lerp(a1, i / 8)
-        d = b1 - b0
-        t = max(0.0, min(1.0, (p - b0).dot(d) / max(d.length_squared, 1e-12)))
-        best = min(best, (p - (b0 + d * t)).length)
-    return best
-
-
-def _clear_of(new, kept, min_angle=5.0, min_gap=0.006, min_any=0.0):
-    """A straight stalk new = (p0, p1) may go in when no kept stalk runs within min_angle degrees of parallel to it and
-    within min_gap of it: two thin tubes lying along each other read as one and their faces would coincide."""
-    d = (new[1] - new[0]).normalized()
-    for q0, q1 in kept:
-        if min_any > 0.0 and _seg_dist(new[0], new[1], q0, q1) < min_any:
-            return False
-        e = (q1 - q0).normalized()
-        if abs(d.dot(e)) > math.cos(math.radians(min_angle)) and _seg_dist(new[0], new[1], q0, q1) < min_gap:
-            return False
-    return True
-
-
 def straw_bulk_mat(name, col=(0.60, 0.46, 0.24), streak=False):
     """Packed straw (a bundle's skin, a heap's body): the thatch scan box-projected so its stalks run along world Z on
     the sides, with the dark gaps between stalks kept dark and the scan's height as relief."""
@@ -726,51 +700,6 @@ def uv_strip(o):
     at = o.data.attributes.new('uv_strip', 'FLOAT', 'FACE')
     at.data.foreach_set('value', [1.0 if len(p_.vertices) == 4 else 0.0 for p_ in o.data.polygons])
     return o
-
-
-def cut_ends_mat(name):
-    """The sawn end of a bundle of straw: packed hollow stalk ends, 3-5 mm across, each a gold ring round a dark hole,
-    the gaps between them dark."""
-    m = bpy.data.materials.new(name)
-    N, L, B = F._nodes(m)
-    tc = N.new('ShaderNodeTexCoord')
-    vo = N.new('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value = 260.0; vo.inputs['Randomness'].default_value = 0.9
-    L.new(tc.outputs['Object'], vo.inputs['Vector'])
-    vo2 = N.new('ShaderNodeTexVoronoi'); vo2.feature = 'DISTANCE_TO_EDGE'; vo2.inputs['Scale'].default_value = 260.0
-    vo2.inputs['Randomness'].default_value = 0.9
-    L.new(tc.outputs['Object'], vo2.inputs['Vector'])
-    ring = F._ramp(N, L, vo.outputs['Distance'], [(0.10, (0.10, 0.07, 0.04)), (0.18, (0.62, 0.47, 0.22)), (0.40, (0.55, 0.42, 0.20))])
-    c = F._mix(N, L, F._mth(N, L, 'SUBTRACT', 1.0, F._mask(N, L, vo2.outputs['Distance'], 0.02, 0.07)), ring, (0.12, 0.09, 0.05))
-    n1 = F._nz(N, L, 30.0, detail=3, rough=0.6)
-    c = F._mix(N, L, 1.0, c, F._ramp(N, L, n1, [(0.35, (0.82, 0.82, 0.8)), (0.65, (1.12, 1.05, 0.9))]), 'MULTIPLY')
-    L.new(c, B.inputs['Base Color'])
-    B.inputs['Roughness'].default_value = 0.9
-    L.new(F._bump(N, L, vo.outputs['Distance'], strength=0.6, dist=0.002), B.inputs['Normal'])
-    return m
-
-
-def crumb_bed_mat(name):
-    """Clay crumbs and pottery dust swept into a heap: red-brown fired-clay grit (2-6 mm lumps, a few pale chips of glaze),
-    dust-grey where it is fine, close to the earth floor it lies on."""
-    m = bpy.data.materials.new(name)
-    N, L, B = F._nodes(m)
-    tc = N.new('ShaderNodeTexCoord')
-    vo = N.new('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value = 220.0
-    L.new(tc.outputs['Object'], vo.inputs['Vector'])
-    vo2 = N.new('ShaderNodeTexVoronoi'); vo2.inputs['Scale'].default_value = 520.0
-    L.new(tc.outputs['Object'], vo2.inputs['Vector'])
-    n1 = F._nz(N, L, 9.0, detail=4, rough=0.6)
-    base = F._ramp(N, L, n1, [(0.35, (0.20, 0.15, 0.11)), (0.55, (0.30, 0.22, 0.155)), (0.75, (0.37, 0.31, 0.26))])
-    lumps = F._ramp(N, L, vo.outputs['Color'], [(0.0, (0.80, 0.72, 0.66)), (0.5, (1.05, 0.95, 0.88)), (0.85, (1.25, 1.05, 0.90)),
-                                                (0.97, (1.9, 1.8, 1.6))])
-    c = F._mix(N, L, 1.0, base, lumps, 'MULTIPLY')
-    grit = F._mask(N, L, vo2.outputs['Distance'], 0.05, 0.30)
-    c = F._mix(N, L, F._mth(N, L, 'MULTIPLY', F._mth(N, L, 'SUBTRACT', 1.0, grit), 0.6), c, (0.12, 0.09, 0.07))
-    L.new(c, B.inputs['Base Color'])
-    B.inputs['Roughness'].default_value = 0.95
-    h = F._mth(N, L, 'ADD', F._mth(N, L, 'MULTIPLY', vo.outputs['Distance'], -1.0), F._mth(N, L, 'MULTIPLY', grit, 0.4))
-    L.new(F._bump(N, L, h, strength=0.9, dist=0.003), B.inputs['Normal'])
-    return m
 
 
 def _hull_up(xs, zs):
@@ -905,119 +834,6 @@ def build_strawpile():
     return root, parts, det, meta
 
 
-def build_strawbundle():
-    """A bundle of rice straw 90 cm long and 20 cm thick standing on end, bound twice with straw rope and pinched in at
-    the bands. Its skin is ridged with the stalks lying side by side (each ridge a stalk), the top a ragged spray of cut
-    ends, the foot splayed a little; loose stalks arch over the skin."""
-    root = F.make_empty('QN04g_StrawBundle_Root')
-    rng = random.Random(67)
-    m_bulk = straw_bulk_mat('M_QN04g_BundleSkin', col=(0.70, 0.53, 0.24), streak=True)
-    m_end = cut_ends_mat('M_QN04g_BundleEnds')
-    m = stalk_mat('M_QN04g_StrawB')
-    m_r = straw_rope_mat('M_QN04g_StrawRope')
-    from mathutils import noise as mnoise
-    parts, det = [], []
-    R, H = 0.095, 0.90
-    bands = (0.25, 0.68)
-    pinch = lambda z: sum(0.016 * math.exp(-((z - zb) / 0.05) ** 2) for zb in bands)
-    splay = lambda z: 0.012 * max(0.0, 1 - z / 0.08) ** 2 + 0.008 * max(0.0, (z - (H - 0.10)) / 0.10) ** 2
-    NS, NZ = 96, 40
-    bm = bmesh.new()
-    uvl = bm.loops.layers.uv.new('GrainUV')
-    ridge_phase = [rng.uniform(0, 2 * math.pi) for _ in range(NS)]
-    rows = []
-    for i in range(NZ + 1):
-        z = H * i / NZ
-        row = []
-        for j in range(NS):
-            a = 2 * math.pi * j / NS
-            ridge = 0.0022 * (0.5 + 0.5 * math.cos(a * NS / 2))          # every other column a stalk's crown
-            rr = R - pinch(z) + splay(z) + ridge + 0.0015 * mnoise.noise(Vector((math.cos(a) * 3, math.sin(a) * 3, z * 8)))
-            row.append(bm.verts.new((rr * math.cos(a), rr * math.sin(a), z)))
-        rows.append(row)
-    for i in range(NZ):
-        for j in range(NS):
-            j2 = (j + 1) % NS
-            bm.faces.new((rows[i][j], rows[i][j2], rows[i + 1][j2], rows[i + 1][j]))
-    # the cut ends: a ragged top (rings stepping in, each vertex its own height) and a flat-ish foot
-    prev = rows[-1]
-    for k, f_ in enumerate((0.82, 0.60, 0.36)):
-        ring = []
-        for j in range(NS):
-            a = 2 * math.pi * j / NS
-            rr = (R + 0.006) * f_
-            ring.append(bm.verts.new((rr * math.cos(a), rr * math.sin(a), H + 0.004 * (k + 1) + rng.uniform(-0.006, 0.012))))
-        for j in range(NS):
-            j2 = (j + 1) % NS
-            bm.faces.new((prev[j], prev[j2], ring[j2], ring[j]))
-        prev = ring
-    ctop = bm.verts.new((0, 0, H + 0.012))
-    for j in range(NS):
-        bm.faces.new((prev[j], prev[(j + 1) % NS], ctop))
-    cbot = bm.verts.new((0, 0, 0.0))
-    for j in range(NS):
-        bm.faces.new((rows[0][(j + 1) % NS], rows[0][j], cbot))
-    for f in bm.faces:
-        f.normal_update()
-        c_ = f.calc_center_median()
-        out_ = Vector((c_.x, c_.y, 0.0)) if c_.z > 0.001 and c_.z < H - 0.001 else Vector((0, 0, 1 if c_.z > H / 2 else -1))
-        if f.normal.dot(out_) < 0:
-            f.normal_flip()
-        cap = abs(f.normal.z) > 0.5
-        for lp in f.loops:
-            co = lp.vert.co
-            lp[uvl].uv = (co.x / 0.8, co.y / 0.8) if cap else (co.z / 0.8, math.atan2(co.y, co.x) * R / 0.8)
-    core = qc.link('Core', bm, m_bulk, root, recalc=False)
-    core.data.materials.append(m_end)
-    for poly in core.data.polygons:   # the flat cut top and the foot show the stalks' hollow ends
-        if abs(poly.normal.z) > 0.6:
-            poly.material_index = 1
-    parts.append(core)
-    for zb in bands:
-        rb = R - pinch(zb) + 0.0022 + 0.0065 * 1.3
-        parts.append(E.ring_tube(f'Band_{zb}', (0, 0, zb), rb, 0.0065, m_r, root, axis='Z', n=32, sides=7))
-        parts.append(_knot(f'BandKnot_{zb}', Vector((0, -rb, zb)), 0.012, m_r, root, int(zb * 100)))
-    kept = []
-    k = 0
-    tries = 0
-    while k < 36 and tries < 2000:   # stalks arched over the skin
-        tries += 1
-        a = rng.uniform(0, 2 * math.pi)
-        z0 = rng.uniform(0.04, H - 0.30)
-        z1 = z0 + rng.uniform(0.16, 0.30)
-        a1 = a + rng.uniform(-0.25, 0.25)
-        def on(aa, z):
-            r = R - pinch(z) + splay(z) - 0.001
-            return Vector((r * math.cos(aa), r * math.sin(aa), z))
-        p0, p1 = on(a, z0), on(a1, z1)
-        nrm = Vector((math.cos((a + a1) / 2), math.sin((a + a1) / 2), 0))
-        lift = rng.uniform(0.009, 0.016)
-        mid = (p0 + p1) / 2 + nrm * lift
-        if not (_clear_of((p0, mid), kept, 8.0, 0.008, 0.0045) and _clear_of((mid, p1), kept, 8.0, 0.008, 0.0045)):
-            continue
-        kept += [(p0, mid), (mid, p1)]
-        det.append(_straw_strand(f'Stalk_{k}', p0, p1, lift, 0.0016, m, root, segs=6, n=nrm))
-        k += 1
-    k = 0
-    tries = 0
-    while k < 24 and tries < 3000:   # a few longer stalks standing out of the cut top, splayed outward
-        tries += 1
-        a = rng.uniform(0, 2 * math.pi)
-        r0 = rng.uniform(0.0, R - 0.01)
-        p0 = Vector((r0 * math.cos(a), r0 * math.sin(a), H - 0.015))
-        lean = rng.uniform(0.2, 0.7) * (r0 / R + 0.25)
-        p1 = p0 + Vector((math.cos(a) * lean * 0.10, math.sin(a) * lean * 0.10, rng.uniform(0.04, 0.10)))
-        if not _clear_of((p0, p1), kept, 8.0, 0.006, 0.0035):
-            continue
-        kept.append((p0, p1))
-        det.append(uv_strip(qc.tube(f'Top_{k}', [p0, p0.lerp(p1, 0.5), p1], [0.0015] * 3, m, root, sides=3)))
-        k += 1
-    meta = {'name_zh': '一捆稻草', 'size': '0.23 x 0.23 x 1.0 m', 'collision': False,
-            'origin_axis': 'origin on the bundle axis; the spray of cut ends leans one way, so x is not the bounds centre',
-            'note': '90 cm 長的稻草捆直立：表面一條條稻稈的稜、兩道草繩勒出腰，腳微微散開，頂上一叢參差的切口往外散，外面還有幾十根散稈。'}
-    return root, parts, det, meta
-
-
 # ---------------------------------------------------------------- QN04h broken pottery
 def _hole(o, centre_a, z0, z1, half, seed, raw=1.0):
     """Knock a jagged hole through a thrown body (both walls) round angle centre_a between heights z0..z1 (m), bridge the
@@ -1084,29 +900,6 @@ def build_brokenjar():
     return root, [o], [], meta
 
 
-def _shard(name, root, mat, rng, size, curve, t=0.0055):
-    """A curved shard: a random star outline bent onto a cylinder of radius 1/curve, t thick, edges raw (glaze_chip)."""
-    bm = bmesh.new()
-    n = 7
-    pts = []
-    for j in range(n):
-        a = 2 * math.pi * j / n + rng.uniform(-0.25, 0.25)
-        r = size * rng.uniform(0.55, 1.0)
-        pts.append((r * math.cos(a), r * math.sin(a) * rng.uniform(0.6, 1.0)))
-    def bend(x, y, z):
-        return Vector((x, y, z + curve * x * x / 2))
-    top = [bm.verts.new(bend(x, y, t)) for x, y in pts]
-    bot = [bm.verts.new(bend(x, y, 0.0)) for x, y in pts]
-    ct, cb = bm.verts.new(bend(0, 0, t)), bm.verts.new(bend(0, 0, 0.0))
-    for j in range(n):
-        j2 = (j + 1) % n
-        bm.faces.new((ct, top[j], top[j2]))
-        bm.faces.new((cb, bot[j2], bot[j]))
-        bm.faces.new((bot[j], bot[j2], top[j2], top[j]))
-    return qc.link(name, bm, mat, root, attrs={'glaze_chip': lambda co: 0.85 if abs(co.z - t / 2) < t * 0.45 and (co.x ** 2 + co.y ** 2) > (size * 0.4) ** 2 else 0.15},
-                   recalc=False)
-
-
 def _settle(o, supports, bite=0.0012):
     """Drop o straight down until it rests: on the floor (its lowest point at z = 0) or on the first of `supports` under
     it, sunk `bite` into it so the two touch."""
@@ -1127,95 +920,6 @@ def _settle(o, supports, bite=0.0012):
                 drop = min(drop, d + bite)
     o.location.z -= drop
     bpy.context.view_layer.update()
-
-
-def build_shardpile():
-    """A low pile of broken pottery (55 cm across): curved shards of brown, green and black jars, each tilted its own way
-    and dropped until it rests on the floor or on the shards already there; a broken bowl on top. The pile stays a low
-    mound (a shard that would stand above it goes elsewhere)."""
-    root = F.make_empty('QN04h_ShardPile_Root')
-    rng = random.Random(251)
-    mats = [qc.glaze('M_QN04h_Shard_Brown', 'soy', 251.1), qc.glaze('M_QN04h_Shard_Green', 'green', 252.3),
-            qc.glaze('M_QN04h_Shard_Black', 'black', 253.7)]
-    parts = []
-    # the bed: crumbs and clay dust in a low mound with a ragged edge under everything (what every shard rests on)
-    from mathutils import noise as mnoise
-    def brim(th):
-        return 0.25 * (1 + 0.12 * math.sin(3 * th + 0.7) + 0.07 * math.sin(7 * th + 2.0) + 0.05 * math.sin(13 * th))
-    def bed_h(x, y):
-        th = math.atan2(y, x)
-        rho = math.hypot(x, y) / brim(th)
-        if rho >= 1.0:
-            return 0.0
-        return 0.013 * (1 - rho * rho) ** 0.8 * (1 + 0.35 * mnoise.noise(Vector((x * 30, y * 30, 3.1))))
-    bm = bmesh.new()
-    uvl = bm.loops.layers.uv.new('GrainUV')
-    NR, NA = 8, 40
-    rings = []
-    for k in range(NR + 1):
-        ring = []
-        for j in range(NA):
-            th = 2 * math.pi * j / NA
-            rr = brim(th) * (k / NR) ** 0.85
-            x, y = rr * math.cos(th), rr * math.sin(th) * 0.88
-            ring.append(bm.verts.new((x, y, bed_h(x, y / 0.88) + (0.0008 if k < NR else 0.0))))
-        rings.append(ring)
-    ctr = bm.verts.new((0, 0, bed_h(0, 0) + 0.0008))
-    for j in range(NA):
-        bm.faces.new((ctr, rings[1][j], rings[1][(j + 1) % NA]))
-    for k in range(1, NR):
-        for j in range(NA):
-            j2 = (j + 1) % NA
-            bm.faces.new((rings[k][j], rings[k + 1][j], rings[k + 1][j2], rings[k][j2]))
-    for f in bm.faces:
-        f.normal_update()
-        if f.normal.z < 0:
-            f.normal_flip()
-        for lp in f.loops:
-            lp[uvl].uv = (lp.vert.co.x / 0.6 + 0.5, lp.vert.co.y / 0.6 + 0.5)
-    bed = qc.link('Bed', bm, crumb_bed_mat('M_QN04h_ClayBed'), root, recalc=False)
-    parts.append(bed)
-    mound = lambda x, y: 0.012 + 0.06 * max(0.0, 1 - (x * x + y * y) / 0.05)
-    for k in range(40):
-        size = rng.uniform(0.03, 0.075)
-        sh = _shard(f'Shard_{k}', root, mats[k % 3 if rng.random() < 0.7 else 0], rng, size, rng.uniform(4.0, 11.0))
-        sh.rotation_euler = (rng.uniform(0.06, 0.32) * rng.choice((-1, 1)), rng.uniform(0.05, 0.30) * rng.choice((-1, 1)),
-                             rng.uniform(0, 6.28))
-        for _try in range(14):
-            a = rng.uniform(0, 2 * math.pi)
-            r = min(brim(a) * 0.80, abs(rng.gauss(0, 0.11)))   # on the bed, never past its ragged edge
-            x, y = r * math.cos(a), r * math.sin(a) * 0.85
-            sh.location = (x, y, 0.6)
-            _settle(sh, parts)
-            top = max((sh.matrix_world @ v.co).z for v in sh.data.vertices)
-            if top <= mound(x, y):
-                break
-        parts.append(sh)
-    for k in range(16):   # chips that skittered out to the thin edge of the crumbs
-        sh = _shard(f'Chip_{k}', root, mats[k % 3], rng, rng.uniform(0.012, 0.022), rng.uniform(4.0, 9.0))
-        sh.rotation_euler = (rng.uniform(-0.15, 0.15), rng.uniform(-0.15, 0.15), rng.uniform(0, 6.28))
-        for _try in range(12):   # it has to come to rest in the crumbs themselves, not perched on a shard's edge
-            a = rng.uniform(0, 2 * math.pi)
-            r = brim(a) * rng.uniform(0.80, 0.93)
-            x, y = r * math.cos(a), r * math.sin(a) * 0.88
-            sh.location = (x, y, 0.6)
-            _settle(sh, parts)
-            bpy.context.view_layer.update()
-            low = min((sh.matrix_world @ v.co).z for v in sh.data.vertices)
-            if low <= bed_h(x, y / 0.88) + 0.0016:
-                break
-        parts.append(sh)
-    m_b = qc.glaze('M_QN04h_HalfBowl', 'cream', 255.1)
-    bk, _ = P.open_vessel('HalfBowl', root, m_b, [(31, 0), (60, 25), (72, 55), (75, 60)], 4.0, 1.5, 255.1, foot_cut=5.0, rib=0.15)
-    _hole(bk, 0.0, 0.012, 0.075, 1.35, 257)
-    bk.rotation_euler = (0.30, -0.15, 2.2)
-    bk.location = (0.04, -0.03, 0.6)
-    _settle(bk, parts)
-    parts.append(bk)
-    meta = {'name_zh': '碎陶片堆', 'size': '0.75 x 0.65 x 0.09 m', 'collision': False,
-            'origin_axis': 'origin under the pile\'s middle; the shards fall where they fall, so x is not the bounds centre',
-            'note': '一堆破陶：底下一層紅褐陶土碎屑的低矮土堆，邊緣參差；褐、青、黑三種釉的弧形碎片四十片各自斜躺在上面或下面的碎片上，土堆邊上還散著十幾片濺出來的小碎片，最上面一只缺了大半邊的碗；破口露紅褐胎。'}
-    return root, parts, [], meta
 
 
 # ---------------------------------------------------------------- QN04i carrying pole and baskets
@@ -1288,9 +992,10 @@ def build_polebaskets():
     return root, parts, [], meta
 
 
+# 12-22: StrawBundle and ShardPile are built and exported by build_qn_r1222.py
 ITEMS = {'Counter': build_counter, 'StrawJar_A': build_strawjar_a, 'StrawJar_B': build_strawjar_b, 'BowlBundle': build_bowlbundle,
          'Abacus': build_abacus, 'Ledger': build_ledger, 'CashBox': build_cashbox, 'Steelyard': build_steelyard,
-         'StrawPile': build_strawpile, 'StrawBundle': build_strawbundle, 'BrokenJar': build_brokenjar, 'ShardPile': build_shardpile,
+         'StrawPile': build_strawpile, 'BrokenJar': build_brokenjar,
          'PoleBaskets': build_polebaskets}
 
 

@@ -535,6 +535,7 @@ def build_stove():
     return root, parts, [], meta
 
 
+# 12-22: the Stove (from build_stove here) are built and exported by build_qn_r1222.py
 ITEMS = {'Stove': build_stove}
 
 

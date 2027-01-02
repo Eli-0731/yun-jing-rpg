@@ -4,50 +4,50 @@
   "minTier": "standard",
   "detailObjects": [],
   "name_zh": "青釉矮罐（布蒙口、麻線綁）",
-  "note": "0.24 x 0.24 x 0.22 m。矮胖青灰釉罐，口上蒙一塊粗布、麻線綁兩圈，布邊垂到肩上一褶一褶，線頭垂下來。",
+  "note": "0.24 x 0.24 x 0.21 m。矮胖灰青釉罐，腳邊釉磨掉露胎；口上蒙一塊粗麻布，麻線在口沿下繞兩圈打蝴蝶結，布邊往外撐開一褶一褶、四角垂得長，邊緣撕得不齊、有散線。",
   "units": "meters",
   "front": "-Y (Blender)",
   "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
   "origin": "bottom-center at z=0 (floor or table top), front facing -Y",
   "dimensions_m": [
-    0.259,
-    0.2588,
-    0.216
+    0.2884,
+    0.2629,
+    0.2072
   ],
   "bounds_min_m": [
-    -0.1277,
-    -0.1319,
+    -0.1442,
+    -0.1245,
     0.0
   ],
   "bounds_max_m": [
-    0.1313,
-    0.1269,
-    0.216
+    0.1442,
+    0.1384,
+    0.2072
   ],
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 18506,
+      "triangles": 25978,
       "objects": 1,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 9252,
+      "triangles": 12988,
       "objects": 1,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 2774,
+      "triangles": 3826,
       "objects": 1,
       "objects_without_detail": 1,
       "materials": 1
     }
   },
   "lod_totals": {
-    "LOD0": 18506,
-    "LOD1": 9252,
-    "LOD2": 2774
+    "LOD0": 25978,
+    "LOD1": 12988,
+    "LOD2": 3826
   },
   "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
   "materials": [
@@ -91,5 +91,5 @@
   "fbx": "QN03f_Jar_Cloth.fbx",
   "blend": "QN03f_Jar_Cloth.blend",
   "reference": "art/references/QN03f/prompt.txt (canisters-three-view-cand-1.png)",
-  "collision_note": "a small piece on a table or shelf, never in the way"
+  "collision_note": "small goods on a shelf or the floor: no collider of their own"
 }

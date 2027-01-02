@@ -5,12 +5,12 @@
     {
       "check": "origin",
       "pass": true,
-      "detail": "LOD0 z from 0.0000 to 0.1603 m, x centre 0.0162 m (floor at z = 0, x centre 0.0162 by model_info)"
+      "detail": "LOD0 z from 0.0000 to 0.1185 m, x centre -0.0072 m (floor at z = 0, x centre -0.0072 by model_info)"
     },
     {
       "check": "lods",
       "pass": true,
-      "detail": "triangles LOD0/1/2 = 7440 / 3719 / 1115 (50% / 15%); objects 1 / 1 / 1"
+      "detail": "triangles LOD0/1/2 = 15256 / 7628 / 2101 (50% / 14%); objects 1 / 1 / 1"
     },
     {
       "check": "collision",
@@ -34,6 +34,6 @@
     }
   ],
   "mesh_qa_warnings": [
-    "hidden back-to-back faces: QN04h_ShardPile_LOD0 (675 pairs) - delete to save tris"
+    "hidden back-to-back faces: QN04h_ShardPile_LOD0 (59 pairs) - delete to save tris"
   ]
 }

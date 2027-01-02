@@ -4,7 +4,7 @@
   "minTier": "standard",
   "detailObjects": [],
   "name_zh": "茶屋燒水的磚灶",
-  "note": "1.40 x 0.70 x 0.80 m (stove), firewood bundle 0.44 m long beside it。青灰磚一塊塊砌（順砌、錯半磚），灶面三塊厚木板、一大一小兩個灶口有鐵口圈，小灶口加三根承壺鐵條；正面兩個拱形添柴口，拱圈是楔形立磚，灶膛裡灰燼和炭火；灰泥補塊、添柴口上方和灶面前緣的煙燻、牆腳潮痕做在材質裡。炭火是獨立的發光材質（Embers）。左邊一捆劈柴，草繩綁兩道。",
+  "note": "1.40 x 0.70 x 0.80 m (stove), firewood bundle 0.44 m long beside it。青灰磚整塊砌（順砌、轉角一皮順一皮丁互咬），磚縫填滿灰白石灰漿；灶面三塊厚木板、一大一小兩個灶口有鐵口圈，小灶口加三根承壺鐵條；正面兩個拱形添柴口，拱圈是楔形立磚，灶膛裡灰燼和炭火；四角還留著一塊塊真的有厚度的老灰泥、邊緣撕得不齊，添柴口上方燻黑，牆腳潮黑長青苔。炭火是獨立的發光材質（Embers）。左邊一捆劈柴，草繩綁兩道。",
   "units": "meters",
   "front": "-Y (Blender)",
   "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
@@ -26,28 +26,28 @@
   ],
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 26840,
+      "triangles": 39280,
       "objects": 2,
       "objects_without_detail": 2,
       "materials": 2
     },
     "LOD1": {
-      "triangles": 13420,
+      "triangles": 19640,
       "objects": 2,
       "objects_without_detail": 2,
       "materials": 2
     },
     "LOD2": {
-      "triangles": 3999,
+      "triangles": 5876,
       "objects": 2,
       "objects_without_detail": 2,
       "materials": 2
     }
   },
   "lod_totals": {
-    "LOD0": 26840,
-    "LOD1": 13420,
-    "LOD2": 3999
+    "LOD0": 39280,
+    "LOD1": 19640,
+    "LOD2": 5876
   },
   "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
   "materials": [

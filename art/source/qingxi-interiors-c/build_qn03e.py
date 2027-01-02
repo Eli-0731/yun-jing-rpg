@@ -45,7 +45,6 @@ def _ref(id_, f):
 
 ITEM_SPEC = {
     'TeaShelf': ('QN03e', 2048, True, _ref('QN03e', 'teashelf-three-view-cand-2.png')),
-    'Counter': ('QN03l', 2048, True, _ref('QN03l', 'counter-three-view-cand-2.png')),
     'Vat': ('QN03k', 1024, True, _ref('QN03k', 'watervat-three-view-cand-2.png')),
     'Bucket': ('QN03k', 1024, False, _ref('QN03k', 'watervat-three-view-cand-2.png')),
     'Kettle_Copper': ('QN03m', 1024, False, _ref('QN03m', 'kettles-three-view-cand-2.png')),
@@ -56,7 +55,6 @@ ITEM_SPEC = {
     'BlindRoll': ('QN03j', 1024, False, _ref('QN03j', 'blindroll-three-view-cand-2.png')),
     'Jar_A': ('QN03f', 1024, False, _ref('QN03f', 'canisters-three-view-cand-1.png')),
     'Jar_B': ('QN03f', 1024, False, _ref('QN03f', 'canisters-three-view-cand-1.png')),
-    'Jar_Cloth': ('QN03f', 1024, False, _ref('QN03f', 'canisters-three-view-cand-1.png')),
     'Tin_A': ('QN03f', 1024, False, _ref('QN03f', 'canisters-three-view-cand-1.png')),
     'Tin_B': ('QN03f', 1024, False, _ref('QN03f', 'canisters-three-view-cand-1.png')),
     'Tube': ('QN03f', 1024, False, _ref('QN03f', 'canisters-three-view-cand-1.png')),
@@ -1964,46 +1962,6 @@ def build_kettle_tin():
 
 
 # ---------------------------------------------------------------- QN03f cloth-covered jar and tin canisters
-def build_jar_cloth():
-    root = F.make_empty('QN03f_Jar_Cloth_Root')
-    mat = qc.glaze('M_QN03f_Jar_Cloth_Glaze', 'celadon', 17.9)
-    N, L = mat.node_tree.nodes, mat.node_tree.links
-    B = next(n for n in N if n.type == 'BSDF_PRINCIPLED')
-    lk = next(l for l in L if l.to_socket == B.inputs['Base Color'])
-    c = F._mix(N, L, 0.55, lk.from_socket, (0.13, 0.135, 0.11))   # the three-view's jar is a muddy grey-green, not jade
-    L.remove(lk); L.new(c, B.inputs['Base Color'])
-    m_c = cloth_mat('M_QN03f_Jar_Cloth_Cloth', col=(0.44, 0.36, 0.25))
-    m_r = qb.rope_mat('M_QN03f_Jar_Cloth_String')
-    wall = [(62, 6), (74, 14), (104, 56), (118, 100), (112, 140), (90, 168), (70, 180), (62, 186)]
-    wall = C.densify_profile(wall, max_step_mm=6.0)
-    foot = wall[0][0]
-    out = [(0, 3), (foot - 6, 3), (foot - 5, 0), (foot - 1, 0), (foot + 1, 2), *wall[1:]]
-    rim = [(66, 190), (70, 196), (68, 201), (62, 202), (56, 198), (54, 188), (58, 178)]
-    inner = [(r - 5, z) for r, z in reversed(wall) if 12 < z < 172]
-    body = C.revolve('Jar_Cloth_Body', C.densify_profile(out + rim + inner + [(foot - 7, 10), (0, 10)], max_step_mm=6.0), root, mat,
-                     phase=0.9, handthrown=True, mouth_z=202, foot_cutoff_mm=12.0, rib_amp_mm=0.5)
-    parts = [body]
-    # the cloth: a dome over the mouth, gathered at the neck by the string, a skirt falling in folds to the shoulder
-    rng = random.Random(7)
-    prof = [(0.002, 0.216), (0.030, 0.214), (0.056, 0.208), (0.075, 0.198), (0.0705, 0.188), (0.073, 0.180), (0.095, 0.170), (0.116, 0.152),
-            (0.124, 0.141)]
-    bm = F.make_lathe_bmesh(prof, sides=48, wobble_amp=0.0, seed=7)
-    for v in bm.verts:
-        r = math.hypot(v.co.x, v.co.y)
-        if r > 0.07:   # folds and an uneven hem below the string
-            a = math.atan2(v.co.y, v.co.x)
-            f = 0.006 * math.sin(7 * a + 0.7) + 0.004 * math.sin(11 * a + 2.1)
-            v.co.x += math.cos(a) * f
-            v.co.y += math.sin(a) * f
-            if v.co.z < 0.15:
-                v.co.z += 0.022 * (0.5 + 0.5 * math.sin(3 * a + 1.3)) + 0.008 * math.sin(9 * a)
-    res = bmesh.ops.solidify(bm, geom=list(bm.faces), thickness=-0.0025)
-    parts.append(F.finalize_bmesh(bm, 'Cloth', root, m_c, grain_axis='Z', smooth=True, seed=72))
-    for j in range(2):
-        parts.append(ring_tube(f'String_{j}', (0, 0, 0.184 + j * 0.004), 0.0768, 0.0022, m_r, root, n=40, sides=5))
-    parts.append(rope_tube('String_End', [(0.073, -0.018, 0.184), (0.084, -0.032, 0.170), (0.090, -0.042, 0.140)], 0.0022, m_r, root))
-    return root, parts, [], {'name_zh': '青釉矮罐（布蒙口、麻線綁）', 'size': '0.24 x 0.24 x 0.22 m',
-                             'note': '矮胖青灰釉罐，口上蒙一塊粗布、麻線綁兩圈，布邊垂到肩上一褶一褶，線頭垂下來。'}
 
 
 def _tin(tag, R, H, seed, dents):
@@ -2034,16 +1992,16 @@ def build_tin_b():
                               'note': '比 A 細高，一處深一點的凹痕。'}
 
 
+# 12-22: Counter (from build_counter here) and Jar_Cloth are built and exported by build_qn_r1222.py
 ITEMS = {
     'TeaShelf': build_teashelf,
-    'Counter': build_counter,
     'Vat': build_vat,
     'Bucket': build_bucket,
     'Kettle_Copper': build_kettle_copper,
     'PriceBoard': build_priceboard,
     'HangLamp': build_hanglamp,
     'BlindRoll': build_blindroll,
-    'Jar_A': build_jar_a, 'Jar_B': build_jar_b, 'Jar_Cloth': build_jar_cloth, 'Tin_A': build_tin_a, 'Tin_B': build_tin_b,
+    'Jar_A': build_jar_a, 'Jar_B': build_jar_b, 'Tin_A': build_tin_a, 'Tin_B': build_tin_b,
     'Tube': build_tube, 'Basket': build_basket, 'BowlStack': build_bowlstack, 'SaucerStack': build_saucerstack,
     'Gongfu': build_gongfu,
     'PegRail': build_pegrail, 'Sieve': build_sieve,

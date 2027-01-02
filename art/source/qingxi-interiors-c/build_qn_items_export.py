@@ -30,7 +30,6 @@ from build_qn02d_common import (   # noqa: E402
 MODULES = {
     'build_qn03b': ('QN03b', 2048, True, 'art/references/QN03b/prompt.txt (table-bench-three-view-cand-1.png)'),
     'build_qn03c': ('QN03c', 1024, False, 'art/references/QN03c/prompt.txt (teaset-three-view-cand-3.png)'),
-    'build_qn03d': ('QN03d', 2048, True, 'art/references/QN03d/prompt.txt (stove-three-view-cand-2.png)'),
     'build_qn04b': ('QN04b', 2048, True, 'art/references/QN04b/prompt.txt (shelf-three-view-cand-1.png)'),
     'build_qn04c': ('QN04c', 1024, None, 'art/references/QN04c/prompt.txt (pottery-three-view-cand-4.png)'),
     'build_qn03a': ('QN03a', 2048, None, 'art/references/QN03a/prompt.txt (plankbay-three-view-cand-1.png)'),
@@ -65,6 +64,74 @@ def bbox_box(name, objs):
     return o
 
 
+def boxes_mesh(name, boxes):
+    bm = bmesh.new()
+    for lo, hi in boxes:
+        r = bmesh.ops.create_cube(bm, size=1.0)
+        for v in r['verts']:
+            v.co = [(lo[i] + hi[i]) / 2 + v.co[i] * (hi[i] - lo[i]) for i in range(3)]
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(o)
+    o.display_type = 'WIRE'
+    return o
+
+
+def twin_faces(o):
+    """Parts that repeat many times (the pan tiles of a roof) may share the atlas space of a few of them: FACE attributes
+    uv_own (this copy's number, 0 = not shared), uv_from (the copy whose UVs it uses) and uv_fi (which face of the copy), and a
+    POINT attribute uv_vi (which vertex of the copy). Returns ({face index: key}, {face index: key of its master}, vertex numbers)."""
+    A = o.data.attributes
+    if 'uv_own' not in A:
+        return {}, {}, []
+    own, frm, fi = ([int(round(d.value)) for d in A[k].data] for k in ('uv_own', 'uv_from', 'uv_fi'))
+    return ({i: (own[i], fi[i]) for i in range(len(own)) if own[i] and own[i] == frm[i]},
+            {i: (frm[i], fi[i]) for i in range(len(own)) if own[i] and own[i] != frm[i]}, [int(round(d.value)) for d in A['uv_vi'].data])
+
+
+def fill_unbaked(tex):
+    """The bake leaves black where no island lies. A face whose island is smaller than one texel, or whose texels all belong to
+    a neighbour, then shows as a black triangle. Fill those texels with the colours round them (averaged down a pyramid and back)."""
+    ims = {}
+    for k in ('Albedo', 'Normal', 'ORM', 'MaskURP'):
+        im = bpy.data.images.load(str(tex[k]), check_existing=False)
+        im.colorspace_settings.name = 'Non-Color'
+        im.alpha_mode = 'CHANNEL_PACKED'
+        w, h = im.size
+        a = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(a)
+        ims[k] = (im, a.reshape(h, w, 4))
+    ok = ims['ORM'][1][:, :, 1] > 0.004                       # nothing baked has a roughness of 0
+    for k, (im, a) in ims.items():
+        lv = [(a * ok[..., None], ok.astype(np.float32))]
+        while lv[-1][1].shape[0] > 1:
+            c, w = lv[-1]
+            n = c.shape[0] // 2
+            c, w = c.reshape(n, 2, n, 2, 4).sum((1, 3)), w.reshape(n, 2, n, 2).sum((1, 3))
+            q = np.maximum(w, 1e-9)[..., None]
+            lv.append((c / q * (w > 0)[..., None], (w > 0).astype(np.float32)))
+        out = lv[-1][0]
+        for c, w in lv[-2::-1]:
+            up = out.repeat(2, 0).repeat(2, 1)
+            out = np.where(w[..., None] > 0, c, up)
+        im.pixels.foreach_set(np.clip(out, 0, 1).astype(np.float32).ravel())
+        im.filepath_raw = str(tex[k])
+        im.file_format = 'PNG'
+        im.save()
+        bpy.data.images.remove(im)
+    print(f'FILLED {100 * (1 - ok.mean()):.1f}% of the atlas was not baked')
+
+
+def drop_packed_maps():
+    """Remove the maps a builder computed and packed (float images, 64 MB each) once no exported mesh uses them;
+    the builder makes them again, so they must not travel in the .blend."""
+    used = {n.image for o in bpy.data.objects if o.type == 'MESH' for sl in o.material_slots
+            if sl.material and sl.material.use_nodes for n in sl.material.node_tree.nodes if n.type == 'TEX_IMAGE'}
+    for im in list(bpy.data.images):
+        if im.packed_file and im.is_float and im not in used:
+            bpy.data.images.remove(im)
+
+
 def run(mod_name, item):
     mod = importlib.import_module(mod_name)
     # a module may hold items of several IDs (build_qn03e: the r4 tea-house dressing QN03e-QN03n); its ITEM_SPEC gives
@@ -73,6 +140,7 @@ def run(mod_name, item):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     asset = f'{prefix}_{item}'
     root0, parts, dets, meta = mod.build(item)
+    size = meta.get('atlas', size)   # batch three: a big piece (a roof, a whole floor of litter) asks for 2048 in its meta
     if want_col is None:   # per item: anything standing on the floor taller than 0.3 m gets a box
         want_col = meta.get('collision', False)
     scene = bpy.context.scene
@@ -100,7 +168,10 @@ def run(mod_name, item):
 
     root = bpy.data.objects.new(asset, None)
     scene.collection.objects.link(root)
-    col_obj = bbox_box(f'{asset}_Collision', main_parts) if want_col else None
+    col_obj = None
+    if want_col:   # meta['collision_boxes'] = [(lo, hi), ...] where one box round everything would block a doorway or a whole corner
+        col_obj = (boxes_mesh(f'{asset}_Collision', meta['collision_boxes']) if meta.get('collision_boxes')
+                   else bbox_box(f'{asset}_Collision', main_parts))
 
     bpy.ops.object.select_all(action='DESELECT')
     for o in main_parts:
@@ -141,10 +212,13 @@ def run(mod_name, item):
     # faces tagged 'uv_strip' (the sides of thin swept tubes such as straw stalks) keep their GrainUV as one long strip per
     # tube instead of one sliver island per face, which leaves hundreds of tubes under a texel each after packing
     strip = [o for o in bake_objs if o.data.attributes.get('uv_strip') is not None]
-    if strip:
+    twins = {o.name: twin_faces(o) for o in bake_objs}
+    shared = any(t[1] for t in twins.values())
+    if strip or shared:
         for o in bake_objs:
             at = o.data.attributes.get('uv_strip')
-            flags = [at.data[i].value < 0.5 if at is not None else True for i in range(len(o.data.polygons))]
+            tw = twins[o.name][1]
+            flags = [(at.data[i].value < 0.5 if at is not None else True) and i not in tw for i in range(len(o.data.polygons))]
             o.data.polygons.foreach_set('select', flags)
         bpy.ops.object.mode_set(mode='EDIT')
     else:
@@ -159,7 +233,7 @@ def run(mod_name, item):
             at = o.data.attributes.get('uv_strip')
             uv = o.data.uv_layers['BakeUV'].data
             for i, poly in enumerate(o.data.polygons):
-                if (at is None or at.data[i].value < 0.5) and poly.area > 1e-8:
+                if (at is None or at.data[i].value < 0.5) and poly.area > 1e-8 and i not in twins[o.name][1]:
                     us = [uv[li].uv for li in poly.loop_indices]
                     a2 = sum(abs((us[k].x - us[0].x) * (us[k + 1].y - us[0].y) - (us[k + 1].x - us[0].x) * (us[k].y - us[0].y))
                              for k in range(1, len(us) - 1)) / 2
@@ -185,27 +259,60 @@ def run(mod_name, item):
             continue
         uv = o.data.uv_layers['BakeUV'].data
         for poly, val in zip(o.data.polygons, at.data):
-            if 0.0 < val.value < 1.0:
+            if val.value > 0.0 and val.value != 1.0:
                 for li in poly.loop_indices:
                     uv[li].uv = uv[li].uv * val.value
+    if shared:
+        for o in bake_objs:
+            tw = twins[o.name][1]
+            o.data.polygons.foreach_set('select', [i not in tw for i in range(len(o.data.polygons))])
     bpy.ops.object.mode_set(mode='EDIT')
     ts = bpy.context.scene.tool_settings
     sync = ts.use_uv_select_sync
     ts.use_uv_select_sync = True   # every face's UVs selected with the mesh, the shrunk ones included: pack them all
-    bpy.ops.mesh.select_all(action='SELECT')
-    bpy.ops.uv.pack_islands(udim_source='CLOSEST_UDIM', rotate=True, scale=True, margin_method='SCALED', margin=0.004)
+    if not shared:
+        bpy.ops.mesh.select_all(action='SELECT')
+    if meta.get('uv_margin_px'):   # a piece of thousands of small islands: the usual gap would be most of the atlas
+        bpy.ops.uv.pack_islands(udim_source='CLOSEST_UDIM', rotate=True, scale=True, margin_method='FRACTION', margin=meta['uv_margin_px'] / size)
+    else:
+        bpy.ops.uv.pack_islands(udim_source='CLOSEST_UDIM', rotate=True, scale=True, margin_method='SCALED', margin=0.004)
     ts.use_uv_select_sync = sync
     bpy.ops.object.mode_set(mode='OBJECT')
     for o in bake_objs:   # the tag has done its job: keep it out of the exported meshes
-        for an in ('uv_small', 'uv_strip'):
+        for an in ('uv_small', 'uv_strip', 'uv_own', 'uv_from', 'uv_fi', 'uv_vi'):
             if an in o.data.attributes:
                 o.data.attributes.remove(o.data.attributes[an])
     for o in bake_objs:
         uv = o.data.uv_layers['BakeUV'].data
+        for i in twins[o.name][1]:   # filled in below
+            for li in o.data.polygons[i].loop_indices:
+                uv[li].uv = (0.0, 0.0)
         c = np.empty(len(uv) * 2, np.float32); uv.foreach_get('uv', c)
         assert c.min() > -1e-4 and c.max() < 1 + 1e-4, f'{o.name}: BakeUV outside 0-1 ({c.min():.3f}..{c.max():.3f})'
+    twin_loops = {}
+    for o in bake_objs:   # the copies take their master's UVs, one tile over while baking so that only the masters are baked
+        masters, tw, vi = twins[o.name]
+        if not tw:
+            continue
+        uv, me, src = o.data.uv_layers['BakeUV'].data, o.data, {}
+        for i, key in masters.items():
+            for li in me.polygons[i].loop_indices:
+                src[key, vi[me.loops[li].vertex_index]] = uv[li].uv.copy()
+        ls = []
+        for i, key in tw.items():
+            for li in me.polygons[i].loop_indices:
+                q = src[key, vi[me.loops[li].vertex_index]]
+                uv[li].uv = (q.x + 2.0, q.y)
+                ls.append(li)
+        twin_loops[o.name] = ls
+        print('UV_SHARED', o.name, len(masters), 'faces baked,', len(tw), 'share them')
     tex_dir = TOOLING_ROOT / f'bake-cache/qingxi-interiors-c/{prefix}/{item}'
-    tex = bake_pbr_atlas(bake_objs, tex_dir, prefix=asset, size=size, samples=16, ao_samples=32, margin=8)
+    tex = bake_pbr_atlas(bake_objs, tex_dir, prefix=asset, size=size, samples=16, ao_samples=32, margin=meta.get('uv_margin_px', 8))
+    fill_unbaked(tex)
+    for o in bake_objs:
+        for li in twin_loops.get(o.name, ()):
+            d = o.data.uv_layers['BakeUV'].data[li]
+            d.uv = (d.uv.x - 2.0, d.uv.y)
     for o in bake_objs:
         drop_uv_except(o, 'BakeUV')
     mat = make_baked_pbr_material(f'M_{asset}', tex)
@@ -223,6 +330,7 @@ def run(mod_name, item):
         bpy.ops.uv.pack_islands(udim_source='CLOSEST_UDIM', rotate=True, scale=True, margin_method='SCALED', margin=0.01)
         bpy.ops.object.mode_set(mode='OBJECT')
         gtex = bake_pbr_atlas([glow], tex_dir / 'glow', prefix=f'{asset}_{gtag}', size=512, samples=16, ao_samples=16, margin=8)
+        fill_unbaked(gtex)
         drop_uv_except(glow, 'BakeUV')
         gmat = make_baked_pbr_material(f'M_{asset}_{gtag}', gtex)
         bs = next(n for n in gmat.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
@@ -256,6 +364,7 @@ def run(mod_name, item):
     for p in (a, b):
         p.unlink()
 
+    drop_packed_maps()
     info = export_asset_bundle(
         asset_id=asset, name_zh=meta['name_zh'], root_obj=root,
         lod0_objs=[main] + ([glow] if glow else []), lod1_objs=[l1] + ([g1] if g1 else []),
@@ -269,6 +378,11 @@ def run(mod_name, item):
     if not want_col:
         mi['collision'] = False
         mi['collision_note'] = meta.get('collision_note', 'a small piece on a table or shelf, never in the way')
+    if meta.get('double_sided'):   # single-sided leaves / blades: the material must render both faces
+        mi['double_sided'] = True
+        mi['double_sided_note'] = 'single-sided leaf and blade cards: set the material to Render Face Both (URP _Cull = Off)'
+    if meta.get('hangs_on'):   # its parts are held by another asset, not by one another (validate_qn skips the floating test for it)
+        mi['hangs_on'] = meta['hangs_on']
     if 'mountOffsetZ' in meta:
         mi['mountOffsetZ'] = meta['mountOffsetZ']
     if meta.get('origin_axis'):   # a spout or handle on one side: the origin stays on the body axis, model_info says where the box centre is

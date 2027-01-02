@@ -4,7 +4,7 @@
   "minTier": "standard",
   "detailObjects": [],
   "name_zh": "青磚櫃檯",
-  "note": "1.80 x 0.60 x 0.95 m。正面和兩端青磚砌、外抹灰泥，上半段灰泥還在、下半段剝落露磚，腳邊潮黑；三塊厚木板檯面，前緣被手磨亮、有幾圈茶漬；站人那一側（+Y）是木板襯裡、一層隔板和右上一個抽屜。",
+  "note": "1.80 x 0.60 x 0.95 m。正面和兩端用整塊青磚砌（轉角一皮順一皮丁互咬、磚縫填滿灰白石灰漿），外面抹過灰泥：上半段還在、有厚度、邊緣撕得不齊、有水漬和細裂，下半段剝落露磚、磚上留著灰白的石灰痕，腳邊潮黑；三塊厚木板檯面，前緣被手磨亮、有幾圈茶漬；站人那一側（+Y）是木板襯裡、一層隔板和右上一個抽屜。",
   "units": "meters",
   "front": "-Y (Blender)",
   "up": "+Z (Blender); FBX exported Y-up, -Z forward, transforms baked",
@@ -26,28 +26,28 @@
   ],
   "budget_per_lod": {
     "LOD0": {
-      "triangles": 45888,
+      "triangles": 32912,
       "objects": 1,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD1": {
-      "triangles": 22944,
+      "triangles": 16456,
       "objects": 1,
       "objects_without_detail": 1,
       "materials": 1
     },
     "LOD2": {
-      "triangles": 6882,
+      "triangles": 4936,
       "objects": 1,
       "objects_without_detail": 1,
       "materials": 1
     }
   },
   "lod_totals": {
-    "LOD0": 45888,
-    "LOD1": 22944,
-    "LOD2": 6882
+    "LOD0": 32912,
+    "LOD1": 16456,
+    "LOD2": 4936
   },
   "lod_rule": "LOD1 ~50%, LOD2 ~15% of LOD0",
   "materials": [

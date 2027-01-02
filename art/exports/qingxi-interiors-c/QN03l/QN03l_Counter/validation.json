@@ -10,7 +10,7 @@
     {
       "check": "lods",
       "pass": true,
-      "detail": "triangles LOD0/1/2 = 45888 / 22944 / 6882 (50% / 15%); objects 1 / 1 / 1"
+      "detail": "triangles LOD0/1/2 = 32912 / 16456 / 4936 (50% / 15%); objects 1 / 1 / 1"
     },
     {
       "check": "collision",
@@ -34,6 +34,7 @@
     }
   ],
   "mesh_qa_warnings": [
-    "hidden back-to-back faces: QN03l_Counter_LOD0 (4644 pairs) - delete to save tris"
+    "QN03l_Counter_LOD0: 294 n-gons",
+    "hidden back-to-back faces: QN03l_Counter_LOD0 (3127 pairs) - delete to save tris"
   ]
 }
